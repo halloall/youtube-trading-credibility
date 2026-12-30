@@ -1,0 +1,82 @@
+{
+  "claim_id": "2effc15301dc8b23",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "Wait for the 1 to 15 minute trigger and never chase. Size by risk, 0.1 to 0.3% of equity, and place the hard stop immediately after entry. Trail longs with the daily 9 or 21 EMA and cover shorts into weakness. Respect the gap rules. Then, journal everything and scale risk up or down based on your results.",
+  "context": "Wait for the 1 to 15 minute trigger and never chase. Size by risk, 0.1 to 0.3% of equity, and place the hard stop immediately after entry. Respect the gap rules. Then, journal everything and scale risk up or down based on your results.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+  "exit_rule": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Size by risk, 0.1 to 0.3% of equity, and place the hard stop immediately after entry. Then, journal everything and scale risk up or down based on your results.",
+  "filters": [
+    "ema",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.3%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 21.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

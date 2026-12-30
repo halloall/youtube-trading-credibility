@@ -1,0 +1,91 @@
+{
+  "claim_id": "e216fb0ec143b31d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "33edbc3501f8aef4",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-guide-mastering-overbought-and-oversold-signals-2026",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "RSI Signals: Rules, Failure Swings, and Replay Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use separate platform-parity, data-quality, execution, and risk testing for claims beyond that boundary. No. RSI above 70 is an overbought state under the traditional threshold, not an automatic short entry. A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all.",
+  "context": "Use separate platform-parity, data-quality, execution, and risk testing for claims beyond that boundary. No. A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all. Strong trends can keep RSI above 70 for multiple closed bars.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "RSI above 70 is an overbought state under the traditional threshold, not an automatic short entry.",
+  "exit_rule": "A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Use separate platform-parity, data-quality, execution, and risk testing for claims beyond that boundary.",
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17869,
+    18033
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all.",
+  "context_fill_quotes": {
+    "exit": "A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "A testable rule must define whether it acts on threshold entry, time spent above 70, an exit back below 70, a failure swing, price confirmation, or no trade at all."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "above",
+        "period": null,
+        "value": 70.0,
+        "text": "RSI above 70 is an overbought state under the traditional threshold, not an automatic short entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "exit back below 70, a failure swing, price confirmation, or no trade at all."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

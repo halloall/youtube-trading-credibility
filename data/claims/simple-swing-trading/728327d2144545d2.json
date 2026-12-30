@@ -1,0 +1,70 @@
+{
+  "claim_id": "728327d2144545d2",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "qCIjZXoGjAc",
+  "source_url": "https://www.youtube.com/watch?v=qCIjZXoGjAc",
+  "published_at": "2026-12-16T18:07:47Z",
+  "title": "How to Use Machine Learning to Improve a Trading Strategy",
+  "language": "en",
+  "quoted_text": "And it's really useful that T212 offers fractional shares as well. So instead of buying one Goldman Sachs that's $342, I can buy 0.1 of one share and that would just cost $34. They also support limit sell orders, so I automate selling and I just focus on buying. So it's really important to focus on percentage returns. And don't forget you need to log the results in a trading diary.",
+  "context": "And it's really useful that T212 offers fractional shares as well. So instead of buying one Goldman Sachs that's $342, I can buy 0.1 of one share and that would just cost $34. So it's really important to focus on percentage returns. And don't forget you need to log the results in a trading diary.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "They also support limit sell orders, so I automate selling and I just focus on buying.",
+  "exit_rule": "They also support limit sell orders, so I automate selling and I just focus on buying.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "They also support limit sell orders, so I automate selling and I just focus on buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "907e1c175c74d1d6",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "Now, for this to turn into an inverse fair value gap, we now wait for price to break and close below the gap. Once that happens, we have a valid bearish setup. So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss. And as you can see, price moves down and cleanly hits the take profit target.",
+  "context": "Now, for this to turn into an inverse fair value gap, we now wait for price to break and close below the gap. Once that happens, we have a valid bearish setup. And as you can see, price moves down and cleanly hits the take profit target. Now, I get that finding this manipulation setup on a live chart does take time because there are multiple very specific conditions that need to line up, and manually screening for them can be time-consuming.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss.",
+  "exit_rule": "So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss.",
+  "stop_rule": "So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss.",
+  "target_rule": "So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, here we enter a sell trade with a stop loss placed slightly above the fair value gap and the take profit set at two times the stop loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

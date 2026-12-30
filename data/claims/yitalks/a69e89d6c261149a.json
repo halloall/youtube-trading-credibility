@@ -1,0 +1,76 @@
+{
+  "claim_id": "a69e89d6c261149a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8a4d289732cf6c44",
+  "source_url": "https://chartmini.com/blog/forex-trading-strategies-beginners",
+  "published_at": "2026-05-04T00:00:00Z",
+  "title": "Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This could be a bullish engulfing candle, a pin bar with a lower wick and small body, or a strong close above the prior candle's high. The candle is the trigger — the 20 EMA touch alone is not enough. Enter at the close of the trigger candle or on a break above its high. Below the low of the pullback (the lowest point reached during the move back to the 20 EMA).",
+  "context": "This could be a bullish engulfing candle, a pin bar with a lower wick and small body, or a strong close above the prior candle's high. The candle is the trigger — the 20 EMA touch alone is not enough. Below the low of the pullback (the lowest point reached during the move back to the 20 EMA). Add 2-3 pips of buffer below that low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Enter at the close of the trigger candle or on a break above its high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Enter at the close of the trigger candle or on a break above its high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "f9363c2508fedb12",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "efcc531ae886873e",
+  "source_url": "https://chartmini.com/blog/fear-and-greed-in-trading-how-to-stay-rational-under-pressure-2026",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "Fear and Greed in Trading: How to Stay Rational Under Pressure | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Fear of giving back profits causes traders to exit winning positions prematurely. They take a 5% gain when the position had potential for 50%. When everyone is euphoric and the price is parabolic, greed takes over. Traders chase the move, convinced it will keep going—and buy right at the peak. Greed makes traders want more. They take marginal setups. They trade when they should be waiting.",
+  "context": "They take a 5% gain when the position had potential for 50%. When everyone is euphoric and the price is parabolic, greed takes over. Greed makes traders want more. They take marginal setups.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Greed makes traders want more.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Fear of giving back profits causes traders to exit winning positions prematurely. They take a 5% gain when the position had potential for 50%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1404,
+    1434
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Greed makes traders want more.",
+  "context_fill_quotes": {
+    "entry_condition": "Greed makes traders want more."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Greed makes traders want more."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "When everyone is euphoric and the price is parabolic, greed takes over."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

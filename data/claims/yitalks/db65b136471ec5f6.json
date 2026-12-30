@@ -1,0 +1,80 @@
+{
+  "claim_id": "db65b136471ec5f6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6cc0c8f5ab0b070e",
+  "source_url": "https://chartmini.com/blog/futures-contract-expiration-margin-settlement",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "Futures Expiration, Margin, Settlement & Rollover | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The cumulative economic result over the two settlements is still $50, before commissions and other costs. The important distinction is that the clearing process recognizes variation during the life of the position rather than treating the entire change as one untouched unrealized amount until the final exit. The detailed settlement-price calculation differs by product.",
+  "context": "If the next settlement is 5,010, the next day's variation is measured from 4,988, not from the original 5,000 reference: The cumulative economic result over the two settlements is still $50, before commissions and other costs. The detailed settlement-price calculation differs by product. An equity-index futures settlement may use a short calculation window in the futures market.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "An equity-index futures settlement may use a short calculation window in the futures market.",
+  "exit_rule": "The important distinction is that the clearing process recognizes variation during the life of the position rather than treating the entire change as one untouched unrealized amount until the final exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6143,
+    6235
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An equity-index futures settlement may use a short calculation window in the futures market.",
+  "context_fill_quotes": {
+    "entry_condition": "An equity-index futures settlement may use a short calculation window in the futures market."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "An equity-index futures settlement may use a short calculation window in the futures market."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The cumulative economic result over the two settlements is still $50, before commissions and other costs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

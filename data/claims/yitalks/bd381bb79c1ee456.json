@@ -1,0 +1,90 @@
+{
+  "claim_id": "bd381bb79c1ee456",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "563431a5ebf8358f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-macd-strategy",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Strategy Case Study: A Replay Review | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The MACD was well below the zero-line, indicating that the macro momentum was still bearish. However, the downward momentum appeared to be stalling. As we stepped forward, the MACD line crossed above the signal line. In isolation, a beginner might immediately view this as a buy signal.",
+  "context": "The MACD was well below the zero-line, indicating that the macro momentum was still bearish. However, the downward momentum appeared to be stalling. In isolation, a beginner might immediately view this as a buy signal. However, because the crossover occurred deep below the zero-line, it primarily indicated a short-term relief rally or a pause in the downtrend, rather than a full macro reversal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "In isolation, a beginner might immediately view this as a buy signal.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3586,
+    3655
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In isolation, a beginner might immediately view this as a buy signal.",
+  "context_fill_quotes": {
+    "entry_condition": "In isolation, a beginner might immediately view this as a buy signal."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "In isolation, a beginner might immediately view this as a buy signal."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The MACD was well below the zero-line, indicating that the macro momentum was still bearish."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As we stepped forward, the MACD line crossed above the signal line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "42bda4c8507183c2",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "KriLkWb705E",
+  "source_url": "https://www.youtube.com/watch?v=KriLkWb705E",
+  "published_at": "2026-11-09T07:57:06Z",
+  "title": "Are Large Gaps Down Good for Swing Trading?",
+  "language": "en",
+  "quoted_text": "For quality ETFs, we're looking for a slightly smaller gap down. So when we spot a gap down, we'll buy the stock. We'll set a profit target of between 5 and 10%. And then we will pray that it reaches the profit target. So what large gaps down look like?",
+  "context": "For quality ETFs, we're looking for a slightly smaller gap down. So when we spot a gap down, we'll buy the stock. And then we will pray that it reaches the profit target. So what large gaps down look like?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We'll set a profit target of between 5 and 10%.",
+  "stop_rule": null,
+  "target_rule": "We'll set a profit target of between 5 and 10%.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "We'll set a profit target of between 5 and 10%. And then we will pray that it reaches the profit target.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "We'll set a profit target of between 5 and 10%."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

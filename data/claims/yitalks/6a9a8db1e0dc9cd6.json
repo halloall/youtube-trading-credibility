@@ -1,0 +1,96 @@
+{
+  "claim_id": "6a9a8db1e0dc9cd6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If a stock goes from $42 to $120, I want to be there for as much of that as possible. Fixed targets would have pulled me out at $55 or $70. The trailing stop IS my take-profit mechanism. The trend decides when I exit, not an arbitrary price target. Say XYZ Corp is trending higher on the weekly chart. It's been going up for 4 months, from $35 to $55.",
+  "context": "Fixed targets would have pulled me out at $55 or $70. The trailing stop IS my take-profit mechanism. Say XYZ Corp is trending higher on the weekly chart. It's been going up for 4 months, from $35 to $55.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Fixed targets would have pulled me out at $55 or $70.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6373,
+    6590
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fixed targets would have pulled me out at $55 or $70.",
+  "context_fill_quotes": {
+    "target": "Fixed targets would have pulled me out at $55 or $70.",
+    "asset": "Say XYZ Corp is trending higher on the weekly chart.",
+    "timeframe": "Say XYZ Corp is trending higher on the weekly chart."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Fixed targets would have pulled me out at $55 or $70."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Say XYZ Corp is trending higher on the weekly chart."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Say XYZ Corp is trending higher on the weekly chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Fixed targets would have pulled me out at $55 or $70."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

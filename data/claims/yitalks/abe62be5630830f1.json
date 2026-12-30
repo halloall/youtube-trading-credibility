@@ -1,0 +1,88 @@
+{
+  "claim_id": "abe62be5630830f1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "34cb130f2a81c711",
+  "source_url": "https://chartmini.com/blog/forex-vs-stocks-which-market-better-beginners",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Forex vs stocks: which market is better for beginners in 2026? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Forex: you're trading one currency against another. EUR/USD at 1.0850 means one euro costs $1.085. You're not \"buying euros\" the way you buy Apple stock — you're making a bet on the relative strength of two economies. The forex market does around $7.5 trillion in daily volume. That's not a typo.",
+  "context": "Forex: you're trading one currency against another. EUR/USD at 1.0850 means one euro costs $1.085. The forex market does around $7.5 trillion in daily volume. That's not a typo.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "EUR/USD at 1.0850 means one euro costs $1.085.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1335,
+    1560
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "EUR/USD at 1.0850 means one euro costs $1.085.",
+  "context_fill_quotes": {
+    "entry_condition": "EUR/USD at 1.0850 means one euro costs $1.085.",
+    "timeframe": "The forex market does around $7.5 trillion in daily volume."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "EUR/USD at 1.0850 means one euro costs $1.085."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The forex market does around $7.5 trillion in daily volume."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The forex market does around $7.5 trillion in daily volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

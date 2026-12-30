@@ -1,0 +1,73 @@
+{
+  "claim_id": "e8edb888e575d953",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So let's risk this on BTC. Um, I plan on risking it, so you can as well risk it as well. >> You know, price can break structure before coming back to our entry. You know, that can happen. So if that happens, that would be more make it more valid.",
+  "context": "So let's risk this on BTC. Um, I plan on risking it, so you can as well risk it as well. You know, that can happen. So if that happens, that would be more make it more valid.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": ">> You know, price can break structure before coming back to our entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "So let's risk this on BTC. Um, I plan on risking it, so you can as well risk it as well.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21680,
+    21706
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So let's risk this on BTC.",
+  "context_fill_quotes": {
+    "asset": "So let's risk this on BTC."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So let's risk this on BTC."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

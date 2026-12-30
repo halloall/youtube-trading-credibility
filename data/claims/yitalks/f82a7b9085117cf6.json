@@ -1,0 +1,70 @@
+{
+  "claim_id": "f82a7b9085117cf6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "694437b8d5d797ed",
+  "source_url": "https://chartmini.com/blog/sector-rotation-strategy",
+  "published_at": "2026-04-05T00:00:00Z",
+  "title": "Sector Rotation Strategy: How Money Flows Between Industries During Market Cycles | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use longer horizons to see whether relative strength is persisting rather than treating one session's colors as a rotation signal. Track volume flows into and out of sector ETFs: Rising volume + rising price in XLE = genuine institutional buying (money flowing INTO energy). Rising volume + falling price in XLK = institutional distribution (money flowing OUT OF technology).",
+  "context": "Use longer horizons to see whether relative strength is persisting rather than treating one session's colors as a rotation signal. Track volume flows into and out of sector ETFs: Rising volume + falling price in XLK = institutional distribution (money flowing OUT OF technology). Best for: Swing traders and investors who rebalance monthly.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Rising volume + rising price in XLE = genuine institutional buying (money flowing INTO energy).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Rising volume + rising price in XLE = genuine institutional buying (money flowing INTO energy)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

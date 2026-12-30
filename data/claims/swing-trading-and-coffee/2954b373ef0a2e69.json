@@ -1,0 +1,90 @@
+{
+  "claim_id": "2954b373ef0a2e69",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "2dba029cd91414d3",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading-discord",
+  "published_at": "2026-12-25T17:45:00Z",
+  "title": "How to Find the Best Swing Trading Discord, From Someone Who Runs One",
+  "language": "en",
+  "quoted_text": "STAC#trade-ideas 📊 Trade Idea Ticker: XYZ (Shares) Entry Price: $100 Target: $109 Stop: $97 Notes: A pullback in an uptrend.",
+  "context": "📊 Trade Idea Ticker: XYZ (Shares) Target: $109 Stop: $97",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry Price: $100",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target: $109",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2444,
+    2497
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Target: $109",
+  "context_fill_quotes": {
+    "target": "Target: $109",
+    "asset": "Ticker: XYZ (Shares)"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: $109"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Ticker: XYZ (Shares)"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: $109"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

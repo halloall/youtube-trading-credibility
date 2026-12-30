@@ -1,0 +1,80 @@
+{
+  "claim_id": "dadd3ac75055fbdc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9fdf0b698f0a6cbf",
+  "source_url": "https://chartmini.com/blog/how-to-place-first-forex-trade-walkthrough",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "How to Place Your First Forex Trade: Order Ticket Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Selling EUR/USD generally opens exposure that benefits if EUR weakens relative to USD. A retail platform usually displays two prices: A buy commonly opens at the ask and would close at the bid. A sell commonly opens at the bid and would close at the ask. The difference is the bid-ask spread. Do not rely on the chart's last price or candle alone.",
+  "context": "A retail platform usually displays two prices: A buy commonly opens at the ask and would close at the bid. The difference is the bid-ask spread. Do not rely on the chart's last price or candle alone.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A buy commonly opens at the ask and would close at the bid.",
+  "exit_rule": "A sell commonly opens at the bid and would close at the ask.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2770,
+    2829
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A buy commonly opens at the ask and would close at the bid.",
+  "context_fill_quotes": {
+    "entry_condition": "A buy commonly opens at the ask and would close at the bid."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A buy commonly opens at the ask and would close at the bid."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Do not rely on the chart's last price or candle alone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

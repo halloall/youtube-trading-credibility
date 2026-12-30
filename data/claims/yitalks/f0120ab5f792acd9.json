@@ -1,0 +1,79 @@
+{
+  "claim_id": "f0120ab5f792acd9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Spreads are wider at the Sunday open — factor this into your calculations. Gaps introduce unique risks that require specific risk management adjustments: If you hold a stock position overnight and the stock gaps through your stop loss, your broker will execute the stop at the OPENING price — not your stop price. A stop at $48.00 means nothing if the stock opens at $44.00.",
+  "context": "Spreads are wider at the Sunday open — factor this into your calculations. Gaps introduce unique risks that require specific risk management adjustments: A stop at $48.00 means nothing if the stock opens at $44.00. Mitigation: Reduce position size for overnight holds.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "A stop at $48.00 means nothing if the stock opens at $44.00.",
+  "target_rule": null,
+  "risk_rule": "Gaps introduce unique risks that require specific risk management adjustments:",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7550,
+    7610
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A stop at $48.00 means nothing if the stock opens at $44.00.",
+  "context_fill_quotes": {
+    "stop": "A stop at $48.00 means nothing if the stock opens at $44.00."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "A stop at $48.00 means nothing if the stock opens at $44.00."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A stop at $48.00 means nothing if the stock opens at $44.00."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

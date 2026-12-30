@@ -1,0 +1,80 @@
+{
+  "claim_id": "5bd2d5f06bb66f7e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "02682eb4af18a840",
+  "source_url": "https://swingtradingandcoffee.substack.com/p/wall-street-is-leaning-short-goldman",
+  "published_at": "2026-10-25T04:27:33Z",
+  "title": "Wall Street Is Leaning Short. Goldman Says Watch Out.",
+  "language": "en",
+  "quoted_text": "No earnings until Dec. 10, so no big surprise this week. What I’m watching: It tagged 1,021 Friday and pulled back. A dip toward the 9-day (about 987) is the buy zone. A close above 1,021 restarts the run toward the 1,096 high. What I’m keeping light: Chips and the AI power names until Big Tech reports.",
+  "context": "10, so no big surprise this week. What I’m watching: It tagged 1,021 Friday and pulled back. A close above 1,021 restarts the run toward the 1,096 high. What I’m keeping light: Chips and the AI power names until Big Tech reports.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A close above 1,021 restarts the run toward the 1,096 high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9964,
+    10023
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A close above 1,021 restarts the run toward the 1,096 high.",
+  "context_fill_quotes": {
+    "entry_condition": "A close above 1,021 restarts the run toward the 1,096 high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A close above 1,021 restarts the run toward the 1,096 high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A close above 1,021 restarts the run toward the 1,096 high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

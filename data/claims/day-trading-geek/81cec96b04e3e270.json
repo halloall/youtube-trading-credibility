@@ -1,0 +1,71 @@
+{
+  "claim_id": "81cec96b04e3e270",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You can see this blue candle is an actual order block right here which I can mark out. So price can get here something like this. Price coming up to here and then selling from here. Right from a daily view. Then let's see what four hour time frame is saying.",
+  "context": "You can see this blue candle is an actual order block right here which I can mark out. So price can get here something like this. Right from a daily view. Then let's see what four hour time frame is saying.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Price coming up to here and then selling from here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    44929,
+    44953
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Right from a daily view.",
+  "context_fill_quotes": {
+    "timeframe": "Right from a daily view."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Right from a daily view."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

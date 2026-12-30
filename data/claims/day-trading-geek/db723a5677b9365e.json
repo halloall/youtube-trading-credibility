@@ -1,0 +1,82 @@
+{
+  "claim_id": "db723a5677b9365e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "BMNmwWm03TQ",
+  "source_url": "https://www.youtube.com/watch?v=BMNmwWm03TQ",
+  "published_at": "2026-10-30T17:36:26Z",
+  "title": "Market Structure (algo)",
+  "language": "en",
+  "quoted_text": "Let's get started. Now, we have three phases the market moves on, where we have the uptrend, where the market keeps going up, clearly it's going up, and then on that market, you have to look for buy. Then, we have the consolidation, where the market is moving within a certain range, where nothing much is going on, it's just accumulating volume before the actual move happens.",
+  "context": "Now, I won't waste time. Let's get started. Then, we have the consolidation, where the market is moving within a certain range, where nothing much is going on, it's just accumulating volume before the actual move happens. Then, we have the downtrend, where the market is going down.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Let's get started.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    775,
+    793
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Let's get started.",
+  "context_fill_quotes": {
+    "entry_condition": "Let's get started."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Let's get started."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then, we have the consolidation, where the market is moving within a certain range, where nothing much is going on, it's just accumulating volume before the actual move happens."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

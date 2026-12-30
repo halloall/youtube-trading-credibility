@@ -1,0 +1,111 @@
+{
+  "claim_id": "9b158dc1ba554664",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "And this is the portfolio and that's how you can go about the app. Now, I believe the video is clear and every single one of you who are interested in getting an account to breakout can now easily go over, place a trade directly on breakout.",
+  "context": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page. And this is the portfolio and that's how you can go about the app. It's not so difficult and then it's pretty normal like a normal trade, but this one they are not trading on their terminal or on their website, not the normal MT5 that you are used to. And they have sent me multiple payouts.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+  "exit_rule": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+  "stop_rule": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15079,
+    15378
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+  "context_fill_quotes": {
+    "entry_condition": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+    "stop": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page.",
+    "exit": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So here you can find your open position, your um limit orders that are not yet active and then you can easily close the trade directly from here, adjust your stop loss, and if you want to maybe break even or set a new stop loss, you can adjust it and then do everything right on this very home page."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 13,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

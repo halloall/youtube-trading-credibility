@@ -1,0 +1,75 @@
+{
+  "claim_id": "4060cb4fcab11f76",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d65d78cd3085837f",
+  "source_url": "https://chartmini.com/blog/how-many-trading-days-in-a-year-2026",
+  "published_at": "2026-07-08T00:00:00Z",
+  "title": "How Many Trading Days in a Year? 2026 Market Holidays | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is where a browser-based chart replay tool like ChartMini can be useful. Here is a simple weekend replay routine you can use on any non-trading day: Friday Close (Mark Setups): After the market closes, identify 2-3 specific setups you struggled with during the week (e.g., morning breakouts or moving average pullbacks). Saturday (Replay Session): Load a historical chart on ChartMini.",
+  "context": "This is where a browser-based chart replay tool like ChartMini can be useful. Here is a simple weekend replay routine you can use on any non-trading day: Saturday (Replay Session): Load a historical chart on ChartMini. Use the replay tool to go back in time to a random Tuesday from six months ago.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4163,
+    4238
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here is a simple weekend replay routine you can use on any non-trading day:",
+  "context_fill_quotes": {
+    "timeframe": "Here is a simple weekend replay routine you can use on any non-trading day:"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Here is a simple weekend replay routine you can use on any non-trading day:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

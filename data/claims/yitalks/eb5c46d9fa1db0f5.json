@@ -1,0 +1,73 @@
+{
+  "claim_id": "eb5c46d9fa1db0f5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f7c8359c03b0e030",
+  "source_url": "https://chartmini.com/blog/currency-trading-for-dummies-forex-explained",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Currency Trading for Beginners: Pairs, Pips, Lots, and Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "At its most basic level, you are speculating on one currency going up in value relative to another. Retail traders do this through electronic platforms that execute orders, but the underlying idea is no more complicated than that exchange counter. In the forex market, you cannot buy or sell a single currency in isolation. You always trade in pairs.",
+  "context": "At its most basic level, you are speculating on one currency going up in value relative to another. Retail traders do this through electronic platforms that execute orders, but the underlying idea is no more complicated than that exchange counter. You always trade in pairs. Every currency pair consists of two currencies, like EUR/USD or GBP/JPY.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "In the forex market, you cannot buy or sell a single currency in isolation.",
+  "exit_rule": "In the forex market, you cannot buy or sell a single currency in isolation.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1149,
+    1221
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY.",
+  "context_fill_quotes": {
+    "asset": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

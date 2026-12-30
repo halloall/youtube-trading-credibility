@@ -1,0 +1,80 @@
+{
+  "claim_id": "d9cfb19e25046660",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That was where the price got to started buying. So price is buying from that key level now. If you still go over start selling, you're going to notice that you you are wrong. And that was what happened around here. Let's see.",
+  "context": "That was where the price got to started buying. So price is buying from that key level now. And that was what happened around here. Let's see.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So price is buying from that key level now.",
+  "exit_rule": "If you still go over start selling, you're going to notice that you you are wrong.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    44377,
+    44420
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So price is buying from that key level now.",
+  "context_fill_quotes": {
+    "entry_condition": "So price is buying from that key level now."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So price is buying from that key level now."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So price is buying from that key level now."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

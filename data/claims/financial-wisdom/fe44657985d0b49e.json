@@ -1,0 +1,99 @@
+{
+  "claim_id": "fe44657985d0b49e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "He bought the opening range breakout as the price crossed the inside candle high at the open. AEVA on January 9th was a double inside day above the daily nine EMA. The second is the moving average pullback. This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger.",
+  "context": "He bought the opening range breakout as the price crossed the inside candle high at the open. AEVA on January 9th was a double inside day above the daily nine EMA. This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger. This was his most frequently traded setup in 2026 and consistently offered the best risk reward opportunities.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13339,
+    13566
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger.",
+  "context_fill_quotes": {
+    "entry_condition": "This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger.",
+    "timeframe": "AEVA on January 9th was a double inside day above the daily nine EMA."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "AEVA on January 9th was a double inside day above the daily nine EMA."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "He bought the opening range breakout as the price crossed the inside candle high at the open."
+      },
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 50.0,
+        "value": null,
+        "text": "This is buying dips into a rising daily nine, 21 or 50 EMA or the weekly nine EMA on a one or five minute trigger."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

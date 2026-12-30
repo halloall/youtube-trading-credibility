@@ -1,0 +1,80 @@
+{
+  "claim_id": "ac6750e867582585",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d40577a1e8cc8229",
+  "source_url": "https://chartmini.com/blog/options-greeks-delta-gamma-theta-vega",
+  "published_at": "2026-05-15T00:00:00Z",
+  "title": "Options Greeks simplified: delta, gamma, theta, vega in plain English | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Thinkorswim, Tastytrade, Interactive Brokers, and most others show delta, gamma, theta, and vega on the options chain. What matters is knowing how to use them: Before entering a trade, check your theta. If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay.",
+  "context": "Thinkorswim, Tastytrade, Interactive Brokers, and most others show delta, gamma, theta, and vega on the options chain. What matters is knowing how to use them: If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay. If your expected profit from the move is only $80, the trade doesn't make sense on paper.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Before entering a trade, check your theta.",
+  "exit_rule": "If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9897,
+    10034
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay.",
+  "context_fill_quotes": {
+    "exit": "If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "If your option has a theta of -$15/day and you plan to hold for a week, you need the stock to move enough to overcome $105 of time decay."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

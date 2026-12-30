@@ -1,0 +1,80 @@
+{
+  "claim_id": "54155e38d211dd98",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So on a 4hour time frame, we're going to still make use of that key level, right? For a possible buy. So it's going to be me looking for sells for that possible buy. Now, if you watch at the top, we're having a sale key level right here. Price can decide to come to this S3 and also having another one below right here.",
+  "context": "So on a 4hour time frame, we're going to still make use of that key level, right? For a possible buy. Now, if you watch at the top, we're having a sale key level right here. Price can decide to come to this S3 and also having another one below right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For a possible buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5806,
+    5825
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a possible buy.",
+  "context_fill_quotes": {
+    "entry_condition": "For a possible buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For a possible buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Price can decide to come to this S3 and also having another one below right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

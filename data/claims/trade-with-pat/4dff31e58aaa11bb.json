@@ -1,0 +1,67 @@
+{
+  "claim_id": "4dff31e58aaa11bb",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "3vmfMB4oe8c",
+  "source_url": "https://www.youtube.com/watch?v=3vmfMB4oe8c",
+  "published_at": "2026-12-21T15:52:19Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "I see like a lot of prop firm payouts or whatever, but that's not really proof of anything, right? Cuz you can spend, you know, you could you could spend like $10,000, you know, buying prop firms and then you could show us a payout of, you know, 5,000. And if that's the case, you're actually down 5,000, you know?",
+  "context": "I see a lot of ICT traders say that they're profitable, but, you know, I would like to see some verified results, you know what I mean? I see like a lot of prop firm payouts or whatever, but that's not really proof of anything, right? And if that's the case, you're actually down 5,000, you know? You're minus 5k.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Cuz you can spend, you know, you could you could spend like $10,000, you know, buying prop firms and then you could show us a payout of, you know, 5,000.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

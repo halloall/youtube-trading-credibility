@@ -1,0 +1,105 @@
+{
+  "claim_id": "52101e5a9de6beb4",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "If broad market breadth cracks, evident through watchlist degradation, he exits longs on a 60-minute candle breakdown below the 60-minute nine EMA. That's what he did with Reddit in mid-July when breadth started to crack. Shorts are the opposite. He treats them as short-term swing trades and never trails them with EMA stops.",
+  "context": "If broad market breadth cracks, evident through watchlist degradation, he exits longs on a 60-minute candle breakdown below the 60-minute nine EMA. That's what he did with Reddit in mid-July when breadth started to crack. He treats them as short-term swing trades and never trails them with EMA stops. Instead, he routinely covers a third to a half of the position directly into downward flushes, gap downs, or key support to lock in rapid multiples.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "That's what he did with Reddit in mid-July when breadth started to crack.",
+  "exit_rule": "Instead, he routinely covers a third to a half of the position directly into downward flushes, gap downs, or key support to lock in rapid multiples.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22263,
+    22590
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That's what he did with Reddit in mid-July when breadth started to crack.",
+  "context_fill_quotes": {
+    "entry_condition": "That's what he did with Reddit in mid-July when breadth started to crack.",
+    "exit": "Instead, he routinely covers a third to a half of the position directly into downward flushes, gap downs, or key support to lock in rapid multiples."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That's what he did with Reddit in mid-July when breadth started to crack."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Instead, he routinely covers a third to a half of the position directly into downward flushes, gap downs, or key support to lock in rapid multiples."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_below",
+        "period": 60.0,
+        "value": null,
+        "text": "If broad market breadth cracks, evident through watchlist degradation, he exits longs on a 60-minute candle breakdown below the 60-minute nine EMA."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": 60.0,
+        "value": null,
+        "text": "If broad market breadth cracks, evident through watchlist degradation, he exits longs on a 60-minute candle breakdown below the 60-minute nine EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "Instead, he routinely covers a third to a half of the position directly into downward flushes, gap downs, or key support to lock in rapid multiples."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "dfe9bb987e1f99ca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "22e6c0d7038538ad",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-best-settings-for-trend-trading-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "MACD Settings: Test 12-26-9 Without Overfitting | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When you adjust your settings, you must start by asking: What specific problem am I trying to solve? If you are constantly entering too late during strong, aggressive trends, a slightly faster setting might help. If you are bleeding capital due to whipsaws in messy, overlapping price action, a slower setting (or turning off the indicator entirely) is appropriate.",
+  "context": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue. When you adjust your settings, you must start by asking: What specific problem am I trying to solve? If you are bleeding capital due to whipsaws in messy, overlapping price action, a slower setting (or turning off the indicator entirely) is appropriate. However, no setting can replace the need for price structure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3320,
+    3483
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue.",
+  "context_fill_quotes": {
+    "entry_condition": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,89 @@
+{
+  "claim_id": "c117be26eb782b5f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MxQ-eGdKIIs",
+  "source_url": "https://www.youtube.com/watch?v=MxQ-eGdKIIs",
+  "published_at": "2026-12-28T16:34:27Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "I would essentially be entering, you know, pretty much at the last swing high here. All right, let's put it up there. So that would be my entry with the expectation that that swing high is going to hold and that we're going to bounce off of the EMA. So that's what I want to do this morning. Might take some time to get there, but we're going to see.",
+  "context": "I would essentially be entering, you know, pretty much at the last swing high here. All right, let's put it up there. So that's what I want to do this morning. Might take some time to get there, but we're going to see.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I would essentially be entering, you know, pretty much at the last swing high here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10798,
+    10881
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I would essentially be entering, you know, pretty much at the last swing high here.",
+  "context_fill_quotes": {
+    "entry_condition": "I would essentially be entering, you know, pretty much at the last swing high here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I would essentially be entering, you know, pretty much at the last swing high here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So that would be my entry with the expectation that that swing high is going to hold and that we're going to bounce off of the EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 16,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

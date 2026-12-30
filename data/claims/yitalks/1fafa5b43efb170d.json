@@ -1,0 +1,88 @@
+{
+  "claim_id": "1fafa5b43efb170d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "854aaac4d960f9d9",
+  "source_url": "https://chartmini.com/blog/market-replay-how-to-practice-trading-with-historical-charts",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "ChartMini Market Replay Tutorial: Historical Chart Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "it does not send an order outside ChartMini. Use Next Bar when no action is required or after recording a decision. In Daily Replay, it reveals the next daily candle. Before each advance, record a short reason: trend continuation condition present level held but confirmation absent setup invalidated",
+  "context": "Use Next Bar when no action is required or after recording a decision. In Daily Replay, it reveals the next daily candle. trend continuation condition present level held but confirmation absent",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "In Daily Replay, it reveals the next daily candle.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3950,
+    4000
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In Daily Replay, it reveals the next daily candle.",
+  "context_fill_quotes": {
+    "entry_condition": "In Daily Replay, it reveals the next daily candle.",
+    "timeframe": "In Daily Replay, it reveals the next daily candle."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "In Daily Replay, it reveals the next daily candle."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "In Daily Replay, it reveals the next daily candle."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "level held but confirmation absent"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "c0f80a53963f0ac1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "150% paid > 50% saved. However, this simplistic analysis misses key points: Timing matters: Buying puts only when risk is elevated (high valuations, signs of topping) costs far less than continuous hedging Volatility matters: Implied volatility spikes before crashes, making puts expensive when you most need them—buying earlier when IV is lower can be cheaper",
+  "context": "150% paid > 50% saved. However, this simplistic analysis misses key points: Volatility matters: Implied volatility spikes before crashes, making puts expensive when you most need them—buying earlier when IV is lower can be cheaper Psychology matters: Avoiding a 50% drawdown might prevent you from panic-selling at the bottom, preserving long-term compounding",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Timing matters: Buying puts only when risk is elevated (high valuations, signs of topping) costs far less than continuous hedging",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Timing matters: Buying puts only when risk is elevated (high valuations, signs of topping) costs far less than continuous hedging",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "150%",
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Timing matters: Buying puts only when risk is elevated (high valuations, signs of topping) costs far less than continuous hedging"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

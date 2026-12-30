@@ -1,0 +1,75 @@
+{
+  "claim_id": "c4efed5c204d7536",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a8ae5584fc8922e4",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategies-that-actually-work-in-2026-2026",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Moving Average Trading Strategies: 5 Rule Sets & Lag Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "During a sideways range, price crosses back and forth across a flat moving average repeatedly. To reduce range whipsaws when testing this family, test whether requiring a minimum breakout distance (such as P_t - MA_t >= 0.25 x ATR_14) or requiring the cross to coincide with a horizontal structure break improves net expectancy after costs.",
+  "context": "A price-to-MA crossover is a one-bar transition event where the completed close switches sides across the moving average: During a sideways range, price crosses back and forth across a flat moving average repeatedly. A dual-MA crossover replaces raw price (P_t) with a faster moving average (F_t) crossing a slower moving average (S_t): Any documented pair (9/21 EMA, 10/30 SMA, 20/50 EMA) belongs to this family, while the classic Golden Cross and Death Cross specifically uses the daily 50 SMA and 200 SMA.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "moving_average",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4133,
+    4304
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Any documented pair (9/21 EMA, 10/30 SMA, 20/50 EMA) belongs to this family, while the classic Golden Cross and Death Cross specifically uses the daily 50 SMA and 200 SMA.",
+  "context_fill_quotes": {
+    "timeframe": "Any documented pair (9/21 EMA, 10/30 SMA, 20/50 EMA) belongs to this family, while the classic Golden Cross and Death Cross specifically uses the daily 50 SMA and 200 SMA."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Any documented pair (9/21 EMA, 10/30 SMA, 20/50 EMA) belongs to this family, while the classic Golden Cross and Death Cross specifically uses the daily 50 SMA and 200 SMA."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "4b37b9229c1dd369",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "cf1a9dbe2be0b7e8",
+  "source_url": "https://swingtradingandcoffee.com/blog/q1-2027-stock-market-outlook",
+  "published_at": "2026-12-14T00:00:00Z",
+  "title": "Not One Bear: Wall Street’s Q1 2027 Stock Market Outlook",
+  "language": "en",
+  "quoted_text": "Actual year-end close vs. the consensus target Market beat the target Market fell short This isn’t a one-year problem. Since 2020, the average target has missed the real year-end close by double digits five times. And going back to 2000, the average strategist has never once called for a down year.",
+  "context": "the consensus target Market beat the target This isn’t a one-year problem. Since 2020, the average target has missed the real year-end close by double digits five times.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Since 2020, the average target has missed the real year-end close by double digits five times.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4131,
+    4225
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since 2020, the average target has missed the real year-end close by double digits five times.",
+  "context_fill_quotes": {
+    "target": "Since 2020, the average target has missed the real year-end close by double digits five times."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Since 2020, the average target has missed the real year-end close by double digits five times."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Since 2020, the average target has missed the real year-end close by double digits five times."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

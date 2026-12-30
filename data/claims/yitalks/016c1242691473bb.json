@@ -1,0 +1,75 @@
+{
+  "claim_id": "016c1242691473bb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "05098dd044c63083",
+  "source_url": "https://chartmini.com/blog/crypto-trading-for-beginners",
+  "published_at": "2026-03-13T00:00:00Z",
+  "title": "Crypto Trading for Beginners: A Realistic Guide to Getting Started (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Rule: If your only reason for buying a coin is that you saw it on Twitter, TikTok, or a Discord group, do not buy it. Crypto exchanges like Binance and Bybit offer up to 125x leverage. At 125x, a 0.8% move against you liquidates your entire position. This is not trading — it's a coin flip with catastrophic downside. Rule: As a beginner, use zero leverage.",
+  "context": "Rule: If your only reason for buying a coin is that you saw it on Twitter, TikTok, or a Discord group, do not buy it. Crypto exchanges like Binance and Bybit offer up to 125x leverage. This is not trading — it's a coin flip with catastrophic downside. Rule: As a beginner, use zero leverage.",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "At 125x, a 0.8% move against you liquidates your entire position.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.8,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3619,
+    3685
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is not trading — it's a coin flip with catastrophic downside.",
+  "context_fill_quotes": {
+    "asset": "This is not trading — it's a coin flip with catastrophic downside."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This is not trading — it's a coin flip with catastrophic downside."
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

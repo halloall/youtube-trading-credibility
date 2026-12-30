@@ -1,0 +1,86 @@
+{
+  "claim_id": "a7af3cbe61edfc5b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "77d532b88d88064d",
+  "source_url": "https://chartmini.com/blog/metatrader-5-vs-metatrader-4-which-forex-platform-should-you-choose-2026",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "MetaTrader 5 vs MetaTrader 4: Which Forex Platform Should You Choose? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This article cuts through the fanboyism and gives you a practical breakdown. I'll explain what each platform actually does well, where they fall short, and how to decide which one belongs on your desktop. Before we dive into features, understand why MetaQuotes created MT5 in the first place.",
+  "context": "MT4 and MT5 have real differences that affect your daily trading experience, your strategy options, and even which brokers you can use. This article cuts through the fanboyism and gives you a practical breakdown. Before we dive into features, understand why MetaQuotes created MT5 in the first place. MT4 launched in 2005 and became the dominant Forex platform through sheer inertia.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This article cuts through the fanboyism and gives you a practical breakdown.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    631,
+    844
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This article cuts through the fanboyism and gives you a practical breakdown.",
+  "context_fill_quotes": {
+    "entry_condition": "This article cuts through the fanboyism and gives you a practical breakdown.",
+    "timeframe": "MT4 and MT5 have real differences that affect your daily trading experience, your strategy options, and even which brokers you can use."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This article cuts through the fanboyism and gives you a practical breakdown."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "MT4 and MT5 have real differences that affect your daily trading experience, your strategy options, and even which brokers you can use."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "This article cuts through the fanboyism and gives you a practical breakdown."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "dee0f8463318b179",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures. But, remember, this is not an indicator where you can just blindly follow its buy and sell signals. No indicator works like that.",
+  "context": "Now, if you want to copy the exact settings I used in this video, you can slow this part of the video down. Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures. No indicator works like that. You still have to analyze the setup before actually taking the trade.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures.",
+  "exit_rule": "But, remember, this is not an indicator where you can just blindly follow its buy and sell signals.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10329,
+    10509
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures.",
+  "context_fill_quotes": {
+    "entry_condition": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures.",
+    "asset": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Another thing I really like about this indicator is that it's purely price action based, which means it works on any market, whether you're trading crypto, forex, gold, or futures."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

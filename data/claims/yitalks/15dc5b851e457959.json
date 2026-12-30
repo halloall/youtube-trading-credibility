@@ -1,0 +1,66 @@
+{
+  "claim_id": "15dc5b851e457959",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6518993dbd32d9f8",
+  "source_url": "https://chartmini.com/blog/gold-trading-practice-xauusd-replay",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "XAUUSD Replay Practice: Gold Historical Chart Training | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "obtain ounces per contract and minimum size from the actual provider. The Ask-entry/Bid-exit calculation already includes the quoted spread effect: do not subtract that same spread a second time. A short-position model instead sells at Bid and buys back at Ask. Label a model that lacks historical quotes as an assumption, not reconstructed execution.",
+  "context": "obtain ounces per contract and minimum size from the actual provider. The Ask-entry/Bid-exit calculation already includes the quoted spread effect: do not subtract that same spread a second time. Label a model that lacks historical quotes as an assumption, not reconstructed execution. Suppose a hypothetical long is already open, its modeled stop is 2,495, and its target is 2,510.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A short-position model instead sells at Bid and buys back at Ask.",
+  "exit_rule": "A short-position model instead sells at Bid and buys back at Ask.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

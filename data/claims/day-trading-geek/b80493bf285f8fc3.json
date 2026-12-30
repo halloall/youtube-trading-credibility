@@ -1,0 +1,73 @@
+{
+  "claim_id": "b80493bf285f8fc3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You can decide to go aggressive directly from here, sell from there aggressively, but that is not what I would do. Yeah, that is not what I would do. So, I will drop it as a gold bias, gold sell bias. So, it will not be we getting a change of character from there before we going on the sell, just strictly because it's a is a daily time frame key level. That's just the reason.",
+  "context": "You can decide to go aggressive directly from here, sell from there aggressively, but that is not what I would do. Yeah, that is not what I would do. So, it will not be we getting a change of character from there before we going on the sell, just strictly because it's a is a daily time frame key level. That's just the reason.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, I will drop it as a gold bias, gold sell bias.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30059,
+    30212
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, it will not be we getting a change of character from there before we going on the sell, just strictly because it's a is a daily time frame key level.",
+  "context_fill_quotes": {
+    "timeframe": "So, it will not be we getting a change of character from there before we going on the sell, just strictly because it's a is a daily time frame key level."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So, it will not be we getting a change of character from there before we going on the sell, just strictly because it's a is a daily time frame key level."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "5d3977b820d77941",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Exiting on normal pullbacks. This is the hardest part psychologically. When you're up $1,500 on a position and it pulls back $600 in a week, every instinct screams \"take the money!\" But if the trailing stop hasn't been hit and the weekly trend is intact, the pullback is noise. Exiting on emotional pullbacks is how position traders miss 80% of the move. Holding through clear trend breaks.",
+  "context": "Exiting on normal pullbacks. This is the hardest part psychologically. Exiting on emotional pullbacks is how position traders miss 80% of the move. Holding through clear trend breaks.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "When you're up $1,500 on a position and it pulls back $600 in a week, every instinct screams \"take the money!\" But if the trailing stop hasn't been hit and the weekly trend is intact, the pullback is noise.",
+  "stop_rule": "When you're up $1,500 on a position and it pulls back $600 in a week, every instinct screams \"take the money!\" But if the trailing stop hasn't been hit and the weekly trend is intact, the pullback is noise.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Exiting on emotional pullbacks is how position traders miss 80% of the move.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "When you're up $1,500 on a position and it pulls back $600 in a week, every instinct screams \"take the money!\" But if the trailing stop hasn't been hit and the weekly trend is intact, the pullback is noise."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

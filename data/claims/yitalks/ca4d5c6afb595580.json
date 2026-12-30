@@ -1,0 +1,82 @@
+{
+  "claim_id": "ca4d5c6afb595580",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2605fb5668d53497",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy",
+  "published_at": "2026-10-15T00:00:00Z",
+  "title": "VWAP Trading Strategy: Formula and Session Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "market impact slippage versus arrival price whether the benchmark uses the same market data as the order system. For a buy order: execution shortfall versus VWAP = average execution price - benchmark VWAP For a sell order, the sign convention may be reversed. A benchmark comparison does not identify an ideal speculative entry.",
+  "context": "slippage versus arrival price whether the benchmark uses the same market data as the order system. execution shortfall versus VWAP = average execution price - benchmark VWAP For a sell order, the sign convention may be reversed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "whether the benchmark uses the same market data as the order system.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13720,
+    13788
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "whether the benchmark uses the same market data as the order system.",
+  "context_fill_quotes": {
+    "entry_condition": "whether the benchmark uses the same market data as the order system."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "whether the benchmark uses the same market data as the order system."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "execution shortfall versus VWAP = average execution price - benchmark VWAP"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

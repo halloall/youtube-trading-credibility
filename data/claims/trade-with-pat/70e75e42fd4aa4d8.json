@@ -1,0 +1,89 @@
+{
+  "claim_id": "70e75e42fd4aa4d8",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "x4MVf0_EkF0",
+  "source_url": "https://www.youtube.com/watch?v=x4MVf0_EkF0",
+  "published_at": "2026-12-29T17:54:15Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "You know what I mean? Why am I not buying? We've got the full pullback. I'm I'm worried that if I lose the level that I would be in trouble, right? So, if I'm selling here, right, we take a look.",
+  "context": "You know what I mean? Why am I not buying? I'm I'm worried that if I lose the level that I would be in trouble, right? So, if I'm selling here, right, we take a look.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, if I'm selling here, right, we take a look.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2924,
+    2971
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, if I'm selling here, right, we take a look.",
+  "context_fill_quotes": {
+    "entry_condition": "So, if I'm selling here, right, we take a look."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, if I'm selling here, right, we take a look."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I'm I'm worried that if I lose the level that I would be in trouble, right?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

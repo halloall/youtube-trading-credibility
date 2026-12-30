@@ -1,0 +1,97 @@
+{
+  "claim_id": "d8460d43117c78b3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0149f883f3abf61b",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-crypto",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "How to Day Trade Crypto: A Practical Guide to Strategies, Execution, and Risk Management | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot. The funding rate turns positive, requiring long positions to pay short positions. If the annualized funding rate climbs above 30% to 50%, holding long positions becomes expensive.",
+  "context": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms). When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot. If the annualized funding rate climbs above 30% to 50%, holding long positions becomes expensive. During these crowded regimes, a minor downward move can trigger automatic liquidations.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot. If the annualized funding rate climbs above 30% to 50%, holding long positions becomes expensive.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1071,
+    1223
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms).",
+  "context_fill_quotes": {
+    "entry_condition": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms).",
+    "timeframe": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms)."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot."
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If the annualized funding rate climbs above 30% to 50%, holding long positions becomes expensive."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

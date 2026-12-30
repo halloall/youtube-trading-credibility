@@ -1,0 +1,80 @@
+{
+  "claim_id": "d5ad59c50d3b20ae",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Definitely, you won't see me buying because price selling from a key level. Since it's selling from a key level, I want to see the MSS, then I'll start looking for sell. But if you watch closely, the direction was still not clear even after taking out this low, that has every trader who bought from this point now, from this other block right here, we all stopped out on Monday.",
+  "context": "Price already got there and it was selling from there. Definitely, you won't see me buying because price selling from a key level. But if you watch closely, the direction was still not clear even after taking out this low, that has every trader who bought from this point now, from this other block right here, we all stopped out on Monday. It was like the first clear setup on Monday, but it was a bad one.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Definitely, you won't see me buying because price selling from a key level.",
+  "exit_rule": "Since it's selling from a key level, I want to see the MSS, then I'll start looking for sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10381,
+    10456
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Definitely, you won't see me buying because price selling from a key level.",
+  "context_fill_quotes": {
+    "entry_condition": "Definitely, you won't see me buying because price selling from a key level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Definitely, you won't see me buying because price selling from a key level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Definitely, you won't see me buying because price selling from a key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

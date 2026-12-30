@@ -1,0 +1,66 @@
+{
+  "claim_id": "d1b1ab213ab67885",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "vN6pQIt4HG0",
+  "source_url": "https://www.youtube.com/watch?v=vN6pQIt4HG0",
+  "published_at": "2026-12-12T04:19:12Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月11日 星期五",
+  "language": "en",
+  "quoted_text": "The short trade I just took was also a 2022 model, but it failed. >> Finally, it moved up. Ah, stop loss. It should have been placed at this level . But seeing the price consolidating so heavily here, I didn't want to hold it for too long.",
+  "context": "The short trade I just took was also a 2022 model, but it failed. >> Finally, it moved up. It should have been placed at this level . But seeing the price consolidating so heavily here, I didn't want to hold it for too long.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Ah, stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

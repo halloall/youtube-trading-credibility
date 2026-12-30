@@ -1,0 +1,84 @@
+{
+  "claim_id": "81c980b16f24092f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e6d6d6878841c9d1",
+  "source_url": "https://chartmini.com/blog/golden-cross-death-cross",
+  "published_at": "2026-04-03T00:00:00Z",
+  "title": "Golden Cross and Death Cross: Do These Moving Average Signals Actually Work? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly. 2011: Death Cross in August, followed by a Golden Cross in October. The Death Cross sold near the bottom. Both the 50 SMA and 200 SMA are lagging indicators — they're calculated from PAST prices. By the time the 50 SMA crosses above the 200 SMA, price has already risen significantly from its low.",
+  "context": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly. 2011: Death Cross in August, followed by a Golden Cross in October. Both the 50 SMA and 200 SMA are lagging indicators — they're calculated from PAST prices. By the time the 50 SMA crosses above the 200 SMA, price has already risen significantly from its low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "golden_cross",
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4038,
+    4125
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly.",
+  "context_fill_quotes": {
+    "entry_condition": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "Traders who sold the Death Cross and bought the Golden Cross were whipsawed repeatedly."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

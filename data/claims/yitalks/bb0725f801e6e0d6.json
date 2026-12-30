@@ -1,0 +1,85 @@
+{
+  "claim_id": "bb0725f801e6e0d6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "But this is a breakaway gap fueled by a massive earnings beat. The stock continues up 15% from the gap open. Your short trade is devastating. Mitigation: Always check the CATALYST before fading a gap. If there is a legitimate fundamental reason for the gap (earnings, M&A, FDA approval), do NOT fade it. Only fade gaps that lack fundamental support. 🎯 Study gap patterns on historical data:",
+  "context": "The stock continues up 15% from the gap open. Your short trade is devastating. If there is a legitimate fundamental reason for the gap (earnings, M&A, FDA approval), do NOT fade it. Only fade gaps that lack fundamental support.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Your short trade is devastating.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The stock continues up 15% from the gap open. Your short trade is devastating.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8248,
+    8280
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Your short trade is devastating.",
+  "context_fill_quotes": {
+    "entry_condition": "Your short trade is devastating."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Your short trade is devastating."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Only fade gaps that lack fundamental support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "4176dc6fee52456c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The weekly RSI is at 60 (strong but not overbought). Price is well above the 40-week MA. On the daily, price pulls back from $55 to $49 over 10 days. Volume dries up on the pullback. $49 is near the 50-day MA and the 38.2% Fibonacci retracement of the $35-$55 move. A bullish engulfing candle forms at $49 on slightly higher volume. I buy at $50 (above the engulfing candle high).",
+  "context": "Price is well above the 40-week MA. On the daily, price pulls back from $55 to $49 over 10 days. $49 is near the 50-day MA and the 38.2% Fibonacci retracement of the $35-$55 move. A bullish engulfing candle forms at $49 on slightly higher volume.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback",
+    "volume",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "38.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6731,
+    6791
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On the daily, price pulls back from $55 to $49 over 10 days.",
+  "context_fill_quotes": {
+    "timeframe": "On the daily, price pulls back from $55 to $49 over 10 days."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On the daily, price pulls back from $55 to $49 over 10 days."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

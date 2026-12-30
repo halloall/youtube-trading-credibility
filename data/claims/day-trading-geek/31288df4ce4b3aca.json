@@ -1,0 +1,73 @@
+{
+  "claim_id": "31288df4ce4b3aca",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Watch the same thing on BTC. Set your limit for the BTC. on the target the next key level. Remember there's another key level um somewhere around here that we have to also pay attention to. Maybe once price get there we set our break even or we take our profit if if we want to um it comes back and reverse from there.",
+  "context": "Watch the same thing on BTC. Set your limit for the BTC. Remember there's another key level um somewhere around here that we have to also pay attention to. Maybe once price get there we set our break even or we take our profit if if we want to um it comes back and reverse from there.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "on the target the next key level.",
+  "stop_rule": null,
+  "target_rule": "on the target the next key level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18889,
+    18916
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Set your limit for the BTC.",
+  "context_fill_quotes": {
+    "asset": "Set your limit for the BTC."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Set your limit for the BTC."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

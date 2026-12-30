@@ -1,0 +1,80 @@
+{
+  "claim_id": "0c6684226520f8fd",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And that's what it is. Right? Now, on getting there, price is still around that sell zone. So overall, I wasn't seeing much of a buy, right? But noticed something.",
+  "context": "And that's what it is. Right? So overall, I wasn't seeing much of a buy, right? But noticed something.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And that's what it is.",
+  "exit_rule": "Now, on getting there, price is still around that sell zone.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11303,
+    11325
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And that's what it is.",
+  "context_fill_quotes": {
+    "entry_condition": "And that's what it is."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And that's what it is."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, on getting there, price is still around that sell zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

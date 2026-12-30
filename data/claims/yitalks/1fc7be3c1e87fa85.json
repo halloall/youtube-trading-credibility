@@ -1,0 +1,87 @@
+{
+  "claim_id": "1fc7be3c1e87fa85",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1c6b8b8664e48666",
+  "source_url": "https://chartmini.com/blog/what-to-invest-in-right-now",
+  "published_at": "2026-03-07T00:00:00Z",
+  "title": "What to Invest in Right Now: A Framework for Smarter Decisions (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "They trend beautifully during macro events (Fed meetings, CPI releases) and offer excellent risk-reward setups for day traders. Reading a list of \"assets to trade\" is useless if you don't know how to trade them. Buying Gold because \"it looks like it's going up\" is not a strategy—it's a coin flip. You need to: Learn to read a chart (identify trends, support, resistance, momentum).",
+  "context": "They trend beautifully during macro events (Fed meetings, CPI releases) and offer excellent risk-reward setups for day traders. Reading a list of \"assets to trade\" is useless if you don't know how to trade them. You need to: Learn to read a chart (identify trends, support, resistance, momentum).",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Reading a list of \"assets to trade\" is useless if you don't know how to trade them.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "They trend beautifully during macro events (Fed meetings, CPI releases) and offer excellent risk-reward setups for day traders.",
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5866,
+    5949
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Reading a list of \"assets to trade\" is useless if you don't know how to trade them.",
+  "context_fill_quotes": {
+    "entry_condition": "Reading a list of \"assets to trade\" is useless if you don't know how to trade them."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Reading a list of \"assets to trade\" is useless if you don't know how to trade them."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Learn to read a chart (identify trends, support, resistance, momentum)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

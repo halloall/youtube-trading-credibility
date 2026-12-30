@@ -1,0 +1,82 @@
+{
+  "claim_id": "9cb3687361a47db3",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "oBmd0IU8LBQ",
+  "source_url": "https://www.youtube.com/watch?v=oBmd0IU8LBQ",
+  "published_at": "2026-11-21T11:54:14Z",
+  "title": "Are Stocks Oversold Enough to Buy the Dip? (BTFD Bot Signals)",
+  "language": "en",
+  "quoted_text": "They seem to have a higher score, although the technical analysis isn't very high for this one. Let's have a quick look at this one. So, I've done a lot more testing lately and it's kind of inconclusive whether we should be buying stuff that's in a bubble or not. It doesn't seem to make a huge amount of difference. This is definitely at long-term support, so we could very well bounce from here.",
+  "context": "They seem to have a higher score, although the technical analysis isn't very high for this one. Let's have a quick look at this one. It doesn't seem to make a huge amount of difference. This is definitely at long-term support, so we could very well bounce from here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Let's have a quick look at this one.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4928,
+    4964
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Let's have a quick look at this one.",
+  "context_fill_quotes": {
+    "entry_condition": "Let's have a quick look at this one."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Let's have a quick look at this one."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This is definitely at long-term support, so we could very well bounce from here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

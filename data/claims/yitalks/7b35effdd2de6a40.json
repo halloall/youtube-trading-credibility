@@ -1,0 +1,97 @@
+{
+  "claim_id": "7b35effdd2de6a40",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5490dc95135ed716",
+  "source_url": "https://chartmini.com/blog/wedge-pattern-trading-guide",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "context": "Check volume contraction: Ensure volume steadily declined as price progressed into the narrower half of the pattern. Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying and executing wedge patterns using ChartMini:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+  "exit_rule": null,
+  "stop_rule": "Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme.",
+  "target_rule": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "risk_rule": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4160,
+    4491
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+  "context_fill_quotes": {
+    "entry_condition": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+    "target": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

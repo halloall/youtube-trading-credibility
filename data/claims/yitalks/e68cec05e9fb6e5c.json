@@ -1,0 +1,83 @@
+{
+  "claim_id": "e68cec05e9fb6e5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "192d088a1e143a7c",
+  "source_url": "https://chartmini.com/blog/is-swing-trading-still-effective-in-2026-complete-analysis",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Is Swing Trading Still Effective in 2026? (Expectancy Audit) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Any article promising that swing traders win 60% of their trades or compound at 8% per month is blending incompatible strategies into a fictional average. Many retail swing strategies look profitable on a static daily chart only because the trader assumes exact stop-loss fills at the line and ignores overnight gaps or margin interest.",
+  "context": "Because these approaches differ in holding duration, volatility profile, overnight gap frequency, and reward-to-risk payoff, claiming a single industry benchmark for swing trading is meaningless. Any article promising that swing traders win 60% of their trades or compound at 8% per month is blending incompatible strategies into a fictional average. The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models. Notice how two realistic overnight gap-through events (-1.95R instead of -1.00R) combined with multi-day financing cut the strategy's net expectancy nearly in half, dropping it from +0.44R to +0.239R per trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Many retail swing strategies look profitable on a static daily chart only because the trader assumes exact stop-loss fills at the line and ignores overnight gaps or margin interest.",
+  "target_rule": "The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Any article promising that swing traders win 60% of their trades or compound at 8% per month is blending incompatible strategies into a fictional average. Many retail swing strategies look profitable on a static daily chart only because the trader assumes exact stop-loss fills at the line and ignores overnight gaps or margin interest.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%",
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2076,
+    2237
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models.",
+  "context_fill_quotes": {
+    "target": "The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "The table below tracks a 20-trade sample ($500 planned 1R risk per trade, 45% win rate, 2.2R gross target) across three progressively realistic execution models."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "07596e7fa59b3240",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "GMM2hhBWHHY",
+  "source_url": "https://www.youtube.com/watch?v=GMM2hhBWHHY",
+  "published_at": "2026-12-28T16:28:57Z",
+  "title": "3 Best Forex Robots for 2027 that ACTUALLY Work",
+  "language": "en",
+  "quoted_text": "And by looking at some of the pictures here, we can see that the strategy is based on Bollinger Bands. The Bollinger Bands is a very simple indicator. [music] When price comes to the top of the Bollinger Bands, the software looks to sell. When price comes to the bottom of the Bollinger Bands, the robot looks to buy.",
+  "context": "And by looking at some of the pictures here, we can see that the strategy is based on Bollinger Bands. The Bollinger Bands is a very simple indicator. When price comes to the bottom of the Bollinger Bands, the robot looks to buy. And when the market is in a [music] trading range like this, it's very easy for the Bollinger Bands to give winning trading positions multiple times without much issue.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When price comes to the bottom of the Bollinger Bands, the robot looks to buy.",
+  "exit_rule": "[music] When price comes to the top of the Bollinger Bands, the software looks to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2506,
+    2584
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "When price comes to the bottom of the Bollinger Bands, the robot looks to buy.",
+  "context_fill_quotes": {
+    "entry_condition": "When price comes to the bottom of the Bollinger Bands, the robot looks to buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "When price comes to the bottom of the Bollinger Bands, the robot looks to buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When price comes to the bottom of the Bollinger Bands, the robot looks to buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "f499ca9e382a1ac1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f17fd78f15f14715",
+  "source_url": "https://chartmini.com/blog/how-to-read-candlestick-charts-complete-guide-for-traders-2026",
+  "published_at": "2026-10-24T00:00:00Z",
+  "title": "How to Read Candlestick Charts: A Complete Reading Workflow | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "1 tick beyond the candle's extreme wick)? If price touches this level, is the trade idea instantly dead? Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit? Open a historical candlestick chart in the ChartMini Replay Simulator and complete this 20-candle practice workout without hindsight bias:",
+  "context": "1 tick beyond the candle's extreme wick)? If price touches this level, is the trade idea instantly dead? Open a historical candlestick chart in the ChartMini Replay Simulator and complete this 20-candle practice workout without hindsight bias: Hide Future Price Action: Open the ChartMini Replay tool on an unfamiliar date in S&P 500, Nasdaq, or Bitcoin.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit?",
+  "exit_rule": null,
+  "stop_rule": "Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit?",
+  "target_rule": null,
+  "risk_rule": "Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit?",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If price touches this level, is the trade idea instantly dead? Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit?",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17135,
+    17245
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Hide Future Price Action: Open the ChartMini Replay tool on an unfamiliar date in S&P 500, Nasdaq, or Bitcoin.",
+  "context_fill_quotes": {
+    "asset": "Hide Future Price Action: Open the ChartMini Replay tool on an unfamiliar date in S&P 500, Nasdaq, or Bitcoin."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Hide Future Price Action: Open the ChartMini Replay tool on an unfamiliar date in S&P 500, Nasdaq, or Bitcoin."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "Execution Risk Arithmetic: Does the distance between entry and invalidation produce a position size within your strict 1% account risk limit?"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

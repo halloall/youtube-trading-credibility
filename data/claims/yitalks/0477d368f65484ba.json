@@ -1,0 +1,84 @@
+{
+  "claim_id": "0477d368f65484ba",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3febea1ac9bb2290",
+  "source_url": "https://chartmini.com/blog/momentum-trading-guide-2026",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Momentum Trading Guide 2026: Setups, Risk Filters, and Replay Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Volume drops below average after the breakout candle. The stop at $98 is triggered. Lesson: a breakout close and high volume are not enough without follow-through. A gap hold setup looks for price to gap after a catalyst, hold above the prior close or gap support, and then continue after the early volatility settles. Identify the catalyst before the market opens.",
+  "context": "Volume drops below average after the breakout candle. The stop at $98 is triggered. A gap hold setup looks for price to gap after a catalyst, hold above the prior close or gap support, and then continue after the early volatility settles. Identify the catalyst before the market opens.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop at $98 is triggered.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap",
+    "volume",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5954,
+    5983
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop at $98 is triggered.",
+  "context_fill_quotes": {
+    "stop": "The stop at $98 is triggered."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop at $98 is triggered."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop at $98 is triggered."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

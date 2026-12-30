@@ -1,0 +1,68 @@
+{
+  "claim_id": "7f6243f39fabd793",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "81390cac4d9e5633",
+  "source_url": "https://chartmini.com/blog/e-mini-sp-500-futures-trading-a-complete-guide-for-day-traders-2026",
+  "published_at": "2026-08-07T00:00:00Z",
+  "title": "E-mini S&P 500 Futures (ES): Contract Specs, Risk, and Day-Trading Workflow | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "commissions and exchange fees bid-ask spread adverse slippage gap or fast-market allowance when relevant any difference between stop trigger and actual execution. This is why \"my broker only requires a small day margin\" is not a position-sizing method. Margin answers how much collateral the broker requires",
+  "context": "bid-ask spread adverse slippage any difference between stop trigger and actual execution. This is why \"my broker only requires a small day margin\" is not a position-sizing method.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

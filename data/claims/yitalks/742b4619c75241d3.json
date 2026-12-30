@@ -1,0 +1,68 @@
+{
+  "claim_id": "742b4619c75241d3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Is EMA better than SMA? EMA is not universally better than SMA it is simply more responsive. EMA applies exponential weighting to recent prices, making it faster at tracking momentum and turning earlier during trend shifts. SMA weights all candles equally, resulting in a smoother, more stable baseline that generates fewer whipsaws during choppy consolidation. Why does the EMA lag behind price?",
+  "context": "EMA is not universally better than SMA it is simply more responsive. SMA weights all candles equally, resulting in a smoother, more stable baseline that generates fewer whipsaws during choppy consolidation. Why does the EMA lag behind price?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

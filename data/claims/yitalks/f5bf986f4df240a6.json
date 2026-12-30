@@ -1,0 +1,84 @@
+{
+  "claim_id": "f5bf986f4df240a6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f84565b85fa0f56",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-trend-following-and-divergence-trading-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Divergence: Types and False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level. Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "context": "Sideways markets create noise: In tight ranges, MACD will whip up and down, creating endless \"divergence\" signals that mean nothing. No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level. Overfitting historical examples: Looking back, traders only notice the divergences that worked perfectly and ignore the dozens that failed. Before considering a divergence signal valid, check these conditions:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "exit_rule": null,
+  "stop_rule": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "target_rule": null,
+  "risk_rule": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "filters": [
+    "divergence",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3685,
+    3851
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level.",
+  "context_fill_quotes": {
+    "timeframe": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

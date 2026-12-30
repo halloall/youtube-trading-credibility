@@ -1,0 +1,79 @@
+{
+  "claim_id": "207fe35e224b59fb",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So the only PI that is clear has to be around here. So what I'm expecting is for price to retrace back up and then we sell from here. This is going to be our draw liquidity and I want to sell from here. This on the 5 minute time frame. Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+  "context": "So the only PI that is clear has to be around here. So what I'm expecting is for price to retrace back up and then we sell from here. This on the 5 minute time frame. Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This is going to be our draw liquidity and I want to sell from here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8345,
+    8493
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+  "context_fill_quotes": {
+    "asset": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+    "timeframe": "This on the 5 minute time frame."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This on the 5 minute time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

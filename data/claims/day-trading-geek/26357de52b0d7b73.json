@@ -1,0 +1,74 @@
+{
+  "claim_id": "26357de52b0d7b73",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That's what I saw that made the price notice it. If you use the 15 minutes time frame order block around here, which is that last blue candle, that's mitigated already. So very likely that's the reason the price used this other one at the top then the sell continued. So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells.",
+  "context": "That's what I saw that made the price notice it. If you use the 15 minutes time frame order block around here, which is that last blue candle, that's mitigated already. So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells. I was not looking for different entries, but you know you can't um be desperate, you have to be patient.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So very likely that's the reason the price used this other one at the top then the sell continued.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23104,
+    23223
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells.",
+  "context_fill_quotes": {
+    "asset": "So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

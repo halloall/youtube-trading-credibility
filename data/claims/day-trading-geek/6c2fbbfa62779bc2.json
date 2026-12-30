@@ -1,0 +1,71 @@
+{
+  "claim_id": "6c2fbbfa62779bc2",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now, I'm on the two-hour time frame. You know two-hour time frame is not where I get my entry. I have to be on my entry time frame. And if you pay attention closely, I'm going to notice that on the 15 minutes time frame, there was no clear direction. As of Monday, it just market opened around here, then price shoot up, started dropping.",
+  "context": "Now, I'm on the two-hour time frame. You know two-hour time frame is not where I get my entry. And if you pay attention closely, I'm going to notice that on the 15 minutes time frame, there was no clear direction. As of Monday, it just market opened around here, then price shoot up, started dropping.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I have to be on my entry time frame.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4153,
+    4271
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if you pay attention closely, I'm going to notice that on the 15 minutes time frame, there was no clear direction.",
+  "context_fill_quotes": {
+    "timeframe": "And if you pay attention closely, I'm going to notice that on the 15 minutes time frame, there was no clear direction."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "And if you pay attention closely, I'm going to notice that on the 15 minutes time frame, there was no clear direction."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

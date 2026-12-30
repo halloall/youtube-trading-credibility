@@ -1,0 +1,86 @@
+{
+  "claim_id": "f3dd9f146eb10e06",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "72415d9ac00282db",
+  "source_url": "https://chartmini.com/blog/forex-spread-explained-transaction-costs",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Forex spread explained: the hidden fee you're always paying | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you have an open position when a major release hits, the spread widening doesn't affect you (you're already in). But entering a trade in the 2-3 minutes before a major release can mean paying 5+ pips in spread instead of 0.5 pips, which is a meaningful cost difference.",
+  "context": "NFP (Non-Farm Payrolls), CPI, and central bank rate decisions regularly cause EUR/USD spreads to widen to 3-10 pips for a brief window as liquidity providers pull their tight quotes and recalibrate after the announcement. If you have an open position when a major release hits, the spread widening doesn't affect you (you're already in). For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release. Wait for the volatility to settle and spreads to normalize before entering.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4067,
+    4254
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release.",
+  "context_fill_quotes": {
+    "entry_condition": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release.",
+    "timeframe": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For beginners, the practical rule is simple: check the economic calendar before each session and don't enter new trades in the 5 minutes before or immediately after a high-impact release."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "e3c1e554dcd02a25",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "af33c14d3a470aac",
+  "source_url": "https://chartmini.com/blog/5-technical-indicators-every-new-trader-should-learn-first-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "5 Best Technical Indicators for Beginners in 2026: Learning Order, Examples, and Practice Tips | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "All three are momentum oscillators based on similar formulas they will rise and fall at the same times. Conflicting Signals: One indicator might show \"buy\" while another shows \"overbought.\" This contradiction causes hesitation and execution failures. Ignoring Price Action: Indicators are derivative mathematical formulas based on historical price.",
+  "context": "All three are momentum oscillators based on similar formulas they will rise and fall at the same times. Ignoring Price Action: Indicators are derivative mathematical formulas based on historical price. If your chart is covered in indicator lines, you cannot see the most critical signal of all: the raw price itself.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "they will rise and fall at the same times.",
+  "exit_rule": "If your chart is covered in indicator lines, you cannot see the most critical signal of all: the raw price itself.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1495,
+    1899
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "they will rise and fall at the same times.",
+  "context_fill_quotes": {
+    "entry_condition": "they will rise and fall at the same times.",
+    "exit": "If your chart is covered in indicator lines, you cannot see the most critical signal of all: the raw price itself."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "they will rise and fall at the same times."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "If your chart is covered in indicator lines, you cannot see the most critical signal of all: the raw price itself."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Ignoring Price Action: Indicators are derivative mathematical formulas based on historical price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "If your chart is covered in indicator lines, you cannot see the most critical signal of all: the raw price itself."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "73f5ad62d36ec655",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c9fb515875436ef9",
+  "source_url": "https://chartmini.com/blog/trading-psychology-master-emotions",
+  "published_at": "2026-08-18T00:00:00Z",
+  "title": "Trading Psychology: Fear, Greed, Biases & Discipline | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the rule defines observable conditions, it becomes easier to evaluate whether the setup is present without continuously adding confirmation. This is where psychology hands off to the Execution Gap guide, which owns rule clarity, compliance measurement, if-then controls, and execution-friction design. There is no universal percentage that makes a position psychologically safe.",
+  "context": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation. If the rule defines observable conditions, it becomes easier to evaluate whether the setup is present without continuously adding confirmation. There is no universal percentage that makes a position psychologically safe. A fixed \"1%\" or \"2%\" rule cannot account for instrument volatility, stop distance, account structure, leverage, portfolio concentration, or the trader's tested risk process.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7580,
+    7685
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation.",
+  "context_fill_quotes": {
+    "entry_condition": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If an entry rule says \"buy when the setup looks strong,\" live uncertainty invites endless interpretation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "a298718c41be7626",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "E2P99pU3IvE",
+  "source_url": "https://www.youtube.com/watch?v=E2P99pU3IvE",
+  "published_at": "2026-12-05T23:00:28Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月4日 星期五",
+  "language": "en",
+  "quoted_text": "Take another risk. But the situation is not great. The target is still the 5-minute open. I think the price should still come down to take this low , but if we don't trade now, there won't be any opportunities left after the session. Also, for this entry, I saw the FVG being broken.",
+  "context": "Take another risk. But the situation is not great. I think the price should still come down to take this low , but if we don't trade now, there won't be any opportunities left after the session. Also, for this entry, I saw the FVG being broken.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The target is still the 5-minute open.",
+  "stop_rule": null,
+  "target_rule": "The target is still the 5-minute open.",
+  "risk_rule": "Take another risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The target is still the 5-minute open."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "78d9a735d53a4a17",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "l_py85d4Pz0",
+  "source_url": "https://www.youtube.com/watch?v=l_py85d4Pz0",
+  "published_at": "2026-11-09T08:18:40Z",
+  "title": "Do BTFD Bot Signals Work   1 Month Review",
+  "language": "en",
+  "quoted_text": "I am focusing on the best entry signals now from all my back testing and real money tests. So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one. I will buy selected 52-week lows and 50-day lows. These were the first two strategies I tried.",
+  "context": "I am focusing on the best entry signals now from all my back testing and real money tests. So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one. These were the first two strategies I tried. They can have mixed results, but they really do work well with the highest quality dividend kings.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6675,
+    6852
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one.",
+  "context_fill_quotes": {
+    "entry_condition": "So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I am focusing on the best entry signals now from all my back testing and real money tests."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

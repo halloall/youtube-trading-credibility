@@ -1,0 +1,90 @@
+{
+  "claim_id": "1cc8015597a9e7be",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "However, what usually happens when you trade like this is that instead of bouncing, price will sweep below the support level, triggering your stop loss first, only to then reverse and move in the exact direction you originally wanted.",
+  "context": "Now, common trading knowledge would teach us that because price has rejected this level multiple times before, there's a good chance price will reject it again. So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher. And I'm sure every trader on Earth has experienced this at some point during their trading career. Now, this exact concept is what we call manipulation, which is when price gets manipulated into hitting people's stop losses, only to then recover shortly after.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher.",
+  "exit_rule": null,
+  "stop_rule": "However, what usually happens when you trade like this is that instead of bouncing, price will sweep below the support level, triggering your stop loss first, only to then reverse and move in the exact direction you originally wanted.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    971,
+    1152
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher.",
+  "context_fill_quotes": {
+    "entry_condition": "So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, when price reaches the support level, the typical strategy is to take a buy position at that support level with a stop loss slightly below it and expect price to reverse higher."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "However, what usually happens when you trade like this is that instead of bouncing, price will sweep below the support level, triggering your stop loss first, only to then reverse and move in the exact direction you originally wanted."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

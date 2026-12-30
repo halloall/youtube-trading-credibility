@@ -1,0 +1,85 @@
+{
+  "claim_id": "c6c1e0cd0a33beb2",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "Entry at this OB, stop loss at this level, take profit here. That’s the idea. Let’s see how many points the stop loss is. Let's see. 44 points.",
+  "context": "Entry at this OB, stop loss at this level, take profit here. That’s the idea. Let's see. 44 points.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Entry at this OB, stop loss at this level, take profit here.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8561,
+    8621
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Entry at this OB, stop loss at this level, take profit here.",
+  "context_fill_quotes": {
+    "stop": "Entry at this OB, stop loss at this level, take profit here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entry at this OB, stop loss at this level, take profit here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry at this OB, stop loss at this level, take profit here."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

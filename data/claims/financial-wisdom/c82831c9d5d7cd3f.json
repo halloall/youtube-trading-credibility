@@ -1,0 +1,82 @@
+{
+  "claim_id": "c82831c9d5d7cd3f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "And there's zero cushion. If a one or five minute support breaks, he exits without waiting for a daily close. His default in a downtrend is to sit out or to short bounces and build a profit cushion before the next uptrend. Now let's get to position sizing and risk management. Martin controls the risk per trade, not the position size.",
+  "context": "And there's zero cushion. If a one or five minute support breaks, he exits without waiting for a daily close. Now let's get to position sizing and risk management. Martin controls the risk per trade, not the position size.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "His default in a downtrend is to sit out or to short bounces and build a profit cushion before the next uptrend.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Now let's get to position sizing and risk management. Martin controls the risk per trade, not the position size.",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20338,
+    20421
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If a one or five minute support breaks, he exits without waiting for a daily close.",
+  "context_fill_quotes": {
+    "timeframe": "If a one or five minute support breaks, he exits without waiting for a daily close."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "If a one or five minute support breaks, he exits without waiting for a daily close."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "His default in a downtrend is to sit out or to short bounces and build a profit cushion before the next uptrend."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

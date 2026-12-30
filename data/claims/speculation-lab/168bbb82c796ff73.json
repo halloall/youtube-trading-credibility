@@ -1,0 +1,94 @@
+{
+  "claim_id": "168bbb82c796ff73",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "a7736dbcf3582734",
+  "source_url": "https://haowenji.com/articles/x-2114233984863686656",
+  "published_at": "2026-10-25T06:05:58Z",
+  "title": "这个MACD三背离策略太强了，西班牙交易员 David 用它连拿五届交易冠军，90天收益率 2200% 破了交易赛纪录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "就在这条线下面一点 价格起来以后 他把止损挪到了进场价上面一两点 没过几分钟止盈成交 每手赚七十一点 两手赚了两千八百四十美元 他说价格可能还会再涨",
+  "context": "价格起来以后 他把止损挪到了进场价上面一两点 每手赚七十一点 两手赚了两千八百四十美元",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "他把止损挪到了进场价上面一两点",
+  "exit_rule": "没过几分钟止盈成交",
+  "stop_rule": "他把止损挪到了进场价上面一两点",
+  "target_rule": "没过几分钟止盈成交",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2783,
+    2798
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "他把止损挪到了进场价上面一两点",
+  "context_fill_quotes": {
+    "entry_condition": "他把止损挪到了进场价上面一两点",
+    "stop": "他把止损挪到了进场价上面一两点"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "他把止损挪到了进场价上面一两点"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "他把止损挪到了进场价上面一两点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "他把止损挪到了进场价上面一两点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "points",
+      "text": "他把止损挪到了进场价上面一两点"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

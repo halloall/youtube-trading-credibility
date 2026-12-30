@@ -1,0 +1,89 @@
+{
+  "claim_id": "2311e5ca7c2a8489",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MdYTJ0LzdDg",
+  "source_url": "https://www.youtube.com/watch?v=MdYTJ0LzdDg",
+  "published_at": "2026-12-17T16:31:14Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD THUNDER Thursday!)",
+  "language": "en",
+  "quoted_text": "That's when the volume's coming in. I don't have a buy zone right now. I'm just looking to I'm just look I'm hoping price can just come up here and then I'm going to get my sell off of this level here. You know, we got that FVG right up there. All right.",
+  "context": "That's when the volume's coming in. I don't have a buy zone right now. You know, we got that FVG right up there. All right.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I don't have a buy zone right now.",
+  "exit_rule": "I'm just looking to I'm just look I'm hoping price can just come up here and then I'm going to get my sell off of this level here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    32223,
+    32257
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I don't have a buy zone right now.",
+  "context_fill_quotes": {
+    "entry_condition": "I don't have a buy zone right now."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I don't have a buy zone right now."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That's when the volume's coming in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

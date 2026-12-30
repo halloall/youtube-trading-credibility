@@ -1,0 +1,80 @@
+{
+  "claim_id": "6de617af49b07e40",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pre-trade rules recorded before advancing the replay: Range resistance is marked at 1.1000 before the breakout occurs. Valid setup requires a completed 5-minute close above 1.1000, followed by a retest candle that holds and closes above 1.1000.",
+  "context": "The following EUR/USD decision table demonstrates how a rule-based scalper evaluates a breakout-and-retest setup bar by bar, including when a late open forces a mandatory skip. Pre-trade rules recorded before advancing the replay: Valid setup requires a completed 5-minute close above 1.1000, followed by a retest candle that holds and closes above 1.1000. Entry is modeled at the next candle's open, never hindsight-filled at the prior bar's low.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5977,
+    6153
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The following EUR/USD decision table demonstrates how a rule-based scalper evaluates a breakout-and-retest setup bar by bar, including when a late open forces a mandatory skip.",
+  "context_fill_quotes": {
+    "asset": "The following EUR/USD decision table demonstrates how a rule-based scalper evaluates a breakout-and-retest setup bar by bar, including when a late open forces a mandatory skip."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The following EUR/USD decision table demonstrates how a rule-based scalper evaluates a breakout-and-retest setup bar by bar, including when a late open forces a mandatory skip."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "1adaf25fe1620b7d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f1b0b642f9e482fc",
+  "source_url": "https://chartmini.com/blog/wyckoff-method-guide",
+  "published_at": "2026-08-19T00:00:00Z",
+  "title": "The Wyckoff method: reading institutional footprints on a price chart | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the volume story doesn't make sense, the pattern probably isn't what it looks like. For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low. The risk-reward tends to be good because the stop is tight and the target is the range high or higher.",
+  "context": "During accumulation, volume should decline progressively through Phase B (demand absorbing supply), then expand on the SOS breakout. If the volume story doesn't make sense, the pattern probably isn't what it looks like. The risk-reward tends to be good because the stop is tight and the target is the range high or higher. For an upthrust short, I enter on the rejection candle with a stop above the upthrust high, targeting the range low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "exit_rule": null,
+  "stop_rule": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "target_rule": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher.",
+  "risk_rule": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5418,
+    5520
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher.",
+  "context_fill_quotes": {
+    "target": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The risk-reward tends to be good because the stop is tight and the target is the range high or higher."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

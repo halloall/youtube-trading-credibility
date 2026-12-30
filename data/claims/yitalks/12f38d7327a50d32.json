@@ -1,0 +1,80 @@
+{
+  "claim_id": "12f38d7327a50d32",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "01dbfcf281c24a84",
+  "source_url": "https://chartmini.com/blog/what-is-a-call-option-simple",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "What Is a Call Option? Simple Explanation & Example | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk. Exercise, selling to close, and expiration are different ways a call position can end. If you buy a call, you are paying for the right to buy something later at a price set by the contract.",
+  "context": "A call can be in the money without the buyer being profitable overall. Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk. If you buy a call, you are paying for the right to buy something later at a price set by the contract. For a standard U.S.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk.",
+  "exit_rule": "Exercise, selling to close, and expiration are different ways a call position can end.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    989,
+    1134
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk.",
+  "context_fill_quotes": {
+    "entry_condition": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buying a plain call generally limits the position loss to the premium paid plus costs, but selling an uncovered call can create much larger risk."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you buy a call, you are paying for the right to buy something later at a price set by the contract."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

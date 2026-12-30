@@ -1,0 +1,73 @@
+{
+  "claim_id": "fa0339bf0d3b5123",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cfc2458ba4217ff2",
+  "source_url": "https://chartmini.com/blog/combining-central-bank-rates-and-spread-for-better-results",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Central Bank Rates vs Forex Spreads & Rollover Costs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Record the position direction carefully. Going long EUR/USD means buying the base currency (EUR) and borrowing the quote currency (USD). Reversing the trade flips your currency exposure, yet it rarely produces a symmetrical rollover credit because the broker's administrative spread is deducted from both directions.",
+  "context": "By contrast, exchange-traded FX futures bake the interest-rate differential directly into the forward price curve relative to spot rather than charging a daily retail swap fee. Record the position direction carefully. Reversing the trade flips your currency exposure, yet it rarely produces a symmetrical rollover credit because the broker's administrative spread is deducted from both directions. Pull policy rates directly from primary central-bank releases rather than third-party blogs or static screenshots:",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Going long EUR/USD means buying the base currency (EUR) and borrowing the quote currency (USD).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2148,
+    2324
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "By contrast, exchange-traded FX futures bake the interest-rate differential directly into the forward price curve relative to spot rather than charging a daily retail swap fee.",
+  "context_fill_quotes": {
+    "timeframe": "By contrast, exchange-traded FX futures bake the interest-rate differential directly into the forward price curve relative to spot rather than charging a daily retail swap fee."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "By contrast, exchange-traded FX futures bake the interest-rate differential directly into the forward price curve relative to spot rather than charging a daily retail swap fee."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "c7ff65eb8e86ad7f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "After market opens, you see. Now from from our from our weekly view, notice that I have to start from my weekly. There's no major buy level around here that the price is going to buy from. So, this is just a fair value gap, the AVG around here. You know, price can use this AVG to buy.",
+  "context": "After market opens, you see. Now from from our from our weekly view, notice that I have to start from my weekly. So, this is just a fair value gap, the AVG around here. You know, price can use this AVG to buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You know, price can use this AVG to buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28919,
+    29175
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You know, price can use this AVG to buy.",
+  "context_fill_quotes": {
+    "entry_condition": "You know, price can use this AVG to buy.",
+    "timeframe": "Now from from our from our weekly view, notice that I have to start from my weekly."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You know, price can use this AVG to buy."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now from from our from our weekly view, notice that I have to start from my weekly."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After market opens, you see."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

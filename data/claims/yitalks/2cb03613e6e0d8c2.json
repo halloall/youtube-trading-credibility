@@ -1,0 +1,80 @@
+{
+  "claim_id": "2cb03613e6e0d8c2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pattern height (H): max($510.00, $509.40) - $500.00 = $10.00 Measured-move target (P_target): $500.00 - $10.00 = $490.00 Breakdown bar (Bar 39): opens at $502.10, trades high to $502.80, and closes below the $500.00 neckline at $498.80. Compare the two standard execution models on this exact chart using our cost-adjusted risk-reward formulas: When to choose each model:",
+  "context": "Pattern height (H): max($510.00, $509.40) - $500.00 = $10.00 Measured-move target (P_target): $500.00 - $10.00 = $490.00 Compare the two standard execution models on this exact chart using our cost-adjusted risk-reward formulas: When to choose each model:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Measured-move target (P_target): $500.00 - $10.00 = $490.00",
+  "risk_rule": "Compare the two standard execution models on this exact chart using our cost-adjusted risk-reward formulas:",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3976,
+    4035
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Measured-move target (P_target): $500.00 - $10.00 = $490.00",
+  "context_fill_quotes": {
+    "target": "Measured-move target (P_target): $500.00 - $10.00 = $490.00"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Measured-move target (P_target): $500.00 - $10.00 = $490.00"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Measured-move target (P_target): $500.00 - $10.00 = $490.00"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

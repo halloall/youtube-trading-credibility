@@ -1,0 +1,73 @@
+{
+  "claim_id": "4ecaa9fdf168912c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9dd5e62c87b3a0e3",
+  "source_url": "https://chartmini.com/blog/options-profit-calculator-gains-losses",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Options Profit Calculator: How to Calculate Your Potential Gains and Losses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the stock price at expiration is below the strike price, the option expires worthless, and your loss equals the premium paid. Setup: AAPL current price: $185 You buy a Call option with a $190 strike price Expiration: 30 days from now Premium: $4.50 per share ($450 total for the 100-share contract) Scenario Analysis:",
+  "context": "Setup: AAPL current price: $185 Expiration: 30 days from now Premium: $4.50 per share ($450 total for the 100-share contract)",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You buy a Call option with a $190 strike price",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2010,
+    2034
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "AAPL current price: $185",
+  "context_fill_quotes": {
+    "asset": "AAPL current price: $185"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "AAPL current price: $185"
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

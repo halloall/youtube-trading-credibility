@@ -1,0 +1,83 @@
+{
+  "claim_id": "b8dc5f400833b991",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Verdict: Probably worth it Scenario 2: Market timing hedging You're not always hedged, just during high-risk periods You buy puts when valuations are extreme or technicals break down Over 20 years, you might only hedge 30-40% of the time Effective cost drops to 2-3% annually Verdict: Could be worth it if you're decent at timing",
+  "context": "Scenario 2: Market timing hedging You're not always hedged, just during high-risk periods Over 20 years, you might only hedge 30-40% of the time Effective cost drops to 2-3% annually",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You're not always hedged, just during high-risk periods",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "You're not always hedged, just during high-risk periods",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%",
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11304,
+    11359
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You're not always hedged, just during high-risk periods",
+  "context_fill_quotes": {
+    "entry_condition": "You're not always hedged, just during high-risk periods"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You're not always hedged, just during high-risk periods"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Over 20 years, you might only hedge 30-40% of the time"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

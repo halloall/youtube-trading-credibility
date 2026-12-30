@@ -1,0 +1,90 @@
+{
+  "claim_id": "1293c87d81d2843d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340dbebf781019d3",
+  "source_url": "https://swingtradingandcoffee.com/blog/micron-earnings-q1-fiscal-2027",
+  "published_at": "2026-12-17T00:00:00Z",
+  "title": "Micron Made $46 Billion in One Quarter. The Stock Fell Anyway.",
+  "language": "en",
+  "quoted_text": "A breakout proves itself when old resistance turns into support. Two ways Friday goes Holds 775 to 800 The breakout is still alive and the drop was a retest. Next stops: Thursday’s close near 860, then the pattern target near 1,000. Closes back under 775 The breakout failed.",
+  "context": "Two ways Friday goes Holds 775 to 800 Next stops: Thursday’s close near 860, then the pattern target near 1,000. Closes back under 775",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Next stops: Thursday’s close near 860, then the pattern target near 1,000.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9783,
+    9857
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Next stops: Thursday’s close near 860, then the pattern target near 1,000.",
+  "context_fill_quotes": {
+    "target": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

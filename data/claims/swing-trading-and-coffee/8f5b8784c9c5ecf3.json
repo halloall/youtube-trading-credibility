@@ -1,0 +1,92 @@
+{
+  "claim_id": "8f5b8784c9c5ecf3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "a85355570f12b565",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading",
+  "published_at": "2026-12-13T00:00:00Z",
+  "title": "Swing trading: what it is, how it works and how to start",
+  "language": "en",
+  "quoted_text": "How to start swing trading in 7 steps Learn to read a trend. Higher highs and higher lows, the four stages and price against a moving average. The free Swing Trading 101 guide covers it in ten short lessons. Pick one market and one setup. US stocks or ETFs, and one of the four setups above. Learn it until you can spot it in seconds.",
+  "context": "Learn to read a trend. Higher highs and higher lows, the four stages and price against a moving average. Pick one market and one setup. US stocks or ETFs, and one of the four setups above.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Higher highs and higher lows, the four stages and price against a moving average.",
+  "exit_rule": "The free Swing Trading 101 guide covers it in ten short lessons.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11234,
+    11315
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Higher highs and higher lows, the four stages and price against a moving average.",
+  "context_fill_quotes": {
+    "entry_condition": "Higher highs and higher lows, the four stages and price against a moving average."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Higher highs and higher lows, the four stages and price against a moving average."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Higher highs and higher lows, the four stages and price against a moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The free Swing Trading 101 guide covers it in ten short lessons."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

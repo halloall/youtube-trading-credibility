@@ -1,0 +1,91 @@
+{
+  "claim_id": "73fab86761270de1",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "a7736dbcf3582734",
+  "source_url": "https://haowenji.com/articles/x-2114233984863686656",
+  "published_at": "2026-10-25T06:05:58Z",
+  "title": "这个MACD三背离策略太强了，西班牙交易员 David 用它连拿五届交易冠军，90天收益率 2200% 破了交易赛纪录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点拉到新的那个高点 新高那头是零 往下是二十三点六、三十八点二、五十、六十一点八 价格掉头往下",
+  "context": "所以他一共下了三手 第三步是用斐波那契定进场和止损 新高那头是零 往下是二十三点六、三十八点二、五十、六十一点八",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "做空就从背离那两个高点中间的最低点拉到新的那个高点",
+  "exit_rule": null,
+  "stop_rule": "第三步是用斐波那契定进场和止损",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1000,
+    1015
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "第三步是用斐波那契定进场和止损",
+  "context_fill_quotes": {
+    "stop": "第三步是用斐波那契定进场和止损"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "第三步是用斐波那契定进场和止损"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做空就从背离那两个高点中间的最低点拉到新的那个高点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "第三步是用斐波那契定进场和止损"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

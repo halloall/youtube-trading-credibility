@@ -1,0 +1,67 @@
+{
+  "claim_id": "fe94d7b675786818",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "856e2335f54d8e1f",
+  "source_url": "https://chartmini.com/blog/what-are-etfs-a-guide-to-spy-qqq-and-popular-index-funds-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "What Are ETFs? SPY, QQQ, VOO & VTI Explained for Beginners | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An ETF spreads this risk across dozens or hundreds of companies. : While both hold diversified portfolios, mutual funds only price and trade once per day (after the market closes). ETFs trade continuously throughout the trading day, meaning you can buy or sell them instantly at fluctuating prices. Furthermore, mutual funds often carry higher administrative fees and minimum investment requirements.",
+  "context": "An ETF spreads this risk across dozens or hundreds of companies. : While both hold diversified portfolios, mutual funds only price and trade once per day (after the market closes). Furthermore, mutual funds often carry higher administrative fees and minimum investment requirements. If you are just starting out, index ETFs offer several structural advantages:",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "ETFs trade continuously throughout the trading day, meaning you can buy or sell them instantly at fluctuating prices.",
+  "exit_rule": "ETFs trade continuously throughout the trading day, meaning you can buy or sell them instantly at fluctuating prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "An ETF spreads this risk across dozens or hundreds of companies.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

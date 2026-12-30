@@ -1,0 +1,88 @@
+{
+  "claim_id": "e58ef9fd74bba375",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "Xa2fB097ajs",
+  "source_url": "https://www.youtube.com/watch?v=Xa2fB097ajs",
+  "published_at": "2026-09-15T08:47:13Z",
+  "title": "The BEST Volume Profile Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "It's called the volume profile trading blueprint. This guide compiles everything we covered in this video and turns them into a simple checklist starting from how to draw the tool correctly to the right settings to use to identifying each of the different setups. So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly.",
+  "context": "So to make things easier, I created something that can help you. It's called the volume profile trading blueprint. So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly. You can get this blueprint completely for free inside my Telegram community where I also share daily market analysis with the members there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23271,
+    23533
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly.",
+  "context_fill_quotes": {
+    "entry_condition": "So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly.",
+    "timeframe": "You can get this blueprint completely for free inside my Telegram community where I also share daily market analysis with the members there."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So before entering a trade, you can quickly go through this blueprint to make sure you're following the system correctly."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "You can get this blueprint completely for free inside my Telegram community where I also share daily market analysis with the members there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It's called the volume profile trading blueprint."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

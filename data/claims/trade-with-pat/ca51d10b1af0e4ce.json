@@ -1,0 +1,69 @@
+{
+  "claim_id": "ca51d10b1af0e4ce",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MxQ-eGdKIIs",
+  "source_url": "https://www.youtube.com/watch?v=MxQ-eGdKIIs",
+  "published_at": "2026-12-28T16:34:27Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "It's on sale right now, 26% off tradewithpat.com. You can check that out if you're interested. You don't have to buy it. Uh the community is getting big though, and the community is very, very happy. Uh there is a Discord where community members post their trading results every single day.",
+  "context": "It's on sale right now, 26% off tradewithpat.com. You can check that out if you're interested. Uh the community is getting big though, and the community is very, very happy. Uh there is a Discord where community members post their trading results every single day.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You don't have to buy it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It's on sale right now, 26% off tradewithpat.com.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "26%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

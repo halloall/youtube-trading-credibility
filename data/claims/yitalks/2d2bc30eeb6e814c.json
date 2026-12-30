@@ -1,0 +1,101 @@
+{
+  "claim_id": "2d2bc30eeb6e814c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "563431a5ebf8358f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-macd-strategy",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Strategy Case Study: A Replay Review | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price structure and trend context matter: A MACD signal is only as good as the market structure (support, resistance, and dominant trend) surrounding it. False signals are common in ranges: When the market moves sideways, the MACD will generate frequent, conflicting crossovers known as whipsaws.",
+  "context": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals. Price structure and trend context matter: A MACD signal is only as good as the market structure (support, resistance, and dominant trend) surrounding it. Replay review helps beginners separate signal quality from hindsight bias: Practicing on historical data allows you to experience the uncertainty of the right edge of the chart without risking real capital. To extract meaningful lessons from MACD, we need an objective environment.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1553,
+    1663
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals.",
+  "context_fill_quotes": {
+    "entry_condition": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price structure and trend context matter: A MACD signal is only as good as the market structure (support, resistance, and dominant trend) surrounding it."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "False signals are common in ranges: When the market moves sideways, the MACD will generate frequent, conflicting crossovers known as whipsaws."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "To extract meaningful lessons from MACD, we need an objective environment."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

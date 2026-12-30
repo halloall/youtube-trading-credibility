@@ -1,0 +1,80 @@
+{
+  "claim_id": "56451e7838d9220e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6cc0c8f5ab0b070e",
+  "source_url": "https://chartmini.com/blog/futures-contract-expiration-margin-settlement",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "Futures Expiration, Margin, Settlement & Rollover | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Offsetting means taking the opposite position in the same contract month and quantity. A trader long one June contract sells one June contract. A trader short two September contracts buys two September contracts. After matching at the clearing level, the net open quantity is zero.",
+  "context": "Offsetting means taking the opposite position in the same contract month and quantity. A trader long one June contract sells one June contract. After matching at the clearing level, the net open quantity is zero. The trader no longer has exposure to that contract's final settlement or delivery process, subject to completed fills and account records.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A trader long one June contract sells one June contract.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10487,
+    10543
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A trader long one June contract sells one June contract.",
+  "context_fill_quotes": {
+    "entry_condition": "A trader long one June contract sells one June contract."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A trader long one June contract sells one June contract."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After matching at the clearing level, the net open quantity is zero."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

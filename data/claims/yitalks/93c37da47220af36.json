@@ -1,0 +1,81 @@
+{
+  "claim_id": "93c37da47220af36",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a8ae5584fc8922e4",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategies-that-actually-work-in-2026-2026",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Moving Average Trading Strategies: 5 Rule Sets & Lag Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low). Reclaim trigger: a completed candle closes back above the trigger reference (such as the pullback bar's high or back above F_t). Expiry window: if the reclaim does not occur within K bars after first touching the average, cancel the setup as sideways decay.",
+  "context": "Approach or test: price retraces into the defined pullback zone around MA_t (for example, Low_t <= MA_t + 0.20 x ATR_14). Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low). Expiry window: if the reclaim does not occur within K bars after first touching the average, cancel the setup as sideways decay. Remember that a moving average is a mathematical formula plotted on a screen, not a wall of resting limit orders.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5076,
+    5204
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low).",
+  "context_fill_quotes": {
+    "stop": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Structural survival: price does not close below the invalidation threshold (such as Close_t < S_t or below the prior swing low)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

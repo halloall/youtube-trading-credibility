@@ -1,0 +1,88 @@
+{
+  "claim_id": "5cfe3973dadd84f6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "74b7f660ce50c6f1",
+  "source_url": "https://chartmini.com/blog/order-types-explained",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Order Types Explained (2026): Market, Limit & Stop Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "These figures illustrate mechanics rather than guaranteed outcomes. These definitions reflect the core standards published by Investor.gov and Charles Schwab. If your focus is defensive risk management rather than entry tactics, see our companion stop-loss vs stop-limit guide. Before pressing submit on your trading platform, verify these five parameters:",
+  "context": "These figures illustrate mechanics rather than guaranteed outcomes. These definitions reflect the core standards published by Investor.gov and Charles Schwab. Before pressing submit on your trading platform, verify these five parameters: Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting.",
+  "exit_rule": null,
+  "stop_rule": "If your focus is defensive risk management rather than entry tactics, see our companion stop-loss vs stop-limit guide.",
+  "target_rule": null,
+  "risk_rule": "If your focus is defensive risk management rather than entry tactics, see our companion stop-loss vs stop-limit guide.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3443,
+    3538
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting.",
+  "context_fill_quotes": {
+    "entry_condition": "Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Order side and quantity: Confirm whether you are buying to open, selling to close, or shorting."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If your focus is defensive risk management rather than entry tactics, see our companion stop-loss vs stop-limit guide."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

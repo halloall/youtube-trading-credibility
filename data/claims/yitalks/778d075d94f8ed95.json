@@ -1,0 +1,79 @@
+{
+  "claim_id": "778d075d94f8ed95",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bef3a29928fff933",
+  "source_url": "https://chartmini.com/blog/order-block-trading-supply-demand-zones-2026",
+  "published_at": "2026-10-13T00:00:00Z",
+  "title": "Order Block Trading: Definition & Bullish/Bearish Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints. Likewise, there is no universal 2:1 or 3:1 target that makes an order block valid. A target can be defined from structure, a fixed multiple, an opposing zone, or another exit rule, but the expectancy of that combination must be tested.",
+  "context": "It should come from the account and strategy risk plan, not from a universal 1%, 2%, or 3% rule attached to order blocks. Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints. A target can be defined from structure, a fixed multiple, an opposing zone, or another exit rule, but the expectancy of that combination must be tested. Order-block testing is especially vulnerable to hindsight because the block is often identified because a large move occurred afterward.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints.",
+  "target_rule": null,
+  "risk_rule": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13835,
+    13986
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints.",
+  "context_fill_quotes": {
+    "stop": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Use the Risk Management and Position Sizing guide to convert the chosen entry/invalidation distance into position size under your own risk constraints."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

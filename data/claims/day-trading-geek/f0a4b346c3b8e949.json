@@ -1,0 +1,94 @@
+{
+  "claim_id": "f0a4b346c3b8e949",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So stop um sell limit around here. Um sell limit around there. Stop loss, let's keep it slightly above the high. You know, BTC can be crazy sometimes. Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "context": "So stop um sell limit around here. Um sell limit around there. You know, BTC can be crazy sometimes. Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Stop loss, let's keep it slightly above the high.",
+  "target_rule": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8730,
+    8856
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "context_fill_quotes": {
+    "target": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+    "timeframe": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss, let's keep it slightly above the high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

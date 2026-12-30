@@ -1,0 +1,88 @@
+{
+  "claim_id": "ccce7e8a71e800b5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Because this is where I'm expecting price to get to. Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy. Until it gives the change of character from this level, that's when I'll consider maybe looking for sell from that level. But, currently, I'm bullish on gold. Right?",
+  "context": "Because this is where I'm expecting price to get to. Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy. But, currently, I'm bullish on gold. Right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
+  "exit_rule": "Until it gives the change of character from this level, that's when I'll consider maybe looking for sell from that level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15475,
+    15798
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
+    "asset": "But, currently, I'm bullish on gold."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "But, currently, I'm bullish on gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

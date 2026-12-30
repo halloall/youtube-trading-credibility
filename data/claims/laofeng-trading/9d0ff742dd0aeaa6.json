@@ -1,0 +1,76 @@
+{
+  "claim_id": "9d0ff742dd0aeaa6",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "Move. It's still not moving you could move this stop loss to the low here, but it doesn't make much of a difference. I'll just leave it be, right at position B. Just one, then the rest one— Alright, there's significant resistance above",
+  "context": "Move. It's still not moving I'll just leave it be, right at position B. Just one, then the rest one— Alright, there's significant resistance above",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "you could move this stop loss to the low here, but it doesn't make much of a difference.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "you could move this stop loss to the low here, but it doesn't make much of a difference."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

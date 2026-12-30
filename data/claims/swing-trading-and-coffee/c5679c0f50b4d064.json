@@ -1,0 +1,82 @@
+{
+  "claim_id": "c5679c0f50b4d064",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "M_WYAi24G_k",
+  "source_url": "https://www.youtube.com/watch?v=M_WYAi24G_k",
+  "published_at": "2026-12-19T01:47:48Z",
+  "title": "🚨Santa Rally Starts Next Week — But Chips Just Flashed a Warning🚨",
+  "language": "en",
+  "quoted_text": "Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year. Now, part of this is year-end psychology, people covering shorts and adding a little risk ahead of that Santa window rally. Triple witching landed today with heavy options volume, but most of the volume is just expiration noise.",
+  "context": "Wall Street saw that as a reason to take profits. Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year. Triple witching landed today with heavy options volume, but most of the volume is just expiration noise. So keep in mind that the volume that you saw on the charts today was not necessarily new buyers stepping in.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Now, part of this is year-end psychology, people covering shorts and adding a little risk ahead of that Santa window rally.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    534,
+    659
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year.",
+  "context_fill_quotes": {
+    "entry_condition": "Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Meanwhile, the broader market finished higher for a third day and the indexes closed back in positive territory for the year."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Triple witching landed today with heavy options volume, but most of the volume is just expiration noise."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

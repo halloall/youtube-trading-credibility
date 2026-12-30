@@ -1,0 +1,82 @@
+{
+  "claim_id": "a2489bb0ecdaeb6a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "75d86c26d10a6708",
+  "source_url": "https://chartmini.com/blog/gap-trading-how-to-read-and-trade-price-gaps-2026",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Gap Trading: How to Read, Measure, and Test Price Gaps | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The last-traded price may differ from the available bid or ask when the order reaches the market. During a gap, fast market, or reopening auction, the difference can be material. A buy limit order can execute only at the limit price or lower a sell limit only at the limit price or higher. This protects the price boundary but creates non-execution and partial-execution risk.",
+  "context": "The last-traded price may differ from the available bid or ask when the order reaches the market. During a gap, fast market, or reopening auction, the difference can be material. a sell limit only at the limit price or higher. This protects the price boundary but creates non-execution and partial-execution risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "During a gap, fast market, or reopening auction, the difference can be material.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "This protects the price boundary but creates non-execution and partial-execution risk.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13208,
+    13288
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "During a gap, fast market, or reopening auction, the difference can be material.",
+  "context_fill_quotes": {
+    "entry_condition": "During a gap, fast market, or reopening auction, the difference can be material."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "During a gap, fast market, or reopening auction, the difference can be material."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The last-traded price may differ from the available bid or ask when the order reaches the market."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

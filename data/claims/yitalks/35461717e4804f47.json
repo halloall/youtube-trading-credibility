@@ -1,0 +1,73 @@
+{
+  "claim_id": "35461717e4804f47",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Leveraged ETFs are designed for short-term tactical trades, days to a few weeks. They're not designed for buy-and-hold. Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%. The 3x leverage on the way down turned a bad year into a devastating one.",
+  "context": "Leveraged ETFs are designed for short-term tactical trades, days to a few weeks. They're not designed for buy-and-hold. The 3x leverage on the way down turned a bad year into a devastating one. For traders using them correctly (a few days to a week, clear trend, defined stop), leveraged ETFs can express directional conviction efficiently.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Leveraged ETFs are designed for short-term tactical trades, days to a few weeks. Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "33%",
+      "75%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

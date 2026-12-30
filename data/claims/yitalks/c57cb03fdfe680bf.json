@@ -1,0 +1,86 @@
+{
+  "claim_id": "c57cb03fdfe680bf",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "it is because buyers stepped in at a structural price level that happened to coincide with the average. When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides.",
+  "context": "When price appears to \"bounce\" off the 20 EMA, it is not because the line exerted magnetic repulsion it is because buyers stepped in at a structural price level that happened to coincide with the average. Instead of using the EMA as an automatic trigger, use it as a conditional filter: Bullish Bias Condition: Price is trading above a rising 50 or 200 EMA.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides."
+      },
+      {
+        "block": "crossover",
+        "indicator": "EMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

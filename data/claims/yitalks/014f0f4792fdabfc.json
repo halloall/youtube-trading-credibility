@@ -1,0 +1,79 @@
+{
+  "claim_id": "014f0f4792fdabfc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "What 70 and 30 mean: By convention, 70 or above is labeled overbought and 30 or below oversold. These describe momentum, not fair value or a guaranteed reversal. Why it is not a standalone buy/sell signal: In strong trends, RSI can hold above 70 or below 30 for weeks. Reading the level on its own often produces false signals.",
+  "context": "What 70 and 30 mean: By convention, 70 or above is labeled overbought and 30 or below oversold. These describe momentum, not fair value or a guaranteed reversal. Reading the level on its own often produces false signals. What it works better with: Price structure, support and resistance, trend direction, and ideally backtesting or chart-replay practice.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Why it is not a standalone buy/sell signal: In strong trends, RSI can hold above 70 or below 30 for weeks.",
+  "exit_rule": "Why it is not a standalone buy/sell signal: In strong trends, RSI can hold above 70 or below 30 for weeks.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Why it is not a standalone buy/sell signal: In strong trends, RSI can hold above 70 or below 30 for weeks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "sell signal: In strong trends, RSI can hold above 70 or below 30 for weeks."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

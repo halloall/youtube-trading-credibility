@@ -1,0 +1,86 @@
+{
+  "claim_id": "6870c6d44bd34519",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "uBji769Wvj0",
+  "source_url": "https://www.youtube.com/watch?v=uBji769Wvj0",
+  "published_at": "2026-12-15T04:48:04Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月14日 星期一",
+  "language": "en",
+  "quoted_text": "Wait for the next candle to close. Seems okay. Get ready, this is a short. A short scalp, a short scalp. The first target is this level, the first target is right here, 540.",
+  "context": "Wait for the next candle to close. Seems okay. A short scalp, a short scalp. The first target is this level, the first target is right here, 540.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "The first target is this level, the first target is right here, 540.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6605,
+    6673
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The first target is this level, the first target is right here, 540.",
+  "context_fill_quotes": {
+    "target": "The first target is this level, the first target is right here, 540."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "The first target is this level, the first target is right here, 540."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The first target is this level, the first target is right here, 540."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

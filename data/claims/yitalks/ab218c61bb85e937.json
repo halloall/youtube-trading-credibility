@@ -1,0 +1,76 @@
+{
+  "claim_id": "ab218c61bb85e937",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The close must occur above the high of the previous pullback candle. Place your stop-loss below the structural swing low of the pullback, NOT directly on the EMA line. If price drops below that swing low, the pullback structure is invalidated regardless of where the moving average sits. Track at least 20 historical replay setups using these core review fields:",
+  "context": "The close must occur above the high of the previous pullback candle. Place your stop-loss below the structural swing low of the pullback, NOT directly on the EMA line. Track at least 20 historical replay setups using these core review fields: What is the Exponential Moving Average formula?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "If price drops below that swing low, the pullback structure is invalidated regardless of where the moving average sits.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If price drops below that swing low, the pullback structure is invalidated regardless of where the moving average sits."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "440cdf2e3286b5b8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "12af29bbc563f0c3",
+  "source_url": "https://chartmini.com/blog/swing-trading-explained-the-ultimate-guide-for-2026",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Explained: How It Works in 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Key takeaways: Swing trading usually means holding positions across sessions for days to weeks, but it is not a formally standardized regulatory category. The biggest structural difference from day trading is overnight exposure: price can gap before a stop order can execute. Daily and multi-hour charts are common tools, not mandatory rules.",
+  "context": "Key takeaways: Swing trading usually means holding positions across sessions for days to weeks, but it is not a formally standardized regulatory category. Daily and multi-hour charts are common tools, not mandatory rules. A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1255,
+    1448
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry.",
+  "context_fill_quotes": {
+    "stop": "A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry.",
+    "timeframe": "Daily and multi-hour charts are common tools, not mandatory rules."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Daily and multi-hour charts are common tools, not mandatory rules."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A swing-trading plan should define the setup, invalidation, position size, event risk, order behavior, and exit before entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "72d925e3c7140de4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "07f8dc87727a89ab",
+  "source_url": "https://chartmini.com/blog/trade-forex-with-100-dollars-reality",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Can You Trade Forex With $100? A Constraint-First Reality Check | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The CFTC currently notes that roughly two out of three registered U.S. retail OTC forex customers lose money after credits, financing charges, fees, and other expenses are included. This does not predict an individual outcome, but it directly contradicts content that treats leverage as a simple path from $100 to income. A small live balance does not validate a trading method.",
+  "context": "The CFTC currently notes that roughly two out of three registered U.S. retail OTC forex customers lose money after credits, financing charges, fees, and other expenses are included. A small live balance does not validate a trading method. A short run of wins can result from favorable market conditions or chance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A short run of wins can result from favorable market conditions or chance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8003,
+    8077
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A short run of wins can result from favorable market conditions or chance.",
+  "context_fill_quotes": {
+    "entry_condition": "A short run of wins can result from favorable market conditions or chance."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A short run of wins can result from favorable market conditions or chance."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "retail OTC forex customers lose money after credits, financing charges, fees, and other expenses are included."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

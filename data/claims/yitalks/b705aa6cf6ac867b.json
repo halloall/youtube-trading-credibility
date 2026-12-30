@@ -1,0 +1,96 @@
+{
+  "claim_id": "b705aa6cf6ac867b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "377e87af8e61ea0d",
+  "source_url": "https://chartmini.com/blog/candlestick-patterns-that-actually-work-high-probability-trading-setups-2026",
+  "published_at": "2026-06-02T00:00:00Z",
+  "title": "Candlestick Pattern Setups 2026: Confirmation Checklist and Trade Filters | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high. Failed patterns can sometimes lead to sharp moves because traders who entered early may exit at similar levels. Counter-trend trading is expensive.",
+  "context": "Their stop-losses (typically placed just below the engulfing candle's low) are triggered, fueling a rapid move down. How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high. Counter-trend trading is expensive. A hammer candle in a strong, established downtrend is likely just a brief pause before price continues lower.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high.",
+  "exit_rule": "Failed patterns can sometimes lead to sharp moves because traders who entered early may exit at similar levels.",
+  "stop_rule": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11589,
+    11726
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high.",
+  "context_fill_quotes": {
+    "entry_condition": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high.",
+    "stop": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "How to play it: Consider entering a short position upon the breakdown, placing your stop-loss just above the pattern's mid-point or high."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

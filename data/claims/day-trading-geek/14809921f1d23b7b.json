@@ -1,0 +1,80 @@
+{
+  "claim_id": "14809921f1d23b7b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Someone set out to spot a valid and invalid key level. If a key level has been mitigated, that's a key level has been mitigated, is no longer valid. But if it has not been mitigated, yeah, is not a zone you want to sell from, is a zone you are watching. Or you won't you you don't you you are not just going to sell from there or buy from there, no. It's not a POI.",
+  "context": "Someone set out to spot a valid and invalid key level. If a key level has been mitigated, that's a key level has been mitigated, is no longer valid. Or you won't you you don't you you are not just going to sell from there or buy from there, no. It's not a POI.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Or you won't you you don't you you are not just going to sell from there or buy from there, no.",
+  "exit_rule": "But if it has not been mitigated, yeah, is not a zone you want to sell from, is a zone you are watching.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11143,
+    11238
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Or you won't you you don't you you are not just going to sell from there or buy from there, no.",
+  "context_fill_quotes": {
+    "entry_condition": "Or you won't you you don't you you are not just going to sell from there or buy from there, no."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Or you won't you you don't you you are not just going to sell from there or buy from there, no."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Someone set out to spot a valid and invalid key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

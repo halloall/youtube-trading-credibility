@@ -1,0 +1,83 @@
+{
+  "claim_id": "faa9723ddfb784f8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2c696da1d5e0e1bf",
+  "source_url": "https://chartmini.com/blog/arnaud-legoux-moving-average-tradingview-tutorial",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Arnaud Legoux Moving Average Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Test at least three window lengths: 9, 20, and 50. Avoid applying ALMA signals in choppy or sideways conditions during testing. Write a risk rule (stop placement and position size) before entering any test trade. When comparing ALMA with SMA or EMA across different timeframes, keeping your chart notes simple and repeatable helps.",
+  "context": "Test at least three window lengths: 9, 20, and 50. Avoid applying ALMA signals in choppy or sideways conditions during testing. When comparing ALMA with SMA or EMA across different timeframes, keeping your chart notes simple and repeatable helps. ChartMini at https://chartmini.com can serve as part of a broader chart-learning workflow alongside your charting platform and trading journal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": "Avoid applying ALMA signals in choppy or sideways conditions during testing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Write a risk rule (stop placement and position size) before entering any test trade.",
+  "filters": [
+    "ema",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9979,
+    10055
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Avoid applying ALMA signals in choppy or sideways conditions during testing.",
+  "context_fill_quotes": {
+    "entry_condition": "Avoid applying ALMA signals in choppy or sideways conditions during testing."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Avoid applying ALMA signals in choppy or sideways conditions during testing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When comparing ALMA with SMA or EMA across different timeframes, keeping your chart notes simple and repeatable helps."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "8290157db78456b7",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "u9P7Tu-Br6c",
+  "source_url": "https://www.youtube.com/watch?v=u9P7Tu-Br6c",
+  "published_at": "2026-12-01T08:07:32Z",
+  "title": "How Many Red Candles Before Stocks Bounce? (Data Backtest)",
+  "language": "en",
+  "quoted_text": "And then it did the same again. And it looks like this one is bouncing. I bought this one on this candle maybe. I think this one will bounce again. So if you want to check for examples, those are three I found.",
+  "context": "And then it did the same again. And it looks like this one is bouncing. I think this one will bounce again. So if you want to check for examples, those are three I found.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And it looks like this one is bouncing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6515,
+    6554
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And it looks like this one is bouncing.",
+  "context_fill_quotes": {
+    "entry_condition": "And it looks like this one is bouncing."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And it looks like this one is bouncing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I think this one will bounce again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

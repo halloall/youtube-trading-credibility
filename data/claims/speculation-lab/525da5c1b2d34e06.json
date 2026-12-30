@@ -1,0 +1,78 @@
+{
+  "claim_id": "525da5c1b2d34e06",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "02edee6b3e3e3c27",
+  "source_url": "https://haowenji.com/articles/x-2129044847113977857",
+  "published_at": "2026-12-05T03:03:45Z",
+  "title": "被《巴伦周刊》称为华尔街终极交易高手的Trader Vic，连续18年收益率都超过72%，他最正宗的123法则和2B法则 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "都会有刚进场就被打掉止损的时候 所以他只做成交活跃的品种 容易被新闻带着跳空的尽量不碰 止损也要能放在前面的高点或低点外面才进场 每一笔打到止损 最多只亏本金的百分之二到三 所以止损离得越远",
+  "context": "所以他只做成交活跃的品种 容易被新闻带着跳空的尽量不碰 每一笔打到止损 最多只亏本金的百分之二到三",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "止损也要能放在前面的高点或低点外面才进场",
+  "exit_rule": null,
+  "stop_rule": "止损也要能放在前面的高点或低点外面才进场",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "最多只亏本金的百分之二到三",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之二"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "止损也要能放在前面的高点或低点外面才进场"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损也要能放在前面的高点或低点外面才进场"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

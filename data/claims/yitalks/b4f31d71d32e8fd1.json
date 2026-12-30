@@ -1,0 +1,76 @@
+{
+  "claim_id": "b4f31d71d32e8fd1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Do not chase price when it is extended far above the 50 EMA. Advance the replay bar by bar until price pulls back toward the 21 EMA or 50 EMA. The area between the 21 and 50 EMA is your observation zone. Do not enter simply because price touched the line. Wait for a confirmation candle: A bullish rejection wick testing the EMA area A strong close back in the direction of the primary trend",
+  "context": "Advance the replay bar by bar until price pulls back toward the 21 EMA or 50 EMA. The area between the 21 and 50 EMA is your observation zone. Wait for a confirmation candle: A bullish rejection wick testing the EMA area",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Do not enter simply because price touched the line.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Do not enter simply because price touched the line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

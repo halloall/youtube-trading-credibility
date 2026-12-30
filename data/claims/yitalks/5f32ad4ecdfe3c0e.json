@@ -1,0 +1,71 @@
+{
+  "claim_id": "5f32ad4ecdfe3c0e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "948356abf5706e30",
+  "source_url": "https://chartmini.com/blog/how-to-read-forex-chart-candlesticks-explained",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "How to Read Forex Charts: Candlesticks, Quotes, and Timeframes | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "reconstructed in replay synthetic or transformed, such as Heikin Ashi based on time, ticks, range, or another interval rule. This guide covers standard time-based OHLC candles. The Heikin Ashi versus candlestick guide explains why transformed candles should not be read as raw OHLC bars. “Daily” does not always mean the same start and end time on every platform. A provider can define:",
+  "context": "synthetic or transformed, such as Heikin Ashi based on time, ticks, range, or another interval rule. The Heikin Ashi versus candlestick guide explains why transformed candles should not be read as raw OHLC bars. “Daily” does not always mean the same start and end time on every platform.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5916,
+    5991
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "“Daily” does not always mean the same start and end time on every platform.",
+  "context_fill_quotes": {
+    "timeframe": "“Daily” does not always mean the same start and end time on every platform."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "“Daily” does not always mean the same start and end time on every platform."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

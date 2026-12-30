@@ -1,0 +1,90 @@
+{
+  "claim_id": "b0485d5356391544",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "On a 50% winner, that same tightening adds 17 risk multiples. This exponential benefit explains why precision in entries becomes paramount in Martin's trading. Instead of buying breakouts, Martin now waits for a pullback into a cluster of support, moving averages, anchored VWAP, gap fills. He lets the algorithms do their shakeout first, then buys the reclaim on a 1 to 15 minute chart.",
+  "context": "On a 50% winner, that same tightening adds 17 risk multiples. This exponential benefit explains why precision in entries becomes paramount in Martin's trading. He lets the algorithms do their shakeout first, then buys the reclaim on a 1 to 15 minute chart. His stop shrinks to 0.5 to 1.5%, so a 10R win now needs only a 5% to 15% move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Instead of buying breakouts, Martin now waits for a pullback into a cluster of support, moving averages, anchored VWAP, gap fills.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "On a 50% winner, that same tightening adds 17 risk multiples.",
+  "filters": [
+    "vwap",
+    "moving_average",
+    "breakout",
+    "pullback",
+    "gap_fill",
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "On a 50% winner, that same tightening adds 17 risk multiples.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2194,
+    2290
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He lets the algorithms do their shakeout first, then buys the reclaim on a 1 to 15 minute chart.",
+  "context_fill_quotes": {
+    "timeframe": "He lets the algorithms do their shakeout first, then buys the reclaim on a 1 to 15 minute chart."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "He lets the algorithms do their shakeout first, then buys the reclaim on a 1 to 15 minute chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Instead of buying breakouts, Martin now waits for a pullback into a cluster of support, moving averages, anchored VWAP, gap fills."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

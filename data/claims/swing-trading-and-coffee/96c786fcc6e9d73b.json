@@ -1,0 +1,84 @@
+{
+  "claim_id": "96c786fcc6e9d73b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "M_WYAi24G_k",
+  "source_url": "https://www.youtube.com/watch?v=M_WYAi24G_k",
+  "published_at": "2026-12-19T01:47:48Z",
+  "title": "🚨Santa Rally Starts Next Week — But Chips Just Flashed a Warning🚨",
+  "language": "en",
+  "quoted_text": "Now, it's been stuck in a pretty choppy range here. I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286. Next up is TSM, and TSM has just broken above the 21-day EMA. And up here, you can see that we peeked above it twice and then it rolled over, but right now, we have a pretty clean double bottom.",
+  "context": "Now, it's been stuck in a pretty choppy range here. I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286. And up here, you can see that we peeked above it twice and then it rolled over, but right now, we have a pretty clean double bottom. And if you take a measured move, which is the height roughly of this double bottom, it could extend us up to 418.",
+  "asset_class": "equity",
+  "assets": [
+    "TSM"
+  ],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": null,
+  "exit_rule": "I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6741,
+    6862
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286.",
+  "context_fill_quotes": {
+    "exit": "I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286."
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSM",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

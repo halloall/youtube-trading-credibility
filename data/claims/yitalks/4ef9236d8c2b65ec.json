@@ -1,0 +1,91 @@
+{
+  "claim_id": "4ef9236d8c2b65ec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6c3702e8bff934e0",
+  "source_url": "https://chartmini.com/blog/weighted-moving-average-tradingview-wma-indicator-tutorial-2026",
+  "published_at": "2026-06-07T00:00:00Z",
+  "title": "Weighted Moving Average Explained: TradingView WMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Your rules are based only on line crosses. You have not tested the settings across different market conditions. The safest beginner use of WMA is not as a standalone buy or sell signal — it is as a trend filter. A trend filter answers one question: Should I be looking for long setups, short setups, or no trade at all? Only consider long setups when price is above a rising 50 WMA.",
+  "context": "Your rules are based only on line crosses. You have not tested the settings across different market conditions. A trend filter answers one question: Should I be looking for long setups, short setups, or no trade at all? Only consider long setups when price is above a rising 50 WMA.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You have not tested the settings across different market conditions.",
+  "exit_rule": "The safest beginner use of WMA is not as a standalone buy or sell signal — it is as a trend filter.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5585,
+    5653
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You have not tested the settings across different market conditions.",
+  "context_fill_quotes": {
+    "entry_condition": "You have not tested the settings across different market conditions."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You have not tested the settings across different market conditions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Only consider long setups when price is above a rising 50 WMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal — it is as a trend filter."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "5e810e3acabd11ee",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "The daily chart. A quick look at the weekly shows you the bigger trend, and some swing traders use the 4-hour chart to time an entry. It’s when the 50-day average crosses above the 200-day. The opposite is a death cross. Both are slow, so a lot of the move has usually happened by then. My January outlook lists every death cross on the S&P 500 since 1950 and what came next.",
+  "context": "A quick look at the weekly shows you the bigger trend, and some swing traders use the 4-hour chart to time an entry. It’s when the 50-day average crosses above the 200-day. Both are slow, so a lot of the move has usually happened by then. My January outlook lists every death cross on the S&P 500 since 1950 and what came next.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "death_cross",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7353,
+    7469
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A quick look at the weekly shows you the bigger trend, and some swing traders use the 4-hour chart to time an entry.",
+  "context_fill_quotes": {
+    "timeframe": "A quick look at the weekly shows you the bigger trend, and some swing traders use the 4-hour chart to time an entry."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A quick look at the weekly shows you the bigger trend, and some swing traders use the 4-hour chart to time an entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

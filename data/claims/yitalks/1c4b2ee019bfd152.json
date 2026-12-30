@@ -1,0 +1,109 @@
+{
+  "claim_id": "1c4b2ee019bfd152",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1ae5f17d3e05e082",
+  "source_url": "https://chartmini.com/blog/how-to-trade-futures-beginners",
+  "published_at": "2026-05-08T00:00:00Z",
+  "title": "How to trade futures: a complete beginner's roadmap | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A limit order buys or sells only at your specified price or better. A buy limit at 5,195.00 will only fill at 5,195.00 or lower. You control the entry price but risk the order not being filled if price doesn't reach your level. A stop order (stop-loss) becomes a market order when price reaches your specified level. A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00.",
+  "context": "A limit order buys or sells only at your specified price or better. A buy limit at 5,195.00 will only fill at 5,195.00 or lower. A stop order (stop-loss) becomes a market order when price reaches your specified level. A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A buy limit at 5,195.00 will only fill at 5,195.00 or lower.",
+  "exit_rule": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00.",
+  "stop_rule": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00.",
+  "target_rule": null,
+  "risk_rule": "You control the entry price but risk the order not being filled if price doesn't reach your level.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4295,
+    4617
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A buy limit at 5,195.00 will only fill at 5,195.00 or lower.",
+  "context_fill_quotes": {
+    "entry_condition": "A buy limit at 5,195.00 will only fill at 5,195.00 or lower.",
+    "stop": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00.",
+    "exit": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A buy limit at 5,195.00 will only fill at 5,195.00 or lower."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You control the entry price but risk the order not being filled if price doesn't reach your level."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A sell stop at 5,190.00 triggers a market sell when price hits 5,190.00."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

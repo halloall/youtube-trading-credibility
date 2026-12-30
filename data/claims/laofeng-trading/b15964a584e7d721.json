@@ -1,0 +1,88 @@
+{
+  "claim_id": "b15964a584e7d721",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "It must break through this high here, and only upon retracement will I enter a fair value gap will appear at this position. Then it will sweep liquidity, and I will enter based on the FVG seen on the micro timeframe. The current maximum drawdown, let's calculate the indicator's max drawdown, has reached 2061. This is the stable version, of course, the drawdown is currently not that large .",
+  "context": "It must break through this high here, and only upon retracement will I enter a fair value gap will appear at this position. The current maximum drawdown, let's calculate the indicator's max drawdown, has reached 2061. This is the stable version, of course, the drawdown is currently not that large .",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It must break through this high here, and only upon retracement will I enter",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19240,
+    19316
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It must break through this high here, and only upon retracement will I enter",
+  "context_fill_quotes": {
+    "entry_condition": "It must break through this high here, and only upon retracement will I enter"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "It must break through this high here, and only upon retracement will I enter"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It must break through this high here, and only upon retracement will I enter"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

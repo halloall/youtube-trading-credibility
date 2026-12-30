@@ -1,0 +1,72 @@
+{
+  "claim_id": "295cd3ca1e2a3a34",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "12af29bbc563f0c3",
+  "source_url": "https://chartmini.com/blog/swing-trading-explained-the-ultimate-guide-for-2026",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Explained: How It Works in 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Overnight gaps make that distinction especially important. Investor.gov explains this distinction in its order-types bulletin and stop-order bulletin. A 1% risk rule, 2R target, five-day hold, or specific moving average can be a testable rule. It is not automatically the correct rule for every market or strategy.",
+  "context": "Overnight gaps make that distinction especially important. Investor.gov explains this distinction in its order-types bulletin and stop-order bulletin. It is not automatically the correct rule for every market or strategy. If earnings, a central-bank decision, an economic release, expiry, or another scheduled event can materially change the trade, the plan should say whether that exposure is intentional.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A 1% risk rule, 2R target, five-day hold, or specific moving average can be a testable rule.",
+  "stop_rule": null,
+  "target_rule": "A 1% risk rule, 2R target, five-day hold, or specific moving average can be a testable rule.",
+  "risk_rule": "A 1% risk rule, 2R target, five-day hold, or specific moving average can be a testable rule.",
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "A 1% risk rule, 2R target, five-day hold, or specific moving average can be a testable rule."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

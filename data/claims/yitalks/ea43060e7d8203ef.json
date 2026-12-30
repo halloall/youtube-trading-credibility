@@ -1,0 +1,80 @@
+{
+  "claim_id": "ea43060e7d8203ef",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "01dbfcf281c24a84",
+  "source_url": "https://chartmini.com/blog/what-is-a-call-option-simple",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "What Is a Call Option? Simple Explanation & Example | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "OCC's exercise-by-exception process can apply to expiring U.S. listed options, but clearing-member and broker procedures, customer instructions, account buying power, deadlines, and risk controls also matter. Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power.",
+  "context": "Do not assume a broker will handle every in-the-money call in exactly the same way. OCC's exercise-by-exception process can apply to expiring U.S. Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power. This operational check is more reliable than memorizing a universal “$0.01 ITM means automatic exercise” rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "listed options, but clearing-member and broker procedures, customer instructions, account buying power, deadlines, and risk controls also matter.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5696,
+    5855
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power.",
+  "context_fill_quotes": {
+    "entry_condition": "Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before expiration, verify your broker's procedures for exercise instructions, expiring positions, automatic exercise thresholds, and insufficient buying power."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

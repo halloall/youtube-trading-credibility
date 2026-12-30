@@ -1,0 +1,73 @@
+{
+  "claim_id": "0f8dda726592a46f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d61e0af54961510c",
+  "source_url": "https://chartmini.com/blog/average-true-range-atr-measuring-volatility-for-smarter-trading-2026",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ATR Formula and Free Excel Calculator (Wilder 14) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For multi-interval rules, see our multiple timeframe analysis guide. When two charting programs display different ATR numbers on the same symbol, audit these 10 data controls before assuming a calculation bug: Traders frequently confuse ATR with four other range or dispersion metrics.",
+  "context": "Furthermore, always read ATR on completed bars: an unclosed daily candle at 10:15 ET reflects only 45 minutes of high-low movement and will pull the live ATR reading artificially low until the session closes. For multi-interval rules, see our multiple timeframe analysis guide. Traders frequently confuse ATR with four other range or dispersion metrics. Each answers a distinct mathematical question:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6778,
+    6986
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Furthermore, always read ATR on completed bars: an unclosed daily candle at 10:15 ET reflects only 45 minutes of high-low movement and will pull the live ATR reading artificially low until the session closes.",
+  "context_fill_quotes": {
+    "timeframe": "Furthermore, always read ATR on completed bars: an unclosed daily candle at 10:15 ET reflects only 45 minutes of high-low movement and will pull the live ATR reading artificially low until the session closes."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Furthermore, always read ATR on completed bars: an unclosed daily candle at 10:15 ET reflects only 45 minutes of high-low movement and will pull the live ATR reading artificially low until the session closes."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

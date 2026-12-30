@@ -1,0 +1,71 @@
+{
+  "claim_id": "2708637b70c7f12c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then if you watch they are pretty much the same thing right now going to hope good comes back. If it doesn't come back as it's going down I'll look out for more entries right 5 minute time frame. No clear PII for entry yet around here. All right, it's currently going down. No clear PI for sell entry.",
+  "context": "Then if you watch they are pretty much the same thing right now going to hope good comes back. If it doesn't come back as it's going down I'll look out for more entries right 5 minute time frame. All right, it's currently going down. No clear PI for sell entry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "No clear PII for entry yet around here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12568,
+    12668
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it doesn't come back as it's going down I'll look out for more entries right 5 minute time frame.",
+  "context_fill_quotes": {
+    "timeframe": "If it doesn't come back as it's going down I'll look out for more entries right 5 minute time frame."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "If it doesn't come back as it's going down I'll look out for more entries right 5 minute time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

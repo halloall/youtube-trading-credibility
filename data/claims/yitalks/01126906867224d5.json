@@ -1,0 +1,80 @@
+{
+  "claim_id": "01126906867224d5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "99b94a8455c72dbd",
+  "source_url": "https://chartmini.com/blog/how-to-read-level-2-order-book",
+  "published_at": "2026-10-16T00:00:00Z",
+  "title": "How to Read a Level 2 Order Book: Worked Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move. Now submit a separate hypothetical 800-share buy limit at 150.07, starting from the original snapshot rather than the depleted book.",
+  "context": "The remaining displayed ask quantity at 150.08 would be 850 shares if no other update occurred. A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move. In the same model, 150 shares at 150.06 and 300 at 150.07 are immediately eligible: 450 shares, with a combined value of 67,530.00 and an average of approximately 150.0667. The next ask, 150.08, is above the limit, so the remaining 350 shares do not execute immediately.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3750,
+    3866
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move.",
+  "context_fill_quotes": {
+    "entry_condition": "A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A larger total bid than ask elsewhere in the ladder would not change this arithmetic or predict the next price move."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The next ask, 150.08, is above the limit, so the remaining 350 shares do not execute immediately."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

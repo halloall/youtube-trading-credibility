@@ -1,0 +1,72 @@
+{
+  "claim_id": "f2194d008f926dc6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "08254db9648f62f2",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-trading-volatility-like-a-pro-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Bollinger Bands Strategies: Squeeze, Bounce, Band Walk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Require closed-bar confirmation: Wait for the candle to close completely before verifying band status or %b values. Define structural invalidation: Place your stop loss beyond the 20-period SMA for trend trades, or beyond the swing wick extreme for range trades. Calculate risk size: Ensure total capital risk does not exceed 1% of account equity based on the distance to your structural stop.",
+  "context": "Verify independent price level: Confirm that the band interaction coincides with an established chart support, resistance, or breakout level. Require closed-bar confirmation: Wait for the candle to close completely before verifying band status or %b values. Calculate risk size: Ensure total capital risk does not exceed 1% of account equity based on the distance to your structural stop. Practice volatility identification using historical charts on ChartMini:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Define structural invalidation: Place your stop loss beyond the 20-period SMA for trend trades, or beyond the swing wick extreme for range trades.",
+  "target_rule": null,
+  "risk_rule": "Calculate risk size: Ensure total capital risk does not exceed 1% of account equity based on the distance to your structural stop.",
+  "filters": [
+    "sma",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Define structural invalidation: Place your stop loss beyond the 20-period SMA for trend trades, or beyond the swing wick extreme for range trades. Calculate risk size: Ensure total capital risk does not exceed 1% of account equity based on the distance to your structural stop.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "text": "Define structural invalidation: Place your stop loss beyond the 20-period SMA for trend trades, or beyond the swing wick extreme for range trades."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

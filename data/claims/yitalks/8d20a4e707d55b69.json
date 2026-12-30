@@ -1,0 +1,83 @@
+{
+  "claim_id": "8d20a4e707d55b69",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6c3702e8bff934e0",
+  "source_url": "https://chartmini.com/blog/weighted-moving-average-tradingview-wma-indicator-tutorial-2026",
+  "published_at": "2026-06-07T00:00:00Z",
+  "title": "Weighted Moving Average Explained: TradingView WMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Yes. WMA is a lagging indicator because it is calculated from past prices. It typically lags less than a comparable SMA, but it still reacts after price has already moved. Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points. There is no universal best setting.",
+  "context": "Yes. WMA is a lagging indicator because it is calculated from past prices. Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points. There is no universal best setting.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14520,
+    14630
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points.",
+  "context_fill_quotes": {
+    "exit": "Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Fidelity's WMA guide notes that all moving averages, including WMA, experience delay at entry and exit points."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit points."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

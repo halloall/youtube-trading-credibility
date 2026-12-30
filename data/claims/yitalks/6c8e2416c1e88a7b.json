@@ -1,0 +1,81 @@
+{
+  "claim_id": "6c8e2416c1e88a7b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae7433d05c6ce1eb",
+  "source_url": "https://chartmini.com/blog/position-sizing-dont-let-one-trade-ruin-your-portfolio-2026",
+  "published_at": "2026-10-23T00:00:00Z",
+  "title": "Position Sizing Explained: Risk Per Trade Formula and Simulator Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "To maintain consistent risk, you need an exact mathematical calculation adapted to the asset class you trade. $$\\text{Position Size (Shares)} = \\frac{\\text{Account Size} \\times \\text{Risk } %}{\\text{Entry Price} - \\text{Stop-Loss Price}}$$ Worked Numerical Example (Apple Inc.",
+  "context": "Instead of buying a random number of shares or putting your entire account into one trade, position sizing forces you to work backward from your maximum acceptable loss. To maintain consistent risk, you need an exact mathematical calculation adapted to the asset class you trade. Worked Numerical Example (Apple Inc. / AAPL):",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "$$\\text{Position Size (Shares)} = \\frac{\\text{Account Size} \\times \\text{Risk } %}{\\text{Entry Price} - \\text{Stop-Loss Price}}$$",
+  "exit_rule": null,
+  "stop_rule": "$$\\text{Position Size (Shares)} = \\frac{\\text{Account Size} \\times \\text{Risk } %}{\\text{Entry Price} - \\text{Stop-Loss Price}}$$",
+  "target_rule": null,
+  "risk_rule": "$$\\text{Position Size (Shares)} = \\frac{\\text{Account Size} \\times \\text{Risk } %}{\\text{Entry Price} - \\text{Stop-Loss Price}}$$",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2140,
+    2176
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Worked Numerical Example (Apple Inc.",
+  "context_fill_quotes": {
+    "asset": "Worked Numerical Example (Apple Inc."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Worked Numerical Example (Apple Inc."
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "$$\\text{Position Size (Shares)} = \\frac{\\text{Account Size} \\times \\text{Risk } %}{\\text{Entry Price} - \\text{Stop-Loss Price}}$$"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

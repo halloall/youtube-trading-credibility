@@ -1,0 +1,83 @@
+{
+  "claim_id": "f837630ab5d248e3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This disconnect signals weakening momentum and is often a precursor to a reversal. Price: Makes a higher high (new peak). RSI: Makes a LOWER high (the momentum peak is lower than the previous one). Meaning: Buyers pushed price higher, but the buying momentum is weaker. The rally is losing steam. Action: Look for a sell setup at the next resistance level. Price: Makes a lower low (new trough).",
+  "context": "Price: Makes a higher high (new peak). RSI: Makes a LOWER high (the momentum peak is lower than the previous one). The rally is losing steam. Action: Look for a sell setup at the next resistance level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5711,
+    5786
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one).",
+  "context_fill_quotes": {
+    "entry_condition": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

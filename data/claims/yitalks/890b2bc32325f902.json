@@ -1,0 +1,123 @@
+{
+  "claim_id": "890b2bc32325f902",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "377e87af8e61ea0d",
+  "source_url": "https://chartmini.com/blog/candlestick-patterns-that-actually-work-high-probability-trading-setups-2026",
+  "published_at": "2026-06-02T00:00:00Z",
+  "title": "Candlestick Pattern Setups 2026: Confirmation Checklist and Trade Filters | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Don't anticipate mid-candle—wait for confirmation. Enter on a pullback to the engulfing candle's midpoint or on a break above its high. Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at. Target: Next resistance level, or an acceptable reward-to-risk ratio based on your strategy. Example: Stock XYZ has been in a downtrend from $60 to $50.",
+  "context": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high. Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at. Example: Stock XYZ has been in a downtrend from $60 to $50.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high.",
+  "exit_rule": "Target: Next resistance level, or an acceptable reward-to-risk ratio based on your strategy.",
+  "stop_rule": "Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at.",
+  "target_rule": "Target: Next resistance level, or an acceptable reward-to-risk ratio based on your strategy.",
+  "risk_rule": "Target: Next resistance level, or an acceptable reward-to-risk ratio based on your strategy.",
+  "filters": [
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3719,
+    4054
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high.",
+  "context_fill_quotes": {
+    "entry_condition": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high.",
+    "stop": "Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at.",
+    "asset": "Stock XYZ has been in a downtrend from $60 to $50."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Stock XYZ has been in a downtrend from $60 to $50."
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Enter on a pullback to the engulfing candle's midpoint or on a break above its high."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop Loss: Below the engulfing candle's low, or below the support level the pattern formed at."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: Next resistance level, or an acceptable reward-to-risk ratio based on your strategy."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

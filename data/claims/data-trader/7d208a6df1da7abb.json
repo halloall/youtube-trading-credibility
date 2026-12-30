@@ -1,0 +1,82 @@
+{
+  "claim_id": "7d208a6df1da7abb",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "And finally, we have an inverse fair value gap forming near that manipulation. Once these three criteria are met, we move to step four, the final step, which is the entry. For the entry, we place a buy position at the close of the inverse fair value gap. The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss.",
+  "context": "And finally, we have an inverse fair value gap forming near that manipulation. Once these three criteria are met, we move to step four, the final step, which is the entry. The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss. Or, if you're aiming for a bigger move, you can instead target the liquidity resting at the highs.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once these three criteria are met, we move to step four, the final step, which is the entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5576,
+    5668
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once these three criteria are met, we move to step four, the final step, which is the entry.",
+  "context_fill_quotes": {
+    "entry_condition": "Once these three criteria are met, we move to step four, the final step, which is the entry."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once these three criteria are met, we move to step four, the final step, which is the entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once these three criteria are met, we move to step four, the final step, which is the entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

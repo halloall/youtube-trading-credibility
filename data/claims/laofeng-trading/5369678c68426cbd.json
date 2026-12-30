@@ -1,0 +1,94 @@
+{
+  "claim_id": "5369678c68426cbd",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "No confirmation, it bounced back down again. >> Look, here, perhaps with the close of this candle, there might be a confirmation. If the price confirms a short-term rise , it might look to target this 152 level . Let’s see if this segment is tradable. Entry at this OB, stop loss at this level, take profit here.",
+  "context": "No confirmation, it bounced back down again. >> Look, here, perhaps with the close of this candle, there might be a confirmation. Let’s see if this segment is tradable. Entry at this OB, stop loss at this level, take profit here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If the price confirms a short-term rise , it might look to target this 152 level .",
+  "stop_rule": "Entry at this OB, stop loss at this level, take profit here.",
+  "target_rule": "If the price confirms a short-term rise , it might look to target this 152 level .",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8561,
+    8621
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Entry at this OB, stop loss at this level, take profit here.",
+  "context_fill_quotes": {
+    "stop": "Entry at this OB, stop loss at this level, take profit here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entry at this OB, stop loss at this level, take profit here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry at this OB, stop loss at this level, take profit here."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the price confirms a short-term rise , it might look to target this 152 level ."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

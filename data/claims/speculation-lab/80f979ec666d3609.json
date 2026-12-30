@@ -1,0 +1,91 @@
+{
+  "claim_id": "80f979ec666d3609",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "02edee6b3e3e3c27",
+  "source_url": "https://haowenji.com/articles/x-2129044847113977857",
+  "published_at": "2026-12-05T03:03:45Z",
+  "title": "被《巴伦周刊》称为华尔街终极交易高手的Trader Vic，连续18年收益率都超过72%，他最正宗的123法则和2B法则 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "因为不是每一笔都能走到目标 所以到了三倍 先平掉一半 剩下的一半止损提到能保住两倍利润的地方 等反方向出现一二三或者 2B 再走 看两笔他自己的单子 第一笔是一二三的例子",
+  "context": "所以到了三倍 先平掉一半 等反方向出现一二三或者 2B 再走 看两笔他自己的单子",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "先平掉一半",
+  "stop_rule": "剩下的一半止损提到能保住两倍利润的地方",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "所以到了三倍 剩下的一半止损提到能保住两倍利润的地方",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "三倍",
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2058,
+    2063
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "先平掉一半",
+  "context_fill_quotes": {
+    "exit": "先平掉一半"
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "先平掉一半"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "剩下的一半止损提到能保住两倍利润的地方"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": 0.5,
+      "text": "先平掉一半"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

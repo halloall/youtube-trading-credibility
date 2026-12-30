@@ -1,0 +1,95 @@
+{
+  "claim_id": "d886389813988cab",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An indicator line drawn on a computer screen cannot stop price from falling. Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders. When price appears to \"bounce\" off the 20 EMA, it is not because the line exerted magnetic repulsion it is because buyers stepped in at a structural price level that happened to coincide with the average.",
+  "context": "An indicator line drawn on a computer screen cannot stop price from falling. Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders. it is because buyers stepped in at a structural price level that happened to coincide with the average. When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5599,
+    5704
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders.",
+  "context_fill_quotes": {
+    "entry_condition": "Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Price moves because of order flow—the balance between aggressive market buy orders and limit sell orders."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides."
+      },
+      {
+        "block": "crossover",
+        "indicator": "EMA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "When the market enters a consolidation or trading range, treating the EMA as support or resistance leads to severe whipsaws: price repeatedly crosses above and below the line, triggering losing breakout entries on both sides."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

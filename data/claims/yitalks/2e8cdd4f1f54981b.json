@@ -1,0 +1,100 @@
+{
+  "claim_id": "2e8cdd4f1f54981b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1e4f32c70be4cc5b",
+  "source_url": "https://chartmini.com/blog/moving-averages-explained-tradingview-built-in-indicator-tutorial",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Moving Averages Explained (2026): SMA vs EMA & TradingView | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In strong trends, waiting for a 50/200 crossover enters far too late. Swing and intraday traders monitor the zone between a rising 9 EMA and 20 EMA: when price pulls back into that pocket on declining volume and prints a bullish close back above the 9 EMA, the stop loss can be tucked tightly underneath the pullback low. In a horizontal trading range, price oscillates above and below the mean.",
+  "context": "See our dedicated Golden Cross and Death Cross strategy guide for historical win-rate data. In strong trends, waiting for a 50/200 crossover enters far too late. In a horizontal trading range, price oscillates above and below the mean. A fast average and slow average will cross back and forth repeatedly, buying the top of the range and selling the bottom.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "In strong trends, waiting for a 50/200 crossover enters far too late.",
+  "exit_rule": null,
+  "stop_rule": "Swing and intraday traders monitor the zone between a rising 9 EMA and 20 EMA: when price pulls back into that pocket on declining volume and prints a bullish close back above the 9 EMA, the stop loss can be tucked tightly underneath the pullback low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4509,
+    4578
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In strong trends, waiting for a 50/200 crossover enters far too late.",
+  "context_fill_quotes": {
+    "entry_condition": "In strong trends, waiting for a 50/200 crossover enters far too late."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "In strong trends, waiting for a 50/200 crossover enters far too late."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "See our dedicated Golden Cross and Death Cross strategy guide for historical win-rate data."
+      },
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "In a horizontal trading range, price oscillates above and below the mean."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "above",
+      "period": 9.0,
+      "value": null,
+      "unit": "price",
+      "text": "Swing and intraday traders monitor the zone between a rising 9 EMA and 20 EMA: when price pulls back into that pocket on declining volume and prints a bullish close back above the 9 EMA, the stop loss can be tucked tightly underneath the pullback low."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

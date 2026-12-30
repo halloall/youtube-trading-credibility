@@ -1,0 +1,83 @@
+{
+  "claim_id": "fa0c25564c26ac43",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3a0c4a1c2e4cdb97",
+  "source_url": "https://chartmini.com/blog/three-white-soldiers-candlestick-pattern-bullish-reversal-signal-2026",
+  "published_at": "2026-01-25T00:00:00Z",
+  "title": "Three White Soldiers Candlestick Pattern: Bullish Reversal Signal | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The pattern works best after extended downtrends, at key support levels, and when accompanied by expanding volume. It tells a psychological story of sellers exhausting themselves, shorts covering, and new buyers committing capital. When all these elements align, Three White Soldiers frequently marks the beginning of substantial upside moves.",
+  "context": "Three consecutive strong bullish candles, each opening within the prior body and closing near its high, reveals sustained buying pressure and a shift from bearish to bullish control. The pattern works best after extended downtrends, at key support levels, and when accompanied by expanding volume. When all these elements align, Three White Soldiers frequently marks the beginning of substantial upside moves. But it's not magic.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Three consecutive strong bullish candles, each opening within the prior body and closing near its high, reveals sustained buying pressure and a shift from bearish to bullish control.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19409,
+    19591
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Three consecutive strong bullish candles, each opening within the prior body and closing near its high, reveals sustained buying pressure and a shift from bearish to bullish control.",
+  "context_fill_quotes": {
+    "entry_condition": "Three consecutive strong bullish candles, each opening within the prior body and closing near its high, reveals sustained buying pressure and a shift from bearish to bullish control."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Three consecutive strong bullish candles, each opening within the prior body and closing near its high, reveals sustained buying pressure and a shift from bearish to bullish control."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The pattern works best after extended downtrends, at key support levels, and when accompanied by expanding volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,76 @@
+{
+  "claim_id": "569c86243624ec21",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f84565b85fa0f56",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-trend-following-and-divergence-trading-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Divergence: Types and False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Divergence can persist: In a strong trend, you might see three or four consecutive divergences before any real pullback happens. MACD is lagging: Because it uses MACD settings based on completed price data, its divergence appears only after the underlying swings have formed.",
+  "context": "Divergence is just a measurement of lagging data, not a crystal ball. Divergence can persist: In a strong trend, you might see three or four consecutive divergences before any real pullback happens. Sideways markets create noise: In tight ranges, MACD will whip up and down, creating endless \"divergence\" signals that mean nothing. No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3685,
+    3851
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level.",
+  "context_fill_quotes": {
+    "timeframe": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

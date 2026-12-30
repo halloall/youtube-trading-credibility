@@ -1,0 +1,88 @@
+{
+  "claim_id": "2cc4de5ffa4dd2bf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "I started selling from this zone. Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to. So price got there and started buying, but I was still looking to sell, right? And if you even check your daily, it was also there. Notice a daily time frame key level as well.",
+  "context": "I started selling from this zone. Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to. And if you even check your daily, it was also there. Notice a daily time frame key level as well.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to.",
+  "exit_rule": "So price got there and started buying, but I was still looking to sell, right?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9647,
+    9913
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to.",
+  "context_fill_quotes": {
+    "entry_condition": "Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to.",
+    "timeframe": "And if you even check your daily, it was also there."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And if you even check your daily, it was also there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

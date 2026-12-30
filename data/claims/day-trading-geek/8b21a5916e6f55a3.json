@@ -1,0 +1,86 @@
+{
+  "claim_id": "8b21a5916e6f55a3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, I believe you guys got it. So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here. So, selling you know, we are having a sell setup, so I'm skeptical a little bit. Or what? All right, something like this.",
+  "context": "So, I believe you guys got it. So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here. Or what? All right, something like this.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here.",
+  "exit_rule": "So, selling you know, we are having a sell setup, so I'm skeptical a little bit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9278,
+    9484
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here.",
+  "context_fill_quotes": {
+    "entry_condition": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here.",
+    "timeframe": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, from a monthly view So, this is like a monthly drawn liquidity and then from a daily time frame, remember when I marked out daily time frame, there was a buy key level that the price got to around here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

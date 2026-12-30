@@ -1,0 +1,94 @@
+{
+  "claim_id": "41bce778f3949144",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "a7736dbcf3582734",
+  "source_url": "https://haowenji.com/articles/x-2114233984863686656",
+  "published_at": "2026-10-25T06:05:58Z",
+  "title": "这个MACD三背离策略太强了，西班牙交易员 David 用它连拿五届交易冠军，90天收益率 2200% 破了交易赛纪录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "先拿近的 行情走顺了再去拿远的 第五步是止损 止损只在赚钱以后才挪 亏钱的时候不动 先挪到保本：做多挂在进场价上面一到一点五点 做空挂在下面",
+  "context": "行情走顺了再去拿远的 第五步是止损 亏钱的时候不动 先挪到保本：做多挂在进场价上面一到一点五点",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "先挪到保本：做多挂在进场价上面一到一点五点",
+  "exit_rule": null,
+  "stop_rule": "先挪到保本：做多挂在进场价上面一到一点五点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1643,
+    1664
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "先挪到保本：做多挂在进场价上面一到一点五点",
+  "context_fill_quotes": {
+    "entry_condition": "先挪到保本：做多挂在进场价上面一到一点五点",
+    "stop": "先挪到保本：做多挂在进场价上面一到一点五点"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "先挪到保本：做多挂在进场价上面一到一点五点"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "先挪到保本：做多挂在进场价上面一到一点五点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "先挪到保本:做多挂在进场价上面一到一点五点"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "text": "先挪到保本:做多挂在进场价上面一到一点五点"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "a4a4cef353448d8b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f2e59b31c7ef60a9",
+  "source_url": "https://chartmini.com/blog/what-moves-exchange-rates-key-factors-in-forex-markets-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "What Moves Exchange Rates? 9 Forex Drivers Explained | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Identify technical structure: Align the macro surprise with higher-timeframe support and resistance levels. Cap maximum headline risk: Never risk more than 1% of account equity on an unhedged news-driven breakout. Trading fundamental events in live accounts often leads to slippage and emotional decision-making.",
+  "context": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering. Identify technical structure: Align the macro surprise with higher-timeframe support and resistance levels. Trading fundamental events in live accounts often leads to slippage and emotional decision-making. Testing your technical setups during volatile historical event windows provides risk-free calibration.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Cap maximum headline risk: Never risk more than 1% of account equity on an unhedged news-driven breakout.",
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1890,
+    2018
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering.",
+  "context_fill_quotes": {
+    "entry_condition": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Measure spread widening: Wait for the post-release bid-ask spread to normalize back to under 1.5 pips on majors before entering."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

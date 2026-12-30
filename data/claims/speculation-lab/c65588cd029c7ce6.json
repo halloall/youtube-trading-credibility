@@ -1,0 +1,88 @@
+{
+  "claim_id": "c65588cd029c7ce6",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "b011c03fabe646e4",
+  "source_url": "https://haowenji.com/articles/x-2120004225644339200",
+  "published_at": "2026-11-10T04:09:29Z",
+  "title": "华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，这是他的策略！！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "一分钟就拉了两百多点 八点三十一分冲到了两万九千九百二十多 价格在公允价上面两百多点 所以这天就只找做空的机会 后面有一根阴线比前一根长 可收盘没跌破前一根的最低点 不算位移 K 线",
+  "context": "八点三十一分冲到了两万九千九百二十多 价格在公允价上面两百多点 后面有一根阴线比前一根长 可收盘没跌破前一根的最低点",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "价格在公允价上面两百多点",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2527,
+    2539
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "价格在公允价上面两百多点",
+  "context_fill_quotes": {
+    "entry_condition": "价格在公允价上面两百多点"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "价格在公允价上面两百多点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "价格在公允价上面两百多点"
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "可收盘没跌破前一根的最低点"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

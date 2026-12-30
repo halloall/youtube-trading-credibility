@@ -1,0 +1,71 @@
+{
+  "claim_id": "e8437d311fe6bb93",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A 9 EMA gives 20% weight to the latest close, while a 200 EMA gives less than 1%. Primary Function: EMA serves best as a trend direction filter and dynamic structure reference, never as an isolated, automatic buy/sell trigger. Standard TradingView Lengths: 9 EMA for intraday momentum, 21 EMA for swing pullbacks, 50 EMA for intermediate trend, and 200 EMA for institutional macro trend. EMA vs.",
+  "context": "A 9 EMA gives 20% weight to the latest close, while a 200 EMA gives less than 1%. Primary Function: EMA serves best as a trend direction filter and dynamic structure reference, never as an isolated, automatic buy/sell trigger. EMA vs. SMA: EMA turns faster because recent candles dominate the calculation",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A 9 EMA gives 20% weight to the latest close, while a 200 EMA gives less than 1%.",
+  "filters": [
+    "ema",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

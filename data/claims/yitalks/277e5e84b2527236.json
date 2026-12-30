@@ -1,0 +1,82 @@
+{
+  "claim_id": "277e5e84b2527236",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b350c80edaf29422",
+  "source_url": "https://chartmini.com/blog/gap-trading-strategies",
+  "published_at": "2026-09-22T00:00:00Z",
+  "title": "Gap Trading Strategies: Gap-and-Go and Gap Fill | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A Gap Fill strategy waits for evidence that price is moving back toward a predefined reference such as the previous regular-session close. The gap itself is not an entry signal. Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions.",
+  "context": "A Gap-and-Go strategy waits for evidence that price is continuing in the direction of the opening gap. A Gap Fill strategy waits for evidence that price is moving back toward a predefined reference such as the previous regular-session close. Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions. That keeps a continuation example from being relabeled as a fill setup after the outcome is known.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "The gap itself is not an entry signal.",
+  "exit_rule": null,
+  "stop_rule": "Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    524,
+    692
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions.",
+  "context_fill_quotes": {
+    "stop": "Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Before testing either strategy, define the opening price, opening range, confirmation rule, invalidation rule, fill reference, expiry window, and execution assumptions."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

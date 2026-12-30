@@ -1,0 +1,82 @@
+{
+  "claim_id": "68cdf9fe563431d7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2469e57c5e97e6a9",
+  "source_url": "https://chartmini.com/blog/forex-risk-management-guide",
+  "published_at": "2026-05-05T00:00:00Z",
+  "title": "Forex risk management: the only skill that keeps you alive | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If price reaches 1.0985, the support has failed and there's no reason to remain in the trade. The stop placement determines the stop distance (entry price minus stop price), which feeds into the position sizing formula. Stops should not be placed at arbitrary pip distances (\"I always use a 20-pip stop\").",
+  "context": "If you're buying EUR/USD because price bounced off support at 1.1000, the stop belongs below that support level, perhaps 1.0985. If price reaches 1.0985, the support has failed and there's no reason to remain in the trade. Stops should not be placed at arbitrary pip distances (\"I always use a 20-pip stop\"). A 20-pip stop might be too tight for a volatile pair on the 4-hour chart (getting stopped out by normal price fluctuation) and too wide for a calm pair on the 15-minute chart (risking more than necessary).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If price reaches 1.0985, the support has failed and there's no reason to remain in the trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The stop placement determines the stop distance (entry price minus stop price), which feeds into the position sizing formula.",
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3256,
+    3349
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If price reaches 1.0985, the support has failed and there's no reason to remain in the trade.",
+  "context_fill_quotes": {
+    "entry_condition": "If price reaches 1.0985, the support has failed and there's no reason to remain in the trade."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If price reaches 1.0985, the support has failed and there's no reason to remain in the trade."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 0.0,
+        "value": null,
+        "text": "If you're buying EUR/USD because price bounced off support at 1.1000, the stop belongs below that support level, perhaps 1.0985."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

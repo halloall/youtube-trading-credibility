@@ -1,0 +1,88 @@
+{
+  "claim_id": "92cd3b1e795308fb",
+  "channel": "罗尼的图表",
+  "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+  "source_type": "blog",
+  "source_id": "9032190a61a1cc36",
+  "source_url": "https://www.tradingview.com/chart/EURUSD/F6QGSF3L-EURUSD-Short/",
+  "published_at": "2019-08-01T03:25:01Z",
+  "title": "EURUSD Short",
+  "language": "zh-Hans",
+  "quoted_text": "Price broke 1.1110 level support level, It will continue to fall in the future. Investors are advised to remain short, TP1 1.0950 TP2 1.0870 Follow Me !",
+  "context": "Price broke 1.1110 level support level, It will continue to fall in the future. TP1 1.0950 TP2 1.0870",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It will continue to fall in the future.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    40,
+    79
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It will continue to fall in the future.",
+  "context_fill_quotes": {
+    "entry_condition": "It will continue to fall in the future."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "It will continue to fall in the future."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price broke 1.1110 level support level,"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

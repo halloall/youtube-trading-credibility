@@ -1,0 +1,67 @@
+{
+  "claim_id": "4de6d97e6074815a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b29032c489910200",
+  "source_url": "https://chartmini.com/blog/what-are-futures-explained",
+  "published_at": "2026-05-07T00:00:00Z",
+  "title": "What are futures? A clear explanation in under 5 minutes | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Smaller minimum trade sizes (micro lots of 1,000 units), no contract expiration to manage, and a wider selection of currency pairs. If your interest is in stock indices (S&P 500, Nasdaq), futures are the most direct way to trade them with leverage.",
+  "context": "If your interest is in currency markets, spot forex through a retail broker is more accessible. Smaller minimum trade sizes (micro lots of 1,000 units), no contract expiration to manage, and a wider selection of currency pairs. Micro E-mini contracts are sized appropriately for retail accounts, and the centralized exchange structure provides some advantages (transparent volume, regulated execution, no broker conflict of interest). The trading skills transfer between markets.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

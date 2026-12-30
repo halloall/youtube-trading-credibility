@@ -1,0 +1,72 @@
+{
+  "claim_id": "8a40e4232ab02ed2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For US equity-index futures, a common research anchor is the first 30 minutes of cash-market trading from 9:30 to 10:00 a.m. America/New_York. NYSE documents its core opening bell at 9:30 a.m. ET, when cash equity volume enters the market alongside CME index futures. To test an illustrative five-minute long-only rule set: Record the contract month, session timezone, and data feed.",
+  "context": "America/New_York. NYSE documents its core opening bell at 9:30 a.m. To test an illustrative five-minute long-only rule set: Record the contract month, session timezone, and data feed.",
+  "asset_class": "equity",
+  "assets": [
+    "CME"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "ET, when cash equity volume enters the market alongside CME index futures.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "ET, when cash equity volume enters the market alongside CME index futures."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

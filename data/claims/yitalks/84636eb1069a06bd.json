@@ -1,0 +1,87 @@
+{
+  "claim_id": "84636eb1069a06bd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In the search bar, type Moving Average Exponential or simply EMA. Select the official TradingView built-in indicator located under the Technicals section. Hover your cursor over the indicator title (EMA 9 close) in the top-left corner of the chart pane and click the gear icon (Settings), or double-click directly on the EMA line on the chart. Under the Inputs tab:",
+  "context": "In the search bar, type Moving Average Exponential or simply EMA. Select the official TradingView built-in indicator located under the Technicals section. Under the Inputs tab: Length: Change from the default 9 to your target lookback period (e.g.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Length: Change from the default 9 to your target lookback period (e.g.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4540,
+    4610
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Length: Change from the default 9 to your target lookback period (e.g.",
+  "context_fill_quotes": {
+    "target": "Length: Change from the default 9 to your target lookback period (e.g."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Length: Change from the default 9 to your target lookback period (e.g."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Length: Change from the default 9 to your target lookback period (e.g."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

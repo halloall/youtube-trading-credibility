@@ -1,0 +1,97 @@
+{
+  "claim_id": "e9ddb19493d93e37",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Slightly lower second high (P_2 < P_1 by 0.15 to 0.40 x ATR_14): sellers stepped in ahead of the prior high and showed early buyer fatigue before the neckline break. Brief liquidity sweep / bull trap (P_2 > P_1 intrabar, followed by a close back below P_1): breakout buyers and resting buy-stops above P_1 are triggered and immediately trapped when the candle closes back inside the range.",
+  "context": "Exact or near-equal high (|P_2 - P_1| <= 0.15 x ATR_14): buyers halted inside the same resistance zone as the first swing. Slightly lower second high (P_2 < P_1 by 0.15 to 0.40 x ATR_14): sellers stepped in ahead of the prior high and showed early buyer fatigue before the neckline break. All three variations still require the completed neckline close (Close < N) to confirm the bearish structure break. Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio.",
+  "exit_rule": null,
+  "stop_rule": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2702,
+    2810
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio.",
+  "context_fill_quotes": {
+    "entry_condition": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio.",
+    "stop": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Many traders try to short right at P_2 with a tight stop above P_1 to capture a larger reward-to-risk ratio."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

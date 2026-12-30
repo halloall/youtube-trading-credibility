@@ -1,0 +1,68 @@
+{
+  "claim_id": "11062182087ff233",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6518993dbd32d9f8",
+  "source_url": "https://chartmini.com/blog/gold-trading-practice-xauusd-replay",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "XAUUSD Replay Practice: Gold Historical Chart Training | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In a replay exercise, you return to an earlier point in the chart, hide the candles that came later, and reveal the historical sequence progressively. The exercise is useful because a finished chart makes hindsight difficult to control. Once the full move is visible, a breakout, reversal, or failed setup can look obvious. Replay forces you to decide while the outcome is still hidden.",
+  "context": "In a replay exercise, you return to an earlier point in the chart, hide the candles that came later, and reveal the historical sequence progressively. The exercise is useful because a finished chart makes hindsight difficult to control. Replay forces you to decide while the outcome is still hidden. A practical session records questions such as:",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

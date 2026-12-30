@@ -1,0 +1,73 @@
+{
+  "claim_id": "8fa9e2208571510c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2d276d17e318ba52",
+  "source_url": "https://chartmini.com/blog/can-you-backtest-for-free-on-tradingview",
+  "published_at": "2026-10-22T00:00:00Z",
+  "title": "Can You Backtest for Free on TradingView? Free Limits vs Pro & Alternatives (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Testing how a setup performs across different market volatility regimes (such as bear markets or rate hike cycles) is impossible with such a shallow sample size. Professional traders analyze the 1-hour or 4-hour chart for trend direction and execute on the 5-minute chart for entry timing. Because free accounts are restricted to daily replay, you cannot synchronize multi-timeframe intraday replay.",
+  "context": "However, on a 5-minute intraday chart, 5,000 bars represents roughly 40 trading days (less than two months). Testing how a setup performs across different market volatility regimes (such as bear markets or rate hike cycles) is impossible with such a shallow sample size. Because free accounts are restricted to daily replay, you cannot synchronize multi-timeframe intraday replay. Automated backtesting on TradingView frequently suffers from \"look-ahead bias\" or unrealistic fill assumptions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "bear market",
+  "entry_rule": "Professional traders analyze the 1-hour or 4-hour chart for trend direction and execute on the 5-minute chart for entry timing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4713,
+    4822
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Because free accounts are restricted to daily replay, you cannot synchronize multi-timeframe intraday replay.",
+  "context_fill_quotes": {
+    "timeframe": "Because free accounts are restricted to daily replay, you cannot synchronize multi-timeframe intraday replay."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Because free accounts are restricted to daily replay, you cannot synchronize multi-timeframe intraday replay."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

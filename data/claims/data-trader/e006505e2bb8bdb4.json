@@ -1,0 +1,94 @@
+{
+  "claim_id": "e006505e2bb8bdb4",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "ExvoIqNglOk",
+  "source_url": "https://www.youtube.com/watch?v=ExvoIqNglOk",
+  "published_at": "2026-03-26T10:00:00Z",
+  "title": "The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "This completes the full SLC system for this setup. First we identified the structure, then we marked the high probability levels and finally we have confirmation. Which means we can now take a short trade here. The stop loss goes slightly above the supply level and to take profit target set at 2R. And in this example, price moved down and hits our take profit level perfectly.",
+  "context": "This completes the full SLC system for this setup. First we identified the structure, then we marked the high probability levels and finally we have confirmation. The stop loss goes slightly above the supply level and to take profit target set at 2R. And in this example, price moved down and hits our take profit level perfectly.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop loss goes slightly above the supply level and to take profit target set at 2R.",
+  "target_rule": "The stop loss goes slightly above the supply level and to take profit target set at 2R.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10990,
+    11077
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop loss goes slightly above the supply level and to take profit target set at 2R.",
+  "context_fill_quotes": {
+    "stop": "The stop loss goes slightly above the supply level and to take profit target set at 2R.",
+    "target": "The stop loss goes slightly above the supply level and to take profit target set at 2R."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop loss goes slightly above the supply level and to take profit target set at 2R."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "The stop loss goes slightly above the supply level and to take profit target set at 2R."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss goes slightly above the supply level and to take profit target set at 2R."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "The stop loss goes slightly above the supply level and to take profit target set at 2R."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

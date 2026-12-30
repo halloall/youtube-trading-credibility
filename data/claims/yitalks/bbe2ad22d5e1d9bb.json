@@ -1,0 +1,76 @@
+{
+  "claim_id": "bbe2ad22d5e1d9bb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "125042a04987274d",
+  "source_url": "https://chartmini.com/blog/exponential-moving-average-ema-tradingview-indicator-tutorial",
+  "published_at": "2026-10-21T00:00:00Z",
+  "title": "Exponential Moving Average Explained: TradingView EMA Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use EMA as a trend filter by evaluating price position relative to the EMA and observing the slope of the line. When price trades above a rising 50 EMA or 200 EMA, traders prioritize long setups. When price trades below a falling EMA, they prioritize short setups or stay in cash. The filter provides directional bias it does not replace specific entry triggers or stop-loss placement.",
+  "context": "Use EMA as a trend filter by evaluating price position relative to the EMA and observing the slope of the line. When price trades above a rising 50 EMA or 200 EMA, traders prioritize long setups. The filter provides directional bias it does not replace specific entry triggers or stop-loss placement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When price trades below a falling EMA, they prioritize short setups or stay in cash.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "When price trades below a falling EMA, they prioritize short setups or stay in cash."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

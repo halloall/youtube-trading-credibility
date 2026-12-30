@@ -1,0 +1,73 @@
+{
+  "claim_id": "cdd1940078bf8b84",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25226a610578f7c1",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-squeeze-strategy-catching-explosive-moves-2026",
+  "published_at": "2026-12-08T00:00:00Z",
+  "title": "Bollinger Bands Squeeze & Breakout Strategy: Rules & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For example, if an ETF trades at a 20-day SMA of $580.00, with an Upper Band of $585.80 and a Lower Band of $574.20: A BandWidth reading of 2.00% means the entire envelope spans just 2% of price. When BandWidth drops to its lowest level in 120 to 125 trading days (roughly 6 months), the chart enters an objective volatility squeeze. Traders use two complementary ways to detect a squeeze.",
+  "context": "For example, if an ETF trades at a 20-day SMA of $580.00, with an Upper Band of $585.80 and a Lower Band of $574.20: A BandWidth reading of 2.00% means the entire envelope spans just 2% of price. Traders use two complementary ways to detect a squeeze. Per StockCharts' TTM Squeeze reference and thinkorswim's TTM_Squeeze study, overlaying Keltner Channels (ATR-based) against Bollinger Bands (standard-deviation-based) creates a clear binary on/off trigger:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "When BandWidth drops to its lowest level in 120 to 125 trading days (roughly 6 months), the chart enters an objective volatility squeeze.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "For example, if an ETF trades at a 20-day SMA of $580.00, with an Upper Band of $585.80 and a Lower Band of $574.20: A BandWidth reading of 2.00% means the entire envelope spans just 2% of price.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.00%",
+      "2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When BandWidth drops to its lowest level in 120 to 125 trading days (roughly 6 months), the chart enters an objective volatility squeeze."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

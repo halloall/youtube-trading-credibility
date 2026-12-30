@@ -1,0 +1,86 @@
+{
+  "claim_id": "a15da9ae24acb2b3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "55433790f9f08d3b",
+  "source_url": "https://chartmini.com/blog/active-trader-pro-review-fidelity",
+  "published_at": "2026-12-14T00:00:00Z",
+  "title": "Fidelity Active Trader Pro: 2027 Sunset, Trader+ & Cost | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Enable Directed Trading (Settings → Trade → General), inspect a blank unsubmitted order ticket for account selection, share quantity, order type, time-in-force, and extended-hours toggles, and reconcile existing resting orders so you do not duplicate an open exit.",
+  "context": "Open Trader+ Desktop or Web and check that all three symbols and attached notes match your ATP list (enable the Notes column in Watchlist/Positions settings before flagging missing notes). Rebuild the chart template cleanly: check that \"20\" on screen matches an EMA on close rather than an SMA, verify both horizontal lines numerically, save the template, and use \"Save as\" whenever you want a second variant. Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027. If watchlists pass while the recreated chart defaults to five-minute bars instead of daily candles, log that migration as incomplete and fix the saved chart template before trading size.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Enable Directed Trading (Settings → Trade → General), inspect a blank unsubmitted order ticket for account selection, share quantity, order type, time-in-force, and extended-hours toggles, and reconcile existing resting orders so you do not duplicate an open exit.",
+  "stop_rule": null,
+  "target_rule": "Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9065,
+    9415
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027.",
+  "context_fill_quotes": {
+    "target": "Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027.",
+    "timeframe": "If watchlists pass while the recreated chart defaults to five-minute bars instead of daily candles, log that migration as incomplete and fix the saved chart template before trading size."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "If watchlists pass while the recreated chart defaults to five-minute bars instead of daily candles, log that migration as incomplete and fix the saved chart template before trading size."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Drag widgets across target monitors, restart Trader+ Desktop, and verify that layouts, Level 2, and hotkeys persist cleanly before retiring Classic ahead of 2027."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "0a8bee3759d90dc1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "3a7246d416fa1694",
+  "source_url": "https://swingtradingandcoffee.com/blog/stock-market-outlook-january-2027",
+  "published_at": "2026-12-25T17:46:00Z",
+  "title": "Stocks Erased December’s Selloff in 7 Days. Real Rally or Trap?",
+  "language": "en",
+  "quoted_text": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends. This post is general education, not financial advice. Nothing here is a recommendation to buy or sell any security. Trading stocks and options involves substantial risk, including the loss of your entire investment. We may hold positions in the securities mentioned.",
+  "context": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends. This post is general education, not financial advice. Trading stocks and options involves substantial risk, including the loss of your entire investment. We may hold positions in the securities mentioned.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Nothing here is a recommendation to buy or sell any security.",
+  "exit_rule": "Nothing here is a recommendation to buy or sell any security.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Trading stocks and options involves substantial risk, including the loss of your entire investment.",
+  "filters": [
+    "death_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11044,
+    11164
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends.",
+  "context_fill_quotes": {
+    "asset": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends.",
+    "timeframe": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Every count of past comebacks, death crosses and Januaries is our own math from S&P 500 daily closes, without dividends."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

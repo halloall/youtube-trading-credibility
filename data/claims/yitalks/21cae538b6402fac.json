@@ -1,0 +1,75 @@
+{
+  "claim_id": "21cae538b6402fac",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f132e1371c2a61c7",
+  "source_url": "https://chartmini.com/blog/futures-trading-simulator-free-practice",
+  "published_at": "2026-10-24T00:00:00Z",
+  "title": "Futures Trading Simulator: Best Free Platforms & Guide (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For free 24/7 practice without subscriptions, historical replay tools provide an effective zero-cost alternative. Futures contracts carry built-in financial leverage typically ranging from 10:1 to over 50:1 depending on day-trading margin rules. A single MES contract represents over $29,000 in underlying S&P 500 exposure for as little as $50 in day-trading margin.",
+  "context": "TradingView includes a built-in Paper Trading feature, but CME futures data (such as ES and NQ) is delayed by 10 minutes on free accounts unless you purchase a monthly real-time CME data package. For free 24/7 practice without subscriptions, historical replay tools provide an effective zero-cost alternative. A single MES contract represents over $29,000 in underlying S&P 500 exposure for as little as $50 in day-trading margin. Simulators reflect this high leverage, meaning small price swings generate significant percentage gains or losses.",
+  "asset_class": "futures",
+  "assets": [
+    "CME",
+    "ES",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5128,
+    5323
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "TradingView includes a built-in Paper Trading feature, but CME futures data (such as ES and NQ) is delayed by 10 minutes on free accounts unless you purchase a monthly real-time CME data package.",
+  "context_fill_quotes": {
+    "asset": "TradingView includes a built-in Paper Trading feature, but CME futures data (such as ES and NQ) is delayed by 10 minutes on free accounts unless you purchase a monthly real-time CME data package."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "TradingView includes a built-in Paper Trading feature, but CME futures data (such as ES and NQ) is delayed by 10 minutes on free accounts unless you purchase a monthly real-time CME data package."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

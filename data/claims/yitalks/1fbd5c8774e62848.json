@@ -1,0 +1,85 @@
+{
+  "claim_id": "1fbd5c8774e62848",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "They're not designed for buy-and-hold. Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%. The 3x leverage on the way down turned a bad year into a devastating one. For traders using them correctly (a few days to a week, clear trend, defined stop), leveraged ETFs can express directional conviction efficiently.",
+  "context": "They're not designed for buy-and-hold. Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%. For traders using them correctly (a few days to a week, clear trend, defined stop), leveraged ETFs can express directional conviction efficiently. For anyone holding them without active management, they're a slow-motion disaster in anything but a straight-line trend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%. For traders using them correctly (a few days to a week, clear trend, defined stop), leveraged ETFs can express directional conviction efficiently.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "33%",
+      "75%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5601,
+    5708
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%.",
+  "context_fill_quotes": {
+    "entry_condition": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Investors who bought TQQQ in January 2022 and held through the Nasdaq's 33% decline saw TQQQ drop over 75%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

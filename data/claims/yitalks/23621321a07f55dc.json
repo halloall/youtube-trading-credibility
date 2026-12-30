@@ -1,0 +1,100 @@
+{
+  "claim_id": "23621321a07f55dc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fecb5557acf8b732",
+  "source_url": "https://chartmini.com/blog/how-to-trade-forex-first-position",
+  "published_at": "2026-04-24T00:00:00Z",
+  "title": "How to trade forex: from zero to your first position | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The stop goes beyond a level where, if price reaches it, your reason for the trade is clearly invalidated. Not an arbitrary number of pips, an actual level. A target that makes the math work. Your potential reward should be at least 1.5-2x your potential risk. If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+  "context": "The stop goes beyond a level where, if price reaches it, your reason for the trade is clearly invalidated. Not an arbitrary number of pips, an actual level. Your potential reward should be at least 1.5-2x your potential risk. If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A target that makes the math work.",
+  "stop_rule": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+  "target_rule": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+  "risk_rule": "Your potential reward should be at least 1.5-2x your potential risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3161,
+    3294
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+  "context_fill_quotes": {
+    "stop": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate.",
+    "target": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If your stop is 20 pips away and your realistic target is 15 pips, the trade has negative expected value even with a decent win rate."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

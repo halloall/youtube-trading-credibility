@@ -1,0 +1,69 @@
+{
+  "claim_id": "7aea6430cbc1ef5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9940a9be85ac9a24",
+  "source_url": "https://chartmini.com/blog/crypto-trading-simulator",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "Crypto Trading Simulator: Practice Bitcoin and Ethereum Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Small starting capital. Begin with an amount you can afford to lose entirely. The emotional gap between simulation and reality shrinks when initial real-money stakes are small. Awareness of real trading costs. You have read the fee schedule, understand how slippage works, and have accounted for these in your performance expectations.",
+  "context": "Small starting capital. Begin with an amount you can afford to lose entirely. Awareness of real trading costs. You have read the fee schedule, understand how slippage works, and have accounted for these in your performance expectations.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "be3bdaf2aebaf5f7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d7ea07aca5d0fc29",
+  "source_url": "https://chartmini.com/blog/pullback-trading-secrets-how-to-enter-trends-at-the-perfect-time-in-2026-2026",
+  "published_at": "2026-08-01T00:00:00Z",
+  "title": "Pullback Trading Guide: Entries Without Chasing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "What level is price pulling back into? What would prove the trend is failing? Is the stop distance reasonable? Is there enough room to the next target? Am I entering because of a plan or because I fear missing the move? A falling candle into support is not the same as buyers defending support. If structure breaks, it may be a reversal or a range.",
+  "context": "What would prove the trend is failing? Is the stop distance reasonable? Am I entering because of a plan or because I fear missing the move? A falling candle into support is not the same as buyers defending support.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "A falling candle into support is not the same as buyers defending support.",
+  "exit_rule": "Is there enough room to the next target?",
+  "stop_rule": null,
+  "target_rule": "Is there enough room to the next target?",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4337,
+    4411
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A falling candle into support is not the same as buyers defending support.",
+  "context_fill_quotes": {
+    "entry_condition": "A falling candle into support is not the same as buyers defending support."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A falling candle into support is not the same as buyers defending support."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A falling candle into support is not the same as buyers defending support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

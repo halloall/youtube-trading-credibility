@@ -1,0 +1,82 @@
+{
+  "claim_id": "70a4b7b325c44009",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "If it takes out that um high, yeah, that'll be more buys. I'm reading your charts, so Congrats, bro. I'm I'm buying BTC at 4,000 500. You took a buy from here, from this other block. Hopefully it's a win for you.",
+  "context": "If it takes out that um high, yeah, that'll be more buys. I'm reading your charts, so Congrats, bro. You took a buy from here, from this other block. Hopefully it's a win for you.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You took a buy from here, from this other block.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    44866,
+    44914
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You took a buy from here, from this other block.",
+  "context_fill_quotes": {
+    "entry_condition": "You took a buy from here, from this other block."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You took a buy from here, from this other block."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it takes out that um high, yeah, that'll be more buys."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

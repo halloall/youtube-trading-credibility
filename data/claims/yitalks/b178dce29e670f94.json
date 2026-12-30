@@ -1,0 +1,82 @@
+{
+  "claim_id": "b178dce29e670f94",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Earnings announcements, FDA decisions, court rulings, regulatory decisions—events where the stock could gap dramatically up or down. If you're not willing to sell before the event, protective puts cap your downside while keeping upside if the event goes well. Example: A biotech stock you own has an FDA decision coming in two weeks.",
+  "context": "Buying a $480 put doesn't force you to sell—it just gives you the option to sell if things get ugly. Earnings announcements, FDA decisions, court rulings, regulatory decisions—events where the stock could gap dramatically up or down. Example: A biotech stock you own has an FDA decision coming in two weeks. If approved, the stock doubles.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Buying a $480 put doesn't force you to sell—it just gives you the option to sell if things get ugly.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5767,
+    5867
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buying a $480 put doesn't force you to sell—it just gives you the option to sell if things get ugly.",
+  "context_fill_quotes": {
+    "exit": "Buying a $480 put doesn't force you to sell—it just gives you the option to sell if things get ugly."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Buying a $480 put doesn't force you to sell—it just gives you the option to sell if things get ugly."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell—it just gives you the option to sell if things get ugly."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

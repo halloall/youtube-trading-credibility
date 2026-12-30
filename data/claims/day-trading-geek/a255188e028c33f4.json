@@ -1,0 +1,73 @@
+{
+  "claim_id": "a255188e028c33f4",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "So, I want to sell BTC and my limit order is placed around this price. And I want to set my stop loss. So, I have to click on this stop loss icon. You can see it right here. So, once I click on it, so this is a buy or I'm planning on selling, so I'm going to go back to the sell icon.",
+  "context": "So, I want to sell BTC and my limit order is placed around this price. And I want to set my stop loss. You can see it right here. So, once I click on it, so this is a buy or I'm planning on selling, so I'm going to go back to the sell icon.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "So, I have to click on this stop loss icon.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6813,
+    6883
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I want to sell BTC and my limit order is placed around this price.",
+  "context_fill_quotes": {
+    "asset": "So, I want to sell BTC and my limit order is placed around this price."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, I want to sell BTC and my limit order is placed around this price."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

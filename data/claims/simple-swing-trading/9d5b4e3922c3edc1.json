@@ -1,0 +1,82 @@
+{
+  "claim_id": "9d5b4e3922c3edc1",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "n-a3c27AYpQ",
+  "source_url": "https://www.youtube.com/watch?v=n-a3c27AYpQ",
+  "published_at": "2026-11-06T11:07:36Z",
+  "title": "Market Meltdown!!! Buy The Dip?",
+  "language": "en",
+  "quoted_text": "So, I think this is a good level here, right on support here. Is it overvalued? I think the pricing is fairly optimistic, but I'd rather buy it here than buy it up here. Is there anything else worth bothering with today? So, I have changed the scoring system yet again.",
+  "context": "So, I think this is a good level here, right on support here. Is it overvalued? Is there anything else worth bothering with today? So, I have changed the scoring system yet again.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, I think this is a good level here, right on support here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6071,
+    6132
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I think this is a good level here, right on support here.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I think this is a good level here, right on support here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I think this is a good level here, right on support here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, I think this is a good level here, right on support here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

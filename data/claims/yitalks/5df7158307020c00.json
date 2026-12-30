@@ -1,0 +1,75 @@
+{
+  "claim_id": "5df7158307020c00",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e53dd638b5186ae6",
+  "source_url": "https://chartmini.com/blog/the-future-of-layer-2-solutions-in-2026-market",
+  "published_at": "2026-08-11T00:00:00Z",
+  "title": "Ethereum Layer 2 in 2026: Rollups, Adoption & Risks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That makes old-style rankings based on one TVL snapshot or one transaction-count table increasingly weak. A useful 2026 comparison needs to ask how the rollup validates state, where its data is available, who can upgrade it, what happens when the sequencer fails, how users exit, and whether the network has durable applications and liquidity.",
+  "context": "is becoming part of the product rather than an afterthought. That makes old-style rankings based on one TVL snapshot or one transaction-count table increasingly weak. Ethereum's roadmap still treats rollups as a core scaling mechanism, while also scaling Layer 1 execution and blob capacity. Base, Arbitrum One, and OP Mainnet are optimistic rollups",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A useful 2026 comparison needs to ask how the rollup validates state, where its data is available, who can upgrade it, what happens when the sequencer fails, how users exit, and whether the network has durable applications and liquidity.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A useful 2026 comparison needs to ask how the rollup validates state, where its data is available, who can upgrade it, what happens when the sequencer fails, how users exit, and whether the network has durable applications and liquidity."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

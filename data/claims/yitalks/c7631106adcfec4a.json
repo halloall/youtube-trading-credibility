@@ -1,0 +1,80 @@
+{
+  "claim_id": "c7631106adcfec4a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96097fce1bf595e2",
+  "source_url": "https://chartmini.com/blog/bull-market-vs-bear-market",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Bull vs Bear Market: Differences & Trading Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks. If you do not have a tested bearish strategy, staying flat may be more consistent with your process. Many inverse products target daily results. Compounding can cause longer-period performance to diverge from a simple inverse calculation.",
+  "context": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks. If you do not have a tested bearish strategy, staying flat may be more consistent with your process. Compounding can cause longer-period performance to diverge from a simple inverse calculation. A moving-average cross, MACD reading, or breadth statistic can be useful evidence.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks.",
+  "exit_rule": "Many inverse products target daily results.",
+  "stop_rule": null,
+  "target_rule": "Many inverse products target daily results.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13419,
+    13504
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks.",
+  "context_fill_quotes": {
+    "entry_condition": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A moving-average cross, MACD reading, or breadth statistic can be useful evidence."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

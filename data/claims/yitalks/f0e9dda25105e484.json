@@ -1,0 +1,71 @@
+{
+  "claim_id": "f0e9dda25105e484",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1310421eab885374",
+  "source_url": "https://chartmini.com/blog/mastering-support-and-resistance-the-foundation-of-technical-analysis-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Support and Resistance: How to Validate Price Levels Without Hindsight | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Not automatically. While a second rejection confirms that market participants reacted near the same price range twice, frequent revisits within a short window often indicate that resting liquidity is being absorbed or that the market has shifted into a balanced trading range centered on your line. Always specify two counting rules before testing:",
+  "context": "Conversely, in Episode 4, the daily close at $479.40 retires the support zone immediately instead of leaving an obsolete line on the chart for months. Not automatically. Always specify two counting rules before testing: How consecutive bars inside the zone are grouped (for example, three daily bars oscillating inside $482.40-$484.10 represent one prolonged test, not three independent bounces).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6435,
+    6585
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Conversely, in Episode 4, the daily close at $479.40 retires the support zone immediately instead of leaving an obsolete line on the chart for months.",
+  "context_fill_quotes": {
+    "timeframe": "Conversely, in Episode 4, the daily close at $479.40 retires the support zone immediately instead of leaving an obsolete line on the chart for months."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Conversely, in Episode 4, the daily close at $479.40 retires the support zone immediately instead of leaving an obsolete line on the chart for months."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

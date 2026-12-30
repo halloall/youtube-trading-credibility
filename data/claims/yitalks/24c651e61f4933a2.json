@@ -1,0 +1,80 @@
+{
+  "claim_id": "24c651e61f4933a2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "92b7599250b4c26f",
+  "source_url": "https://chartmini.com/blog/best-free-backtesting-software",
+  "published_at": "2026-12-02T00:00:00Z",
+  "title": "Best Free Backtesting Software (2026): 8 Tools Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "server), or tick-level data (often reserved for paid data feeds). Always verify whether the free tier lets you complete a full sample on your target timeframe before investing hours. Use manual replay when your rules rely on chart structure, candlestick confirmation, or discretionary timing, because stepping bar by bar trains execution discipline.",
+  "context": "saved sessions and retention (such as FX Replay Beginner), broker or coding setup (such as MT5 requiring MQL5 and a broker server), or tick-level data (often reserved for paid data feeds). Use manual replay when your rules rely on chart structure, candlestick confirmation, or discretionary timing, because stepping bar by bar trains execution discipline. Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades.",
+  "stop_rule": null,
+  "target_rule": "Always verify whether the free tier lets you complete a full sample on your target timeframe before investing hours.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9376,
+    9584
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades.",
+  "context_fill_quotes": {
+    "exit": "Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Use automated software like MT5, TradingView Strategy Tester, QuantConnect, or Python when your entries, stops, and exits can be coded into exact mathematical conditions across thousands of historical trades."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

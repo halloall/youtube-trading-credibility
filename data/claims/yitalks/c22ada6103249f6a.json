@@ -1,0 +1,79 @@
+{
+  "claim_id": "c22ada6103249f6a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b6e632e4015ceffe",
+  "source_url": "https://chartmini.com/blog/position-sizing-mastery-the-secret-to-consistent-trading-profits-2026",
+  "published_at": "2026-11-05T00:00:00Z",
+  "title": "Position Sizing Methods: Fixed Risk, ATR & Kelly Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "To start practicing immediately with zero setup, read our guide on using a paper trading simulator without login and open a practice chart at /play. Position sizing is the mathematical calculation that determines exactly how many shares, contracts, or lots to trade based on a predefined dollar risk limit and stop-loss distance. Position Size equals Total Dollar Risk divided by Risk Per Share.",
+  "context": "You can test your sizing calculations and risk management across hundreds of historical market sessions using ChartMini's free Market Replay workspace or run fast execution sessions inside our day trading simulator. To start practicing immediately with zero setup, read our guide on using a paper trading simulator without login and open a practice chart at /play. Position Size equals Total Dollar Risk divided by Risk Per Share. Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss.",
+  "target_rule": null,
+  "risk_rule": "Position sizing is the mathematical calculation that determines exactly how many shares, contracts, or lots to trade based on a predefined dollar risk limit and stop-loss distance.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4178,
+    4320
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss.",
+  "context_fill_quotes": {
+    "stop": "Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Total Dollar Risk is your account equity multiplied by your risk percentage, while Risk Per Share is the distance between entry and stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

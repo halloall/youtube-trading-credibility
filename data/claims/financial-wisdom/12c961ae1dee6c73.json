@@ -1,0 +1,93 @@
+{
+  "claim_id": "12c961ae1dee6c73",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "For example, he took a trade in NBIS. He said that the best time to short was on this day when the stock got rejected on the nine day EMA. However, he shorted it later when it gapped up on the 14th of July and got rejected on the 50 hour EMA. His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade. The stock declines 20% post in this flush.",
+  "context": "For example, he took a trade in NBIS. He said that the best time to short was on this day when the stock got rejected on the nine day EMA. His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade. The stock declines 20% post in this flush.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "However, he shorted it later when it gapped up on the 14th of July and got rejected on the 50 hour EMA.",
+  "exit_rule": null,
+  "stop_rule": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade.",
+  "target_rule": null,
+  "risk_rule": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "For example, he took a trade in NBIS. His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19147,
+    19242
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade.",
+  "context_fill_quotes": {
+    "stop": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "However, he shorted it later when it gapped up on the 14th of July and got rejected on the 50 hour EMA."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "His entry was just below the 50 EMA and stop loss at the high of the day, a near 2% risk trade."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

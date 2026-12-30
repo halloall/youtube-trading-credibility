@@ -1,0 +1,86 @@
+{
+  "claim_id": "be47cb3e75f3372f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7fd4778808411d63",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-trading-guide",
+  "published_at": "2026-07-02T00:00:00Z",
+  "title": "Bollinger Bands Explained: How to Read Volatility, Squeezes, and Band Walks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "They also show whether prices are high or low on a relative basis compared to recent price action. What are the default Bollinger Bands settings? The standard settings recommended by John Bollinger are a 20-period Simple Moving Average (SMA) for the middle band, and outer bands set to 2 standard deviations above and below the SMA. These settings theoretically contain about 95% of the price action.",
+  "context": "They also show whether prices are high or low on a relative basis compared to recent price action. What are the default Bollinger Bands settings? These settings theoretically contain about 95% of the price action. Is touching the upper band a sell signal?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "These settings theoretically contain about 95% of the price action.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "95%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7121,
+    7188
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These settings theoretically contain about 95% of the price action.",
+  "context_fill_quotes": {
+    "entry_condition": "These settings theoretically contain about 95% of the price action."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "These settings theoretically contain about 95% of the price action."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The standard settings recommended by John Bollinger are a 20-period Simple Moving Average (SMA) for the middle band, and outer bands set to 2 standard deviations above and below the SMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

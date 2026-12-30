@@ -1,0 +1,68 @@
+{
+  "claim_id": "2625750eac67c9df",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96ecc623459aaab6",
+  "source_url": "https://chartmini.com/blog/how-to-practice-trading-with-historical-charts",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pattern recognition improvement takes longer — typically 6 to 12 weeks of consistent practice across different market conditions. It depends on your trading style. Swing and position traders practicing on daily or 4-hour charts need no more than standard OHLCV data. Day traders and scalpers who need to understand intraday momentum and order flow benefit from tick data or 1-minute bar replays.",
+  "context": "Pattern recognition improvement takes longer — typically 6 to 12 weeks of consistent practice across different market conditions. It depends on your trading style. Day traders and scalpers who need to understand intraday momentum and order flow benefit from tick data or 1-minute bar replays. Both approaches serve different purposes.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

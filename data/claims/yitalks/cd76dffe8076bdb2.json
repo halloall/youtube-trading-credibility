@@ -1,0 +1,82 @@
+{
+  "claim_id": "cd76dffe8076bdb2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "How do position trading taxes work? If holds are over a year, you get the favorable long-term capital gains rate (15% for most people). If under a year, it's short-term (ordinary income rate). Some of my position trades enter LTCG territory, which is a nice tax bonus compared to day trading where everything is short-term.",
+  "context": "If holds are over a year, you get the favorable long-term capital gains rate (15% for most people). If under a year, it's short-term (ordinary income rate).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If under a year, it's short-term (ordinary income rate).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If holds are over a year, you get the favorable long-term capital gains rate (15% for most people). Some of my position trades enter LTCG territory, which is a nice tax bonus compared to day trading where everything is short-term.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 15.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10315,
+    10471
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If under a year, it's short-term (ordinary income rate).",
+  "context_fill_quotes": {
+    "entry_condition": "If under a year, it's short-term (ordinary income rate)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If under a year, it's short-term (ordinary income rate)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If holds are over a year, you get the favorable long-term capital gains rate (15% for most people)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

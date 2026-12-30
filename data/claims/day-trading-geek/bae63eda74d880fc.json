@@ -1,0 +1,80 @@
+{
+  "claim_id": "bae63eda74d880fc",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy. Right, very like that's what's going to happen. Then we're having a sell key level at the top around here on the daily time frame. Possible sell key level. Um possible buy key level right here.",
+  "context": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy. Right, very like that's what's going to happen. Possible sell key level. Um possible buy key level right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy.",
+  "exit_rule": "Then we're having a sell key level at the top around here on the daily time frame.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    29487,
+    29619
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy.",
+  "context_fill_quotes": {
+    "entry_condition": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

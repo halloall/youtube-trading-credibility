@@ -1,0 +1,95 @@
+{
+  "claim_id": "057b2e443a221145",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d77a61c96ef6f8b9",
+  "source_url": "https://haowenji.com/articles/x-2126569861644181505",
+  "published_at": "2026-11-28T07:34:31Z",
+  "title": "专访币圈最强交易员老恶魔！！23天从17万做到6000万，超过85%胜率，老恶魔的中线短线策略｜话很投机 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "高空要等4小时线在顶部连出几根阴线 这两种杠杆特别高的时候都不建议做 短线的止盈目标是开仓价的2%到6% 止盈价不要挂在支撑位下面或者阻力位上面 也要避开大的整数关口 止损尽量放在3%以内 因为短线的目标本来就不高",
+  "context": "这两种杠杆特别高的时候都不建议做 短线的止盈目标是开仓价的2%到6% 也要避开大的整数关口 止损尽量放在3%以内",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "止盈价不要挂在支撑位下面或者阻力位上面",
+  "stop_rule": "止损尽量放在3%以内",
+  "target_rule": "止盈价不要挂在支撑位下面或者阻力位上面",
+  "risk_rule": "这两种杠杆特别高的时候都不建议做",
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "短线的止盈目标是开仓价的2%到6% 止盈价不要挂在支撑位下面或者阻力位上面",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "6%",
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3819,
+    3829
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "止损尽量放在3%以内",
+  "context_fill_quotes": {
+    "stop": "止损尽量放在3%以内"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "止损尽量放在3%以内"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "percent",
+      "text": "止损尽量放在3%以内"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "止盈价不要挂在支撑位下面或者阻力位上面"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

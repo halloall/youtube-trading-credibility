@@ -1,0 +1,82 @@
+{
+  "claim_id": "0a61022dbb5bd434",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "No clear setup with the shorts. All right, BTC is already here. So BTC has been to this our sell level. Now wait for the MSS, which is going to be clearing this low. So if it takes out this low, yeah, but it goes to go.",
+  "context": "No clear setup with the shorts. All right, BTC is already here. Now wait for the MSS, which is going to be clearing this low. So if it takes out this low, yeah, but it goes to go.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "No clear setup with the shorts.",
+  "exit_rule": "So BTC has been to this our sell level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23225,
+    23256
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "No clear setup with the shorts.",
+  "context_fill_quotes": {
+    "entry_condition": "No clear setup with the shorts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "No clear setup with the shorts."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So if it takes out this low, yeah, but it goes to go."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

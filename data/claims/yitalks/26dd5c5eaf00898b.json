@@ -1,0 +1,98 @@
+{
+  "claim_id": "26dd5c5eaf00898b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb47ddb9b92b8f07",
+  "source_url": "https://chartmini.com/blog/volatility-trading-mastery-how-to-profit-from-market-chaos-and-uncertainty-in-2026-2026",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Volatility Trading Guide: VIX, ATR & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For the calculation itself, including true range, Wilder smoothing, warm-up behavior, ATR Percentage, and data controls, use the ATR formula and data-controls guide. For stop-loss and position-size applications, see the ATR Indicator guide. Cboe describes the VIX Index as a measure of market expectations for near-term volatility conveyed by S&P 500 option prices.",
+  "context": "The multiplier belongs to the strategy definition and should be tested on the market, timeframe, and order assumptions actually used. For the calculation itself, including true range, Wilder smoothing, warm-up behavior, ATR Percentage, and data controls, use the ATR formula and data-controls guide. Cboe describes the VIX Index as a measure of market expectations for near-term volatility conveyed by S&P 500 option prices. Its methodology targets a constant 30-day horizon using SPX options.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "For stop-loss and position-size applications, see the ATR Indicator guide.",
+  "target_rule": "Its methodology targets a constant 30-day horizon using SPX options.",
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3659,
+    3852
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Its methodology targets a constant 30-day horizon using SPX options.",
+  "context_fill_quotes": {
+    "target": "Its methodology targets a constant 30-day horizon using SPX options.",
+    "asset": "Cboe describes the VIX Index as a measure of market expectations for near-term volatility conveyed by S&P 500 option prices."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Its methodology targets a constant 30-day horizon using SPX options."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Cboe describes the VIX Index as a measure of market expectations for near-term volatility conveyed by S&P 500 option prices."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "For stop-loss and position-size applications, see the ATR Indicator guide."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Its methodology targets a constant 30-day horizon using SPX options."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

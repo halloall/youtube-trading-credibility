@@ -1,0 +1,90 @@
+{
+  "claim_id": "0a664862e4f5e2fa",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "600cf447418252d2",
+  "source_url": "https://chartmini.com/blog/forex-leverage-explained-the-double-edged-sword-2026",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "Forex Leverage Limits by Region in 2026: US, EU, UK, Australia & Offshore | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Risk per trade: 1% = $100 EUR/USD trade with 30 pip stop-loss Pip value for standard lot: $10 Position Size = $100 / ($10 × 30 pips) = 0.33 lots Assuming one standard lot is 100,000 euros and EUR/USD=1.1000, rounding down to 0.33 lot means 33,000 euros, or $36,300 dollar notional. Effective leverage is 36,300÷10,000=3.63:1 the 30-pip price loss is 0.33×$10×30=$99 before costs.",
+  "context": "EUR/USD trade with 30 pip stop-loss Pip value for standard lot: $10 Assuming one standard lot is 100,000 euros and EUR/USD=1.1000, rounding down to 0.33 lot means 33,000 euros, or $36,300 dollar notional. Effective leverage is 36,300÷10,000=3.63:1",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "EUR/USD trade with 30 pip stop-loss",
+  "target_rule": null,
+  "risk_rule": "Position Size = $100 / ($10 × 30 pips) = 0.33 lots",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Risk per trade: 1% = $100 EUR/USD trade with 30 pip stop-loss",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 30.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "× 30"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3810,
+    3845
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "EUR/USD trade with 30 pip stop-loss",
+  "context_fill_quotes": {
+    "stop": "EUR/USD trade with 30 pip stop-loss",
+    "asset": "EUR/USD trade with 30 pip stop-loss"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "EUR/USD trade with 30 pip stop-loss"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "EUR/USD trade with 30 pip stop-loss"
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "EUR/USD trade with 30 pip stop-loss"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "f6a235f4e3cab203",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c6c94e20b48f86a4",
+  "source_url": "https://chartmini.com/blog/how-to-read-trading-volume",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "How to Read Trading Volume: A Practical Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A standard volume bar records activity, not participant identity. Do not label a spike as institutional buying or selling without separate evidence. This matters in frameworks such as Wyckoff accumulation and distribution, where price-volume relationships are useful evidence but should not be presented as direct proof of who traded or why.",
+  "context": "The calculation method must be checked before treating the result as executed buy-versus-sell order flow. A standard volume bar records activity, not participant identity. This matters in frameworks such as Wyckoff accumulation and distribution, where price-volume relationships are useful evidence but should not be presented as direct proof of who traded or why. The open, midday, close, overnight, and weekend periods can have different normal activity.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A standard volume bar records activity, not participant identity.",
+  "exit_rule": "Do not label a spike as institutional buying or selling without separate evidence.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5594,
+    5659
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A standard volume bar records activity, not participant identity.",
+  "context_fill_quotes": {
+    "entry_condition": "A standard volume bar records activity, not participant identity."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A standard volume bar records activity, not participant identity."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A standard volume bar records activity, not participant identity."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

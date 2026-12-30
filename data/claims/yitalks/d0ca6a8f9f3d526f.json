@@ -1,0 +1,73 @@
+{
+  "claim_id": "d0ca6a8f9f3d526f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "01e45802848b963a",
+  "source_url": "https://chartmini.com/blog/futures-trading-for-beginners",
+  "published_at": "2026-04-01T00:00:00Z",
+  "title": "Futures Trading for Beginners: How Futures Contracts Work (Complete Guide) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Shorting futures is as easy as going long. No borrowing fees, no locate requirements, no uptick rule. You simply sell to open a short position. All futures trade on regulated exchanges (CME Group). There's a single order book with transparent pricing — unlike the fragmented stock market with multiple exchanges and dark pools.",
+  "context": "Shorting futures is as easy as going long. No borrowing fees, no locate requirements, no uptick rule. All futures trade on regulated exchanges (CME Group). There's a single order book with transparent pricing — unlike the fragmented stock market with multiple exchanges and dark pools.",
+  "asset_class": "equity",
+  "assets": [
+    "CME"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You simply sell to open a short position.",
+  "exit_rule": "You simply sell to open a short position.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3847,
+    3900
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All futures trade on regulated exchanges (CME Group).",
+  "context_fill_quotes": {
+    "asset": "All futures trade on regulated exchanges (CME Group)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "All futures trade on regulated exchanges (CME Group)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "77ac414e18dc8833",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb47ddb9b92b8f07",
+  "source_url": "https://chartmini.com/blog/volatility-trading-mastery-how-to-profit-from-market-chaos-and-uncertainty-in-2026-2026",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Volatility Trading Guide: VIX, ATR & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Market volatility changes how much prices move and how uncertain execution can become it does not tell you which direction price will move next. A volatility-aware trading process therefore starts with measurement and risk, not with a rule such as “high VIX means buy,” “low ATR means a breakout is coming,” or “wide ranges require wider stops.” The practical question is:",
+  "context": "Market volatility changes how much prices move and how uncertain execution can become it does not tell you which direction price will move next. The practical question is: Has volatility changed enough that the strategy's position size, invalidation distance, execution assumptions, or decision to trade should be re-evaluated?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "A volatility-aware trading process therefore starts with measurement and risk, not with a rule such as “high VIX means buy,” “low ATR means a breakout is coming,” or “wide ranges require wider stops.”",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A volatility-aware trading process therefore starts with measurement and risk, not with a rule such as “high VIX means buy,” “low ATR means a breakout is coming,” or “wide ranges require wider stops.”",
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "ATR",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A volatility-aware trading process therefore starts with measurement and risk, not with a rule such as “high VIX means buy,” “low ATR means a breakout is coming,” or “wide ranges require wider stops.”"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A volatility-aware trading process therefore starts with measurement and risk, not with a rule such as “high VIX means buy,” “low ATR means a breakout is coming,” or “wide ranges require wider stops.”"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

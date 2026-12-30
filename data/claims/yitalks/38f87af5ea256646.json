@@ -1,0 +1,80 @@
+{
+  "claim_id": "38f87af5ea256646",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f4d2650fc48270e4",
+  "source_url": "https://chartmini.com/blog/does-robinhood-have-paper-trading",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Does Robinhood Have Paper Trading? (2026 Options & Demo) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Bid-ask spread width on illiquid contracts. Implied volatility expansion before events and contraction after events. Early assignment risk on short American-style calls and puts. A basic stock watchlist cannot reproduce these Greeks.",
+  "context": "Bid-ask spread width on illiquid contracts. Implied volatility expansion before events and contraction after events. A basic stock watchlist cannot reproduce these Greeks. Before placing real options trades on Robinhood, rehearse underlying price-action timing on a chart simulator and test contract mechanics on an options-capable paper platform.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Implied volatility expansion before events and contraction after events.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Early assignment risk on short American-style calls and puts.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5860,
+    5932
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Implied volatility expansion before events and contraction after events.",
+  "context_fill_quotes": {
+    "entry_condition": "Implied volatility expansion before events and contraction after events."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Implied volatility expansion before events and contraction after events."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before placing real options trades on Robinhood, rehearse underlying price-action timing on a chart simulator and test contract mechanics on an options-capable paper platform."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

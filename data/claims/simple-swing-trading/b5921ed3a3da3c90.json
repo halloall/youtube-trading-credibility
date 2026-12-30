@@ -1,0 +1,80 @@
+{
+  "claim_id": "b5921ed3a3da3c90",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "blog",
+  "source_id": "f70736543fe5d31f",
+  "source_url": "https://simpleswingtrading.substack.com/p/how-many-down-days-before-stocks",
+  "published_at": "2026-12-03T10:03:45Z",
+  "title": "How Many Down Days Before Stocks Bounce? (Data Backtest)",
+  "language": "en",
+  "quoted_text": "While 12+ candles look like good trading opportunities, sadly there just aren’t enough of them. Beyond 12 candles the data also has small sample sizes. Check out the video for my results of backtesting buying the peak from 9 - 14 candles. On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days.",
+  "context": "While 12+ candles look like good trading opportunities, sadly there just aren’t enough of them. Beyond 12 candles the data also has small sample sizes. On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days. Data Quality / Source",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1775,
+    1927
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days.",
+  "context_fill_quotes": {
+    "entry_condition": "On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "On the chart this looks like it might offer a significant performance boost compared to buying the entry signals with less than 9 consecutive down days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

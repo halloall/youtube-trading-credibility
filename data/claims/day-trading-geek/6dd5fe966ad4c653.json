@@ -1,0 +1,73 @@
+{
+  "claim_id": "6dd5fe966ad4c653",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "And this is what's going to make you guys a little bit confused. So, what you can do is you enter the quantity, both in setting your limit order or the instant market execution. In enter the quantity, you type your stop loss. So, before enter the quantity you want to enter the trade with, you enter your stop loss. So, let's say I want to sell BTC with this limit price at about $47,800 47,800.",
+  "context": "And this is what's going to make you guys a little bit confused. So, what you can do is you enter the quantity, both in setting your limit order or the instant market execution. So, before enter the quantity you want to enter the trade with, you enter your stop loss. So, let's say I want to sell BTC with this limit price at about $47,800 47,800.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "In enter the quantity, you type your stop loss.",
+  "exit_rule": null,
+  "stop_rule": "In enter the quantity, you type your stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6733,
+    6812
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, let's say I want to sell BTC with this limit price at about $47,800 47,800.",
+  "context_fill_quotes": {
+    "asset": "So, let's say I want to sell BTC with this limit price at about $47,800 47,800."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, let's say I want to sell BTC with this limit price at about $47,800 47,800."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

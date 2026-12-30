@@ -1,0 +1,88 @@
+{
+  "claim_id": "9cdfe3ce1e6cf08c",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "ExvoIqNglOk",
+  "source_url": "https://www.youtube.com/watch?v=ExvoIqNglOk",
+  "published_at": "2026-03-26T10:00:00Z",
+  "title": "The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "Scenario number two, for this level, since it was broken to the upside once, we'll need a different plan. We want to see the price break to the downside and retest it from below. Then, I'll look for a confirmation to enter a short trade off of that retest. But, keep in mind, this type of break and retest setup is only valid if a supply level has been broken once.",
+  "context": "Scenario number two, for this level, since it was broken to the upside once, we'll need a different plan. We want to see the price break to the downside and retest it from below. But, keep in mind, this type of break and retest setup is only valid if a supply level has been broken once. If it's been chopped through multiple times, it's no longer a valid level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We want to see the price break to the downside and retest it from below.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8332,
+    8404
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We want to see the price break to the downside and retest it from below.",
+  "context_fill_quotes": {
+    "entry_condition": "We want to see the price break to the downside and retest it from below."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "We want to see the price break to the downside and retest it from below."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We want to see the price break to the downside and retest it from below."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But, keep in mind, this type of break and retest setup is only valid if a supply level has been broken once."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

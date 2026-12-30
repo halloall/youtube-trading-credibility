@@ -1,0 +1,95 @@
+{
+  "claim_id": "7c95a05eebcf89c1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8fbae2b8b7fe9fe4",
+  "source_url": "https://chartmini.com/blog/what-is-forex-trading-how-does-it-work",
+  "published_at": "2026-10-19T00:00:00Z",
+  "title": "How Forex Trading Works: Quotes, Pips and Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Now start a separate example at the same original quote. You sell at 1.1000. Later, the quote falls to 1.0980 bid / 1.0982 ask. You close the short by buying at 1.0982. A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions. Long and short positions both incur costs selling first does not avoid the spread.",
+  "context": "You sell at 1.1000. Later, the quote falls to 1.0980 bid / 1.0982 ask. A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions. Long and short positions both incur costs",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions.",
+  "exit_rule": "You sell at 1.1000.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2638,
+    2861
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions.",
+  "context_fill_quotes": {
+    "entry_condition": "A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions.",
+    "exit": "You sell at 1.1000."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "You sell at 1.1000."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A falling price helped this short, but an adverse closing ask of 1.1022 would produce −$22 before commissions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "You sell at 1.1000."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

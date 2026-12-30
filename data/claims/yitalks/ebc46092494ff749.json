@@ -1,0 +1,89 @@
+{
+  "claim_id": "ebc46092494ff749",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "93387796111a2ef9",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-how-to-find-winning-trades-2026",
+  "published_at": "2026-12-17T00:00:00Z",
+  "title": "Risk-Reward Ratio in Trading: Formula, Win Rate & Expectancy | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you plan 3:1 trades on paper but routinely close winners manually at +0.8R out of fear, your strategy is operating as a 0.8:1 system and requires an >58% win rate to survive. Moving a stop from $97.50 to $99.20 on a $100.00 entry changes the spreadsheet ratio from 1.6:1 to 5:1, but it places the stop inside routine 5-minute noise. The trade gets stopped out before the thesis fails.",
+  "context": "Track both Planned R and Realized R in your trade journal. If you plan 3:1 trades on paper but routinely close winners manually at +0.8R out of fear, your strategy is operating as a 0.8:1 system and requires an >58% win rate to survive. The trade gets stopped out before the thesis fails. Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Moving a stop from $97.50 to $99.20 on a $100.00 entry changes the spreadsheet ratio from 1.6:1 to 5:1, but it places the stop inside routine 5-minute noise.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If you plan 3:1 trades on paper but routinely close winners manually at +0.8R out of fear, your strategy is operating as a 0.8:1 system and requires an >58% win rate to survive. The trade gets stopped out before the thesis fails.",
+  "claimed_numbers": {
+    "win_rate_pct": 58.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "58%",
+      "1 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6874,
+    7030
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level.",
+  "context_fill_quotes": {
+    "target": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level.",
+    "timeframe": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 4.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Projecting a 4R target through two major daily resistance zones inflates the planned ratio without increasing the probability that price reaches that level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

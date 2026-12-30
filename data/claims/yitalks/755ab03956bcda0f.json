@@ -1,0 +1,82 @@
+{
+  "claim_id": "755ab03956bcda0f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "33edbc3501f8aef4",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-guide-mastering-overbought-and-oversold-signals-2026",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "RSI Signals: Rules, Failure Swings, and Replay Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength. Do not use that observation as an automatic instruction to buy at 40 or sell at 60. Possible trend definitions include:",
+  "context": "Fidelity documents the observation that RSI often occupies higher ranges in uptrends and lower ranges in downtrends. Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength. Possible trend definitions include: confirmed higher highs and higher lows",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength.",
+  "exit_rule": "Do not use that observation as an automatic instruction to buy at 40 or sell at 60.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6069,
+    6236
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength.",
+  "context_fill_quotes": {
+    "entry_condition": "Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Commonly cited examples are approximately 40–90 in bullish conditions and 10–60 in bearish conditions, with ranges varying by instrument, settings, and trend strength."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Fidelity documents the observation that RSI often occupies higher ranges in uptrends and lower ranges in downtrends."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

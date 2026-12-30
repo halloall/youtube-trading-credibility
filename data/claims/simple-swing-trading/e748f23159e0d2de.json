@@ -1,0 +1,82 @@
+{
+  "claim_id": "e748f23159e0d2de",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "SwjANp4FUeA",
+  "source_url": "https://www.youtube.com/watch?v=SwjANp4FUeA",
+  "published_at": "2026-11-11T12:36:50Z",
+  "title": "2 Years of Swing Trading - Am I Profitable?",
+  "language": "en",
+  "quoted_text": "So I was just testing things out here. So I ended up with a win rate of less than 60%. So the problem here is that I used to get very excited as soon as a trade became profitable and I was selling way too early. So I quickly got over that, and now I don't really look at the underlying holdings in my portfolio. I just focus on buying.",
+  "context": "So I was just testing things out here. So I ended up with a win rate of less than 60%. So I quickly got over that, and now I don't really look at the underlying holdings in my portfolio. I just focus on buying.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I just focus on buying.",
+  "exit_rule": "So the problem here is that I used to get very excited as soon as a trade became profitable and I was selling way too early.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So I ended up with a win rate of less than 60%. So the problem here is that I used to get very excited as soon as a trade became profitable and I was selling way too early.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    704,
+    727
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I just focus on buying.",
+  "context_fill_quotes": {
+    "entry_condition": "I just focus on buying."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I just focus on buying."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So I ended up with a win rate of less than 60%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

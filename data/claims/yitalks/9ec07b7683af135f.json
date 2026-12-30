@@ -1,0 +1,81 @@
+{
+  "claim_id": "9ec07b7683af135f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f1f0a01d0014bd4",
+  "source_url": "https://chartmini.com/blog/does-tastytrade-have-paper-trading",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "Does Tastytrade Have Paper Trading? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Breakout and failed-breakout recognition. Entry, invalidation, and exit planning. Journaling before the outcome is known. Do not use ChartMini to estimate option premiums, Greeks, assignment, buying power, multi-leg fills, or Tastytrade order behavior. A structured workflow prevents one tool from being asked to do everything. Define the strategy in plain language.",
+  "context": "Entry, invalidation, and exit planning. Journaling before the outcome is known. A structured workflow prevents one tool from being asked to do everything. Define the strategy in plain language.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Do not use ChartMini to estimate option premiums, Greeks, assignment, buying power, multi-leg fills, or Tastytrade order behavior.",
+  "exit_rule": null,
+  "stop_rule": "Entry, invalidation, and exit planning.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9986,
+    10025
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry, invalidation, and exit planning.",
+  "context_fill_quotes": {
+    "stop": "Entry, invalidation, and exit planning."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entry, invalidation, and exit planning."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry, invalidation, and exit planning."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

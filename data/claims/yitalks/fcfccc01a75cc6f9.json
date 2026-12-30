@@ -1,0 +1,125 @@
+{
+  "claim_id": "fcfccc01a75cc6f9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA. Wait for a 2-to-4 bar dip back into the zone between the 9 EMA and 21 EMA. Confirm momentum resumption: Check that RSI(14) stayed above 40 during the dip and crosses back above 50 as a bullish candle closes above the prior pullback bar's high.",
+  "context": "For long setups, require the 9 EMA to sit above the 21 EMA with both lines sloping upward. Wait for the pullback: Do not buy while price is stretched far above the 9 EMA. Confirm momentum resumption: Check that RSI(14) stayed above 40 during the dip and crosses back above 50 as a bullish candle closes above the prior pullback bar's high. Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA.",
+  "exit_rule": null,
+  "stop_rule": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high.",
+  "target_rule": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high.",
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5333,
+    5803
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA.",
+  "context_fill_quotes": {
+    "entry_condition": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA.",
+    "stop": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high.",
+    "target": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 9.0,
+        "value": null,
+        "text": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 9.0,
+        "value": null,
+        "text": "Wait for the pullback: Do not buy while price is stretched far above the 9 EMA."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Set brackets immediately: Place your hard stop loss just beneath the pullback low and target 1.5x to 2.0x that distance at the prior swing high."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,89 @@
+{
+  "claim_id": "65cdbfb64cad55e2",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MdYTJ0LzdDg",
+  "source_url": "https://www.youtube.com/watch?v=MdYTJ0LzdDg",
+  "published_at": "2026-12-17T16:31:14Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD THUNDER Thursday!)",
+  "language": "en",
+  "quoted_text": "All right, that's what I'm looking to do right about now. Okay, uh how do I use the Fibonacci? Check out some of my shorts on my channel. I've got that. The mic feels good.",
+  "context": "All right, that's what I'm looking to do right about now. Okay, uh how do I use the Fibonacci? I've got that. The mic feels good.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I've got that.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11556,
+    11570
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I've got that.",
+  "context_fill_quotes": {
+    "entry_condition": "I've got that."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I've got that."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Okay, uh how do I use the Fibonacci?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 16,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

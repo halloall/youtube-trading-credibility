@@ -1,0 +1,74 @@
+{
+  "claim_id": "13d5f8ab2123cd2b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cd4523aee5f3f3ab",
+  "source_url": "https://chartmini.com/blog/market-structure-trading-guide",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Structure Trading Guide: HH, HL, LH & LL | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The correct pair depends on the strategy and instrument. A useful rule is to avoid mixing unrelated swing scales. If your invalidation is based on daily structure but your entry thesis depends on a tiny 1-minute pivot, write down exactly how those layers interact. For a fuller framework, see Multiple Timeframe Analysis. These concepts overlap but answer different questions.",
+  "context": "The correct pair depends on the strategy and instrument. A useful rule is to avoid mixing unrelated swing scales. For a fuller framework, see Multiple Timeframe Analysis. These concepts overlap but answer different questions.",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If your invalidation is based on daily structure but your entry thesis depends on a tiny 1-minute pivot, write down exactly how those layers interact.",
+  "exit_rule": null,
+  "stop_rule": "If your invalidation is based on daily structure but your entry thesis depends on a tiny 1-minute pivot, write down exactly how those layers interact.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If your invalidation is based on daily structure but your entry thesis depends on a tiny 1-minute pivot, write down exactly how those layers interact."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

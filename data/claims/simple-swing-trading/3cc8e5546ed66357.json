@@ -1,0 +1,80 @@
+{
+  "claim_id": "3cc8e5546ed66357",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "u9P7Tu-Br6c",
+  "source_url": "https://www.youtube.com/watch?v=u9P7Tu-Br6c",
+  "published_at": "2026-12-01T08:07:32Z",
+  "title": "How Many Red Candles Before Stocks Bounce? (Data Backtest)",
+  "language": "en",
+  "quoted_text": "So, a red candle is a down day when the close price is lower than the opening price. Easy, huh? So, how many red candles before we can buy? And does it even matter how many red candles there are? Let's do some research.",
+  "context": "So, a red candle is a down day when the close price is lower than the opening price. Easy, huh? And does it even matter how many red candles there are? Let's do some research.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, a red candle is a down day when the close price is lower than the opening price.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    287,
+    371
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, a red candle is a down day when the close price is lower than the opening price.",
+  "context_fill_quotes": {
+    "entry_condition": "So, a red candle is a down day when the close price is lower than the opening price."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, a red candle is a down day when the close price is lower than the opening price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, a red candle is a down day when the close price is lower than the opening price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

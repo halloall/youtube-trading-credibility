@@ -1,0 +1,70 @@
+{
+  "claim_id": "616338a91265bdd2",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MxQ-eGdKIIs",
+  "source_url": "https://www.youtube.com/watch?v=MxQ-eGdKIIs",
+  "published_at": "2026-12-28T16:34:27Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "This is not a terrible spot if I wanted to go in on my high risk entry here. That is possible. Uh I'm going to try and be a bit more patient this morning and see if I could get a pullback all the way up here. Okay. Volume is low.",
+  "context": "This is not a terrible spot if I wanted to go in on my high risk entry here. That is possible. Okay. Volume is low.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "This is not a terrible spot if I wanted to go in on my high risk entry here.",
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

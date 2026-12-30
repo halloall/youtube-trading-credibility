@@ -1,0 +1,83 @@
+{
+  "claim_id": "b09de552799168fb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f991ccd1afb8e8b4",
+  "source_url": "https://chartmini.com/blog/support-and-resistance-practice-draw-levels-candle-by-candle",
+  "published_at": "2026-07-09T00:00:00Z",
+  "title": "Support and Resistance Practice: How to Draw Levels Candle by Candle | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A support level is an area where price previously found buying interest or stopped falling. A resistance level is an area where price previously found selling pressure or stopped rising.",
+  "context": "You pick a historical chart, hide future price action, mark the levels that seem important based only on the candles currently visible, then move forward candle by candle to see how price behaves around those levels. A support level is an area where price previously found buying interest or stopped falling. Educational resources such as Investopedia's support and resistance overview explain the basic concept in terms of demand, supply, repeated reactions, market psychology, round numbers, trendlines, and prior levels becoming relevant again. Practice is where the concept becomes useful.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A support level is an area where price previously found buying interest or stopped falling.",
+  "exit_rule": "A resistance level is an area where price previously found selling pressure or stopped rising.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1207,
+    1298
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A support level is an area where price previously found buying interest or stopped falling.",
+  "context_fill_quotes": {
+    "entry_condition": "A support level is an area where price previously found buying interest or stopped falling."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A support level is an area where price previously found buying interest or stopped falling."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A support level is an area where price previously found buying interest or stopped falling."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "4867e6eb9d157abb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "81e6c977b3006338",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-gas-fees-strategy",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "Ethereum Gas Fees: Base Fee, Priority Fee & Cost Planning | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you want to test gas as a market feature, treat it as a hypothesis: define the exact gas metric before looking at outcomes define the asset, timeframe, entry rule, exit rule, and benchmark include fees, slippage, delay, failed transactions, and rejected opportunities split development data from out-of-sample data",
+  "context": "If you want to test gas as a market feature, treat it as a hypothesis: define the exact gas metric before looking at outcomes include fees, slippage, delay, failed transactions, and rejected opportunities split development data from out-of-sample data",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "define the asset, timeframe, entry rule, exit rule, and benchmark",
+  "exit_rule": "define the asset, timeframe, entry rule, exit rule, and benchmark",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

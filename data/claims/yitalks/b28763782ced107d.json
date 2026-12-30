@@ -1,0 +1,88 @@
+{
+  "claim_id": "b28763782ced107d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b0ad79cea9ac5f9e",
+  "source_url": "https://chartmini.com/blog/volume-profile-trading-identifying-institution-support-resistance-2026",
+  "published_at": "2026-08-04T00:00:00Z",
+  "title": "Volume Profile: POC, Value Area, HVN and LVN | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A platform may label the row at its midpoint, upper boundary, lower boundary, or tick price. A test should define whether a POC interaction occurs when: the candle range touches any part of the row the close enters the row the close crosses the row midpoint price spends a minimum number of closed bars inside the row a lower-timeframe sequence trades through the row.",
+  "context": "A test should define whether a POC interaction occurs when: the candle range touches any part of the row the close crosses the row midpoint price spends a minimum number of closed bars inside the row",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "the candle range touches any part of the row",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7375,
+    7419
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the candle range touches any part of the row",
+  "context_fill_quotes": {
+    "entry_condition": "the candle range touches any part of the row"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the candle range touches any part of the row"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A test should define whether a POC interaction occurs when:"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the candle range touches any part of the row"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

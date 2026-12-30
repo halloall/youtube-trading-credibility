@@ -1,0 +1,79 @@
+{
+  "claim_id": "fc6e92b22b0103e7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "74b7f660ce50c6f1",
+  "source_url": "https://chartmini.com/blog/order-types-explained",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Order Types Explained (2026): Market, Limit & Stop Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A standard three-tier bracket includes: Parent entry order: A market or limit order to initiate the position. Profit target: A limit order placed above entry price. Protective stop: A stop or stop-limit order placed below entry price. Upon full execution of the parent order, the target and stop orders activate automatically as an OCO pair.",
+  "context": "A standard three-tier bracket includes: Parent entry order: A market or limit order to initiate the position. Protective stop: A stop or stop-limit order placed below entry price. Upon full execution of the parent order, the target and stop orders activate automatically as an OCO pair.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Profit target: A limit order placed above entry price.",
+  "exit_rule": "Profit target: A limit order placed above entry price.",
+  "stop_rule": "Protective stop: A stop or stop-limit order placed below entry price.",
+  "target_rule": "Profit target: A limit order placed above entry price.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9092,
+    9161
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Protective stop: A stop or stop-limit order placed below entry price.",
+  "context_fill_quotes": {
+    "stop": "Protective stop: A stop or stop-limit order placed below entry price."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Protective stop: A stop or stop-limit order placed below entry price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Protective stop: A stop or stop-limit order placed below entry price."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "2e557f22c52d9f59",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce6dd3876dcbcb9c",
+  "source_url": "https://chartmini.com/blog/cup-and-handle-chart-pattern-trading-guide",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Cup and Handle Pattern: Breakout Rules & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Does the handle drift downward without violating the upper third of the cup? Set your simulated buy order and stop loss, then step forward to observe how the breakout unfolds. The cup and handle is a bullish continuation pattern characterized by a rounded U-shaped consolidation (the cup) followed by a shallow downward-drifting consolidation channel (the handle).",
+  "context": "As price approaches the Right Rim, observe the handle development: does volume dry up? Does the handle drift downward without violating the upper third of the cup? The cup and handle is a bullish continuation pattern characterized by a rounded U-shaped consolidation (the cup) followed by a shallow downward-drifting consolidation channel (the handle). The pattern confirms when price closes decisively above the horizontal rim resistance line connecting the cup lip highs.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Set your simulated buy order and stop loss, then step forward to observe how the breakout unfolds.",
+  "exit_rule": null,
+  "stop_rule": "Set your simulated buy order and stop loss, then step forward to observe how the breakout unfolds.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Set your simulated buy order and stop loss, then step forward to observe how the breakout unfolds."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

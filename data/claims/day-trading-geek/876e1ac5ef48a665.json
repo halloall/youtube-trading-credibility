@@ -1,0 +1,80 @@
+{
+  "claim_id": "876e1ac5ef48a665",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "But since you are not a swing trader, I'm not a swing trader, what we do is we just have the clearer picture, a higher time frame picture of what we are expecting, right? Why this market is going down now, why it's selling once I'm now on my entry time frame, what I'm going to do is to mark out the next possible buy level. So the next possible buy level was around here.",
+  "context": "No, unless you are a swing trader, you know those that swing trade um they can do that, right? But since you are not a swing trader, I'm not a swing trader, what we do is we just have the clearer picture, a higher time frame picture of what we are expecting, right? So the next possible buy level was around here. This daily time frame buy key level that we're having right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Why this market is going down now, why it's selling once I'm now on my entry time frame, what I'm going to do is to mark out the next possible buy level.",
+  "exit_rule": "Why this market is going down now, why it's selling once I'm now on my entry time frame, what I'm going to do is to mark out the next possible buy level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7667,
+    7732
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This daily time frame buy key level that we're having right here.",
+  "context_fill_quotes": {
+    "timeframe": "This daily time frame buy key level that we're having right here."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This daily time frame buy key level that we're having right here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Why this market is going down now, why it's selling once I'm now on my entry time frame, what I'm going to do is to mark out the next possible buy level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

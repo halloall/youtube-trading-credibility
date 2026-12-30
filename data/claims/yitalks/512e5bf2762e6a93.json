@@ -1,0 +1,86 @@
+{
+  "claim_id": "512e5bf2762e6a93",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b350c80edaf29422",
+  "source_url": "https://chartmini.com/blog/gap-trading-strategies",
+  "published_at": "2026-09-22T00:00:00Z",
+  "title": "Gap Trading Strategies: Gap-and-Go and Gap Fill | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available. It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact.",
+  "context": "ChartMini's stock replay uses historical daily candles. It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available. Replay results are not proof of live profitability. NYSE Auctions — opening-auction schedule, order entry, imbalance, and auction mechanics.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27585,
+    27810
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available.",
+  "context_fill_quotes": {
+    "entry_condition": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available.",
+    "timeframe": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It can help you identify close-to-open gaps, hide future days, and record daily follow-through without hindsight, but it cannot test five-, 15-, or 30-minute opening-range rules because intraday stock replay is not available."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

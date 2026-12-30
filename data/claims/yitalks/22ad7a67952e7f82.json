@@ -1,0 +1,96 @@
+{
+  "claim_id": "22ad7a67952e7f82",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8a4d289732cf6c44",
+  "source_url": "https://chartmini.com/blog/forex-trading-strategies-beginners",
+  "published_at": "2026-05-04T00:00:00Z",
+  "title": "Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the Asian range was 30 pips, the stop distance is approximately 30 pips plus a small buffer. The Asian range width projected from the breakout point. If the Asian range was 30 pips and price breaks above the high, the target is 30 pips above the breakout level. This is based on the observation that the London session tends to extend at least the width of the Asian range on trending days.",
+  "context": "If the Asian range was 30 pips, the stop distance is approximately 30 pips plus a small buffer. The Asian range width projected from the breakout point. This is based on the observation that the London session tends to extend at least the width of the Asian range on trending days. The London session is when the majority of EUR and GBP volume enters the market.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "The London session is when the majority of EUR and GBP volume enters the market.",
+  "exit_rule": "If the Asian range was 30 pips and price breaks above the high, the target is 30 pips above the breakout level.",
+  "stop_rule": null,
+  "target_rule": "If the Asian range was 30 pips and price breaks above the high, the target is 30 pips above the breakout level.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6298,
+    6378
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The London session is when the majority of EUR and GBP volume enters the market.",
+  "context_fill_quotes": {
+    "entry_condition": "The London session is when the majority of EUR and GBP volume enters the market."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "The London session is when the majority of EUR and GBP volume enters the market."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The London session is when the majority of EUR and GBP volume enters the market."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the Asian range was 30 pips and price breaks above the high, the target is 30 pips above the breakout level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

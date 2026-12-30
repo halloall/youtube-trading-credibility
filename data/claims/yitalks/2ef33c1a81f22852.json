@@ -1,0 +1,82 @@
+{
+  "claim_id": "2ef33c1a81f22852",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "63476e320ee2fe27",
+  "source_url": "https://chartmini.com/blog/is-momentum-indicator-still-effective-in-2026",
+  "published_at": "2026-08-04T00:00:00Z",
+  "title": "Momentum Indicator Effectiveness: Evidence and Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "the effect survives a specific trader’s costs and execution the result will persist in the next sample a divergence or extreme automatically predicts reversal a short backtest is enough. Research also documents momentum crash risk and regime dependence. Daniel and Moskowitz describe infrequent but severe momentum crashes, particularly around market rebounds after declines.",
+  "context": "the result will persist in the next sample a divergence or extreme automatically predicts reversal Research also documents momentum crash risk and regime dependence. Daniel and Moskowitz describe infrequent but severe momentum crashes, particularly around market rebounds after declines.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "a divergence or extreme automatically predicts reversal",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Research also documents momentum crash risk and regime dependence.",
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5677,
+    5732
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "a divergence or extreme automatically predicts reversal",
+  "context_fill_quotes": {
+    "entry_condition": "a divergence or extreme automatically predicts reversal"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "a divergence or extreme automatically predicts reversal"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "a divergence or extreme automatically predicts reversal"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,112 @@
+{
+  "claim_id": "b882834abcec7e01",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "49ac1092cd7892a5",
+  "source_url": "https://chartmini.com/blog/moving-averages-the-ultimate-guide-to-trend-following-2026",
+  "published_at": "2026-01-04T00:00:00Z",
+  "title": "Moving Averages: The Ultimate Guide to Trend Following | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price pulls back to 20 EMA at $75 Hammer candle forms at $75 Next day breaks above hammer's high at $76 Enter long at $76. Stop below hammer low at $73.50. Target $82. Why this works: In strong trends, traders who missed the initial move wait for pullbacks.",
+  "context": "Hammer candle forms at $75 Next day breaks above hammer's high at $76 Stop below hammer low at $73.50. Target $82.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Next day breaks above hammer's high at $76",
+  "exit_rule": null,
+  "stop_rule": "Stop below hammer low at $73.50.",
+  "target_rule": "Target $82.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10176,
+    10283
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Next day breaks above hammer's high at $76",
+  "context_fill_quotes": {
+    "entry_condition": "Next day breaks above hammer's high at $76",
+    "stop": "Stop below hammer low at $73.50.",
+    "target": "Target $82."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Next day breaks above hammer's high at $76"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop below hammer low at $73.50."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target $82."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Next day breaks above hammer's high at $76"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop below hammer low at $73.50."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target $82."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

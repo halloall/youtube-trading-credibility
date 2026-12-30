@@ -1,0 +1,82 @@
+{
+  "claim_id": "84176398605df4e5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "All right, the trade is active. So if you here, you can sell BTC now. All right, let me add my stop loss and then I take profit. Just manage your risk. Manage your risk.",
+  "context": "All right, the trade is active. So if you here, you can sell BTC now. Just manage your risk. Manage your risk.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "All right, let me add my stop loss and then I take profit.",
+  "stop_rule": "All right, let me add my stop loss and then I take profit.",
+  "target_rule": "All right, let me add my stop loss and then I take profit.",
+  "risk_rule": "Just manage your risk. Manage your risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22451,
+    22488
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So if you here, you can sell BTC now.",
+  "context_fill_quotes": {
+    "asset": "So if you here, you can sell BTC now."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So if you here, you can sell BTC now."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "All right, let me add my stop loss and then I take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "93ac5395632b2225",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "H5Rq8IAeMNY",
+  "source_url": "https://www.youtube.com/watch?v=H5Rq8IAeMNY",
+  "published_at": "2026-12-16T22:38:08Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So this is a zone I'm expecting gold price to very likely gets to. By that order block right there, you know, with the confirmation going for the sale. With the confirmation going for the buy if it gets there. But giving us a bias to what I'm expecting. Then there's a breaker block around here on gold as well.",
+  "context": "So this is a zone I'm expecting gold price to very likely gets to. By that order block right there, you know, with the confirmation going for the sale. But giving us a bias to what I'm expecting. Then there's a breaker block around here on gold as well.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "By that order block right there, you know, with the confirmation going for the sale.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10188,
+    10339
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "By that order block right there, you know, with the confirmation going for the sale.",
+  "context_fill_quotes": {
+    "entry_condition": "By that order block right there, you know, with the confirmation going for the sale.",
+    "asset": "So this is a zone I'm expecting gold price to very likely gets to."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "By that order block right there, you know, with the confirmation going for the sale."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So this is a zone I'm expecting gold price to very likely gets to."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "By that order block right there, you know, with the confirmation going for the sale."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

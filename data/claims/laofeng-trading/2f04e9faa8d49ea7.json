@@ -1,0 +1,95 @@
+{
+  "claim_id": "2f04e9faa8d49ea7",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here. If you want to take a short long here, then you could consider it. The target is this 28152 level. You can't hear me? Sorry, sorry, you can't hear me?",
+  "context": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here. If you want to take a short long here, then you could consider it. You can't hear me? Sorry, sorry, you can't hear me?",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here.",
+  "exit_rule": "The target is this 28152 level.",
+  "stop_rule": null,
+  "target_rule": "The target is this 28152 level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5236,
+    5368
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here.",
+  "context_fill_quotes": {
+    "entry_condition": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can watch this FVG, this OB, and after it takes out the session low, you can watch this level, but don't necessarily enter here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The target is this 28152 level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

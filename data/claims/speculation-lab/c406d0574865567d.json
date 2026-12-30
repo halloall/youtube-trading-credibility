@@ -1,0 +1,88 @@
+{
+  "claim_id": "c406d0574865567d",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "b011c03fabe646e4",
+  "source_url": "https://haowenji.com/articles/x-2120004225644339200",
+  "published_at": "2026-11-10T04:09:29Z",
+  "title": "华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，这是他的策略！！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点 手数只做一半 这样亏的钱还是一样 顺势单只在开盘头五分钟里做",
+  "context": "比止损还长 他就把止损放到五十点 手数只做一半 这样亏的钱还是一样",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "止盈放到七十六点",
+  "stop_rule": "他就把止损放到五十点",
+  "target_rule": "止盈放到七十六点",
+  "risk_rule": "手数只做一半",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1090,
+    1100
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "他就把止损放到五十点",
+  "context_fill_quotes": {
+    "stop": "他就把止损放到五十点"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "他就把止损放到五十点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "points",
+      "text": "他就把止损放到五十点"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 76.0,
+      "unit": "points",
+      "fraction": null,
+      "text": "止盈放到七十六点"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

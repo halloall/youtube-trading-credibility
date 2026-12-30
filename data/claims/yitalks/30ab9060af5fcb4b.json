@@ -1,0 +1,90 @@
+{
+  "claim_id": "30ab9060af5fcb4b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2605fb5668d53497",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy",
+  "published_at": "2026-10-15T00:00:00Z",
+  "title": "VWAP Trading Strategy: Formula and Session Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The anchor must contain multiple chart bars a session anchor on a one-day chart is generally not useful because it resets on every bar. VWAP accumulates price times volume from a defined anchor and resets when that anchor changes. VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter.",
+  "context": "The anchor must contain multiple chart bars a session anchor on a one-day chart is generally not useful because it resets on every bar. VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter. The two indicators can therefore show different values even when they use the same price and volume feed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "moving_average",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27477,
+    27773
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter.",
+  "context_fill_quotes": {
+    "entry_condition": "VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter.",
+    "timeframe": "a session anchor on a one-day chart is generally not useful because it resets on every bar."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "a session anchor on a one-day chart is generally not useful because it resets on every bar."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "VWMA is a rolling moving average over a fixed lookback, so old bars leave the calculation as new bars enter."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

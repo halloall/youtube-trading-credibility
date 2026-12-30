@@ -1,0 +1,80 @@
+{
+  "claim_id": "a61516086473d9ac",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So this is the like a major low that has been cleared now. Right? We can expect price to maybe buy to the next key level. And from this weekly view now the next key level is around here. So here here's what we can pay attention to as the next possible reversal zone.",
+  "context": "So this is the like a major low that has been cleared now. Right? And from this weekly view now the next key level is around here. So here here's what we can pay attention to as the next possible reversal zone.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We can expect price to maybe buy to the next key level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3302,
+    3366
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And from this weekly view now the next key level is around here.",
+  "context_fill_quotes": {
+    "timeframe": "And from this weekly view now the next key level is around here."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "And from this weekly view now the next key level is around here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We can expect price to maybe buy to the next key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

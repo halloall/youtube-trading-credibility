@@ -1,0 +1,109 @@
+{
+  "claim_id": "10fdca34b284be49",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf410478b77a54ae",
+  "source_url": "https://chartmini.com/blog/stochastic-oscillator-timing-entries-in-overbought-and-oversold-markets-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Stochastic Entry Timing: Rules and Replay Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80. Mark the candidate candle on your worksheet. Step forward one bar at a time until the crossover and threshold exit occur. Log whether the setup confirms or expires within 4 bars. If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle.",
+  "context": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80. Mark the candidate candle on your worksheet. Log whether the setup confirms or expires within 4 bars. If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80.",
+  "exit_rule": "Step forward one bar at a time until the crossover and threshold exit occur.",
+  "stop_rule": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle.",
+  "target_rule": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7028,
+    7406
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80.",
+  "context_fill_quotes": {
+    "entry_condition": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80.",
+    "stop": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle.",
+    "target": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Advance candle by candle until Stochastic enters an extreme zone below 20 or above 80."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If confirmed, identify your invalidation price level and 2:1 profit target before uncovering the next candle."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

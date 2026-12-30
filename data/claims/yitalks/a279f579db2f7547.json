@@ -1,0 +1,72 @@
+{
+  "claim_id": "a279f579db2f7547",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce6dd3876dcbcb9c",
+  "source_url": "https://chartmini.com/blog/cup-and-handle-chart-pattern-trading-guide",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Cup and Handle Pattern: Breakout Rules & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "$$\\text{Cup Height } (H) = \\text{Rim Resistance Price} - \\text{Cup Trough Low}$$ $$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$ $$\\text{Conservative Target (61.8% Extension)} = \\text{Rim Resistance Price} + (0.618 \\times H)$$ The table below illustrates real-world target and risk parameters across three hypothetical large-cap equity setups:",
+  "context": "$$\\text{Cup Height } (H) = \\text{Rim Resistance Price} - \\text{Cup Trough Low}$$ $$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$ The table below illustrates real-world target and risk parameters across three hypothetical large-cap equity setups: Traders employ two primary entry styles depending on market volatility:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "$$\\text{Conservative Target (61.8% Extension)} = \\text{Rim Resistance Price} + (0.618 \\times H)$$",
+  "stop_rule": null,
+  "target_rule": "$$\\text{Conservative Target (61.8% Extension)} = \\text{Rim Resistance Price} + (0.618 \\times H)$$",
+  "risk_rule": "The table below illustrates real-world target and risk parameters across three hypothetical large-cap equity setups:",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "61.8%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "fraction": null,
+      "text": "$$\\text{Conservative Target (61.8% Extension)} = \\text{Rim Resistance Price} + (0.618 \\times H)$$"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

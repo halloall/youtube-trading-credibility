@@ -1,0 +1,82 @@
+{
+  "claim_id": "1dedb51c35bb7d48",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "Xa2fB097ajs",
+  "source_url": "https://www.youtube.com/watch?v=Xa2fB097ajs",
+  "published_at": "2026-09-15T08:47:13Z",
+  "title": "The BEST Volume Profile Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "The volume profile is simply an indicator that shows how much volume was traded at each price level. Now, you'll notice that the profile is made up of long bars and short bars. These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices.",
+  "context": "First, what exactly is the volume profile? The volume profile is simply an indicator that shows how much volume was traded at each price level. These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices. Now, a common question that most traders ask is, what's the difference between a traditional volume indicator, the one you normally see at the bottom of the chart, and the volume profile?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    987,
+    1196
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices.",
+  "context_fill_quotes": {
+    "entry_condition": "These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "These long bars represent high volume areas, meaning a lot of trading activity took place at these prices, while short bars represent low volume areas, meaning less trading activity took place at these prices."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

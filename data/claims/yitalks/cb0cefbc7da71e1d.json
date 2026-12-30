@@ -1,0 +1,82 @@
+{
+  "claim_id": "cb0cefbc7da71e1d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3febea1ac9bb2290",
+  "source_url": "https://chartmini.com/blog/momentum-trading-guide-2026",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Momentum Trading Guide 2026: Setups, Risk Filters, and Replay Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A close above resistance is often more useful than an intraday push through resistance that immediately fails. For intraday practice, traders may use a 5-minute, 15-minute, or 30-minute candle close above the level instead of buying the first tick through it. A 5-minute momentum entry is usually stronger when the 1-hour and daily charts are not directly fighting it.",
+  "context": "These thresholds are useful for practice, but they should be tested by market, timeframe, and asset class. A close above resistance is often more useful than an intraday push through resistance that immediately fails. A 5-minute momentum entry is usually stronger when the 1-hour and daily charts are not directly fighting it. Higher-timeframe alignment does not remove risk, but it can reduce the number of trades taken against obvious resistance or a larger downtrend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "For intraday practice, traders may use a 5-minute, 15-minute, or 30-minute candle close above the level instead of buying the first tick through it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4614,
+    4722
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A 5-minute momentum entry is usually stronger when the 1-hour and daily charts are not directly fighting it.",
+  "context_fill_quotes": {
+    "timeframe": "A 5-minute momentum entry is usually stronger when the 1-hour and daily charts are not directly fighting it."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A 5-minute momentum entry is usually stronger when the 1-hour and daily charts are not directly fighting it."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For intraday practice, traders may use a 5-minute, 15-minute, or 30-minute candle close above the level instead of buying the first tick through it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "352f2ab6c8be0c70",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "UNdw6BRrGZw",
+  "source_url": "https://www.youtube.com/watch?v=UNdw6BRrGZw",
+  "published_at": "2026-12-23T16:21:24Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)",
+  "language": "en",
+  "quoted_text": "So that's the Fibonacci. Very simple. I did a short video on Fibonacci yesterday. You could check it out on uh you could check it out. Just type Fibonacci in the search and you should get my video.",
+  "context": "So that's the Fibonacci. Very simple. You could check it out on uh you could check it out. Just type Fibonacci in the search and you should get my video.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I did a short video on Fibonacci yesterday.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I did a short video on Fibonacci yesterday."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

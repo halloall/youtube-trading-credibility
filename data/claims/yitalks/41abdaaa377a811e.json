@@ -1,0 +1,70 @@
+{
+  "claim_id": "41abdaaa377a811e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cc48580da81d2fb5",
+  "source_url": "https://chartmini.com/blog/order-book-depth-of-market-guide",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Depth of Market (DOM) & Order Book Guide: Absorption & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "instead, an iceberg algorithm shows 25 contracts on the bid and automatically reloads another 25 contracts every time the visible lot is hit. You spot an iceberg by comparing the Volume Traded column against the Resting Bid: if 600 contracts trade at 5,850.00 while the visible bid never held more than 80 contracts, hidden passive buying is absorbing the flow.",
+  "context": "An institutional desk accumulating 2,000 contracts at 5,850.00 rarely posts all 2,000 contracts at once instead, an iceberg algorithm shows 25 contracts on the bid and automatically reloads another 25 contracts every time the visible lot is hit. Watching numbers flash on a price ladder at 11:45 AM ET encourages impulsive clicking inside a 6-tick chop range where commission and 1-tick bid-ask friction destroy expectancy. The DOM is an execution tool for predefined higher-timeframe levels, not a reason to trade every tick fluctuation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You spot an iceberg by comparing the Volume Traded column against the Resting Bid: if 600 contracts trade at 5,850.00 while the visible bid never held more than 80 contracts, hidden passive buying is absorbing the flow.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You spot an iceberg by comparing the Volume Traded column against the Resting Bid: if 600 contracts trade at 5,850.00 while the visible bid never held more than 80 contracts, hidden passive buying is absorbing the flow."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

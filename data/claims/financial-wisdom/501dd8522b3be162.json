@@ -1,0 +1,90 @@
+{
+  "claim_id": "501dd8522b3be162",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "It was a multi-year base with converging weekly EMAs. During index weakness, it flushed into the daily 50 EMA, the weekly nine EMA and an unfilled gap. Martin bought the one minute reclaim and called it one of his best trades in a while. Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims.",
+  "context": "It was a multi-year base with converging weekly EMAs. During index weakness, it flushed into the daily 50 EMA, the weekly nine EMA and an unfilled gap. Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims. Apart from trading consolidations and breakouts, Martin also trades parabolic longs and shorts when certain leaders or indices get too extended from moving averages.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16866,
+    17264
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims.",
+  "context_fill_quotes": {
+    "entry_condition": "Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims.",
+    "timeframe": "It was a multi-year base with converging weekly EMAs."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It was a multi-year base with converging weekly EMAs."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Even though he was stopped out the next day from the trade, it was a great trade entry example to understand how he thinks when entering pullbacks and reclaims."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "ada93eca2a288031",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "08b17c177bf7cf53",
+  "source_url": "https://chartmini.com/blog/webull-paper-trading-review-alternatives",
+  "published_at": "2026-12-12T00:00:00Z",
+  "title": "Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account. Mobile App (Legacy): Tap Markets → paperTrade → tap the pencil icon next to Net Account Value → enter your new starting amount. Desktop App (New System): Click your account at the top right → select Reset Paper Account.",
+  "context": "Starting with a realistic virtual balance matters far more than trading with a default $1,000,000 paper account—especially if your real account will be $5,000 or $25,000. Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account. Desktop App (New System): Click your account at the top right → select Reset Paper Account. Desktop App (Legacy): Open Paper Trading → find the Paper Account Detail widget → click the blue Reset button → type your new amount and confirm.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4486,
+    4605
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account.",
+  "context_fill_quotes": {
+    "entry_condition": "Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Mobile App (New System): Switch to paper trading → tap Account → select the specific paper account → tap Reset Account."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Desktop App (Legacy): Open Paper Trading → find the Paper Account Detail widget → click the blue Reset button → type your new amount and confirm."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

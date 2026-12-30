@@ -1,0 +1,80 @@
+{
+  "claim_id": "4e854621649cfa8e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then on Friday, we had this very setup. So notice what I did. When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.",
+  "context": "Then on Friday, we had this very setup. So notice what I did. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying. So for that reason, I had this sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.",
+  "exit_rule": "When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30098,
+    30291
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.",
+  "context_fill_quotes": {
+    "entry_condition": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

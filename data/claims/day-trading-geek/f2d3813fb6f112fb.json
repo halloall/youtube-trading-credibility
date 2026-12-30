@@ -1,0 +1,71 @@
+{
+  "claim_id": "f2d3813fb6f112fb",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So for that reason, I had this sell. I was still looking for ways to sell. Then I had this sell setup. So I used this 5 minutes time frame order block. This last opposite candle as my order block, then this high was my draw liquidity, then I took this sell.",
+  "context": "So for that reason, I had this sell. I was still looking for ways to sell. So I used this 5 minutes time frame order block. This last opposite candle as my order block, then this high was my draw liquidity, then I took this sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then I had this sell setup.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30395,
+    30443
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So I used this 5 minutes time frame order block.",
+  "context_fill_quotes": {
+    "timeframe": "So I used this 5 minutes time frame order block."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So I used this 5 minutes time frame order block."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

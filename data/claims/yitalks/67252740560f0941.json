@@ -1,0 +1,83 @@
+{
+  "claim_id": "67252740560f0941",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae7433d05c6ce1eb",
+  "source_url": "https://chartmini.com/blog/position-sizing-dont-let-one-trade-ruin-your-portfolio-2026",
+  "published_at": "2026-10-23T00:00:00Z",
+  "title": "Position Sizing Explained: Risk Per Trade Formula and Simulator Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Worked Numerical Example (EUR/USD): Account Size: $$10,000$ | Risk: $1% \\implies $100$ Entry: $1.0850$, Stop-loss: $1.0830$ ($20 \\text{ pips}$ risk) Pip value for 1 Standard Lot ($100,000$ units): $$10.00$ Calculation: $$100 / (20 \\text{ pips} \\times $10.00) = $100 / $200 = \\mathbf{0.50 \\text{ Lots}}$ ($5 \\text{ Mini Lots}$)",
+  "context": "Worked Numerical Example (EUR/USD): Account Size: $$10,000$ | Risk: $1% \\implies $100$ Pip value for 1 Standard Lot ($100,000$ units): $$10.00$ Calculation: $$100 / (20 \\text{ pips} \\times $10.00) = $100 / $200 = \\mathbf{0.50 \\text{ Lots}}$ ($5 \\text{ Mini Lots}$)",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry: $1.0850$, Stop-loss: $1.0830$ ($20 \\text{ pips}$ risk)",
+  "exit_rule": null,
+  "stop_rule": "Entry: $1.0850$, Stop-loss: $1.0830$ ($20 \\text{ pips}$ risk)",
+  "target_rule": null,
+  "risk_rule": "Entry: $1.0850$, Stop-loss: $1.0830$ ($20 \\text{ pips}$ risk)",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3556,
+    3591
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Worked Numerical Example (EUR/USD):",
+  "context_fill_quotes": {
+    "asset": "Worked Numerical Example (EUR/USD):"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Worked Numerical Example (EUR/USD):"
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry: $1.0850$, Stop-loss: $1.0830$ ($20 \\text{ pips}$ risk)"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

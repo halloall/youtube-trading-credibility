@@ -1,0 +1,123 @@
+{
+  "claim_id": "63e4c38af4316976",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "af33c14d3a470aac",
+  "source_url": "https://chartmini.com/blog/5-technical-indicators-every-new-trader-should-learn-first-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "5 Best Technical Indicators for Beginners in 2026: Learning Order, Examples, and Practice Tips | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An overbought RSI is a sign of extreme strength, not an automatic signal to sell. Watch for divergence between price and RSI: Bearish Divergence: Price makes a new high, but RSI makes a lower high. This indicates that buying momentum is weakening despite the higher price. Bullish Divergence: Price makes a new low, but RSI makes a higher low. This indicates selling pressure is drying up.",
+  "context": "Watch for divergence between price and RSI: Bearish Divergence: Price makes a new high, but RSI makes a lower high. Bullish Divergence: Price makes a new low, but RSI makes a higher low. This indicates selling pressure is drying up.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Bearish Divergence: Price makes a new high, but RSI makes a lower high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4579,
+    4650
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Bearish Divergence: Price makes a new high, but RSI makes a lower high.",
+  "context_fill_quotes": {
+    "entry_condition": "Bearish Divergence: Price makes a new high, but RSI makes a lower high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Bearish Divergence: Price makes a new high, but RSI makes a lower high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Watch for divergence between price and RSI:"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Watch for divergence between price and RSI:"
+      },
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bearish Divergence: Price makes a new high, but RSI makes a lower high."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bearish Divergence: Price makes a new high, but RSI makes a lower high."
+      },
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bullish Divergence: Price makes a new low, but RSI makes a higher low."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bullish Divergence: Price makes a new low, but RSI makes a higher low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

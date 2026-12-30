@@ -1,0 +1,89 @@
+{
+  "claim_id": "ab50facf49d715df",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "IW2F6rew0I4",
+  "source_url": "https://www.youtube.com/watch?v=IW2F6rew0I4",
+  "published_at": "2026-12-24T18:17:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)",
+  "language": "en",
+  "quoted_text": "Uh you think this is a good entry for a buy? I'm still on my sells. And I am below my 200 period EMA. Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down. The DXY isn't coming up yet?",
+  "context": "Uh you think this is a good entry for a buy? I'm still on my sells. Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down. The DXY isn't coming up yet?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    152924,
+    153017
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down.",
+  "context_fill_quotes": {
+    "entry_condition": "Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Maybe I maybe I would re-enter around here again, you know, test off of that EMA and go down."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

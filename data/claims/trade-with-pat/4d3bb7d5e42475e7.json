@@ -1,0 +1,76 @@
+{
+  "claim_id": "4d3bb7d5e42475e7",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MdYTJ0LzdDg",
+  "source_url": "https://www.youtube.com/watch?v=MdYTJ0LzdDg",
+  "published_at": "2026-12-17T16:31:14Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD THUNDER Thursday!)",
+  "language": "en",
+  "quoted_text": "Right? That's the question. You know, if we take this level here, do I want to do I want to enter a buy off of this level now? Or do I want to just wait till we get to the upside? Right?",
+  "context": "Right? That's the question. Or do I want to just wait till we get to the upside? Right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You know, if we take this level here, do I want to do I want to enter a buy off of this level now?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You know, if we take this level here, do I want to do I want to enter a buy off of this level now?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

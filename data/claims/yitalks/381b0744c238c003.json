@@ -1,0 +1,90 @@
+{
+  "claim_id": "381b0744c238c003",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c8f53a694464e0a4",
+  "source_url": "https://chartmini.com/blog/trend-following-strategies-how-to-ride-big-winners-for-maximum-profits-in-2026-2026",
+  "published_at": "2026-06-04T00:00:00Z",
+  "title": "Trend Following Guide: Practice Entries and Exits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Quantpedia's summary of trend-following research notes that many trend systems try to buy assets that are already moving higher, though the exact definition of trend can vary. Investopedia explains that trailing stops are often used in trending markets because they can move with price while still defining an exit.",
+  "context": "Accept that not every trend will continue. Quantpedia's summary of trend-following research notes that many trend systems try to buy assets that are already moving higher, though the exact definition of trend can vary. A trader may define an uptrend when price is above a moving average or when a shorter moving average is above a longer one. Some systems enter when price breaks above a prior high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "trending",
+  "entry_rule": "Some systems enter when price breaks above a prior high.",
+  "exit_rule": "Investopedia explains that trailing stops are often used in trending markets because they can move with price while still defining an exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1831,
+    1887
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Some systems enter when price breaks above a prior high.",
+  "context_fill_quotes": {
+    "entry_condition": "Some systems enter when price breaks above a prior high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Some systems enter when price breaks above a prior high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Some systems enter when price breaks above a prior high."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Some systems enter when price breaks above a prior high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

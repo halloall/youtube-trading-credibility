@@ -1,0 +1,66 @@
+{
+  "claim_id": "edb35cf3a59ebcd8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1310421eab885374",
+  "source_url": "https://chartmini.com/blog/mastering-support-and-resistance-the-foundation-of-technical-analysis-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Support and Resistance: How to Validate Price Levels Without Hindsight | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Avoid vague journal entries claiming that a level \"held\" or \"broke.\" Grade every subsequent bar interaction against predeclared numerical rules. Suppose on 2026-09-01 you pre-register a daily support zone on QQQ anchored to a confirmed 5-bar swing low bar (Low = $482.40, Close = $484.10), with a 14-day ATR of $6.80 at the time of registration.",
+  "context": "Touch tolerance rule: specify whether an interaction requires price to trade inside the zone (Low <= Zone Upper Edge for support) or permits a predeclared front-run buffer (such as 0.05 x ATR(14) above the upper edge). Avoid vague journal entries claiming that a level \"held\" or \"broke.\" Grade every subsequent bar interaction against predeclared numerical rules. You freeze the following rules for a 20-trading-day review window: Support zone boundaries: $482.40 (lower outer edge) to $484.10 (upper inner edge), width = $1.70 (0.25 x ATR).",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Suppose on 2026-09-01 you pre-register a daily support zone on QQQ anchored to a confirmed 5-bar swing low bar (Low = $482.40, Close = $484.10), with a 14-day ATR of $6.80 at the time of registration.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2026-09",
+    "raw": [
+      "2026-09"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

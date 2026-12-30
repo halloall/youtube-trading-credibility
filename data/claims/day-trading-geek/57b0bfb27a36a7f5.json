@@ -1,0 +1,71 @@
+{
+  "claim_id": "57b0bfb27a36a7f5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then if price comes back here here this is a good sell for us about 5 RR. Yeah. If price is able to come back up if it doesn't come back up then we'll look out for new entry. I'm already seeing an order block here. This 15 minutes time frame order block.",
+  "context": "Then if price comes back here here this is a good sell for us about 5 RR. Yeah. I'm already seeing an order block here. This 15 minutes time frame order block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If price is able to come back up if it doesn't come back up then we'll look out for new entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9216,
+    9255
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This 15 minutes time frame order block.",
+  "context_fill_quotes": {
+    "timeframe": "This 15 minutes time frame order block."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This 15 minutes time frame order block."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

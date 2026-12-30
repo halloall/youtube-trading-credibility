@@ -1,0 +1,80 @@
+{
+  "claim_id": "03352be16929107d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Possible buy key level on the daily. So very likely price is going to drop. As a new this new week start now price is going to come clear this low and then buy from this key level. Clear this and then buy from the key level. Remember it's a key level so we can expect price coming down here giving us a change of character and then we join the buy.",
+  "context": "Possible buy key level on the daily. So very likely price is going to drop. Clear this and then buy from the key level. Remember it's a key level so we can expect price coming down here giving us a change of character and then we join the buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "As a new this new week start now price is going to come clear this low and then buy from this key level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30524,
+    30560
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Possible buy key level on the daily.",
+  "context_fill_quotes": {
+    "timeframe": "Possible buy key level on the daily."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Possible buy key level on the daily."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As a new this new week start now price is going to come clear this low and then buy from this key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "7151da469e48ec48",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "H5Rq8IAeMNY",
+  "source_url": "https://www.youtube.com/watch?v=H5Rq8IAeMNY",
+  "published_at": "2026-12-16T22:38:08Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "I expect price to get to this buy key level. And then maybe buy from here. So those that are not on this live now, won't won't um see what I'm saying or won't hear what I'm saying, but they will just blindly keep selling. And if price gets to this buy key level now, it might become bullish and then if they keep selling, they will get stopped out. Right?",
+  "context": "I expect price to get to this buy key level. And then maybe buy from here. And if price gets to this buy key level now, it might become bullish and then if they keep selling, they will get stopped out. Right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And then maybe buy from here.",
+  "exit_rule": "So those that are not on this live now, won't won't um see what I'm saying or won't hear what I'm saying, but they will just blindly keep selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9201,
+    9230
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then maybe buy from here.",
+  "context_fill_quotes": {
+    "entry_condition": "And then maybe buy from here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And then maybe buy from here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I expect price to get to this buy key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

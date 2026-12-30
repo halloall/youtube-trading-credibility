@@ -1,0 +1,82 @@
+{
+  "claim_id": "d5cd6ddb8611b335",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Right? Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy. So we can expect gold price to maybe sell to somewhere here before before they buy sells on to somewhere this price around 53 3,539 dollar per ounce before a possible buy because that's a possible buy key level. And you know, this is a buy key level.",
+  "context": "Right? Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy. And you know, this is a buy key level. It doesn't mean we'll just go aggressive at that zone.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So we can expect gold price to maybe sell to somewhere here before before they buy sells on to somewhere this price around 53 3,539 dollar per ounce before a possible buy because that's a possible buy key level.",
+  "exit_rule": "So we can expect gold price to maybe sell to somewhere here before before they buy sells on to somewhere this price around 53 3,539 dollar per ounce before a possible buy because that's a possible buy key level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    26021,
+    26146
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy.",
+  "context_fill_quotes": {
+    "timeframe": "Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So we can expect gold price to maybe sell to somewhere here before before they buy sells on to somewhere this price around 53 3,539 dollar per ounce before a possible buy because that's a possible buy key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

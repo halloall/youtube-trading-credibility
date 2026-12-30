@@ -1,0 +1,66 @@
+{
+  "claim_id": "d7aa321033800d4a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cb7917b044c2572f",
+  "source_url": "https://chartmini.com/blog/chartmini-free-5-minute-day-trading-simulator-launch",
+  "published_at": "2026-07-18T00:00:00Z",
+  "title": "ChartMini Now Has a Free 5-Minute Day Trading Simulator | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "abandoning a plan after a small pullback taking too many trades because the chart is moving quickly confusing a brief burst of momentum with a real change in structure moving a stop or target every time a new candle appears. Those are difficult habits to expose with daily candles. A 5-minute replay makes the pace more demanding without requiring the user to sit in front of a live market for hours.",
+  "context": "taking too many trades because the chart is moving quickly confusing a brief burst of momentum with a real change in structure Those are difficult habits to expose with daily candles. A 5-minute replay makes the pace more demanding without requiring the user to sit in front of a live market for hours.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "moving a stop or target every time a new candle appears.",
+  "stop_rule": null,
+  "target_rule": "moving a stop or target every time a new candle appears.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

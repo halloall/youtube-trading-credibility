@@ -1,0 +1,71 @@
+{
+  "claim_id": "c30c98b698061611",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b7538f6e8ad759b1",
+  "source_url": "https://chartmini.com/blog/what-are-stock-futures-predict-market",
+  "published_at": "2026-08-08T00:00:00Z",
+  "title": "Stock Futures Explained: What Premarket Futures Predict | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "open contains different information from a market that moved gradually to the same final futures level. The futures screen is an input. It is not a rule that tells you to buy or sell stocks at the open. People often search for “tomorrow’s stock futures” as if there is a separate forecast published for the next trading day. Usually there is not.",
+  "context": "open contains different information from a market that moved gradually to the same final futures level. The futures screen is an input. People often search for “tomorrow’s stock futures” as if there is a separate forecast published for the next trading day. Usually there is not.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It is not a rule that tells you to buy or sell stocks at the open.",
+  "exit_rule": "It is not a rule that tells you to buy or sell stocks at the open.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9247,
+    9368
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "People often search for “tomorrow’s stock futures” as if there is a separate forecast published for the next trading day.",
+  "context_fill_quotes": {
+    "timeframe": "People often search for “tomorrow’s stock futures” as if there is a separate forecast published for the next trading day."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "People often search for “tomorrow’s stock futures” as if there is a separate forecast published for the next trading day."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

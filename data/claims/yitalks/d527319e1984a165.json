@@ -1,0 +1,73 @@
+{
+  "claim_id": "d527319e1984a165",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2a4eaa72854ca742",
+  "source_url": "https://chartmini.com/blog/portfolio-heat-management-the-hidden-risk-that-destroys-traders-2026",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "Portfolio Heat Management: The Hidden Risk That Destroys Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry: $380 Stop: $375 Position 3: JPM Entry: $195 Stop: $190 Position 4: JNJ Entry: $160",
+  "context": "Stop: $375 Position 3: JPM Stop: $190 Position 4: JNJ",
+  "asset_class": "equity",
+  "assets": [
+    "JPM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry: $195",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4219,
+    4234
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Position 3: JPM",
+  "context_fill_quotes": {
+    "asset": "Position 3: JPM"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Position 3: JPM"
+    }
+  },
+  "rules_normalised": {
+    "asset": "JPM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

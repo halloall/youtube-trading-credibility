@@ -1,0 +1,75 @@
+{
+  "claim_id": "ad690f48ac9a77a6",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "E2P99pU3IvE",
+  "source_url": "https://www.youtube.com/watch?v=E2P99pU3IvE",
+  "published_at": "2026-12-05T23:00:28Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月4日 星期五",
+  "language": "en",
+  "quoted_text": "That is my current thought process. For longs, I am watching the NWOG, around the 26820-26825 area, right here . If going short, if the US session high is taken out, let's see if we can find a short entry. Especially at the 15-minute FVG above. If we take this swing from the high to the low, the OTE level also aligns with that 15-minute FVG.",
+  "context": "That is my current thought process. For longs, I am watching the NWOG, around the 26820-26825 area, right here . Especially at the 15-minute FVG above. If we take this swing from the high to the low, the OTE level also aligns with that 15-minute FVG.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If going short, if the US session high is taken out, let's see if we can find a short entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If going short, if the US session high is taken out, let's see if we can find a short entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "0e721f24aa156652",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c522c07f08ac2467",
+  "source_url": "https://chartmini.com/blog/adx-indicator-explained",
+  "published_at": "2026-07-01T00:00:00Z",
+  "title": "ADX Indicator Explained: How to Measure Trend Strength Without Chasing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "By measuring trend intensity, it acts as a filter to help traders distinguish between a strong, tradable trend and a weak, unpredictable market. In short: The ADX indicator measures trend strength, not trend direction. Before diving into the formulas and strategies, here is a quick summary of what the ADX does and does not do.",
+  "context": "If you have ever bought a breakout only to watch the price immediately reverse into a choppy range, the ADX is designed to help you avoid that exact scenario. By measuring trend intensity, it acts as a filter to help traders distinguish between a strong, tradable trend and a weak, unpredictable market. Before diving into the formulas and strategies, here is a quick summary of what the ADX does and does not do. What it measures: The intensity of the current trend on a scale from 0 to 100.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "In short: The ADX indicator measures trend strength, not trend direction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ADX",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "In short: The ADX indicator measures trend strength, not trend direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

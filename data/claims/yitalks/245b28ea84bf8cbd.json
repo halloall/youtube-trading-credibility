@@ -1,0 +1,76 @@
+{
+  "claim_id": "245b28ea84bf8cbd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6aca192e06659138",
+  "source_url": "https://chartmini.com/blog/trading-taxes-guide",
+  "published_at": "2026-04-05T00:00:00Z",
+  "title": "Trading Taxes Explained: What Traders Need to Know (US Tax Guide 2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For someone in the 32% bracket, that's nearly a third of your profits going to taxes. For investors: Holding positions for 1+ year drops the tax rate to 15% (for most people) — a significant advantage for DCA and buy-and-hold strategies. The wash sale rule is the most dangerous tax rule for active traders.",
+  "context": "The implication for traders: If you're day trading or swing trading with holding periods under 1 year, ALL your gains are taxed at your ordinary income rate. For someone in the 32% bracket, that's nearly a third of your profits going to taxes. The wash sale rule is the most dangerous tax rule for active traders. If you sell a security at a LOSS and repurchase a \"substantially identical\" security within 30 days before or after the sale, the IRS disallows the loss deduction.",
+  "asset_class": "equity",
+  "assets": [
+    "ALL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "For investors: Holding positions for 1+ year drops the tax rate to 15% (for most people) — a significant advantage for DCA and buy-and-hold strategies.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "For someone in the 32% bracket, that's nearly a third of your profits going to taxes. For investors: Holding positions for 1+ year drops the tax rate to 15% (for most people) — a significant advantage for DCA and buy-and-hold strategies.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "32%",
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1034,
+    1191
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The implication for traders: If you're day trading or swing trading with holding periods under 1 year, ALL your gains are taxed at your ordinary income rate.",
+  "context_fill_quotes": {
+    "asset": "The implication for traders: If you're day trading or swing trading with holding periods under 1 year, ALL your gains are taxed at your ordinary income rate."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The implication for traders: If you're day trading or swing trading with holding periods under 1 year, ALL your gains are taxed at your ordinary income rate."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ALL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

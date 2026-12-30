@@ -1,0 +1,79 @@
+{
+  "claim_id": "36d41e8e36c9a2ca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "and 1 tick = 0.25 pts = $1.25), and spot forex (EUR/USD micro lots of 1,000 units, where 1 pip = $0.10). Comparing the three columns highlights why unit friction matters before you click buy.",
+  "context": "a 2.0R setup across three different markets: US equities (SPY), CME Micro E-mini S&P 500 futures (MES, where 1 point = $5.00 and 1 tick = 0.25 pts = $1.25), and spot forex (EUR/USD micro lots of 1,000 units, where 1 pip = $0.10). On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap. For broader account-level drawdown math, see the Risk Management and Position Sizing Guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Comparing the three columns highlights why unit friction matters before you click buy.",
+  "exit_rule": null,
+  "stop_rule": "On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8328,
+    8624
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap.",
+  "context_fill_quotes": {
+    "stop": "On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "On MES futures, pure chart distance suggests 5 contracts ($150 / $30 = 5), but adding one tick of stop-market slippage ($1.25) and $2.50 in round-turn fees pushes all-in per-contract loss to $33.75—requiring you to round down to 4 contracts so a normal stop-out does not breach the $150 risk cap."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

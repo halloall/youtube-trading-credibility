@@ -1,0 +1,95 @@
+{
+  "claim_id": "35ca36438374c034",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "042241c85d71e27e",
+  "source_url": "https://chartmini.com/blog/10-bar-replay-drill-better-entries",
+  "published_at": "2026-07-13T00:00:00Z",
+  "title": "10-Bar Replay Drill for Better Entries | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "tick playback, read Bar Replay Explained: Candle-by-Candle Chart Practice, or pair this 10-bar drill with the classic technical and risk chapters in our 15 best trading books guide. Use a documented broker demo when the goal is platform-specific order entry.",
+  "context": "For single-bar stepping vs. tick playback, read Bar Replay Explained: Candle-by-Candle Chart Practice, or pair this 10-bar drill with the classic technical and risk chapters in our 15 best trading books guide. The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data. Ten bars are a convenient exercise convention, not an industry standard or proven optimum.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data.",
+  "exit_rule": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "tick playback, read Bar Replay Explained: Candle-by-Candle Chart Practice, or pair this 10-bar drill with the classic technical and risk chapters in our 15 best trading books guide.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7160,
+    7382
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data.",
+  "context_fill_quotes": {
+    "entry_condition": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data.",
+    "exit": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The 10-bar replay drill is a historical chart exercise in which future bars remain hidden, the chart advances in short blocks, and the user records an entry, pass, wait, manage, or exit decision before revealing more data."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Use a documented broker demo when the goal is platform-specific order entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit decision before revealing more data."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

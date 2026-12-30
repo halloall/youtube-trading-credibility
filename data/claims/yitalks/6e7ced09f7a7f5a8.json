@@ -1,0 +1,83 @@
+{
+  "claim_id": "6e7ced09f7a7f5a8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2708046760ad0e2a",
+  "source_url": "https://chartmini.com/blog/day-trading-reddit-advice-beginners",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Day Trading Reddit: What Beginners Should Learn, Ignore, and Verify | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The conclusion should be “worth testing further,” “not clearly defined,” or “not supported by this sample” rather than “proven profitable.” A claim that “a 2×ATR stop always works” needs a defined update rule: the ATR stop-loss examples show when a trail tightens and when it stays fixed.",
+  "context": "Review whether the rule was reproducible enough to justify more rigorous testing. The conclusion should be “worth testing further,” “not clearly defined,” or “not supported by this sample” rather than “proven profitable.” For gold screenshots, the XAUUSD replay drill separates a chart decision from quote-side costs and an unknown intrabar sequence. If the next step is learning rather than choosing a setup, use the beginner trading-book chooser to produce one practice record.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "A claim that “a 2×ATR stop always works” needs a defined update rule: the ATR stop-loss examples show when a trail tightens and when it stays fixed.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9847,
+    9975
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For gold screenshots, the XAUUSD replay drill separates a chart decision from quote-side costs and an unknown intrabar sequence.",
+  "context_fill_quotes": {
+    "asset": "For gold screenshots, the XAUUSD replay drill separates a chart decision from quote-side costs and an unknown intrabar sequence."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "For gold screenshots, the XAUUSD replay drill separates a chart decision from quote-side costs and an unknown intrabar sequence."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "A claim that “a 2×ATR stop always works” needs a defined update rule: the ATR stop-loss examples show when a trail tightens and when it stays fixed."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

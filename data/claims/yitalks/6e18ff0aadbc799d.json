@@ -1,0 +1,71 @@
+{
+  "claim_id": "6e18ff0aadbc799d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "79979e37bb99cdbe",
+  "source_url": "https://chartmini.com/blog/why-90-of-retail-traders-lose-money-common-psychological-traps-2026",
+  "published_at": "2026-12-11T00:00:00Z",
+  "title": "Do Retail Traders Always Lose Money? 90% Claim vs 2026 Data | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "if plan-compliant trades are also negative, fix the strategy before working on mindset. Blind historical candle replay helps you test whether you can apply written entry, stop, and exit rules consistently without knowing the next bar.",
+  "context": "If plan-compliant trades are profitable while rule-breaking trades explain the loss, you have a true execution-discipline gap if plan-compliant trades are also negative, fix the strategy before working on mindset. Used honestly, ChartMini's Market Replay and Stock Trading Simulator (199 daily US stock charts) let you log 50 to 100 rule-based decisions with zero signup, then feed those R-multiples into the Monte Carlo Simulator to inspect sequence risk. However, simulation cannot replicate every live market constraint.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Blind historical candle replay helps you test whether you can apply written entry, stop, and exit rules consistently without knowing the next bar.",
+  "exit_rule": "Blind historical candle replay helps you test whether you can apply written entry, stop, and exit rules consistently without knowing the next bar.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13088,
+    13330
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Used honestly, ChartMini's Market Replay and Stock Trading Simulator (199 daily US stock charts) let you log 50 to 100 rule-based decisions with zero signup, then feed those R-multiples into the Monte Carlo Simulator to inspect sequence risk.",
+  "context_fill_quotes": {
+    "timeframe": "Used honestly, ChartMini's Market Replay and Stock Trading Simulator (199 daily US stock charts) let you log 50 to 100 rule-based decisions with zero signup, then feed those R-multiples into the Monte Carlo Simulator to inspect sequence risk."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Used honestly, ChartMini's Market Replay and Stock Trading Simulator (199 daily US stock charts) let you log 50 to 100 rule-based decisions with zero signup, then feed those R-multiples into the Monte Carlo Simulator to inspect sequence risk."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

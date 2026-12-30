@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T09:28:53Z
-Total testable claims: 816
+Generated: 2026-12-30T11:10:53Z
+Total testable claims: 820
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
 
@@ -57,9 +57,12 @@ No testable claims.
 
 No testable claims.
 
-## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 0 testable
+## Financial Wisdom (financial-wisdom, UC3z9dDPBBClk-9IJJlXuMQg) - 2 testable
 
-No testable claims.
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| aaa1f0e18e509eea | - | daily | entry: He bought the five-minute candle breakout as the stock stabilized near its nine EMA. / stop: It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. / target/exit: It was a 2% stop loss trade that delivered a... |
+| fb8c15a17904ee0f | MRVL | daily | entry: He bought the five-minute candle breakout as the stock stabilized near its nine EMA. / stop: It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. / target/exit: It was a 2% stop loss trade that delivered a... |
 
 ## HangukQuant Research (hangukquant-research, web-hangukquant) - 0 testable
 
@@ -73,11 +76,15 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
+## Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
 
 No testable claims.
 
 ## 交易倫 - AT (luntrading, UCGTDHRerNo4eIyaliexDxtA) - 0 testable
+
+No testable claims.
+
+## 罗尼的图表 (luoni-charts, UCxrzgR-F4jG2ISilVvAZZkA) - 0 testable
 
 No testable claims.
 
@@ -146,6 +153,10 @@ No testable claims.
 | 7be39b3ee9ba48ff | BTC | 1h | entry: When a short-term moving average crosses above a long-term moving average, it's a buy signal. Conversely, when it crosses below, it's a / target/exit: Conversely, when it crosses below, it's a sell signal. |
 | 77c49dd516ddb9d9 | MSFT | daily | entry: It calculates two averages of recent closing prices (one short-term, one long-term) and buys when the short-term average crosses above the long-term average. / target/exit: The reverse counts as a sell signal. |
 | 9b3a1574f91f43b8 | SPY | daily | entry: The strategy buys when the z-score drops below -1.5 / target/exit: The strategy buys when the z-score drops below -1.5 and exits when the price returns to its average (the z-score crosses above 0). |
+
+## 布欧的量化日记 (quant-buou, UCph2WI_i_AVpsxsDfSZ3w6w) - 0 testable
+
+No testable claims.
 
 ## Quantified Strategies (quantified-strategies, web-quantifiedstrategies) - 135 testable
 
@@ -288,6 +299,10 @@ No testable claims.
 | e08e3495d4b7ad87 | QQQ | daily | entry: Buy the stock at the opening price on the first trading day after official index inclusion. / target/exit: Sell at the close of the Nth trading day of the position. |
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (quantrich-lab, UCQ_ur3qOQhzPLpX5zNk9lWQ) - 0 testable
+
+No testable claims.
+
+## Simple Swing Trading (simple-swing-trading, UCE07m5dviDYGkJsnvXJNvBg) - 0 testable
 
 No testable claims.
 
@@ -898,3 +913,10 @@ No testable claims.
 ## Trade with Pat (trade-with-pat, UC04-HvUvHG4hpMnQx07ObYQ) - 0 testable
 
 No testable claims.
+
+## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 2 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 1685cf36fe43c450 | QQQ | daily | entry: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. / target/exit: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
+| 44a07b0f0ce0f294 | SPY | daily | entry: Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. / target/exit: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |

@@ -1,0 +1,92 @@
+{
+  "claim_id": "24ac70d7937b0227",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2c696da1d5e0e1bf",
+  "source_url": "https://chartmini.com/blog/arnaud-legoux-moving-average-tradingview-tutorial",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Arnaud Legoux Moving Average Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for price to pull back toward ALMA. Look for confirmation from price action, volume, support/resistance, or another indicator. Define invalidation before entry. Avoid entering just because price touches ALMA—that alone is not confirmation. Use a higher timeframe ALMA for context and a lower timeframe chart for execution. The starting points below are suggested for testing purposes only.",
+  "context": "Look for confirmation from price action, volume, support/resistance, or another indicator. Define invalidation before entry. Use a higher timeframe ALMA for context and a lower timeframe chart for execution. The starting points below are suggested for testing purposes only.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Avoid entering just because price touches ALMA—that alone is not confirmation.",
+  "exit_rule": null,
+  "stop_rule": "Define invalidation before entry.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7630,
+    7663
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Define invalidation before entry.",
+  "context_fill_quotes": {
+    "stop": "Define invalidation before entry."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Define invalidation before entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Avoid entering just because price touches ALMA—that alone is not confirmation."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Define invalidation before entry."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

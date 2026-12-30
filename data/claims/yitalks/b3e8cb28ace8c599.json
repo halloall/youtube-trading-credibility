@@ -1,0 +1,79 @@
+{
+  "claim_id": "b3e8cb28ace8c599",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ab7e09a75ce0fa08",
+  "source_url": "https://chartmini.com/blog/forex-simulator-free-replay-eurusd-gbpusd-usdjpy-charts",
+  "published_at": "2026-07-23T00:00:00Z",
+  "title": "Free Forex Simulator Guide: Replay EUR/USD, GBP/USD, and USD/JPY Charts | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Before you start, write one clear setup rule. Examples: \"I will only trade breakouts after a range has formed for at least 12 candles.\" \"I will only buy pullbacks in an uptrend when price holds above the previous swing low.\" \"I will only take trades during the London/New York overlap.\" \"I will skip trades within 30 minutes of major scheduled news.\"",
+  "context": "Examples: \"I will only trade breakouts after a range has formed for at least 12 candles.\" \"I will only take trades during the London/New York overlap.\" \"I will skip trades within 30 minutes of major scheduled news.\"",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "\"I will only buy pullbacks in an uptrend when price holds above the previous swing low.\"",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "\"I will only buy pullbacks in an uptrend when price holds above the previous swing low.\""
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

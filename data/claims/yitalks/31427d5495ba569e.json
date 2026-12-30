@@ -1,0 +1,71 @@
+{
+  "claim_id": "31427d5495ba569e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bb87747eaa71daa1",
+  "source_url": "https://chartmini.com/blog/paper-trading-simulator-without-login",
+  "published_at": "2026-12-18T00:00:00Z",
+  "title": "Paper Trading Without Login (2026): Free Instant Replay | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Start 5-minute day trading for crypto or the forex test feed. The simulator picks a random symbol. Stocks are available in daily replay only. Before revealing the next candle, write down whether you would buy, sell or wait. Then compare your choice with the next close. To practice a specific symbol or record a session, see the symbol guide and session journal.",
+  "context": "The simulator picks a random symbol. Stocks are available in daily replay only. Then compare your choice with the next close. To practice a specific symbol or record a session, see the symbol guide and session journal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Before revealing the next candle, write down whether you would buy, sell or wait.",
+  "exit_rule": "Before revealing the next candle, write down whether you would buy, sell or wait.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    559,
+    601
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stocks are available in daily replay only.",
+  "context_fill_quotes": {
+    "timeframe": "Stocks are available in daily replay only."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Stocks are available in daily replay only."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

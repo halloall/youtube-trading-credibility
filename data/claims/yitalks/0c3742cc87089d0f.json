@@ -1,0 +1,93 @@
+{
+  "claim_id": "0c3742cc87089d0f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Testable invalidation anchors include: a completed swing low (for longs) or swing high (for shorts) a pre-marked support or resistance zone boundary a breakout threshold plus a fixed tick or ATR buffer a volatility distance computed from closed-bar data prior to entry a session cutoff time when expected momentum fails to materialize.",
+  "context": "a completed swing low (for longs) or swing high (for shorts) a pre-marked support or resistance zone boundary a volatility distance computed from closed-bar data prior to entry a session cutoff time when expected momentum fails to materialize.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "a completed swing low (for longs) or swing high (for shorts)",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4038,
+    4098
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "a completed swing low (for longs) or swing high (for shorts)",
+  "context_fill_quotes": {
+    "entry_condition": "a completed swing low (for longs) or swing high (for shorts)"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "a completed swing low (for longs) or swing high (for shorts)"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "ATR",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "a breakout threshold plus a fixed tick or ATR buffer"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "a breakout threshold plus a fixed tick or ATR buffer"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

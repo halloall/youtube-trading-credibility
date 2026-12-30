@@ -1,0 +1,90 @@
+{
+  "claim_id": "1e6c08449a93916a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "Let's say I analyze BTC now and my entry price is about $49,000. So $49,000 and then I go back to the take profit and stop loss. If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000. If it goes down, you know it's just I'm taking a sell. So if it goes down take profit $45,000 then I confirm it.",
+  "context": "Let's say I analyze BTC now and my entry price is about $49,000. So $49,000 and then I go back to the take profit and stop loss. If it goes down, you know it's just I'm taking a sell. So if it goes down take profit $45,000 then I confirm it.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000.",
+  "stop_rule": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000.",
+  "target_rule": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13842,
+    13906
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Let's say I analyze BTC now and my entry price is about $49,000.",
+  "context_fill_quotes": {
+    "asset": "Let's say I analyze BTC now and my entry price is about $49,000."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Let's say I analyze BTC now and my entry price is about $49,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

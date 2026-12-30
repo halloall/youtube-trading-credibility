@@ -1,0 +1,75 @@
+{
+  "claim_id": "bebfafd3fa153875",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You also see how I start, right? Now on the gold chart, again it is that gold got here is a major key level right here on the daily time frame. This is a daily time frame sell resistance. Gold got there like last last two weeks. Not even last week, was last two weeks that gold got here, right?",
+  "context": "You also see how I start, right? Now on the gold chart, again it is that gold got here is a major key level right here on the daily time frame. Gold got there like last last two weeks. Not even last week, was last two weeks that gold got here, right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This is a daily time frame sell resistance.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4394,
+    4504
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now on the gold chart, again it is that gold got here is a major key level right here on the daily time frame.",
+  "context_fill_quotes": {
+    "asset": "Now on the gold chart, again it is that gold got here is a major key level right here on the daily time frame."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now on the gold chart, again it is that gold got here is a major key level right here on the daily time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

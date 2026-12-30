@@ -1,0 +1,79 @@
+{
+  "claim_id": "ddefd8f169dbd014",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "803ef192b53907f3",
+  "source_url": "https://chartmini.com/blog/best-free-fx-replay-alternatives-paper-trading",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Free FX Replay Alternatives (2026): No-Login & Paid Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Random pair assignment worked as designed, meaning targeting one specific currency requires restarts. During that five-minute EUR/USD run, a simulated buy closed three candles later showed rounded card values of $1.18 entry/exit and $0.00 P&L on screen rounded display summaries do not prove zero tick movement underneath.",
+  "context": "On September 13, 2026 (recorded walkthrough, SGT), five consecutive launches drew AUD/USD, USD/CAD, EUR/JPY, EUR/JPY again, and GBP/USD before the sixth launch opened EUR/USD. Random pair assignment worked as designed, meaning targeting one specific currency requires restarts. rounded display summaries do not prove zero tick movement underneath. Clicking AI Analyze while signed out opened the login prompt as expected, confirming that basic chart practice stays open without an account.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "During that five-minute EUR/USD run, a simulated buy closed three candles later showed rounded card values of $1.18 entry/exit and $0.00 P&L on screen",
+  "exit_rule": "During that five-minute EUR/USD run, a simulated buy closed three candles later showed rounded card values of $1.18 entry/exit and $0.00 P&L on screen",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "During that five-minute EUR/USD run, a simulated buy closed three candles later showed rounded card values of $1.18 entry/exit and $0.00 P&L on screen"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit and $0.00 P&L on screen"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "e5ca7cc5aafef434",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fb2c2beaa98acea",
+  "source_url": "https://chartmini.com/blog/a-complete-guide-to-us-stock-market-trading-hours-2026",
+  "published_at": "2026-12-22T00:00:00Z",
+  "title": "US Stock Market Hours 2026: Christmas Eve & New Year’s Eve | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For structured beginner workflows, read what paper trading is and our best free trading simulators comparison. Because regular US equity hours cover only 32.5 hours out of a 168-hour week, most skill-building happens outside live market hours. Traders rely on three methods depending on what they want to test:",
+  "context": "ChartMini's current Stock Market Replay uses daily bars for equities, so use ChartMini to drill multi-day swing structures and daily support/resistance, and use an intraday-stock data feed whenever a rule depends on exact clock time. For structured beginner workflows, read what paper trading is and our best free trading simulators comparison. Traders rely on three methods depending on what they want to test: Explore each method in detail across our replay guides:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Because regular US equity hours cover only 32.5 hours out of a 168-hour week, most skill-building happens outside live market hours.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5524,
+    5757
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "ChartMini's current Stock Market Replay uses daily bars for equities, so use ChartMini to drill multi-day swing structures and daily support/resistance, and use an intraday-stock data feed whenever a rule depends on exact clock time.",
+  "context_fill_quotes": {
+    "timeframe": "ChartMini's current Stock Market Replay uses daily bars for equities, so use ChartMini to drill multi-day swing structures and daily support/resistance, and use an intraday-stock data feed whenever a rule depends on exact clock time."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "ChartMini's current Stock Market Replay uses daily bars for equities, so use ChartMini to drill multi-day swing structures and daily support/resistance, and use an intraday-stock data feed whenever a rule depends on exact clock time."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Because regular US equity hours cover only 32.5 hours out of a 168-hour week, most skill-building happens outside live market hours."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

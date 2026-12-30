@@ -1,0 +1,88 @@
+{
+  "claim_id": "6e89773a66dc67ef",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "e_Amy-Snfew",
+  "source_url": "https://www.youtube.com/shorts/e_Amy-Snfew",
+  "published_at": "2026-12-21T20:05:42Z",
+  "title": "开盘扫高后，首个看空 FVG 怎么做？｜MNQ 直播首单",
+  "language": "zh-Hans",
+  "quoted_text": "现在止损已经很小了 大约20点 现在我把止损拉到了保本位 第一个目标位是这里的低点 28",
+  "context": "现在止损已经很小了 大约20点 第一个目标位是这里的低点 28",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "现在我把止损拉到了保本位",
+  "target_rule": "第一个目标位是这里的低点",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    176,
+    188
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "第一个目标位是这里的低点",
+  "context_fill_quotes": {
+    "target": "第一个目标位是这里的低点"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "第一个目标位是这里的低点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "现在我把止损拉到了保本位"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "第一个目标位是这里的低点"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

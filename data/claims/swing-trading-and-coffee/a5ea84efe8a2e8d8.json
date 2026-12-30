@@ -1,0 +1,80 @@
+{
+  "claim_id": "a5ea84efe8a2e8d8",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "242fd6338414358e",
+  "source_url": "https://swingtradingandcoffee.com/blog/fomo-chasing-trades",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "FOMO: why chasing a move costs more than missing it",
+  "language": "en",
+  "quoted_text": "Missing a move costs you nothing. Chasing one can cost you plenty. A simple FOMO filter Before you click buy, run three quick questions: Is this trade in my plan, written before the open? Can I name the level that proves me wrong? Is the risk to that level within my limit for one trade?",
+  "context": "Chasing one can cost you plenty. A simple FOMO filter Is this trade in my plan, written before the open? Can I name the level that proves me wrong?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A simple FOMO filter",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Is the risk to that level within my limit for one trade?",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1502,
+    1522
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A simple FOMO filter",
+  "context_fill_quotes": {
+    "entry_condition": "A simple FOMO filter"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A simple FOMO filter"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Is this trade in my plan, written before the open?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "07633e29e3f97567",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "But for you guys that are here online, did you guys any of the good move? So this my this my um setup on good for now. If it's sell more, going to look out for an order block somewhere around here to join the sale. We're going to look out for an order block. Maybe this full 5 minutes time frame order block like this for the sell.",
+  "context": "But for you guys that are here online, did you guys any of the good move? So this my this my um setup on good for now. We're going to look out for an order block. Maybe this full 5 minutes time frame order block like this for the sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If it's sell more, going to look out for an order block somewhere around here to join the sale.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10106,
+    10178
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Maybe this full 5 minutes time frame order block like this for the sell.",
+  "context_fill_quotes": {
+    "timeframe": "Maybe this full 5 minutes time frame order block like this for the sell."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Maybe this full 5 minutes time frame order block like this for the sell."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

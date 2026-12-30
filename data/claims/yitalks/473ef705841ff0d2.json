@@ -1,0 +1,73 @@
+{
+  "claim_id": "473ef705841ff0d2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c3bfae0a98ba2dce",
+  "source_url": "https://chartmini.com/blog/smoothed-moving-average-tradingview",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Smoothed Moving Average (SMMA) in TradingView: Formula, Settings, and Uses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No. SMMA does not repaint on closed historical bars (unless you change the source or settings). The current bar's value updates continuously until the bar closes, which is standard behaviour for any real-time moving average indicator. Add the built-in SMMA to a daily chart at length 50 and observe how price interacts with it over several months of history before using it in a live decision.",
+  "context": "No. SMMA does not repaint on closed historical bars (unless you change the source or settings). Add the built-in SMMA to a daily chart at length 50 and observe how price interacts with it over several months of history before using it in a live decision. Stack a fast/slow SMMA pair (e.g., 9 and 21) and log every crossover for one symbol — count how many were profitable in hindsight to calibrate your expectations.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12362,
+    12520
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Add the built-in SMMA to a daily chart at length 50 and observe how price interacts with it over several months of history before using it in a live decision.",
+  "context_fill_quotes": {
+    "timeframe": "Add the built-in SMMA to a daily chart at length 50 and observe how price interacts with it over several months of history before using it in a live decision."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Add the built-in SMMA to a daily chart at length 50 and observe how price interacts with it over several months of history before using it in a live decision."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

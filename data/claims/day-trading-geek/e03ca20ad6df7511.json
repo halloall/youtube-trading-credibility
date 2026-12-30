@@ -1,0 +1,79 @@
+{
+  "claim_id": "e03ca20ad6df7511",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity. Obviously we are seeing break of structure to the downside and what happened? It sold from there and then came down to clear this major low. So why this was happening around the same time gold had this same setup. That was when I took the sell on gold.",
+  "context": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity. Obviously we are seeing break of structure to the downside and what happened? So why this was happening around the same time gold had this same setup. That was when I took the sell on gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    41023,
+    41359
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So why this was happening around the same time gold had this same setup.",
+  "context_fill_quotes": {
+    "asset": "So why this was happening around the same time gold had this same setup.",
+    "timeframe": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So why this was happening around the same time gold had this same setup."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

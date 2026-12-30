@@ -1,0 +1,71 @@
+{
+  "claim_id": "809d97ad5ecea916",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "The first initial sell was from this 15 minutes time frame order block. This long week as an order block. Though there was no clear liquidity from this first initial sell. This first sell, no clear liquidity then this was the second entry I was watching from this long week as my sell order block. Somewhere here, but it did not get there.",
+  "context": "The first initial sell was from this 15 minutes time frame order block. This long week as an order block. This first sell, no clear liquidity then this was the second entry I was watching from this long week as my sell order block. Somewhere here, but it did not get there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Though there was no clear liquidity from this first initial sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7117,
+    7188
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The first initial sell was from this 15 minutes time frame order block.",
+  "context_fill_quotes": {
+    "timeframe": "The first initial sell was from this 15 minutes time frame order block."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The first initial sell was from this 15 minutes time frame order block."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

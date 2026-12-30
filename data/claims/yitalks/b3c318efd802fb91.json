@@ -1,0 +1,82 @@
+{
+  "claim_id": "b3c318efd802fb91",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d9affd911c313fe8",
+  "source_url": "https://chartmini.com/blog/supply-and-demand-zones-trading",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Supply and demand zones: why they work better than traditional support and resistance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there. An inverse scenario creates a supply zone. The institution sold 500,000 shares at $72-$73 and price dropped. But they still have shares to sell. When price rallies back to $72-$73, their remaining sell orders hit, supply overwhelms demand, and price drops.",
+  "context": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there. An inverse scenario creates a supply zone. But they still have shares to sell. When price rallies back to $72-$73, their remaining sell orders hit, supply overwhelms demand, and price drops.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2524,
+    2661
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there.",
+  "context_fill_quotes": {
+    "entry_condition": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It's not support because \"price bounced there before.\" It's a demand zone because unfilled buy orders are (probably) still sitting there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

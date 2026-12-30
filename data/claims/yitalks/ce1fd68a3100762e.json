@@ -1,0 +1,71 @@
+{
+  "claim_id": "ce1fd68a3100762e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bc019c63aa65db22",
+  "source_url": "https://chartmini.com/blog/how-to-build-trading-plan",
+  "published_at": "2026-10-17T00:00:00Z",
+  "title": "How to Build a Trading Plan: Template & Example | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader. Include no-trade and stop-trading conditions. A plan that explains only when to enter leaves the most important exceptions to improvisation. Test a version of the plan before changing it.",
+  "context": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader. Include no-trade and stop-trading conditions. Test a version of the plan before changing it. Keep a version history so a losing trade cannot quietly rewrite the rules after the outcome is known.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A plan that explains only when to enter leaves the most important exceptions to improvisation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1253,
+    1374
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader.",
+  "context_fill_quotes": {
+    "timeframe": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "There is no universal risk percentage, daily loss limit, trade count, or reward-to-risk threshold that fits every trader."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

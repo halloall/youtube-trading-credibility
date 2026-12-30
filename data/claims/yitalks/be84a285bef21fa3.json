@@ -1,0 +1,92 @@
+{
+  "claim_id": "be84a285bef21fa3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e4ac1a9e53e22b5",
+  "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Steps: Weekly: Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY. Which sectors are outperforming the broad market? Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY. Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Hold: 1-4 weeks, until the sector's relative strength begins to weaken.",
+  "context": "Weekly: Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY. Which sectors are outperforming the broad market? Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Hold: 1-4 weeks, until the sector's relative strength begins to weaken.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4003,
+    4309
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.",
+  "context_fill_quotes": {
+    "entry_condition": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.",
+    "timeframe": "Weekly: Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Weekly: Check the relative strength of each sector ETF (XLF, XLE, XLK, etc.) against SPY."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 50.0,
+        "value": null,
+        "text": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

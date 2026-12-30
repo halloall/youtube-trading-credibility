@@ -1,0 +1,78 @@
+{
+  "claim_id": "d034522bdfc8d151",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "What's the difference between SPY and VOO? Both track the S&P 500. SPY has far higher trading volume and tighter spreads (better for active trading). VOO has a lower expense ratio (0.03% vs 0.09%) and is slightly better for long-term buy-and-hold. Active traders use SPY. Long-term investors often prefer VOO. Which ETF is best for beginners?",
+  "context": "Both track the S&P 500. SPY has far higher trading volume and tighter spreads (better for active trading). Active traders use SPY. Long-term investors often prefer VOO.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "VOO has a lower expense ratio (0.03% vs 0.09%) and is slightly better for long-term buy-and-hold.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "VOO has a lower expense ratio (0.03% vs 0.09%) and is slightly better for long-term buy-and-hold. Active traders use SPY.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.03%",
+      "0.09%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9109,
+    9191
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "SPY has far higher trading volume and tighter spreads (better for active trading).",
+  "context_fill_quotes": {
+    "asset": "SPY has far higher trading volume and tighter spreads (better for active trading)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "SPY has far higher trading volume and tighter spreads (better for active trading)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

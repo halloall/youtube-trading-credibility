@@ -1,0 +1,66 @@
+{
+  "claim_id": "9e9dc3b664596c23",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6518993dbd32d9f8",
+  "source_url": "https://chartmini.com/blog/gold-trading-practice-xauusd-replay",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "XAUUSD Replay Practice: Gold Historical Chart Training | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Suppose a hypothetical long is already open, its modeled stop is 2,495, and its target is 2,510. A later Bid candle has high 2,514 and low 2,493. Both exit levels are inside that candle. Its OHLC values cannot tell you whether the target or stop came first. Record “both touched sequence unknown”.",
+  "context": "A later Bid candle has high 2,514 and low 2,493. Both exit levels are inside that candle. Record “both touched sequence unknown”.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Its OHLC values cannot tell you whether the target or stop came first.",
+  "stop_rule": null,
+  "target_rule": "Its OHLC values cannot tell you whether the target or stop came first.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "a2d68811b967938b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b44abada8be1145b",
+  "source_url": "https://chartmini.com/blog/forex-factory-economic-calendar-trading-major-economic-events-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Forex Factory Calendar (2026): Setup, Tentative & Forecast | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Third, check higher-timeframe structure before fading or chasing a data spike. A single Retail Sales beat rarely reverses a multi-week central bank interest-rate divergence on the daily chart. Fourth, treat staying flat as an active position.",
+  "context": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line. Third, check higher-timeframe structure before fading or chasing a data spike. Fourth, treat staying flat as an active position. Skipping an ambiguous FOMC press conference preserves capital for the clean technical trends that follow the next morning during the London and New York session overlap (see our forex market hours guide).",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4896,
+    5056
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line.",
+  "context_fill_quotes": {
+    "asset": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

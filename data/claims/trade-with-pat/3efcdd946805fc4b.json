@@ -1,0 +1,89 @@
+{
+  "claim_id": "3efcdd946805fc4b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "x4MVf0_EkF0",
+  "source_url": "https://www.youtube.com/watch?v=x4MVf0_EkF0",
+  "published_at": "2026-12-29T17:54:15Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "I could take a higher risk trade here or maybe the EMA comes and we we get the EMA rejection. Uh I've got a bunch of opportunities this morning. You know, do I want to buy from here? It's risky. All right, it's risky, but trading is always risky.",
+  "context": "I could take a higher risk trade here or maybe the EMA comes and we we get the EMA rejection. Uh I've got a bunch of opportunities this morning. It's risky. All right, it's risky, but trading is always risky.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Uh I've got a bunch of opportunities this morning.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "I could take a higher risk trade here or maybe the EMA comes and we we get the EMA rejection.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1272,
+    1322
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh I've got a bunch of opportunities this morning.",
+  "context_fill_quotes": {
+    "entry_condition": "Uh I've got a bunch of opportunities this morning."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Uh I've got a bunch of opportunities this morning."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I could take a higher risk trade here or maybe the EMA comes and we we get the EMA rejection."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,69 @@
+{
+  "claim_id": "bef85735c794381b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ab7e09a75ce0fa08",
+  "source_url": "https://chartmini.com/blog/forex-simulator-free-replay-eurusd-gbpusd-usdjpy-charts",
+  "published_at": "2026-07-23T00:00:00Z",
+  "title": "Free Forex Simulator Guide: Replay EUR/USD, GBP/USD, and USD/JPY Charts | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Understanding the gap between replay results and real trading outcomes helps set realistic expectations. Profitable replay results are a reason to continue structured testing. They are not evidence that live trading will be profitable. If you want a repeatable routine, use this short session plan. Rotate pairs by day: Monday: EUR/USD Tuesday: GBP/USD",
+  "context": "Profitable replay results are a reason to continue structured testing. They are not evidence that live trading will be profitable. Rotate pairs by day: Monday: EUR/USD",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

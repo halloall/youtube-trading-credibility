@@ -1,0 +1,86 @@
+{
+  "claim_id": "7d66e160035839a4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e40eebde9bead8d2",
+  "source_url": "https://chartmini.com/blog/the-uncertainty-trap-how-to-trade-confidently-when-you-dont-know-what-happens-next-2026",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Trading Under Uncertainty: Scenario Planning, Position Sizing, and Risk Control | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for a range breakout. No-trade condition: Range is less than 1% wide — not enough room for a defined-risk trade Failure version: The stock gaps up 3%. The trader buys immediately at the open, chasing the move. Price drops and fills the gap within 20 minutes. The trader exits at a loss.",
+  "context": "No-trade condition: Range is less than 1% wide — not enough room for a defined-risk trade Failure version: The stock gaps up 3%. Price drops and fills the gap within 20 minutes. The trader exits at a loss.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Failure version: The stock gaps up 3%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "No-trade condition: Range is less than 1% wide — not enough room for a defined-risk trade",
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "No-trade condition: Range is less than 1% wide — not enough room for a defined-risk trade Failure version: The stock gaps up 3%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9073,
+    9111
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Failure version: The stock gaps up 3%.",
+  "context_fill_quotes": {
+    "entry_condition": "Failure version: The stock gaps up 3%."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Failure version: The stock gaps up 3%."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "No-trade condition: Range is less than 1% wide — not enough room for a defined-risk trade"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

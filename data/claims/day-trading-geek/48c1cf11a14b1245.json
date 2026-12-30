@@ -1,0 +1,88 @@
+{
+  "claim_id": "48c1cf11a14b1245",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, this is still a valid order block if it comes back. Still a valid buy order block. Then, if you give us a turn of character, we'll sell from there. So, for now, no clear setup on gold. Let's Anyways, let's check out another gold chart.",
+  "context": "So, this is still a valid order block if it comes back. Still a valid buy order block. So, for now, no clear setup on gold. Let's Anyways, let's check out another gold chart.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Still a valid buy order block.",
+  "exit_rule": "Then, if you give us a turn of character, we'll sell from there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16963,
+    17095
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Still a valid buy order block.",
+  "context_fill_quotes": {
+    "entry_condition": "Still a valid buy order block.",
+    "asset": "So, for now, no clear setup on gold."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Still a valid buy order block."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So, for now, no clear setup on gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, this is still a valid order block if it comes back."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

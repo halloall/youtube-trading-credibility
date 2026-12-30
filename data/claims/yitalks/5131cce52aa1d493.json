@@ -1,0 +1,89 @@
+{
+  "claim_id": "5131cce52aa1d493",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fb2c2beaa98acea",
+  "source_url": "https://chartmini.com/blog/a-complete-guide-to-us-stock-market-trading-hours-2026",
+  "published_at": "2026-12-22T00:00:00Z",
+  "title": "US Stock Market Hours 2026: Christmas Eve & New Year’s Eve | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Check local times and download the 2027 holiday and early close calendar. NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays. In 2026, Christmas Eve is a short session and New Year’s Eve is a full session. Yes, on both days. On Thursday, December 24, stocks close at 1:00 PM ET (noon Central, 10:00 AM Pacific).",
+  "context": "Check local times and download the 2027 holiday and early close calendar. NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays. Yes, on both days. On Thursday, December 24, stocks close at 1:00 PM ET (noon Central, 10:00 AM Pacific).",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ",
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    147,
+    248
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays.",
+  "context_fill_quotes": {
+    "entry_condition": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays.",
+    "asset": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "NYSE and Nasdaq regular stock trading runs from 9:30 AM to 4:00 PM Eastern Time on ordinary weekdays."
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "On Thursday, December 24, stocks close at 1:00 PM ET (noon Central, 10:00 AM Pacific)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

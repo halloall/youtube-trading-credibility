@@ -1,0 +1,71 @@
+{
+  "claim_id": "42492610747efa71",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3004ad8fc91af7c7",
+  "source_url": "https://chartmini.com/blog/what-is-market-replay-backtesting",
+  "published_at": "2026-09-20T00:00:00Z",
+  "title": "What Is Market Replay? Replay vs Backtesting vs Paper Trading | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Market replay is a trading practice method that lets traders replay historical price action as if it were unfolding live. It helps traders practice chart reading, entries, exits, and decision-making without risking real money. It is different from backtesting, which tests rules over historical data, and paper trading, which usually simulates orders in a live or delayed market.",
+  "context": "Learn what market replay means, how it differs from backtesting and paper trading, and when traders should use replay tools to practice price action. Market replay is a trading practice method that lets traders replay historical price action as if it were unfolding live. It is different from backtesting, which tests rules over historical data, and paper trading, which usually simulates orders in a live or delayed market. Traders looking to start practice immediately can explore browser-based tools such as the ChartMini Market Replay Simulator to choose between daily historical replay and 5-minute intraday replay.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It helps traders practice chart reading, entries, exits, and decision-making without risking real money.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "It helps traders practice chart reading, entries, exits, and decision-making without risking real money.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    532,
+    727
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Traders looking to start practice immediately can explore browser-based tools such as the ChartMini Market Replay Simulator to choose between daily historical replay and 5-minute intraday replay.",
+  "context_fill_quotes": {
+    "timeframe": "Traders looking to start practice immediately can explore browser-based tools such as the ChartMini Market Replay Simulator to choose between daily historical replay and 5-minute intraday replay."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Traders looking to start practice immediately can explore browser-based tools such as the ChartMini Market Replay Simulator to choose between daily historical replay and 5-minute intraday replay."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

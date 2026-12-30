@@ -1,0 +1,71 @@
+{
+  "claim_id": "6525fbb534f9fc99",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "adf3271a8a3125a0",
+  "source_url": "https://chartmini.com/blog/the-1-rule-why-most-traders-get-position-sizing-wrong-2026",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "1% Rule in Trading: Formula, Limits & Drawdowns | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "retrieve tick values, pip values, multipliers or margin requirements place or manage stop orders reproduce spread, order-book liquidity, queue position or partial fills model option assignment, futures liquidation or short borrow events calculate portfolio heat or correlation in real time enforce one-percent, daily-loss or drawdown limits send risk alerts",
+  "context": "place or manage stop orders reproduce spread, order-book liquidity, queue position or partial fills calculate portfolio heat or correlation in real time enforce one-percent, daily-loss or drawdown limits",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "send risk alerts",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15944,
+    15994
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "enforce one-percent, daily-loss or drawdown limits",
+  "context_fill_quotes": {
+    "timeframe": "enforce one-percent, daily-loss or drawdown limits"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "enforce one-percent, daily-loss or drawdown limits"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

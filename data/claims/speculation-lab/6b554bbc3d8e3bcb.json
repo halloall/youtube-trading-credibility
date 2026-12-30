@@ -1,0 +1,86 @@
+{
+  "claim_id": "6b554bbc3d8e3bcb",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d55daa5b2fbef4b3",
+  "source_url": "https://haowenji.com/articles/x-2130153438394896384",
+  "published_at": "2026-12-08T04:22:43Z",
+  "title": "真正有用的指标只有10个了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "四万九千六进场 两个小时就到了一比一 几天后比特币大跌 最多跌出了八倍的止损幅度 第五个是超级趋势 它干脆把多空画在了图上 我们用的是加了成交量和 AI 的那个版本",
+  "context": "两个小时就到了一比一 几天后比特币大跌 第五个是超级趋势 它干脆把多空画在了图上",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "趋势",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "最多跌出了八倍的止损幅度",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "最多跌出了八倍的止损幅度",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "八倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2487,
+    2495
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "几天后比特币大跌",
+  "context_fill_quotes": {
+    "asset": "几天后比特币大跌"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "几天后比特币大跌"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "最多跌出了八倍的止损幅度"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

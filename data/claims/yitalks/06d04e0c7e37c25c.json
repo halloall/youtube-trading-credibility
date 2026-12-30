@@ -1,0 +1,76 @@
+{
+  "claim_id": "06d04e0c7e37c25c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1352fe8d67eee894",
+  "source_url": "https://chartmini.com/blog/what-is-a-pip-forex-pip-explained",
+  "published_at": "2026-12-24T00:00:00Z",
+  "title": "What Is a Pip in Forex? Pip Value Calculator and Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "EUR/USD, GBP/USD, AUD/USD, NZD/USD: in these pairs, the US dollar is the quote currency (the second currency in the pair). This makes pip value calculation straightforward for traders with USD-denominated accounts: Pip value = (pip size × lot size) × 1 For EUR/USD, pip size is 0.0001 and a standard lot is 100,000 units: 0.0001 × 100,000 = $10 per pip (standard lot)",
+  "context": "EUR/USD, GBP/USD, AUD/USD, NZD/USD: in these pairs, the US dollar is the quote currency (the second currency in the pair). This makes pip value calculation straightforward for traders with USD-denominated accounts: For EUR/USD, pip size is 0.0001 and a standard lot is 100,000 units: 0.0001 × 100,000 = $10 per pip (standard lot)",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Pip value = (pip size × lot size) × 1",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This makes pip value calculation straightforward for traders with USD-denominated accounts: Pip value = (pip size × lot size) × 1",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 1",
+      "× 100"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2699,
+    2821
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "EUR/USD, GBP/USD, AUD/USD, NZD/USD: in these pairs, the US dollar is the quote currency (the second currency in the pair).",
+  "context_fill_quotes": {
+    "asset": "EUR/USD, GBP/USD, AUD/USD, NZD/USD: in these pairs, the US dollar is the quote currency (the second currency in the pair)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "EUR/USD, GBP/USD, AUD/USD, NZD/USD: in these pairs, the US dollar is the quote currency (the second currency in the pair)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

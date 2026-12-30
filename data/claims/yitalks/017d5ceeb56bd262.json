@@ -1,0 +1,83 @@
+{
+  "claim_id": "017d5ceeb56bd262",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "78d7eeae868d4f07",
+  "source_url": "https://chartmini.com/blog/how-to-read-candlestick-charts-patterns",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "How to Read Candlestick Charts: 12 Essential Patterns Every Trader Should Know | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A bearish engulfing pattern forms when a bullish candle is followed by a larger bearish candle whose body fully covers the prior candle body. Sellers overwhelmed the buying pressure from the previous session. The pattern carries more weight near resistance, after a failed breakout attempt, or after a stretched advance. A tweezer top forms when two consecutive candles reject a similar high price.",
+  "context": "A bearish engulfing pattern forms when a bullish candle is followed by a larger bearish candle whose body fully covers the prior candle body. Sellers overwhelmed the buying pressure from the previous session. A tweezer top forms when two consecutive candles reject a similar high price. A tweezer bottom forms when two consecutive candles reject a similar low price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Sellers overwhelmed the buying pressure from the previous session.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6311,
+    6377
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Sellers overwhelmed the buying pressure from the previous session.",
+  "context_fill_quotes": {
+    "entry_condition": "Sellers overwhelmed the buying pressure from the previous session."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Sellers overwhelmed the buying pressure from the previous session."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "The pattern carries more weight near resistance, after a failed breakout attempt, or after a stretched advance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

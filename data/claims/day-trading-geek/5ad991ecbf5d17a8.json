@@ -1,0 +1,73 @@
+{
+  "claim_id": "5ad991ecbf5d17a8",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "BTC missed entry yesterday. I love your strategy. I would love to know the time frame I would use to find the key level entry because I'm a scalper. If you're a scalper, then you have to start struggling figuring it out. But you use a more lower time frame instead of the one I usually use.",
+  "context": "BTC missed entry yesterday. I love your strategy. If you're a scalper, then you have to start struggling figuring it out. But you use a more lower time frame instead of the one I usually use.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I would love to know the time frame I would use to find the key level entry because I'm a scalper.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24505,
+    24532
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "BTC missed entry yesterday.",
+  "context_fill_quotes": {
+    "asset": "BTC missed entry yesterday."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "BTC missed entry yesterday."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

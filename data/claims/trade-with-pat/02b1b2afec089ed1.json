@@ -1,0 +1,89 @@
+{
+  "claim_id": "02b1b2afec089ed1",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yrxpSTe39Lw",
+  "source_url": "https://www.youtube.com/watch?v=yrxpSTe39Lw",
+  "published_at": "2026-12-18T16:17:26Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD FULL PORT Friday!)",
+  "language": "en",
+  "quoted_text": "Hmm. Get yourself a Christmas gift. Yeah, you can buy in uh USDT. Just email support. They'll they'll tell you how.",
+  "context": "Hmm. Get yourself a Christmas gift. Just email support. They'll they'll tell you how.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Get yourself a Christmas gift.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22793,
+    22823
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Get yourself a Christmas gift.",
+  "context_fill_quotes": {
+    "entry_condition": "Get yourself a Christmas gift."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Get yourself a Christmas gift."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Just email support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

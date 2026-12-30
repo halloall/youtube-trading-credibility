@@ -1,0 +1,80 @@
+{
+  "claim_id": "77173593f610e38f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. So on the 4hour time frame, we have our 4hour time frame sell key level at the top right there. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.",
+  "context": "believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying.",
+  "exit_rule": "So on the 4hour time frame, we have our 4hour time frame sell key level at the top right there.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15319,
+    15459
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying.",
+  "context_fill_quotes": {
+    "entry_condition": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then for possible buy, there's a possible buy key level as well."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

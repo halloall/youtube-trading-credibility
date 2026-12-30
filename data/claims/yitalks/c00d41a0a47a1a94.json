@@ -1,0 +1,85 @@
+{
+  "claim_id": "c00d41a0a47a1a94",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e4ac1a9e53e22b5",
+  "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the Nasdaq drops 10%, SQQQ rises approximately 30%, generating $1,500 to offset your tech losses. Only use for short-term hedges (days, not weeks) due to volatility decay. Option 2: Buy QQQ put options Buy QQQ put options as insurance. Your max cost is the premium. If the market drops, the puts increase in value, offsetting portfolio losses. Option 3: Reduce position size",
+  "context": "Only use for short-term hedges (days, not weeks) due to volatility decay. Option 2: Buy QQQ put options Your max cost is the premium. If the market drops, the puts increase in value, offsetting portfolio losses.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Option 2: Buy QQQ put options",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Option 3: Reduce position size",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4763,
+    4792
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Option 2: Buy QQQ put options",
+  "context_fill_quotes": {
+    "entry_condition": "Option 2: Buy QQQ put options"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Option 2: Buy QQQ put options"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the market drops, the puts increase in value, offsetting portfolio losses."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

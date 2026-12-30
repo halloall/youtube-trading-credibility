@@ -1,0 +1,80 @@
+{
+  "claim_id": "7cda752334143181",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "04f9415d058a4bb6",
+  "source_url": "https://chartmini.com/blog/short-selling-explained",
+  "published_at": "2026-10-09T00:00:00Z",
+  "title": "Short Selling Explained: Borrowing, Fees & Margin | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "a broker's revised house-risk limits restrictions connected to a corporate action or trading event. This is why “How long can I hold a short?” has no universal answer. A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission.",
+  "context": "a broker's revised house-risk limits restrictions connected to a corporate action or trading event. A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission. Regulation SHO applies primarily through broker-dealers and trading centers, but several parts directly affect a retail short order.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "a broker's revised house-risk limits",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12301,
+    12471
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission.",
+  "context_fill_quotes": {
+    "entry_condition": "A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A short has no contractual expiration date like a standard listed put option, but the practical holding period depends on continued borrow, margin, and broker permission."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

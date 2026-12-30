@@ -1,0 +1,83 @@
+{
+  "claim_id": "91c01c417015bd22",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "854aaac4d960f9d9",
+  "source_url": "https://chartmini.com/blog/market-replay-how-to-practice-trading-with-historical-charts",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "ChartMini Market Replay Tutorial: Historical Chart Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Examples include: wait for a pullback instead of chasing classify trend, range, or transition before acting avoid entering directly into a prior reaction area record every valid no-trade decision keep the same invalidation rule throughout the session. Choose based on the decision horizon, not because one chart appears easier.",
+  "context": "wait for a pullback instead of chasing classify trend, range, or transition before acting record every valid no-trade decision keep the same invalidation rule throughout the session.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "classify trend, range, or transition before acting",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7285,
+    7335
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "classify trend, range, or transition before acting",
+  "context_fill_quotes": {
+    "entry_condition": "classify trend, range, or transition before acting"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "classify trend, range, or transition before acting"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "classify trend, range, or transition before acting"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

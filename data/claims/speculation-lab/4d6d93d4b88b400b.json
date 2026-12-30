@@ -1,0 +1,73 @@
+{
+  "claim_id": "4d6d93d4b88b400b",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "fa07a64fc2c932fa",
+  "source_url": "https://haowenji.com/articles/x-2123297743498301440",
+  "published_at": "2026-11-19T06:17:37Z",
+  "title": "经常把小资金翻倍的 Barkawi 拿了交易冠军，8个月50000美元的账户翻28倍！我爬到了他小账户一直翻倍的策略 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "又拿去买了一组看跌期权 等着指数往下跌 一周后标普跌到了七千四百多 他就把看涨价差平掉 赚了两万三千六百多美元 最多能赚的钱 九成多都拿到了手",
+  "context": "等着指数往下跌 一周后标普跌到了七千四百多 赚了两万三千六百多美元 最多能赚的钱",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "他就把看涨价差平掉",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2782,
+    2795
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "一周后标普跌到了七千四百多",
+  "context_fill_quotes": {
+    "asset": "一周后标普跌到了七千四百多"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "一周后标普跌到了七千四百多"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

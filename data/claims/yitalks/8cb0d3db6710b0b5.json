@@ -1,0 +1,91 @@
+{
+  "claim_id": "8cb0d3db6710b0b5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dfc8e0caf7d9c996",
+  "source_url": "https://chartmini.com/blog/best-trading-books",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "15 Best Trading Books for Beginners & Active Traders (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Even if you trade pure price action, O'Neil's historical chart studies and strict 7% to 8% maximum loss rule demonstrate why exit rules matter just as much as stock picking. Target reader: Intermediate traders ready to express every trade in R-multiples and build position-sizing models.",
+  "context": "flat base, and double-bottom breakouts on expanding volume). Even if you trade pure price action, O'Neil's historical chart studies and strict 7% to 8% maximum loss rule demonstrate why exit rules matter just as much as stock picking. Tharp demonstrates why two traders taking the exact same entry signals can finish the year with opposite account curves based entirely on position sizing. He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target reader: Intermediate traders ready to express every trade in R-multiples and build position-sizing models.",
+  "stop_rule": "He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:",
+  "target_rule": "Target reader: Intermediate traders ready to express every trade in R-multiples and build position-sizing models.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Even if you trade pure price action, O'Neil's historical chart studies and strict 7% to 8% maximum loss rule demonstrate why exit rules matter just as much as stock picking. Target reader: Intermediate traders ready to express every trade in R-multiples and build position-sizing models.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7%",
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5770,
+    5918
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:",
+  "context_fill_quotes": {
+    "stop": "He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "He introduces the R-multiple framework, where $1R$ equals your initial dollar risk between entry and stop-loss, and defines mathematical expectancy:"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target reader: Intermediate traders ready to express every trade in R-multiples and build position-sizing models."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

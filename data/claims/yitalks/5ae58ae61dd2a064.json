@@ -1,0 +1,97 @@
+{
+  "claim_id": "5ae58ae61dd2a064",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f1b0b642f9e482fc",
+  "source_url": "https://chartmini.com/blog/wyckoff-method-guide",
+  "published_at": "2026-08-19T00:00:00Z",
+  "title": "The Wyckoff method: reading institutional footprints on a price chart | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The CO might still be building their position, and I don't want to sit inside a choppy range waiting. Volume has to confirm throughout. During accumulation, volume should decline progressively through Phase B (demand absorbing supply), then expand on the SOS breakout. If the volume story doesn't make sense, the pattern probably isn't what it looks like.",
+  "context": "The CO might still be building their position, and I don't want to sit inside a choppy range waiting. Volume has to confirm throughout. If the volume story doesn't make sense, the pattern probably isn't what it looks like. For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "chop",
+  "entry_rule": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "exit_rule": null,
+  "stop_rule": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5300,
+    5417
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+  "context_fill_quotes": {
+    "entry_condition": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low.",
+    "stop": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "For the actual entry on a spring trade, I buy the recovery candle after the spring, with a stop below the spring low."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

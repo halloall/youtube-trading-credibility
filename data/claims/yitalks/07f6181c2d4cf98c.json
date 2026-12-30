@@ -1,0 +1,81 @@
+{
+  "claim_id": "07f6181c2d4cf98c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "894141261864da8b",
+  "source_url": "https://chartmini.com/blog/the-art-of-stop-loss-how-to-set-protective-stops-like-a-pro-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "The Art of Stop-Loss: How to Set Protective Stops Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance): Use this verification routine before pressing the buy or sell order: Define technical thesis: State the exact market structure confirming your direction (e.g., higher swing low on the 1-hour chart).",
+  "context": "$$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk Fraction}}{\\text{Entry Price} - \\text{Stop Price}}$$ Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance): Define technical thesis: State the exact market structure confirming your direction (e.g., higher swing low on the 1-hour chart). Locate invalidation level: Identify the exact price level that proves the thesis wrong if breached.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Use this verification routine before pressing the buy or sell order:",
+  "exit_rule": "Use this verification routine before pressing the buy or sell order:",
+  "stop_rule": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "target_rule": null,
+  "risk_rule": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2846,
+    3002
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "context_fill_quotes": {
+    "stop": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

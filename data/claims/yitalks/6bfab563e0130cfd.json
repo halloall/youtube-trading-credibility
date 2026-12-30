@@ -1,0 +1,82 @@
+{
+  "claim_id": "6bfab563e0130cfd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A protective put involves two positions: Long stock: You own 100 shares of XYZ (or any number of shares) Long put: You buy one put option contract (each contract covers 100 shares) giving you the right to sell those shares at a specified price The put option acts as a floor under your stock.",
+  "context": "A protective put involves two positions: Long stock: You own 100 shares of XYZ (or any number of shares) The put option acts as a floor under your stock. If the stock crashes, you can exercise your put and sell at the strike price, no matter how far the actual stock price has fallen.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Long put: You buy one put option contract (each contract covers 100 shares) giving you the right to sell those shares at a specified price",
+  "exit_rule": "Long put: You buy one put option contract (each contract covers 100 shares) giving you the right to sell those shares at a specified price",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1073,
+    1136
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Long stock: You own 100 shares of XYZ (or any number of shares)",
+  "context_fill_quotes": {
+    "asset": "Long stock: You own 100 shares of XYZ (or any number of shares)"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Long stock: You own 100 shares of XYZ (or any number of shares)"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "sell those shares at a specified price"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

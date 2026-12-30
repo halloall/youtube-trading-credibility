@@ -1,0 +1,82 @@
+{
+  "claim_id": "7b881f8e045325d4",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "3fa976d3d008774e",
+  "source_url": "https://haowenji.com/articles/x-2118931640013688832",
+  "published_at": "2026-11-07T05:08:16Z",
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！交易总盈利超过1500万美元的顶级交易员！！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "人就会忍不住乱下单 十点要是有经济数据 就等数据出来再动手 进场要等三件事都出现才行：第一件是开盘跳空 最好是低开 比如 SPY 昨天收在九十九美元 今天开在九十八",
+  "context": "十点要是有经济数据 就等数据出来再动手 最好是低开 比如 SPY 昨天收在九十九美元",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "进场要等三件事都出现才行:第一件是开盘跳空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1704,
+    1720
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "比如 SPY 昨天收在九十九美元",
+  "context_fill_quotes": {
+    "asset": "比如 SPY 昨天收在九十九美元"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "比如 SPY 昨天收在九十九美元"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "进场要等三件事都出现才行:第一件是开盘跳空"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

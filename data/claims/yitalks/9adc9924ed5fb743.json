@@ -1,0 +1,74 @@
+{
+  "claim_id": "9adc9924ed5fb743",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "76b78365d906051a",
+  "source_url": "https://chartmini.com/blog/most-traded-forex-pairs-major-pairs-guide",
+  "published_at": "2026-12-23T00:00:00Z",
+  "title": "Most Traded Forex Pairs by Volume (2026): BIS Top 10 & Majors | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For retail spot traders, however, EUR/USD, USD/JPY, and GBP/USD remain more widely accessible with tighter retail spreads. Most beginners start with EUR/USD or USD/JPY on a historical replay simulator because both pairs have deep liquidity during the London and New York sessions, clean $10.00-per-pip (or yen-equivalent) position sizing math, and well-documented macroeconomic calendars.",
+  "context": "Cross-border trade invoicing, corporate hedging, and institutional FX swaps drove USD/CNY daily turnover to roughly $781.3 billion (8.2% share) in the BIS survey. For retail spot traders, however, EUR/USD, USD/JPY, and GBP/USD remain more widely accessible with tighter retail spreads. Disclaimer: This article is for educational purposes only and does not constitute financial or investment advice. Foreign exchange trading carries substantial risk of loss.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Most beginners start with EUR/USD or USD/JPY on a historical replay simulator because both pairs have deep liquidity during the London and New York sessions, clean $10.00-per-pip (or yen-equivalent) position sizing math, and well-documented macroeconomic calendars.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10494,
+    10656
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Cross-border trade invoicing, corporate hedging, and institutional FX swaps drove USD/CNY daily turnover to roughly $781.3 billion (8.2% share) in the BIS survey.",
+  "context_fill_quotes": {
+    "timeframe": "Cross-border trade invoicing, corporate hedging, and institutional FX swaps drove USD/CNY daily turnover to roughly $781.3 billion (8.2% share) in the BIS survey."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Cross-border trade invoicing, corporate hedging, and institutional FX swaps drove USD/CNY daily turnover to roughly $781.3 billion (8.2% share) in the BIS survey."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

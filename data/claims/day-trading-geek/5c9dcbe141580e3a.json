@@ -1,0 +1,87 @@
+{
+  "claim_id": "5c9dcbe141580e3a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out. Or less your stop loss, you give it space. That's when you'll not be stopped out from this sell. Right? So last week, I'll tell you for free that we didn't miss much on gold because it was a crazy price action.",
+  "context": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out. Or less your stop loss, you give it space. Right? So last week, I'll tell you for free that we didn't miss much on gold because it was a crazy price action.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That's when you'll not be stopped out from this sell.",
+  "stop_rule": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20239,
+    20597
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out.",
+  "context_fill_quotes": {
+    "stop": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out.",
+    "asset": "So last week, I'll tell you for free that we didn't miss much on gold because it was a crazy price action."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So last week, I'll tell you for free that we didn't miss much on gold because it was a crazy price action."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This one would have been a loss because if you take a trade now from the order block, stop loss above the order block, you'd have been stopped out."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "cff2fb77f1617121",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QtMVQXOmIJc",
+  "source_url": "https://www.youtube.com/watch?v=QtMVQXOmIJc",
+  "published_at": "2026-12-22T16:30:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "I saw that supply. I took a I took a dive at it and you know, obviously it didn't pay off. Now, I'm going to be looking to uh re-enter probably somewhere around here uh which [music] is kind of my next level of supply here, which is untested. And then I have another level of supply as well as a flip zone up here if necessary.",
+  "context": "I saw that supply. I took a I took a dive at it and you know, obviously it didn't pay off. And then I have another level of supply as well as a flip zone up here if necessary. Look, if it's going to be a spicy morning, it's going to be a spicy morning.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I took a I took a dive at it and you know, obviously it didn't pay off.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8314,
+    8385
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I took a I took a dive at it and you know, obviously it didn't pay off.",
+  "context_fill_quotes": {
+    "entry_condition": "I took a I took a dive at it and you know, obviously it didn't pay off."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I took a I took a dive at it and you know, obviously it didn't pay off."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And then I have another level of supply as well as a flip zone up here if necessary."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 15,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

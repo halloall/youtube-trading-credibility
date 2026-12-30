@@ -1,0 +1,89 @@
+{
+  "claim_id": "aba34be69bcbdd51",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cd4523aee5f3f3ab",
+  "source_url": "https://chartmini.com/blog/market-structure-trading-guide",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Structure Trading Guide: HH, HL, LH & LL | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "a false break followed by trend continuation. It should not be treated as a guaranteed flip from long to short or short to long. Different timeframes can be correct at the same time. A daily uptrend can contain a 4-hour downtrend, because the 4-hour decline may simply be one pullback inside the larger daily leg. This is why “What is the market's direction?” is incomplete. A better question is:",
+  "context": "It should not be treated as a guaranteed flip from long to short or short to long. Different timeframes can be correct at the same time. This is why “What is the market's direction?” is incomplete. A better question is:",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It should not be treated as a guaranteed flip from long to short or short to long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8683,
+    8765
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It should not be treated as a guaranteed flip from long to short or short to long.",
+  "context_fill_quotes": {
+    "entry_condition": "It should not be treated as a guaranteed flip from long to short or short to long."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "It should not be treated as a guaranteed flip from long to short or short to long."
+    }
+  },
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A daily uptrend can contain a 4-hour downtrend, because the 4-hour decline may simply be one pullback inside the larger daily leg."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

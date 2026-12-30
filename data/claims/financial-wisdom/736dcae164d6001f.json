@@ -1,0 +1,77 @@
+{
+  "claim_id": "736dcae164d6001f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "_SITixqxJkM",
+  "source_url": "https://www.youtube.com/watch?v=_SITixqxJkM",
+  "published_at": "2026-12-17T15:15:09Z",
+  "title": "How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year",
+  "language": "en",
+  "quoted_text": "Providing the specific details could also compromise future performance, and that's something I'm not willing to risk. You're welcome to join us where you can follow and be alerted of the Nasdaq positions. In fact, I'm entering the US Investing Championships where I'll be deploying the Nasdaq strategy and my breakout trades. As always, thanks for watching.",
+  "context": "Providing the specific details could also compromise future performance, and that's something I'm not willing to risk. You're welcome to join us where you can follow and be alerted of the Nasdaq positions. As always, thanks for watching.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "In fact, I'm entering the US Investing Championships where I'll be deploying the Nasdaq strategy and my breakout trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Providing the specific details could also compromise future performance, and that's something I'm not willing to risk.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "In fact, I'm entering the US Investing Championships where I'll be deploying the Nasdaq strategy and my breakout trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

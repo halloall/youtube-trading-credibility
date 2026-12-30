@@ -1,0 +1,90 @@
+{
+  "claim_id": "7f8244e0e009c613",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a12437ea76ab9350",
+  "source_url": "https://chartmini.com/blog/triple-ema-tradingview-tutorial",
+  "published_at": "2026-06-13T00:00:00Z",
+  "title": "Triple EMA Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Add two TEMAs. A commonly cited starting pair is TEMA(20) and TEMA(50) on the daily chart. Apply a higher-timeframe filter. Consider only taking longs if a longer-period EMA on a higher timeframe is rising. Trigger on the crossover. Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend. Check volume.",
+  "context": "A commonly cited starting pair is TEMA(20) and TEMA(50) on the daily chart. Apply a higher-timeframe filter. Trigger on the crossover. Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5403,
+    5717
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend.",
+  "context_fill_quotes": {
+    "entry_condition": "Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend.",
+    "timeframe": "A commonly cited starting pair is TEMA(20) and TEMA(50) on the daily chart."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "A commonly cited starting pair is TEMA(20) and TEMA(50) on the daily chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Consider only taking longs if a longer-period EMA on a higher timeframe is rising."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

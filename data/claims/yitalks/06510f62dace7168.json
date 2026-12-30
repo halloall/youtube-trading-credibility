@@ -1,0 +1,101 @@
+{
+  "claim_id": "06510f62dace7168",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5490dc95135ed716",
+  "source_url": "https://chartmini.com/blog/wedge-pattern-trading-guide",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying and executing wedge patterns using ChartMini:",
+  "context": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme. Practice identifying and executing wedge patterns using ChartMini: Open ChartMini and load a liquid instrument such as SPY, QQQ, or EUR/USD.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+  "exit_rule": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "stop_rule": null,
+  "target_rule": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "risk_rule": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4160,
+    4634
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+  "context_fill_quotes": {
+    "entry_condition": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+    "asset": "Open ChartMini and load a liquid instrument such as SPY, QQQ, or EUR/USD."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Open ChartMini and load a liquid instrument such as SPY, QQQ, or EUR/USD."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

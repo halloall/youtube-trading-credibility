@@ -1,0 +1,80 @@
+{
+  "claim_id": "098bb4df6103d88f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "154c338f51f82d2f",
+  "source_url": "https://chartmini.com/blog/cryptocurrency-trading-for-beginners-a-complete-getting-started-guide-2026",
+  "published_at": "2026-10-25T00:00:00Z",
+  "title": "Cryptocurrency Trading for Beginners in 2026: How to Practice BTC, ETH, and SOL Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Study the daily chart to understand the broader trend Mark key support and resistance levels Check trend direction on 4-hour and 1-hour timeframes Plan entry, stop-loss, and target before any trade Risk only a small percentage of capital per trade Review every trade: Did you follow your plan? This process matters more than any single winning trade.",
+  "context": "Mark key support and resistance levels Check trend direction on 4-hour and 1-hour timeframes Risk only a small percentage of capital per trade Review every trade: Did you follow your plan?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Plan entry, stop-loss, and target before any trade",
+  "exit_rule": "Plan entry, stop-loss, and target before any trade",
+  "stop_rule": "Plan entry, stop-loss, and target before any trade",
+  "target_rule": "Plan entry, stop-loss, and target before any trade",
+  "risk_rule": "Risk only a small percentage of capital per trade",
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Plan entry, stop-loss, and target before any trade"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

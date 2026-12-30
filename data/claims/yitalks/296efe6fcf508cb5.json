@@ -1,0 +1,70 @@
+{
+  "claim_id": "296efe6fcf508cb5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cd4523aee5f3f3ab",
+  "source_url": "https://chartmini.com/blog/market-structure-trading-guide",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Structure Trading Guide: HH, HL, LH & LL | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "structure describes the sequence of price swings an indicator applies a formula to price, volume, or both a trading system defines how those observations become entries, exits, and risk decisions. If you use a moving average as a trend filter, test whether it improves the rule set. Do not add it only because it agrees with a structure label after the trade is already visible.",
+  "context": "structure describes the sequence of price swings an indicator applies a formula to price, volume, or both If you use a moving average as a trend filter, test whether it improves the rule set. Do not add it only because it agrees with a structure label after the trade is already visible.",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "a trading system defines how those observations become entries, exits, and risk decisions.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "a trading system defines how those observations become entries, exits, and risk decisions.",
+  "filters": [
+    "moving_average",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

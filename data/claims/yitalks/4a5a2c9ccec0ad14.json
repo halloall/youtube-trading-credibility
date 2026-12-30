@@ -1,0 +1,96 @@
+{
+  "claim_id": "4a5a2c9ccec0ad14",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9e7aed4a1bda47e4",
+  "source_url": "https://chartmini.com/blog/multiple-timeframe-analysis",
+  "published_at": "2026-10-04T00:00:00Z",
+  "title": "Multiple Timeframe Analysis: Examples & Top-Down Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "classify uptrend when the last two defined swing lows are rising. Decision timeframe: 1-hour. Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it. Execution: enter at the next allowed decision point according to the test plan. Invalidation: predefined 1-hour structural level. Counter-context samples: record separately rather than deleting them.",
+  "context": "Decision timeframe: 1-hour. Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it. Invalidation: predefined 1-hour structural level. Counter-context samples: record separately rather than deleting them.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it.",
+  "exit_rule": null,
+  "stop_rule": "Invalidation: predefined 1-hour structural level.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11394,
+    11618
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it.",
+  "context_fill_quotes": {
+    "entry_condition": "Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it.",
+    "stop": "Invalidation: predefined 1-hour structural level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Invalidation: predefined 1-hour structural level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Setup: price trades below a pre-marked support zone and the 1-hour bar closes back above it."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Invalidation: predefined 1-hour structural level."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

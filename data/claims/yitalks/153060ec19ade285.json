@@ -1,0 +1,73 @@
+{
+  "claim_id": "153060ec19ade285",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d551624c59ce1db3",
+  "source_url": "https://chartmini.com/blog/technical-analysis-vs-fundamental-analysis-whats-the-difference-2026",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Technical vs Fundamental Analysis: Key Differences & Hybrid Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Notice why Trader C outperforms both extremes. The fundamental screen confirms institutional demand behind the earnings beat, while the technical pullback trigger cuts the entry price from $183.50 to $175.50 and establishes a clear $6.00 stop distance. Use this six-step sequence to combine fundamental filtering with technical execution:",
+  "context": "Here is how three traders with a $50,000 account and a $500 risk budget (1% per trade) handle the exact same stock over a 20-day window. Notice why Trader C outperforms both extremes. Use this six-step sequence to combine fundamental filtering with technical execution: Filter your universe using objective fundamental metrics (such as positive quarterly revenue acceleration, positive free cash flow, or a confirmed earnings surprise) to build a focused 15-ticker watchlist.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The fundamental screen confirms institutional demand behind the earnings beat, while the technical pullback trigger cuts the entry price from $183.50 to $175.50 and establishes a clear $6.00 stop distance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4090,
+    4226
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here is how three traders with a $50,000 account and a $500 risk budget (1% per trade) handle the exact same stock over a 20-day window.",
+  "context_fill_quotes": {
+    "timeframe": "Here is how three traders with a $50,000 account and a $500 risk budget (1% per trade) handle the exact same stock over a 20-day window."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Here is how three traders with a $50,000 account and a $500 risk budget (1% per trade) handle the exact same stock over a 20-day window."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "9760f4fe64bf5b88",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QtMVQXOmIJc",
+  "source_url": "https://www.youtube.com/watch?v=QtMVQXOmIJc",
+  "published_at": "2026-12-22T16:30:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "Although I'm in a bad trade this morning. Let's see what happens with the New York open here. I'm thinking about re-entering my position somewhere around here. I wonder if I should time New York open a little better though. That is kind of my next level.",
+  "context": "Although I'm in a bad trade this morning. Let's see what happens with the New York open here. I wonder if I should time New York open a little better though. That is kind of my next level.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Let's see what happens with the New York open here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18181,
+    18232
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Let's see what happens with the New York open here.",
+  "context_fill_quotes": {
+    "entry_condition": "Let's see what happens with the New York open here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Let's see what happens with the New York open here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I wonder if I should time New York open a little better though."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

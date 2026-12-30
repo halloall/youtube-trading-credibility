@@ -1,0 +1,73 @@
+{
+  "claim_id": "a001b792a2553303",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d8b9bf60979798d3",
+  "source_url": "https://chartmini.com/blog/mt4-vs-mt5-in-2026-the-ultimate-platform-comparison-guide-2026",
+  "published_at": "2026-01-28T00:00:00Z",
+  "title": "MT4 vs MT5 in 2026: The Ultimate Platform Comparison Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Does this matter? For most traders, no. M1, M5, M15, H1, H4, and D1 cover 99% of analysis needs. The additional timeframes in MT5 are rarely used except by specific strategies (like H6/H8 for intraday futures trading). Chart objects: Both platforms support trendlines, channels, Fibonacci retracements, and technical indicators.",
+  "context": "Does this matter? For most traders, no. The additional timeframes in MT5 are rarely used except by specific strategies (like H6/H8 for intraday futures trading). Chart objects: Both platforms support trendlines, channels, Fibonacci retracements, and technical indicators.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "M1, M5, M15, H1, H4, and D1 cover 99% of analysis needs.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "For most traders, no. M1, M5, M15, H1, H4, and D1 cover 99% of analysis needs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "99%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 99.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "M1, M5, M15, H1, H4, and D1 cover 99% of analysis needs."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

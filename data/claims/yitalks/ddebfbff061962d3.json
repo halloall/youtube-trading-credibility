@@ -1,0 +1,73 @@
+{
+  "claim_id": "ddebfbff061962d3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "beb6331068397870",
+  "source_url": "https://chartmini.com/blog/momentum-indicator-cheat-sheet-everything-you-need-to-know",
+  "published_at": "2026-08-04T00:00:00Z",
+  "title": "Momentum Indicator: Formula, Signals, and Settings | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A shorter length responds to a nearer comparison price. A longer length compares the current price with a more distant bar. Changing the length changes every value, baseline-cross date, extreme, and divergence candidate. Ten bars on a five-minute chart represent a different time span from ten bars on a daily chart. Record the chart interval, not only the Momentum length.",
+  "context": "A shorter length responds to a nearer comparison price. A longer length compares the current price with a more distant bar. Ten bars on a five-minute chart represent a different time span from ten bars on a daily chart. Record the chart interval, not only the Momentum length.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4872,
+    4967
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Ten bars on a five-minute chart represent a different time span from ten bars on a daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "Ten bars on a five-minute chart represent a different time span from ten bars on a daily chart."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Ten bars on a five-minute chart represent a different time span from ten bars on a daily chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "c469a1c733a9dfca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "04f9415d058a4bb6",
+  "source_url": "https://chartmini.com/blog/short-selling-explained",
+  "published_at": "2026-10-09T00:00:00Z",
+  "title": "Short Selling Explained: Borrowing, Fees & Margin | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Possible costs include commissions, bid-ask spread, slippage, stock-borrow charges, margin-related charges, payments in lieu of dividends, and obligations created by corporate actions. Borrow rates can change while a position is open, so the rate displayed before entry should not be treated as a fixed holding-period cost. Yes.",
+  "context": "Broker agreements determine how recalls, buy-ins, and forced closeouts are handled. Possible costs include commissions, bid-ask spread, slippage, stock-borrow charges, margin-related charges, payments in lieu of dividends, and obligations created by corporate actions. Yes. Depending on the margin agreement and stock-loan conditions, a broker may liquidate or buy in a short position when account equity is insufficient, borrowed shares are recalled and cannot be replaced, delivery obligations must be met, or the firm changes its risk limits.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Depending on the margin agreement and stock-loan conditions, a broker may liquidate or buy in a short position when account equity is insufficient, borrowed shares are recalled and cannot be replaced, delivery obligations must be met, or the firm changes its risk limits.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18929,
+    19200
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Depending on the margin agreement and stock-loan conditions, a broker may liquidate or buy in a short position when account equity is insufficient, borrowed shares are recalled and cannot be replaced, delivery obligations must be met, or the firm changes its risk limits.",
+  "context_fill_quotes": {
+    "entry_condition": "Depending on the margin agreement and stock-loan conditions, a broker may liquidate or buy in a short position when account equity is insufficient, borrowed shares are recalled and cannot be replaced, delivery obligations must be met, or the firm changes its risk limits."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Depending on the margin agreement and stock-loan conditions, a broker may liquidate or buy in a short position when account equity is insufficient, borrowed shares are recalled and cannot be replaced, delivery obligations must be met, or the firm changes its risk limits."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Borrow rates can change while a position is open, so the rate displayed before entry should not be treated as a fixed holding-period cost."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

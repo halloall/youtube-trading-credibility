@@ -1,0 +1,82 @@
+{
+  "claim_id": "031b197313872ecf",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call. In your brokerage, you will select \"Sell to Open\" (not \"Sell to Close\"). Enter the number of contracts (1 contract per 100 shares you own). If the stock stays below your strike: let the option expire worthless. Keep the premium.",
+  "context": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call. In your brokerage, you will select \"Sell to Open\" (not \"Sell to Close\"). If the stock stays below your strike: let the option expire worthless. Keep the premium.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Enter the number of contracts (1 contract per 100 shares you own).",
+  "exit_rule": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7502,
+    7628
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call.",
+  "context_fill_quotes": {
+    "exit": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.2,
+      "unit": "percent",
+      "fraction": null,
+      "text": "If MSFT is $420 per share ($42,000 for 100 shares) and the premium is $500, that's a 1.2% monthly return—a solid covered call."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

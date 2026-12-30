@@ -1,0 +1,83 @@
+{
+  "claim_id": "f2da206f810478e9",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "E2P99pU3IvE",
+  "source_url": "https://www.youtube.com/watch?v=E2P99pU3IvE",
+  "published_at": "2026-12-05T23:00:28Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月4日 星期五",
+  "language": "en",
+  "quoted_text": "Can we consider placing it here? Put it there for now. Once the price reaches the 5:00 opening price, I'll move the stop loss up further. If it doesn't reach it, then just wait and see. If you have two long positions, I suggest taking profit on the first one here at the first high.",
+  "context": "Can we consider placing it here? Put it there for now. If it doesn't reach it, then just wait and see. If you have two long positions, I suggest taking profit on the first one here at the first high.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Once the price reaches the 5:00 opening price, I'll move the stop loss up further.",
+  "stop_rule": "Once the price reaches the 5:00 opening price, I'll move the stop loss up further.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Once the price reaches the 5:00 opening price, I'll move the stop loss up further."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Once the price reaches the 5:00 opening price, I'll move the stop loss up further."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

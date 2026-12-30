@@ -1,0 +1,96 @@
+{
+  "claim_id": "e5c72e0bd24beb8c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days. A trader who sold at RSI 70 would have missed a $30,000 move. In a strong downtrend, RSI can stay below 30 for weeks. If you buy every time RSI hits 30, you're catching falling knives. Each \"oversold\" reading is followed by another leg down.",
+  "context": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days. A trader who sold at RSI 70 would have missed a $30,000 move. If you buy every time RSI hits 30, you're catching falling knives. Each \"oversold\" reading is followed by another leg down.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A trader who sold at RSI 70 would have missed a $30,000 move.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3935,
+    4127
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A trader who sold at RSI 70 would have missed a $30,000 move.",
+  "context_fill_quotes": {
+    "entry_condition": "A trader who sold at RSI 70 would have missed a $30,000 move.",
+    "asset": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days.",
+    "timeframe": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A trader who sold at RSI 70 would have missed a $30,000 move."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Example: During Bitcoin's 2024 rally from $40,000 to $70,000, RSI stayed above 70 on the daily chart for over 30 consecutive days."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you buy every time RSI hits 30, you're catching falling knives."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

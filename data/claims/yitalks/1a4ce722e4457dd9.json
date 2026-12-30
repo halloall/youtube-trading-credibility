@@ -1,0 +1,73 @@
+{
+  "claim_id": "1a4ce722e4457dd9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e40eebde9bead8d2",
+  "source_url": "https://chartmini.com/blog/the-uncertainty-trap-how-to-trade-confidently-when-you-dont-know-what-happens-next-2026",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Trading Under Uncertainty: Scenario Planning, Position Sizing, and Risk Control | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No-trade condition: Gap up <4% or volume below average Scenario B: Bearish (earnings miss, negative guidance) Confirmation: Gap down >4%, volume >2x average Action: Wait 15 minutes, short below first 15-minute low No-trade condition: Gap down <4% or price recovers above prior close within 15 minutes Scenario C: Mixed (in-line earnings, unclear reaction)",
+  "context": "Scenario B: Bearish (earnings miss, negative guidance) Confirmation: Gap down >4%, volume >2x average No-trade condition: Gap down <4% or price recovers above prior close within 15 minutes Scenario C: Mixed (in-line earnings, unclear reaction)",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Action: Wait 15 minutes, short below first 15-minute low",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "No-trade condition: Gap up <4% or volume below average Confirmation: Gap down >4%, volume >2x average",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Action: Wait 15 minutes, short below first 15-minute low"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

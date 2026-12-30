@@ -1,0 +1,83 @@
+{
+  "claim_id": "d29460d1892abb8f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "178f38399388b778",
+  "source_url": "https://chartmini.com/blog/chartmini-vs-candledojo-comparison",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "ChartMini vs CandleDojo: Replay Simulator vs Chart-Reading Drills | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "CandleDojo's own positioning says it is strongest for traders who already understand candlesticks, support/resistance, and basic price action but want faster, more consistent chart reads. That makes sense. The fixed Long/Short decision, immediate result, pattern tracking, and repeatable scoring reduce the amount of self-review required after each rep. Yes.",
+  "context": "CandleDojo's own positioning says it is strongest for traders who already understand candlesticks, support/resistance, and basic price action but want faster, more consistent chart reads. That makes sense. Yes. The products are more complementary than the old version of this article suggested.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "That makes sense.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10364,
+    10381
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That makes sense.",
+  "context_fill_quotes": {
+    "entry_condition": "That makes sense."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That makes sense."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "CandleDojo's own positioning says it is strongest for traders who already understand candlesticks, support/resistance, and basic price action but want faster, more consistent chart reads."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "05b98b6a9f5d681e",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "ExvoIqNglOk",
+  "source_url": "https://www.youtube.com/watch?v=ExvoIqNglOk",
+  "published_at": "2026-03-26T10:00:00Z",
+  "title": "The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "Here I'm on the Nasdaq futures 4-hour time frame. And as you can see, price is forming lower highs and lower lows. That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups. Now, once we've determined the high time frame structure, we move to the next step of the SLC system, which is marking the levels.",
+  "context": "Here I'm on the Nasdaq futures 4-hour time frame. And as you can see, price is forming lower highs and lower lows. Now, once we've determined the high time frame structure, we move to the next step of the SLC system, which is marking the levels. To mark the levels, I'm going to drop back to the 5-minute time frame, because that's where I'll actually enter my trades.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4626,
+    4675
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here I'm on the Nasdaq futures 4-hour time frame.",
+  "context_fill_quotes": {
+    "asset": "Here I'm on the Nasdaq futures 4-hour time frame."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Here I'm on the Nasdaq futures 4-hour time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

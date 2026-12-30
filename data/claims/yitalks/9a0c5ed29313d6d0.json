@@ -1,0 +1,80 @@
+{
+  "claim_id": "9a0c5ed29313d6d0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "pluS3QQA8m8",
+  "source_url": "https://www.youtube.com/shorts/pluS3QQA8m8",
+  "published_at": "2026-12-30T02:30:44Z",
+  "title": "大家明明赚不到钱，东西凭啥还在疯涨？",
+  "language": "en",
+  "quoted_text": "This price hike wasn't because goods got better, but because the cost of survival had become more expensive. People couldn't afford to buy, factories couldn't sell, and the entire economy ground to a halt like a jammed gear.",
+  "context": "To survive, business owners had to pass the increased costs onto every single product. This price hike wasn't because goods got better, but because the cost of survival had become more expensive. By old standards, a weak economy should be saved by printing more money and lowering interest rates, but big capital was shrewd and saw that the real economy wasn't profitable. After receiving low-interest loans, they didn't build factories or hire people",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This price hike wasn't because goods got better, but because the cost of survival had become more expensive.",
+  "exit_rule": "People couldn't afford to buy, factories couldn't sell, and the entire economy ground to a halt like a jammed gear.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1668,
+    1776
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This price hike wasn't because goods got better, but because the cost of survival had become more expensive.",
+  "context_fill_quotes": {
+    "entry_condition": "This price hike wasn't because goods got better, but because the cost of survival had become more expensive."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This price hike wasn't because goods got better, but because the cost of survival had become more expensive."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After receiving low-interest loans, they didn't build factories or hire people"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

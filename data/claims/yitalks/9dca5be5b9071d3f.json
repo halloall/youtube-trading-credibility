@@ -1,0 +1,80 @@
+{
+  "claim_id": "9dca5be5b9071d3f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb437b01ff16fee0",
+  "source_url": "https://chartmini.com/blog/profit-taking-mastery-when-and-how-to-exit-winners-for-maximum-gains-in-2026-2026",
+  "published_at": "2026-08-21T00:00:00Z",
+  "title": "Profit-Taking Strategies: Targets, Partials & Trailing Exits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A sell limit order sets a minimum acceptable sale price, but a limit order is not guaranteed to execute. Investor.gov notes that a limit order can remain unfilled even when the market approaches the specified price. A historical candle touching a target therefore does not prove that the entire position would have filled there. A partial exit closes only part of the original quantity.",
+  "context": "A sell limit order sets a minimum acceptable sale price, but a limit order is not guaranteed to execute. Investor.gov notes that a limit order can remain unfilled even when the market approaches the specified price. A partial exit closes only part of the original quantity. The remaining position can then use a different target, a trailing rule, a time exit, or the original thesis exit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A partial exit closes only part of the original quantity.",
+  "stop_rule": null,
+  "target_rule": "A historical candle touching a target therefore does not prove that the entire position would have filled there.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4697,
+    4754
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A partial exit closes only part of the original quantity.",
+  "context_fill_quotes": {
+    "exit": "A partial exit closes only part of the original quantity."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "A partial exit closes only part of the original quantity."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A partial exit closes only part of the original quantity."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,99 @@
+{
+  "claim_id": "8e2ed926e769cb1d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f84565b85fa0f56",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-trend-following-and-divergence-trading-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Divergence: Types and False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation. SEC Investor.gov: Stocks — Investing Basics — referenced as a general reminder that all trading involves risk, past performance does not guarantee future results, and investors should understand what they are buying.",
+  "context": "StockCharts ChartSchool: MACD — common divergence and crossover interpretation with lag limitations. Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "SEC Investor.gov: Stocks — Investing Basics — referenced as a general reminder that all trading involves risk, past performance does not guarantee future results, and investors should understand what they are buying.",
+  "filters": [
+    "macd",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6632,
+    6851
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation.",
+  "context_fill_quotes": {
+    "entry_condition": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "StockCharts ChartSchool: MACD — common divergence and crossover interpretation with lag limitations."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "StockCharts ChartSchool: MACD — common divergence and crossover interpretation with lag limitations."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Fidelity: MACD Technical Indicator Guide — additional educational context on MACD as a trend and momentum calculation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

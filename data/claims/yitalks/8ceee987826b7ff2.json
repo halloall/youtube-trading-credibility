@@ -1,0 +1,88 @@
+{
+  "claim_id": "8ceee987826b7ff2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6a7dfc17c23e8f24",
+  "source_url": "https://chartmini.com/blog/pre-market-after-hours-trading",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Should You Trade Pre-Market or After Hours? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stick to mega-cap stocks. AAPL, TSLA, NVDA, AMZN, META have decent pre-market liquidity. Small-caps can have almost zero volume. Check the Level 2 before entering. If the order book shows 100 shares on the bid and 100 on the ask, you're looking at a market with no depth. Watch the pre-market, trade the open. This is my preferred approach.",
+  "context": "AAPL, TSLA, NVDA, AMZN, META have decent pre-market liquidity. Small-caps can have almost zero volume. If the order book shows 100 shares on the bid and 100 on the ask, you're looking at a market with no depth. Watch the pre-market, trade the open.",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "TSLA",
+    "NVDA",
+    "AMZN",
+    "META"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Check the Level 2 before entering.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6922,
+    6984
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "AAPL, TSLA, NVDA, AMZN, META have decent pre-market liquidity.",
+  "context_fill_quotes": {
+    "asset": "AAPL, TSLA, NVDA, AMZN, META have decent pre-market liquidity."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "AAPL, TSLA, NVDA, AMZN, META have decent pre-market liquidity."
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Check the Level 2 before entering."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

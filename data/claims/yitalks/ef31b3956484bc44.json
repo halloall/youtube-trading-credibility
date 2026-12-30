@@ -1,0 +1,75 @@
+{
+  "claim_id": "ef31b3956484bc44",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Or if you want trading returns without trading stress. Or if you're an investor who wants to be more tactical about entries and exits without becoming a full-time trader. It's a bad fit if you need daily action, if you can't sit through 5% pullbacks without panicking, or if you enjoy the process of active trading.",
+  "context": "Or if you've tried day trading and found that it made you an anxious mess who overthinks every candle. Or if you want trading returns without trading stress. It's a bad fit if you need daily action, if you can't sit through 5% pullbacks without panicking, or if you enjoy the process of active trading. Some people genuinely love reading the tape and managing intraday positions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Or if you're an investor who wants to be more tactical about entries and exits without becoming a full-time trader.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Or if you want trading returns without trading stress. Or if you're an investor who wants to be more tactical about entries and exits without becoming a full-time trader.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9142,
+    9286
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's a bad fit if you need daily action, if you can't sit through 5% pullbacks without panicking, or if you enjoy the process of active trading.",
+  "context_fill_quotes": {
+    "timeframe": "It's a bad fit if you need daily action, if you can't sit through 5% pullbacks without panicking, or if you enjoy the process of active trading."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It's a bad fit if you need daily action, if you can't sit through 5% pullbacks without panicking, or if you enjoy the process of active trading."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

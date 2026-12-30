@@ -1,0 +1,87 @@
+{
+  "claim_id": "7f2f9b4a3ad68223",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It does not supply CME futures contract data, futures margin accounting, or exchange order-book simulation. You can use the ChartMini day trading simulator to build the habit of waiting for a completed 5-minute candle close, marking pre-entry invalidation, and skipping setups whose stop distance exceeds your risk cap.",
+  "context": "ChartMini provides historical daily stock replay and five-minute crypto and forex replay. It does not supply CME futures contract data, futures margin accounting, or exchange order-book simulation. Once that decision workflow is consistent, transfer your written rules to a dedicated futures demo environment to verify contract-specific tick values and fee drag. There is no universally best strategy.",
+  "asset_class": "equity",
+  "assets": [
+    "CME"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You can use the ChartMini day trading simulator to build the habit of waiting for a completed 5-minute candle close, marking pre-entry invalidation, and skipping setups whose stop distance exceeds your risk cap.",
+  "exit_rule": null,
+  "stop_rule": "You can use the ChartMini day trading simulator to build the habit of waiting for a completed 5-minute candle close, marking pre-entry invalidation, and skipping setups whose stop distance exceeds your risk cap.",
+  "target_rule": null,
+  "risk_rule": "You can use the ChartMini day trading simulator to build the habit of waiting for a completed 5-minute candle close, marking pre-entry invalidation, and skipping setups whose stop distance exceeds your risk cap.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8632,
+    8829
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It does not supply CME futures contract data, futures margin accounting, or exchange order-book simulation.",
+  "context_fill_quotes": {
+    "asset": "It does not supply CME futures contract data, futures margin accounting, or exchange order-book simulation.",
+    "timeframe": "ChartMini provides historical daily stock replay and five-minute crypto and forex replay."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "It does not supply CME futures contract data, futures margin accounting, or exchange order-book simulation."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "ChartMini provides historical daily stock replay and five-minute crypto and forex replay."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You can use the ChartMini day trading simulator to build the habit of waiting for a completed 5-minute candle close, marking pre-entry invalidation, and skipping setups whose stop distance exceeds your risk cap."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

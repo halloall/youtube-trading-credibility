@@ -1,0 +1,89 @@
+{
+  "claim_id": "0f426088c176fe8c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5bc495bd31b2f895",
+  "source_url": "https://chartmini.com/blog/support-and-resistance-trading-the-complete-guide-to-trading-key-levels-in-2026-2026",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "How to Trade Support and Resistance Key Levels | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Then define the interaction you will observe, such as rejection, a completed close through the level, a retest, or no valid response. Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result. A level is a decision area, not an automatic buy or sell signal. Either can be used if the rule is defined in advance.",
+  "context": "Then define the interaction you will observe, such as rejection, a completed close through the level, a retest, or no valid response. Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result. Either can be used if the rule is defined in advance. A line provides one exact reference price, while a zone allows a tolerance band around a reaction area.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result.",
+  "exit_rule": "A level is a decision area, not an automatic buy or sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18244,
+    18348
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result.",
+  "context_fill_quotes": {
+    "entry_condition": "Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Record the trigger, invalidation condition, expiry rule, costs, and outcome before reviewing the result."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then define the interaction you will observe, such as rejection, a completed close through the level, a retest, or no valid response."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

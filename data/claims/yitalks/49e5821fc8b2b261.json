@@ -1,0 +1,81 @@
+{
+  "claim_id": "49e5821fc8b2b261",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fc8f61875ee33d50",
+  "source_url": "https://chartmini.com/blog/chart-replay-tool-train-pattern-recognition",
+  "published_at": "2026-07-10T00:00:00Z",
+  "title": "How to Train Trading Pattern Recognition With Chart Replay | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Many discretionary setups define validity partly through market context. Context: e.g., \"Price must be making higher highs and higher lows.\" Setup: e.g., \"A pullback consisting of 3 to 5 overlapping candles.\" Trigger: e.g., \"A bullish engulfing candle closing near its high.\" Invalidation: e.g., \"Price closes below the recent swing low.\"",
+  "context": "Many discretionary setups define validity partly through market context. Context: e.g., \"Price must be making higher highs and higher lows.\" Trigger: e.g., \"A bullish engulfing candle closing near its high.\" Invalidation: e.g., \"Price closes below the recent swing low.\"",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Invalidation: e.g., \"Price closes below the recent swing low.\"",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3059,
+    3121
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Invalidation: e.g., \"Price closes below the recent swing low.\"",
+  "context_fill_quotes": {
+    "stop": "Invalidation: e.g., \"Price closes below the recent swing low.\""
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Invalidation: e.g., \"Price closes below the recent swing low.\""
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Invalidation: e.g., \"Price closes below the recent swing low.\""
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

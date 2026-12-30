@@ -1,0 +1,80 @@
+{
+  "claim_id": "1f524cf75a77e08a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1a4d615e41ab21f9",
+  "source_url": "https://chartmini.com/blog/options-profit-calculator-guide",
+  "published_at": "2026-08-08T00:00:00Z",
+  "title": "Options Profit Calculator Guide: P&L & Breakeven | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An options profit calculator is a scenario tool. You enter a position—such as a call, put, vertical spread, or iron condor—and the calculator maps how the position's profit or loss changes across possible underlying prices. At expiration, the payoff math can often be calculated directly from strike prices, premiums, quantities, and contract multipliers.",
+  "context": "Learn what an options profit calculator actually models, how to read P&L and breakeven outputs, and where pre-expiration estimates can differ from real fills. An options profit calculator is a scenario tool. At expiration, the payoff math can often be calculated directly from strike prices, premiums, quantities, and contract multipliers. Before expiration, the output becomes a model estimate because time value and other pricing inputs still matter.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "An options profit calculator is a scenario tool.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    160,
+    208
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An options profit calculator is a scenario tool.",
+  "context_fill_quotes": {
+    "entry_condition": "An options profit calculator is a scenario tool."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "An options profit calculator is a scenario tool."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before expiration, the output becomes a model estimate because time value and other pricing inputs still matter."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

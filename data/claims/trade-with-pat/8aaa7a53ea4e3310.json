@@ -1,0 +1,78 @@
+{
+  "claim_id": "8aaa7a53ea4e3310",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QtMVQXOmIJc",
+  "source_url": "https://www.youtube.com/watch?v=QtMVQXOmIJc",
+  "published_at": "2026-12-22T16:30:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "But it's like I don't know if the 4 hour is telling us anything. Look at this. It was clearly a downtrend, so I just went for a sell. Right? I didn't overthink it.",
+  "context": "But it's like I don't know if the 4 hour is telling us anything. Look at this. Right? I didn't overthink it.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": "4h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It was clearly a downtrend, so I just went for a sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    82451,
+    82515
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "But it's like I don't know if the 4 hour is telling us anything.",
+  "context_fill_quotes": {
+    "timeframe": "But it's like I don't know if the 4 hour is telling us anything."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "But it's like I don't know if the 4 hour is telling us anything."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "4h",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

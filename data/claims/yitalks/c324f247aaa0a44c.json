@@ -1,0 +1,89 @@
+{
+  "claim_id": "c324f247aaa0a44c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Don't trade the crossover itself. Use it as a filter for other signals: Check the RSI on the daily chart. If RSI is above 50: Only take long trades on the 1-hour or 4-hour chart. If RSI is below 50: Only take short trades. Using this as a filter can reduce the number of counter-trend trades you take — the trades that often run the highest risk of going against the prevailing move.",
+  "context": "Use it as a filter for other signals: Check the RSI on the daily chart. If RSI is below 50: Only take short trades. Using this as a filter can reduce the number of counter-trend trades you take — the trades that often run the highest risk of going against the prevailing move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If RSI is below 50: Only take short trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Using this as a filter can reduce the number of counter-trend trades you take — the trades that often run the highest risk of going against the prevailing move.",
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8182,
+    8334
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If RSI is below 50: Only take short trades.",
+  "context_fill_quotes": {
+    "entry_condition": "If RSI is below 50: Only take short trades.",
+    "timeframe": "Check the RSI on the daily chart."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If RSI is below 50: Only take short trades."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Check the RSI on the daily chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "below",
+        "period": null,
+        "value": 50.0,
+        "text": "If RSI is below 50: Only take short trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

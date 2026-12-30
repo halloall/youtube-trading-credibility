@@ -1,0 +1,80 @@
+{
+  "claim_id": "ed31e338ad645850",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf384b2791d54634",
+  "source_url": "https://chartmini.com/blog/price-action-trading-guide",
+  "published_at": "2026-03-25T00:00:00Z",
+  "title": "Price Action Trading: How to Trade Without Indicators | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry: Buy on the close of the reversal candle. Stop loss: Below the demand zone. Target: The most recent Higher High, or the next supply zone. Institutional buyers placed orders at this demand zone once before (creating the initial rally). When price returns, many of those institutions still have pending orders at this level.",
+  "context": "Entry: Buy on the close of the reversal candle. Stop loss: Below the demand zone. Institutional buyers placed orders at this demand zone once before (creating the initial rally). When price returns, many of those institutions still have pending orders at this level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry: Buy on the close of the reversal candle.",
+  "exit_rule": "Target: The most recent Higher High, or the next supply zone.",
+  "stop_rule": null,
+  "target_rule": "Target: The most recent Higher High, or the next supply zone.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4998,
+    5045
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry: Buy on the close of the reversal candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Entry: Buy on the close of the reversal candle."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry: Buy on the close of the reversal candle."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Entry: Buy on the close of the reversal candle."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

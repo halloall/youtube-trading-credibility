@@ -1,0 +1,108 @@
+{
+  "claim_id": "71dfc38b4eccf408",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart. However, he was stopped out for a small loss of less than 0.5%. He entered again when the price reclaimed this cluster of EMAs on the 15-minute chart and pulled back to and reclaimed its nine EMA. His stop loss at the low of the day would have been 0.7% risk.",
+  "context": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart. However, he was stopped out for a small loss of less than 0.5%. His stop loss at the low of the day would have been 0.7% risk. Note that while he used the US oil chart for setup and timing, he used the ETF USO for trade execution.",
+  "asset_class": "etf",
+  "assets": [
+    "USO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
+  "exit_rule": null,
+  "stop_rule": "His stop loss at the low of the day would have been 0.7% risk.",
+  "target_rule": null,
+  "risk_rule": "His stop loss at the low of the day would have been 0.7% risk.",
+  "filters": [
+    "ema",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "0.7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15033,
+    15491
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
+  "context_fill_quotes": {
+    "entry_condition": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
+    "stop": "His stop loss at the low of the day would have been 0.7% risk.",
+    "asset": "Note that while he used the US oil chart for setup and timing, he used the ETF USO for trade execution."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "His stop loss at the low of the day would have been 0.7% risk."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Note that while he used the US oil chart for setup and timing, he used the ETF USO for trade execution."
+    }
+  },
+  "rules_normalised": {
+    "asset": "USO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 0.7,
+      "unit": "percent",
+      "text": "His stop loss at the low of the day would have been 0.7% risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

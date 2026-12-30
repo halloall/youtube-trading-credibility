@@ -1,0 +1,79 @@
+{
+  "claim_id": "8dcf96c100a57d88",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb0d5a22a8040e99",
+  "source_url": "https://chartmini.com/blog/crypto-market-cycles-understanding-bull-and-bear-markets-2026",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "Crypto Market Cycles: 4 Phases, Signals & Risks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If those variables are part of your thesis, collect them from appropriate data sources separately. “Accumulation” does not mean “buy now.” “Distribution” does not mean “short now.” A cycle label describes context a trade still needs its own entry, invalidation and risk rules.",
+  "context": "ChartMini does not provide live on-chain data, market-depth history, stablecoin flows, derivatives positioning, liquidation maps or automatic market-cycle labels. If those variables are part of your thesis, collect them from appropriate data sources separately. a trade still needs its own entry, invalidation and risk rules. A range can resolve either direction.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "“Accumulation” does not mean “buy now.” “Distribution” does not mean “short now.” A cycle label describes context",
+  "exit_rule": null,
+  "stop_rule": "a trade still needs its own entry, invalidation and risk rules.",
+  "target_rule": null,
+  "risk_rule": "a trade still needs its own entry, invalidation and risk rules.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11456,
+    11519
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "a trade still needs its own entry, invalidation and risk rules.",
+  "context_fill_quotes": {
+    "stop": "a trade still needs its own entry, invalidation and risk rules."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "a trade still needs its own entry, invalidation and risk rules."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "a trade still needs its own entry, invalidation and risk rules."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

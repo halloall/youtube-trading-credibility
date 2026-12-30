@@ -1,0 +1,85 @@
+{
+  "claim_id": "3db671274486e381",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "2dba029cd91414d3",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading-discord",
+  "published_at": "2026-12-25T17:45:00Z",
+  "title": "How to Find the Best Swing Trading Discord, From Someone Who Runs One",
+  "language": "en",
+  "quoted_text": "📊 Trade Idea Ticker: XYZ (Shares) Entry Price: $100 Target: $109 Stop: $97 Notes: A pullback in an uptrend. Price came back to its 21-day average on lighter volume, then bounced.",
+  "context": "Ticker: XYZ (Shares) Entry Price: $100 Stop: $97 Notes: A pullback in an uptrend.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target: $109",
+  "stop_rule": null,
+  "target_rule": "Target: $109",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2444,
+    2464
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Ticker: XYZ (Shares)",
+  "context_fill_quotes": {
+    "asset": "Ticker: XYZ (Shares)"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Ticker: XYZ (Shares)"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: $109"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "920b41b2a67c9b70",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0afcce1658ca97d0",
+  "source_url": "https://chartmini.com/blog/short-selling-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Short Selling Explained: How It Works, Risks, and Bearish Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For the operational layer—locate versus actual borrow, changing borrow fees, margin and house requirements, Regulation SHO, recalls, forced buy-ins, and cover records—use the short-selling mechanics guide. Example: XYZ Corp is at $50. You borrow and short 100 shares, collecting $5,000. The stock drops to $35.",
+  "context": "For the operational layer—locate versus actual borrow, changing borrow fees, margin and house requirements, Regulation SHO, recalls, forced buy-ins, and cover records—use the short-selling mechanics guide. Example: XYZ Corp is at $50. The stock drops to $35. You buy 100 shares at $35 ($3,500), return them to the lender, and your gain is the $1,500 difference (minus borrowing fees and interest).",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1510,
+    1538
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Example: XYZ Corp is at $50.",
+  "context_fill_quotes": {
+    "asset": "Example: XYZ Corp is at $50."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Example: XYZ Corp is at $50."
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

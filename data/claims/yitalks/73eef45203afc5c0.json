@@ -1,0 +1,98 @@
+{
+  "claim_id": "73eef45203afc5c0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9246f86a9c001ceb",
+  "source_url": "https://chartmini.com/blog/replay-speed-trading-practice",
+  "published_at": "2026-07-28T00:00:00Z",
+  "title": "Chart Replay Speed: How Fast Should You Practice? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "distinguishing a breakout from a test of the same level reading candle range and close location in context learning a new entry or invalidation rule reviewing why a previous decision did not follow the written plan.",
+  "context": "distinguishing a breakout from a test of the same level reading candle range and close location in context reviewing why a previous decision did not follow the written plan. A useful companion exercise is the 10-Bar Replay Drill, which limits the amount of new information and forces each decision to be made from a short sequence rather than the finished chart.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "A useful companion exercise is the 10-Bar Replay Drill, which limits the amount of new information and forces each decision to be made from a short sequence rather than the finished chart.",
+  "exit_rule": null,
+  "stop_rule": "learning a new entry or invalidation rule",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4071,
+    4259
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A useful companion exercise is the 10-Bar Replay Drill, which limits the amount of new information and forces each decision to be made from a short sequence rather than the finished chart.",
+  "context_fill_quotes": {
+    "entry_condition": "A useful companion exercise is the 10-Bar Replay Drill, which limits the amount of new information and forces each decision to be made from a short sequence rather than the finished chart."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A useful companion exercise is the 10-Bar Replay Drill, which limits the amount of new information and forces each decision to be made from a short sequence rather than the finished chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "level",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "distinguishing a breakout from a test of the same level"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "distinguishing a breakout from a test of the same level"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "learning a new entry or invalidation rule"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

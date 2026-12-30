@@ -1,0 +1,80 @@
+{
+  "claim_id": "142b91ad14205e2a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "745f35da7697fbbb",
+  "source_url": "https://chartmini.com/blog/best-free-paper-trading-apps",
+  "published_at": "2026-12-04T00:00:00Z",
+  "title": "Best Free Paper Trading Apps (2026): 7 Platforms Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "TradingView lets free account holders connect built-in Paper Trading without opening a brokerage account, moomoo lets registered app users paper trade without opening a funded brokerage account, and Charles Schwab offers a 30-day thinkorswim Guest Pass. Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power.",
+  "context": "ChartMini requires no account or login at all for browser-based historical chart replay. TradingView lets free account holders connect built-in Paper Trading without opening a brokerage account, moomoo lets registered app users paper trade without opening a funded brokerage account, and Charles Schwab offers a 30-day thinkorswim Guest Pass. moomoo offers $1 million in virtual funds for stocks and options plus $10 million for futures on desktop and mobile. Webull paperTrade supports stocks, ETFs, options, and futures, while Interactive Brokers covers global multi-asset markets for approved account holders.",
+  "asset_class": "fx",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power.",
+  "exit_rule": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7180,
+    7433
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "TradingView lets free account holders connect built-in Paper Trading without opening a brokerage account, moomoo lets registered app users paper trade without opening a funded brokerage account, and Charles Schwab offers a 30-day thinkorswim Guest Pass.",
+  "context_fill_quotes": {
+    "timeframe": "TradingView lets free account holders connect built-in Paper Trading without opening a brokerage account, moomoo lets registered app users paper trade without opening a funded brokerage account, and Charles Schwab offers a 30-day thinkorswim Guest Pass."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "TradingView lets free account holders connect built-in Paper Trading without opening a brokerage account, moomoo lets registered app users paper trade without opening a funded brokerage account, and Charles Schwab offers a 30-day thinkorswim Guest Pass."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

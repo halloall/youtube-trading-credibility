@@ -1,0 +1,82 @@
+{
+  "claim_id": "eeab779c8331f067",
+  "channel": "罗尼的图表",
+  "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+  "source_type": "blog",
+  "source_id": "e21077887ac88ab0",
+  "source_url": "https://www.tradingview.com/chart/ETHUSD/4LwVwWlM-ETHUSD-Buy-Limit-202-182/",
+  "published_at": "2020-02-28T12:47:36Z",
+  "title": "ETHUSD Buy Limit 202&182",
+  "language": "zh-Hans",
+  "quoted_text": "Prices are still in a bear market, The future is mainly to consider the Fibonacci correction to be long. Buy Limit 202.00 & 182.00 TP1 222.00 TP2 248.00 TP3 275.00",
+  "context": "The future is mainly to consider the Fibonacci correction to be long. TP1 222.00 TP2 248.00",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "bear market",
+  "entry_rule": "the Fibonacci correction to be long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    68,
+    104
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the Fibonacci correction to be long.",
+  "context_fill_quotes": {
+    "entry_condition": "the Fibonacci correction to be long."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the Fibonacci correction to be long."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the Fibonacci correction to be long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

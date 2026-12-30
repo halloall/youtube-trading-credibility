@@ -1,0 +1,73 @@
+{
+  "claim_id": "82256cc99989b67d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae21d07e41db0c28",
+  "source_url": "https://chartmini.com/blog/how-to-build-stock-watchlist",
+  "published_at": "2026-04-11T00:00:00Z",
+  "title": "How to build a stock watchlist that actually helps you trade | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Maybe another is squeezing into a tight consolidation with declining volume. Maybe a third has an earnings report coming up. These 5-8 names are what I actually watch during the trading day. I have alerts set at the entry levels. When an alert fires, I switch to that chart and evaluate. The rest of the universe list sits in the background, and I'll scan it again after the close.",
+  "context": "Maybe a third has an earnings report coming up. These 5-8 names are what I actually watch during the trading day. When an alert fires, I switch to that chart and evaluate. The rest of the universe list sits in the background, and I'll scan it again after the close.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I have alerts set at the entry levels.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1789,
+    1854
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These 5-8 names are what I actually watch during the trading day.",
+  "context_fill_quotes": {
+    "timeframe": "These 5-8 names are what I actually watch during the trading day."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "These 5-8 names are what I actually watch during the trading day."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

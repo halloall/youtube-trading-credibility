@@ -1,0 +1,66 @@
+{
+  "claim_id": "56bfbfa0adaf3436",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "46771a7bedf21353",
+  "source_url": "https://swingtradingandcoffee.com/blog/stac-report-dec-10-2026",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "Every sector finished red: the Fed, Nvidia and the levels to watch",
+  "language": "en",
+  "quoted_text": "Critics say rate hikes can't fix that kind of inflation and will hurt housing and jobs instead. In plain English: don't count on the Fed to step in and rescue stocks. Until something changes, price is the only thing that will tell us when the selling is done. Nvidia: another red flag",
+  "context": "Critics say rate hikes can't fix that kind of inflation and will hurt housing and jobs instead. In plain English: don't count on the Fed to step in and rescue stocks. Nvidia: another red flag The same day, Nvidia's delayed quarterly report warned for the first time that some AI cloud partners are struggling to raise money and to secure land and power.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Until something changes, price is the only thing that will tell us when the selling is done.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

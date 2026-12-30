@@ -1,0 +1,73 @@
+{
+  "claim_id": "1a29c88526a38744",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d517b53c6152b2d6",
+  "source_url": "https://chartmini.com/blog/soft4fx-review-mt4-replay-plugin",
+  "published_at": "2026-12-03T00:00:00Z",
+  "title": "Soft4FX Review (2026): MT4/MT5 Price, Demo & Alternatives | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Operating as an Expert Advisor (EA), it converts standard MT4 or MT5 charts into an offline replay environment where you can step forward or rewind candle by candle, place pending and bracket orders, track real-time equity and drawdown, and export results to Excel or HTML. Before buying a license, weigh four practical boundaries: Windows-only architecture: Soft4FX requires Microsoft Windows",
+  "context": "The Soft4FX Forex Simulator remains one of the most established manual backtesting plugins for desktop MetaTrader 4 and MetaTrader 5 terminals. Operating as an Expert Advisor (EA), it converts standard MT4 or MT5 charts into an offline replay environment where you can step forward or rewind candle by candle, place pending and bracket orders, track real-time equity and drawdown, and export results to Excel or HTML. Windows-only architecture: Soft4FX requires Microsoft Windows Mac users need a Windows virtual machine or VPS.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Before buying a license, weigh four practical boundaries:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    633,
+    694
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Windows-only architecture: Soft4FX requires Microsoft Windows",
+  "context_fill_quotes": {
+    "asset": "Windows-only architecture: Soft4FX requires Microsoft Windows"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Windows-only architecture: Soft4FX requires Microsoft Windows"
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

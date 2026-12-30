@@ -1,0 +1,82 @@
+{
+  "claim_id": "71ef0adce1e7151b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Over the next 10 weeks, it goes from $50 to $72. I've been trailing my stop using the 10-week MA, which is now around $63. Price eventually stalls, pulls back, and closes below the 10-week MA at $65. I exit at $65. Profit: $15 per share × 125 shares = $1,875. The trade lasted about 12 weeks and required maybe 15 minutes of attention per week. Not exciting content.",
+  "context": "I've been trailing my stop using the 10-week MA, which is now around $63. Price eventually stalls, pulls back, and closes below the 10-week MA at $65. Profit: $15 per share × 125 shares = $1,875. The trade lasted about 12 weeks and required maybe 15 minutes of attention per week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I exit at $65.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Profit: $15 per share × 125 shares = $1,875. The trade lasted about 12 weeks and required maybe 15 minutes of attention per week.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 125.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 125"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7447,
+    7531
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The trade lasted about 12 weeks and required maybe 15 minutes of attention per week.",
+  "context_fill_quotes": {
+    "timeframe": "The trade lasted about 12 weeks and required maybe 15 minutes of attention per week."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The trade lasted about 12 weeks and required maybe 15 minutes of attention per week."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "I exit at $65."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

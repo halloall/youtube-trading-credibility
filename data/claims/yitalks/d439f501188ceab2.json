@@ -1,0 +1,96 @@
+{
+  "claim_id": "d439f501188ceab2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "74b7f660ce50c6f1",
+  "source_url": "https://chartmini.com/blog/order-types-explained",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Order Types Explained (2026): Market, Limit & Stop Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A stop order remains dormant until transaction prices reach your designated stop price. Once touched, the instruction activates and converts into a market order. If you buy at $182.00 and set a sell stop at $178.00, the broker monitors trades. The instant a transaction prints at or below $178.00, a market sell order fires.",
+  "context": "A stop order remains dormant until transaction prices reach your designated stop price. Once touched, the instruction activates and converts into a market order. The instant a transaction prints at or below $178.00, a market sell order fires. Because the resulting order is an unrestricted market order, execution is prioritized over price control.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Once touched, the instruction activates and converts into a market order.",
+  "exit_rule": "If you buy at $182.00 and set a sell stop at $178.00, the broker monitors trades.",
+  "stop_rule": "If you buy at $182.00 and set a sell stop at $178.00, the broker monitors trades.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6090,
+    6163
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once touched, the instruction activates and converts into a market order.",
+  "context_fill_quotes": {
+    "entry_condition": "Once touched, the instruction activates and converts into a market order."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once touched, the instruction activates and converts into a market order."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The instant a transaction prints at or below $178.00, a market"
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Because the resulting order is an unrestricted market order, execution is prioritized over price control."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If you buy at $182.00 and set a sell stop at $178.00, the broker monitors trades."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

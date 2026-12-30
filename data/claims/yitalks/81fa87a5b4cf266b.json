@@ -1,0 +1,66 @@
+{
+  "claim_id": "81fa87a5b4cf266b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "81e6c977b3006338",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-gas-fees-strategy",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "Ethereum Gas Fees: Base Fee, Priority Fee & Cost Planning | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The legacy version of this article claimed fixed relationships between gas spikes and subsequent market moves. That kind of rule needs empirical validation and can fail for several reasons: the same gas spike can accompany buying, selling, minting, arbitrage, liquidations, or unrelated application demand high fees tell you that block space is contested, not who will ultimately move the price",
+  "context": "The legacy version of this article claimed fixed relationships between gas spikes and subsequent market moves. That kind of rule needs empirical validation and can fail for several reasons: high fees tell you that block space is contested, not who will ultimately move the price historical correlations can disappear after network upgrades or user migration to Layer 2s",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "the same gas spike can accompany buying, selling, minting, arbitrage, liquidations, or unrelated application demand",
+  "exit_rule": "the same gas spike can accompany buying, selling, minting, arbitrage, liquidations, or unrelated application demand",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

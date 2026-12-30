@@ -1,0 +1,71 @@
+{
+  "claim_id": "fc10447e7251c6a7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "178f38399388b778",
+  "source_url": "https://chartmini.com/blog/chartmini-vs-candledojo-comparison",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "ChartMini vs CandleDojo: Replay Simulator vs Chart-Reading Drills | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "open a historical chart immediately practice without creating an account see future bars revealed gradually record basic buy/sell/hold/no-trade decisions experiment with simulated quantity and position management practice across stock, forex, and crypto daily charts. A complete beginner still needs basic chart-reading education.",
+  "context": "practice without creating an account see future bars revealed gradually experiment with simulated quantity and position management practice across stock, forex, and crypto daily charts.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "record basic buy/sell/hold/no-trade decisions",
+  "exit_rule": "record basic buy/sell/hold/no-trade decisions",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9867,
+    9921
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "practice across stock, forex, and crypto daily charts.",
+  "context_fill_quotes": {
+    "timeframe": "practice across stock, forex, and crypto daily charts."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "practice across stock, forex, and crypto daily charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

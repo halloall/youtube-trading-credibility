@@ -1,0 +1,109 @@
+{
+  "claim_id": "df95a4a5ef96a1f2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bc355599c676fd14",
+  "source_url": "https://chartmini.com/blog/head-and-shoulders-pattern-trading-guide",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Head and Shoulders Pattern: Neckline Math & Trading Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula. Visualizing completed head and shoulders patterns on static charts creates false confidence because hindsight highlights the right shoulder after the breakdown has already occurred.",
+  "context": "Wait for a complete candle close below the neckline before entering short. Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula. In live trading, a trader must assess the structure while the right shoulder is still forming. ChartMini provides a focused browser environment for blind chart practice:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Wait for a complete candle close below the neckline before entering short.",
+  "exit_rule": null,
+  "stop_rule": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula.",
+  "target_rule": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5183,
+    5391
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wait for a complete candle close below the neckline before entering short.",
+  "context_fill_quotes": {
+    "entry_condition": "Wait for a complete candle close below the neckline before entering short.",
+    "stop": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula.",
+    "target": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Wait for a complete candle close below the neckline before entering short."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Wait for a complete candle close below the neckline before entering short."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Position the protective stop-loss above the right shoulder swing high and calculate target distance using the measured move formula."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

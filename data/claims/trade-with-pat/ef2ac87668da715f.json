@@ -1,0 +1,78 @@
+{
+  "claim_id": "ef2ac87668da715f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "IW2F6rew0I4",
+  "source_url": "https://www.youtube.com/watch?v=IW2F6rew0I4",
+  "published_at": "2026-12-24T18:17:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)",
+  "language": "en",
+  "quoted_text": "Sometimes I go, what the hell am I doing here? But I always believe in my move at the end of the day and I hope you do too. Uh how would I use a Fibonacci if I was going to do a buy? Well, like this. Okay, there is the thing right there.",
+  "context": "Sometimes I go, what the hell am I doing here? But I always believe in my move at the end of the day and I hope you do too. Well, like this. Okay, there is the thing right there.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Uh how would I use a Fibonacci if I was going to do a buy?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Uh how would I use a Fibonacci if I was going to do a buy?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

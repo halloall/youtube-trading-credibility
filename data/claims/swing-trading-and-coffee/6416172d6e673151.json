@@ -1,0 +1,82 @@
+{
+  "claim_id": "6416172d6e673151",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "1bc7502b3221dee0",
+  "source_url": "https://swingtradingandcoffee.com/blog/hard-stops-vs-mental-stops",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "Hard stops vs mental stops: why the order wins",
+  "language": "en",
+  "quoted_text": "If a stock gaps down overnight or on earnings, it can open well below your level, and the fill comes at the open. Earnings and gaps A stop can't protect you from a gap. Check the earnings date before you enter, and size smaller if the trade will be held through it. Questions A stop-market order gets you out at the next available price, so it fills, but it can fill below your stop in a fast move.",
+  "context": "Earnings and gaps A stop can't protect you from a gap. Questions A stop-market order gets you out at the next available price, so it fills, but it can fill below your stop in a fast move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A stop can't protect you from a gap.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2145,
+    2181
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A stop can't protect you from a gap.",
+  "context_fill_quotes": {
+    "entry_condition": "A stop can't protect you from a gap."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A stop can't protect you from a gap."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A stop-market order gets you out at the next available price, so it fills, but it can fill below your stop in a fast move."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

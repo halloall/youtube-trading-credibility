@@ -1,0 +1,87 @@
+{
+  "claim_id": "ef91d30d5e095a8e",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "UNdw6BRrGZw",
+  "source_url": "https://www.youtube.com/watch?v=UNdw6BRrGZw",
+  "published_at": "2026-12-23T16:21:24Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)",
+  "language": "en",
+  "quoted_text": "I have many trading strategies, many ways of trading. Sometimes I'll come on, you'll see a range, right? And I'll just be like trying to sell the top and buy the bottom because I think price is going to stay in the range. After a big move like this, I think I can get a, you know, to the back to the top of this range, right? This is the bottom of the range here.",
+  "context": "I have many trading strategies, many ways of trading. Sometimes I'll come on, you'll see a range, right? After a big move like this, I think I can get a, you know, to the back to the top of this range, right? This is the bottom of the range here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "I have many trading strategies, many ways of trading.",
+  "exit_rule": "And I'll just be like trying to sell the top and buy the bottom because I think price is going to stay in the range.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10650,
+    10703
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I have many trading strategies, many ways of trading.",
+  "context_fill_quotes": {
+    "entry_condition": "I have many trading strategies, many ways of trading."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I have many trading strategies, many ways of trading."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Sometimes I'll come on, you'll see a range, right?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

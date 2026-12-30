@@ -1,0 +1,85 @@
+{
+  "claim_id": "5136f09b69b9f287",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "The pullback, step by step 200 SMA Apple, daily, 2025 Apple reached the target 12 trading days later. Tesla, daily, 2026 Tesla fell to the stop 10 trading days later. That’s the loss you planned for.",
+  "context": "200 SMA Apple, daily, 2025 Tesla, daily, 2026 Tesla fell to the stop 10 trading days later.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Apple reached the target 12 trading days later.",
+  "stop_rule": null,
+  "target_rule": "Apple reached the target 12 trading days later.",
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4099,
+    4117
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Tesla, daily, 2026",
+  "context_fill_quotes": {
+    "asset": "Tesla, daily, 2026"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Tesla, daily, 2026"
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Apple reached the target 12 trading days later."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

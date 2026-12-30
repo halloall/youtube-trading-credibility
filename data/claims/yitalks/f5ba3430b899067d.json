@@ -1,0 +1,95 @@
+{
+  "claim_id": "f5ba3430b899067d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d8b9bf60979798d3",
+  "source_url": "https://chartmini.com/blog/mt4-vs-mt5-in-2026-the-ultimate-platform-comparison-guide-2026",
+  "published_at": "2026-01-28T00:00:00Z",
+  "title": "MT4 vs MT5 in 2026: The Ultimate Platform Comparison Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price drops to 1.0750. Instead of closing, you sell 1 lot at 1.0750 (locking in the loss temporarily), hoping for a reversal. In MT4: Both positions remain open. You're long 1 lot from 1.0800 and short 1 lot from 1.0750. Your floating loss is fixed at 50 pips. If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+  "context": "Instead of closing, you sell 1 lot at 1.0750 (locking in the loss temporarily), hoping for a reversal. In MT4: Both positions remain open. Your floating loss is fixed at 50 pips. If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+  "exit_rule": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3722,
+    3830
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+  "context_fill_quotes": {
+    "entry_condition": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long.",
+    "exit": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If price reverses to 1.0800, you can close both positions—breakeven on the short, 50-pip profit on the long."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

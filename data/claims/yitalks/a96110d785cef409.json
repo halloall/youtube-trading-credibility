@@ -1,0 +1,96 @@
+{
+  "claim_id": "a96110d785cef409",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "43269e6a8d761d6e",
+  "source_url": "https://chartmini.com/blog/trailing-stop-order-explained",
+  "published_at": "2026-07-23T00:00:00Z",
+  "title": "Trailing Stop Order Explained: How It Works, Examples, and Risks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share. You set a trailing stop distance of $5.00. Short Position Example: If you short a stock at $100 with a $5 trailing stop, your initial stop is $105. If the stock drops to $90 (in your favor), the stop moves down to $95. If the stock bounces up to $95, your trailing stop triggers.",
+  "context": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share. You set a trailing stop distance of $5.00. If the stock drops to $90 (in your favor), the stop moves down to $95. If the stock bounces up to $95, your trailing stop triggers.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share.",
+  "exit_rule": "Short Position Example: If you short a stock at $100 with a $5 trailing stop, your initial stop is $105.",
+  "stop_rule": "Short Position Example: If you short a stock at $100 with a $5 trailing stop, your initial stop is $105.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1783,
+    1878
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share.",
+  "context_fill_quotes": {
+    "entry_condition": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share.",
+    "asset": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share."
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the stock drops to $90 (in your favor), the stop moves down to $95."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Short Position Example: If you short a stock at $100 with a $5 trailing stop, your initial stop is $105."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

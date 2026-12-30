@@ -1,0 +1,94 @@
+{
+  "claim_id": "10dd046da1ef1b18",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So for that reason I was even if it give change of character that might just be retracement. You guys know that can happen. All right that might just be retracement then um the sell or the buy continues. That's what Gold did around here on a 15 minutes time frame still no much setup. A long week on a 15 minutes time frame but price never came there.",
+  "context": "So for that reason I was even if it give change of character that might just be retracement. You guys know that can happen. That's what Gold did around here on a 15 minutes time frame still no much setup. A long week on a 15 minutes time frame but price never came there.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You guys know that can happen.",
+  "exit_rule": "All right that might just be retracement then um the sell or the buy continues.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20344,
+    20535
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You guys know that can happen.",
+  "context_fill_quotes": {
+    "entry_condition": "You guys know that can happen.",
+    "asset": "That's what Gold did around here on a 15 minutes time frame still no much setup.",
+    "timeframe": "That's what Gold did around here on a 15 minutes time frame still no much setup."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You guys know that can happen."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "That's what Gold did around here on a 15 minutes time frame still no much setup."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "That's what Gold did around here on a 15 minutes time frame still no much setup."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A long week on a 15 minutes time frame but price never came there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

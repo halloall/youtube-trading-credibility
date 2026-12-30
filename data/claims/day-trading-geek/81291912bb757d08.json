@@ -1,0 +1,73 @@
+{
+  "claim_id": "81291912bb757d08",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "It's not so of a good zone to just jump on the sell from. Because it didn't do that break to the downside. Then this is another possible entry entry for us. So like I said, my own view is that this buy might just be temporary that the sell will continue on BTC. So these are possible entry for BTC.",
+  "context": "It's not so of a good zone to just jump on the sell from. Because it didn't do that break to the downside. So like I said, my own view is that this buy might just be temporary that the sell will continue on BTC. So these are possible entry for BTC.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Then this is another possible entry entry for us.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    52425,
+    52529
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So like I said, my own view is that this buy might just be temporary that the sell will continue on BTC.",
+  "context_fill_quotes": {
+    "asset": "So like I said, my own view is that this buy might just be temporary that the sell will continue on BTC."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So like I said, my own view is that this buy might just be temporary that the sell will continue on BTC."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "6e8ca6f90ff0a302",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "54630c2544bce3a8",
+  "source_url": "https://chartmini.com/blog/pre-trade-checklist",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Pre-Trade Checklist: 10 Questions Before Every Trade | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Avoid descriptions such as: “it looks bullish” “this should bounce” “everyone is buying it” “I do not want to miss the move.” A checklist cannot determine whether your strategy has an edge, but it can catch a trade that does not belong to the strategy you intended to test. Gate: Can I name the setup and point to the exact rule in my plan?",
+  "context": "“it looks bullish” “this should bounce” “I do not want to miss the move.” A checklist cannot determine whether your strategy has an edge, but it can catch a trade that does not belong to the strategy you intended to test.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "“this should bounce”",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2442,
+    2462
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "“this should bounce”",
+  "context_fill_quotes": {
+    "entry_condition": "“this should bounce”"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "“this should bounce”"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "“this should bounce”"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

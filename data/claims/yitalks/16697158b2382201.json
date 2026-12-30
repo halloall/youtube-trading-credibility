@@ -1,0 +1,87 @@
+{
+  "claim_id": "16697158b2382201",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Before risking real funds, you can test intraday pullback and breakout rules bar by bar in our free Day Trading Simulator, step through historical sessions on ChartMini Market Replay, or compare browser practice tools in our paper trading simulator without login guide.",
+  "context": "It comes from pairing a strict multi-timeframe trigger with tight control over bid-ask spreads, commissions, and stop-loss slippage. For beginners, the biggest mistake is jumping straight onto a live 1-minute chart without calculating how transaction costs shift the break-even win rate. Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure. Transaction friction dominates the math: spread, commission, and 1 tick of slippage can raise a setup's break-even win rate from 33.3% to over 60%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure.",
+  "risk_rule": "Before risking real funds, you can test intraday pullback and breakout rules bar by bar in our free Day Trading Simulator, step through historical sessions on ChartMini Market Replay, or compare browser practice tools in our paper trading simulator without login guide.",
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    969,
+    1098
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure.",
+  "context_fill_quotes": {
+    "target": "Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Scalping targets brief intraday momentum bursts, typically holding trades for seconds to 15 minutes with zero overnight exposure."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

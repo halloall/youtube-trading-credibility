@@ -1,0 +1,90 @@
+{
+  "claim_id": "c8e421db3b09ee99",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0eae617ac214825f",
+  "source_url": "https://chartmini.com/blog/flag-and-pennant-chart-patterns-guide",
+  "published_at": "2026-11-05T00:00:00Z",
+  "title": "Flag & Pennant Chart Patterns: Anatomy, Math & Breakout Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The longer price grinds sideways, the higher the probability that the setup devolves into a failed choppy range. If a pullback gives back more than 61.8% of the flagpole's vertical gain, aggressive sellers have entered the market. While price may still bounce, the structural continuation dynamic is broken.",
+  "context": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated. The longer price grinds sideways, the higher the probability that the setup devolves into a failed choppy range. While price may still bounce, the structural continuation dynamic is broken. True flags rarely retrace deeper than the 50% retracement level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2669,
+    2823
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated.",
+  "context_fill_quotes": {
+    "entry_condition": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated.",
+    "timeframe": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "If a stock consolidates sideways for more than four weeks on a daily chart (or more than 25 candles on an intraday chart), buying pressure has dissipated."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "While price may still bounce, the structural continuation dynamic is broken."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

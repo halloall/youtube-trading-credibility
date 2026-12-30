@@ -1,0 +1,82 @@
+{
+  "claim_id": "8c668c68ef0127e9",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "n-a3c27AYpQ",
+  "source_url": "https://www.youtube.com/watch?v=n-a3c27AYpQ",
+  "published_at": "2026-11-06T11:07:36Z",
+  "title": "Market Meltdown!!! Buy The Dip?",
+  "language": "en",
+  "quoted_text": "It does have a low score though, and 76 is the new overall score on the new scoring system. That's not particularly high either. So, later I'll show you what I've been buying, but I don't know if the Nasdaq is a buy here. It's certainly not a screaming buy. So, how about semiconductors?",
+  "context": "It does have a low score though, and 76 is the new overall score on the new scoring system. That's not particularly high either. It's certainly not a screaming buy. So, how about semiconductors?",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It's certainly not a screaming buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2637,
+    2672
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It's certainly not a screaming buy.",
+  "context_fill_quotes": {
+    "entry_condition": "It's certainly not a screaming buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It's certainly not a screaming buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It does have a low score though, and 76 is the new overall score on the new scoring system."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

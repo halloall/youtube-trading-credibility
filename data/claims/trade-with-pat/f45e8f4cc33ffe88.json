@@ -1,0 +1,76 @@
+{
+  "claim_id": "f45e8f4cc33ffe88",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MxQ-eGdKIIs",
+  "source_url": "https://www.youtube.com/watch?v=MxQ-eGdKIIs",
+  "published_at": "2026-12-28T16:34:27Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "I'm thinking about it. I'm thinking I know I'll get more views if I go high risk here, right? If I just enter along this level right here and push this thing down, I could make it happen and get 4,000 views. But let's see if we could have a little bit of patience, right? Within 10 minutes, we'll see what happens at the New York Stock Exchange open.",
+  "context": "I'm thinking about it. I'm thinking I know I'll get more views if I go high risk here, right? But let's see if we could have a little bit of patience, right? Within 10 minutes, we'll see what happens at the New York Stock Exchange open.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If I just enter along this level right here and push this thing down, I could make it happen and get 4,000 views.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "I'm thinking I know I'll get more views if I go high risk here, right?",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If I just enter along this level right here and push this thing down, I could make it happen and get 4,000 views."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 44,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "07eee393b7561746",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Your FOMO kicks in and you buy immediately. The stock reverse and gives back 7% of the gap within 30 minutes. You're now down 7% on a trade you entered without a plan. Mitigation: Never buy a gap in the first 5 minutes. Wait for the opening range to establish, then make a decision with data. You see a gap up and assume it will fill. But this is a breakaway gap fueled by a massive earnings beat.",
+  "context": "The stock reverse and gives back 7% of the gap within 30 minutes. You're now down 7% on a trade you entered without a plan. Wait for the opening range to establish, then make a decision with data. You see a gap up and assume it will fill.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "You're now down 7% on a trade you entered without a plan.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The stock reverse and gives back 7% of the gap within 30 minutes. You're now down 7% on a trade you entered without a plan.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7912,
+    7969
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You're now down 7% on a trade you entered without a plan.",
+  "context_fill_quotes": {
+    "entry_condition": "You're now down 7% on a trade you entered without a plan."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You're now down 7% on a trade you entered without a plan."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Wait for the opening range to establish, then make a decision with data."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

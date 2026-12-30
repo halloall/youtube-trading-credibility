@@ -1,0 +1,95 @@
+{
+  "claim_id": "acbf2c15f2d11f86",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "04f9415d058a4bb6",
+  "source_url": "https://chartmini.com/blog/short-selling-explained",
+  "published_at": "2026-10-09T00:00:00Z",
+  "title": "Short Selling Explained: Borrowing, Fees & Margin | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Short-sale proceeds are part of the account's collateral structure, not automatically free cash that removes the trader's liability. A stock can rise without a theoretical ceiling, so a short position has uncapped price-loss potential. Brokers can impose house margin requirements and may liquidate positions without waiting for a customer's preferred exit.",
+  "context": "Share availability and borrow rates can change while a short position is open. Short-sale proceeds are part of the account's collateral structure, not automatically free cash that removes the trader's liability. Brokers can impose house margin requirements and may liquidate positions without waiting for a customer's preferred exit. SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline",
+  "exit_rule": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1470,
+    1576
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline",
+  "context_fill_quotes": {
+    "entry_condition": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline",
+    "exit": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline"
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "SEC Rule 201 changes the permissible execution price of covered short sales after a qualifying 10% decline"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "e8e10f998f959b23",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9e7aed4a1bda47e4",
+  "source_url": "https://chartmini.com/blog/multiple-timeframe-analysis",
+  "published_at": "2026-10-04T00:00:00Z",
+  "title": "Multiple Timeframe Analysis: Examples & Top-Down Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "15-minute trigger: consider a rebound close above 101 only after both conditions above pass. It cannot repair an invalid hourly setup. Decision: no qualifying long entry under these example rules. The higher-timeframe context passes, but the decision-timeframe setup does not. A lower-timeframe rebound cannot overrule that failure merely because it looks encouraging.",
+  "context": "15-minute trigger: consider a rebound close above 101 only after both conditions above pass. It cannot repair an invalid hourly setup. The higher-timeframe context passes, but the decision-timeframe setup does not. A lower-timeframe rebound cannot overrule that failure merely because it looks encouraging.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Decision: no qualifying long entry under these example rules.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12749,
+    12790
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It cannot repair an invalid hourly setup.",
+  "context_fill_quotes": {
+    "timeframe": "It cannot repair an invalid hourly setup."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It cannot repair an invalid hourly setup."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Decision: no qualifying long entry under these example rules."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

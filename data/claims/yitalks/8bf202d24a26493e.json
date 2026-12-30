@@ -1,0 +1,113 @@
+{
+  "claim_id": "8bf202d24a26493e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "49ac1092cd7892a5",
+  "source_url": "https://chartmini.com/blog/moving-averages-the-ultimate-guide-to-trend-following-2026",
+  "published_at": "2026-01-04T00:00:00Z",
+  "title": "Moving Averages: The Ultimate Guide to Trend Following | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price stays above the 20 EMA for three weeks. Price pulls back to $52, testing the 20 EMA at $51.80. This is your pullback entry. Buy at $52. Stop at $50.50 (below 20 EMA). Target: $58 (previous resistance). Why it works: Short-term traders watch the 20 EMA.",
+  "context": "Price pulls back to $52, testing the 20 EMA at $51.80. This is your pullback entry. Stop at $50.50 (below 20 EMA). Target: $58 (previous resistance).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This is your pullback entry.",
+  "exit_rule": null,
+  "stop_rule": "Stop at $50.50 (below 20 EMA).",
+  "target_rule": "Target: $58 (previous resistance).",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7303,
+    7410
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is your pullback entry.",
+  "context_fill_quotes": {
+    "entry_condition": "This is your pullback entry.",
+    "stop": "Stop at $50.50 (below 20 EMA).",
+    "target": "Target: $58 (previous resistance)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This is your pullback entry."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop at $50.50 (below 20 EMA)."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: $58 (previous resistance)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This is your pullback entry."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "text": "Stop at $50.50 (below 20 EMA)."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: $58 (previous resistance)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "96abc250a26dab25",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "714328e0ae1cede5",
+  "source_url": "https://chartmini.com/blog/swing-trading-strategies-guide",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Strategies: 4 Testable Setups for 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "break of the pullback's minor counter-trend structure a completed reversal candle that meets an objective definition next-bar entry after a predefined confirmation close. The critical word is completed. If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed.",
+  "context": "break of the pullback's minor counter-trend structure a completed reversal candle that meets an objective definition The critical word is completed. If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "next-bar entry after a predefined confirmation close.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4227,
+    4385
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed.",
+  "context_fill_quotes": {
+    "timeframe": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

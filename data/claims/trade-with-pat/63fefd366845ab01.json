@@ -1,0 +1,67 @@
+{
+  "claim_id": "63fefd366845ab01",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QtMVQXOmIJc",
+  "source_url": "https://www.youtube.com/watch?v=QtMVQXOmIJc",
+  "published_at": "2026-12-22T16:30:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "This is that range. So, you know, a break out the top or a break out the bottom of that range is going to give us some sort of information, some sort of insight into what the next move is, right? A candle closure down here uh would indicate to me that we could continue down to that take profit two. Right now, I am closer to my take profit two than I am to my break even.",
+  "context": "This is that range. So, you know, a break out the top or a break out the bottom of that range is going to give us some sort of information, some sort of insight into what the next move is, right? Right now, I am closer to my take profit two than I am to my break even. So I'm feeling pretty good about the position right now, but I'm hoping to get that candle closure cuz you know, it could just be one one candle could shoot right up again, you know?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "A candle closure down here uh would indicate to me that we could continue down to that take profit two.",
+  "stop_rule": null,
+  "target_rule": "A candle closure down here uh would indicate to me that we could continue down to that take profit two.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

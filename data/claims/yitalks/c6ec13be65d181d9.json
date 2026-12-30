@@ -1,0 +1,85 @@
+{
+  "claim_id": "c6ec13be65d181d9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "af33c14d3a470aac",
+  "source_url": "https://chartmini.com/blog/5-technical-indicators-every-new-trader-should-learn-first-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "5 Best Technical Indicators for Beginners in 2026: Learning Order, Examples, and Practice Tips | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "However, in range-bound, sideways markets, crossovers produce frequent whipsaws. Tip: For an in-depth breakout and trend strategy, check out our Moving Average Trading Strategy Guide. Volume is the total number of shares, contracts, or coins traded during a specific timeframe.",
+  "context": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\"). However, in range-bound, sideways markets, crossovers produce frequent whipsaws. Volume is the total number of shares, contracts, or coins traded during a specific timeframe. It represents the \"fuel\" behind a price movement.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\").",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "breakout",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2762,
+    2900
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\").",
+  "context_fill_quotes": {
+    "entry_condition": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\")."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\")."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Buying Immediately on a Crossover: Beginners often buy the instant a shorter moving average crosses above a longer one (a \"golden cross\")."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

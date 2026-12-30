@@ -1,0 +1,69 @@
+{
+  "claim_id": "4aced19041ae4fa2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b2548ad1308b35e",
+  "source_url": "https://chartmini.com/blog/major-currency-pairs-explained-eurusd-usdjpy-gbpusd-2026",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "EUR/USD vs USD/JPY vs GBP/USD: Major Forex Pairs Explained | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "dollar on one side of 89% of trades. That survey covers spot, forwards, swaps, options, and other institutional activity. It is not a measure of retail spot trading alone and should not be converted into a claim that a retail trader will receive a particular spread or fill.",
+  "context": "The Bank for International Settlements 2025 Triennial Survey reported average global over-the-counter foreign-exchange turnover of $9.6 trillion per day in April 2025 and found the U.S. dollar on one side of 89% of trades. It is not a measure of retail spot trading alone and should not be converted into a claim that a retail trader will receive a particular spread or fill. A “major” label does not establish:",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "dollar on one side of 89% of trades. It is not a measure of retail spot trading alone and should not be converted into a claim that a retail trader will receive a particular spread or fill.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "89%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

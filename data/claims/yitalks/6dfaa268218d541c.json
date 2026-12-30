@@ -1,0 +1,75 @@
+{
+  "claim_id": "6dfaa268218d541c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I only take position longs in a broadly bullish environment. For shorts, I want a bearish market backdrop. I enter position trades using a daily chart buy signal (reversal candle at support, Tenkan/Kijun cross, breakout from a base pattern) after confirming the weekly trend is in my favor. I don't chase. If a stock has already ripped 15% off the pullback low, I've missed the entry.",
+  "context": "I only take position longs in a broadly bullish environment. For shorts, I want a bearish market backdrop. I don't chase. If a stock has already ripped 15% off the pullback low, I've missed the entry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I enter position trades using a daily chart buy signal (reversal candle at support, Tenkan/Kijun cross, breakout from a base pattern) after confirming the weekly trend is in my favor.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "I enter position trades using a daily chart buy signal (reversal candle at support, Tenkan/Kijun cross, breakout from a base pattern) after confirming the weekly trend is in my favor. If a stock has already ripped 15% off the pullback low, I've missed the entry.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I enter position trades using a daily chart buy signal (reversal candle at support, Tenkan/Kijun cross, breakout from a base pattern) after confirming the weekly trend is in my favor."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,109 @@
+{
+  "claim_id": "3a9aba758b46598a",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "a7736dbcf3582734",
+  "source_url": "https://haowenji.com/articles/x-2114233984863686656",
+  "published_at": "2026-10-25T06:05:58Z",
+  "title": "这个MACD三背离策略太强了，西班牙交易员 David 用它连拿五届交易冠军，90天收益率 2200% 破了交易赛纪录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "价格创了新低 快线的低点却比上一个低点高 这是底背离 就要找做多的机会 没有 MACD 背离 RSI 和成交量再好看也不做 进入交易的第一步是先找位置",
+  "context": "快线的低点却比上一个低点高 这是底背离 没有 MACD 背离 RSI 和成交量再好看也不做",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这是底背离",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    588,
+    593
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "这是底背离",
+  "context_fill_quotes": {
+    "entry_condition": "这是底背离"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "这是底背离"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这是底背离"
+      },
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "没有 MACD 背离"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "没有 MACD 背离"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI 和成交量再好看也不做"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

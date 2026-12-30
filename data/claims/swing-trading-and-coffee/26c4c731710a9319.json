@@ -1,0 +1,104 @@
+{
+  "claim_id": "26c4c731710a9319",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340dbebf781019d3",
+  "source_url": "https://swingtradingandcoffee.com/blog/micron-earnings-q1-fiscal-2027",
+  "published_at": "2026-12-17T00:00:00Z",
+  "title": "Micron Made $46 Billion in One Quarter. The Stock Fell Anyway.",
+  "language": "en",
+  "quoted_text": "The breakout is still alive and the drop was a retest. Next stops: Thursday’s close near 860, then the pattern target near 1,000. Closes back under 775 The breakout failed. The 740 area, where it closed Monday and Tuesday, comes next, then the right shoulder at 654. My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first.",
+  "context": "Next stops: Thursday’s close near 860, then the pattern target near 1,000. Closes back under 775 The 740 area, where it closed Monday and Tuesday, comes next, then the right shoulder at 654. My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Next stops: Thursday’s close near 860, then the pattern target near 1,000.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9783,
+    10106
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first.",
+  "context_fill_quotes": {
+    "entry_condition": "My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first.",
+    "target": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "My preview plan: buy a pullback that holds the neckline, stop under 775, and let Friday’s open settle first."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Next stops: Thursday’s close near 860, then the pattern target near 1,000."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

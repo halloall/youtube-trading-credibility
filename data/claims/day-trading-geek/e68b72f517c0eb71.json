@@ -1,0 +1,80 @@
+{
+  "claim_id": "e68b72f517c0eb71",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Price used this 15 minutes time frame other block and there was a key level around here. Around this zone, there was a daily time frame key level around here. So that is why price came to the other block, tapped in, and then started buying from there. So we're currently seeing BS to the upside. So on BTC I'm expecting buys, but currently, I can see, I can know this is not a valid order block.",
+  "context": "Price used this 15 minutes time frame other block and there was a key level around here. Around this zone, there was a daily time frame key level around here. So we're currently seeing BS to the upside. So on BTC I'm expecting buys, but currently, I can see, I can know this is not a valid order block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Around this zone, there was a daily time frame key level around here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    54857,
+    54926
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Around this zone, there was a daily time frame key level around here.",
+  "context_fill_quotes": {
+    "entry_condition": "Around this zone, there was a daily time frame key level around here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Around this zone, there was a daily time frame key level around here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price used this 15 minutes time frame other block and there was a key level around here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

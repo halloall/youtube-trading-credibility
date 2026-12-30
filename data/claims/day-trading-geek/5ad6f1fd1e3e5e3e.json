@@ -1,0 +1,80 @@
+{
+  "claim_id": "5ad6f1fd1e3e5e3e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Around here. Right here. So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling. But our lower time frame setup is what will determine what we are doing. So from our 15 minutes, there's a clear drawn liquidity right here.",
+  "context": "Around here. Right here. But our lower time frame setup is what will determine what we are doing. So from our 15 minutes, there's a clear drawn liquidity right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling.",
+  "exit_rule": "So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    45526,
+    45593
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So from our 15 minutes, there's a clear drawn liquidity right here.",
+  "context_fill_quotes": {
+    "timeframe": "So from our 15 minutes, there's a clear drawn liquidity right here."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So from our 15 minutes, there's a clear drawn liquidity right here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

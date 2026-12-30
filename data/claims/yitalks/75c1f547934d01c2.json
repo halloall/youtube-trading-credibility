@@ -1,0 +1,78 @@
+{
+  "claim_id": "75c1f547934d01c2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cc48580da81d2fb5",
+  "source_url": "https://chartmini.com/blog/order-book-depth-of-market-guide",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Depth of Market (DOM) & Order Book Guide: Absorption & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Visible resting size on the DOM represents passive liquidity waiting to be filled, not guaranteed support or resistance. Institutional algorithms frequently target thick liquidity pools to fill large positions, or spoofers cancel resting orders right before price touches the level.",
+  "context": "A traditional equity Level 2 montage lists two side-by-side columns of market-maker quotes sorted by price. Visible resting size on the DOM represents passive liquidity waiting to be filled, not guaranteed support or resistance. Absorption occurs when aggressive market orders repeatedly hit the bid or lift the offer at a specific price tick, yet the passive limit queue reloads or holds firm via iceberg orders, preventing price from advancing through the level. On First-In, First-Out (FIFO) exchanges such as CME Globex for E-mini S&P 500 futures, your limit order sits behind every contract already resting at that price.",
+  "asset_class": "equity",
+  "assets": [
+    "CME",
+    "ES",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Institutional algorithms frequently target thick liquidity pools to fill large positions, or spoofers cancel resting orders right before price touches the level.",
+  "stop_rule": null,
+  "target_rule": "Institutional algorithms frequently target thick liquidity pools to fill large positions, or spoofers cancel resting orders right before price touches the level.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6916,
+    7077
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On First-In, First-Out (FIFO) exchanges such as CME Globex for E-mini S&P 500 futures, your limit order sits behind every contract already resting at that price.",
+  "context_fill_quotes": {
+    "asset": "On First-In, First-Out (FIFO) exchanges such as CME Globex for E-mini S&P 500 futures, your limit order sits behind every contract already resting at that price."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "On First-In, First-Out (FIFO) exchanges such as CME Globex for E-mini S&P 500 futures, your limit order sits behind every contract already resting at that price."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

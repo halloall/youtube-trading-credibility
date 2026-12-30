@@ -1,0 +1,80 @@
+{
+  "claim_id": "67d0314e8634aacf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Right? Because of I have been stopped out, the MSS has happened. Price is buying from a key level. So if you check out your 5 minutes time frame, the setup was clear. There was my break of structure to the upside right there.",
+  "context": "Right? Because of I have been stopped out, the MSS has happened. So if you check out your 5 minutes time frame, the setup was clear. There was my break of structure to the upside right there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Price is buying from a key level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11878,
+    11945
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So if you check out your 5 minutes time frame, the setup was clear.",
+  "context_fill_quotes": {
+    "timeframe": "So if you check out your 5 minutes time frame, the setup was clear."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So if you check out your 5 minutes time frame, the setup was clear."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price is buying from a key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

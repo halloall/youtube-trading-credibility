@@ -1,0 +1,81 @@
+{
+  "claim_id": "f7d5bf152fcf6b57",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Apply the same risk math in Investopedia custom games and ChartMini replay so bad habits do not carry into live markets: Fix dollar risk per trade first: cap risk at 1% of account equity or less. On a $25,000 practice account, 1% risk equals $250 maximum loss per trade.",
+  "context": "Chart replay is honest about its scope too: historical OHLC bars train decision rules, patience, and sizing math, whereas live brokerage commissions, changing bid-ask spreads, partial fills, and Level 2 queue priority still belong in a live-feed broker demo before risking real capital. Apply the same risk math in Investopedia custom games and ChartMini replay so bad habits do not carry into live markets: On a $25,000 practice account, 1% risk equals $250 maximum loss per trade. Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess.",
+  "target_rule": null,
+  "risk_rule": "Fix dollar risk per trade first: cap risk at 1% of account equity or less.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Fix dollar risk per trade first: cap risk at 1% of account equity or less. On a $25,000 practice account, 1% risk equals $250 maximum loss per trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7555,
+    7707
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess.",
+  "context_fill_quotes": {
+    "stop": "Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Anchor the stop-loss to chart structure: place invalidation below a swing low, support zone, or prior candle range rather than an arbitrary $0.20 guess."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

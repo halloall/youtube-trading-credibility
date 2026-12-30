@@ -1,0 +1,106 @@
+{
+  "claim_id": "0ac0c5fc096b3ffd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fc7cbcceb99632a",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategy-golden-cross-and-death-cross-explained-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Golden Cross vs Death Cross Strategy in 2026: How to Avoid False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Target options: Previous resistance, measured move, or trailing stop. Invalidation rule: Price closes back below the 200 SMA with conviction. Risk per trade: 0.5–1% of account equity. Exit longs: Reduce or close bullish positions.",
+  "context": "Target options: Previous resistance, measured move, or trailing stop. Invalidation rule: Price closes back below the 200 SMA with conviction. Exit longs: Reduce or close bullish positions. Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA.",
+  "exit_rule": "Exit longs: Reduce or close bullish positions.",
+  "stop_rule": null,
+  "target_rule": "Target options: Previous resistance, measured move, or trailing stop.",
+  "risk_rule": "Risk per trade: 0.5–1% of account equity.",
+  "filters": [
+    "sma",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Risk per trade: 0.5–1% of account equity.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6375,
+    6786
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA.",
+  "context_fill_quotes": {
+    "entry_condition": "Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA.",
+    "target": "Target options: Previous resistance, measured move, or trailing stop.",
+    "exit": "Exit longs: Reduce or close bullish positions."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target options: Previous resistance, measured move, or trailing stop."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Exit longs: Reduce or close bullish positions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Hedge or short: If shorting is permitted and appropriate for your market, experience level, and risk rules, consider short setups only after failed rallies near the 50/200 SMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target options: Previous resistance, measured move, or trailing stop."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

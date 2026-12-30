@@ -1,0 +1,94 @@
+{
+  "claim_id": "9576eabd76acf7e2",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "Then there was a quick long here, this was the third, the second trade after the open, a quick long. That quick long was stopped out. Now, we took a short position after the price showed a CSD at this 15-minute FVG . This short position was stopped out, a 29-point stop loss. Those are all the trades for today.",
+  "context": "Then there was a quick long here, this was the third, the second trade after the open, a quick long. That quick long was stopped out. This short position was stopped out, a 29-point stop loss. Those are all the trades for today.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Now, we took a short position after the price showed a CSD at this 15-minute FVG .",
+  "exit_rule": null,
+  "stop_rule": "This short position was stopped out, a 29-point stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15128,
+    15186
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This short position was stopped out, a 29-point stop loss.",
+  "context_fill_quotes": {
+    "stop": "This short position was stopped out, a 29-point stop loss."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "This short position was stopped out, a 29-point stop loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, we took a short position after the price showed a CSD at this 15-minute FVG ."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "This short position was stopped out, a 29-point stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

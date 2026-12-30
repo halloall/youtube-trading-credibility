@@ -1,0 +1,73 @@
+{
+  "claim_id": "7602c1b936c8b84a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "694437b8d5d797ed",
+  "source_url": "https://chartmini.com/blog/sector-rotation-strategy",
+  "published_at": "2026-04-05T00:00:00Z",
+  "title": "Sector Rotation Strategy: How Money Flows Between Industries During Market Cycles | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Best for: Swing traders and investors who rebalance monthly. Each month, rank the 11 sector ETFs by 3-month relative strength vs. SPY. Buy the top 3 performing sectors. Sell (or avoid) the bottom 3 performing sectors. Rebalance monthly. Sector momentum tends to persist for 3-6 months.",
+  "context": "Each month, rank the 11 sector ETFs by 3-month relative strength vs. SPY. Sell (or avoid) the bottom 3 performing sectors. Rebalance monthly.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy the top 3 performing sectors.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4536,
+    4540
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "SPY.",
+  "context_fill_quotes": {
+    "asset": "SPY."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "SPY."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

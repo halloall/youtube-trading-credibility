@@ -1,0 +1,95 @@
+{
+  "claim_id": "5da674882012476f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills. Scalping is a fast intraday trading style where a trader enters and exits positions within seconds or minutes to capture small, repeatable price moves.",
+  "context": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills. Unlike swing trading, a scalping edge does not come from predicting multi-day macro trends. It comes from pairing a strict multi-timeframe trigger with tight control over bid-ask spreads, commissions, and stop-loss slippage.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills.",
+  "exit_rule": "Scalping is a fast intraday trading style where a trader enters and exits positions within seconds or minutes to capture small, repeatable price moves.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    163
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills.",
+  "context_fill_quotes": {
+    "entry_condition": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills.",
+    "asset": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 5.0,
+        "value": null,
+        "text": "Learn scalping for beginners with 1-minute and 5-minute EMA pullback rules, a worked EUR/USD trade example, cost-adjusted win-rate tables, and chart replay drills."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

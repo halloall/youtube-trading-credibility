@@ -1,0 +1,86 @@
+{
+  "claim_id": "ad6eb677292aa89a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "de791b0f7337b7b8",
+  "source_url": "https://chartmini.com/blog/thinkorswim-paper-trading-review-alternatives",
+  "published_at": "2026-12-07T00:00:00Z",
+  "title": "thinkorswim paperMoney (2026): Guest Pass, Reset & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives. Charles Schwab's thinkorswim paperMoney is one of the most widely used virtual trading environments for learning desktop order tickets, options chains, and bracket hotkeys with $100,000 in virtual buying power and zero capital risk.",
+  "context": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives. It runs across desktop, web, and mobile. Active Schwab brokerage clients receive ongoing free access, while non-clients can test-drive the suite for 30 days through a thinkorswim Guest Pass without opening or funding an account.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Charles Schwab's thinkorswim paperMoney is one of the most widely used virtual trading environments for learning desktop order tickets, options chains, and bracket hotkeys with $100,000 in virtual buying power and zero capital risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    619
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives.",
+  "context_fill_quotes": {
+    "entry_condition": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives.",
+    "timeframe": "Active Schwab brokerage clients receive ongoing free access, while non-clients can test-drive the suite for 30 days through a thinkorswim Guest Pass without opening or funding an account."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Use thinkorswim paperMoney in 2026 via Schwab or a 30-day Guest Pass: fix 20-min delayed quotes, reset virtual cash, OnDemand vs replay, and 5 alternatives."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Active Schwab brokerage clients receive ongoing free access, while non-clients can test-drive the suite for 30 days through a thinkorswim Guest Pass without opening or funding an account."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Active Schwab brokerage clients receive ongoing free access, while non-clients can test-drive the suite for 30 days through a thinkorswim Guest Pass without opening or funding an account."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

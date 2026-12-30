@@ -1,0 +1,106 @@
+{
+  "claim_id": "758dfd2914439d2a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry: Short (or sell) when a bearish candle closes below the opening price of the first 5-minute candle. Target: The previous day's close (the \"gap fill\" level). Stop loss: Above the pre-market high. Many gap-ups without catalysts are caused by overnight order imbalances or algorithmic pre-market activity — not by genuine institutional demand.",
+  "context": "Entry: Short (or sell) when a bearish candle closes below the opening price of the first 5-minute candle. Target: The previous day's close (the \"gap fill\" level). Many gap-ups without catalysts are caused by overnight order imbalances or algorithmic pre-market activity — not by genuine institutional demand. Once the regular session begins and real volume enters, the inflated open deflates back to fair value.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Once the regular session begins and real volume enters, the inflated open deflates back to fair value.",
+  "exit_rule": null,
+  "stop_rule": "Stop loss: Above the pre-market high.",
+  "target_rule": "Target: The previous day's close (the \"gap fill\" level).",
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5938,
+    6283
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once the regular session begins and real volume enters, the inflated open deflates back to fair value.",
+  "context_fill_quotes": {
+    "entry_condition": "Once the regular session begins and real volume enters, the inflated open deflates back to fair value.",
+    "target": "Target: The previous day's close (the \"gap fill\" level)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once the regular session begins and real volume enters, the inflated open deflates back to fair value."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: The previous day's close (the \"gap fill\" level)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once the regular session begins and real volume enters, the inflated open deflates back to fair value."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss: Above the pre-market high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: The previous day's close (the \"gap fill\" level)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

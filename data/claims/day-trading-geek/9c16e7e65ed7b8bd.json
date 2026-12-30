@@ -1,0 +1,73 @@
+{
+  "claim_id": "9c16e7e65ed7b8bd",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now, this was the key level I marked out. A a breakout block from a weekly time frame. So, price can still sell and then very likely gets to this um breakout block because aside that zone, if you watch here, there's no other zone that we can mark out. Even from a monthly time frame, same thing. No other zone that we can mark out.",
+  "context": "Now, this was the key level I marked out. A a breakout block from a weekly time frame. Even from a monthly time frame, same thing. No other zone that we can mark out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, price can still sell and then very likely gets to this um breakout block because aside that zone, if you watch here, there's no other zone that we can mark out.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6841,
+    6885
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A a breakout block from a weekly time frame.",
+  "context_fill_quotes": {
+    "timeframe": "A a breakout block from a weekly time frame."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A a breakout block from a weekly time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

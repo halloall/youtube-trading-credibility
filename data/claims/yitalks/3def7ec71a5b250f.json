@@ -1,0 +1,88 @@
+{
+  "claim_id": "3def7ec71a5b250f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c8f53a694464e0a4",
+  "source_url": "https://chartmini.com/blog/trend-following-strategies-how-to-ride-big-winners-for-maximum-profits-in-2026-2026",
+  "published_at": "2026-06-04T00:00:00Z",
+  "title": "Trend Following Guide: Practice Entries and Exits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Trend following can underperform in range-bound markets. It may require accepting multiple small losses, and trailing stops can either exit too early or give back more open profit than you wanted. For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies.",
+  "context": "The strategy depends on surviving enough false signals to still be present when a better trend appears. Trend following can underperform in range-bound markets. For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies. Practice those uncomfortable outcomes before you rely on the approach live.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies.",
+  "stop_rule": null,
+  "target_rule": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2939,
+    3079
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies.",
+  "context_fill_quotes": {
+    "target": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies.",
+    "exit": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For a broader framework comparing fixed targets, partial exits, runners, and trailing exits on winning trades, see Profit-Taking Strategies."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

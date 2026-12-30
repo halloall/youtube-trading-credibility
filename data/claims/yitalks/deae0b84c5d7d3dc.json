@@ -1,0 +1,83 @@
+{
+  "claim_id": "deae0b84c5d7d3dc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2c696da1d5e0e1bf",
+  "source_url": "https://chartmini.com/blog/arnaud-legoux-moving-average-tradingview-tutorial",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Arnaud Legoux Moving Average Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels. Trend filter: Traders may use ALMA to decide whether to favor long setups, short setups, or no trade in a given session.",
+  "context": "Crossover context: Price crossing ALMA may indicate a short-term change, but false crosses are common in sideways markets. Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels. ALMA is calculated from historical prices, so it cannot confirm a reversal before price moves. Any signal it produces is a reflection of what has already happened.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5743,
+    5933
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels.",
+  "context_fill_quotes": {
+    "entry_condition": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Visual reference area: ALMA can serve as a visual reference zone when combined with prior structure, volume, or other context—but it does not guarantee that price will react at those levels."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

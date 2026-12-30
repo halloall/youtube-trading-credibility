@@ -1,0 +1,106 @@
+{
+  "claim_id": "3b8c5643ee8bc6d9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3a0c4a1c2e4cdb97",
+  "source_url": "https://chartmini.com/blog/three-white-soldiers-candlestick-pattern-bullish-reversal-signal-2026",
+  "published_at": "2026-01-25T00:00:00Z",
+  "title": "Three White Soldiers Candlestick Pattern: Bullish Reversal Signal | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price then breaks back above $50 on strong volume You enter at $50.50 with stop at $47 (below pullback low) Risk is $3.50, first target is $57 (1:2 ratio) Pros: Better entry price, tighter stop, often clearer confirmation that buyers are still interested. Cons: You might miss the move if price doesn't pull back and just keeps running.",
+  "context": "Price then breaks back above $50 on strong volume You enter at $50.50 with stop at $47 (below pullback low) Pros: Better entry price, tighter stop, often clearer confirmation that buyers are still interested. Cons: You might miss the move if price doesn't pull back and just keeps running.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You enter at $50.50 with stop at $47 (below pullback low)",
+  "exit_rule": "Risk is $3.50, first target is $57 (1:2 ratio)",
+  "stop_rule": "You enter at $50.50 with stop at $47 (below pullback low)",
+  "target_rule": "Risk is $3.50, first target is $57 (1:2 ratio)",
+  "risk_rule": "Risk is $3.50, first target is $57 (1:2 ratio)",
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10483,
+    10540
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You enter at $50.50 with stop at $47 (below pullback low)",
+  "context_fill_quotes": {
+    "entry_condition": "You enter at $50.50 with stop at $47 (below pullback low)",
+    "stop": "You enter at $50.50 with stop at $47 (below pullback low)"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You enter at $50.50 with stop at $47 (below pullback low)"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "You enter at $50.50 with stop at $47 (below pullback low)"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You enter at $50.50 with stop at $47 (below pullback low)"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You enter at $50.50 with stop at $47 (below pullback low)"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Risk is $3.50, first target is $57 (1:2 ratio)"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

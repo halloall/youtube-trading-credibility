@@ -1,0 +1,81 @@
+{
+  "claim_id": "c02ca5a02531a9cf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Notice what I said. Gold is moving funny. Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them. Stop loss was it. And also same thing on silver.",
+  "context": "Notice what I said. Gold is moving funny. Stop loss was it. And also same thing on silver.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them.",
+  "exit_rule": null,
+  "stop_rule": "Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8237,
+    8258
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Gold is moving funny.",
+  "context_fill_quotes": {
+    "asset": "Gold is moving funny."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Gold is moving funny."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

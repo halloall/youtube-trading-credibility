@@ -1,0 +1,71 @@
+{
+  "claim_id": "dbbfce2444d62a25",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, same thing on 15-minutes time frame, I'm seeing a BOS to the downside around here. So, we are seeing break of structure to the downside, and if price takes out this high, which would be the MSS to the upside, and this sell zone is our reversal zone. So, from this 15-minute time frame, what I can expect price to do now, notice something.",
+  "context": "30-minutes time frame, I'm seeing break of structure to the downside, but let me see what 15-minutes time frame is saying. So, same thing on 15-minutes time frame, I'm seeing a BOS to the downside around here. So, from this 15-minute time frame, what I can expect price to do now, notice something. On a 15-minute time frame, what I can expect price to do is to come to this daily time frame key level that we had, and then maybe give an MSS from there, and then I will sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, we are seeing break of structure to the downside, and if price takes out this high, which would be the MSS to the upside, and this sell zone is our reversal zone.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5514,
+    5690
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On a 15-minute time frame, what I can expect price to do is to come to this daily time frame key level that we had, and then maybe give an MSS from there, and then I will sell.",
+  "context_fill_quotes": {
+    "timeframe": "On a 15-minute time frame, what I can expect price to do is to come to this daily time frame key level that we had, and then maybe give an MSS from there, and then I will sell."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On a 15-minute time frame, what I can expect price to do is to come to this daily time frame key level that we had, and then maybe give an MSS from there, and then I will sell."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

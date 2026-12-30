@@ -1,0 +1,82 @@
+{
+  "claim_id": "b4a1b21ef6a4b56f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, high chance our price will clear this entire trend line liquidity right here, meaning you can expect price to get to around $4,200 per ounce right there. Right? So, either it sell from here or it takes out that high and then the buy continues. I don't know if you guys are watching the same thing. Either it sell from there or break out and then we're going to see buys.",
+  "context": "So, high chance our price will clear this entire trend line liquidity right here, meaning you can expect price to get to around $4,200 per ounce right there. Right? I don't know if you guys are watching the same thing. Either it sell from there or break out and then we're going to see buys.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I don't know if you guys are watching the same thing.",
+  "exit_rule": "So, either it sell from here or it takes out that high and then the buy continues.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21124,
+    21177
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I don't know if you guys are watching the same thing.",
+  "context_fill_quotes": {
+    "entry_condition": "I don't know if you guys are watching the same thing."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I don't know if you guys are watching the same thing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Either it sell from there or break out and then we're going to see buys."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

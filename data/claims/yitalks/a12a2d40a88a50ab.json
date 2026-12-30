@@ -1,0 +1,73 @@
+{
+  "claim_id": "a12a2d40a88a50ab",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e4ac1a9e53e22b5",
+  "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A: Yes. You can buy and sell ETFs in an IRA or Roth IRA. However, you cannot short sell or use margin in most IRAs. You can buy leveraged ETFs, though this is generally not recommended for retirement accounts. Q: What's the difference between SPY and VOO? A: Both track the S&P 500. SPY (State Street) is more liquid and better for trading.",
+  "context": "You can buy and sell ETFs in an IRA or Roth IRA. However, you cannot short sell or use margin in most IRAs. Q: What's the difference between SPY and VOO? A: Both track the S&P 500.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You can buy leveraged ETFs, though this is generally not recommended for retirement accounts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6494,
+    6520
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A: Both track the S&P 500.",
+  "context_fill_quotes": {
+    "asset": "A: Both track the S&P 500."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "A: Both track the S&P 500."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

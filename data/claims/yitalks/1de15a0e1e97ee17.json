@@ -1,0 +1,73 @@
+{
+  "claim_id": "1de15a0e1e97ee17",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f7c8359c03b0e030",
+  "source_url": "https://chartmini.com/blog/currency-trading-for-dummies-forex-explained",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Currency Trading for Beginners: Pairs, Pips, Lots, and Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "You always trade in pairs. Every currency pair consists of two currencies, like EUR/USD or GBP/JPY. Base Currency: This is the first currency in the pair. It is the currency you are buying or selling. Quote Currency: This is the second currency. It tells you how much of it is required to buy one unit of the base currency. If EUR/USD = 1.10, it means one euro costs 1.10 US dollars.",
+  "context": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY. Base Currency: This is the first currency in the pair. Quote Currency: This is the second currency. It tells you how much of it is required to buy one unit of the base currency.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It is the currency you are buying or selling.",
+  "exit_rule": "It is the currency you are buying or selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1149,
+    1221
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY.",
+  "context_fill_quotes": {
+    "asset": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Every currency pair consists of two currencies, like EUR/USD or GBP/JPY."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

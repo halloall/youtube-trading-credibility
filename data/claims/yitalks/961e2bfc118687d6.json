@@ -1,0 +1,98 @@
+{
+  "claim_id": "961e2bfc118687d6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b4a5479c27d666a",
+  "source_url": "https://chartmini.com/blog/double-exponential-moving-average-dema-tradingview-tutorial",
+  "published_at": "2026-11-24T00:00:00Z",
+  "title": "DEMA Indicator on TradingView: Formula, 9 DEMA & Testing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks. Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+  "context": "Size your initial stop using 1.5 × ATR(14) rather than a fixed dollar target so normal volatility does not stop you out early. On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks. Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month. Add DEMA 9 and EMA 9 on the same chart so you can see every bar where DEMA turns earlier.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+  "exit_rule": "Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5318,
+    5745
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month.",
+  "context_fill_quotes": {
+    "exit": "Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month.",
+    "timeframe": "On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

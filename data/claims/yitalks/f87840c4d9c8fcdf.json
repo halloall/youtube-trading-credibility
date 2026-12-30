@@ -1,0 +1,99 @@
+{
+  "claim_id": "f87840c4d9c8fcdf",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "aabf1e165c476319",
+  "source_url": "https://chartmini.com/blog/fibonacci-retracement-finding-hidden-support-and-resistance-levels-2026",
+  "published_at": "2026-10-25T00:00:00Z",
+  "title": "Fibonacci Retracement Anchors and Level Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing. Remove it from your active chart immediately. Pre-calculate position size: Calculate your share or contract quantity based on the distance to your stop loss, not based on the Fibonacci line itself. Follow this step-by-step workout to test Fibonacci levels without hindsight bias:",
+  "context": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing. Remove it from your active chart immediately. Follow this step-by-step workout to test Fibonacci levels without hindsight bias: Load a random historic asset: In ChartMini, select ES or NQ on a 15-minute chart and pick a randomized start date with future bars hidden.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing.",
+  "exit_rule": null,
+  "stop_rule": "Pre-calculate position size: Calculate your share or contract quantity based on the distance to your stop loss, not based on the Fibonacci line itself.",
+  "target_rule": null,
+  "risk_rule": "Pre-calculate position size: Calculate your share or contract quantity based on the distance to your stop loss, not based on the Fibonacci line itself.",
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5687,
+    6227
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing.",
+  "context_fill_quotes": {
+    "entry_condition": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing.",
+    "asset": "Load a random historic asset: In ChartMini, select ES or NQ on a 15-minute chart and pick a randomized start date with future bars hidden."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Load a random historic asset: In ChartMini, select ES or NQ on a 15-minute chart and pick a randomized start date with future bars hidden."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Establish hard invalidation: A close below Anchor 1 (for longs) or above Anchor 2 (for shorts) terminates the drawing."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Pre-calculate position size: Calculate your share or contract quantity based on the distance to your stop loss, not based on the Fibonacci line itself."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

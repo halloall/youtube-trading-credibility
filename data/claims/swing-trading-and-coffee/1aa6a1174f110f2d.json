@@ -1,0 +1,83 @@
+{
+  "claim_id": "1aa6a1174f110f2d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "02682eb4af18a840",
+  "source_url": "https://swingtradingandcoffee.substack.com/p/wall-street-is-leaning-short-goldman",
+  "published_at": "2026-10-25T04:27:33Z",
+  "title": "Wall Street Is Leaning Short. Goldman Says Watch Out.",
+  "language": "en",
+  "quoted_text": "If QQQ can’t get there, the shorts are right for now. Keep your core in the leaders. Cyber, defense, health care have the trend and the story. I’m buying pullbacks that hold, don’t chase gaps. Energy is still the trend while oil holds $100, not chasing energy here. Remember the first-bounce rule. The first bounce after a group breaks down is usually a trap.",
+  "context": "Keep your core in the leaders. Cyber, defense, health care have the trend and the story. Energy is still the trend while oil holds $100, not chasing energy here. Remember the first-bounce rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Cyber, defense, health care have the trend and the story.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7627,
+    7684
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Cyber, defense, health care have the trend and the story.",
+  "context_fill_quotes": {
+    "entry_condition": "Cyber, defense, health care have the trend and the story."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Cyber, defense, health care have the trend and the story."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Remember the first-bounce rule."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

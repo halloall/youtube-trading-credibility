@@ -1,0 +1,94 @@
+{
+  "claim_id": "9b4b3a3f6e18b387",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "uBji769Wvj0",
+  "source_url": "https://www.youtube.com/watch?v=uBji769Wvj0",
+  "published_at": "2026-12-15T04:48:04Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月14日 星期一",
+  "language": "en",
+  "quoted_text": "Alright, one short. The first target is right here. 541, and the second target is this level. >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points.",
+  "context": "Alright, one short. The first target is right here. >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "541, and the second target is this level.",
+  "stop_rule": "The stop loss is, oh, also over 60 points.",
+  "target_rule": "541, and the second target is this level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6998,
+    7040
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The stop loss is, oh, also over 60 points.",
+  "context_fill_quotes": {
+    "stop": "The stop loss is, oh, also over 60 points."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop loss is, oh, also over 60 points."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 60.0,
+      "unit": "points",
+      "text": "The stop loss is, oh, also over 60 points."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "541, and the second target is this level."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

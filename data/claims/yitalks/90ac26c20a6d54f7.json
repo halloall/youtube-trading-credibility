@@ -1,0 +1,82 @@
+{
+  "claim_id": "90ac26c20a6d54f7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2605fb5668d53497",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy",
+  "published_at": "2026-10-15T00:00:00Z",
+  "title": "VWAP Trading Strategy: Formula and Session Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "whether the benchmark uses the same market data as the order system. For a buy order: execution shortfall versus VWAP = average execution price - benchmark VWAP For a sell order, the sign convention may be reversed. A benchmark comparison does not identify an ideal speculative entry. It evaluates execution relative to a chosen average. Platforms may add upper and lower bands around VWAP.",
+  "context": "For a buy order: execution shortfall versus VWAP = average execution price - benchmark VWAP A benchmark comparison does not identify an ideal speculative entry. It evaluates execution relative to a chosen average.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For a buy order:",
+  "exit_rule": "For a sell order, the sign convention may be reversed.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13790,
+    13806
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a buy order:",
+  "context_fill_quotes": {
+    "entry_condition": "For a buy order:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For a buy order:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "execution shortfall versus VWAP = average execution price - benchmark VWAP"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

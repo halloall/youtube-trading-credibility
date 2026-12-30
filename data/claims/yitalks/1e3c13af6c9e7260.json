@@ -1,0 +1,70 @@
+{
+  "claim_id": "1e3c13af6c9e7260",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dd38ddebd4721651",
+  "source_url": "https://chartmini.com/blog/how-to-build-your-own-trading-system-a-step-by-step-guide-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "How to Build a Trading System in 2026: A Step-by-Step Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is where you build statistical confidence. Be Objective: Do not cheat. If your rule says \"buy on the breakout,\" do not skip trades that failed. Record every setup. Collect a Large Sample: Backtest at least 30 to 50 historical trades (ideally 100+) across different market regimes (bull markets, bear markets, and sideways ranges).",
+  "context": "This is where you build statistical confidence. Be Objective: Do not cheat. Record every setup. Collect a Large Sample: Backtest at least 30 to 50 historical trades (ideally 100+) across different market regimes (bull markets, bear markets, and sideways ranges).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "bull market",
+  "entry_rule": "If your rule says \"buy on the breakout,\" do not skip trades that failed.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "If your rule says \"buy on the breakout,\" do not skip trades that failed."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,90 @@
+{
+  "claim_id": "1cadcf103cdcd12f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b4a5479c27d666a",
+  "source_url": "https://chartmini.com/blog/double-exponential-moving-average-dema-tradingview-tutorial",
+  "published_at": "2026-11-24T00:00:00Z",
+  "title": "DEMA Indicator on TradingView: Formula, 9 DEMA & Testing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Look for bearish crosses below DEMA 21 only when price is beneath the macro baseline. Size your initial stop using 1.5 × ATR(14) rather than a fixed dollar target so normal volatility does not stop you out early. On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks.",
+  "context": "Look for bullish DEMA 9 crosses above DEMA 21 only when price holds above the 200 SMA and volume on the trigger bar exceeds its 20-bar average. Look for bearish crosses below DEMA 21 only when price is beneath the macro baseline. On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks. Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5318,
+    5604
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+  "context_fill_quotes": {
+    "entry_condition": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line.",
+    "timeframe": "On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "On 1-hour or daily trend legs, a 21-period or 50-period DEMA often holds as a rising floor during shallow pullbacks."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

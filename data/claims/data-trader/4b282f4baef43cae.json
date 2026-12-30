@@ -1,0 +1,99 @@
+{
+  "claim_id": "4b282f4baef43cae",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "Xa2fB097ajs",
+  "source_url": "https://www.youtube.com/watch?v=Xa2fB097ajs",
+  "published_at": "2026-09-15T08:47:13Z",
+  "title": "The BEST Volume Profile Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "Since this is a bearish setup, we're looking for price to form lower lows like this. Once all conditions are met, we can take a short position. Stop loss goes slightly above the break of structure and take profit is set at 2 R. And as you can see, price made a sharp move downwards and smashes through our profit target. So notice just how powerful the breakout setup can be.",
+  "context": "Since this is a bearish setup, we're looking for price to form lower lows like this. Once all conditions are met, we can take a short position. And as you can see, price made a sharp move downwards and smashes through our profit target. So notice just how powerful the breakout setup can be.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Once all conditions are met, we can take a short position.",
+  "exit_rule": "Stop loss goes slightly above the break of structure and take profit is set at 2 R.",
+  "stop_rule": "Stop loss goes slightly above the break of structure and take profit is set at 2 R.",
+  "target_rule": "Stop loss goes slightly above the break of structure and take profit is set at 2 R.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20600,
+    20658
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once all conditions are met, we can take a short position.",
+  "context_fill_quotes": {
+    "entry_condition": "Once all conditions are met, we can take a short position."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once all conditions are met, we can take a short position."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So notice just how powerful the breakout setup can be."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss goes slightly above the break of structure and take profit is set at 2 R."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Stop loss goes slightly above the break of structure and take profit is set at 2 R."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

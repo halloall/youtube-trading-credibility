@@ -1,0 +1,96 @@
+{
+  "claim_id": "71abfe6bebdf2cc6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d9affd911c313fe8",
+  "source_url": "https://chartmini.com/blog/supply-and-demand-zones-trading",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Supply and demand zones: why they work better than traditional support and resistance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I don't blindly buy when price touches the zone. I wait for a reaction. The separate key-level decision framework explains how to predefine touch, rejection, breakout, retest, failure, expiry, and no-trade states without changing the zone after the outcome. My entry goes above the high of the rejection candle.",
+  "context": "I don't blindly buy when price touches the zone. I wait for a reaction. My entry goes above the high of the rejection candle. Stop goes below the bottom of the demand zone, plus a small buffer (I usually add 0.5 ATR).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I don't blindly buy when price touches the zone.",
+  "exit_rule": null,
+  "stop_rule": "Stop goes below the bottom of the demand zone, plus a small buffer (I usually add 0.5 ATR).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5856,
+    6260
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I don't blindly buy when price touches the zone.",
+  "context_fill_quotes": {
+    "entry_condition": "I don't blindly buy when price touches the zone.",
+    "stop": "Stop goes below the bottom of the demand zone, plus a small buffer (I usually add 0.5 ATR)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I don't blindly buy when price touches the zone."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop goes below the bottom of the demand zone, plus a small buffer (I usually add 0.5 ATR)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I don't blindly buy when price touches the zone."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "below",
+      "period": null,
+      "value": 0.5,
+      "unit": "atr",
+      "text": "Stop goes below the bottom of the demand zone, plus a small buffer (I usually add 0.5 ATR)."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

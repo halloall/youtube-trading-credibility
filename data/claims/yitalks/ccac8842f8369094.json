@@ -1,0 +1,89 @@
+{
+  "claim_id": "ccac8842f8369094",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell. The catch sits in the timer: quotes are delayed by 20 minutes, pending orders wait 20 to 30 minutes to process, and public games often block exits within 15 minutes of entry under the Quick Sell rule.",
+  "context": "Yes, you can day trade on the Investopedia Simulator, though it behaves like a delayed portfolio-management contest rather than a live intraday trading terminal. You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell. If you came here looking for instant, no-login chart repetition outside market hours, you do not have to wait for the next US session open. You can practice historical US equity setups anytime on ChartMini's free stock trading simulator (daily bars across 199 US stocks), drill fast 5-minute intraday moves on our day trading simulator (forex and crypto), or review our comparison of paper trading simulators without login.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell.",
+  "exit_rule": "The catch sits in the timer: quotes are delayed by 20 minutes, pending orders wait 20 to 30 minutes to process, and public games often block exits within 15 minutes of entry under the Quick Sell rule.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    319,
+    456
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell.",
+  "context_fill_quotes": {
+    "entry_condition": "You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you came here looking for instant, no-login chart repetition outside market hours, you do not have to wait for the next US session open."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The catch sits in the timer: quotes are delayed by 20 minutes, pending orders wait 20 to 30 minutes to process, and public games often block exits within 15 minutes of entry under the Quick Sell rule."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

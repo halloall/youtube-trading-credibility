@@ -1,0 +1,86 @@
+{
+  "claim_id": "6834c6aef6ed8fc1",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now, if this market gives us our MSS from here, maybe from the 5-minute, then can expect sell from here. Right? But, if it doesn't, currently no buy setup. If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out. Let's see 15 minutes.",
+  "context": "Now, if this market gives us our MSS from here, maybe from the 5-minute, then can expect sell from here. Right? If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out. Let's see 15 minutes.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16647,
+    16770
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out.",
+  "context_fill_quotes": {
+    "entry_condition": "If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out.",
+    "timeframe": "Let's see 15 minutes."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Let's see 15 minutes."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

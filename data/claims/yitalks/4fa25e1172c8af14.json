@@ -1,0 +1,90 @@
+{
+  "claim_id": "4fa25e1172c8af14",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b041eda662776068",
+  "source_url": "https://chartmini.com/blog/how-to-draw-trend-lines",
+  "published_at": "2026-03-23T00:00:00Z",
+  "title": "How to Draw Trend Lines Correctly: The Beginner's Guide to Trend Analysis | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If yes, the trade is higher probability. Enter long. Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through). Target: The previous swing high, or 2R. Each touch of the trend line proves that buyers are defending this trajectory. As long as the line holds, the trend is intact. Buying at the trend line gives you the best risk-reward within the trend.",
+  "context": "Enter long. Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through). Each touch of the trend line proves that buyers are defending this trajectory. As long as the line holds, the trend is intact.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target: The previous swing high, or 2R.",
+  "stop_rule": "Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through).",
+  "target_rule": "Target: The previous swing high, or 2R.",
+  "risk_rule": "Buying at the trend line gives you the best risk-reward within the trend.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4045,
+    4148
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through).",
+  "context_fill_quotes": {
+    "stop": "Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss: Below the trend line (give it 5-10 pips of room, as price sometimes wicks slightly through)."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Target: The previous swing high, or 2R."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

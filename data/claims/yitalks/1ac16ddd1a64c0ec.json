@@ -1,0 +1,109 @@
+{
+  "claim_id": "1ac16ddd1a64c0ec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "714328e0ae1cede5",
+  "source_url": "https://chartmini.com/blog/swing-trading-strategies-guide",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Strategies: 4 Testable Setups for 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades. A useful strategy is more than a chart pattern: it defines the market context, the setup, the information available at the decision point, the invalidation condition, the exit logic, and the risk assumptions you will test.",
+  "context": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results. Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades. There is no single moving average, RSI level, stop distance, reward-to-risk ratio, or holding period that makes a swing strategy valid. The four setup families below are better treated as testable templates than as proven formulas.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades.",
+  "exit_rule": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results.",
+  "stop_rule": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results.",
+  "target_rule": null,
+  "risk_rule": "A useful strategy is more than a chart pattern: it defines the market context, the setup, the information available at the decision point, the invalidation condition, the exit logic, and the risk assumptions you will test.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    298
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades.",
+  "context_fill_quotes": {
+    "entry_condition": "Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades.",
+    "stop": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results.",
+    "exit": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Swing trading strategies are rule sets for finding, entering, managing, and exiting multi-session trades."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "There is no single moving average, RSI level, stop distance, reward-to-risk ratio, or holding period that makes a swing strategy valid."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Learn four swing-trading setup families for pullbacks, support and resistance, breakouts, and trend transitions, with clear rules for testing entries, invalidation, exits, and replay results."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 14,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

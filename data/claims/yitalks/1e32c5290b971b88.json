@@ -1,0 +1,90 @@
+{
+  "claim_id": "1e32c5290b971b88",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "93387796111a2ef9",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-how-to-find-winning-trades-2026",
+  "published_at": "2026-12-17T00:00:00Z",
+  "title": "Risk-Reward Ratio in Trading: Formula, Win Rate & Expectancy | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Suppose a stock breaks out of consolidation and you plan a long trade: Entry price (P_entry): $100.00 Structural stop loss (P_stop below the consolidation low): $98.00 Structural target (P_target just below prior swing resistance): $106.00 The gross calculation is: Planned risk per share (1R): $100.00 - $98.00 = $2.00 Planned reward per share: $106.00 - $100.00 = $6.00",
+  "context": "Entry price (P_entry): $100.00 Structural stop loss (P_stop below the consolidation low): $98.00 The gross calculation is: Planned risk per share (1R): $100.00 - $98.00 = $2.00",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Structural target (P_target just below prior swing resistance): $106.00",
+  "stop_rule": "Structural stop loss (P_stop below the consolidation low): $98.00",
+  "target_rule": "Structural target (P_target just below prior swing resistance): $106.00",
+  "risk_rule": "Planned risk per share (1R): $100.00 - $98.00 = $2.00",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2338,
+    2403
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Structural stop loss (P_stop below the consolidation low): $98.00",
+  "context_fill_quotes": {
+    "stop": "Structural stop loss (P_stop below the consolidation low): $98.00"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Structural stop loss (P_stop below the consolidation low): $98.00"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Structural stop loss (P_stop below the consolidation low): $98.00"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Structural target (P_target just below prior swing resistance): $106.00"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

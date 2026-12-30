@@ -1,0 +1,81 @@
+{
+  "claim_id": "6e87f6026c8f968c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Subtract the neckline low (N) from the higher of the two peaks (max(P1, P2)) to find the pattern height H. Then subtract H from the neckline price N (Target = N - H). Treat the measured move as a structural reference estimate rather than a guaranteed price destination, and check whether major higher-timeframe support sits between the neckline and N - H.",
+  "context": "Until the neckline breaks, two equal highs after an uptrend are merely a test of resistance inside a potential sideways consolidation range or ascending continuation structure. Subtract the neckline low (N) from the higher of the two peaks (max(P1, P2)) to find the pattern height H. Treat the measured move as a structural reference estimate rather than a guaranteed price destination, and check whether major higher-timeframe support sits between the neckline and N - H. On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then subtract H from the neckline price N (Target = N - H).",
+  "stop_rule": "On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR).",
+  "target_rule": "Then subtract H from the neckline price N (Target = N - H).",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8527,
+    8697
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR).",
+  "context_fill_quotes": {
+    "stop": "On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": "above",
+      "period": null,
+      "value": 0.25,
+      "unit": "atr",
+      "text": "On a conservative neckline-retest entry, traders typically place the structural stop loss above the retest swing high plus a small volatility buffer (such as 0.25 x ATR)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

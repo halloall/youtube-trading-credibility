@@ -1,0 +1,71 @@
+{
+  "claim_id": "eabcd40e63dc4385",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "10299591c89ead74",
+  "source_url": "https://chartmini.com/blog/trade-management-what-to-do-after-you-enter-2026",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Trade Management After Entry: Stops & Exit Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "long position target above the open stop below the open bar high reaches the target bar low reaches the stop. The daily candle alone does not reveal event order. Choose one policy before testing:",
+  "context": "target above the open stop below the open bar low reaches the stop. The daily candle alone does not reveal event order.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "bar high reaches the target",
+  "stop_rule": null,
+  "target_rule": "bar high reaches the target",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10509,
+    10560
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The daily candle alone does not reveal event order.",
+  "context_fill_quotes": {
+    "timeframe": "The daily candle alone does not reveal event order."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The daily candle alone does not reveal event order."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

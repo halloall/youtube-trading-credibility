@@ -1,0 +1,83 @@
+{
+  "claim_id": "052ce389044c42c2",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively. So, I would love to go in with the MSS from there. So, how many of you were watching that same sell on gold on BTC, sorry? How many of you were watching that same sell on BTC?",
+  "context": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively. So, I would love to go in with the MSS from there. How many of you were watching that same sell on BTC? So, I gave you guys the bias now, and then that setup is from a more lower time frame, you know?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively.",
+  "exit_rule": "So, how many of you were watching that same sell on gold on BTC, sorry?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11395,
+    11610
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively.",
+  "context_fill_quotes": {
+    "entry_condition": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "All right, so with the MSS from there I'll give out the signal and wait for my So, mainly because of the key level we're seeing the buy happening from, that's the reason for us not going on on the sell aggressively."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

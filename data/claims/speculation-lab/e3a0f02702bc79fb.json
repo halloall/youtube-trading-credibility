@@ -1,0 +1,85 @@
+{
+  "claim_id": "e3a0f02702bc79fb",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d55daa5b2fbef4b3",
+  "source_url": "https://haowenji.com/articles/x-2130153438394896384",
+  "published_at": "2026-12-08T04:22:43Z",
+  "title": "真正有用的指标只有10个了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "剩下的拿到它标出来的阻力 比如二零二六年十一月二十五号 比特币一小时上 这个指标在负三十下面金叉了三次 前两次大小波谷差了五倍以上 差太多不算 进了的都被打掉",
+  "context": "比如二零二六年十一月二十五号 比特币一小时上 前两次大小波谷差了五倍以上 差太多不算",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "golden_cross",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "这个指标在负三十下面金叉了三次 前两次大小波谷差了五倍以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 5.0,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "五倍",
+      "三次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4571,
+    4578
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "比特币一小时上",
+  "context_fill_quotes": {
+    "asset": "比特币一小时上",
+    "timeframe": "比特币一小时上"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "比特币一小时上"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "比特币一小时上"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

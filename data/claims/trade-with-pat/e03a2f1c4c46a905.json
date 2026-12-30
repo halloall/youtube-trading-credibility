@@ -1,0 +1,87 @@
+{
+  "claim_id": "e03a2f1c4c46a905",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "3vmfMB4oe8c",
+  "source_url": "https://www.youtube.com/watch?v=3vmfMB4oe8c",
+  "published_at": "2026-12-21T15:52:19Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "It's embarrassing. And this is just like a known thing. If I bought the robot, what's the least amount I can start trades automatic? You know, we've got people starting on micro accounts with like 100 bucks, so you can start very low. Would you ever do a stream in India with all the homies?",
+  "context": "It's embarrassing. And this is just like a known thing. You know, we've got people starting on micro accounts with like 100 bucks, so you can start very low. Would you ever do a stream in India with all the homies?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And this is just like a known thing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    73582,
+    73618
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And this is just like a known thing.",
+  "context_fill_quotes": {
+    "entry_condition": "And this is just like a known thing."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "And this is just like a known thing."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You know, we've got people starting on micro accounts with like 100 bucks, so you can start very low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 6,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

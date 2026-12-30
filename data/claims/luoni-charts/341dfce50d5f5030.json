@@ -1,0 +1,101 @@
+{
+  "claim_id": "341dfce50d5f5030",
+  "channel": "罗尼的图表",
+  "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+  "source_type": "blog",
+  "source_id": "9a4b1a833d5d993e",
+  "source_url": "https://www.tradingview.com/chart/EURUSD/OtprMNQs-Ronnie-Analyze-2021-01-15-EURUSD-Keep-Long/",
+  "published_at": "2021-01-15T08:44:11Z",
+  "title": "[Ronnie Analyze]-2021.01.15-EURUSD Keep Long",
+  "language": "zh-Hans",
+  "quoted_text": "At present, the euro has fallen below the 23.6% key support level, with a high probability of continuing to test 38.2% and 50.0%, Investors can consider Buy Limit at key support level, The short-term target is near 1.2350. ----------------[Ronnie Analyze]-2021.01.15",
+  "context": "with a high probability of continuing to test 38.2% and 50.0%, Investors can consider Buy Limit at key support level, ----------------[Ronnie Analyze]-2021.01.15",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Investors can consider Buy Limit at key support level,",
+  "exit_rule": "The short-term target is near 1.2350.",
+  "stop_rule": null,
+  "target_rule": "The short-term target is near 1.2350.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "23.6%",
+      "38.2%",
+      "50.0%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    189,
+    243
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Investors can consider Buy Limit at key support level,",
+  "context_fill_quotes": {
+    "entry_condition": "Investors can consider Buy Limit at key support level,"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Investors can consider Buy Limit at key support level,"
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Investors can consider Buy Limit at key support level,"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The short-term target is near 1.2350."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

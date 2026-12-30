@@ -1,0 +1,75 @@
+{
+  "claim_id": "58f4e72114c470b6",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "What they mean? Five minimum of five profitable days, it means you have to make profit for about five days. Make profit of about 0.5% of the account for about five days. That's what they mean. So, this is a BTC bias.",
+  "context": "What they mean? Five minimum of five profitable days, it means you have to make profit for about five days. That's what they mean. So, this is a BTC bias.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Make profit of about 0.5% of the account for about five days.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Five minimum of five profitable days, it means you have to make profit for about five days. Make profit of about 0.5% of the account for about five days.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.5,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16746,
+    16769
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this is a BTC bias.",
+  "context_fill_quotes": {
+    "asset": "So, this is a BTC bias."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, this is a BTC bias."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

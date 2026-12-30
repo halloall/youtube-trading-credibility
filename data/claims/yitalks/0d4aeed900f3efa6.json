@@ -1,0 +1,87 @@
+{
+  "claim_id": "0d4aeed900f3efa6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cfc059868a68e50d",
+  "source_url": "https://chartmini.com/blog/fibonacci-retracement-trading-guide",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Fibonacci Retracement: How to Use It for Trading (And When to Ignore It) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Enter long. Stop below the 61.8% / 50 EMA. This setup combines three different signals at one price: Fibonacci says \"pullback should stall here.\" Moving average says \"dynamic support is here.\" Candlestick says \"buyers are stepping in.\" Fibonacci isn't just for entries — it's also excellent for setting profit targets after a successful pullback trade.",
+  "context": "Stop below the 61.8% / 50 EMA. This setup combines three different signals at one price: Moving average says \"dynamic support is here.\" Candlestick says \"buyers are stepping in.\"",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Stop below the 61.8% / 50 EMA.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "pullback",
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Stop below the 61.8% / 50 EMA. Fibonacci isn't just for entries — it's also excellent for setting profit targets after a successful pullback trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5885,
+    5915
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop below the 61.8% / 50 EMA.",
+  "context_fill_quotes": {
+    "stop": "Stop below the 61.8% / 50 EMA."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop below the 61.8% / 50 EMA."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "text": "Stop below the 61.8% / 50 EMA."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

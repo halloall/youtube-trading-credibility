@@ -1,0 +1,77 @@
+{
+  "claim_id": "e880eec3351018e5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8d4300a0372e53e1",
+  "source_url": "https://chartmini.com/blog/bitcoin-simulator-practice-crypto",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "Bitcoin Simulator Without a Wallet: BTC Practice Checklist | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "the chart can display periods from 5 minutes through 12 months by aggregating source candles future price action is hidden and revealed according to the active chart period simulated long and short actions are directional practice the tool does not reproduce borrowing, futures contracts, funding, leverage, liquidation, order-book depth, exchange fees, slippage, latency, or real fills. Therefore:",
+  "context": "the chart can display periods from 5 minutes through 12 months by aggregating source candles future price action is hidden and revealed according to the active chart period the tool does not reproduce borrowing, futures contracts, funding, leverage, liquidation, order-book depth, exchange fees, slippage, latency, or real fills. Therefore:",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7541,
+    7633
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "the chart can display periods from 5 minutes through 12 months by aggregating source candles",
+  "context_fill_quotes": {
+    "timeframe": "the chart can display periods from 5 minutes through 12 months by aggregating source candles"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "the chart can display periods from 5 minutes through 12 months by aggregating source candles"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

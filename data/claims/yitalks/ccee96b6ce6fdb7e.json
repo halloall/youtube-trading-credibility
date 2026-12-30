@@ -1,0 +1,80 @@
+{
+  "claim_id": "ccee96b6ce6fdb7e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours. You buy and sell them at live market prices, with bid-ask spreads and real-time execution. For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock.",
+  "context": "When you buy one share of SPY, you're buying proportional exposure to all 500 stocks in the S&P 500 index, weighted by market cap. Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours. For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock. The expense ratio (the annual fee the fund charges) is deducted from the fund's returns, not billed to you separately.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock.",
+  "exit_rule": "You buy and sell them at live market prices, with bid-ask spreads and real-time execution.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1486,
+    1617
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock.",
+  "context_fill_quotes": {
+    "entry_condition": "For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For traders, this matters: you can enter a stop loss, set limit orders, and react to intraday price moves just like with any stock."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

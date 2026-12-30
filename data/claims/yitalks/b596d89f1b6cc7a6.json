@@ -1,0 +1,73 @@
+{
+  "claim_id": "b596d89f1b6cc7a6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "745f35da7697fbbb",
+  "source_url": "https://chartmini.com/blog/best-free-paper-trading-apps",
+  "published_at": "2026-12-04T00:00:00Z",
+  "title": "Best Free Paper Trading Apps (2026): 7 Platforms Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Investopedia's free browser simulator works well for classroom portfolios and multi-week swing contests, but active intraday traders quickly hit its 20-minute quote delay, 20-to-30-minute pending queue, and 15-minute Quick Sell timer.",
+  "context": "Interactive Brokers' Paper Trading documentation provides $1,000,000 in simulated equity inside Trader Workstation (TWS), Client Portal, and IBKR Mobile once you hold an approved IBKR account. It is ideal for learning complex global order tickets, while IBKR explicitly notes that paper orders fill against top-of-book quotes and exclude some live order types. Check our Investopedia Simulator day trading rules and delay breakdown before using it for short-term practice. ChartMini fills the gap that live-feed broker apps leave open: fast, hidden-future repetition anytime, with zero registration.",
+  "asset_class": "equity",
+  "assets": [
+    "IBKR"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Investopedia's free browser simulator works well for classroom portfolios and multi-week swing contests, but active intraday traders quickly hit its 20-minute quote delay, 20-to-30-minute pending queue, and 15-minute Quick Sell timer.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4342,
+    4534
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Interactive Brokers' Paper Trading documentation provides $1,000,000 in simulated equity inside Trader Workstation (TWS), Client Portal, and IBKR Mobile once you hold an approved IBKR account.",
+  "context_fill_quotes": {
+    "asset": "Interactive Brokers' Paper Trading documentation provides $1,000,000 in simulated equity inside Trader Workstation (TWS), Client Portal, and IBKR Mobile once you hold an approved IBKR account."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Interactive Brokers' Paper Trading documentation provides $1,000,000 in simulated equity inside Trader Workstation (TWS), Client Portal, and IBKR Mobile once you hold an approved IBKR account."
+    }
+  },
+  "rules_normalised": {
+    "asset": "IBKR",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

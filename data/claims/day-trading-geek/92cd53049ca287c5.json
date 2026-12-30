@@ -1,0 +1,94 @@
+{
+  "claim_id": "92cd53049ca287c5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You should be smiling, but remember to manage your risk, but it's it's a good opportunity. So 30 minutes time frame order block sell from the order block, stop loss protected above the order block. Stop loss will be protected above that high. Not above the other, above that high. In case price wants to use a a weekly key level, then you can target this this zone is too close.",
+  "context": "You should be smiling, but remember to manage your risk, but it's it's a good opportunity. So 30 minutes time frame order block sell from the order block, stop loss protected above the order block. Not above the other, above that high. In case price wants to use a a weekly key level, then you can target this this zone is too close.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Stop loss will be protected above that high.",
+  "target_rule": "In case price wants to use a a weekly key level, then you can target this this zone is too close.",
+  "risk_rule": "You should be smiling, but remember to manage your risk, but it's it's a good opportunity.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    54151,
+    54248
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In case price wants to use a a weekly key level, then you can target this this zone is too close.",
+  "context_fill_quotes": {
+    "target": "In case price wants to use a a weekly key level, then you can target this this zone is too close.",
+    "timeframe": "In case price wants to use a a weekly key level, then you can target this this zone is too close."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "In case price wants to use a a weekly key level, then you can target this this zone is too close."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "In case price wants to use a a weekly key level, then you can target this this zone is too close."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss will be protected above that high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "In case price wants to use a a weekly key level, then you can target this this zone is too close."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

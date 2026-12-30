@@ -1,0 +1,94 @@
+{
+  "claim_id": "94f7e5cfe57db7c3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Detailed post-entry management rules are covered in the Trade Management After Entry Guide. When reviewing historical OHLC candles, a single wide bar will occasionally span both your stop price and your target price. Because a completed candle shows only Open, High, Low, and Close without tick-by-tick sequence, you cannot tell from that bar alone which boundary traded first.",
+  "context": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills. Detailed post-entry management rules are covered in the Trade Management After Entry Guide. Because a completed candle shows only Open, High, Low, and Close without tick-by-tick sequence, you cannot tell from that bar alone which boundary traded first. Establish a fixed ambiguity rule before starting a backtest or replay session:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "When reviewing historical OHLC candles, a single wide bar will occasionally span both your stop price and your target price.",
+  "stop_rule": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills.",
+  "target_rule": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10036,
+    10323
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills.",
+  "context_fill_quotes": {
+    "stop": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills.",
+    "target": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": 0.5,
+      "text": "When scaling out of a position in multiple pieces—such as closing half at 1.0R and holding the remainder for a structural target—specify the exact unit split before entry and confirm that your broker reduces the linked protective stop quantity automatically after the first target fills."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 16,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

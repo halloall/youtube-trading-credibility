@@ -1,0 +1,97 @@
+{
+  "claim_id": "76f894283f74ed54",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5657491b8ab18ade",
+  "source_url": "https://chartmini.com/blog/learn-forex-trading-30-day-study-plan",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "Learn forex trading in 30 days: a structured self-study plan | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Support and resistance are the most fundamental concepts in technical analysis. Support is a price level where buying has historically emerged and stopped a decline. Resistance is a level where selling has historically emerged and stopped a rally. Learn to identify them on a chart: prior swing highs and lows, psychological round numbers, prior areas of consolidation.",
+  "context": "Support and resistance are the most fundamental concepts in technical analysis. Support is a price level where buying has historically emerged and stopped a decline. Learn to identify them on a chart: prior swing highs and lows, psychological round numbers, prior areas of consolidation. Practice drawing these levels on historical EUR/USD daily charts.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Support is a price level where buying has historically emerged and stopped a decline.",
+  "exit_rule": "Resistance is a level where selling has historically emerged and stopped a rally.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4127,
+    4483
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Support is a price level where buying has historically emerged and stopped a decline.",
+  "context_fill_quotes": {
+    "entry_condition": "Support is a price level where buying has historically emerged and stopped a decline.",
+    "asset": "Practice drawing these levels on historical EUR/USD daily charts.",
+    "timeframe": "Practice drawing these levels on historical EUR/USD daily charts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Support is a price level where buying has historically emerged and stopped a decline."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Practice drawing these levels on historical EUR/USD daily charts."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Practice drawing these levels on historical EUR/USD daily charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Support is a price level where buying has historically emerged and stopped a decline."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

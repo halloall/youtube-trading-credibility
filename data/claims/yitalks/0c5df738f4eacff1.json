@@ -1,0 +1,85 @@
+{
+  "claim_id": "0c5df738f4eacff1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1e4f32c70be4cc5b",
+  "source_url": "https://chartmini.com/blog/moving-averages-explained-tradingview-built-in-indicator-tutorial",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Moving Averages Explained (2026): SMA vs EMA & TradingView | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This single script plots all four lines while leaving your second free indicator slot open for Volume, RSI, or ATR. Crossovers are the most widely taught moving average signal, yet trading every cross mechanically loses money whenever a market enters horizontal consolidation.",
+  "context": "Instead, open the Pine Editor tab at the bottom of TradingView, paste this 10-line Pine Script v5 code, and click Add to chart: This single script plots all four lines while leaving your second free indicator slot open for Volume, RSI, or ATR. On a Daily chart, the 50 SMA crossing above the 200 SMA forms a Golden Cross (long-term bullish regime shift), while the 50 SMA crossing below the 200 SMA forms a Death Cross (long-term bearish regime shift). Because both averages summarize 50 to 200 days of history, the cross confirms that a trend change has already occurred rather than predicting a bottom at the exact low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Crossovers are the most widely taught moving average signal, yet trading every cross mechanically loses money whenever a market enters horizontal consolidation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "atr",
+    "moving_average",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4038,
+    4246
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On a Daily chart, the 50 SMA crossing above the 200 SMA forms a Golden Cross (long-term bullish regime shift), while the 50 SMA crossing below the 200 SMA forms a Death Cross (long-term bearish regime shift).",
+  "context_fill_quotes": {
+    "timeframe": "On a Daily chart, the 50 SMA crossing above the 200 SMA forms a Golden Cross (long-term bullish regime shift), while the 50 SMA crossing below the 200 SMA forms a Death Cross (long-term bearish regime shift)."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On a Daily chart, the 50 SMA crossing above the 200 SMA forms a Golden Cross (long-term bullish regime shift), while the 50 SMA crossing below the 200 SMA forms a Death Cross (long-term bearish regime shift)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Crossovers are the most widely taught moving average signal, yet trading every cross mechanically loses money whenever a market enters horizontal consolidation."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

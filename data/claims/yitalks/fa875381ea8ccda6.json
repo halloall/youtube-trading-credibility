@@ -1,0 +1,73 @@
+{
+  "claim_id": "fa875381ea8ccda6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8fbae2b8b7fe9fe4",
+  "source_url": "https://chartmini.com/blog/what-is-forex-trading-how-does-it-work",
+  "published_at": "2026-10-19T00:00:00Z",
+  "title": "How Forex Trading Works: Quotes, Pips and Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "You sell EUR/USD at the bid, 1.1000. You buy EUR/USD at the ask, 1.1002. The difference is 0.0002, or 2 pips, when one pip is 0.0001. Schwab's explanation of forex pricing describes this buy-at-ask, sell-at-bid convention. JPY pairs commonly use a different pip increment check the instrument specification rather than moving the decimal point by habit. Size matters as much as the price move.",
+  "context": "You buy EUR/USD at the ask, 1.1002. The difference is 0.0002, or 2 pips, when one pip is 0.0001. JPY pairs commonly use a different pip increment check the instrument specification rather than moving the decimal point by habit.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Schwab's explanation of forex pricing describes this buy-at-ask, sell-at-bid convention.",
+  "exit_rule": "Schwab's explanation of forex pricing describes this buy-at-ask, sell-at-bid convention.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1100,
+    1135
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You buy EUR/USD at the ask, 1.1002.",
+  "context_fill_quotes": {
+    "asset": "You buy EUR/USD at the ask, 1.1002."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "You buy EUR/USD at the ask, 1.1002."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

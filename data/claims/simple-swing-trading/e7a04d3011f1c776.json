@@ -1,0 +1,93 @@
+{
+  "claim_id": "e7a04d3011f1c776",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "And I now use a 90-day stop loss system. So now onto a long-term back test. Will buying when people are fearful make us more money? So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at. So between 2011 and 2026 we would have ended up with this equity curve.",
+  "context": "And I now use a 90-day stop loss system. So now onto a long-term back test. So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at. So between 2011 and 2026 we would have ended up with this equity curve.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Will buying when people are fearful make us more money?",
+  "exit_rule": null,
+  "stop_rule": "And I now use a 90-day stop loss system.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5899,
+    6127
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I now use a 90-day stop loss system.",
+  "context_fill_quotes": {
+    "stop": "And I now use a 90-day stop loss system.",
+    "asset": "So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at.",
+    "timeframe": "So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And I now use a 90-day stop loss system."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So let's just buy 50-day lows in US listed stocks without worrying what level the S&P 500 is at."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And I now use a 90-day stop loss system."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "0a2d39fba06e94cd",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "uBji769Wvj0",
+  "source_url": "https://www.youtube.com/watch?v=uBji769Wvj0",
+  "published_at": "2026-12-15T04:48:04Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月14日 星期一",
+  "language": "en",
+  "quoted_text": "Ah, as for the stop loss, I’ll just leave it here. Not moving it. And for the take profit, I’m still aiming for the price to hit this level. It has now reached the 15-minute bullish FVG, here is the 15-minute bullish FVG. The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
+  "context": "Ah, as for the stop loss, I’ll just leave it here. Not moving it. It has now reached the 15-minute bullish FVG, here is the 15-minute bullish FVG. The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
+  "exit_rule": "And for the take profit, I’m still aiming for the price to hit this level.",
+  "stop_rule": null,
+  "target_rule": "And for the take profit, I’m still aiming for the price to hit this level.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14843,
+    14948
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
+  "context_fill_quotes": {
+    "entry_condition": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

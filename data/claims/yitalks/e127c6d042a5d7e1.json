@@ -1,0 +1,94 @@
+{
+  "claim_id": "e127c6d042a5d7e1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The strategy has a defined risk profile—you can never lose more than the value of the shares themselves. A naked call is when you sell a call option on a stock you do NOT own. You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price.",
+  "context": "The premium you collect reduces your cost basis, providing a cushion against small declines. The strategy has a defined risk profile—you can never lose more than the value of the shares themselves. You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price. You sell a naked Call on Tesla (TSLA) at a $300 strike, expiring in 30 days, for a $8.00 premium ($800 total).",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price.",
+  "exit_rule": "A naked call is when you sell a call option on a stock you do NOT own.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The strategy has a defined risk profile—you can never lose more than the value of the shares themselves.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3466,
+    3723
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price.",
+  "context_fill_quotes": {
+    "entry_condition": "You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price.",
+    "asset": "You sell a naked Call on Tesla (TSLA) at a $300 strike, expiring in 30 days, for a $8.00 premium ($800 total).",
+    "timeframe": "You sell a naked Call on Tesla (TSLA) at a $300 strike, expiring in 30 days, for a $8.00 premium ($800 total)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "You sell a naked Call on Tesla (TSLA) at a $300 strike, expiring in 30 days, for a $8.00 premium ($800 total)."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "You sell a naked Call on Tesla (TSLA) at a $300 strike, expiring in 30 days, for a $8.00 premium ($800 total)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You are \"naked\" because if the stock rockets up, you must buy shares at the inflated market price to deliver them at the much lower strike price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "7d0d7180d3472806",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3a2bf44507924c00",
+  "source_url": "https://chartmini.com/blog/bar-replay-explained-candle-by-candle-chart-reading-practice-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Bar Replay & Candle Replay (2026): Tick vs. Bar Playback | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In continuous tick-by-tick playback (or sub-second quote streaming), the engine replays every historical trade print sequentially so you watch the current candle form from left to right tick by tick. When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid",
+  "context": "In discrete candle-by-candle bar replay, clicking \"Next Bar\" snaps the next completed candlestick onto the chart with its Open, High, Low, and Close already formed. In continuous tick-by-tick playback (or sub-second quote streaming), the engine replays every historical trade print sequentially so you watch the current candle form from left to right tick by tick. intrabar ambiguity by stepping forward on a 5-minute chart rather than a daily chart, or by counting any bar that touches both your stop and target as a conservative stop-out during manual auditing.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid",
+  "exit_rule": "When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid",
+  "stop_rule": "When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid",
+  "target_rule": "When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2788,
+    2909
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "intrabar ambiguity by stepping forward on a 5-minute chart rather than a daily chart, or by counting any bar that touches",
+  "context_fill_quotes": {
+    "timeframe": "intrabar ambiguity by stepping forward on a 5-minute chart rather than a daily chart, or by counting any bar that touches"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "intrabar ambiguity by stepping forward on a 5-minute chart rather than a daily chart, or by counting any bar that touches"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "When a candle-by-candle simulator evaluates a bracket order (an entry with both a stop-loss and take-profit), you can avoid"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "f4ed388ca1caf680",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5490dc95135ed716",
+  "source_url": "https://chartmini.com/blog/wedge-pattern-trading-guide",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Calculated base height: $$486.50 - $474.00 = $12.50$ Price compresses over 24 candles, touching the lower line at $476.00 and $477.50 Breakout trigger: Candle closes above upper resistance line at $482.00 Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$) Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)",
+  "context": "Calculated base height: $$486.50 - $474.00 = $12.50$ Price compresses over 24 candles, touching the lower line at $476.00 and $477.50 Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$) Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)",
+  "target_rule": "Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)",
+  "risk_rule": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2695,
+    2891
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)",
+  "context_fill_quotes": {
+    "stop": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)",
+    "target": "Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)"
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Structural stop loss: Placed below the most recent swing low at $477.50 (Risk = $$482.00 - $477.50 = $4.50$)"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Projected target: $$482.00 + $12.50 = $494.50$ (Reward = $$494.50 - $482.00 = $12.50$)"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

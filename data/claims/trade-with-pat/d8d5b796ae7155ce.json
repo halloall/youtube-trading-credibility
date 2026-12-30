@@ -1,0 +1,89 @@
+{
+  "claim_id": "d8d5b796ae7155ce",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "UNdw6BRrGZw",
+  "source_url": "https://www.youtube.com/watch?v=UNdw6BRrGZw",
+  "published_at": "2026-12-23T16:21:24Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)",
+  "language": "en",
+  "quoted_text": "You could check it out on uh you could check it out. Just type Fibonacci in the search and you should get my video. It's a short video explaining why I like to get price into my golden zone here at 78. You know, maybe we reject off of that flip. We come to here and then I get my push up.",
+  "context": "You could check it out on uh you could check it out. Just type Fibonacci in the search and you should get my video. You know, maybe we reject off of that flip. We come to here and then I get my push up.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Just type Fibonacci in the search and you should get my video.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    39899,
+    39961
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Just type Fibonacci in the search and you should get my video.",
+  "context_fill_quotes": {
+    "entry_condition": "Just type Fibonacci in the search and you should get my video."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Just type Fibonacci in the search and you should get my video."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Just type Fibonacci in the search and you should get my video."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

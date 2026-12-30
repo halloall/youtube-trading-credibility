@@ -1,0 +1,80 @@
+{
+  "claim_id": "280ba42e401bfd12",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "4d5f76d6d0c40e04",
+  "source_url": "https://chartmini.com/blog/trading-resolutions-for-2026-goals-that-actually-work-2026",
+  "published_at": "2026-08-19T00:00:00Z",
+  "title": "Trading Resolutions 2026: 12 Practical Commitments | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I will record no-trade sessions when my setup never appeared, instead of treating them as failed days. If chasing missed moves is the recurring problem, use the FOMO Trading Guide. Changing a strategy after every short losing sequence makes it difficult to distinguish a weak rule from normal variation. That does not mean you must keep trading a dangerous or clearly broken method.",
+  "context": "I will record no-trade sessions when my setup never appeared, instead of treating them as failed days. If chasing missed moves is the recurring problem, use the FOMO Trading Guide. That does not mean you must keep trading a dangerous or clearly broken method. It means you should define when and why a rule is reviewed instead of editing it impulsively.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If chasing missed moves is the recurring problem, use the FOMO Trading Guide.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5699,
+    5776
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If chasing missed moves is the recurring problem, use the FOMO Trading Guide.",
+  "context_fill_quotes": {
+    "entry_condition": "If chasing missed moves is the recurring problem, use the FOMO Trading Guide."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If chasing missed moves is the recurring problem, use the FOMO Trading Guide."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That does not mean you must keep trading a dangerous or clearly broken method."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

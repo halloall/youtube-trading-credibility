@@ -1,0 +1,70 @@
+{
+  "claim_id": "794e5aa44fc2e45e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "When momentum stalls and a stock loses its daily nine or 21 EMA, it drops to the mediocre list. And when it breaks the 50 EMA or the weekly nine EMA and prints lower highs, it falls to the lagging list, which is where his short candidates live.",
+  "context": "This is the watch list he uses to identify potential trading setups on the long side. When momentum stalls and a stock loses its daily nine or 21 EMA, it drops to the mediocre list. He also has a tier two list for mid and small caps under $5 billion, split by whether volume is above or below $200 million, and a pillar list of mega caps like Nvidia, Microsoft, and Google. Around those lists, he keeps a few specialized lists, a longs and shorts list for open positions, and a tracking list of sector ETFs, QQQ, SPY, IWM, SOXX, and IGV.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And when it breaks the 50 EMA or the weekly nine EMA and prints lower highs, it falls to the lagging list, which is where his short candidates live.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And when it breaks the 50 EMA or the weekly nine EMA and prints lower highs, it falls to the lagging list, which is where his short candidates live."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

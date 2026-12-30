@@ -1,0 +1,80 @@
+{
+  "claim_id": "416c94ddf7f1cd86",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f7c8359c03b0e030",
+  "source_url": "https://chartmini.com/blog/currency-trading-for-dummies-forex-explained",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Currency Trading for Beginners: Pairs, Pips, Lots, and Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle. This helps you build the habit of thinking before entering and exiting according to a plan.",
+  "context": "With ChartMini, you can replay historical candles and test whether you understand trend continuation, range breaks, false breakouts, and volatility shifts before the next candle appears. Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle. ChartMini can help traders practice reading historical forex-style price movement with chart replay, but it does not simulate live broker execution, spreads, slippage, leverage, margin calls, swap fees, or real order routing. ChartMini is useful for chart-reading practice, not for simulating a live trading environment.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle.",
+  "exit_rule": "This helps you build the habit of thinking before entering and exiting according to a plan.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5331,
+    5495
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Use ChartMini to replay historical candles, pause before major moves, and decide whether you would wait, enter, avoid, or manage risk before seeing the next candle."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "With ChartMini, you can replay historical candles and test whether you understand trend continuation, range breaks, false breakouts, and volatility shifts before the next candle appears."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

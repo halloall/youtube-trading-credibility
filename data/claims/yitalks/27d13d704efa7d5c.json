@@ -1,0 +1,82 @@
+{
+  "claim_id": "27d13d704efa7d5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2605fb5668d53497",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy",
+  "published_at": "2026-10-15T00:00:00Z",
+  "title": "VWAP Trading Strategy: Formula and Session Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "the oldest bar leaves the window remains 20 bars. When session VWAP receives the 21st bar: the new bar enters the first 20 bars usually remain in the calculation the total grows until the session resets. Use the VWMA tutorial for the rolling indicator's exact responsibilities.",
+  "context": "the window remains 20 bars. When session VWAP receives the 21st bar: the first 20 bars usually remain in the calculation the total grows until the session resets.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "the first 20 bars usually remain in the calculation",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16239,
+    16290
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the first 20 bars usually remain in the calculation",
+  "context_fill_quotes": {
+    "entry_condition": "the first 20 bars usually remain in the calculation"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the first 20 bars usually remain in the calculation"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When session VWAP receives the 21st bar:"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

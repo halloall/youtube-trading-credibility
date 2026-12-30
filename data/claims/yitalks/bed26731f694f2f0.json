@@ -1,0 +1,90 @@
+{
+  "claim_id": "bed26731f694f2f0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d933664a946fde43",
+  "source_url": "https://chartmini.com/blog/best-forex-pairs-to-trade-2026-major-minor-exotic-currency-guide-2026",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Best Forex Pairs to Trade 2026: Major, Minor & Exotic Currency Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "GBP/JPY breaks above a major resistance at 185.00. You enter long at 185.50. Stop at 183.00 (250 pips). Target at 192.00 (650 pips). GBP/JPY trends higher for six weeks and hits 193.00. You exit for a 750-pip profit. Swap cost: Varies widely (can be positive or negative depending on interest rate differential)",
+  "context": "You enter long at 185.50. Stop at 183.00 (250 pips). GBP/JPY trends higher for six weeks and hits 193.00. You exit for a 750-pip profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target at 192.00 (650 pips).",
+  "stop_rule": "Stop at 183.00 (250 pips).",
+  "target_rule": "Target at 192.00 (650 pips).",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11738,
+    11764
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop at 183.00 (250 pips).",
+  "context_fill_quotes": {
+    "stop": "Stop at 183.00 (250 pips)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop at 183.00 (250 pips)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop at 183.00 (250 pips)."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target at 192.00 (650 pips)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

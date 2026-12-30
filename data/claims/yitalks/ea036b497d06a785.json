@@ -1,0 +1,71 @@
+{
+  "claim_id": "ea036b497d06a785",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "However, the platform is built for multi-week portfolio contests rather than rapid scalping: quotes run on a 20-minute exchange delay, pending orders typically take 20 to 30 minutes to process, and public games often apply a 15-minute Quick Sell restriction unless you create a private custom game.",
+  "context": "Audit rule adherence, not luck: log whether you followed your setup checklist, kept risk capped, and avoided revenge trades after a loss. Yes, you can open and close US stock positions on the same trading day inside the Investopedia Stock Simulator. During regular US market hours, pending orders normally take 20 to 30 minutes to move from the Open Trades queue into your portfolio because pricing relies on a 20-minute delayed feed. Market-open orders entered overnight usually settle 30 to 60 minutes after the 9:30 AM ET bell at the official open price, and weekend orders wait until the next regular session.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "However, the platform is built for multi-week portfolio contests rather than rapid scalping: quotes run on a 20-minute exchange delay, pending orders typically take 20 to 30 minutes to process, and public games often apply a 15-minute Quick Sell restriction unless you create a private custom game.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8360,
+    8471
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Yes, you can open and close US stock positions on the same trading day inside the Investopedia Stock Simulator.",
+  "context_fill_quotes": {
+    "timeframe": "Yes, you can open and close US stock positions on the same trading day inside the Investopedia Stock Simulator."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Yes, you can open and close US stock positions on the same trading day inside the Investopedia Stock Simulator."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

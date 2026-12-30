@@ -1,0 +1,91 @@
+{
+  "claim_id": "6328ac3b7568d847",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "75842171c818ce26",
+  "source_url": "https://chartmini.com/blog/straightforward-forex-trading-strategies",
+  "published_at": "2026-02-27T00:00:00Z",
+  "title": "3 Simple Forex Trading Strategies (And How to Test Them Safely in 2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Execution: If you see buyer hesitation or a bullish wick form on that retest, enter long. Put your stop loss just below the new support zone. When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move.",
+  "context": "The Clean Retest: Wait for the price to come back down to touch the former resistance line, which should now act as new support. Execution: If you see buyer hesitation or a bullish wick form on that retest, enter long. When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move. The retest confirms that the big players are defending the newly established level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move.",
+  "exit_rule": null,
+  "stop_rule": "Put your stop loss just below the new support zone.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3213,
+    3357
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move.",
+  "context_fill_quotes": {
+    "entry_condition": "When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When a major resistance level breaks, all the traders who were \"short\" are forced to buy back their positions, fueling an explosive upward move."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Put your stop loss just below the new support zone."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

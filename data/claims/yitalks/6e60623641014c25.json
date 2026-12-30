@@ -1,0 +1,86 @@
+{
+  "claim_id": "6e60623641014c25",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25d3bf0443139029",
+  "source_url": "https://chartmini.com/blog/backtest-vs-real-trading-why-strategies-fail",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Backtest vs Real Trading: Why Strategies Fail & How to Fix It | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account. The backtest assumed clean fills at target ($50 per point, 2.0-point target = +$100.00) and stop ($50 per point, 1.0-point stop = -$50.00), with a 55% win rate and zero friction:",
+  "context": "Hesitating on valid entry signals following a string of consecutive losses. Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account. In this realistic scenario, unmodeled transaction friction and execution reality erased nearly three-quarters of the theoretical edge. If win rate slipped even slightly from 55% to 51%, the live account ended deep in the red despite a glowing backtest report.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The backtest assumed clean fills at target ($50 per point, 2.0-point target = +$100.00) and stop ($50 per point, 1.0-point stop = -$50.00), with a 55% win rate and zero friction:",
+  "stop_rule": null,
+  "target_rule": "The backtest assumed clean fills at target ($50 per point, 2.0-point target = +$100.00) and stop ($50 per point, 1.0-point stop = -$50.00), with a 55% win rate and zero friction:",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account. The backtest assumed clean fills at target ($50 per point, 2.0-point target = +$100.00) and stop ($50 per point, 1.0-point stop = -$50.00), with a 55% win rate and zero friction:",
+  "claimed_numbers": {
+    "win_rate_pct": 55.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 100,
+    "period": null,
+    "raw": [
+      "55%",
+      "100 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3201,
+    3326
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account.",
+  "context_fill_quotes": {
+    "asset": "Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Consider an intraday momentum strategy tested over 100 trades on E-mini S&P 500 futures (ES) with a nominal $100,000 account."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 55.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "The backtest assumed clean fills at target ($50 per point, 2.0-point target = +$100.00) and stop ($50 per point, 1.0-point stop = -$50.00), with a 55% win rate and zero friction:"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

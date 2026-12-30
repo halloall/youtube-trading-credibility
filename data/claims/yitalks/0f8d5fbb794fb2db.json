@@ -1,0 +1,96 @@
+{
+  "claim_id": "0f8d5fbb794fb2db",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "24e9fbb32fb05a4d",
+  "source_url": "https://chartmini.com/blog/common-trading-mistakes-beginners",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "10 Trading Mistakes That Cost Beginners Thousands (And How to Fix Them) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart. Don't fight the trend. Your stop loss is at $48.00. Price drops to $48.10. Instead of letting the stop trigger if it needs to, you move it to $47.50 \"just to give it more room.\" Price hits $47.50.",
+  "context": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart. Don't fight the trend. Price drops to $48.10. Instead of letting the stop trigger if it needs to, you move it to $47.50 \"just to give it more room.\" Price hits $47.50.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart.",
+  "exit_rule": null,
+  "stop_rule": "Your stop loss is at $48.00.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7098,
+    7270
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart.",
+  "context_fill_quotes": {
+    "entry_condition": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart.",
+    "timeframe": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Instead of letting the stop trigger if it needs to, you move it to $47.50 \"just to give it more room.\" Price hits $47.50."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Your stop loss is at $48.00."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

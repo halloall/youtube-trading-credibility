@@ -1,0 +1,87 @@
+{
+  "claim_id": "97b111e2af6f7a61",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "43269e6a8d761d6e",
+  "source_url": "https://chartmini.com/blog/trailing-stop-order-explained",
+  "published_at": "2026-07-23T00:00:00Z",
+  "title": "Trailing Stop Order Explained: How It Works, Examples, and Risks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Unlike a fixed stop or stop-limit trigger, a trailing trigger adjusts automatically according to the broker's rules. It can reduce the need for manual updates, but it does not guarantee loss control, execution, or a profitable exit. Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share.",
+  "context": "As the market price rises, the stop price rises by the trail amount, but if the stock price falls, the stop-loss price doesn't change. Unlike a fixed stop or stop-limit trigger, a trailing trigger adjusts automatically according to the broker's rules. Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share. You set a trailing stop distance of $5.00.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It can reduce the need for manual updates, but it does not guarantee loss control, execution, or a profitable exit.",
+  "stop_rule": "You set a trailing stop distance of $5.00.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1783,
+    1921
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You set a trailing stop distance of $5.00.",
+  "context_fill_quotes": {
+    "stop": "You set a trailing stop distance of $5.00.",
+    "asset": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "You set a trailing stop distance of $5.00."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Let's look at a practical scenario of a long position in XYZ Company, bought at $100 per share."
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "You set a trailing stop distance of $5.00."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

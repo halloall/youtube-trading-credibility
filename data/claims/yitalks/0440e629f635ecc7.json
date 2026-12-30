@@ -1,0 +1,80 @@
+{
+  "claim_id": "0440e629f635ecc7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ec9f3549e6b28967",
+  "source_url": "https://chartmini.com/blog/why-double-bottom-is-essential-for-every-trader-in-2026",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Double Bottom Pattern: Neckline and Confirmation | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "undercut = max(0, L1 - L2) recovery close distance = close after L2 - L1 Do not require an undercut merely because it creates a compelling narrative. Two adjacent candles with similar lows may be a short consolidation, tweezer bottom, or ordinary noise rather than the pattern version you intended to study. bars from L1 to L2 calendar time from L1 to L2 bars from L1 to N",
+  "context": "recovery close distance = close after L2 - L1 Do not require an undercut merely because it creates a compelling narrative. bars from L1 to L2 calendar time from L1 to L2",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Do not require an undercut merely because it creates a compelling narrative.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7541,
+    7617
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Do not require an undercut merely because it creates a compelling narrative.",
+  "context_fill_quotes": {
+    "entry_condition": "Do not require an undercut merely because it creates a compelling narrative."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Do not require an undercut merely because it creates a compelling narrative."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "recovery close distance = close after L2 - L1"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

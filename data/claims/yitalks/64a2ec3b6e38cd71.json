@@ -1,0 +1,82 @@
+{
+  "claim_id": "64a2ec3b6e38cd71",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fc7cbcceb99632a",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategy-golden-cross-and-death-cross-explained-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Golden Cross vs Death Cross Strategy in 2026: How to Avoid False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This exercise teaches a critical lesson: the crossover itself is not the strategy. The strategy is how you filter, enter, size, and exit around the crossover. Buying the crossover the moment it appears without confirmation. Ignoring market regime (sideways vs trending). Using fast crossovers on low timeframes without realizing whipsaw risk.",
+  "context": "This exercise teaches a critical lesson: the crossover itself is not the strategy. The strategy is how you filter, enter, size, and exit around the crossover. Ignoring market regime (sideways vs trending). Using fast crossovers on low timeframes without realizing whipsaw risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "The strategy is how you filter, enter, size, and exit around the crossover.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Using fast crossovers on low timeframes without realizing whipsaw risk.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8839,
+    8914
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The strategy is how you filter, enter, size, and exit around the crossover.",
+  "context_fill_quotes": {
+    "entry_condition": "The strategy is how you filter, enter, size, and exit around the crossover."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The strategy is how you filter, enter, size, and exit around the crossover."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Using fast crossovers on low timeframes without realizing whipsaw risk."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

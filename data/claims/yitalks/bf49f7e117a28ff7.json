@@ -1,0 +1,94 @@
+{
+  "claim_id": "bf49f7e117a28ff7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Before opening a live session, lock in five numerical circuit breakers: Structural invalidation stop: Place every stop loss at the price level that breaks the setup structure (such as below the pullback swing low), never at an arbitrary round dollar figure. Position size from stop distance: Calculate share, lot, or contract quantity from your dollar risk budget divided by the exact stop distance.",
+  "context": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move. Before opening a live session, lock in five numerical circuit breakers: Position size from stop distance: Calculate share, lot, or contract quantity from your dollar risk budget divided by the exact stop distance. Review the formulas in our risk management and position sizing guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Structural invalidation stop: Place every stop loss at the price level that breaks the setup structure (such as below the pullback swing low), never at an arbitrary round dollar figure.",
+  "target_rule": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move.",
+  "risk_rule": "Position size from stop distance: Calculate share, lot, or contract quantity from your dollar risk budget divided by the exact stop distance.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7375,
+    7595
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move.",
+  "context_fill_quotes": {
+    "target": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Structural invalidation stop: Place every stop loss at the price level that breaks the setup structure (such as below the pullback swing low), never at an arbitrary round dollar figure."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 66.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

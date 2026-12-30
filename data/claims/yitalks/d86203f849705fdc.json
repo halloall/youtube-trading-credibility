@@ -1,0 +1,94 @@
+{
+  "claim_id": "d86203f849705fdc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d9affd911c313fe8",
+  "source_url": "https://chartmini.com/blog/supply-and-demand-zones-trading",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Supply and demand zones: why they work better than traditional support and resistance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I'll tighten my stop or exit. Same logic, flipped. I look for a fresh supply zone on the daily chart with price rallying toward it. Once price enters the zone on the 1-hour chart, I wait for a bearish rejection candle (shooting star, bearish engulfing). Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer. Target is the nearest demand zone below.",
+  "context": "Same logic, flipped. I look for a fresh supply zone on the daily chart with price rallying toward it. Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer. Target is the nearest demand zone below.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Once price enters the zone on the 1-hour chart, I wait for a bearish rejection candle (shooting star, bearish engulfing).",
+  "exit_rule": null,
+  "stop_rule": "Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6817,
+    7118
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer.",
+  "context_fill_quotes": {
+    "stop": "Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer.",
+    "timeframe": "I look for a fresh supply zone on the daily chart with price rallying toward it."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I look for a fresh supply zone on the daily chart with price rallying toward it."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once price enters the zone on the 1-hour chart, I wait for a bearish rejection candle (shooting star, bearish engulfing)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entry goes below the low of that candle, with a stop above the top of the supply zone plus buffer."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

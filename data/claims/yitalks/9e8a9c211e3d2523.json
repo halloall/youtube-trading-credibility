@@ -1,0 +1,89 @@
+{
+  "claim_id": "9e8a9c211e3d2523",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f0b56f9473e1cd62",
+  "source_url": "https://chartmini.com/blog/2026-investment-outlook-key-trends-and-strategies-for-the-year-ahead-2026",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "2026 Investment Outlook: Rates, Inflation & AI | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That is useful as a scenario lens, not as a guarantee that a particular sector will outperform. Rather than trying to predict every headline, track a small set of variables that can change the market regime. The purpose of this dashboard is not to generate a daily buy/sell signal. It is to identify whether the assumptions behind your portfolio are becoming stronger or weaker.",
+  "context": "That is useful as a scenario lens, not as a guarantee that a particular sector will outperform. Rather than trying to predict every headline, track a small set of variables that can change the market regime. It is to identify whether the assumptions behind your portfolio are becoming stronger or weaker. A point forecast says something like \"the S&P 500 will finish the year at X\" or \"the Fed will cut Y times.\" A scenario framework asks what the portfolio would look like under several internally consistent paths.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Rather than trying to predict every headline, track a small set of variables that can change the market regime.",
+  "exit_rule": "The purpose of this dashboard is not to generate a daily buy/sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3881,
+    3992
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Rather than trying to predict every headline, track a small set of variables that can change the market regime.",
+  "context_fill_quotes": {
+    "entry_condition": "Rather than trying to predict every headline, track a small set of variables that can change the market regime."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Rather than trying to predict every headline, track a small set of variables that can change the market regime."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A point forecast says something like \"the S&P 500 will finish the year at X\" or \"the Fed will cut Y times.\" A scenario framework asks what the portfolio would look like under several internally consistent paths."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

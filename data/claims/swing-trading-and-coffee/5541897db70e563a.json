@@ -1,0 +1,121 @@
+{
+  "claim_id": "5541897db70e563a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "That’s 635 companies. Another 110 had no usable prices, and those are often the ones that failed or were bought. An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before.",
+  "context": "We used daily prices for the companies that were in the S&P 500 at the time, from January 2001 to October 2020, including the ones that later dropped out. That’s 635 companies. An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before. For pullbacks to the 200-day, the 200-day itself had to be rising, with the 50 above it.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "That’s 635 companies.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7854,
+    8261
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That’s 635 companies.",
+  "context_fill_quotes": {
+    "entry_condition": "That’s 635 companies.",
+    "asset": "We used daily prices for the companies that were in the S&P 500 at the time, from January 2001 to October 2020, including the ones that later dropped out.",
+    "timeframe": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That’s 635 companies."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "We used daily prices for the companies that were in the S&P 500 at the time, from January 2001 to October 2020, including the ones that later dropped out."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 21.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For pullbacks to the 200-day, the 200-day itself had to be rising, with the 50 above it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

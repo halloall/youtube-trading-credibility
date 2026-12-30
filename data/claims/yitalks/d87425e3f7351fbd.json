@@ -1,0 +1,68 @@
+{
+  "claim_id": "d87425e3f7351fbd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fd83eb40a62be5d5",
+  "source_url": "https://chartmini.com/blog/cryptoquant-on-chain-analysis-a-complete-guide-for-crypto-traders-2026",
+  "published_at": "2026-08-11T00:00:00Z",
+  "title": "CryptoQuant Guide: On-Chain Metrics, Signals & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Conceptually: a higher MVRV means market value is further above aggregate realized value a lower MVRV means the gap is smaller, or market value can fall below realized value. What MVRV does not give you is a permanent boundary where every market top or bottom must occur. A better approach is to record:",
+  "context": "Conceptually: a higher MVRV means market value is further above aggregate realized value What MVRV does not give you is a permanent boundary where every market top or bottom must occur. A better approach is to record:",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

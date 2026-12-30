@@ -1,0 +1,85 @@
+{
+  "claim_id": "d06ca03d1ef5d1a6",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "M8cghpFSdiI",
+  "source_url": "https://www.youtube.com/shorts/M8cghpFSdiI",
+  "published_at": "2026-12-08T14:09:21Z",
+  "title": "开盘首单拿下110多点｜First FVG 做多实盘",
+  "language": "en",
+  "quoted_text": "No problem. The first target is reached, the first target is at the candle's body here. Just right, just reached the first target perfectly. I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles. If it gets stopped out, of course, the safer position is still to keep it here",
+  "context": "No problem. The first target is reached, the first target is at the candle's body here. I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles. If it gets stopped out, of course, the safer position is still to keep it here",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Just right, just reached the first target perfectly.",
+  "stop_rule": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles.",
+  "target_rule": "Just right, just reached the first target perfectly.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    969,
+    1100
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles.",
+  "context_fill_quotes": {
+    "stop": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles.",
+    "timeframe": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I'm moving my stop loss up because the hourly FVG above looks quite strong, so I'll just pull it to the low of these three candles."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

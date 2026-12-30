@@ -1,0 +1,79 @@
+{
+  "claim_id": "9dc701134b146ae7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "I'm using a 15 minutes time frame order block right here. Close your BTC to the then set this new limit. Then wait for this All right guys, set sell limits, manage risk wisely and let's see how it goes. So finally we got a setup on BTC. So what I'm going to do next is to check out the other BTC chart.",
+  "context": "I'm using a 15 minutes time frame order block right here. Close your BTC to the then set this new limit. So finally we got a setup on BTC. So what I'm going to do next is to check out the other BTC chart.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then wait for this All right guys, set sell limits, manage risk wisely and let's see how it goes.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Then wait for this All right guys, set sell limits, manage risk wisely and let's see how it goes.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23334,
+    23570
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So finally we got a setup on BTC.",
+  "context_fill_quotes": {
+    "asset": "So finally we got a setup on BTC.",
+    "timeframe": "I'm using a 15 minutes time frame order block right here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So finally we got a setup on BTC."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I'm using a 15 minutes time frame order block right here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

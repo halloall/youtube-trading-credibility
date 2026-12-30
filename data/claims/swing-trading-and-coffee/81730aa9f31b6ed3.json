@@ -1,0 +1,84 @@
+{
+  "claim_id": "81730aa9f31b6ed3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "a85355570f12b565",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading",
+  "published_at": "2026-12-13T00:00:00Z",
+  "title": "Swing trading: what it is, how it works and how to start",
+  "language": "en",
+  "quoted_text": "Usually a few days to a few weeks. Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more. The daily chart for decisions, the weekly chart for the bigger trend, and an hourly or 4-hour chart if you want a tighter entry. Technically yes, with fractional shares in a cash account. At 1% risk, though, that's $1 a trade, so treat it as practice.",
+  "context": "Usually a few days to a few weeks. Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more. Technically yes, with fractional shares in a cash account. At 1% risk, though, that's $1 a trade, so treat it as practice.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The daily chart for decisions, the weekly chart for the bigger trend, and an hourly or 4-hour chart if you want a tighter entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more.",
+  "risk_rule": "At 1% risk, though, that's $1 a trade, so treat it as practice.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more. At 1% risk, though, that's $1 a trade, so treat it as practice.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13032,
+    13144
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more.",
+  "context_fill_quotes": {
+    "target": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Some close in a day or two when a target hits fast, and a strong trend can stretch a trade into a month or more."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "9967f297b1f75da8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "714328e0ae1cede5",
+  "source_url": "https://chartmini.com/blog/swing-trading-strategies-guide",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Strategies: 4 Testable Setups for 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The critical word is completed. If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed. A structural invalidation might sit beyond the pullback swing low in a bullish setup. A volatility-based version might use a measured volatility buffer.",
+  "context": "The critical word is completed. If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed. A volatility-based version might use a measured volatility buffer. Neither method guarantees the actual loss because markets can gap through a planned stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "A structural invalidation might sit beyond the pullback swing low in a bullish setup.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4227,
+    4385
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed.",
+  "context_fill_quotes": {
+    "timeframe": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "If the strategy requires a daily candle to close, the decision cannot use that candle's final close, high, or low before the daily bar has actually completed."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A structural invalidation might sit beyond the pullback swing low in a bullish setup."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

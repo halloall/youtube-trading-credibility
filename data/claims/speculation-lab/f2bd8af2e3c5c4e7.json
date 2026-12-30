@@ -1,0 +1,97 @@
+{
+  "claim_id": "f2bd8af2e3c5c4e7",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "5bbce43b5500c124",
+  "source_url": "https://haowenji.com/articles/x-2120720732355538944",
+  "published_at": "2026-11-12T03:46:45Z",
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元组冠军！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "初始止损距离约 6.5% 之后股价没有碰到这个止损位 不到四个月最高到 121.30 港元 较入场价高约 42.7% 第二笔是超微电脑（SMCI）的回踩买入 股价两次涨到 306 美元附近都掉了下来 直到 2024 年 1 月初才放量突破",
+  "context": "之后股价没有碰到这个止损位 不到四个月最高到 121.30 港元 第二笔是超微电脑（SMCI）的回踩买入 股价两次涨到 306 美元附近都掉了下来",
+  "asset_class": "equity",
+  "assets": [
+    "AMD",
+    "SMCI"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "第二笔是超微电脑（SMCI）的回踩买入",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "初始止损距离约 6.5% 较入场价高约 42.7%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": "2024 年 1 月初才放量突破",
+    "raw": [
+      "6.5%",
+      "42.7%",
+      "两次",
+      "2024 年 1 月初才放量突破"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2338,
+    2357
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "第二笔是超微电脑（SMCI）的回踩买入",
+  "context_fill_quotes": {
+    "entry_condition": "第二笔是超微电脑（SMCI）的回踩买入",
+    "asset": "第二笔是超微电脑（SMCI）的回踩买入"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "第二笔是超微电脑（SMCI）的回踩买入"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "第二笔是超微电脑（SMCI）的回踩买入"
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "股价两次涨到 306 美元附近都掉了下来"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

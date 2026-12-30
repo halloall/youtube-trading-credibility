@@ -1,0 +1,75 @@
+{
+  "claim_id": "61e2bbebe17006c0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a3cca31a09f28152",
+  "source_url": "https://chartmini.com/blog/forex-leverage-explained-risk",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "What is leverage in forex? (And how it can destroy you) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD: $20 ÷ (25 pips × $0.10/pip per micro lot) = 8 micro lots (0.08 lots) $0.08 lot controlling 8,000 EUR on a $2,000 account is effectively 4:1 leverage. Not 50:1. Not 100:1.",
+  "context": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD: $20 ÷ (25 pips × $0.10/pip per micro lot) = 8 micro lots (0.08 lots) Not 50:1. Not 100:1.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD:",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD:",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6867,
+    6945
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD:",
+  "context_fill_quotes": {
+    "asset": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD:"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "For a $2,000 account risking 1% ($20) per trade with a 25-pip stop on EUR/USD:"
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

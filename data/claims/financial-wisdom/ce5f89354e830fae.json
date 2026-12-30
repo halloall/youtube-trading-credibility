@@ -1,0 +1,80 @@
+{
+  "claim_id": "ce5f89354e830fae",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "oF30hdkr4sU",
+  "source_url": "https://www.youtube.com/watch?v=oF30hdkr4sU",
+  "published_at": "2026-11-16T14:45:49Z",
+  "title": "Mark Minervini’s Trading Psychology Secrets | 6 Rules Every Trader Should Know",
+  "language": "en",
+  "quoted_text": "You start hoping the stock will bounce back. The problem gets even worse when you've oversized the position. The potential loss is now much larger than what you're accustomed to, making it even harder to pull the trigger and exit. This is precisely why mental rehearsal matters.",
+  "context": "You start hoping the stock will bounce back. The problem gets even worse when you've oversized the position. This is precisely why mental rehearsal matters. You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high.",
+  "exit_rule": "The potential loss is now much larger than what you're accustomed to, making it even harder to pull the trigger and exit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7546,
+    7693
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high.",
+  "context_fill_quotes": {
+    "entry_condition": "You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You need to prepare yourself for the worst case scenario before entering the trade, not figure out how to handle it when emotions are running high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

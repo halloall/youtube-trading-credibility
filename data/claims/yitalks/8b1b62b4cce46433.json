@@ -1,0 +1,83 @@
+{
+  "claim_id": "8b1b62b4cce46433",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fc7cbcceb99632a",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategy-golden-cross-and-death-cross-explained-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Golden Cross vs Death Cross Strategy in 2026: How to Avoid False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Check 200 SMA slope reject golden crosses if the 200 SMA is still sloping downward aggressively. Wait for a retest pullback to the 50 SMA or 200 SMA to improve reward-to-risk ratio. Set the protective stop below the most recent swing low rather than right at the crossover price. Test at least 50 historical crossover occurrences in ChartMini blind chart replay before committing live risk.",
+  "context": "Check 200 SMA slope reject golden crosses if the 200 SMA is still sloping downward aggressively. Set the protective stop below the most recent swing low rather than right at the crossover price. Test at least 50 historical crossover occurrences in ChartMini blind chart replay before committing live risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "target_rule": null,
+  "risk_rule": "Wait for a retest pullback to the 50 SMA or 200 SMA to improve reward-to-risk ratio.",
+  "filters": [
+    "sma",
+    "pullback",
+    "golden_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7313,
+    7410
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "context_fill_quotes": {
+    "stop": "Set the protective stop below the most recent swing low rather than right at the crossover price."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set the protective stop below the most recent swing low rather than right at the crossover price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Set the protective stop below the most recent swing low rather than right at the crossover price."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "365360d660756505",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "1oBcr_pSTek",
+  "source_url": "https://www.youtube.com/shorts/1oBcr_pSTek",
+  "published_at": "2026-12-19T18:00:30Z",
+  "title": "Best Multi Timeframe Trading Strategy (Supply & Demand)",
+  "language": "en",
+  "quoted_text": "Well, it's the reaction. When this candle doesn't close above the supply and gives me a huge wick reaction, that's an indication that sellers are stepping in and price is pushing down. Then I put my stop loss above the supply and I target recent price lows. And if all goes well, price smashes down and smashes my take profit.",
+  "context": "Well, it's the reaction. When this candle doesn't close above the supply and gives me a huge wick reaction, that's an indication that sellers are stepping in and price is pushing down. And if all goes well, price smashes down and smashes my take profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then I put my stop loss above the supply and I target recent price lows.",
+  "stop_rule": "Then I put my stop loss above the supply and I target recent price lows.",
+  "target_rule": "And if all goes well, price smashes down and smashes my take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    701,
+    769
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if all goes well, price smashes down and smashes my take profit.",
+  "context_fill_quotes": {
+    "target": "And if all goes well, price smashes down and smashes my take profit."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And if all goes well, price smashes down and smashes my take profit."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "And if all goes well, price smashes down and smashes my take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

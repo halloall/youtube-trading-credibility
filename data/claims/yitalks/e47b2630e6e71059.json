@@ -1,0 +1,76 @@
+{
+  "claim_id": "e47b2630e6e71059",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2a4eaa72854ca742",
+  "source_url": "https://chartmini.com/blog/portfolio-heat-management-the-hidden-risk-that-destroys-traders-2026",
+  "published_at": "2026-01-14T00:00:00Z",
+  "title": "Portfolio Heat Management: The Hidden Risk That Destroys Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Position size: 333 shares Risk: $3 × 333 = $999 ≈ $1,000 (1% of account) Position 5: XOM Entry: $105 Stop: $102 Total portfolio heat: $1,000 + $1,000 + $1,000 + $1,000 + $1,000",
+  "context": "Risk: $3 × 333 = $999 ≈ $1,000 (1% of account) Position 5: XOM Stop: $102 Total portfolio heat:",
+  "asset_class": "equity",
+  "assets": [
+    "XOM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry: $105",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Position size: 333 shares Risk: $3 × 333 = $999 ≈ $1,000 (1% of account)",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "× 333"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4378,
+    4393
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Position 5: XOM",
+  "context_fill_quotes": {
+    "asset": "Position 5: XOM"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Position 5: XOM"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XOM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "7e5f33c9c23ab48b",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "blog",
+  "source_id": "39bcbb2e4b1e7d5a",
+  "source_url": "https://simpleswingtrading.substack.com/p/two-years-of-swing-trading-my-results",
+  "published_at": "2026-11-11T14:58:26Z",
+  "title": "Two Years of Swing Trading - My Results",
+  "language": "en",
+  "quoted_text": "In fact they usually reduce them. Because my broker supported Limit Sell orders that don’t expire, I used them to automate selling. I sell for fixed profits which mean I don’t have to spend a single second wondering whether I should sell an individual stock. It seems obvious now but I never interfere with open trades. I now let them run for 90 days which is my usual time-based stop loss.",
+  "context": "In fact they usually reduce them. Because my broker supported Limit Sell orders that don’t expire, I used them to automate selling. It seems obvious now but I never interfere with open trades. I now let them run for 90 days which is my usual time-based stop loss.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I sell for fixed profits which mean I don’t have to spend a single second wondering whether I should sell an individual stock.",
+  "stop_rule": "I now let them run for 90 days which is my usual time-based stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3668,
+    3738
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I now let them run for 90 days which is my usual time-based stop loss.",
+  "context_fill_quotes": {
+    "stop": "I now let them run for 90 days which is my usual time-based stop loss.",
+    "timeframe": "I now let them run for 90 days which is my usual time-based stop loss."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I now let them run for 90 days which is my usual time-based stop loss."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I now let them run for 90 days which is my usual time-based stop loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I now let them run for 90 days which is my usual time-based stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

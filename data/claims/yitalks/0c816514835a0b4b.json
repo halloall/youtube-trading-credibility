@@ -1,0 +1,80 @@
+{
+  "claim_id": "0c816514835a0b4b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "video",
+  "source_id": "pluS3QQA8m8",
+  "source_url": "https://www.youtube.com/shorts/pluS3QQA8m8",
+  "published_at": "2026-12-30T02:30:44Z",
+  "title": "大家明明赚不到钱，东西凭啥还在疯涨？",
+  "language": "en",
+  "quoted_text": "This was the historically famous stagflation crisis. Normally, when the economy is good and people have money to spend, prices rise. When business is bad and no one is buying, merchants have to offer discounts to promote sales. Just like the price wars in many industries today, but once you fall into stagflation, these rules all break down .",
+  "context": "This was the historically famous stagflation crisis. Normally, when the economy is good and people have money to spend, prices rise. Just like the price wars in many industries today, but once you fall into stagflation, these rules all break down . On one side is economic stagnation, where making money is extremely hard",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Normally, when the economy is good and people have money to spend, prices rise.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    558,
+    637
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Normally, when the economy is good and people have money to spend, prices rise.",
+  "context_fill_quotes": {
+    "entry_condition": "Normally, when the economy is good and people have money to spend, prices rise."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Normally, when the economy is good and people have money to spend, prices rise."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Just like the price wars in many industries today, but once you fall into stagflation, these rules all break down ."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

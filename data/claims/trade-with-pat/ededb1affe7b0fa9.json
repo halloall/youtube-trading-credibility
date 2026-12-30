@@ -1,0 +1,89 @@
+{
+  "claim_id": "ededb1affe7b0fa9",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yrxpSTe39Lw",
+  "source_url": "https://www.youtube.com/watch?v=yrxpSTe39Lw",
+  "published_at": "2026-12-18T16:17:26Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD FULL PORT Friday!)",
+  "language": "en",
+  "quoted_text": "It's coming up right now. I would potentially re-enter at this position if it comes up. Uh the other re-entry was about here, I said. But, you know, if it's coming up hard, maybe we retest this swing low here again. Uh clearly a level of resistance, right?",
+  "context": "It's coming up right now. I would potentially re-enter at this position if it comes up. But, you know, if it's coming up hard, maybe we retest this swing low here again. Uh clearly a level of resistance, right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I would potentially re-enter at this position if it comes up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    44515,
+    44576
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I would potentially re-enter at this position if it comes up.",
+  "context_fill_quotes": {
+    "entry_condition": "I would potentially re-enter at this position if it comes up."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I would potentially re-enter at this position if it comes up."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But, you know, if it's coming up hard, maybe we retest this swing low here again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 35,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,98 @@
+{
+  "claim_id": "07098a1c71a52644",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8fef05b15714828d",
+  "source_url": "https://chartmini.com/blog/why-practice-trading-matters-simulate-before-you-risk-real-money-2026",
+  "published_at": "2026-10-24T00:00:00Z",
+  "title": "Why Practice Trading Before Risking Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In real trading, position size must be derived mathematically from predetermined risk: $$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk %}}{|\\text{Entry Price} - \\text{Stop Loss Price}| \\times \\text{Point/Contract Value}}$$ Sizing Multi-Asset Worked Example ($10,000 Practice Account, 1% Fixed Risk = $100):",
+  "context": "A dangerous simulator habit is entering round-number lot sizes (e.g., \"I'll trade 1,000 shares of Apple\" or \"5 contracts of ES\") simply because the virtual balance is large ($100,000). In real trading, position size must be derived mathematically from predetermined risk: Sizing Multi-Asset Worked Example ($10,000 Practice Account, 1% Fixed Risk = $100): Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails).",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails).",
+  "exit_rule": null,
+  "stop_rule": "$$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk %}}{|\\text{Entry Price} - \\text{Stop Loss Price}| \\times \\text{Point/Contract Value}}$$",
+  "target_rule": null,
+  "risk_rule": "$$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk %}}{|\\text{Entry Price} - \\text{Stop Loss Price}| \\times \\text{Point/Contract Value}}$$",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7712,
+    8381
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails).",
+  "context_fill_quotes": {
+    "entry_condition": "Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails).",
+    "asset": "A dangerous simulator habit is entering round-number lot sizes (e.g., \"I'll trade 1,000 shares of Apple\" or \"5 contracts of ES\") simply because the virtual balance is large ($100,000)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails)."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "A dangerous simulator habit is entering round-number lot sizes (e.g., \"I'll trade 1,000 shares of Apple\" or \"5 contracts of ES\") simply because the virtual balance is large ($100,000)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Many beginners confuse broker margin (the collateral required to open a position) with true trade risk (the actual financial loss if the trade fails)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "$$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk %}}{|\\text{Entry Price} - \\text{Stop Loss Price}| \\times \\text{Point/Contract Value}}$$"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

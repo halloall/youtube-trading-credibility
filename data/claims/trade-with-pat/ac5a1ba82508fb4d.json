@@ -1,0 +1,76 @@
+{
+  "claim_id": "ac5a1ba82508fb4d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "3vmfMB4oe8c",
+  "source_url": "https://www.youtube.com/watch?v=3vmfMB4oe8c",
+  "published_at": "2026-12-21T15:52:19Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "You're looking for buys? Well, yeah, that's that's a tough one this morning, obviously, but we are starting to fill the FVG. Uh if we come down all the way here to this level of uh demand, I may enter a buy at this level down here. So I may I may enter a buy down here. I wanted to get in on the sell right here.",
+  "context": "You're looking for buys? Well, yeah, that's that's a tough one this morning, obviously, but we are starting to fill the FVG. So I may I may enter a buy down here. I wanted to get in on the sell right here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Uh if we come down all the way here to this level of uh demand, I may enter a buy at this level down here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Uh if we come down all the way here to this level of uh demand, I may enter a buy at this level down here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

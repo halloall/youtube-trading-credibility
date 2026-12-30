@@ -1,0 +1,113 @@
+{
+  "claim_id": "c64dbfe4b6b40540",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f15c178675a527b0",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-the-math-behind-profitable-trading-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Risk-Reward Ratio: Mathematical Expectancy and Position Sizing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A run of 6 consecutive losses would decimate over 80% of an account. For this reason, professional money managers use fractional Kelly bounds: Adhering to a strict 1% to 2% account risk model ensures that losing streaks do not threaten your trading survival. The most damaging mistake in risk-reward planning is setting stops and targets based on wishful thinking rather than technical structure.",
+  "context": "A run of 6 consecutive losses would decimate over 80% of an account. For this reason, professional money managers use fractional Kelly bounds: The most damaging mistake in risk-reward planning is setting stops and targets based on wishful thinking rather than technical structure. A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+  "exit_rule": null,
+  "stop_rule": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+  "target_rule": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+  "risk_rule": "Adhering to a strict 1% to 2% account risk model ensures that losing streaks do not threaten your trading survival.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A run of 6 consecutive losses would decimate over 80% of an account. Adhering to a strict 1% to 2% account risk model ensures that losing streaks do not threaten your trading survival.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%",
+      "1%",
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3134,
+    3399
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+  "context_fill_quotes": {
+    "entry_condition": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+    "stop": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out.",
+    "target": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A run of 6 consecutive losses would decimate over 80% of an account."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 3.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "A trader enters a trade and states: \"I want a 1:3 ratio, so I will set my stop at 10 ticks and my profit target at 30 ticks.\" If market volatility fluctuates by 15 ticks per candle, a 10-tick stop will be triggered repeatedly before the thesis has time to play out."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

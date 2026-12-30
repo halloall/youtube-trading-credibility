@@ -1,0 +1,114 @@
+{
+  "claim_id": "51d237b50a215eb1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "RSI on the daily chart is signal. Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute). We cannot stress this enough: overbought is not a sell signal in a trend. Overbought means \"strong momentum,\" which in a trend is a confirmation, not a warning.",
+  "context": "RSI on the daily chart is signal. Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute). Overbought means \"strong momentum,\" which in a trend is a confirmation, not a warning. A reliable way to build RSI literacy is to watch the indicator respond to real price movement — without money on the line.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute).",
+  "exit_rule": "We cannot stress this enough: overbought is not a sell signal in a trend.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9089,
+    9207
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute).",
+  "context_fill_quotes": {
+    "entry_condition": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute).",
+    "timeframe": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute)."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI on the daily chart is signal."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Always check the RSI on your analysis timeframe (4-hour or daily), not on your entry timeframe (1-minute or 5-minute)."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A reliable way to build RSI literacy is to watch the indicator respond to real price movement — without money on the line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "We cannot stress this enough: overbought is not a sell signal in a trend."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "5781904cf8be3e48",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That trade later hit full take profit, but I told you guys to close that trade at entry. So, my stop loss was not correct. So, meaning I got stopped out, but the trade did not hit stop loss that I provided. It was somewhere around here. Let me see if I'll find it.",
+  "context": "That trade later hit full take profit, but I told you guys to close that trade at entry. So, my stop loss was not correct. It was somewhere around here. Let me see if I'll find it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    29081,
+    29169
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "context_fill_quotes": {
+    "target": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,125 @@
+{
+  "claim_id": "bc1dcf09aa0a7374",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "af33c14d3a470aac",
+  "source_url": "https://chartmini.com/blog/5-technical-indicators-every-new-trader-should-learn-first-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "5 Best Technical Indicators for Beginners in 2026: Learning Order, Examples, and Practice Tips | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This indicates that buying momentum is weakening despite the higher price. Bullish Divergence: Price makes a new low, but RSI makes a higher low. This indicates selling pressure is drying up. Tip: Learn more about tracking divergence in our comprehensive RSI Indicator Guide. The Moving Average Convergence Divergence (MACD) indicator turns moving averages into a momentum oscillator.",
+  "context": "This indicates that buying momentum is weakening despite the higher price. Bullish Divergence: Price makes a new low, but RSI makes a higher low. Tip: Learn more about tracking divergence in our comprehensive RSI Indicator Guide. The Moving Average Convergence Divergence (MACD) indicator turns moving averages into a momentum oscillator.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This indicates that buying momentum is weakening despite the higher price.",
+  "exit_rule": "This indicates selling pressure is drying up.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "moving_average",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4651,
+    4725
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This indicates that buying momentum is weakening despite the higher price.",
+  "context_fill_quotes": {
+    "entry_condition": "This indicates that buying momentum is weakening despite the higher price."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This indicates that buying momentum is weakening despite the higher price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bullish Divergence: Price makes a new low, but RSI makes a higher low."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Bullish Divergence: Price makes a new low, but RSI makes a higher low."
+      },
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Tip: Learn more about tracking divergence in our comprehensive RSI Indicator Guide."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Tip: Learn more about tracking divergence in our comprehensive RSI Indicator Guide."
+      },
+      {
+        "block": "divergence",
+        "indicator": "MA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The Moving Average Convergence Divergence (MACD) indicator turns moving averages into a momentum oscillator."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The Moving Average Convergence Divergence (MACD) indicator turns moving averages into a momentum oscillator."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

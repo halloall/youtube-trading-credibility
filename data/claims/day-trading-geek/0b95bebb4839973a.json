@@ -1,0 +1,71 @@
+{
+  "claim_id": "0b95bebb4839973a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Just something like this. So, All right. Someone is saying, \"I'm thinking of selling from there.\" Yeah, you can go in aggressive. But, me, I would love to go in with the MSS because of the is a daily timeframe key level for possible reversal. And then it doesn't align with the 4-hour timeframe.",
+  "context": "Just something like this. So, All right. But, me, I would love to go in with the MSS because of the is a daily timeframe key level for possible reversal. And then it doesn't align with the 4-hour timeframe.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Someone is saying, \"I'm thinking of selling from there.\" Yeah, you can go in aggressive.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7889,
+    8001
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But, me, I would love to go in with the MSS because of the is a daily timeframe key level for possible reversal.",
+  "context_fill_quotes": {
+    "timeframe": "But, me, I would love to go in with the MSS because of the is a daily timeframe key level for possible reversal."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "But, me, I would love to go in with the MSS because of the is a daily timeframe key level for possible reversal."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

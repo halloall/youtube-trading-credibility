@@ -1,0 +1,87 @@
+{
+  "claim_id": "1047fb9a717843f2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b1949558f37521a4",
+  "source_url": "https://chartmini.com/blog/a-beginners-guide-to-reading-trading-charts-2026",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "How to Read Trading Charts: Beginner Guide 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "\"This stock will go up.\" Better note: \"Daily structure is still higher-high/higher-low. Price is testing the prior breakout area. I would call the bullish structure invalid if price closes below the last confirmed swing low.\" The second note is testable. It separates what the chart shows from what you hope will happen.",
+  "context": "Better note: \"Daily structure is still higher-high/higher-low. I would call the bullish structure invalid if price closes below the last confirmed swing low.\" The second note is testable.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "I would call the bullish structure invalid if price closes below the last confirmed swing low.\"",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11623,
+    11810
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I would call the bullish structure invalid if price closes below the last confirmed swing low.\"",
+  "context_fill_quotes": {
+    "stop": "I would call the bullish structure invalid if price closes below the last confirmed swing low.\"",
+    "timeframe": "\"Daily structure is still higher-high/higher-low."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "I would call the bullish structure invalid if price closes below the last confirmed swing low.\""
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "\"Daily structure is still higher-high/higher-low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "I would call the bullish structure invalid if price closes below the last confirmed swing low.\""
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

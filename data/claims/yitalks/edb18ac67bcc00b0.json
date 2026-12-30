@@ -1,0 +1,83 @@
+{
+  "claim_id": "edb18ac67bcc00b0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d551624c59ce1db3",
+  "source_url": "https://chartmini.com/blog/technical-analysis-vs-fundamental-analysis-whats-the-difference-2026",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Technical vs Fundamental Analysis: Key Differences & Hybrid Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity. Log the trade in a written journal and trail your exit using closed daily bars rather than reacting to intraday financial-news commentary.",
+  "context": "Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average. Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity. Learning to read financial statements takes textbook reading, but timing entries, placing structural stops, and managing multi-bar pullbacks requires chart repetition. Scrolling backward on a static chart creates hindsight bias because your eye immediately sees whether a support level held or failed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Log the trade in a written journal and trail your exit using closed daily bars rather than reacting to intraday financial-news commentary.",
+  "stop_rule": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "target_rule": null,
+  "risk_rule": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity. Log the trade in a written journal and trail your exit using closed daily bars rather than reacting to intraday financial-news commentary.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5239,
+    5425
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "context_fill_quotes": {
+    "stop": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

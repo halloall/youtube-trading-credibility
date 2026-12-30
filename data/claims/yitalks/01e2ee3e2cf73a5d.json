@@ -1,0 +1,94 @@
+{
+  "claim_id": "01e2ee3e2cf73a5d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "894141261864da8b",
+  "source_url": "https://chartmini.com/blog/the-art-of-stop-loss-how-to-set-protective-stops-like-a-pro-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "The Art of Stop-Loss: How to Set Protective Stops Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Professional risk management reverses this order: the chart structure determines where the stop must sit, and the stop distance determines the share count. For a complete multi-layer framework covering portfolio heat and staged drawdown breakers, see our trading risk management and position sizing guide.",
+  "context": "A common error is fixing position size first (such as always buying 100 shares or 1 full lot) and then adjusting the stop distance to match a dollar target. Professional risk management reverses this order: the chart structure determines where the stop must sit, and the stop distance determines the share count. $$\\text{Position Size} = \\frac{\\text{Account Capital} \\times \\text{Risk Fraction}}{\\text{Entry Price} - \\text{Stop Price}}$$ Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "target_rule": "A common error is fixing position size first (such as always buying 100 shares or 1 full lot) and then adjusting the stop distance to match a dollar target.",
+  "risk_rule": "For a complete multi-layer framework covering portfolio heat and staged drawdown breakers, see our trading risk management and position sizing guide.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2256,
+    3002
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+  "context_fill_quotes": {
+    "stop": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):",
+    "target": "A common error is fixing position size first (such as always buying 100 shares or 1 full lot) and then adjusting the stop distance to match a dollar target."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):"
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "A common error is fixing position size first (such as always buying 100 shares or 1 full lot) and then adjusting the stop distance to match a dollar target."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "Consider three portfolio sizes under a strict 1% risk rule on a stock setup with an entry at $150.00 and a structural stop at $145.00 ($5.00 stop distance):"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "A common error is fixing position size first (such as always buying 100 shares or 1 full lot) and then adjusting the stop distance to match a dollar target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

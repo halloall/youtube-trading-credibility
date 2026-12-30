@@ -1,0 +1,90 @@
+{
+  "claim_id": "9a007dd6a2362e54",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "221ea15a4c01f353",
+  "source_url": "https://haowenji.com/articles/x-2124005860116684800",
+  "published_at": "2026-11-21T05:12:09Z",
+  "title": "23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，三季度他245%收益率又排第一！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "经常会亏 做空的条件就反过来 第四步是下单 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍",
+  "context": "做空的条件就反过来 第四步是下单 止损放在它的最低点 目标定一比二",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "这根 K 线收盘的时候进场",
+  "exit_rule": null,
+  "stop_rule": "止损放在它的最低点",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "经常会亏 就是想赚的空间是止损的两倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1387,
+    1396
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "止损放在它的最低点",
+  "context_fill_quotes": {
+    "stop": "止损放在它的最低点"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "止损放在它的最低点"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这根 K 线收盘的时候进场"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损放在它的最低点"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

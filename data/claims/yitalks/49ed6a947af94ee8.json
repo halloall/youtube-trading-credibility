@@ -1,0 +1,71 @@
+{
+  "claim_id": "49ed6a947af94ee8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5bbf6043546cd8ab",
+  "source_url": "https://chartmini.com/blog/bitcoin-explained-everything-you-need-to-know-about-btc-2026",
+  "published_at": "2026-10-25T00:00:00Z",
+  "title": "Bitcoin Explained: How BTC Works, Supply, Mining & Wallets | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Formula: Here is a worked calculation across three account sizes assuming an entry at $65,000 and a technical stop loss at $63,500 (a $1,500 per BTC stop distance): If price drops to $63,500 and triggers the stop, the dollar loss is strictly limited to your predetermined 1% threshold, regardless of market volatility.",
+  "context": "Under the 1% risk rule, you never risk more than 1% of your total account equity on a single Bitcoin trade. Formula: If price drops to $63,500 and triggers the stop, the dollar loss is strictly limited to your predetermined 1% threshold, regardless of market volatility. Trading BTC with leverage introduces liquidation mechanics that do not exist in spot markets.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Here is a worked calculation across three account sizes assuming an entry at $65,000 and a technical stop loss at $63,500 (a $1,500 per BTC stop distance):",
+  "exit_rule": null,
+  "stop_rule": "Here is a worked calculation across three account sizes assuming an entry at $65,000 and a technical stop loss at $63,500 (a $1,500 per BTC stop distance):",
+  "target_rule": null,
+  "risk_rule": "If price drops to $63,500 and triggers the stop, the dollar loss is strictly limited to your predetermined 1% threshold, regardless of market volatility.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Here is a worked calculation across three account sizes assuming an entry at $65,000 and a technical stop loss at $63,500 (a $1,500 per BTC stop distance):"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

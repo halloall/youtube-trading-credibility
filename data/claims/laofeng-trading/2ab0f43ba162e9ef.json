@@ -1,0 +1,74 @@
+{
+  "claim_id": "2ab0f43ba162e9ef",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "Okay, one long position. Still place it at this low, the low here . Oh my, don't be like that, don't be like that, we'll just place the stop loss at the low of this candle, can't put it too far because the stop loss is quite big. Don't add position just still place it at this right here. Yeah.",
+  "context": "Okay, one long position. Still place it at this low, the low here . Don't add position just still place it at this right here. Yeah.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Oh my, don't be like that, don't be like that, we'll just place the stop loss at the low of this candle, can't put it too far because the stop loss is quite big.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Oh my, don't be like that, don't be like that, we'll just place the stop loss at the low of this candle, can't put it too far because the stop loss is quite big."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

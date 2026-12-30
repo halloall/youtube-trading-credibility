@@ -1,0 +1,90 @@
+{
+  "claim_id": "e70eef800c1ebd01",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b44abada8be1145b",
+  "source_url": "https://chartmini.com/blog/forex-factory-economic-calendar-trading-major-economic-events-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Forex Factory Calendar (2026): Setup, Tentative & Forecast | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Second, account for bid-ask spread widening on resting stops. A short position with a stop-loss 7 pips above market gets closed out on the Ask price if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line.",
+  "context": "As FINRA's guidance on stop orders during volatile markets explains, a stop order converts into a market order once triggered, and in a gapping news market your fill price can slip 20 to 30 pips past your requested trigger. Second, account for bid-ask spread widening on resting stops. if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line. Third, check higher-timeframe structure before fading or chasing a data spike.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A short position with a stop-loss 7 pips above market gets closed out on the Ask price",
+  "exit_rule": null,
+  "stop_rule": "A short position with a stop-loss 7 pips above market gets closed out on the Ask price",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4896,
+    5056
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line.",
+  "context_fill_quotes": {
+    "asset": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "if the broker's EUR/USD spread widens from 0.4 pips to 7.5 pips during NFP, the Ask price hits your stop even when the Bid chart candle never touches your line."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A short position with a stop-loss 7 pips above market gets closed out on the Ask price"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A short position with a stop-loss 7 pips above market gets closed out on the Ask price"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "123afe9908f841a4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cfc2458ba4217ff2",
+  "source_url": "https://chartmini.com/blog/combining-central-bank-rates-and-spread-for-better-results",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Central Bank Rates vs Forex Spreads & Rollover Costs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Consider a 1.00 standard lot ($100,000 notional) comparison across two common retail CFD scenarios. Notice how Scenario A requires 11 calendar days of positive rollover just to pay off the initial $19.00 entry and commission friction. Meanwhile, Scenario B loses 24.1 pips over 30 days before price moves a single tick.",
+  "context": "A positive policy-rate differential can still result in a net account loss once dealer swap markups, Wednesday triple-rollover settlement, and entry/exit spreads are combined. Consider a 1.00 standard lot ($100,000 notional) comparison across two common retail CFD scenarios. Meanwhile, Scenario B loses 24.1 pips over 30 days before price moves a single tick. Financing mechanics change completely depending on the legal wrapper you trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Notice how Scenario A requires 11 calendar days of positive rollover just to pay off the initial $19.00 entry and commission friction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1539,
+    1623
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Meanwhile, Scenario B loses 24.1 pips over 30 days before price moves a single tick.",
+  "context_fill_quotes": {
+    "timeframe": "Meanwhile, Scenario B loses 24.1 pips over 30 days before price moves a single tick."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Meanwhile, Scenario B loses 24.1 pips over 30 days before price moves a single tick."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

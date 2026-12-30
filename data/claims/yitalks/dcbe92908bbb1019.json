@@ -1,0 +1,82 @@
+{
+  "claim_id": "dcbe92908bbb1019",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "48f034f679844451",
+  "source_url": "https://chartmini.com/blog/forex-trading-beginner-breakdown",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "How Forex Trading Works: A Beginner Mechanics Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction. Buying EUR/USD creates long exposure to the euro and short exposure to the U.S. dollar under the terms of the selected product.",
+  "context": "A retail trader selects a specific product and account, chooses a currency pair and position size, submits an order at the provider's bid or ask, carries the resulting margin and cost obligations, and later closes or offsets the position. The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction. dollar under the terms of the selected product. The position generally gains value if the executable closing price rises enough to exceed the opening spread and other costs, and loses value if it falls.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15427,
+    15558
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction.",
+  "context_fill_quotes": {
+    "entry_condition": "The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The exact legal structure, pricing, execution, financing, and protections depend on the product, provider entity, and jurisdiction."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The position generally gains value if the executable closing price rises enough to exceed the opening spread and other costs, and loses value if it falls."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

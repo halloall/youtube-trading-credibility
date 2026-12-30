@@ -1,0 +1,95 @@
+{
+  "claim_id": "0b0aa815f7f07160",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f26ad051bf5d880a",
+  "source_url": "https://chartmini.com/blog/covered-call-options-strategy-how-to-generate-consistent-income-from-your-holdings-2026",
+  "published_at": "2026-08-07T00:00:00Z",
+  "title": "Covered Call Strategy: How It Works, Risks, and Assignment | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That trade-off is the central idea. A covered call is not a guaranteed-income system, a substitute for a protective hedge, or a way to turn every stock into predictable monthly cash flow. A standard equity covered call pairs 100 shares with one short call contract covering those shares.",
+  "context": "In exchange for the premium, you give up much of the upside above the call strike while the option is open and accept the possibility that your shares will be assigned. That trade-off is the central idea. A standard equity covered call pairs 100 shares with one short call contract covering those shares. The premium gives only a limited downside cushion",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A standard equity covered call pairs 100 shares with one short call contract covering those shares.",
+  "exit_rule": "A standard equity covered call pairs 100 shares with one short call contract covering those shares.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    717,
+    816
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A standard equity covered call pairs 100 shares with one short call contract covering those shares.",
+  "context_fill_quotes": {
+    "entry_condition": "A standard equity covered call pairs 100 shares with one short call contract covering those shares.",
+    "exit": "A standard equity covered call pairs 100 shares with one short call contract covering those shares."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A standard equity covered call pairs 100 shares with one short call contract covering those shares."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "A standard equity covered call pairs 100 shares with one short call contract covering those shares."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "In exchange for the premium, you give up much of the upside above the call strike while the option is open and accept the possibility that your shares will be assigned."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A standard equity covered call pairs 100 shares with one short call contract covering those shares."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

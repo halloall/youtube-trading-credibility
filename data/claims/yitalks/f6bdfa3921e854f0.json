@@ -1,0 +1,80 @@
+{
+  "claim_id": "f6bdfa3921e854f0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dc3d027625f1c396",
+  "source_url": "https://chartmini.com/blog/best-free-stock-market-courses",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Best Free Stock Market Courses for Beginners (5 Verified) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Khan Academy's Stocks and Bonds unit breaks down the balance-sheet difference between equity (partial ownership) and debt (lending via bonds), along with market capitalization, primary share issuance (IPO and secondary offerings), share dilution, and short selling.",
+  "context": "Verification exercise: invent a company with 1,000,000 total shares trading at $25.00 per share. Write down what owning 100 shares represents, and list two business events (such as a supply-chain cost spike or a new product contract) versus two macro events (such as an interest-rate hike or sector rotation) that could move the quoted share price. Khan Academy's help center confirms that its entire library is free. When to pick this course: you can look at a stock ticker and price chart, but you cannot yet calculate market capitalization or explain why a $8.00 stock can be much more expensive in total company value than a $120.00 stock.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Write down what owning 100 shares represents, and list two business events (such as a supply-chain cost spike or a new product contract) versus two macro events (such as an interest-rate hike or sector rotation) that could move the quoted share price.",
+  "exit_rule": "Khan Academy's Stocks and Bonds unit breaks down the balance-sheet difference between equity (partial ownership) and debt (lending via bonds), along with market capitalization, primary share issuance (IPO and secondary offerings), share dilution, and short selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2907,
+    3158
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Write down what owning 100 shares represents, and list two business events (such as a supply-chain cost spike or a new product contract) versus two macro events (such as an interest-rate hike or sector rotation) that could move the quoted share price.",
+  "context_fill_quotes": {
+    "entry_condition": "Write down what owning 100 shares represents, and list two business events (such as a supply-chain cost spike or a new product contract) versus two macro events (such as an interest-rate hike or sector rotation) that could move the quoted share price."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Write down what owning 100 shares represents, and list two business events (such as a supply-chain cost spike or a new product contract) versus two macro events (such as an interest-rate hike or sector rotation) that could move the quoted share price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When to pick this course: you can look at a stock ticker and price chart, but you cannot yet calculate market capitalization or explain why a $8.00 stock can be much more expensive in total company value than a $120.00 stock."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

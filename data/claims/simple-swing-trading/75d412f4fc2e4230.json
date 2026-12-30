@@ -1,0 +1,63 @@
+{
+  "claim_id": "75d412f4fc2e4230",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "For example, the 2022 bear market, the COVID crash and various other pullbacks. There's generally about one major pullback a year, I would think. And just a reminder that we're buying all stocks, not the S&P 500 itself. So now we get this strange looking equity curve. So we have gone up, but not nearly as much as what we were doing before.",
+  "context": "For example, the 2022 bear market, the COVID crash and various other pullbacks. There's generally about one major pullback a year, I would think. So now we get this strange looking equity curve. So we have gone up, but not nearly as much as what we were doing before.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "bear market",
+  "entry_rule": "And just a reminder that we're buying all stocks, not the S&P 500 itself.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

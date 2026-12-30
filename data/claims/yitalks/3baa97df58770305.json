@@ -1,0 +1,93 @@
+{
+  "claim_id": "3baa97df58770305",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A stock that goes from $40 to $80 over 6 months might have 15 pullbacks of 3-5% along the way. A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses). A position trader buys at $42, sits through all 15 pullbacks without blinking, and sells at $74. Different approaches, but the position trader captured $32 of the $40 move with far less effort and stress.",
+  "context": "A stock that goes from $40 to $80 over 6 months might have 15 pullbacks of 3-5% along the way. A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses). Different approaches, but the position trader captured $32 of the $40 move with far less effort and stress. If you make 2-3 trades per month instead of 50, your commissions and slippage add up to almost nothing.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses).",
+  "exit_rule": "A position trader buys at $42, sits through all 15 pullbacks without blinking, and sells at $74.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A stock that goes from $40 to $80 over 6 months might have 15 pullbacks of 3-5% along the way. A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses).",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2115,
+    2214
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses).",
+  "context_fill_quotes": {
+    "entry_condition": "A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A day trader takes a piece of each pullback and each rally, grinding out small profits (or losses)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A stock that goes from $40 to $80 over 6 months might have 15 pullbacks of 3-5% along the way."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sells at $74."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

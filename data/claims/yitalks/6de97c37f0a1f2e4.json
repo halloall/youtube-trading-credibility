@@ -1,0 +1,80 @@
+{
+  "claim_id": "6de97c37f0a1f2e4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "178f38399388b778",
+  "source_url": "https://chartmini.com/blog/chartmini-vs-candledojo-comparison",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "ChartMini vs CandleDojo: Replay Simulator vs Chart-Reading Drills | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A practical two-stage routine could be: CandleDojo for focused recognition reps — use several short scenarios to test directional reading under a consistent framework. ChartMini for open-ended replay — move to an unfiltered historical sequence and require yourself to identify when a setup exists, when it does not, and how your simulated decisions evolve over multiple bars.",
+  "context": "The products are more complementary than the old version of this article suggested. A practical two-stage routine could be: ChartMini for open-ended replay — move to an unfiltered historical sequence and require yourself to identify when a setup exists, when it does not, and how your simulated decisions evolve over multiple bars. Journal the difference — record whether a pattern you recognized in a curated drill remained useful when the surrounding chart was less structured.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A practical two-stage routine could be:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10621,
+    10660
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A practical two-stage routine could be:",
+  "context_fill_quotes": {
+    "entry_condition": "A practical two-stage routine could be:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A practical two-stage routine could be:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "ChartMini for open-ended replay — move to an unfiltered historical sequence and require yourself to identify when a setup exists, when it does not, and how your simulated decisions evolve over multiple bars."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

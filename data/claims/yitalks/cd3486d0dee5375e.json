@@ -1,0 +1,81 @@
+{
+  "claim_id": "cd3486d0dee5375e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a4a9e568da69f4eb",
+  "source_url": "https://chartmini.com/blog/bear-flag-explained-the-ultimate-guide-for-2026",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "Bear Flag Explained: The Ultimate Guide for 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is a critical step — premature interpretation based on a wick that reverses is one of the most common mistakes. Step 6 — Check volume and follow-through. If volume data is available, check whether the breakdown candle shows volume expansion compared to the flag period. Also observe whether the next one or two candles follow through in the breakdown direction or immediately reverse.",
+  "context": "This is a critical step — premature interpretation based on a wick that reverses is one of the most common mistakes. Step 6 — Check volume and follow-through. Also observe whether the next one or two candles follow through in the breakdown direction or immediately reverse. Step 7 — Define invalidation before interpreting the pattern.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Step 7 — Define invalidation before interpreting the pattern.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6181,
+    6242
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Step 7 — Define invalidation before interpreting the pattern.",
+  "context_fill_quotes": {
+    "stop": "Step 7 — Define invalidation before interpreting the pattern."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Step 7 — Define invalidation before interpreting the pattern."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Step 7 — Define invalidation before interpreting the pattern."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

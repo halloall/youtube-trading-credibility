@@ -1,0 +1,82 @@
+{
+  "claim_id": "6b3e63ebe3e15896",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "I made a video about it, right? Then, the loss we had on gold, notice the key level price was buying from. The loss was around here where we tried selling gold yesterday that we got stopped out on. So, this was the trade right here. Now, this was the key level price was buying from.",
+  "context": "I made a video about it, right? Then, the loss we had on gold, notice the key level price was buying from. So, this was the trade right here. Now, this was the key level price was buying from.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Then, the loss we had on gold, notice the key level price was buying from.",
+  "exit_rule": "The loss was around here where we tried selling gold yesterday that we got stopped out on.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    31360,
+    31434
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then, the loss we had on gold, notice the key level price was buying from.",
+  "context_fill_quotes": {
+    "entry_condition": "Then, the loss we had on gold, notice the key level price was buying from."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then, the loss we had on gold, notice the key level price was buying from."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then, the loss we had on gold, notice the key level price was buying from."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

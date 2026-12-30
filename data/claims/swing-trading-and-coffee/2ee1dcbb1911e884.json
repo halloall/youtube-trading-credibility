@@ -1,0 +1,84 @@
+{
+  "claim_id": "2ee1dcbb1911e884",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "Many add the 9 for momentum and the 200-day for the big picture. The usual setting is to work them out from closing prices. For the short lines, the EMA, because it reacts sooner. For the 200-day, the SMA, because it’s steadier, and it’s the one most people mean when they talk about the 200-day. They do different jobs. The 20 shows the short-term trend and the 50 shows the main one.",
+  "context": "The usual setting is to work them out from closing prices. For the short lines, the EMA, because it reacts sooner. They do different jobs. The 20 shows the short-term trend and the 50 shows the main one.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "For the short lines, the EMA, because it reacts sooner.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6088,
+    6143
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For the short lines, the EMA, because it reacts sooner.",
+  "context_fill_quotes": {
+    "entry_condition": "For the short lines, the EMA, because it reacts sooner."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For the short lines, the EMA, because it reacts sooner."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For the short lines, the EMA, because it reacts sooner."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,95 @@
+{
+  "claim_id": "c2d6665ebe80276b",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "MxQ-eGdKIIs",
+  "source_url": "https://www.youtube.com/watch?v=MxQ-eGdKIIs",
+  "published_at": "2026-12-28T16:34:27Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)",
+  "language": "en",
+  "quoted_text": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up. And then we can, you re-enter somewhere around here, right? This swing this swing level can get re-tested and then go down above the 50%, right?",
+  "context": "I feel like if we get this hourly close down here, like if we close if this candle closes beneath this line, I feel like we could just shoot down even further and I'm not going to be in the trade. So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up. This swing this swing level can get re-tested and then go down above the 50%, right? I just I can't be I can't be selling down here, right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    43113,
+    43231
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up.",
+  "context_fill_quotes": {
+    "entry_condition": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up.",
+    "timeframe": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "level",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "This swing this swing level can get re-tested and then go down above the 50%, right?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

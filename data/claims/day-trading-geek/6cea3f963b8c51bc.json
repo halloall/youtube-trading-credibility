@@ -1,0 +1,88 @@
+{
+  "claim_id": "6cea3f963b8c51bc",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then, last month, which was um October, we had about Notice how many wins? We had like two wins. And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct. That gold trade we had, the stop loss I typed on that gold trade was not correct.",
+  "context": "Then, last month, which was um October, we had about Notice how many wins? We had like two wins. That gold trade we had, the stop loss I typed on that gold trade was not correct. That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct.",
+  "target_rule": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28999,
+    29169
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "context_fill_quotes": {
+    "target": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+    "asset": "That gold trade we had, the stop loss I typed on that gold trade was not correct."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "That gold trade we had, the stop loss I typed on that gold trade was not correct."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

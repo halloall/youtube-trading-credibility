@@ -1,0 +1,86 @@
+{
+  "claim_id": "79c12d0f53b8a410",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6b29ae5003cf5908",
+  "source_url": "https://chartmini.com/blog/how-to-avoid-mistakes-when-trading-doji-candle",
+  "published_at": "2026-06-18T00:00:00Z",
+  "title": "How to Avoid Mistakes When Trading Doji Candles | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The next candle confirms by closing decisively beyond the doji's range in the expected direction. The resulting trade idea has a defensible stop beyond the doji extreme plus a small buffer, with reward-to-risk that justifies the entry.",
+  "context": "Volume on the doji is at or above the recent average, suggesting both sides committed real size to that balance. The next candle confirms by closing decisively beyond the doji's range in the expected direction. Dojis at clean session extremes (the high or low of a 4-hour or daily bar after an extended move) and at well-defined horizontal levels are the most often-cited high-quality contexts in candlestick literature. Even then, the decision is \"watch and confirm,\" not \"enter on the doji.\"",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Even then, the decision is \"watch and confirm,\" not \"enter on the doji.\"",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The resulting trade idea has a defensible stop beyond the doji extreme plus a small buffer, with reward-to-risk that justifies the entry.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9236,
+    9518
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Even then, the decision is \"watch and confirm,\" not \"enter on the doji.\"",
+  "context_fill_quotes": {
+    "entry_condition": "Even then, the decision is \"watch and confirm,\" not \"enter on the doji.\"",
+    "timeframe": "Dojis at clean session extremes (the high or low of a 4-hour or daily bar after an extended move) and at well-defined horizontal levels are the most often-cited high-quality contexts in candlestick literature."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Even then, the decision is \"watch and confirm,\" not \"enter on the doji.\""
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Dojis at clean session extremes (the high or low of a 4-hour or daily bar after an extended move) and at well-defined horizontal levels are the most often-cited high-quality contexts in candlestick literature."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Volume on the doji is at or above the recent average, suggesting both sides committed real size to that balance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

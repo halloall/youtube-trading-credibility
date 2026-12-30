@@ -1,0 +1,83 @@
+{
+  "claim_id": "9971ef7fcbe4da47",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stock daily structure and gap management: launch Stock Market Replay or open the Stock Trading Simulator to step bar-by-bar through 199 historical US stocks (including NVDA, AAPL, TSLA, MSFT, AMZN, and JPM). Each revealed candle forces you to judge daily trend, support/resistance, and overnight gap risk before the next session opens.",
+  "context": "On ChartMini, you can run two focused practice modes in a browser with no registration: Stock daily structure and gap management: launch Stock Market Replay or open the Stock Trading Simulator to step bar-by-bar through 199 historical US stocks (including NVDA, AAPL, TSLA, MSFT, AMZN, and JPM). Fast 5-minute intraday execution pace: open the Day Trading Simulator to replay historical 5-minute forex (14 pairs) and crypto (30 USDT markets) candles at any hour, or go straight to the ChartMini replay workspace. Because future bars remain concealed until you click Next Bar, you get 30 hidden-future decisions in 20 minutes instead of waiting 30 minutes for one delayed Investopedia fill.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA",
+    "AAPL",
+    "TSLA",
+    "MSFT",
+    "AMZN",
+    "JPM"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Each revealed candle forces you to judge daily trend, support/resistance, and overnight gap risk before the next session opens.",
+  "filters": [
+    "gap",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6262,
+    6469
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stock daily structure and gap management: launch Stock Market Replay or open the Stock Trading Simulator to step bar-by-bar through 199 historical US stocks (including NVDA, AAPL, TSLA, MSFT, AMZN, and JPM).",
+  "context_fill_quotes": {
+    "asset": "Stock daily structure and gap management: launch Stock Market Replay or open the Stock Trading Simulator to step bar-by-bar through 199 historical US stocks (including NVDA, AAPL, TSLA, MSFT, AMZN, and JPM)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Stock daily structure and gap management: launch Stock Market Replay or open the Stock Trading Simulator to step bar-by-bar through 199 historical US stocks (including NVDA, AAPL, TSLA, MSFT, AMZN, and JPM)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

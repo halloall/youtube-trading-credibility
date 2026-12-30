@@ -1,0 +1,80 @@
+{
+  "claim_id": "c4dd63345194fb29",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, either it sell from here or it takes out that high and then the buy continues. I don't know if you guys are watching the same thing. Either it sell from there or break out and then we're going to see buys. So, all we do now, so now watch out for the change of character from here on a lower time frame. So, once it gives us our change of character, we start looking for ways to join the sell.",
+  "context": "So, either it sell from here or it takes out that high and then the buy continues. I don't know if you guys are watching the same thing. So, all we do now, so now watch out for the change of character from here on a lower time frame. So, once it gives us our change of character, we start looking for ways to join the sell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, either it sell from here or it takes out that high and then the buy continues.",
+  "exit_rule": "Either it sell from there or break out and then we're going to see buys.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    21041,
+    21123
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, either it sell from here or it takes out that high and then the buy continues.",
+  "context_fill_quotes": {
+    "entry_condition": "So, either it sell from here or it takes out that high and then the buy continues."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, either it sell from here or it takes out that high and then the buy continues."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Either it sell from there or break out and then we're going to see buys."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

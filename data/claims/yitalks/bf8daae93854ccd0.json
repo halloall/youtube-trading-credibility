@@ -1,0 +1,70 @@
+{
+  "claim_id": "bf8daae93854ccd0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "38121439b3424b54",
+  "source_url": "https://chartmini.com/blog/penny-stock-trading-guide",
+  "published_at": "2026-08-13T00:00:00Z",
+  "title": "Penny Stock Trading Guide: Risks, OTC & Due Diligence | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A stock can be volatile and still be a poor trading instrument. Check: bid-ask spread relative to price recent volume and whether activity is concentrated in a short burst visible depth if your broker provides it how price behaves when orders hit the bid or lift the ask whether halts or discontinuous prints have occurred",
+  "context": "Check: bid-ask spread relative to price visible depth if your broker provides it how price behaves when orders hit the bid or lift the ask",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "recent volume and whether activity is concentrated in a short burst",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "recent volume and whether activity is concentrated in a short burst"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "4c19dfaae7be8c8b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9940a9be85ac9a24",
+  "source_url": "https://chartmini.com/blog/crypto-trading-simulator",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "Crypto Trading Simulator: Practice Bitcoin and Ethereum Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Log every trade. Use a trade journal to record each decision — see the template below. Review your results weekly. Look for repeating patterns: cutting winners too early, chasing losses, or entering without confirmation. Simulators generate the data your job is to learn from it. Simulation is a valuable training environment, but it has documented limitations compared to live trading:",
+  "context": "Use a trade journal to record each decision — see the template below. Review your results weekly. Simulators generate the data your job is to learn from it.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Look for repeating patterns: cutting winners too early, chasing losses, or entering without confirmation.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6327,
+    6354
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Review your results weekly.",
+  "context_fill_quotes": {
+    "timeframe": "Review your results weekly."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Review your results weekly."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "c1609f4dff7da675",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So this was this was what um I was going to say that I love to do. Now notice something. Um silver cleared this high and then go to this sell level right here. This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity. Obviously we are seeing break of structure to the downside and what happened?",
+  "context": "So this was this was what um I was going to say that I love to do. Now notice something. This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity. Obviously we are seeing break of structure to the downside and what happened?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Um silver cleared this high and then go to this sell level right here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    41023,
+    41145
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity.",
+  "context_fill_quotes": {
+    "timeframe": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This sell order block, this sell 15 minutes time frame long wick as an order block with this high as it's drawn liquidity."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

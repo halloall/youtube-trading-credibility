@@ -1,0 +1,101 @@
+{
+  "claim_id": "e18afcf37e6a2faa",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f26ad051bf5d880a",
+  "source_url": "https://chartmini.com/blog/covered-call-options-strategy-how-to-generate-consistent-income-from-your-holdings-2026",
+  "published_at": "2026-08-07T00:00:00Z",
+  "title": "Covered Call Strategy: How It Works, Risks, and Assignment | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts. The stock makes the short call covered, but the seller still has an obligation. FINRA explains that sellers of equity options can be assigned and required to complete the transaction defined by the contract.",
+  "context": "The correct comparison uses the actual contract, bid-ask spread, liquidity, event calendar, investor objective, and willingness to sell the shares. Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts. FINRA explains that sellers of equity options can be assigned and required to complete the transaction defined by the contract. For equity options, assignment may occur before expiration.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5702,
+    5867
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts.",
+  "context_fill_quotes": {
+    "entry_condition": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts.",
+    "target": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts.",
+    "timeframe": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For equity options, assignment may occur before expiration."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Avoid rules such as “always sell 30-day calls,” “always use 0.20 delta,” or “target a fixed monthly yield.” Those are strategy versions to test, not universal facts."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

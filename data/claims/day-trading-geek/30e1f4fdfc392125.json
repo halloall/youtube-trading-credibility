@@ -1,0 +1,80 @@
+{
+  "claim_id": "30e1f4fdfc392125",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then my take profit about 6 R somewhere here, right? And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing. And if you watch, it came back, took me out first before continue selling, right? Honestly, I wasn't expecting this, right?",
+  "context": "Then my take profit about 6 R somewhere here, right? And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing. Honestly, I wasn't expecting this, right? Because initially, price came to the level, came close to the key level the first time, dropped, then formed a new key level around here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And if you watch, it came back, took me out first before continue selling, right?",
+  "stop_rule": null,
+  "target_rule": "And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1818,
+    1961
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing.",
+  "context_fill_quotes": {
+    "target": "And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And if you watch this trade run and give about 3 something, didn't get to my normal 4 or didn't get to full take profit right before reversing."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

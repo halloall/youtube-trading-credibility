@@ -1,0 +1,97 @@
+{
+  "claim_id": "e0fe612636469000",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "377e87af8e61ea0d",
+  "source_url": "https://chartmini.com/blog/candlestick-patterns-that-actually-work-high-probability-trading-setups-2026",
+  "published_at": "2026-06-02T00:00:00Z",
+  "title": "Candlestick Pattern Setups 2026: Confirmation Checklist and Trade Filters | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Day 1: Small green candle closes at $99.80. Day 2: Large red candle opens at $100.20, drops to $96, closes at $97—engulfing Day 1 completely. This is your bearish engulfing. Enter on a pullback to $98-$99. Stop above $100.20. Target $90 (next support). Candle 1: Large bearish candle (downtrend continues)",
+  "context": "Day 2: Large red candle opens at $100.20, drops to $96, closes at $97—engulfing Day 1 completely. This is your bearish engulfing. Stop above $100.20. Target $90 (next support).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Enter on a pullback to $98-$99.",
+  "exit_rule": null,
+  "stop_rule": "Stop above $100.20.",
+  "target_rule": "Target $90 (next support).",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5374,
+    5420
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop above $100.20.",
+  "context_fill_quotes": {
+    "stop": "Stop above $100.20.",
+    "target": "Target $90 (next support)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop above $100.20."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target $90 (next support)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop above $100.20."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target $90 (next support)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

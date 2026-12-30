@@ -1,0 +1,79 @@
+{
+  "claim_id": "20f3d91fc5ba5dc2",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "01bcda8e832943bb",
+  "source_url": "https://swingtradingandcoffee.com/blog/santa-claus-rally-2026",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Santa Rally Likely. The Bottom Isn’t In.",
+  "language": "en",
+  "quoted_text": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only. This post is general education, not financial advice. Nothing here is a recommendation to buy or sell any security. Trading stocks and options involves substantial risk, including the loss of your entire investment. We may hold positions in the securities mentioned.",
+  "context": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only. This post is general education, not financial advice. Trading stocks and options involves substantial risk, including the loss of your entire investment. We may hold positions in the securities mentioned.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Nothing here is a recommendation to buy or sell any security.",
+  "exit_rule": "Nothing here is a recommendation to buy or sell any security.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Trading stocks and options involves substantial risk, including the loss of your entire investment.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19244,
+    19361
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only.",
+  "context_fill_quotes": {
+    "asset": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only.",
+    "timeframe": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Santa, December, first-quarter, midterm and bull-market math is ours, using S&P 500 and Dow daily closes, price only."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,115 @@
+{
+  "claim_id": "2b6b5ef727d7b9bf",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "49ac1092cd7892a5",
+  "source_url": "https://chartmini.com/blog/moving-averages-the-ultimate-guide-to-trend-following-2026",
+  "published_at": "2026-01-04T00:00:00Z",
+  "title": "Moving Averages: The Ultimate Guide to Trend Following | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price below both 50 and 200 SMA = Downtrend Entry signals: Pullback to 50 SMA in uptrend = Buy signal Break below 50 SMA in downtrend = Short signal Trailing stops: In uptrend, trail stop below the 50 SMA Gives the trend room to breathe while protecting you from major reversals",
+  "context": "Entry signals: Pullback to 50 SMA in uptrend = Buy signal Trailing stops: In uptrend, trail stop below the 50 SMA",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Break below 50 SMA in downtrend = Short signal",
+  "exit_rule": "In uptrend, trail stop below the 50 SMA",
+  "stop_rule": "In uptrend, trail stop below the 50 SMA",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6256,
+    6295
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In uptrend, trail stop below the 50 SMA",
+  "context_fill_quotes": {
+    "stop": "In uptrend, trail stop below the 50 SMA",
+    "exit": "In uptrend, trail stop below the 50 SMA"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "In uptrend, trail stop below the 50 SMA"
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "In uptrend, trail stop below the 50 SMA"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "SMA",
+        "operator": "breaks_below",
+        "period": 50.0,
+        "value": null,
+        "text": "Break below 50 SMA in downtrend = Short signal"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "breaks_below",
+        "period": 50.0,
+        "value": null,
+        "text": "Break below 50 SMA in downtrend = Short signal"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "In uptrend, trail stop below the 50 SMA"
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "In uptrend, trail stop below the 50 SMA"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 12,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

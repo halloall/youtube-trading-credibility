@@ -1,0 +1,80 @@
+{
+  "claim_id": "efddeeeef1f35a45",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f26ad051bf5d880a",
+  "source_url": "https://chartmini.com/blog/covered-call-options-strategy-how-to-generate-consistent-income-from-your-holdings-2026",
+  "published_at": "2026-08-07T00:00:00Z",
+  "title": "Covered Call Strategy: How It Works, Risks, and Assignment | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Yes. U.S. equity options can be assigned before expiration. Early assignment risk can become especially relevant when a short call is in the money near an ex-dividend date, because a call holder may exercise to own the shares and receive the dividend. No. The premium is received when the call is sold, but the combined stock-and-option position can still lose money if the stock falls.",
+  "context": "U.S. equity options can be assigned before expiration. No. The premium is received when the call is sold, but the combined stock-and-option position can still lose money if the stock falls.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "equity options can be assigned before expiration.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Early assignment risk can become especially relevant when a short call is in the money near an ex-dividend date, because a call holder may exercise to own the shares and receive the dividend.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12541,
+    12590
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "equity options can be assigned before expiration.",
+  "context_fill_quotes": {
+    "entry_condition": "equity options can be assigned before expiration."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "equity options can be assigned before expiration."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "equity options can be assigned before expiration."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "4d91b3b2072f72b5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "BMNmwWm03TQ",
+  "source_url": "https://www.youtube.com/watch?v=BMNmwWm03TQ",
+  "published_at": "2026-10-30T17:36:26Z",
+  "title": "Market Structure (algo)",
+  "language": "en",
+  "quoted_text": "This market currently is going up where you are seeing higher highs, higher lows, higher highs, higher lows, higher highs, higher lows, higher high. Now, like I said, you might be on your certain time frame 15 minutes and then someone is looking for buys. Or you you are looking for buy and then someone somewhere is looking for sell. Meaning you are trading in the opposite side.",
+  "context": "This market currently is going up where you are seeing higher highs, higher lows, higher highs, higher lows, higher highs, higher lows, higher high. Now, like I said, you might be on your certain time frame 15 minutes and then someone is looking for buys. Meaning you are trading in the opposite side. He is seeing the break of structure to the downside while you are seeing break of structure to the upside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Or you you are looking for buy and then someone somewhere is looking for sell.",
+  "exit_rule": "Or you you are looking for buy and then someone somewhere is looking for sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15050,
+    15156
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, like I said, you might be on your certain time frame 15 minutes and then someone is looking for buys.",
+  "context_fill_quotes": {
+    "timeframe": "Now, like I said, you might be on your certain time frame 15 minutes and then someone is looking for buys."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, like I said, you might be on your certain time frame 15 minutes and then someone is looking for buys."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

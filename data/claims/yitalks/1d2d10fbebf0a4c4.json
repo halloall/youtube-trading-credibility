@@ -1,0 +1,113 @@
+{
+  "claim_id": "1d2d10fbebf0a4c4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stop loss: Below the low of the first 5-minute candle. Target: The gap percentage projected above the opening price (e.g., a 5% gap → target an additional 3-5% from the open). Only trade gaps driven by fundamental catalysts (earnings, contract wins, FDA approvals) — not random noise gaps.",
+  "context": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle. Stop loss: Below the low of the first 5-minute candle. Only trade gaps driven by fundamental catalysts (earnings, contract wins, FDA approvals) — not random noise gaps. Volume must be at least 2x the average daily volume.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle.",
+  "exit_rule": "Target: The gap percentage projected above the opening price (e.g., a 5% gap → target an additional 3-5% from the open).",
+  "stop_rule": "Stop loss: Below the low of the first 5-minute candle.",
+  "target_rule": "Target: The gap percentage projected above the opening price (e.g., a 5% gap → target an additional 3-5% from the open).",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Target: The gap percentage projected above the opening price (e.g., a 5% gap → target an additional 3-5% from the open). Only trade gaps driven by fundamental catalysts (earnings, contract wins, FDA approvals) — not random noise gaps.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4662,
+    5120
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle.",
+    "stop": "Stop loss: Below the low of the first 5-minute candle.",
+    "timeframe": "Volume must be at least 2x the average daily volume."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss: Below the low of the first 5-minute candle."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Volume must be at least 2x the average daily volume."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Entry trigger: If the first 5-minute candle is bullish (closes near its high), buy on the close of that candle."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss: Below the low of the first 5-minute candle."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Target: The gap percentage projected above the opening price (e.g., a 5% gap → target an additional 3-5% from the open)."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

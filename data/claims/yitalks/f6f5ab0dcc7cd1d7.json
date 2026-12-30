@@ -1,0 +1,94 @@
+{
+  "claim_id": "f6f5ab0dcc7cd1d7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f4d2650fc48270e4",
+  "source_url": "https://chartmini.com/blog/does-robinhood-have-paper-trading",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Does Robinhood Have Paper Trading? (2026 Options & Demo) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Verify that your setup produces positive expectancy before live market speed gets involved. Test broker ticket entry at realistic account size. If you plan to fund a live Robinhood account with $1,500, size your simulated trades as if you only have $1,500—even if the paper account grants $100,000 in virtual cash.",
+  "context": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets. Verify that your setup produces positive expectancy before live market speed gets involved. If you plan to fund a live Robinhood account with $1,500, size your simulated trades as if you only have $1,500—even if the paper account grants $100,000 in virtual cash. Account for live execution friction.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Test broker ticket entry at realistic account size.",
+  "exit_rule": null,
+  "stop_rule": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets.",
+  "target_rule": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8840,
+    8956
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets.",
+  "context_fill_quotes": {
+    "stop": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets.",
+    "target": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Open ChartMini Market Replay, hide future candles, and log 30 setups with predefined invalidation stops and targets."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "925f3177dbe6eaaf",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Real market swings rarely stop at the exact same tick. Most objective rule sets allow Peak 2 to finish within a predeclared volatility band around Peak 1, such as plus or minus 0.25 to 0.50 times the 14-bar Average True Range (ATR) or within 0.5% to 1.5% on daily stock charts, provided Peak 2 fails to close and hold above the Peak 1 resistance zone.",
+  "context": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio. Real market swings rarely stop at the exact same tick.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.5%",
+      "1.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8698,
+    8960
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio.",
+  "context_fill_quotes": {
+    "stop": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "On an immediate neckline-breakdown entry, the structural stop goes above the breakdown candle high or above the midpoint of the pattern range, though the wider stop distance reduces the reward-to-risk ratio."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

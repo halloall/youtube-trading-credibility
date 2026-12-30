@@ -1,0 +1,77 @@
+{
+  "claim_id": "f0c1dae98c837fd2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fecb5557acf8b732",
+  "source_url": "https://chartmini.com/blog/how-to-trade-forex-first-position",
+  "published_at": "2026-04-24T00:00:00Z",
+  "title": "How to trade forex: from zero to your first position | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This trade log is what converts individual trades into actual learning. Without it, you're accumulating experience without being able to analyze it. With it, after 50 trades you can see patterns: which setups work, which sessions you perform better in, whether you exit too early or hold too long. What's the best time of day to place my first trade?",
+  "context": "This trade log is what converts individual trades into actual learning. Without it, you're accumulating experience without being able to analyze it. What's the best time of day to place my first trade? The London session, especially EUR/USD between 8:00-12:00 AM London time (3:00-7:00 AM New York time).",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "With it, after 50 trades you can see patterns: which setups work, which sessions you perform better in, whether you exit too early or hold too long.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This trade log is what converts individual trades into actual learning. With it, after 50 trades you can see patterns: which setups work, which sessions you perform better in, whether you exit too early or hold too long.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 50,
+    "period": null,
+    "raw": [
+      "50 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "With it, after 50 trades you can see patterns: which setups work, which sessions you perform better in, whether you exit too early or hold too long."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "f31aef93107eaa23",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "af33c14d3a470aac",
+  "source_url": "https://chartmini.com/blog/5-technical-indicators-every-new-trader-should-learn-first-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "5 Best Technical Indicators for Beginners in 2026: Learning Order, Examples, and Practice Tips | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A valid breakout should be accompanied by above-average volume (typically 1.5 to 2 times the average daily volume). This indicates that institutional funds are committing capital to the move. If the price rises but volume steadily decreases, it shows a lack of buying conviction. This \"low-volume rally\" is unsustainable and often leads to sharp reversals.",
+  "context": "A valid breakout should be accompanied by above-average volume (typically 1.5 to 2 times the average daily volume). This indicates that institutional funds are committing capital to the move. This \"low-volume rally\" is unsustainable and often leads to sharp reversals. Analyzing Volume in Isolation: High volume alone does not tell you where the market is going.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If the price rises but volume steadily decreases, it shows a lack of buying conviction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3310,
+    3425
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A valid breakout should be accompanied by above-average volume (typically 1.5 to 2 times the average daily volume).",
+  "context_fill_quotes": {
+    "timeframe": "A valid breakout should be accompanied by above-average volume (typically 1.5 to 2 times the average daily volume)."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A valid breakout should be accompanied by above-average volume (typically 1.5 to 2 times the average daily volume)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price rises but volume steadily decreases, it shows a lack of buying conviction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

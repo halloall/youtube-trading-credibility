@@ -1,0 +1,79 @@
+{
+  "claim_id": "3003f872a7e89c94",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "OXGyUK4mh9A",
+  "source_url": "https://www.youtube.com/shorts/OXGyUK4mh9A",
+  "published_at": "2026-12-23T20:14:31Z",
+  "title": "MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理",
+  "language": "zh-Hans",
+  "quoted_text": "15 分钟整体结构还是看涨的 下方盘整 拿掉低点之后向上突破 这里是 15 分钟看涨 FVG 所以我在这里离场",
+  "context": "15 分钟整体结构还是看涨的 下方盘整 这里是 15 分钟看涨 FVG 所以我在这里离场",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    338,
+    353
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "这里是 15 分钟看涨 FVG",
+  "context_fill_quotes": {
+    "timeframe": "这里是 15 分钟看涨 FVG"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "这里是 15 分钟看涨 FVG"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

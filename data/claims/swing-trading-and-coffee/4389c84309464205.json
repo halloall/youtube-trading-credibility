@@ -1,0 +1,78 @@
+{
+  "claim_id": "4389c84309464205",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "8f1bc958f2d689b8",
+  "source_url": "https://swingtradingandcoffee.com/blog/21-50-ema-system",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "How to trade with the 21/50 EMA system",
+  "language": "en",
+  "quoted_text": "Moving averages lag, so by the time they cross, price has usually been moving for a while. That's why the cross works better as confirmation, or a warning, than as a trade signal on its own. A cross below the 50 doesn't mean \"short it tomorrow.\" It means the uptrend you were trading is over until proven otherwise, so stop buying the dips. Where the system falls short No indicator works everywhere.",
+  "context": "Moving averages lag, so by the time they cross, price has usually been moving for a while. That's why the cross works better as confirmation, or a warning, than as a trade signal on its own. Where the system falls short No indicator works everywhere.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A cross below the 50 doesn't mean \"short it tomorrow.\" It means the uptrend you were trading is over until proven otherwise, so stop buying the dips.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A cross below the 50 doesn't mean \"short it tomorrow.\" It means the uptrend you were trading is over until proven otherwise, so stop buying the dips."
+      },
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "A cross below the 50 doesn't mean \"short it tomorrow.\" It means the uptrend you were trading is over until proven otherwise, so stop buying the dips."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

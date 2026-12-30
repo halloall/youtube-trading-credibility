@@ -1,0 +1,97 @@
+{
+  "claim_id": "2f88d3fe868bd0b8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2785fbcccbaf1cd3",
+  "source_url": "https://chartmini.com/blog/advanced-trendspider-features-automated-trendline-detection-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "Advanced TrendSpider Features: Automated Trendline Detection | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Execution: Enter on the open of the bar following the rejection candle. Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range). Breakouts often fail when momentum traders chase the initial breakout candle. Waiting for a retest provides a measurable risk-to-reward ratio:",
+  "context": "Execution: Enter on the open of the bar following the rejection candle. Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range). Waiting for a retest provides a measurable risk-to-reward ratio: Qualification: A strong-bodied candle must close entirely beyond the trendline, with volume expanding at least 1.5 times the 20-period moving average of volume.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "Range",
+  "entry_rule": "Execution: Enter on the open of the bar following the rejection candle.",
+  "exit_rule": null,
+  "stop_rule": "Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range).",
+  "target_rule": null,
+  "risk_rule": "Waiting for a retest provides a measurable risk-to-reward ratio:",
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3253,
+    3446
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Execution: Enter on the open of the bar following the rejection candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Execution: Enter on the open of the bar following the rejection candle.",
+    "stop": "Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Execution: Enter on the open of the bar following the rejection candle."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Execution: Enter on the open of the bar following the rejection candle."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": 0.5,
+      "unit": "atr",
+      "text": "Place the stop loss beyond the extreme wick of the test candle plus a volatility cushion of 0.5 ATR (Average True Range)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

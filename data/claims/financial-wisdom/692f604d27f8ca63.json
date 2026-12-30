@@ -1,0 +1,66 @@
+{
+  "claim_id": "692f604d27f8ca63",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "This reversal could be reclamation or undercut of the AV WAP anchored at the first candle of the day or of the nearest moving average. For example, he recently took mean reversal trades in SNDK when the stock was 25% down from the nine EMA on the 25th of November. He first bought the reclamation of AV WAP anchored on the first candle on the five minute chart, and he was stopped out.",
+  "context": "Once you find such stretched conditions, go intraday and look for reversal on a smaller one to 15 minute timeframe. This reversal could be reclamation or undercut of the AV WAP anchored at the first candle of the day or of the nearest moving average. He first bought the reclamation of AV WAP anchored on the first candle on the five minute chart, and he was stopped out. He then bought it again here when the price reclaimed the nine EMA on the five minute chart.",
+  "asset_class": "equity",
+  "assets": [
+    "SNDK"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "For example, he recently took mean reversal trades in SNDK when the stock was 25% down from the nine EMA on the 25th of November.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SNDK",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

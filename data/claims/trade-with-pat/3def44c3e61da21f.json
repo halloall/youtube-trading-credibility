@@ -1,0 +1,67 @@
+{
+  "claim_id": "3def44c3e61da21f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "yrxpSTe39Lw",
+  "source_url": "https://www.youtube.com/watch?v=yrxpSTe39Lw",
+  "published_at": "2026-12-18T16:17:26Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD FULL PORT Friday!)",
+  "language": "en",
+  "quoted_text": "Anyways, we're on the charts. We're trying to find something here. I'm thinking about going short, you know, you kind of have to go short in a market like this. Let's pull that orb off of the chart. Probably something like this is what I'm going to do for my first high risk entry.",
+  "context": "Anyways, we're on the charts. We're trying to find something here. Let's pull that orb off of the chart. Probably something like this is what I'm going to do for my first high risk entry.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "I'm thinking about going short, you know, you kind of have to go short in a market like this.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Probably something like this is what I'm going to do for my first high risk entry.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

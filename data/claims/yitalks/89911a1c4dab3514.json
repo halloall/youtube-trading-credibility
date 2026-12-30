@@ -1,0 +1,80 @@
+{
+  "claim_id": "89911a1c4dab3514",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "592368e48bc60c51",
+  "source_url": "https://chartmini.com/blog/options-trading-for-beginners",
+  "published_at": "2026-08-08T00:00:00Z",
+  "title": "Options Trading for Beginners: Calls, Puts & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Buying a put is not the same as short-selling shares. A long put has an expiration date and premium at risk short stock involves borrowing and different financing, margin, recall, and loss characteristics. The short-selling mechanics guide owns that comparison in more detail. For a standard call: In the money (ITM): underlying price is above the strike.",
+  "context": "A long put has an expiration date and premium at risk short stock involves borrowing and different financing, margin, recall, and loss characteristics. For a standard call: In the money (ITM): underlying price is above the strike.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "short stock involves borrowing and different financing, margin, recall, and loss characteristics.",
+  "exit_rule": "The short-selling mechanics guide owns that comparison in more detail.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A long put has an expiration date and premium at risk",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3183,
+    3280
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "short stock involves borrowing and different financing, margin, recall, and loss characteristics.",
+  "context_fill_quotes": {
+    "entry_condition": "short stock involves borrowing and different financing, margin, recall, and loss characteristics."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "short stock involves borrowing and different financing, margin, recall, and loss characteristics."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "In the money (ITM): underlying price is above the strike."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "aca0e93a820abc86",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c319f49e6f9bbf16",
+  "source_url": "https://chartmini.com/blog/backtesting-mastery-how-to-validate-your-trading-strategy-before-risking-real-money-2026",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "Backtesting Test Plan: Define Rules Before You Run It | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs. This statement is more useful than “buy strong charts” because it can be translated into observable rules and challenged by evidence. Write the initial rules before opening the test results.",
+  "context": "After a directional move, a controlled pullback that holds above a previously broken boundary may indicate that the prior direction remains intact. The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs. Write the initial rules before opening the test results. At minimum, define:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2799,
+    2918
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs.",
+  "context_fill_quotes": {
+    "entry_condition": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After a directional move, a controlled pullback that holds above a previously broken boundary may indicate that the prior direction remains intact."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The test will examine whether a rules-based continuation entry behaves differently from a simple benchmark after costs."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Write the initial rules before opening the test results."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

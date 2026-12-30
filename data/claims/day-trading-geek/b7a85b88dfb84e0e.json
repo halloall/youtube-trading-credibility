@@ -1,0 +1,75 @@
+{
+  "claim_id": "b7a85b88dfb84e0e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Right? The breakout I told you guys that I'm You guys even know about it already. So I'm trading this breakout Right? So on this now they don't no gold. Gold is not here.",
+  "context": "Right? The breakout I told you guys that I'm You guys even know about it already. So on this now they don't no gold. Gold is not here.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    41678,
+    41695
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Gold is not here.",
+  "context_fill_quotes": {
+    "asset": "Gold is not here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Gold is not here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "b8911db7a58b0572",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c522c07f08ac2467",
+  "source_url": "https://chartmini.com/blog/adx-indicator-explained",
+  "published_at": "2026-07-01T00:00:00Z",
+  "title": "ADX Indicator Explained: How to Measure Trend Strength Without Chasing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It does not guarantee continuation: Just because the ADX is at 30 does not mean the trend won't reverse on the very next candle. It does not generate automatic buy/sell signals: Mechanical rules (like \"buy when ADX crosses 25\") often fail because they ignore broader market context, support and resistance, and price action.",
+  "context": "It is calculated using moving averages of past price data, meaning it tells you what the trend has been doing, not what it will do next. It does not guarantee continuation: Just because the ADX is at 30 does not mean the trend won't reverse on the very next candle. It is not meant to be used in isolation: The ADX should be combined with other tools to form a complete thesis. Instead of treating the ADX as a magic signal generator, professional traders use it as a contextual filter.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "It does not generate automatic buy/sell signals: Mechanical rules (like \"buy when ADX crosses 25\") often fail because they ignore broader market context, support and resistance, and price action.",
+  "exit_rule": "It does not generate automatic buy/sell signals: Mechanical rules (like \"buy when ADX crosses 25\") often fail because they ignore broader market context, support and resistance, and price action.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "ADX",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "It does not generate automatic buy/sell signals: Mechanical rules (like \"buy when ADX crosses 25\") often fail because they ignore broader market context, support and resistance, and price action."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

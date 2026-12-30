@@ -1,0 +1,80 @@
+{
+  "claim_id": "7364793c25edab85",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this. Notice we have a sell key level right here at the top. This little time print sell key level. Right? And that's where the price started rejecting from.",
+  "context": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this. Notice we have a sell key level right here at the top. Right? And that's where the price started rejecting from.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this.",
+  "exit_rule": "This little time print sell key level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9913,
+    10035
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this.",
+  "context_fill_quotes": {
+    "entry_condition": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, that buy was a a low probability trades and then it's not a trade I was willing to risk and the simple reason is this."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Notice we have a sell key level right here at the top."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "659ea043a1091e5f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So for that reason I get I got in on the sell but this sell was a break even trade. You know I talked I told you guys that it was a break even trade because I had my break even when the price was about 3 RR profit. My stop loss like this. So the trade was given about times three of my risk.",
+  "context": "So for that reason I get I got in on the sell but this sell was a break even trade. You know I talked I told you guys that it was a break even trade because I had my break even when the price was about 3 RR profit. So the trade was given about times three of my risk. So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "My stop loss like this.",
+  "target_rule": "So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry.",
+  "risk_rule": "So the trade was given about times three of my risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    34032,
+    34221
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry.",
+  "context_fill_quotes": {
+    "target": "So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So if my approach was telling me to take profit at 3 RR on my edge I do go for 3 RR this would this would not be a break even trade rather it would have been a losing a winning trade sorry."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

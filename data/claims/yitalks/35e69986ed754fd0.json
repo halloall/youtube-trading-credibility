@@ -1,0 +1,82 @@
+{
+  "claim_id": "35e69986ed754fd0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "60148582573cd51c",
+  "source_url": "https://chartmini.com/blog/bull-flag-cheat-sheet-everything-you-need-to-know",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Bull Flag Cheat Sheet: Everything You Need to Know | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is a critical step — premature entry on a wick that reverses is one of the most common mistakes. Step 6 — Check volume and follow-through. If volume data is available, check whether the breakout candle shows volume expansion compared to the flag period. Also observe whether the next one or two candles follow through in the breakout direction or immediately reverse.",
+  "context": "This is a critical step — premature entry on a wick that reverses is one of the most common mistakes. Step 6 — Check volume and follow-through. Also observe whether the next one or two candles follow through in the breakout direction or immediately reverse. Step 7 — Define invalidation before acting.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Step 7 — Define invalidation before acting.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6061,
+    6104
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Step 7 — Define invalidation before acting.",
+  "context_fill_quotes": {
+    "stop": "Step 7 — Define invalidation before acting."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Step 7 — Define invalidation before acting."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Step 7 — Define invalidation before acting."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

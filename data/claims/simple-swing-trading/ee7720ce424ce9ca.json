@@ -1,0 +1,75 @@
+{
+  "claim_id": "ee7720ce424ce9ca",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "So if it's 90 to 100% the index is more likely to be making fresh highs. If it's 0 to 10% then we're at peak panic. So the average position from 2010 to 2026 is 83%. So the index is usually bullish. Fear is actually extremely rare and there were only 86 trading days when the S&P was below 10% according to my records.",
+  "context": "So if it's 90 to 100% the index is more likely to be making fresh highs. If it's 0 to 10% then we're at peak panic. So the index is usually bullish. Fear is actually extremely rare and there were only 86 trading days when the S&P was below 10% according to my records.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%",
+      "10%",
+      "83%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    569,
+    688
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fear is actually extremely rare and there were only 86 trading days when the S&P was below 10% according to my records.",
+  "context_fill_quotes": {
+    "timeframe": "Fear is actually extremely rare and there were only 86 trading days when the S&P was below 10% according to my records."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Fear is actually extremely rare and there were only 86 trading days when the S&P was below 10% according to my records."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

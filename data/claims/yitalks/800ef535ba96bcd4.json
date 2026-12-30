@@ -1,0 +1,108 @@
+{
+  "claim_id": "800ef535ba96bcd4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "73e3433fb90a9c39",
+  "source_url": "https://chartmini.com/blog/elliott-wave-theory-guide",
+  "published_at": "2026-04-06T00:00:00Z",
+  "title": "Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stop loss: Below Wave 1's peak (if it breaks this, the wave count is invalid). Target: Wave 5 projection (often equal to Wave 1 in length). Wave 5 is where the trend ends. Recognizing it saves you from buying the top. Signs that Wave 5 is exhausting: RSI divergence: Price makes a new high, RSI makes a lower high. MACD divergence: MACD histogram declining on new price highs.",
+  "context": "Target: Wave 5 projection (often equal to Wave 1 in length). Wave 5 is where the trend ends. Signs that Wave 5 is exhausting: RSI divergence: Price makes a new high, RSI makes a lower high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Wave 5 is where the trend ends.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target: Wave 5 projection (often equal to Wave 1 in length).",
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4702,
+    4795
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wave 5 is where the trend ends.",
+  "context_fill_quotes": {
+    "entry_condition": "Wave 5 is where the trend ends.",
+    "target": "Target: Wave 5 projection (often equal to Wave 1 in length)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Wave 5 is where the trend ends."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: Wave 5 projection (often equal to Wave 1 in length)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI divergence: Price makes a new high, RSI makes a lower high."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI divergence: Price makes a new high, RSI makes a lower high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: Wave 5 projection (often equal to Wave 1 in length)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

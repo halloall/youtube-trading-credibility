@@ -1,0 +1,81 @@
+{
+  "claim_id": "3667bdc5253acbad",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7fd4778808411d63",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-trading-guide",
+  "published_at": "2026-07-02T00:00:00Z",
+  "title": "Bollinger Bands Explained: How to Read Volatility, Squeezes, and Band Walks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "These settings theoretically contain about 95% of the price action. Is touching the upper band a sell signal? No. According to John Bollinger, touching the upper or lower band is not a buy or sell signal in itself. In strong trends, the price can walk the band and continue pushing higher along the upper band for an extended period. What is a Bollinger Band squeeze?",
+  "context": "Is touching the upper band a sell signal? No. In strong trends, the price can walk the band and continue pushing higher along the upper band for an extended period. What is a Bollinger Band squeeze?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "According to John Bollinger, touching the upper or lower band is not a buy or sell signal in itself.",
+  "exit_rule": "According to John Bollinger, touching the upper or lower band is not a buy or sell signal in itself.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "95%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "According to John Bollinger, touching the upper or lower band is not a buy or sell signal in itself."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal in itself."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

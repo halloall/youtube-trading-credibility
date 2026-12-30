@@ -1,0 +1,76 @@
+{
+  "claim_id": "afc349030637c6d2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6fa63615aca1609a",
+  "source_url": "https://chartmini.com/blog/vwma-tradingview-volume-weighted-moving-average-tutorial",
+  "published_at": "2026-07-12T00:00:00Z",
+  "title": "VWMA TradingView: Volume-Weighted Moving Average Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for price to move through the level. Check whether VWMA is also moving in the breakout direction and leading the SMA. If VWMA confirms and is above SMA, the move may have volume backing. If VWMA lags or diverges, treat the breakout with caution and wait for follow-through. Some traders use a longer-period VWMA (e.g., 50) as a trend filter on daily charts.",
+  "context": "Wait for price to move through the level. Check whether VWMA is also moving in the breakout direction and leading the SMA. If VWMA lags or diverges, treat the breakout with caution and wait for follow-through. Some traders use a longer-period VWMA (e.g., 50) as a trend filter on daily charts.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "breakout",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5808,
+    5891
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Some traders use a longer-period VWMA (e.g., 50) as a trend filter on daily charts.",
+  "context_fill_quotes": {
+    "timeframe": "Some traders use a longer-period VWMA (e.g., 50) as a trend filter on daily charts."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Some traders use a longer-period VWMA (e.g., 50) as a trend filter on daily charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

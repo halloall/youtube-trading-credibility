@@ -1,0 +1,71 @@
+{
+  "claim_id": "6c6f35d24487d2ac",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "12af29bbc563f0c3",
+  "source_url": "https://chartmini.com/blog/swing-trading-explained-the-ultimate-guide-for-2026",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Explained: How It Works in 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "There is no mandatory duration. Swing trades commonly span multiple sessions and may last days or weeks. The exit should come from the strategy's target, invalidation, time rule, or other predefined condition rather than an arbitrary calendar limit. There is no universal best timeframe.",
+  "context": "There is no mandatory duration. Swing trades commonly span multiple sessions and may last days or weeks. There is no universal best timeframe. Daily and multi-hour charts are common because they align naturally with multi-session moves, but the correct interval depends on the strategy, market, holding horizon, and data quality.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The exit should come from the strategy's target, invalidation, time rule, or other predefined condition rather than an arbitrary calendar limit.",
+  "stop_rule": null,
+  "target_rule": "The exit should come from the strategy's target, invalidation, time rule, or other predefined condition rather than an arbitrary calendar limit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13509,
+    13695
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Daily and multi-hour charts are common because they align naturally with multi-session moves, but the correct interval depends on the strategy, market, holding horizon, and data quality.",
+  "context_fill_quotes": {
+    "timeframe": "Daily and multi-hour charts are common because they align naturally with multi-session moves, but the correct interval depends on the strategy, market, holding horizon, and data quality."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Daily and multi-hour charts are common because they align naturally with multi-session moves, but the correct interval depends on the strategy, market, holding horizon, and data quality."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

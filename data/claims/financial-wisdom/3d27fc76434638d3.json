@@ -1,0 +1,105 @@
+{
+  "claim_id": "3d27fc76434638d3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "This was easily a 15 R trade for him. He took similar trades in Tesla and Anthropic, which delivered similar results. The logic for longs works in reverse for shorts. He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance.",
+  "context": "This was easily a 15 R trade for him. He took similar trades in Tesla and Anthropic, which delivered similar results. He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance. He anchors it from the gap down or breakdown day, from a prior swing high or from the intraday high of the day.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He took similar trades in Tesla and Anthropic, which delivered similar results.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18522,
+    18791
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He took similar trades in Tesla and Anthropic, which delivered similar results.",
+  "context_fill_quotes": {
+    "entry_condition": "He took similar trades in Tesla and Anthropic, which delivered similar results.",
+    "target": "He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance.",
+    "asset": "He took similar trades in Tesla and Anthropic, which delivered similar results."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "He took similar trades in Tesla and Anthropic, which delivered similar results."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "He took similar trades in Tesla and Anthropic, which delivered similar results."
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "high",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "He anchors it from the gap down or breakdown day, from a prior swing high or from the intraday high of the day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

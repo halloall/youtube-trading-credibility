@@ -1,0 +1,107 @@
+{
+  "claim_id": "2e69df13155207fb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf384b2791d54634",
+  "source_url": "https://chartmini.com/blog/price-action-trading-guide",
+  "published_at": "2026-03-25T00:00:00Z",
+  "title": "Price Action Trading: How to Trade Without Indicators | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry trigger: A bearish candle closes below resistance, confirming the failure. Entry: Sell (short). Stop loss above the false breakout high. Target: The nearest demand zone or structure support. Everyone who bought the breakout is now losing money. As they exit (sell), their selling adds fuel to the downward move. You're not just trading price — you're trading the pain of trapped traders.",
+  "context": "Entry: Sell (short). Stop loss above the false breakout high. Everyone who bought the breakout is now losing money. As they exit (sell), their selling adds fuel to the downward move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Everyone who bought the breakout is now losing money.",
+  "exit_rule": "Target: The nearest demand zone or structure support.",
+  "stop_rule": "Stop loss above the false breakout high.",
+  "target_rule": "Target: The nearest demand zone or structure support.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6786,
+    6936
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Everyone who bought the breakout is now losing money.",
+  "context_fill_quotes": {
+    "entry_condition": "Everyone who bought the breakout is now losing money.",
+    "stop": "Stop loss above the false breakout high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Everyone who bought the breakout is now losing money."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss above the false breakout high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Everyone who bought the breakout is now losing money."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss above the false breakout high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: The nearest demand zone or structure support."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

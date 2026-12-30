@@ -1,0 +1,82 @@
+{
+  "claim_id": "a5da80e4385fe8bc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce02d1e5a0aaae06",
+  "source_url": "https://chartmini.com/blog/ichimoku-cloud-trading-guide",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "Ichimoku Cloud: Formula, Signals, Replay Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "price crossing Kijun wick touching Kijun close testing Kijun and rejecting pullback entering a tolerance zone around Kijun Kijun slope or flatness filter. A “Kijun bounce” cannot be tested until “touch,” “bounce,” and “failure” are defined. The cloud is a zone with two boundaries.",
+  "context": "wick touching Kijun close testing Kijun and rejecting Kijun slope or flatness filter. A “Kijun bounce” cannot be tested until “touch,” “bounce,” and “failure” are defined.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "close testing Kijun and rejecting",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12336,
+    12369
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "close testing Kijun and rejecting",
+  "context_fill_quotes": {
+    "entry_condition": "close testing Kijun and rejecting"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "close testing Kijun and rejecting"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A “Kijun bounce” cannot be tested until “touch,” “bounce,” and “failure” are defined."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

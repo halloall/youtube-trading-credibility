@@ -1,0 +1,73 @@
+{
+  "claim_id": "007e25d6d18a12a9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Price came here then dropped. But if I open another gold charts, if I open another odd forex.com, price did tap in. During the news, price tapped in before selling. So that's price action for you. This one now showed that it did not come back here before dropping on forex.com and Wanda price did go there.",
+  "context": "Price came here then dropped. But if I open another gold charts, if I open another odd forex.com, price did tap in. So that's price action for you. This one now showed that it did not come back here before dropping on forex.com and Wanda price did go there.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "During the news, price tapped in before selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    22444,
+    22529
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But if I open another gold charts, if I open another odd forex.com, price did tap in.",
+  "context_fill_quotes": {
+    "asset": "But if I open another gold charts, if I open another odd forex.com, price did tap in."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "But if I open another gold charts, if I open another odd forex.com, price did tap in."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

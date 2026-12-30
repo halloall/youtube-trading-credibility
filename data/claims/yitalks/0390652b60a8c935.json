@@ -1,0 +1,88 @@
+{
+  "claim_id": "0390652b60a8c935",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b0a400028a8abb23",
+  "source_url": "https://chartmini.com/blog/call-option-payoff-diagram",
+  "published_at": "2026-09-29T00:00:00Z",
+  "title": "Call Option Payoff Diagram: Long vs Short Call P&L | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "At or below the $50 strike: intrinsic value is zero, so the option buyer loses the $3 premium paid. Above the $50 strike: intrinsic value rises dollar-for-dollar with the underlying. The position is still at a net loss until the intrinsic value recovers the $3 premium. This illustrates an important distinction: in-the-money does not automatically mean profitable.",
+  "context": "At or below the $50 strike: intrinsic value is zero, so the option buyer loses the $3 premium paid. Above the $50 strike: intrinsic value rises dollar-for-dollar with the underlying. This illustrates an important distinction: in-the-money does not automatically mean profitable. A $50 call bought for $3 is in-the-money at $51, but at expiration it still has a $2-per-share net loss because the premium has not yet been recovered.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A $50 call bought for $3 is in-the-money at $51, but at expiration it still has a $2-per-share net loss because the premium has not yet been recovered.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3200,
+    3351
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A $50 call bought for $3 is in-the-money at $51, but at expiration it still has a $2-per-share net loss because the premium has not yet been recovered.",
+  "context_fill_quotes": {
+    "entry_condition": "A $50 call bought for $3 is in-the-money at $51, but at expiration it still has a $2-per-share net loss because the premium has not yet been recovered."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A $50 call bought for $3 is in-the-money at $51, but at expiration it still has a $2-per-share net loss because the premium has not yet been recovered."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "At or below the $50 strike: intrinsic value is zero, so the option buyer loses the $3 premium paid."
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Above the $50 strike: intrinsic value rises dollar-for-dollar with the underlying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

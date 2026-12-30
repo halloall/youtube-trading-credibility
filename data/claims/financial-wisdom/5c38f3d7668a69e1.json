@@ -1,0 +1,73 @@
+{
+  "claim_id": "5c38f3d7668a69e1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "_SITixqxJkM",
+  "source_url": "https://www.youtube.com/watch?v=_SITixqxJkM",
+  "published_at": "2026-12-17T15:15:09Z",
+  "title": "How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year",
+  "language": "en",
+  "quoted_text": "Next, we use the longer term EMAs to assess trend consistency and direction. Although this looks like one orange line, it's actually two closely aligned EMAs. We want the faster EMA to be above the slower one, which helps confirm the broader trend direction. The slower EMA must also be rising by at least a specified amount over a set number of candles.",
+  "context": "Next, we use the longer term EMAs to assess trend consistency and direction. Although this looks like one orange line, it's actually two closely aligned EMAs. The slower EMA must also be rising by at least a specified amount over a set number of candles. Again, this helps us identify meaningful momentum rather than just having the EMAs in the right order.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

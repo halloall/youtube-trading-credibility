@@ -1,0 +1,122 @@
+{
+  "claim_id": "b37b7c202c219a1a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When news or a gap pushes the breakdown bar close from $501.00 all the way to $493.50 on a $500.00 neckline (H = $10.00), two-thirds of the measured move is already spent. Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R). Skip extended breakdowns unless price retraces to offer a structural entry.",
+  "context": "Requiring a full candle close below N (and canceling any retest setup if price closes back inside the upper half of the neckline range) protects you from fighting an intact uptrend. When news or a gap pushes the breakdown bar close from $501.00 all the way to $493.50 on a $500.00 neckline (H = $10.00), two-thirds of the measured move is already spent. Skip extended breakdowns unless price retraces to offer a structural entry. A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Skip extended breakdowns unless price retraces to offer a structural entry.",
+  "exit_rule": null,
+  "stop_rule": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6136,
+    6211
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Skip extended breakdowns unless price retraces to offer a structural entry.",
+  "context_fill_quotes": {
+    "entry_condition": "Skip extended breakdowns unless price retraces to offer a structural entry."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Skip extended breakdowns unless price retraces to offer a structural entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Requiring a full candle close below N (and canceling any retest setup if price closes back inside the upper half of the neckline range) protects you from fighting an intact uptrend."
+      },
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "When news or a gap pushes the breakdown bar close from $501.00 all the way to $493.50 on a $500.00 neckline (H = $10.00), two-thirds of the measured move is already spent."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": "above",
+        "period": 0.3,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "ef6c16a482f37614",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9fdf0b698f0a6cbf",
+  "source_url": "https://chartmini.com/blog/how-to-place-first-forex-trade-walkthrough",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "How to Place Your First Forex Trade: Order Ticket Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "different margin treatment. Verify the current terms directly. Do not call a standard stop “guaranteed” because it appears as a line on the chart. The same Buy or Sell action can behave differently depending on account structure. Netting: an opposing transaction reduces or closes an existing net position. Hedging: opposing long and short trades may remain open separately if the account permits it.",
+  "context": "Verify the current terms directly. Do not call a standard stop “guaranteed” because it appears as a line on the chart. Netting: an opposing transaction reduces or closes an existing net position. Hedging: opposing long and short trades may remain open separately if the account permits it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Hedging: opposing long and short trades may remain open separately if the account permits it.",
+  "exit_rule": "The same Buy or Sell action can behave differently depending on account structure.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11623,
+    11716
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Hedging: opposing long and short trades may remain open separately if the account permits it.",
+  "context_fill_quotes": {
+    "entry_condition": "Hedging: opposing long and short trades may remain open separately if the account permits it."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Hedging: opposing long and short trades may remain open separately if the account permits it."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Hedging: opposing long and short trades may remain open separately if the account permits it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

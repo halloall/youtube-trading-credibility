@@ -1,0 +1,106 @@
+{
+  "claim_id": "50b54b29f38c8da2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "NinjaTrader's futures strategy overview highlights trend following as a core framework while reminding traders that simulated backtests differ from live execution. For an illustrative 15-minute long test on MES, set a 21-period exponential moving average (EMA) and require three consecutive completed closes above the EMA while the current EMA sits higher than its value three bars ago.",
+  "context": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle. NinjaTrader's futures strategy overview highlights trend following as a core framework while reminding traders that simulated backtests differ from live execution. Next, wait for a pullback candle whose low touches or pierces the 21-EMA but closes back above the EMA. Model entry on the next bar's open and set initial invalidation one tick below the pullback candle's low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle.",
+  "exit_rule": null,
+  "stop_rule": "Model entry on the next bar's open and set initial invalidation one tick below the pullback candle's low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3510,
+    4263
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle.",
+    "stop": "Model entry on the next bar's open and set initial invalidation one tick below the pullback candle's low."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Model entry on the next bar's open and set initial invalidation one tick below the pullback candle's low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Trend-pullback rules test whether entering after a temporary counter-trend retracement offers better risk control than chasing an extended breakout candle."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Model entry on the next bar's open and set initial invalidation one tick below the pullback candle's low."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

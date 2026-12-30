@@ -1,0 +1,81 @@
+{
+  "claim_id": "d0b6fdae8ccd304e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And while price was moving, while price was going down, I had a re-entry. You guys know what re-entry is? Meaning I got another entry, which was from this breakout block right here. I got this with um with a friend, not not with my student, with a friend. So my stop loss was somewhere around here above that high.",
+  "context": "And while price was moving, while price was going down, I had a re-entry. You guys know what re-entry is? I got this with um with a friend, not not with my student, with a friend. So my stop loss was somewhere around here above that high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Meaning I got another entry, which was from this breakout block right here.",
+  "exit_rule": null,
+  "stop_rule": "So my stop loss was somewhere around here above that high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    32790,
+    32848
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So my stop loss was somewhere around here above that high.",
+  "context_fill_quotes": {
+    "stop": "So my stop loss was somewhere around here above that high."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "So my stop loss was somewhere around here above that high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So my stop loss was somewhere around here above that high."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

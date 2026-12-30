@@ -1,0 +1,84 @@
+{
+  "claim_id": "32407150d994baca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "220e5630a81dbbff",
+  "source_url": "https://chartmini.com/blog/finviz-elite-heatmap-market-visualization-made-simple-2026",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "Finviz Heatmap (2026): How to Read the Map & Free vs Elite | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Deep green means a stock has already rallied sharply from its prior reference close. Buying solely because a tile looks bright green frequently puts you in right below overhead resistance. Because box area scales with market capitalization, a handful of mega-cap companies dominate visual impressions on the S&P 500 map.",
+  "context": "Review your closed-trade results to check whether your rules produce positive expectancy before risking real capital. Deep green means a stock has already rallied sharply from its prior reference close. Because box area scales with market capitalization, a handful of mega-cap companies dominate visual impressions on the S&P 500 map. Always check smaller industry clusters or equal-weighted ETFs before assuming the whole market agrees.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying solely because a tile looks bright green frequently puts you in right below overhead resistance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11046,
+    11177
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Because box area scales with market capitalization, a handful of mega-cap companies dominate visual impressions on the S&P 500 map.",
+  "context_fill_quotes": {
+    "asset": "Because box area scales with market capitalization, a handful of mega-cap companies dominate visual impressions on the S&P 500 map."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Because box area scales with market capitalization, a handful of mega-cap companies dominate visual impressions on the S&P 500 map."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Buying solely because a tile looks bright green frequently puts you in right below overhead resistance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

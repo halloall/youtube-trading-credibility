@@ -1,0 +1,73 @@
+{
+  "claim_id": "428becfd80f8d8f0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f4d2650fc48270e4",
+  "source_url": "https://chartmini.com/blog/does-robinhood-have-paper-trading",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Does Robinhood Have Paper Trading? (2026 Options & Demo) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Hide future bars and advance candle by candle at your own pace. Place simulated market, limit, and stop orders with automatic stop-loss and take-profit calculation. Rehearse opening-range breakouts on the Day Trading Simulator or daily swing structures on Stock Market Replay.",
+  "context": "ChartMini solves the time bottleneck by letting you step forward through historical stock, forex, and crypto charts one candle at a time with zero registration: Hide future bars and advance candle by candle at your own pace. Rehearse opening-range breakouts on the Day Trading Simulator or daily swing structures on Stock Market Replay. Complete 30 trade repetitions in 20 minutes on a weekend without waiting for the opening bell.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Place simulated market, limit, and stop orders with automatic stop-loss and take-profit calculation.",
+  "stop_rule": "Place simulated market, limit, and stop orders with automatic stop-loss and take-profit calculation.",
+  "target_rule": "Place simulated market, limit, and stop orders with automatic stop-loss and take-profit calculation.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7001,
+    7112
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Rehearse opening-range breakouts on the Day Trading Simulator or daily swing structures on Stock Market Replay.",
+  "context_fill_quotes": {
+    "timeframe": "Rehearse opening-range breakouts on the Day Trading Simulator or daily swing structures on Stock Market Replay."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Rehearse opening-range breakouts on the Day Trading Simulator or daily swing structures on Stock Market Replay."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "0bdf4a50cfaa0456",
+  "channel": "罗尼的图表",
+  "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+  "source_type": "blog",
+  "source_id": "d713b7bb6043f49b",
+  "source_url": "https://www.tradingview.com/chart/BTCUSD/NQBEaUWa-Wait-and-see-BTCUSD/",
+  "published_at": "2020-02-24T10:27:28Z",
+  "title": "Wait and see ! BTCUSD",
+  "language": "zh-Hans",
+  "quoted_text": "Investors are advised to stay on the sidelines, Wait for prices to break out of the range. Long : TP 12000 Short: TP 8500 Feel free to contact me if you have any questions! Follow me ! Show U The Money !",
+  "context": "Wait for prices to break out of the range. Long : TP 12000 Feel free to contact me if you have any questions! Follow me !",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Long : TP 12000",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    157,
+    172
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Long : TP 12000",
+  "context_fill_quotes": {
+    "entry_condition": "Long : TP 12000"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Long : TP 12000"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "range",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Wait for prices to break out of the range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "b086870df0f6f26c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "1b09aeaa627ccbf0",
+  "source_url": "https://swingtradingandcoffee.com/blog/four-stages-of-a-stock",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "The four stages every stock cycles through",
+  "language": "en",
+  "quoted_text": "After a decline, a stock goes quiet. Price moves sideways in a range, the moving average flattens out, and most people stop paying attention. This is where a base forms. It can last for months, and buying too early here mostly means waiting. Stage 2: Markup Price breaks out of the base and starts making higher highs and higher lows. The moving average turns up, and price stays above it.",
+  "context": "Price moves sideways in a range, the moving average flattens out, and most people stop paying attention. This is where a base forms. Stage 2: Markup Price breaks out of the base and starts making higher highs and higher lows.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "This is where a base forms.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    489,
+    516
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is where a base forms.",
+  "context_fill_quotes": {
+    "entry_condition": "This is where a base forms."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This is where a base forms."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Price breaks out of the base and starts making higher highs and higher lows."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

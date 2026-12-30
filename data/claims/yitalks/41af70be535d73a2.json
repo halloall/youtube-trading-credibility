@@ -1,0 +1,80 @@
+{
+  "claim_id": "41af70be535d73a2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0afcce1658ca97d0",
+  "source_url": "https://chartmini.com/blog/short-selling-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Short Selling Explained: How It Works, Risks, and Bearish Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the price goes up, you must buy them back at a higher price, taking a loss. Why is short selling risky? Short selling is risky primarily because there is no cap on how high a stock's price can go, meaning potential losses are theoretically unlimited. Additionally, it involves borrowing costs, the risk of a margin call if the position moves against you, and the threat of a short squeeze.",
+  "context": "If the price goes up, you must buy them back at a higher price, taking a loss. Why is short selling risky? Additionally, it involves borrowing costs, the risk of a margin call if the position moves against you, and the threat of a short squeeze. Can losses from short selling be unlimited?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "If the price goes up, you must buy them back at a higher price, taking a loss.",
+  "exit_rule": "Short selling is risky primarily because there is no cap on how high a stock's price can go, meaning potential losses are theoretically unlimited.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Additionally, it involves borrowing costs, the risk of a margin call if the position moves against you, and the threat of a short squeeze.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6485,
+    6563
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the price goes up, you must buy them back at a higher price, taking a loss.",
+  "context_fill_quotes": {
+    "entry_condition": "If the price goes up, you must buy them back at a higher price, taking a loss."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If the price goes up, you must buy them back at a higher price, taking a loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price goes up, you must buy them back at a higher price, taking a loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

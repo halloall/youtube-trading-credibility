@@ -1,0 +1,77 @@
+{
+  "claim_id": "be59e6bb2ba6f800",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "So, I entered a long position here. There was no short position taken the indicator showed no short signals here. Additionally, there is a higher time frame judgment, which is that price took out the London session low—the London session low is here, and it had already been taken out earlier.",
+  "context": "So, I entered a long position here. There was no short position taken Additionally, there is a higher time frame judgment, which is that price took out the London session low—the London session low is here, and it had already been taken out earlier. So, for the indicator's higher time frame, one factor is the session high and low, which is a primary condition, and the other is the daily high and low , PDL and PDH.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18150,
+    18317
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, for the indicator's higher time frame, one factor is the session high and low, which is a primary condition, and the other is the daily high and low , PDL and PDH.",
+  "context_fill_quotes": {
+    "timeframe": "So, for the indicator's higher time frame, one factor is the session high and low, which is a primary condition, and the other is the daily high and low , PDL and PDH."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, for the indicator's higher time frame, one factor is the session high and low, which is a primary condition, and the other is the daily high and low , PDL and PDH."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

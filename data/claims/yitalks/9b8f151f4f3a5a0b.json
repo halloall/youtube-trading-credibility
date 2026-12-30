@@ -1,0 +1,80 @@
+{
+  "claim_id": "9b8f151f4f3a5a0b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "154c338f51f82d2f",
+  "source_url": "https://chartmini.com/blog/cryptocurrency-trading-for-beginners-a-complete-getting-started-guide-2026",
+  "published_at": "2026-10-25T00:00:00Z",
+  "title": "Cryptocurrency Trading for Beginners in 2026: How to Practice BTC, ETH, and SOL Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Funding Rate: Periodic payment between long and short positions in perpetual futures Leverage: Borrowed capital that amplifies position size Liquidation: Forced closure when margin falls below required level Support/Resistance: Price levels where buying or selling interest tends to appear Gas Fees: Blockchain transaction costs Choose one asset first—usually BTC or ETH",
+  "context": "Leverage: Borrowed capital that amplifies position size Liquidation: Forced closure when margin falls below required level Gas Fees: Blockchain transaction costs Choose one asset first—usually BTC or ETH",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Support/Resistance: Price levels where buying or selling interest tends to appear",
+  "exit_rule": "Support/Resistance: Price levels where buying or selling interest tends to appear",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Leverage: Borrowed capital that amplifies position size",
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Support/Resistance: Price levels where buying or selling interest tends to appear"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

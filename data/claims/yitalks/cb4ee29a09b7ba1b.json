@@ -1,0 +1,95 @@
+{
+  "claim_id": "cb4ee29a09b7ba1b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I like pullbacks to the 50-day moving average, or the daily Kijun-sen if I'm using Ichimoku. A Fibonacci 38.2% or 50% retracement also works. The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level. Before entering, I check two things.",
+  "context": "I like pullbacks to the 50-day moving average, or the daily Kijun-sen if I'm using Ichimoku. A Fibonacci 38.2% or 50% retracement also works. Before entering, I check two things. Is the stock's sector in rotation (leading the broader market, not lagging)?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Before entering, I check two things.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback",
+    "volume",
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "38.2%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4053,
+    4387
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before entering, I check two things.",
+  "context_fill_quotes": {
+    "entry_condition": "Before entering, I check two things.",
+    "timeframe": "I like pullbacks to the 50-day moving average, or the daily Kijun-sen if I'm using Ichimoku."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Before entering, I check two things."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I like pullbacks to the 50-day moving average, or the daily Kijun-sen if I'm using Ichimoku."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

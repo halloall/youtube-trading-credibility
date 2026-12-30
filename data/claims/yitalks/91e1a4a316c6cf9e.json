@@ -1,0 +1,90 @@
+{
+  "claim_id": "91e1a4a316c6cf9e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fc7cbcceb99632a",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategy-golden-cross-and-death-cross-explained-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Golden Cross vs Death Cross Strategy in 2026: How to Avoid False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for a daily candle to close fully across the moving average rather than acting on intraday crosses. Check 200 SMA slope reject golden crosses if the 200 SMA is still sloping downward aggressively. Wait for a retest pullback to the 50 SMA or 200 SMA to improve reward-to-risk ratio. Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "context": "Wait for a daily candle to close fully across the moving average rather than acting on intraday crosses. Check 200 SMA slope Wait for a retest pullback to the 50 SMA or 200 SMA to improve reward-to-risk ratio. Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "target_rule": null,
+  "risk_rule": "Wait for a retest pullback to the 50 SMA or 200 SMA to improve reward-to-risk ratio.",
+  "filters": [
+    "sma",
+    "moving_average",
+    "pullback",
+    "golden_cross"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7022,
+    7410
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Set the protective stop below the most recent swing low rather than right at the crossover price.",
+  "context_fill_quotes": {
+    "stop": "Set the protective stop below the most recent swing low rather than right at the crossover price.",
+    "timeframe": "Wait for a daily candle to close fully across the moving average rather than acting on intraday crosses."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set the protective stop below the most recent swing low rather than right at the crossover price."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Wait for a daily candle to close fully across the moving average rather than acting on intraday crosses."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Set the protective stop below the most recent swing low rather than right at the crossover price."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "1553fb90507f3639",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "H5Rq8IAeMNY",
+  "source_url": "https://www.youtube.com/watch?v=H5Rq8IAeMNY",
+  "published_at": "2026-12-16T22:38:08Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So overall, I gave the setup and I told you guys that I was bearish on gold. So if you watch closely, we're actually bearish, right? We have we are bearish and market is selling. if you see when I started buying gold, maybe from this different order block, took a loss. So you have you have to accept it.",
+  "context": "So overall, I gave the setup and I told you guys that I was bearish on gold. So if you watch closely, we're actually bearish, right? if you see when I started buying gold, maybe from this different order block, took a loss. So you have you have to accept it.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So overall, I gave the setup and I told you guys that I was bearish on gold.",
+  "exit_rule": "We have we are bearish and market is selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5927,
+    6003
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So overall, I gave the setup and I told you guys that I was bearish on gold.",
+  "context_fill_quotes": {
+    "entry_condition": "So overall, I gave the setup and I told you guys that I was bearish on gold.",
+    "asset": "So overall, I gave the setup and I told you guys that I was bearish on gold."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So overall, I gave the setup and I told you guys that I was bearish on gold."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So overall, I gave the setup and I told you guys that I was bearish on gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "if you see when I started buying gold, maybe from this different order block, took a loss."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

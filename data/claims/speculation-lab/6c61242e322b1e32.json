@@ -1,0 +1,75 @@
+{
+  "claim_id": "6c61242e322b1e32",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "448cd77276da65b6",
+  "source_url": "https://haowenji.com/articles/x-2113859241899614208",
+  "published_at": "2026-10-24T05:12:32Z",
+  "title": "韩媒说AOA是韩国顶级的炒币高手！一个人赚了2.4 亿美元，把账户翻了40000多倍，公开了140多万条成交记录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "爆仓就当止损 只亏这一份 别的钱不受影响 整个账户也就两三倍杠杆 或者就只做比特币现货 赚了钱 每次把盈利的两成左右提出来",
+  "context": "只亏这一份 别的钱不受影响 或者就只做比特币现货 赚了钱",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "整个账户也就两三倍杠杆",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "只亏这一份 整个账户也就两三倍杠杆",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两三倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1287,
+    1297
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "或者就只做比特币现货",
+  "context_fill_quotes": {
+    "asset": "或者就只做比特币现货"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "或者就只做比特币现货"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

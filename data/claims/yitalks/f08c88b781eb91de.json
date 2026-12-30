@@ -1,0 +1,91 @@
+{
+  "claim_id": "f08c88b781eb91de",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5490dc95135ed716",
+  "source_url": "https://chartmini.com/blog/wedge-pattern-trading-guide",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Measure the vertical distance between the highest and lowest points at the widest part of the wedge (the base height). Project that exact distance from the breakout point in the direction of the break. Contracting volume shows that buying or selling pressure is drying up as price advances deeper into the apex. A subsequent volume surge on the breakout confirms institutional participation.",
+  "context": "Measure the vertical distance between the highest and lowest points at the widest part of the wedge (the base height). Project that exact distance from the breakout point in the direction of the break. A subsequent volume surge on the breakout confirms institutional participation. For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Contracting volume shows that buying or selling pressure is drying up as price advances deeper into the apex.",
+  "exit_rule": "Contracting volume shows that buying or selling pressure is drying up as price advances deeper into the apex.",
+  "stop_rule": "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6055,
+    6190
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low.",
+  "context_fill_quotes": {
+    "stop": "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Contracting volume shows that buying or selling pressure is drying up as price advances deeper into the apex."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

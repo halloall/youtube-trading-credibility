@@ -1,0 +1,98 @@
+{
+  "claim_id": "2f02ad46199863d5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2318b320aaced8b0",
+  "source_url": "https://chartmini.com/blog/triple-top-and-triple-bottom-chart-patterns-guide",
+  "published_at": "2026-10-29T00:00:00Z",
+  "title": "Triple Top & Triple Bottom Patterns: Neckline & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": ": Enter immediately at the close of the candle that breaks through the neckline. Advantage: Guarantees participation in high-velocity breakouts that do not pull back. Disadvantage: The stop loss must sit above the breakdown candle or the recent swing high, which creates a wider dollar risk and lower reward-to-risk multiple. .",
+  "context": ": Enter immediately at the close of the candle that breaks through the neckline. Advantage: Guarantees participation in high-velocity breakouts that do not pull back. . : Wait for price to pull back and test the broken neckline from the opposite side.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": ": Enter immediately at the close of the candle that breaks through the neckline.",
+  "exit_rule": null,
+  "stop_rule": "Disadvantage: The stop loss must sit above the breakdown candle or the recent swing high, which creates a wider dollar risk and lower reward-to-risk multiple.",
+  "target_rule": null,
+  "risk_rule": "Disadvantage: The stop loss must sit above the breakdown candle or the recent swing high, which creates a wider dollar risk and lower reward-to-risk multiple.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4397,
+    4477
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": ": Enter immediately at the close of the candle that breaks through the neckline.",
+  "context_fill_quotes": {
+    "entry_condition": ": Enter immediately at the close of the candle that breaks through the neckline."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": ": Enter immediately at the close of the candle that breaks through the neckline."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Advantage: Guarantees participation in high-velocity breakouts that do not pull back."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": ": Wait for price to pull back and test the broken neckline from the opposite side."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Disadvantage: The stop loss must sit above the breakdown candle or the recent swing high, which creates a wider dollar risk and lower reward-to-risk multiple."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

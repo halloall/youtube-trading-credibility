@@ -1,0 +1,96 @@
+{
+  "claim_id": "038a875c5d020dd5",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d55daa5b2fbef4b3",
+  "source_url": "https://haowenji.com/articles/x-2130153438394896384",
+  "published_at": "2026-12-08T04:22:43Z",
+  "title": "真正有用的指标只有10个了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "那期还配了枢轴点 就是拿前一天的最高、最低和收盘算出来的几条线 这组线一天比一天高的时候 价格回到中间那条就做多 我们拿二零二五年到现在的比特币十五分钟图 照这条做了九十次 合起来是亏的",
+  "context": "就是拿前一天的最高、最低和收盘算出来的几条线 这组线一天比一天高的时候 我们拿二零二五年到现在的比特币十五分钟图 照这条做了九十次",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这组线一天比一天高的时候",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "照这条做了九十次 合起来是亏的",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 90,
+    "period": null,
+    "raw": [
+      "做了九十次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3784,
+    3831
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "这组线一天比一天高的时候",
+  "context_fill_quotes": {
+    "entry_condition": "这组线一天比一天高的时候",
+    "asset": "我们拿二零二五年到现在的比特币十五分钟图",
+    "timeframe": "我们拿二零二五年到现在的比特币十五分钟图"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "这组线一天比一天高的时候"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "我们拿二零二五年到现在的比特币十五分钟图"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "我们拿二零二五年到现在的比特币十五分钟图"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就是拿前一天的最高、最低和收盘算出来的几条线"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": "exit or stop",
+  "short_reason": "No explicit exit or stop statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

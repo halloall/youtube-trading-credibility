@@ -1,0 +1,86 @@
+{
+  "claim_id": "4e6ca8a41878dd75",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Or you're just going to motivate you and then help you to do better. Now after that first buy, we are now seeing another break of structure right here. This second buy does not have any clear on liquidity. This was the order block but there was no liquidity protecting it.",
+  "context": "Or you're just going to motivate you and then help you to do better. Now after that first buy, we are now seeing another break of structure right here. This was the order block but there was no liquidity protecting it. I literally saw this but there was no liquidity protecting this order block which is a long wick as an order block on my 15 minutes time frame.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Now after that first buy, we are now seeing another break of structure right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13279,
+    13626
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now after that first buy, we are now seeing another break of structure right here.",
+  "context_fill_quotes": {
+    "entry_condition": "Now after that first buy, we are now seeing another break of structure right here.",
+    "timeframe": "I literally saw this but there was no liquidity protecting this order block which is a long wick as an order block on my 15 minutes time frame."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now after that first buy, we are now seeing another break of structure right here."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I literally saw this but there was no liquidity protecting this order block which is a long wick as an order block on my 15 minutes time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I literally saw this but there was no liquidity protecting this order block which is a long wick as an order block on my 15 minutes time frame."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

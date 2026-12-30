@@ -1,0 +1,92 @@
+{
+  "claim_id": "0e16293123151283",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Separate chart training from fill testing: rehearse pattern recognition on historical bar replay first, then verify order-ticket fills on a live broker demo. Scalping compresses the entire trading cycle—context check, trigger, invalidation stop, and profit exit—into a single intraday impulse leg.",
+  "context": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade. Separate chart training from fill testing: rehearse pattern recognition on historical bar replay first, then verify order-ticket fills on a live broker demo. Whether you scalp major forex pairs, S&P 500 futures, liquid large-cap stocks, or spot crypto, every trade faces the same mathematical constraint: when your target is only a few pips, cents, or ticks wide, the gap between a theoretical chart price",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Scalping compresses the entire trading cycle—context check, trigger, invalidation stop, and profit exit—into a single intraday impulse leg.",
+  "stop_rule": null,
+  "target_rule": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1409,
+    1961
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade.",
+  "context_fill_quotes": {
+    "target": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade.",
+    "asset": "Whether you scalp major forex pairs, S&P 500 futures, liquid large-cap stocks, or spot crypto, every trade faces the same"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Whether you scalp major forex pairs, S&P 500 futures, liquid large-cap stocks, or spot crypto, every trade faces the same"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Define hard skip rules: if a delayed entry shrinks your remaining distance to the target below 1.5x your net risk, skip the trade."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

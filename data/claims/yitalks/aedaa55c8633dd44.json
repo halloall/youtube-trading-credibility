@@ -1,0 +1,83 @@
+{
+  "claim_id": "aedaa55c8633dd44",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "32862fa174c0c594",
+  "source_url": "https://chartmini.com/blog/chart-patterns-cheat-sheet",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "Chart Patterns Cheat Sheet: Visual Guide to 10 Common Formations | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A pattern is not complete until price breaks decisively beyond its boundary. A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level. Entering while a pattern is still forming means you are acting before the market has resolved the structure. Breakouts on higher volume carry more weight than breakouts on thin volume.",
+  "context": "A pattern is not complete until price breaks decisively beyond its boundary. A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level. Breakouts on higher volume carry more weight than breakouts on thin volume. Volume does not need to be dramatically higher every time, but a noticeable expansion compared to the consolidation period suggests conviction behind the move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8799,
+    8903
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level.",
+  "context_fill_quotes": {
+    "entry_condition": "A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A wick poking past a trendline is not a confirmed breakout — the candle needs to close beyond the level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

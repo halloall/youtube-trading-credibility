@@ -1,0 +1,79 @@
+{
+  "claim_id": "0bdcf00e3914fef4",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "You know, that's what people do. Understand it, guys. They will give it a different name and then sell it to you. I might just come out and then say my strategy name is um DG. DG, that's day trading day trading geek.",
+  "context": "You know, that's what people do. Understand it, guys. I might just come out and then say my strategy name is um DG. DG, that's day trading day trading geek.",
+  "asset_class": "equity",
+  "assets": [
+    "DG"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "They will give it a different name and then sell it to you.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    38190,
+    38292
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I might just come out and then say my strategy name is um DG.",
+  "context_fill_quotes": {
+    "asset": "I might just come out and then say my strategy name is um DG.",
+    "timeframe": "DG, that's day trading day trading geek."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I might just come out and then say my strategy name is um DG."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "DG, that's day trading day trading geek."
+    }
+  },
+  "rules_normalised": {
+    "asset": "DG",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

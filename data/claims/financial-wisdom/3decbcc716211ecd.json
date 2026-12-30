@@ -1,0 +1,94 @@
+{
+  "claim_id": "3decbcc716211ecd",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price. A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart. A commonality across three of these setups is the undercut and reclaim.",
+  "context": "SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high. Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price. A commonality across three of these setups is the undercut and reclaim. Price briefly dips below a swing low, a moving average, AVWAP or a gap, flushes out the weak hands and then reclaims it fast.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
+  "exit_rule": null,
+  "stop_rule": "A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart.",
+  "target_rule": null,
+  "risk_rule": "A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart.",
+  "filters": [
+    "ema",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price. A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16254,
+    16364
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
+  "context_fill_quotes": {
+    "entry_condition": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

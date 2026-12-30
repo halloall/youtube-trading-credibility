@@ -1,0 +1,90 @@
+{
+  "claim_id": "05aab796957f48e8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "RSI crosses above 50 from below = Momentum has shifted to the buyers. Look for LONG setups only. RSI crosses below 50 from above = Momentum has shifted to the sellers. Look for SHORT setups only. Don't trade the crossover itself. Use it as a filter for other signals: Check the RSI on the daily chart.",
+  "context": "Look for LONG setups only. RSI crosses below 50 from above = Momentum has shifted to the sellers. Don't trade the crossover itself. Use it as a filter for other signals:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "RSI crosses below 50 from above = Momentum has shifted to the sellers.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8009,
+    8079
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "RSI crosses below 50 from above = Momentum has shifted to the sellers.",
+  "context_fill_quotes": {
+    "entry_condition": "RSI crosses below 50 from above = Momentum has shifted to the sellers."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "RSI crosses below 50 from above = Momentum has shifted to the sellers."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "RSI",
+        "operator": "cross_below",
+        "period": null,
+        "value": 50.0,
+        "text": "RSI crosses below 50 from above = Momentum has shifted to the sellers."
+      },
+      {
+        "block": "crossover",
+        "indicator": "RSI",
+        "operator": "cross_below",
+        "period": null,
+        "value": null,
+        "text": "RSI crosses below 50 from above = Momentum has shifted to the sellers."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

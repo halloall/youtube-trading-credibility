@@ -1,0 +1,72 @@
+{
+  "claim_id": "77450198394fc3d7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "192d088a1e143a7c",
+  "source_url": "https://chartmini.com/blog/is-swing-trading-still-effective-in-2026-complete-analysis",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Is Swing Trading Still Effective in 2026? (Expectancy Audit) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Two traders can both call themselves swing traders while running opposite mathematical models. One trader buys 20-day moving average pullbacks in high-beta semiconductor stocks, holding winners for nine trading days. Another fades overextended Bollinger Band spikes in major forex pairs over 48 hours.",
+  "context": "For setup rules and chart triggers, see the Swing Trading Strategies guide, or review our part-time swing workflow if you manage orders around a daytime job. Two traders can both call themselves swing traders while running opposite mathematical models. Another fades overextended Bollinger Band spikes in major forex pairs over 48 hours. Because these approaches differ in holding duration, volatility profile, overnight gap frequency, and reward-to-risk payoff, claiming a single industry benchmark for swing trading is meaningless.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "One trader buys 20-day moving average pullbacks in high-beta semiconductor stocks, holding winners for nine trading days.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "pullback",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "One trader buys 20-day moving average pullbacks in high-beta semiconductor stocks, holding winners for nine trading days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

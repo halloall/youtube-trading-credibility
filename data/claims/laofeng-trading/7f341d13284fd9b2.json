@@ -1,0 +1,89 @@
+{
+  "claim_id": "7f341d13284fd9b2",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "E2P99pU3IvE",
+  "source_url": "https://www.youtube.com/watch?v=E2P99pU3IvE",
+  "published_at": "2026-12-05T23:00:28Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月4日 星期五",
+  "language": "en",
+  "quoted_text": "Funded accounts do, funded accounts seem to be 35. Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%. At this position, forming a Looks like it still wants to go short-term. But the price is still consolidating right now, not FG It's already 11:10. Let's see the reaction when the price retraces to this OB and this FG.",
+  "context": "Funded accounts do, funded accounts seem to be 35. Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%. But the price is still consolidating right now, not FG It's already 11:10. Let's see the reaction when the price retraces to this OB and this FG.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40%",
+      "35%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13918,
+    14006
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%.",
+  "context_fill_quotes": {
+    "entry_condition": "Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Compared to the original orig inal it was 40%, now it has been low ered, lowered to 35%."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Let's see the reaction when the price retraces to this OB and this FG."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

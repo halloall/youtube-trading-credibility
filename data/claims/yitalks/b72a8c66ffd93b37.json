@@ -1,0 +1,96 @@
+{
+  "claim_id": "b72a8c66ffd93b37",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e4bf631fe85a7b9c",
+  "source_url": "https://chartmini.com/blog/atr-indicator-guide",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "ATR Stop Loss: Calculation & Trailing Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The update is: The second row is the critical case. Replacing 99 with 98 would silently increase the allowed adverse move and turn this into a different rule. For a short, reverse the reference and ratchet direction: A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50. The candidate stops are 101/102/99",
+  "context": "The second row is the critical case. Replacing 99 with 98 would silently increase the allowed adverse move and turn this into a different rule. A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50. The candidate stops are 101/102/99",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50.",
+  "exit_rule": null,
+  "stop_rule": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5377,
+    5492
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50.",
+  "context_fill_quotes": {
+    "entry_condition": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50.",
+    "stop": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": 96.0,
+        "value": null,
+        "text": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50."
+      }
+    ],
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": 1.0,
+      "value": 1.5,
+      "unit": "atr",
+      "text": "A short at 100 with initial stop 103 might record successive lowest lows 98/97/96 and completed ATR 1.50/2.50/1.50."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "17e5b5e6a96da45a",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "oBmd0IU8LBQ",
+  "source_url": "https://www.youtube.com/watch?v=oBmd0IU8LBQ",
+  "published_at": "2026-11-21T11:54:14Z",
+  "title": "Are Stocks Oversold Enough to Buy the Dip? (BTFD Bot Signals)",
+  "language": "en",
+  "quoted_text": "I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing. So I will be watching this page religiously, and if any of these go green or these go green, then I will be buying. But I think there could be a lot further downside to come.",
+  "context": "I would say it'd have a go at filling this gap here, but as we saw earlier with Western Digital, it blew right past this gap, so it could be going a lot lower. I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing. But I think there could be a lot further downside to come. Do you think we'll bounce from here or will the ship keep sinking?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "45%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7057,
+    7201
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing.",
+  "context_fill_quotes": {
+    "entry_condition": "I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I am kind of scared, although my main account is like 45% cash or something, so I will start buying when some really good names start appearing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Do you think we'll bounce from here or will the ship keep sinking?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

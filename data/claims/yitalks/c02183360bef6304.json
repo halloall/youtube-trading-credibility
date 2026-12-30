@@ -1,0 +1,101 @@
+{
+  "claim_id": "c02183360bef6304",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e35ff5a03e961238",
+  "source_url": "https://chartmini.com/blog/moving-averages-sma-ema-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Moving Averages Explained: SMA vs EMA and How to Trade With Them | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Commonly applied to: Forex (EUR/USD, GBP/USD) on the 1-hour and 4-hour charts, and to stock charts. The Setup: Two moving averages — a fast one (50 SMA) and a slow one (200 SMA) — are plotted on the same chart. Golden Cross: The 50 SMA crosses ABOVE the 200 SMA. This signals the beginning of a new bull trend. Buy.",
+  "context": "Commonly applied to: Forex (EUR/USD, GBP/USD) on the 1-hour and 4-hour charts, and to stock charts. The Setup: Two moving averages — a fast one (50 SMA) and a slow one (200 SMA) — are plotted on the same chart. This signals the beginning of a new bull trend. Buy.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "moving_average",
+    "golden_cross",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6442,
+    6759
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buy.",
+  "context_fill_quotes": {
+    "entry_condition": "Buy.",
+    "asset": "Commonly applied to: Forex (EUR/USD, GBP/USD) on the 1-hour and 4-hour charts, and to stock charts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buy."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Commonly applied to: Forex (EUR/USD, GBP/USD) on the 1-hour and 4-hour charts, and to stock charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": 50.0,
+        "value": null,
+        "text": "Golden Cross: The 50 SMA crosses ABOVE the 200 SMA."
+      },
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_above",
+        "period": 200.0,
+        "value": null,
+        "text": "Golden Cross: The 50 SMA crosses ABOVE the 200 SMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

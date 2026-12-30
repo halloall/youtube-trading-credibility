@@ -1,0 +1,86 @@
+{
+  "claim_id": "ba190fb72214bdf7",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "other levels are not under consideration. Feiyun is off the clock already, that's fine, just finish up, the mission is accomplished. The short-selling mission is complete, so I don't need to struggle over whether to close more positions. No need to overthink it. >> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here.",
+  "context": "other levels are not under consideration. Feiyun is off the clock already, that's fine, just finish up, the mission is accomplished. No need to overthink it. >> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": ">> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here.",
+  "exit_rule": "The short-selling mission is complete, so I don't need to struggle over whether to close more positions.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2921,
+    3032
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": ">> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here.",
+  "context_fill_quotes": {
+    "entry_condition": ">> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": ">> I also took a short position in the pre-market, I took a short in the pre-market, right at this level, here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The short-selling mission is complete, so I don't need to struggle over whether to close more positions."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

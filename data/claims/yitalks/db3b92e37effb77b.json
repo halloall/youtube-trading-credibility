@@ -1,0 +1,73 @@
+{
+  "claim_id": "db3b92e37effb77b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "931b507bffda4767",
+  "source_url": "https://chartmini.com/blog/mastering-ichimoku-cloud-advanced-strategies-for-stock-traders-2026",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "Advanced Ichimoku Strategies for Stock Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "unresolved-event frequency. Only then add a trade model. Define order timing, gap handling, spread, slippage, commissions, partial fills, short availability, and halt behavior. A daily candle cannot prove that a stop or limit order was filled at the displayed price.",
+  "context": "unresolved-event frequency. Only then add a trade model. A daily candle cannot prove that a stop or limit order was filled at the displayed price. The CFTC warns that hypothetical and simulated results have inherent limitations because trades were not actually executed and assumptions may understate or overstate liquidity and other market effects.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14127,
+    14216
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A daily candle cannot prove that a stop or limit order was filled at the displayed price.",
+  "context_fill_quotes": {
+    "timeframe": "A daily candle cannot prove that a stop or limit order was filled at the displayed price."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A daily candle cannot prove that a stop or limit order was filled at the displayed price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

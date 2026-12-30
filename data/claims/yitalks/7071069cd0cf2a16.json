@@ -1,0 +1,82 @@
+{
+  "claim_id": "7071069cd0cf2a16",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "05098dd044c63083",
+  "source_url": "https://chartmini.com/blog/crypto-trading-for-beginners",
+  "published_at": "2026-03-13T00:00:00Z",
+  "title": "Crypto Trading for Beginners: A Realistic Guide to Getting Started (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No exceptions. \"HODL\" (Hold On for Dear Life) is an investment strategy, not a trading strategy. If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit. Turning a losing trade into a \"long-term investment\" is how traders lose 50-80% of their capital. Diversification works in investing.",
+  "context": "No exceptions. \"HODL\" (Hold On for Dear Life) is an investment strategy, not a trading strategy. Turning a losing trade into a \"long-term investment\" is how traders lose 50-80% of their capital. Diversification works in investing.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit.",
+  "stop_rule": "If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit. Turning a losing trade into a \"long-term investment\" is how traders lose 50-80% of their capital.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "If you entered a trade with a specific thesis (e.g., \"BTC will bounce from $90,000 support\"), and that thesis is invalidated (BTC breaks below $90,000), you must exit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

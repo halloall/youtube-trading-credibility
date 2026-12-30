@@ -1,0 +1,80 @@
+{
+  "claim_id": "92fa7347eb0ea3b2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96097fce1bf595e2",
+  "source_url": "https://chartmini.com/blog/bull-market-vs-bear-market",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Bull vs Bear Market: Differences & Trading Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "trade frequency may need to fall if no clean boundary exists. Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins.",
+  "context": "mean-reversion hypotheses may become more relevant trade frequency may need to fall if no clean boundary exists. Instead of inventing a completely new strategy for every market label, separate the parts of the system that may reasonably depend on regime. The point is to make regime dependence explicit enough to test.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins.",
+  "exit_rule": "Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins.",
+  "stop_rule": "Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Do not automatically switch from \"trend strategy\" to \"buy support, sell resistance.\" A range strategy still needs a testable definition, including what invalidates the range when a real trend begins."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

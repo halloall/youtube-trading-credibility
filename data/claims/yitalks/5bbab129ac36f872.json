@@ -1,0 +1,97 @@
+{
+  "claim_id": "5bbab129ac36f872",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d8b9bf60979798d3",
+  "source_url": "https://chartmini.com/blog/mt4-vs-mt5-in-2026-the-ultimate-platform-comparison-guide-2026",
+  "published_at": "2026-01-28T00:00:00Z",
+  "title": "MT4 vs MT5 in 2026: The Ultimate Platform Comparison Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Fill or Kill (FOK) and Immediate or Cancel (IOC): Advanced order execution policies used by institutional traders Real-world example: You're trading the E-mini S&P 500 futures. You want to buy if price breaks above 4000, but only if you can get filled below 4002 (to avoid overpaying on a fast spike). In MT4: You'd place a Buy Stop at 4000.",
+  "context": "Fill or Kill (FOK) and Immediate or Cancel (IOC): Advanced order execution policies used by institutional traders Real-world example: You're trading the E-mini S&P 500 futures. In MT4: You'd place a Buy Stop at 4000. When price hits 4000, you get a market fill—possibly at 4005 if the move is fast.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You want to buy if price breaks above 4000, but only if you can get filled below 4002 (to avoid overpaying on a fast spike).",
+  "exit_rule": null,
+  "stop_rule": "In MT4: You'd place a Buy Stop at 4000.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5066,
+    5294
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In MT4: You'd place a Buy Stop at 4000.",
+  "context_fill_quotes": {
+    "stop": "In MT4: You'd place a Buy Stop at 4000.",
+    "asset": "Real-world example: You're trading the E-mini S&P 500 futures."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "In MT4: You'd place a Buy Stop at 4000."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Real-world example: You're trading the E-mini S&P 500 futures."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "You want to buy if price breaks above 4000, but only if you can get filled below 4002 (to avoid overpaying on a fast spike)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "In MT4: You'd place a Buy Stop at 4000."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

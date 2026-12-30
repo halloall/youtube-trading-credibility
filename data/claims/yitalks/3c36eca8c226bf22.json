@@ -1,0 +1,82 @@
+{
+  "claim_id": "3c36eca8c226bf22",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8a4d289732cf6c44",
+  "source_url": "https://chartmini.com/blog/forex-trading-strategies-beginners",
+  "published_at": "2026-05-04T00:00:00Z",
+  "title": "Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Taking trades during these periods produces whipsaw losses. The discipline is waiting for clear trend structure before looking for pullback entries. A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles.",
+  "context": "If price is crossing back and forth over the 20 EMA without making clear higher highs or lower lows, the conditions aren't met. Taking trades during these periods produces whipsaw losses. A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles. With a risk-to-reward ratio of 1.5:1 or better, that win rate is profitable.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Taking trades during these periods produces whipsaw losses. A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "55%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2539,
+    2690
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles.",
+  "context_fill_quotes": {
+    "asset": "A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "assets": {
+      "source": "context",
+      "quote": "A realistic win rate for this setup on EUR/USD 1-hour data is around 45-55%, depending on how strictly you define trend conditions and trigger candles."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

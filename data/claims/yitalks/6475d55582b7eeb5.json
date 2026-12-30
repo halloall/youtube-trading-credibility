@@ -1,0 +1,85 @@
+{
+  "claim_id": "6475d55582b7eeb5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0eae617ac214825f",
+  "source_url": "https://chartmini.com/blog/flag-and-pennant-chart-patterns-guide",
+  "published_at": "2026-11-05T00:00:00Z",
+  "title": "Flag & Pennant Chart Patterns: Anatomy, Math & Breakout Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume. Calculated Profit Target: Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00 Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00 Risk-to-Reward Ratio (R:R):",
+  "context": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume. Calculated Profit Target: Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00 Risk-to-Reward Ratio (R:R):",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00",
+  "stop_rule": null,
+  "target_rule": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00",
+  "risk_rule": "Risk-to-Reward Ratio (R:R):",
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume. Calculated Profit Target:",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "180%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1680,
+    1804
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume.",
+  "context_fill_quotes": {
+    "timeframe": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

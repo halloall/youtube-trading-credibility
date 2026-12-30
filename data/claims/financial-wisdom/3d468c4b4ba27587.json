@@ -1,0 +1,71 @@
+{
+  "claim_id": "3d468c4b4ba27587",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "That's a 10X reward on risk. He shorted DRAM on the 28th of October as the stock pulled back from a correction closer to the 50 EMA. He shorted here using a 15 minute intraday chart as the stock closed below the 9 EMA. While he got stopped out the same day, he still carries double that position due to an order punching error. A gap down saved him the next day.",
+  "context": "That's a 10X reward on risk. He shorted DRAM on the 28th of October as the stock pulled back from a correction closer to the 50 EMA. While he got stopped out the same day, he still carries double that position due to an order punching error. A gap down saved him the next day.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He shorted here using a 15 minute intraday chart as the stock closed below the 9 EMA.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "That's a 10X reward on risk.",
+  "filters": [
+    "ema",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": 9.0,
+        "value": null,
+        "text": "He shorted here using a 15 minute intraday chart as the stock closed below the 9 EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

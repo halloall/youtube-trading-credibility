@@ -1,0 +1,69 @@
+{
+  "claim_id": "8e29b6857ccab014",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "IW2F6rew0I4",
+  "source_url": "https://www.youtube.com/watch?v=IW2F6rew0I4",
+  "published_at": "2026-12-24T18:17:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)",
+  "language": "en",
+  "quoted_text": "But we need a pullback here to get into a trade. I'm not just going to jump in for no reason today. I got to get some sort of a pullback, guys. If I don't get a pullback, I'm not trading today. I've been taking so many high risk trades on stream just to entertain you.",
+  "context": "But we need a pullback here to get into a trade. I'm not just going to jump in for no reason today. If I don't get a pullback, I'm not trading today. I've been taking so many high risk trades on stream just to entertain you.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "I've been taking so many high risk trades on stream just to entertain you.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 11,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "41164b3696198145",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "With the MSS that's when we sell. We don't I'm going to just tell you guys to sell from there with the MSS or this initial zone this lower zone or a buy continuous. The buy continuous for it to get to this key level and then sell from there and once it's at that key level going with the MSS. Not aggressive entry. So something like this on gold.",
+  "context": "With the MSS that's when we sell. We don't I'm going to just tell you guys to sell from there with the MSS or this initial zone this lower zone or a buy continuous. Not aggressive entry. So something like this on gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The buy continuous for it to get to this key level and then sell from there and once it's at that key level going with the MSS.",
+  "exit_rule": "The buy continuous for it to get to this key level and then sell from there and once it's at that key level going with the MSS.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    34743,
+    34774
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So something like this on gold.",
+  "context_fill_quotes": {
+    "asset": "So something like this on gold."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So something like this on gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The buy continuous for it to get to this key level and then sell from there and once it's at that key level going with the MSS."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "abd0544624551146",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The stock now trades at $250, giving you a $1 million+ position with $1 million in unrealized gains. You believe in the company long-term but worry about short-term volatility. You buy $240 puts expiring in 6 months for $15 per share ($75,000 total). Now if Tesla crashes, you can sell at $240—protecting most of your gains.",
+  "context": "The stock now trades at $250, giving you a $1 million+ position with $1 million in unrealized gains. You believe in the company long-term but worry about short-term volatility. Now if Tesla crashes, you can sell at $240—protecting most of your gains. Yes, $75,000 is expensive insurance, but compared to losing hundreds of thousands in a crash?",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You buy $240 puts expiring in 6 months for $15 per share ($75,000 total).",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5136,
+    5209
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now if Tesla crashes, you can sell at $240—protecting most of your gains.",
+  "context_fill_quotes": {
+    "asset": "Now if Tesla crashes, you can sell at $240—protecting most of your gains."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now if Tesla crashes, you can sell at $240—protecting most of your gains."
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

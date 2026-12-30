@@ -1,0 +1,71 @@
+{
+  "claim_id": "b638f92760c5e3a7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "All right, so this was what I I said I was seeing. There's this 30 minutes time frame order block. This last blue candle right here which is where the price got to yesterday, started selling. And notice what I said I missed yesterday. This was the key level from the weekly time frame.",
+  "context": "All right, so this was what I I said I was seeing. There's this 30 minutes time frame order block. And notice what I said I missed yesterday. This was the key level from the weekly time frame.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This last blue candle right here which is where the price got to yesterday, started selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6961,
+    7011
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This was the key level from the weekly time frame.",
+  "context_fill_quotes": {
+    "timeframe": "This was the key level from the weekly time frame."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This was the key level from the weekly time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

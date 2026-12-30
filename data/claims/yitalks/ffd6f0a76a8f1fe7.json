@@ -1,0 +1,75 @@
+{
+  "claim_id": "ffd6f0a76a8f1fe7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d61e0af54961510c",
+  "source_url": "https://chartmini.com/blog/average-true-range-atr-measuring-volatility-for-smarter-trading-2026",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ATR Formula and Free Excel Calculator (Wilder 14) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "always allow a shared warm-up window when reconciling two platforms. Raw ATR carries the asset's quote unit (dollars, pips, or points) and cannot compare differently priced tickers without normalization. ATR Percentage (ATRP = (ATR / Close) × 100) normalizes volatility relative to price. An ATR(14) on a 5-minute chart measures fourteen 5-minute bars (70 minutes), not 14 trading days.",
+  "context": "always allow a shared warm-up window when reconciling two platforms. Raw ATR carries the asset's quote unit (dollars, pips, or points) and cannot compare differently priced tickers without normalization. An ATR(14) on a 5-minute chart measures fourteen 5-minute bars (70 minutes), not 14 trading days. Regular-hours vs.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "ATR Percentage (ATRP = (ATR / Close) × 100) normalizes volatility relative to price.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 100.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 100"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1544,
+    1641
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An ATR(14) on a 5-minute chart measures fourteen 5-minute bars (70 minutes), not 14 trading days.",
+  "context_fill_quotes": {
+    "timeframe": "An ATR(14) on a 5-minute chart measures fourteen 5-minute bars (70 minutes), not 14 trading days."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "An ATR(14) on a 5-minute chart measures fourteen 5-minute bars (70 minutes), not 14 trading days."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

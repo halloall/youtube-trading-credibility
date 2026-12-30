@@ -1,0 +1,90 @@
+{
+  "claim_id": "1c78310b9a0112f8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2605fb5668d53497",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy",
+  "published_at": "2026-10-15T00:00:00Z",
+  "title": "VWAP Trading Strategy: Formula and Session Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Session VWAP, weekly VWAP, Anchored VWAP, Auto-Anchored VWAP, VWMA, and Volume Profile are different tools. Price above VWAP does not prove institutions are buying price below it does not prove they are selling. Trend-following, mean-reversion, crossing, band, and execution-benchmark strategies require different rules.",
+  "context": "Session VWAP, weekly VWAP, Anchored VWAP, Auto-Anchored VWAP, VWMA, and Volume Profile are different tools. Price above VWAP does not prove institutions are buying Trend-following, mean-reversion, crossing, band, and execution-benchmark strategies require different rules. Data-feed, market, session, and volume differences can change the line and the result.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Price above VWAP does not prove institutions are buying",
+  "exit_rule": "price below it does not prove they are selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2527,
+    2691
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Price above VWAP does not prove institutions are buying",
+  "context_fill_quotes": {
+    "entry_condition": "Price above VWAP does not prove institutions are buying",
+    "timeframe": "Session VWAP, weekly VWAP, Anchored VWAP, Auto-Anchored VWAP, VWMA, and Volume Profile are different tools."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Price above VWAP does not prove institutions are buying"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Session VWAP, weekly VWAP, Anchored VWAP, Auto-Anchored VWAP, VWMA, and Volume Profile are different tools."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "VWAP",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Price above VWAP does not prove institutions are buying"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

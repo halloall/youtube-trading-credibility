@@ -1,0 +1,70 @@
+{
+  "claim_id": "7bd8ba4da0ba7c2f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a8ae5584fc8922e4",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategies-that-actually-work-in-2026-2026",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Moving Average Trading Strategies: 5 Rule Sets & Lag Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Because every moving average is calculated from past bars, it smooths noise at the cost of lag. A rule set that captures sustained directional trends on daily index charts can bleed capital through repeated whipsaws when the same market enters a multi-month sideways range.",
+  "context": "No moving-average strategy works in every market environment. Because every moving average is calculated from past bars, it smooths noise at the cost of lag. Instead of asking which moving-average length is magic, ask a testable question: which of the five moving-average rule families fits the market behavior you are targeting, and what objective evidence will make you keep or discard that rule version? Key takeaways:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "A rule set that captures sustained directional trends on daily index charts can bleed capital through repeated whipsaws when the same market enters a multi-month sideways range.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A rule set that captures sustained directional trends on daily index charts can bleed capital through repeated whipsaws when the same market enters a multi-month sideways range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

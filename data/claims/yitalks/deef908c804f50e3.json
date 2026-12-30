@@ -1,0 +1,80 @@
+{
+  "claim_id": "deef908c804f50e3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f26ad051bf5d880a",
+  "source_url": "https://chartmini.com/blog/covered-call-options-strategy-how-to-generate-consistent-income-from-your-holdings-2026",
+  "published_at": "2026-08-07T00:00:00Z",
+  "title": "Covered Call Strategy: How It Works, Risks, and Assignment | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Would assignment create an unwanted tax or portfolio consequence? A roll is two transactions: buy to close the existing short call sell another call with a different strike, expiration, or both. The net debit or credit matters, but it is not the only variable. The new call creates a new cap on upside, a new assignment window, a new expiration, and potentially a new tax consequence. Record:",
+  "context": "A roll is two transactions: buy to close the existing short call The net debit or credit matters, but it is not the only variable. The new call creates a new cap on upside, a new assignment window, a new expiration, and potentially a new tax consequence.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "buy to close the existing short call",
+  "exit_rule": "sell another call with a different strike, expiration, or both.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8545,
+    8581
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "buy to close the existing short call",
+  "context_fill_quotes": {
+    "entry_condition": "buy to close the existing short call"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "buy to close the existing short call"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The new call creates a new cap on upside, a new assignment window, a new expiration, and potentially a new tax consequence."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

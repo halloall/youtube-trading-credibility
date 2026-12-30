@@ -1,0 +1,82 @@
+{
+  "claim_id": "827d0957938615f2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f8fb5535cdf0f3d4",
+  "source_url": "https://chartmini.com/blog/simulated-trade-log-replay-journal",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "How to log simulated trades during replay sessions | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Grade distribution. If 70% of your trades are getting a C or below because you're not following your entry rules, that's the thing to fix before everything else. Setup selection doesn't matter if execution is consistently sloppy. Exit quality. Are you hitting your targets or cutting winners short? Are your stops getting hit and then price reversing without you?",
+  "context": "If 70% of your trades are getting a C or below because you're not following your entry rules, that's the thing to fix before everything else. Setup selection doesn't matter if execution is consistently sloppy. Are you hitting your targets or cutting winners short? Are your stops getting hit and then price reversing without you?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Setup selection doesn't matter if execution is consistently sloppy.",
+  "exit_rule": "Exit quality.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If 70% of your trades are getting a C or below because you're not following your entry rules, that's the thing to fix before everything else. Are you hitting your targets or cutting winners short?",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "70%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7045,
+    7112
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Setup selection doesn't matter if execution is consistently sloppy.",
+  "context_fill_quotes": {
+    "entry_condition": "Setup selection doesn't matter if execution is consistently sloppy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Setup selection doesn't matter if execution is consistently sloppy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "If 70% of your trades are getting a C or below because you're not following your entry rules, that's the thing to fix before everything else."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

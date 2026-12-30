@@ -1,0 +1,80 @@
+{
+  "claim_id": "85d6b22ecc3084f2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e851609147b2cf6f",
+  "source_url": "https://chartmini.com/blog/trading-patience-how-to-wait-for-high-probability-setups-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Trading Patience: How to Wait for Valid Setups | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Trade discipline does not stop once a position is opened. After entering, a different error can appear: changing the exit because every small fluctuation feels urgent. The fix is not \"hold longer.\" It is the same principle used before entry: document discretionary exit changes separately from rule-based exits. Sometimes the correct action is to exit quickly. Sometimes it is to wait.",
+  "context": "After entering, a different error can appear: changing the exit because every small fluctuation feels urgent. The fix is not \"hold longer.\" It is the same principle used before entry: Sometimes the correct action is to exit quickly. Sometimes it is to wait.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "After entering, a different error can appear: changing the exit because every small fluctuation feels urgent.",
+  "exit_rule": "document discretionary exit changes separately from rule-based exits.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10423,
+    10532
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "After entering, a different error can appear: changing the exit because every small fluctuation feels urgent.",
+  "context_fill_quotes": {
+    "entry_condition": "After entering, a different error can appear: changing the exit because every small fluctuation feels urgent."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "After entering, a different error can appear: changing the exit because every small fluctuation feels urgent."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The fix is not \"hold longer.\" It is the same principle used before entry:"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 17,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

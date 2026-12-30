@@ -1,0 +1,89 @@
+{
+  "claim_id": "fd949626c67bdef9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf410478b77a54ae",
+  "source_url": "https://chartmini.com/blog/stochastic-oscillator-timing-entries-in-overbought-and-oversold-markets-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Stochastic Entry Timing: Rules and Replay Tests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80. Real execution demands a clear sequence: an indicator baseline, an extreme zone exit, the exact %K and %D crossover, explicit price action confirmation, and structural rules that cancel the setup if market conditions shift.",
+  "context": "Define and test Stochastic entry timing with 80/20 exits, %K/%D crossovers, price confirmation, multi-timeframe controls, failure rules, and replay records. A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80. This guide focuses on the entry timing and testing layer. Readers wanting the raw mathematical derivation of %K and %D or introductory definitions can refer to our core Stochastic Oscillator guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80.",
+  "exit_rule": "Real execution demands a clear sequence: an indicator baseline, an extreme zone exit, the exact %K and %D crossover, explicit price action confirmation, and structural rules that cancel the setup if market conditions shift.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    158,
+    285
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80.",
+  "context_fill_quotes": {
+    "entry_condition": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or selling when it pushes above 80."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A reliable Stochastic entry rule requires more than buying when the indicator dips below 20 or"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Real execution demands a clear sequence: an indicator baseline, an extreme zone exit, the exact %K and %D crossover, explicit price action confirmation, and structural rules that cancel the setup if market conditions shift."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

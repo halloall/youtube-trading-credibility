@@ -1,0 +1,73 @@
+{
+  "claim_id": "9ef1406e94ec5cf3",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "I believe you guys have heard of that one. APA, Alchemist. Those are crazy things that they'll just use to buy buy you because you are desperate to learn a strategy. And and pay for the course. Notice that I have not I have not sold any I just simply tell you guys every single time that I use SMC.",
+  "context": "I believe you guys have heard of that one. APA, Alchemist. And and pay for the course. Notice that I have not I have not sold any I just simply tell you guys every single time that I use SMC.",
+  "asset_class": "equity",
+  "assets": [
+    "APA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Those are crazy things that they'll just use to buy buy you because you are desperate to learn a strategy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    38742,
+    38757
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "APA, Alchemist.",
+  "context_fill_quotes": {
+    "asset": "APA, Alchemist."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "APA, Alchemist."
+    }
+  },
+  "rules_normalised": {
+    "asset": "APA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

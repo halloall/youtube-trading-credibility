@@ -1,0 +1,80 @@
+{
+  "claim_id": "529734fec6686593",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9dd5e62c87b3a0e3",
+  "source_url": "https://chartmini.com/blog/options-profit-calculator-gains-losses",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Options Profit Calculator: How to Calculate Your Potential Gains and Losses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose. Traders buy a Call option because they \"think the stock is going to go up,\" but they have no idea what the stock price needs to be at expiration for them to break even, let alone make a profit. An options profit calculator solves this problem.",
+  "context": "Includes formulas, real examples, and free tools to visualize your risk-reward profile. One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose. An options profit calculator solves this problem. It shows you—before you commit a single dollar—the exact breakeven point, maximum profit, maximum loss, and the probability of each outcome, all based on basic inputs like the strike price, premium paid, and expiration date.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    161,
+    299
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose.",
+  "context_fill_quotes": {
+    "entry_condition": "One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "One of the most common mistakes in options trading is entering a trade without knowing in advance exactly how much you could gain or lose."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It shows you—before you commit a single dollar—the exact breakeven point, maximum profit, maximum loss, and the probability of each outcome, all based on basic inputs like the strike price, premium paid, and expiration date."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "f84d93465096a33e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "178f38399388b778",
+  "source_url": "https://chartmini.com/blog/chartmini-vs-candledojo-comparison",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "ChartMini vs CandleDojo: Replay Simulator vs Chart-Reading Drills | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It also does not provide native stop-loss or take-profit order placement. If your exercise depends on a stop, target, or invalidation level, record that rule separately and judge whether you followed it as the replay unfolds. The no-signup simulator guide documents these current product boundaries.",
+  "context": "The current product does not model every spread, fee, partial fill, queue position, latency effect, margin rule, borrow condition, or intrabar sequence. It also does not provide native stop-loss or take-profit order placement. The no-signup simulator guide documents these current product boundaries. ChartMini's Daily Replay currently covers three market categories:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If your exercise depends on a stop, target, or invalidation level, record that rule separately and judge whether you followed it as the replay unfolds.",
+  "stop_rule": null,
+  "target_rule": "If your exercise depends on a stop, target, or invalidation level, record that rule separately and judge whether you followed it as the replay unfolds.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6391,
+    6457
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "ChartMini's Daily Replay currently covers three market categories:",
+  "context_fill_quotes": {
+    "timeframe": "ChartMini's Daily Replay currently covers three market categories:"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "ChartMini's Daily Replay currently covers three market categories:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

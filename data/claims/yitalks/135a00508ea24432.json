@@ -1,0 +1,82 @@
+{
+  "claim_id": "135a00508ea24432",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0143c2816960a373",
+  "source_url": "https://chartmini.com/blog/breakout-trading-practice-simulator",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "Breakout Practice: Entries, Fakeouts and Retests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.” Use this drill to prevent pattern identification from blending into strategy execution. Open the breakout pattern guide and choose one structure. Find a historical example while future candles are hidden. Name the pattern without predicting direction.",
+  "context": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.” Use this drill to prevent pattern identification from blending into strategy execution. Find a historical example while future candles are hidden. Name the pattern without predicting direction.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.”",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5592,
+    5703
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.”",
+  "context_fill_quotes": {
+    "entry_condition": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.”"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The drill is not improved by retroactively changing the strategy from “wait for retest” to “enter immediately.”"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "open",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Open the breakout pattern guide and choose one structure."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

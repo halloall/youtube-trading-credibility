@@ -1,0 +1,88 @@
+{
+  "claim_id": "f40908b88f6edc7a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000. If it goes down, you know it's just I'm taking a sell. So if it goes down take profit $45,000 then I confirm it. If I start adjusting the quantity, it's going to start showing me how much I'm going to potentially lose or potentially make on this trade.",
+  "context": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000. If it goes down, you know it's just I'm taking a sell. If I start adjusting the quantity, it's going to start showing me how much I'm going to potentially lose or potentially make on this trade. So if you notice it's showing um profit, I'm going to potentially make $6,000 off of this very trade and if it doesn't go well, I'm going to potentially lose about $1,500.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So if it goes down take profit $45,000 then I confirm it.",
+  "stop_rule": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000.",
+  "target_rule": "So if it goes down take profit $45,000 then I confirm it.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13971,
+    14112
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000.",
+  "context_fill_quotes": {
+    "stop": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If the stop loss, let's say if stop loss is about $50,000, realistically this is just an example and then my take profit is about um $45,000."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So if it goes down take profit $45,000 then I confirm it."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

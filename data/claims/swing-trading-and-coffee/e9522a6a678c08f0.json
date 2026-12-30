@@ -1,0 +1,86 @@
+{
+  "claim_id": "e9522a6a678c08f0",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "cba546d1c9e47fb7",
+  "source_url": "https://swingtradingandcoffee.com/blog/micron-earnings-preview",
+  "published_at": "2026-12-13T00:00:00Z",
+  "title": "Micron Earnings Preview: Record Profits, a Stock Down Nearly 40%",
+  "language": "en",
+  "quoted_text": "Micron reports Thursday with the AI trade on trial. The scoreboard, what I’m watching on the call, the implied move, oil’s big drop and the Santa rally record. Dec 12, 20269 min read AI data centers bought up the world’s memory chips, and now carmakers are paying for it. The bill, who’s getting paid, the 2028 problem and my levels. Dec 12, 20265 min read Options",
+  "context": "The scoreboard, what I’m watching on the call, the implied move, oil’s big drop and the Santa rally record. Dec 12, 20269 min read The bill, who’s getting paid, the 2028 problem and my levels. Dec 12, 20265 min read",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Dec 12, 20269 min read",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6492,
+    6514
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Dec 12, 20269 min read",
+  "context_fill_quotes": {
+    "entry_condition": "Dec 12, 20269 min read"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Dec 12, 20269 min read"
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The scoreboard, what I’m watching on the call, the implied move, oil’s big drop and the Santa rally record."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

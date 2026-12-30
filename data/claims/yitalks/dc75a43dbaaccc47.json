@@ -1,0 +1,78 @@
+{
+  "claim_id": "dc75a43dbaaccc47",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ba55f2aaa76e129f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-cardano-strategy",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "Cardano Trading Strategy: ADA Setups, Context & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Testable rule set: Define the range before the breakout happens. Require a meaningful close outside the range rather than an intrabar spike alone. Wait for a retest or a new short consolidation near the breakout area. Enter only if price shows acceptance outside the former range. Invalidate if price is accepted back inside the old range according to your predefined rule.",
+  "context": "Define the range before the breakout happens. Require a meaningful close outside the range rather than an intrabar spike alone. Enter only if price shows acceptance outside the former range. Invalidate if price is accepted back inside the old range according to your predefined rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Wait for a retest or a new short consolidation near the breakout area.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Wait for a retest or a new short consolidation near the breakout area."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Wait for a retest or a new short consolidation near the breakout area."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "febe963becd9697a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "49ac1092cd7892a5",
+  "source_url": "https://chartmini.com/blog/moving-averages-the-ultimate-guide-to-trend-following-2026",
+  "published_at": "2026-01-04T00:00:00Z",
+  "title": "Moving Averages: The Ultimate Guide to Trend Following | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Set stop below the 50 SMA or 20 EMA As price rises, the MA rises Your stop rises automatically Exit when price breaks below the MA Short position: Set stop above the 50 SMA or 20 EMA As price falls, the MA falls",
+  "context": "As price rises, the MA rises Your stop rises automatically Short position: Set stop above the 50 SMA or 20 EMA",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Short position:",
+  "exit_rule": "Exit when price breaks below the MA",
+  "stop_rule": "Set stop above the 50 SMA or 20 EMA",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11845,
+    11897
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Short position:",
+  "context_fill_quotes": {
+    "entry_condition": "Short position:",
+    "stop": "Set stop above the 50 SMA or 20 EMA"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Short position:"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set stop above the 50 SMA or 20 EMA"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "As price rises, the MA rises"
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": "above",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "Set stop above the 50 SMA or 20 EMA"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

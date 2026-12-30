@@ -1,0 +1,79 @@
+{
+  "claim_id": "c71dd7751021fd9b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So I lost on Monday, Tuesday. If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there. But if I had set a take profit for this low, that's price cleared this low and then I took my profit somewhere like this, would have been a good trade, like a three RR trade. So it would have been a win for me.",
+  "context": "So I lost on Monday, Tuesday. If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there. So it would have been a win for me. I noticed my students and then I was I was I was feeling good for him because immediately the price got to this level, he said I'm taking profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "But if I had set a take profit for this low, that's price cleared this low and then I took my profit somewhere like this, would have been a good trade, like a three RR trade.",
+  "stop_rule": "If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there.",
+  "target_rule": "But if I had set a take profit for this low, that's price cleared this low and then I took my profit somewhere like this, would have been a good trade, like a three RR trade.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    25948,
+    26101
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there.",
+  "context_fill_quotes": {
+    "stop": "If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If I had taken this trade, I took the trade, but if I had taken my profit at this um my stop loss slightly above that high, that order block right there."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

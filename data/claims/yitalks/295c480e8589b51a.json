@@ -1,0 +1,82 @@
+{
+  "claim_id": "295c480e8589b51a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R). In that case, either require a Model B pullback toward the $500.00 broken neckline or pass on the trade. Run through these six binary checks before logging a valid setup:",
+  "context": "If the breakdown candle closes very close to the neckline (for example, $499.40 with a narrow $2.20 bar range), Model A already gives you a >2.5R setup without waiting for a throwback. If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R). Run through these six binary checks before logging a valid setup: Prior trend check: did price advance by at least 2.5 x ATR_14 prior to P_1?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R).",
+  "risk_rule": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R).",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4477,
+    4652
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R).",
+  "context_fill_quotes": {
+    "target": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R)."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "If the breakdown candle is an oversized wide-range expansion bar that closes halfway to the measured-move target ($495.50), chasing Model A leaves poor reward-to-risk (<1.0R)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

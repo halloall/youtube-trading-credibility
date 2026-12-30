@@ -1,0 +1,89 @@
+{
+  "claim_id": "3cbddf62c89883fe",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7fd4778808411d63",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-trading-guide",
+  "published_at": "2026-07-02T00:00:00Z",
+  "title": "Bollinger Bands Explained: How to Read Volatility, Squeezes, and Band Walks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Key concept: They automatically expand when volatility increases and contract when it decreases. Important limitation: Touching a band is NOT a standalone buy or sell signal.",
+  "context": "Default settings: 20-period SMA with outer bands set at ±2 standard deviations. Key concept: They automatically expand when volatility increases and contract when it decreases. This guide will explain how to read the expansion and contraction of Bollinger Bands, how to interpret common states like the \"Squeeze\" and \"Band Walks\", and how to safely practice reading volatility signals using chart replay. For the broader framework that separates ATR, VIX, implied volatility, execution risk, and regime changes, use the Market Volatility Trading Guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Key concept: They automatically expand when volatility increases and contract when it decreases.",
+  "exit_rule": "Important limitation: Touching a band is NOT a standalone buy or sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    654,
+    750
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Key concept: They automatically expand when volatility increases and contract when it decreases.",
+  "context_fill_quotes": {
+    "entry_condition": "Key concept: They automatically expand when volatility increases and contract when it decreases."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Key concept: They automatically expand when volatility increases and contract when it decreases."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "For the broader framework that separates ATR, VIX, implied volatility, execution risk, and regime changes, use the Market Volatility Trading Guide."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

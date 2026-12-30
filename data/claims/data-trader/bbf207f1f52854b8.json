@@ -1,0 +1,73 @@
+{
+  "claim_id": "bbf207f1f52854b8",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "ExvoIqNglOk",
+  "source_url": "https://www.youtube.com/watch?v=ExvoIqNglOk",
+  "published_at": "2026-03-26T10:00:00Z",
+  "title": "The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "And if you see this structure, you only look for long trades. In a downtrend structure, you'll see price forming lower highs and lower lows. And if you see this structure, you only look for short trades. Now, let's get back to our chart. Here I'm on the Nasdaq futures 4-hour time frame.",
+  "context": "And if you see this structure, you only look for long trades. In a downtrend structure, you'll see price forming lower highs and lower lows. Now, let's get back to our chart. Here I'm on the Nasdaq futures 4-hour time frame.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4626,
+    4675
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here I'm on the Nasdaq futures 4-hour time frame.",
+  "context_fill_quotes": {
+    "asset": "Here I'm on the Nasdaq futures 4-hour time frame."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Here I'm on the Nasdaq futures 4-hour time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

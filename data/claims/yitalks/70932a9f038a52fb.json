@@ -1,0 +1,80 @@
+{
+  "claim_id": "70932a9f038a52fb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "92b7599250b4c26f",
+  "source_url": "https://chartmini.com/blog/best-free-backtesting-software",
+  "published_at": "2026-12-02T00:00:00Z",
+  "title": "Best Free Backtesting Software (2026): 8 Tools Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pine Script Strategy Tester: Free on every timeframe, automatically computing net profit, win rate, profit factor, and max drawdown across up to 5,000 loaded chart bars. On a 5-minute chart, 5,000 bars covers roughly six to eight weeks—enough to test syntax, but too short to validate a strategy across multiple market regimes.",
+  "context": "TradingView's pricing page lets free Basic users access two distinct testing tools: Pine Script Strategy Tester: Free on every timeframe, automatically computing net profit, win rate, profit factor, and max drawdown across up to 5,000 loaded chart bars. Visual Bar Replay: On the free Basic tier, TradingView's Bar Replay data policy limits replay to daily and higher timeframes only. Intraday minute replay starts on the paid Essential tier, and Deep Backtesting sits on Premium and above.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "On a 5-minute chart, 5,000 bars covers roughly six to eight weeks—enough to test syntax, but too short to validate a strategy across multiple market regimes.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3791,
+    3921
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Visual Bar Replay: On the free Basic tier, TradingView's Bar Replay data policy limits replay to daily and higher timeframes only.",
+  "context_fill_quotes": {
+    "timeframe": "Visual Bar Replay: On the free Basic tier, TradingView's Bar Replay data policy limits replay to daily and higher timeframes only."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Visual Bar Replay: On the free Basic tier, TradingView's Bar Replay data policy limits replay to daily and higher timeframes only."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "On a 5-minute chart, 5,000 bars covers roughly six to eight weeks—enough to test syntax, but too short to validate a strategy across multiple market regimes."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "Reports backtest performance only; it states no executable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

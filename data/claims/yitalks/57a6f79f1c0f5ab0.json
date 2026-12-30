@@ -1,0 +1,75 @@
+{
+  "claim_id": "57a6f79f1c0f5ab0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "You don't lose money—you just cap your upside. Example with Real Numbers: You own 100 shares of Microsoft (MSFT), currently trading at $420 per share. You sell a Call option with a $440 strike price, expiring in 30 days, for a $5.00 premium. You receive $5 × 100 shares = $500 cash immediately into your account. Scenario A — MSFT stays below $440: The option expires worthless.",
+  "context": "Example with Real Numbers: You own 100 shares of Microsoft (MSFT), currently trading at $420 per share. You receive $5 × 100 shares = $500 cash immediately into your account. Scenario A — MSFT stays below $440:",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You sell a Call option with a $440 strike price, expiring in 30 days, for a $5.00 premium.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "You receive $5 × 100 shares = $500 cash immediately into your account.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 100.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 100"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2082,
+    2158
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You own 100 shares of Microsoft (MSFT), currently trading at $420 per share.",
+  "context_fill_quotes": {
+    "asset": "You own 100 shares of Microsoft (MSFT), currently trading at $420 per share."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "You own 100 shares of Microsoft (MSFT), currently trading at $420 per share."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

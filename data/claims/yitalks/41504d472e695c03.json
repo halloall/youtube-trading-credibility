@@ -1,0 +1,82 @@
+{
+  "claim_id": "41504d472e695c03",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0023a8edfee0ef71",
+  "source_url": "https://chartmini.com/blog/forex-trading-journal-template",
+  "published_at": "2026-05-06T00:00:00Z",
+  "title": "Forex trading journal template: what to track and why | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Even on winning trades, you may have deviated from your plan. \"Entered before the trigger candle fully formed because I was afraid of missing the move.\" Emotional state. One word or short phrase: calm, anxious, impatient, frustrated, bored, confident. Over 50 trades, you'll see patterns between emotional state and trade quality that you won't notice in real time. Screenshot.",
+  "context": "\"Entered before the trigger candle fully formed because I was afraid of missing the move.\" Emotional state. Over 50 trades, you'll see patterns between emotional state and trade quality that you won't notice in real time. Screenshot.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Emotional state.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Even on winning trades, you may have deviated from your plan. Over 50 trades, you'll see patterns between emotional state and trade quality that you won't notice in real time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 50,
+    "period": null,
+    "raw": [
+      "50 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3573,
+    3589
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Emotional state.",
+  "context_fill_quotes": {
+    "entry_condition": "Emotional state."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Emotional state."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Over 50 trades, you'll see patterns between emotional state and trade quality that you won't notice in real time."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

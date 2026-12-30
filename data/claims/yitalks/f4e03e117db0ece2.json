@@ -1,0 +1,76 @@
+{
+  "claim_id": "f4e03e117db0ece2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2785fbcccbaf1cd3",
+  "source_url": "https://chartmini.com/blog/advanced-trendspider-features-automated-trendline-detection-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "Advanced TrendSpider Features: Automated Trendline Detection | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A practical guide to TrendSpider automated trendline algorithms, swing-detection parameters, false-breakout filters, and manual validation methods. Manual trendline drawing is notoriously inconsistent. Two analysts looking at the same 4-hour chart of EUR/USD will frequently draw different support lines depending on which wicks they prioritize or ignore.",
+  "context": "Manual trendline drawing is notoriously inconsistent. Two analysts looking at the same 4-hour chart of EUR/USD will frequently draw different support lines depending on which wicks they prioritize or ignore.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    149,
+    356
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Two analysts looking at the same 4-hour chart of EUR/USD will frequently draw different support lines depending on which wicks they prioritize or ignore.",
+  "context_fill_quotes": {
+    "asset": "Two analysts looking at the same 4-hour chart of EUR/USD will frequently draw different support lines depending on which wicks they prioritize or ignore."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Two analysts looking at the same 4-hour chart of EUR/USD will frequently draw different support lines depending on which wicks they prioritize or ignore."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

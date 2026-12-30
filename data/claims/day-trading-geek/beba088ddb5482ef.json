@@ -1,0 +1,88 @@
+{
+  "claim_id": "beba088ddb5482ef",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Stop loss, let's keep it slightly above the high. You know, BTC can be crazy sometimes. Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame. But you remember that there's no key level around here. So I'm going to expect price to clear all of this low and then maybe get to this other level so we can target somewhere there.",
+  "context": "Stop loss, let's keep it slightly above the high. You know, BTC can be crazy sometimes. But you remember that there's no key level around here. So I'm going to expect price to clear all of this low and then maybe get to this other level so we can target somewhere there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "stop_rule": "Stop loss, let's keep it slightly above the high.",
+  "target_rule": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8642,
+    8691
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop loss, let's keep it slightly above the high.",
+  "context_fill_quotes": {
+    "stop": "Stop loss, let's keep it slightly above the high."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss, let's keep it slightly above the high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss, let's keep it slightly above the high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

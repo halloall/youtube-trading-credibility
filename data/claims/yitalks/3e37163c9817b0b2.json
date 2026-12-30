@@ -1,0 +1,101 @@
+{
+  "claim_id": "3e37163c9817b0b2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ab7e09a75ce0fa08",
+  "source_url": "https://chartmini.com/blog/forex-simulator-free-replay-eurusd-gbpusd-usdjpy-charts",
+  "published_at": "2026-07-23T00:00:00Z",
+  "title": "Free Forex Simulator Guide: Replay EUR/USD, GBP/USD, and USD/JPY Charts | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you catch yourself thinking \"I would have exited earlier,\" pause and write down the actual exit rule you want to test next time. Instead of focusing only on pips, log results in R-multiples. If your planned risk is 1R: a full stop-loss is −1R a target twice the stop distance is +2R an early partial exit might be +0.5R a breakeven trade is 0R.",
+  "context": "Instead of focusing only on pips, log results in R-multiples. If your planned risk is 1R: a target twice the stop distance is +2R an early partial exit might be +0.5R",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "an early partial exit might be +0.5R",
+  "stop_rule": "a full stop-loss is −1R",
+  "target_rule": "a target twice the stop distance is +2R",
+  "risk_rule": "If your planned risk is 1R:",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6117,
+    6195
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "a target twice the stop distance is +2R",
+  "context_fill_quotes": {
+    "target": "a target twice the stop distance is +2R",
+    "exit": "an early partial exit might be +0.5R"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "a target twice the stop distance is +2R"
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "an early partial exit might be +0.5R"
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "a full stop-loss is −1R"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "a target twice the stop distance is +2R"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

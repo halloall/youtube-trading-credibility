@@ -1,0 +1,90 @@
+{
+  "claim_id": "a8bccfe82d84fd6f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1310421eab885374",
+  "source_url": "https://chartmini.com/blog/mastering-support-and-resistance-the-foundation-of-technical-analysis-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Support and Resistance: How to Validate Price Levels Without Hindsight | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Identify at most two candidate levels that satisfy your written swing or range source rule on the visible bars. Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart.",
+  "context": "Open a historical stock daily chart or a 5-minute forex/crypto session where future bars are hidden. Identify at most two candidate levels that satisfy your written swing or range source rule on the visible bars. Click Next Bar to step forward through the 20-bar review horizon and grade each interaction using the outcome table above without moving your drawn lines. As the CFTC notes regarding hypothetical performance, historical chart replay evaluates analytical rule discipline",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart.",
+  "stop_rule": "Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart.",
+  "target_rule": "Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart.",
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8281,
+    8381
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Open a historical stock daily chart or a 5-minute forex/crypto session where future bars are hidden.",
+  "context_fill_quotes": {
+    "timeframe": "Open a historical stock daily chart or a 5-minute forex/crypto session where future bars are hidden."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Open a historical stock daily chart or a 5-minute forex/crypto session where future bars are hidden."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": 0.75,
+      "unit": "atr",
+      "text": "Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart."
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": 14.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Write down the upper and lower zone prices, the current 14-bar ATR, the required follow-through target (+0.75 x ATR), and the closing invalidation price before advancing the chart."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

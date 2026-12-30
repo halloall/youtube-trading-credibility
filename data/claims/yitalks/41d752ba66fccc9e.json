@@ -1,0 +1,99 @@
+{
+  "claim_id": "41d752ba66fccc9e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1e4f32c70be4cc5b",
+  "source_url": "https://chartmini.com/blog/moving-averages-explained-tradingview-built-in-indicator-tutorial",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Moving Averages Explained (2026): SMA vs EMA & TradingView | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When eyeballing a completed chart, traders naturally focus on the one huge trend cross and overlook the four small range whipsaws that preceded it. On short timeframes, four consecutive -1R whipsaw losses plus spread and commission drag can wipe out the gain from a single trend runner.",
+  "context": "To view the true Daily 200 SMA on an intraday chart, either set the indicator's Timeframe input to 1D or review our multiple timeframe analysis guide. When eyeballing a completed chart, traders naturally focus on the one huge trend cross and overlook the four small range whipsaws that preceded it. Instead of memorizing crossover diagrams, run this 20-minute blind drill in ChartMini Market Replay or ChartMini Play to train your eye to separate trending pullbacks from flat ranges: Load one liquid daily or 5-minute chart (such as SPY, AAPL, EUR/USD, or BTC/USD) with a 20 EMA and a 200 SMA, keeping future candles hidden.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "AAPL",
+    "EURUSD",
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Instead of memorizing crossover diagrams, run this 20-minute blind drill in ChartMini Market Replay or ChartMini Play to train your eye to separate trending pullbacks from flat ranges:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6171,
+    6937
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Instead of memorizing crossover diagrams, run this 20-minute blind drill in ChartMini Market Replay or ChartMini Play to train your eye to separate trending pullbacks from flat ranges:",
+  "context_fill_quotes": {
+    "entry_condition": "Instead of memorizing crossover diagrams, run this 20-minute blind drill in ChartMini Market Replay or ChartMini Play to train your eye to separate trending pullbacks from flat ranges:",
+    "asset": "Load one liquid daily or 5-minute chart (such as SPY, AAPL, EUR/USD, or BTC/USD) with a 20 EMA and a 200 SMA, keeping future candles hidden.",
+    "timeframe": "To view the true Daily 200 SMA on an intraday chart, either set the indicator's Timeframe input to 1D or review our multiple timeframe analysis guide."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Instead of memorizing crossover diagrams, run this 20-minute blind drill in ChartMini Market Replay or ChartMini Play to train your eye to separate trending pullbacks from flat ranges:"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Load one liquid daily or 5-minute chart (such as SPY, AAPL, EUR/USD, or BTC/USD) with a 20 EMA and a 200 SMA, keeping future candles hidden."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "To view the true Daily 200 SMA on an intraday chart, either set the indicator's Timeframe input to 1D or review our multiple timeframe analysis guide."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "To view the true Daily 200 SMA on an intraday chart, either set the indicator's Timeframe input to 1D or review our multiple timeframe analysis guide."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "deb83914f8a1300e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "9NutEKI48GY",
+  "source_url": "https://www.youtube.com/watch?v=9NutEKI48GY",
+  "published_at": "2026-12-08T16:41:25Z",
+  "title": "Breakout Trading Terminal Tutorial (Full Guide 2026) +$2,392 Payouts",
+  "language": "en",
+  "quoted_text": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss. So, if I type my stop loss, which is what I set to be my stop loss, it's going to show me what I 'm going to potentially lose.",
+  "context": "see your floating profit or floating loss. Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss. Then I can easily go over, decrease the quantity. With the quantity then it's going to start showing how much I'm going to lose.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9553,
+    9786
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss.",
+  "context_fill_quotes": {
+    "stop": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Now, if it's a market execution, which let's say is not a limit order, you want to execute instantly, what you can also do, you know, the entry price is the current market price and then what you want to do is to type your stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "e6e65b6866b932d3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "12af29bbc563f0c3",
+  "source_url": "https://chartmini.com/blog/swing-trading-explained-the-ultimate-guide-for-2026",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "Swing Trading Explained: How It Works in 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip. But a person who primarily swing trades can still make intraday trades, use margin, short securities, or create other activity subject to broker and regulatory requirements. For U.S.",
+  "context": "There is no special federal category called a “swing-trading account.” Account rules depend on the actual transactions, account type, products, and broker. A position opened on one day and closed on a later day is not the same thing as a same-day round trip. For U.S. margin accounts, FINRA's replacement intraday-margin framework became effective on June 4, 2026, with firms permitted to transition through October 20, 2027.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8503,
+    8605
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip.",
+  "context_fill_quotes": {
+    "entry_condition": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A position opened on one day and closed on a later day is not the same thing as a same-day round trip."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

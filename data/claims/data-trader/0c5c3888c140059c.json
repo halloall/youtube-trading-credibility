@@ -1,0 +1,80 @@
+{
+  "claim_id": "0c5c3888c140059c",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "JBpm1pd1RF8",
+  "source_url": "https://www.youtube.com/watch?v=JBpm1pd1RF8",
+  "published_at": "2026-04-08T09:30:00Z",
+  "title": "Supply & Demand DOESN'T Work (Here's What Actually Does)",
+  "language": "en",
+  "quoted_text": "I'm sure you've marked a supply or demand level before. You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce. But instead of bouncing, price instead breaks right through hitting your stop loss. Then you think supply and demand levels do not work. Now, before you get mad at me in the comments, I also trade supply and demand levels myself.",
+  "context": "I'm sure you've marked a supply or demand level before. You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce. Then you think supply and demand levels do not work. Now, before you get mad at me in the comments, I also trade supply and demand levels myself.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce.",
+  "exit_rule": null,
+  "stop_rule": "But instead of bouncing, price instead breaks right through hitting your stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    95,
+    196
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce.",
+  "context_fill_quotes": {
+    "entry_condition": "You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You waited for price to touch the level, and once it does, you enter a trade and expect it to bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

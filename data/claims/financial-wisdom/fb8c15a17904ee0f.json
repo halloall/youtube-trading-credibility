@@ -1,0 +1,117 @@
+{
+  "claim_id": "fb8c15a17904ee0f",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. That's a 33X our multiple.",
+  "context": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip. He bought the five-minute candle breakout as the stock stabilized near its nine EMA. That's a 33X our multiple. The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names.",
+  "asset_class": "equity",
+  "assets": [
+    "MRVL"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+  "exit_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+  "stop_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 67.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%",
+      "67%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14162,
+    14750
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+  "context_fill_quotes": {
+    "entry_condition": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+    "asset": "The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names.",
+    "timeframe": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MRVL",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.95,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending"
+}

@@ -1,0 +1,85 @@
+{
+  "claim_id": "66fad4bdfe13a6d2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d681d0e0e0ac2214",
+  "source_url": "https://chartmini.com/blog/support-and-resistance-guide",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Support and Resistance Guide (2026): Levels & Retests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Rising relative volume on a breakout signals broad participation, whereas shrinking volume during a pullback toward an old resistance zone suggests selling exhaustion. Never assume a high-volume bar automatically exposes \"institutional buying\"—volume quantifies size, not trader identity or future intent. Read our trading volume guide for exact baseline comparisons.",
+  "context": "Centralized equity and futures feeds provide genuine traded share/contract totals, whereas spot retail forex displays only broker-specific tick updates. Rising relative volume on a breakout signals broad participation, whereas shrinking volume during a pullback toward an old resistance zone suggests selling exhaustion. Read our trading volume guide for exact baseline comparisons. Boundaries drawn on weekly charts carry vastly different noise profiles than 5-minute charts.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Never assume a high-volume bar automatically exposes \"institutional buying\"—volume quantifies size, not trader identity or future intent.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5094,
+    5187
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Boundaries drawn on weekly charts carry vastly different noise profiles than 5-minute charts.",
+  "context_fill_quotes": {
+    "timeframe": "Boundaries drawn on weekly charts carry vastly different noise profiles than 5-minute charts."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Boundaries drawn on weekly charts carry vastly different noise profiles than 5-minute charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Never assume a high-volume bar automatically exposes \"institutional buying\"—volume quantifies size, not trader identity or future intent."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

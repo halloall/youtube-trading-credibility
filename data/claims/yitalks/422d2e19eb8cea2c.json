@@ -1,0 +1,71 @@
+{
+  "claim_id": "422d2e19eb8cea2c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stick to covered calls or defined-risk strategies like vertical spreads. The covered call strategy works best in specific market conditions. Using it at the wrong time can result in frustration (selling your shares just before a massive rally) or inadequate premium (not enough income to justify the risk). You are neutral to slightly bullish.",
+  "context": "Stick to covered calls or defined-risk strategies like vertical spreads. The covered call strategy works best in specific market conditions. You are neutral to slightly bullish. You believe the stock will either stay flat or drift slightly higher over the next 30 days.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Using it at the wrong time can result in frustration (selling your shares just before a massive rally) or inadequate premium (not enough income to justify the risk).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Using it at the wrong time can result in frustration (selling your shares just before a massive rally) or inadequate premium (not enough income to justify the risk).",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4629,
+    4720
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You believe the stock will either stay flat or drift slightly higher over the next 30 days.",
+  "context_fill_quotes": {
+    "timeframe": "You believe the stock will either stay flat or drift slightly higher over the next 30 days."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You believe the stock will either stay flat or drift slightly higher over the next 30 days."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

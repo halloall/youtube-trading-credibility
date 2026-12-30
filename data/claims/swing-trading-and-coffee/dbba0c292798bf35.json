@@ -1,0 +1,73 @@
+{
+  "claim_id": "dbba0c292798bf35",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "A pullback counts when the day’s low reaches the line after at least ten days above it. A month is 21 trading days. For the trades, the stop sits just under the low of the pullback and the target is twice as far away. Anything still open after 21 trading days is closed. If a day reached both, we counted the stop.",
+  "context": "A pullback counts when the day’s low reaches the line after at least ten days above it. A month is 21 trading days. Anything still open after 21 trading days is closed. If a day reached both, we counted the stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "For the trades, the stop sits just under the low of the pullback and the target is twice as far away.",
+  "stop_rule": null,
+  "target_rule": "For the trades, the stop sits just under the low of the pullback and the target is twice as far away.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8439,
+    8466
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A month is 21 trading days.",
+  "context_fill_quotes": {
+    "timeframe": "A month is 21 trading days."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A month is 21 trading days."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

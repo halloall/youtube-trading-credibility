@@ -1,0 +1,73 @@
+{
+  "claim_id": "a8dbfbf03af0f520",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "22e6c0d7038538ad",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-best-settings-for-trend-trading-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "MACD Settings: Test 12-26-9 Without Overfitting | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "These values were established by Gerald Appel in the 1970s and have remained the default because they provide a reasonable balance across daily charts. (If you need a refresher on how the indicator is constructed, read our MACD basics first.) When you modify MACD parameters, you are explicitly choosing between speed and reliability.",
+  "context": "This illustrates whether momentum is accelerating or decelerating. These values were established by Gerald Appel in the 1970s and have remained the default because they provide a reasonable balance across daily charts. When you modify MACD parameters, you are explicitly choosing between speed and reliability. If the parameters are already chosen and your question is how to judge a signal-line or zero-line cross, use the dedicated MACD crossover guide rather than treating this settings page as a signal guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1903,
+    2054
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "These values were established by Gerald Appel in the 1970s and have remained the default because they provide a reasonable balance across daily charts.",
+  "context_fill_quotes": {
+    "timeframe": "These values were established by Gerald Appel in the 1970s and have remained the default because they provide a reasonable balance across daily charts."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "These values were established by Gerald Appel in the 1970s and have remained the default because they provide a reasonable balance across daily charts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

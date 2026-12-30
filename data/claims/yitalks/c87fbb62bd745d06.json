@@ -1,0 +1,88 @@
+{
+  "claim_id": "c87fbb62bd745d06",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account. Calculate planned loss from the exact tick value and stop distance before entering. There is no single dollar requirement.",
+  "context": "Choose one setup that can be specified and tested without changing rules after an outcome. Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account. There is no single dollar requirement. Broker intraday margin, exchange overnight maintenance margin, contract tick value, and your maximum per-trade risk budget all differ.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9520,
+    9729
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account.",
+  "context_fill_quotes": {
+    "entry_condition": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account.",
+    "asset": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Micro contracts reduce dollar exposure to one-tenth of standard E-mini contracts, yet high intraday leverage, overnight gaps, round-turn commissions, and contract over-sizing can still deplete a small account."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

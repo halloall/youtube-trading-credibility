@@ -1,0 +1,106 @@
+{
+  "claim_id": "76a7abeccb3ca56a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e40eebde9bead8d2",
+  "source_url": "https://chartmini.com/blog/the-uncertainty-trap-how-to-trade-confidently-when-you-dont-know-what-happens-next-2026",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Trading Under Uncertainty: Scenario Planning, Position Sizing, and Risk Control | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Confirmation: Gap up >4% next morning, volume >2x average Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high Invalidation: Gap fills within the first 30 minutes No-trade condition: Gap up <4% or volume below average Scenario B: Bearish (earnings miss, negative guidance) Confirmation: Gap down >4%, volume >2x average",
+  "context": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high Invalidation: Gap fills within the first 30 minutes Scenario B: Bearish (earnings miss, negative guidance) Confirmation: Gap down >4%, volume >2x average",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high",
+  "exit_rule": null,
+  "stop_rule": "Invalidation: Gap fills within the first 30 minutes",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Confirmation: Gap up >4% next morning, volume >2x average No-trade condition: Gap up <4% or volume below average",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5590,
+    5730
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high",
+  "context_fill_quotes": {
+    "entry_condition": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high",
+    "stop": "Invalidation: Gap fills within the first 30 minutes",
+    "timeframe": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high"
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Invalidation: Gap fills within the first 30 minutes"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Action: Wait 15 minutes after open for gap to hold, then buy above first 15-minute high"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Invalidation: Gap fills within the first 30 minutes"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "97211ee80d6162cb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price. Skip the trade if the distance back to VWAP is less than 1.2 times your all-in stop distance, or if strong macro news turns the session into a one-way trend day that never reverts to the mean. For full indicator rules, use the VWAP trading strategy guide.",
+  "context": "For example, require price to sweep below a prior consolidation low while remaining below session VWAP, followed by a completed 5-minute bar closing back inside the consolidation range. Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price. For full indicator rules, use the VWAP trading strategy guide. Two visually similar lows do not automatically form a valid reversal setup.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price.",
+  "target_rule": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price.",
+  "risk_rule": null,
+  "filters": [
+    "vwap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5167,
+    5289
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price.",
+  "context_fill_quotes": {
+    "stop": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price.",
+    "target": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price."
+    },
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Model entry at the next open, invalidation one tick below the sweep low, and a fixed target at the signal-time VWAP price."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

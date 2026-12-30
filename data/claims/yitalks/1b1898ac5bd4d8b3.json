@@ -1,0 +1,82 @@
+{
+  "claim_id": "1b1898ac5bd4d8b3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e7355dc5e646beb",
+  "source_url": "https://chartmini.com/blog/margin-trading-explained",
+  "published_at": "2026-03-26T00:00:00Z",
+  "title": "Margin Trading Explained: How Leverage Works (And How It Can Destroy You) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the answer is more than 2%, reduce the position size. Position sizing is even more critical when using leverage because the damage from oversizing is amplified. A leveraged position without a stop loss is a guaranteed path to a margin call. Every leveraged trade must have a hard stop that limits the loss to 1-2% of your account equity.",
+  "context": "If the answer is more than 2%, reduce the position size. Position sizing is even more critical when using leverage because the damage from oversizing is amplified. Every leveraged trade must have a hard stop that limits the loss to 1-2% of your account equity. Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "If the answer is more than 2%, reduce the position size. Position sizing is even more critical when using leverage because the damage from oversizing is amplified.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "If the answer is more than 2%, reduce the position size. Every leveraged trade must have a hard stop that limits the loss to 1-2% of your account equity.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5260,
+    5430
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high.",
+  "context_fill_quotes": {
+    "entry_condition": "Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before entering a leveraged trade, ask: \"What happens if this stock gaps 10% against me overnight?\" If the answer is \"I lose 40% of my account,\" the leverage is too high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

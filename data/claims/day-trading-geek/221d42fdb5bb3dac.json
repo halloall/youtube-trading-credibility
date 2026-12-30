@@ -1,0 +1,82 @@
+{
+  "claim_id": "221d42fdb5bb3dac",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Right, I might find it difficult to keep up. So notice the different hidden rules now. So if you don't know about all of these rules you might just blindly buy an account, trade it and once it's time to for payout they will tell you that you breach a rule and you now start feeling frustrated. Any pro firm, equity edge, um breakout you can ask them for the hidden rules.",
+  "context": "Right, I might find it difficult to keep up. So notice the different hidden rules now. Any pro firm, equity edge, um breakout you can ask them for the hidden rules. Right, so you can easily know.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So notice the different hidden rules now.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    24879,
+    24920
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So notice the different hidden rules now.",
+  "context_fill_quotes": {
+    "entry_condition": "So notice the different hidden rules now."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So notice the different hidden rules now."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Any pro firm, equity edge, um breakout you can ask them for the hidden rules."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

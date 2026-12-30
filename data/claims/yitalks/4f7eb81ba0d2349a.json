@@ -1,0 +1,79 @@
+{
+  "claim_id": "4f7eb81ba0d2349a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae7433d05c6ce1eb",
+  "source_url": "https://chartmini.com/blog/position-sizing-dont-let-one-trade-ruin-your-portfolio-2026",
+  "published_at": "2026-10-23T00:00:00Z",
+  "title": "Position Sizing Explained: Risk Per Trade Formula and Simulator Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This calculation tells you exactly how many units to buy so that a stopped-out trade only costs your predetermined dollar risk. For futures, Position Size (contracts) = Dollar Risk ÷ (Stop-Loss Distance in Points × Point Multiplier). For example, risking $200 on an E-mini S&P 500 (ES, $50/point) with a 4-point stop: $200 ÷ (4 × $50) = 1 contract.",
+  "context": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price). This calculation tells you exactly how many units to buy so that a stopped-out trade only costs your predetermined dollar risk. For example, risking $200 on an E-mini S&P 500 (ES, $50/point) with a 4-point stop: $200 ÷ (4 × $50) = 1 contract. On Micro E-mini (MES, $5/point), $200 ÷ (4 × $5) = 10 contracts.",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price).",
+  "target_rule": null,
+  "risk_rule": "For futures, Position Size (contracts) = Dollar Risk ÷ (Stop-Loss Distance in Points × Point Multiplier).",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9504,
+    9628
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price).",
+  "context_fill_quotes": {
+    "stop": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The standard position sizing formula is: Position Size = (Account Size × Risk Percentage) ÷ (Entry Price − Stop-Loss Price)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

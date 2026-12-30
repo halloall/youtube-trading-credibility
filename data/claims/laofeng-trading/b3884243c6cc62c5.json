@@ -1,0 +1,75 @@
+{
+  "claim_id": "b3884243c6cc62c5",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "Glad I didn't enter. Because once it takes the high and comes back down Short at 618, short at 628. Price is still in a discount zone, still in a discount zone, so I don't have any plans to short here, this is just I am bullish today, I think the price will at least reach the May opening price, so you see we are still waiting to see if there is another chance to go long.",
+  "context": "Pulling back again, let's see. Glad I didn't enter. Price is still in a discount zone, still in a discount zone, so I don't have any plans to short here, this is just I am bullish today, I think the price will at least reach the May opening price, so you see we are still waiting to see if there is another chance to go long. Op- portunity.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Because once it takes the high and comes back down Short at 618, short at 628.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Because once it takes the high and comes back down Short at 618, short at 628."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

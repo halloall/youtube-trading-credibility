@@ -1,0 +1,93 @@
+{
+  "claim_id": "72f58ab789cc8062",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "192d088a1e143a7c",
+  "source_url": "https://chartmini.com/blog/is-swing-trading-still-effective-in-2026-complete-analysis",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Is Swing Trading Still Effective in 2026? (Expectancy Audit) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Modern market makers and institutional desks reprice earnings releases, macro prints, and guidance changes within seconds. Entering a daily breakout two sessions late after a 12% gap often hands away the bulk of the reward-to-risk ratio. Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry.",
+  "context": "Market mechanics have evolved in ways that directly affect multi-session traders, though none of these changes eliminate multi-day trends. Modern market makers and institutional desks reprice earnings releases, macro prints, and guidance changes within seconds. Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry. A historical candle shows the open, high, low, and close, but not the internal path or bid-ask queue depth.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entering a daily breakout two sessions late after a 12% gap often hands away the bulk of the reward-to-risk ratio.",
+  "exit_rule": null,
+  "stop_rule": "Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry.",
+  "target_rule": null,
+  "risk_rule": "Entering a daily breakout two sessions late after a 12% gap often hands away the bulk of the reward-to-risk ratio.",
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2943,
+    3069
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry.",
+  "context_fill_quotes": {
+    "stop": "Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Entering a daily breakout two sessions late after a 12% gap often hands away the bulk of the reward-to-risk ratio."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Viable swing rules specify a maximum allowable distance from the structural invalidation level before skipping a chased entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

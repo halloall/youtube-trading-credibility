@@ -1,0 +1,80 @@
+{
+  "claim_id": "bcc90ab23ed6565c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "745f35da7697fbbb",
+  "source_url": "https://chartmini.com/blog/best-free-paper-trading-apps",
+  "published_at": "2026-12-04T00:00:00Z",
+  "title": "Best Free Paper Trading Apps (2026): 7 Platforms Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "4. Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator Charles Schwab's thinkorswim paperMoney gives $100,000 in virtual buying power across equities, multi-leg options, futures, and forex, and non-clients can test it through a 30-day Guest Pass. Full Schwab account holders also unlock desktop OnDemand for free historical stock and options replay.",
+  "context": "4. Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator Full Schwab account holders also unlock desktop OnDemand for free historical stock and options replay. For a full breakdown of Guest Pass vs.",
+  "asset_class": "fx",
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3860,
+    3941
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator",
+  "context_fill_quotes": {
+    "entry_condition": "Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Charles Schwab thinkorswim paperMoney: deepest free desktop and options simulator"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "For a full breakdown of Guest Pass vs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

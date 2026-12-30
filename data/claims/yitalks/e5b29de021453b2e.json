@@ -1,0 +1,71 @@
+{
+  "claim_id": "e5b29de021453b2e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9dd5e62c87b3a0e3",
+  "source_url": "https://chartmini.com/blog/options-profit-calculator-gains-losses",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Options Profit Calculator: How to Calculate Your Potential Gains and Losses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A Theta of -0.08 means your option loses $0.08 per share ($8 per contract) every day you hold it. Practical use: If you buy a 30-day Call for $4.50 and the stock doesn't move at all, your option will be worth approximately $2.10 after 30 days of time decay. Buy options with longer expiration dates to reduce Theta's impact. IV represents the market's expectation of future price movement.",
+  "context": "A Theta of -0.08 means your option loses $0.08 per share ($8 per contract) every day you hold it. Practical use: If you buy a 30-day Call for $4.50 and the stock doesn't move at all, your option will be worth approximately $2.10 after 30 days of time decay. IV represents the market's expectation of future price movement. High IV = expensive options.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buy options with longer expiration dates to reduce Theta's impact.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4138,
+    4297
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Practical use: If you buy a 30-day Call for $4.50 and the stock doesn't move at all, your option will be worth approximately $2.10 after 30 days of time decay.",
+  "context_fill_quotes": {
+    "timeframe": "Practical use: If you buy a 30-day Call for $4.50 and the stock doesn't move at all, your option will be worth approximately $2.10 after 30 days of time decay."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Practical use: If you buy a 30-day Call for $4.50 and the stock doesn't move at all, your option will be worth approximately $2.10 after 30 days of time decay."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

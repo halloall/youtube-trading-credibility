@@ -1,0 +1,103 @@
+{
+  "claim_id": "bd9008f57980917e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "Build a focus list of a few names sitting at stacked support or resistance with a stop of 0.5 to 1.5%. Wait for the 1 to 15 minute trigger and never chase. Size by risk, 0.1 to 0.3% of equity, and place the hard stop immediately after entry. Trail longs with the daily 9 or 21 EMA and cover shorts into weakness. Respect the gap rules.",
+  "context": "Build a focus list of a few names sitting at stacked support or resistance with a stop of 0.5 to 1.5%. Wait for the 1 to 15 minute trigger and never chase. Trail longs with the daily 9 or 21 EMA and cover shorts into weakness. Respect the gap rules.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+  "exit_rule": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Size by risk, 0.1 to 0.3% of equity, and place the hard stop immediately after entry.",
+  "filters": [
+    "ema",
+    "gap",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5%",
+      "0.3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    26086,
+    26156
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+  "context_fill_quotes": {
+    "entry_condition": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness.",
+    "exit": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": null,
+      "period": 21.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Trail longs with the daily 9 or 21 EMA and cover shorts into weakness."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

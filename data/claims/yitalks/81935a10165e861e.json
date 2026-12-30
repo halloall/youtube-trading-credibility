@@ -1,0 +1,80 @@
+{
+  "claim_id": "81935a10165e861e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0149f883f3abf61b",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-crypto",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "How to Day Trade Crypto: A Practical Guide to Strategies, Execution, and Risk Management | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In traditional futures, the contract price converges with spot at settlement. Because perpetual contracts never expire, exchanges exchange cash payments between longs and shorts every eight hours (or hourly on selected platforms). When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot.",
+  "context": "To anchor contract prices to underlying spot index valuations, crypto exchanges utilize a periodic funding rate mechanism: In traditional futures, the contract price converges with spot at settlement. When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot. The funding rate turns positive, requiring long positions to pay short positions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The funding rate turns positive, requiring long positions to pay short positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1313,
+    1394
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The funding rate turns positive, requiring long positions to pay short positions.",
+  "context_fill_quotes": {
+    "entry_condition": "The funding rate turns positive, requiring long positions to pay short positions."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The funding rate turns positive, requiring long positions to pay short positions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "When retail sentiment is overwhelmingly bullish, the perpetual price trades above spot."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

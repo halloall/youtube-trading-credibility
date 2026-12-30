@@ -1,0 +1,80 @@
+{
+  "claim_id": "252b60e12bac8a2a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "19c2cc826ea033f5",
+  "source_url": "https://chartmini.com/blog/correlation-analysis-mastery-how-to-use-market-relationships-to-reduce-risk-2026",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Correlation Trading Guide 2026: Pearson, Rolling & Pair Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "There is no universally correct window. Choose windows that match the strategy horizon, predefine them, and compare short, medium, long, and stress samples rather than selecting a lookback after seeing the result. Yes, but shared currency legs create exposure that must be mapped explicitly.",
+  "context": "Raw price levels can create misleading relationships because trending assets may rise together over long periods without strong period-to-period co-movement. There is no universally correct window. Yes, but shared currency legs create exposure that must be mapped explicitly. The GBP/USD and AUD/USD correlation guide shows why two USD-quoted pairs can have changing correlation and unequal two-leg risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "There is no universally correct window.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17508,
+    17547
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "There is no universally correct window.",
+  "context_fill_quotes": {
+    "entry_condition": "There is no universally correct window."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "There is no universally correct window."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Raw price levels can create misleading relationships because trending assets may rise together over long periods without strong period-to-period co-movement."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

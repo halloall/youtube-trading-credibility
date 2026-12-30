@@ -1,0 +1,73 @@
+{
+  "claim_id": "fa606cd9287bfc6b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now that's the zone I marked out initially but price did not get there. Currently now we have in this long week as an order block for possible sell right here. And if you also pay attention it has this high which is like an internal pullback that can act as a draw on liquidity. Right. So um from a 5 minutes time frame it's even more clearer.",
+  "context": "Now that's the zone I marked out initially but price did not get there. Currently now we have in this long week as an order block for possible sell right here. Right. So um from a 5 minutes time frame it's even more clearer.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7150,
+    7207
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So um from a 5 minutes time frame it's even more clearer.",
+  "context_fill_quotes": {
+    "timeframe": "So um from a 5 minutes time frame it's even more clearer."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So um from a 5 minutes time frame it's even more clearer."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

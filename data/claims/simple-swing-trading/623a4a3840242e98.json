@@ -1,0 +1,86 @@
+{
+  "claim_id": "623a4a3840242e98",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "SwjANp4FUeA",
+  "source_url": "https://www.youtube.com/watch?v=SwjANp4FUeA",
+  "published_at": "2026-11-11T12:36:50Z",
+  "title": "2 Years of Swing Trading - Am I Profitable?",
+  "language": "en",
+  "quoted_text": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making. So, that has helped. I do have better buy signals and I know the types of stocks to avoid. So, that has all contributed to dramatically reducing the number of days a swing trade normally takes. So, CAGR is somewhat similar.",
+  "context": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making. So, that has helped. So, that has all contributed to dramatically reducing the number of days a swing trade normally takes. So, CAGR is somewhat similar.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "I do have better buy signals and I know the types of stocks to avoid.",
+  "exit_rule": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1887,
+    2032
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making.",
+  "context_fill_quotes": {
+    "exit": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making.",
+    "timeframe": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "So, initially I was holding for two years, but now I will sell after 90 to 100 days regardless of whether the trade is profitable or loss-making."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

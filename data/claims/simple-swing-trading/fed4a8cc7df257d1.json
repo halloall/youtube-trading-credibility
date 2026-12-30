@@ -1,0 +1,89 @@
+{
+  "claim_id": "fed4a8cc7df257d1",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "I use that for most of my entries and it tends not to find much stuff when markets are overbought and that leaves me with plenty of cash for pullbacks. So my main trading account is currently 50% in cash. And there haven't been much things worth buying lately and I've also cleaned out all of the dead money positions, i.e. stocks that are just going sideways or down.",
+  "context": "I use that for most of my entries and it tends not to find much stuff when markets are overbought and that leaves me with plenty of cash for pullbacks. So my main trading account is currently 50% in cash. stocks that are just going sideways or down. And I now use a 90-day stop loss system.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "And there haven't been much things worth buying lately and I've also cleaned out all of the dead money positions, i.e.",
+  "exit_rule": null,
+  "stop_rule": "And I now use a 90-day stop loss system.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5899,
+    5939
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I now use a 90-day stop loss system.",
+  "context_fill_quotes": {
+    "stop": "And I now use a 90-day stop loss system.",
+    "timeframe": "And I now use a 90-day stop loss system."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And I now use a 90-day stop loss system."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And I now use a 90-day stop loss system."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And I now use a 90-day stop loss system."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

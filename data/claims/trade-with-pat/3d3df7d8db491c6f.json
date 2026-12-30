@@ -1,0 +1,67 @@
+{
+  "claim_id": "3d3df7d8db491c6f",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "UNdw6BRrGZw",
+  "source_url": "https://www.youtube.com/watch?v=UNdw6BRrGZw",
+  "published_at": "2026-12-23T16:21:24Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)",
+  "language": "en",
+  "quoted_text": "That's going to be my trailing stop right there. and we'll see if we can continue this price up. I I think my last take profit will be just the top of the range here. Or I take, you know, a partial profit at the top of that range and I let the rest ride even further and then we see how that thing ended up on Thursday. Do you feel lucky, punk?",
+  "context": "That's going to be my trailing stop right there. and we'll see if we can continue this price up. Or I take, you know, a partial profit at the top of that range and I let the rest ride even further and then we see how that thing ended up on Thursday. Do you feel lucky, punk?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "I I think my last take profit will be just the top of the range here.",
+  "stop_rule": null,
+  "target_rule": "I I think my last take profit will be just the top of the range here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

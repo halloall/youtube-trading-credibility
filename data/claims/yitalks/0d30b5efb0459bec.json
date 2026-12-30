@@ -1,0 +1,88 @@
+{
+  "claim_id": "0d30b5efb0459bec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f8d7044ba81abfd6",
+  "source_url": "https://chartmini.com/blog/your-2026-trading-blueprint-setting-goals-that-actually-work-2026",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Trading Goals 2026: Beginner Process & Review Blueprint | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "CME Group, Your Trade Plan Objective: trading objectives, measurement, timelines, and SMART goal framing. Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision. Fidelity, Trading for Beginners: current beginner education linking trading goals to planning, execution, and exit strategy.",
+  "context": "CME Group, Your Trade Plan Objective: trading objectives, measurement, timelines, and SMART goal framing. Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision.",
+  "asset_class": "equity",
+  "assets": [
+    "CME"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15396,
+    15652
+  ],
+  "context_fill_parts": [
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision.",
+  "context_fill_quotes": {
+    "exit": "Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision.",
+    "asset": "CME Group, Your Trade Plan Objective: trading objectives, measurement, timelines, and SMART goal framing."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Fidelity, What Is a Trading Plan?, updated October 29, 2025: objectives, risk tolerance, liquidity, entry/exit planning, and deliberate plan revision."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "CME Group, Your Trade Plan Objective: trading objectives, measurement, timelines, and SMART goal framing."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit planning, and deliberate plan revision."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

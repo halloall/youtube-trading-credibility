@@ -1,0 +1,82 @@
+{
+  "claim_id": "d23310816f9d16a0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Right? So from a no clear setup, but this is a possible move we can expect on gold. A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here. But you know, with the break of structure that's happening, that's what I'm working with. But this key level is a possible move for us.",
+  "context": "Right? So from a no clear setup, but this is a possible move we can expect on gold. But you know, with the break of structure that's happening, that's what I'm working with. But this key level is a possible move for us.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here.",
+  "exit_rule": "A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30880,
+    30956
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So from a no clear setup, but this is a possible move we can expect on gold.",
+  "context_fill_quotes": {
+    "asset": "So from a no clear setup, but this is a possible move we can expect on gold."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So from a no clear setup, but this is a possible move we can expect on gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

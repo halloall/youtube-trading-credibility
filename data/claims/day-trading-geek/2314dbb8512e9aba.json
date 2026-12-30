@@ -1,0 +1,104 @@
+{
+  "claim_id": "2314dbb8512e9aba",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "What you can do go to your breakout app that app so once you go there go your chart like I explained from the video then you'll see the order block I used. I use this order block that blue candle so so your entry will be the beginning of the order block, that's the low point of the order Surplus will be at the top of the order block, right?",
+  "context": "Now you guys see this BTC sell limit. What you can do go to your breakout app that app so once you go there go your chart like I explained from the video then you'll see the order block I used. Then once you type the entry, the stop loss and you you enter the quantity. It will show you how much you will lose, right?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Then once you type the entry, the stop loss and you you enter the quantity.",
+  "exit_rule": null,
+  "stop_rule": "Then once you type the entry, the stop loss and you you enter the quantity.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17956,
+    18412
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then once you type the entry, the stop loss and you you enter the quantity.",
+  "context_fill_quotes": {
+    "entry_condition": "Then once you type the entry, the stop loss and you you enter the quantity.",
+    "stop": "Then once you type the entry, the stop loss and you you enter the quantity.",
+    "asset": "Now you guys see this BTC sell limit."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then once you type the entry, the stop loss and you you enter the quantity."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Then once you type the entry, the stop loss and you you enter the quantity."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now you guys see this BTC sell limit."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then once you type the entry, the stop loss and you you enter the quantity."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Then once you type the entry, the stop loss and you you enter the quantity."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

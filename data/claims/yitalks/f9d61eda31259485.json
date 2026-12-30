@@ -1,0 +1,74 @@
+{
+  "claim_id": "f9d61eda31259485",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e8b6ba2dadc377fb",
+  "source_url": "https://chartmini.com/blog/volume-analysis-how-to-read-trading-volume-for-better-entries-2026",
+  "published_at": "2026-10-22T00:00:00Z",
+  "title": "Volume Analysis 2026: How to Read Trading Volume for Better Entries | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "5. Logical Stop Placement: Can your stop-loss be placed safely back inside the broken structure without distorting your risk-reward ratio? Volume divergence occurs when price makes a new directional extreme (such as a higher high or lower low), but volume fails to confirm that extreme by printing lower relative bars.",
+  "context": "Immediate Follow-Through: Does the subsequent candle hold the breakout level rather than aggressively dumping back into the range? 5. Volume divergence occurs when price makes a new directional extreme (such as a higher high or lower low), but volume fails to confirm that extreme by printing lower relative bars. Price Action: Price rallies to a higher high on the daily or 1-hour chart.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Logical Stop Placement: Can your stop-loss be placed safely back inside the broken structure without distorting your risk-reward ratio?",
+  "target_rule": null,
+  "risk_rule": "Logical Stop Placement: Can your stop-loss be placed safely back inside the broken structure without distorting your risk-reward ratio?",
+  "filters": [
+    "divergence",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3150,
+    3224
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Price Action: Price rallies to a higher high on the daily or 1-hour chart.",
+  "context_fill_quotes": {
+    "timeframe": "Price Action: Price rallies to a higher high on the daily or 1-hour chart."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Price Action: Price rallies to a higher high on the daily or 1-hour chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

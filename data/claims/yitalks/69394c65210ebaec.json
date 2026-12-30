@@ -1,0 +1,96 @@
+{
+  "claim_id": "69394c65210ebaec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d93b835a84b65da8",
+  "source_url": "https://chartmini.com/blog/vwap-trading-strategy-how-to-trade-with-institutional-flow-2026",
+  "published_at": "2026-08-08T00:00:00Z",
+  "title": "VWAP Intraday: Bounces, Reclaims and Failures | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It is a classification of observed price behavior, not proof of institutional buying or selling. There is no universal entry rule. A testable VWAP setup should specify whether the trigger is a touch, close, reclaim, retest, multi-bar hold, or another observable condition, then evaluate that rule consistently across many sessions.",
+  "context": "A failed VWAP reclaim occurs when price crosses VWAP but does not satisfy the version's hold or follow-through rule and returns to the prior side. It is a classification of observed price behavior, not proof of institutional buying or selling. A testable VWAP setup should specify whether the trigger is a touch, close, reclaim, retest, multi-bar hold, or another observable condition, then evaluate that rule consistently across many sessions. Freeze the session, VWAP anchor, data source, setup definition, confirmation rule, invalidation rule, and review horizon before revealing the outcome.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It is a classification of observed price behavior, not proof of institutional buying or selling.",
+  "exit_rule": null,
+  "stop_rule": "Freeze the session, VWAP anchor, data source, setup definition, confirmation rule, invalidation rule, and review horizon before revealing the outcome.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11492,
+    11976
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It is a classification of observed price behavior, not proof of institutional buying or selling.",
+  "context_fill_quotes": {
+    "entry_condition": "It is a classification of observed price behavior, not proof of institutional buying or selling.",
+    "stop": "Freeze the session, VWAP anchor, data source, setup definition, confirmation rule, invalidation rule, and review horizon before revealing the outcome."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It is a classification of observed price behavior, not proof of institutional buying or selling."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Freeze the session, VWAP anchor, data source, setup definition, confirmation rule, invalidation rule, and review horizon before revealing the outcome."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "VWAP",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A testable VWAP setup should specify whether the trigger is a touch, close, reclaim, retest, multi-bar hold, or another observable condition, then evaluate that rule consistently across many sessions."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "VWAP",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Freeze the session, VWAP anchor, data source, setup definition, confirmation rule, invalidation rule, and review horizon before revealing the outcome."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

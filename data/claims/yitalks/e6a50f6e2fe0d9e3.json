@@ -1,0 +1,80 @@
+{
+  "claim_id": "e6a50f6e2fe0d9e3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb437b01ff16fee0",
+  "source_url": "https://chartmini.com/blog/profit-taking-mastery-when-and-how-to-exit-winners-for-maximum-gains-in-2026-2026",
+  "published_at": "2026-08-21T00:00:00Z",
+  "title": "Profit-Taking Strategies: Targets, Partials & Trailing Exits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "a volatility-normalized projection a level calculated from another strategy input. For a long trade, a simplified R-multiple target is: For a short trade: The formula is a definition, not a recommendation that every strategy should use 2R, 3R, or any other fixed multiple. They make the exit rule easy to reconstruct.",
+  "context": "a level calculated from another strategy input. For a long trade, a simplified R-multiple target is: The formula is a definition, not a recommendation that every strategy should use 2R, 3R, or any other fixed multiple. They make the exit rule easy to reconstruct.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "For a long trade, a simplified R-multiple target is:",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3049,
+    3101
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a long trade, a simplified R-multiple target is:",
+  "context_fill_quotes": {
+    "target": "For a long trade, a simplified R-multiple target is:"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "For a long trade, a simplified R-multiple target is:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "For a long trade, a simplified R-multiple target is:"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

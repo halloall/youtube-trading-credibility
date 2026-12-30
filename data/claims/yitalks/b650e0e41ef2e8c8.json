@@ -1,0 +1,99 @@
+{
+  "claim_id": "b650e0e41ef2e8c8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5cc8a03e05a2ed3c",
+  "source_url": "https://chartmini.com/blog/stochastic-oscillator-guide",
+  "published_at": "2026-03-30T00:00:00Z",
+  "title": "Stochastic Oscillator: How to Trade Overbought and Oversold Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Crossovers between %K and %D generate signals (similar to MACD signal line crossovers). Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher. Selling every time %K crosses above 80 in a bull market will cost you dearly. Same mistake as with RSI.",
+  "context": "Crossovers between %K and %D generate signals (similar to MACD signal line crossovers). Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher. Same mistake as with RSI. There are three versions of the Stochastic.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "bull market",
+  "entry_rule": "Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher.",
+  "exit_rule": "Selling every time %K crosses above 80 in a bull market will cost you dearly.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1501,
+    1677
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher.",
+  "context_fill_quotes": {
+    "entry_condition": "Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Critical point: \"Overbought\" does NOT mean \"sell,\" and \"oversold\" does NOT mean \"buy.\" In a strong uptrend, the Stochastic can stay overbought for weeks as price grinds higher."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Crossovers between %K and %D generate signals (similar to MACD signal line crossovers)."
+      },
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "Selling every time %K crosses above 80 in a bull market will cost you dearly."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Same mistake as with RSI."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

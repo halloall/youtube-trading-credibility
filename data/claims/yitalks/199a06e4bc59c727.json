@@ -1,0 +1,82 @@
+{
+  "claim_id": "199a06e4bc59c727",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3febea1ac9bb2290",
+  "source_url": "https://chartmini.com/blog/momentum-trading-guide-2026",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Momentum Trading Guide 2026: Setups, Risk Filters, and Replay Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stop: $52.30 First review level: $56 Price gaps up but cannot hold the opening range. It breaks below $52.40 and fills most of the gap. The setup is invalidated before entry, or the stop is triggered if entered. Lesson: a gap is not a setup unless the market proves it can hold the gap. Not every momentum trade requires buying the first breakout.",
+  "context": "First review level: $56 Price gaps up but cannot hold the opening range. The setup is invalidated before entry, or the stop is triggered if entered. Lesson: a gap is not a setup unless the market proves it can hold the gap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The setup is invalidated before entry, or the stop is triggered if entered.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6767,
+    6842
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The setup is invalidated before entry, or the stop is triggered if entered.",
+  "context_fill_quotes": {
+    "stop": "The setup is invalidated before entry, or the stop is triggered if entered."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The setup is invalidated before entry, or the stop is triggered if entered."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The setup is invalidated before entry, or the stop is triggered if entered."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

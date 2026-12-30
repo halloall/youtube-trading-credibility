@@ -1,0 +1,81 @@
+{
+  "claim_id": "036ebd7a85943fd8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ba55f2aaa76e129f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-cardano-strategy",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "Cardano Trading Strategy: ADA Setups, Context & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No Cardano setup is known to work consistently across every market regime. A more defensible approach is to define the ADA market context, identify a repeatable price-action setup, specify invalidation before entry, control position risk, and test the rules across different historical periods. No fixed lag should be assumed.",
+  "context": "Those are hypotheses or risk decisions, not facts that should be embedded into a strategy by default. No Cardano setup is known to work consistently across every market regime. No fixed lag should be assumed. ADA and Bitcoin can move together, diverge, or react at different times depending on liquidity, market regime, news, venue conditions, and broader crypto positioning.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A more defensible approach is to define the ADA market context, identify a repeatable price-action setup, specify invalidation before entry, control position risk, and test the rules across different historical periods.",
+  "exit_rule": null,
+  "stop_rule": "A more defensible approach is to define the ADA market context, identify a repeatable price-action setup, specify invalidation before entry, control position risk, and test the rules across different historical periods.",
+  "target_rule": null,
+  "risk_rule": "A more defensible approach is to define the ADA market context, identify a repeatable price-action setup, specify invalidation before entry, control position risk, and test the rules across different historical periods.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13942,
+    14108
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "ADA and Bitcoin can move together, diverge, or react at different times depending on liquidity, market regime, news, venue conditions, and broader crypto positioning.",
+  "context_fill_quotes": {
+    "asset": "ADA and Bitcoin can move together, diverge, or react at different times depending on liquidity, market regime, news, venue conditions, and broader crypto positioning."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "ADA and Bitcoin can move together, diverge, or react at different times depending on liquidity, market regime, news, venue conditions, and broader crypto positioning."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A more defensible approach is to define the ADA market context, identify a repeatable price-action setup, specify invalidation before entry, control position risk, and test the rules across different historical periods."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

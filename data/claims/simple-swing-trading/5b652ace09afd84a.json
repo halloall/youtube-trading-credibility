@@ -1,0 +1,75 @@
+{
+  "claim_id": "5b652ace09afd84a",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "n-a3c27AYpQ",
+  "source_url": "https://www.youtube.com/watch?v=n-a3c27AYpQ",
+  "published_at": "2026-11-06T11:07:36Z",
+  "title": "Market Meltdown!!! Buy The Dip?",
+  "language": "en",
+  "quoted_text": "So, I did buy Google. I don't know if I was too early. Maybe if it plunges down here and fills that gap, then it will be an even better buy. I think if the AI bubble is truly bursting, then Google would do pretty well. Obviously their Gemini is pretty good and they know what they're doing and they'll be able to buy up assets for cents on the dollar.",
+  "context": "So, I did buy Google. I don't know if I was too early. I think if the AI bubble is truly bursting, then Google would do pretty well. Obviously their Gemini is pretty good and they know what they're doing and they'll be able to buy up assets for cents on the dollar.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Maybe if it plunges down here and fills that gap, then it will be an even better buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8136,
+    8157
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I did buy Google.",
+  "context_fill_quotes": {
+    "asset": "So, I did buy Google."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, I did buy Google."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

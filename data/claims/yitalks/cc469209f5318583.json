@@ -1,0 +1,92 @@
+{
+  "claim_id": "cc469209f5318583",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e35ff5a03e961238",
+  "source_url": "https://chartmini.com/blog/moving-averages-sma-ema-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Moving Averages Explained: SMA vs EMA and How to Trade With Them | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Buy. Death Cross: The 50 SMA crosses BELOW the 200 SMA. This signals the beginning of a new bear trend. Sell or short. Why it works: When the 50-day average overtakes the 200-day average, it suggests medium-term momentum has shifted relative to the longer-term trend. It is a crossover many longer-term traders watch. The caveat: This is a LAGGING signal.",
+  "context": "Death Cross: The 50 SMA crosses BELOW the 200 SMA. This signals the beginning of a new bear trend. Why it works: When the 50-day average overtakes the 200-day average, it suggests medium-term momentum has shifted relative to the longer-term trend. It is a crossover many longer-term traders watch.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This signals the beginning of a new bear trend.",
+  "exit_rule": "Sell or short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "death_cross",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6812,
+    6859
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This signals the beginning of a new bear trend.",
+  "context_fill_quotes": {
+    "entry_condition": "This signals the beginning of a new bear trend."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This signals the beginning of a new bear trend."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_below",
+        "period": 50.0,
+        "value": null,
+        "text": "Death Cross: The 50 SMA crosses BELOW the 200 SMA."
+      },
+      {
+        "block": "crossover",
+        "indicator": "SMA",
+        "operator": "cross_below",
+        "period": 200.0,
+        "value": null,
+        "text": "Death Cross: The 50 SMA crosses BELOW the 200 SMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

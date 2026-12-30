@@ -1,0 +1,79 @@
+{
+  "claim_id": "d4d87b9d8b9eca48",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dfc8e0caf7d9c996",
+  "source_url": "https://chartmini.com/blog/best-trading-books",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "15 Best Trading Books for Beginners & Active Traders (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Compare the 15 best trading books for beginners and intermediate traders across technical analysis, trading psychology, position sizing, and chart replay. Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample.",
+  "context": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample. This 15-book guide organizes classic and quantitative trading books by skill level and topic, and pairs each category with a practical chart exercise you can run in our free market replay simulator, day trading simulator, or no-login paper trading simulator.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample.",
+  "target_rule": null,
+  "risk_rule": "Compare the 15 best trading books for beginners and intermediate traders across technical analysis, trading psychology, position sizing, and chart replay.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    156,
+    610
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample.",
+  "context_fill_quotes": {
+    "stop": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Choose a trading book for the exact skill you need to build next: reading price structure, sizing positions around a known invalidation point, or following written rules across a 20-trade sample."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

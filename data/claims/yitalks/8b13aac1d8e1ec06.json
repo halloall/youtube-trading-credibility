@@ -1,0 +1,105 @@
+{
+  "claim_id": "8b13aac1d8e1ec06",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f15c178675a527b0",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-the-math-behind-profitable-trading-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Risk-Reward Ratio: Mathematical Expectancy and Position Sizing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages). Calculate resulting ratio: If the structural target divided by structural risk exceeds your minimum threshold (e.g., 1:2), the trade qualifies. If the ratio falls short (e.g., 1:1.2), skip the trade.",
+  "context": "Measure structural risk: Calculate the exact point distance from your entry to that structural invalidation level. Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages). If the ratio falls short (e.g., 1:1.2), skip the trade. Before entering any position, run through this risk-reward checklist:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages).",
+  "exit_rule": "Calculate resulting ratio: If the structural target divided by structural risk exceeds your minimum threshold (e.g., 1:2), the trade qualifies.",
+  "stop_rule": "Measure structural risk: Calculate the exact point distance from your entry to that structural invalidation level.",
+  "target_rule": "Calculate resulting ratio: If the structural target divided by structural risk exceeds your minimum threshold (e.g., 1:2), the trade qualifies.",
+  "risk_rule": "Calculate resulting ratio: If the structural target divided by structural risk exceeds your minimum threshold (e.g., 1:2), the trade qualifies.",
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3598,
+    3881
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages).",
+  "context_fill_quotes": {
+    "entry_condition": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages).",
+    "stop": "Measure structural risk: Calculate the exact point distance from your entry to that structural invalidation level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages)."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Measure structural risk: Calculate the exact point distance from your entry to that structural invalidation level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Identify structural liquidity: Find the logical profit target where opposing orders will enter (such as prior swing highs, unmitigated gaps, or major moving averages)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Measure structural risk: Calculate the exact point distance from your entry to that structural invalidation level."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Calculate resulting ratio: If the structural target divided by structural risk exceeds your minimum threshold (e.g., 1:2), the trade qualifies."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,82 @@
+{
+  "claim_id": "fd048250e9f0e38e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae21d07e41db0c28",
+  "source_url": "https://chartmini.com/blog/how-to-build-stock-watchlist",
+  "published_at": "2026-04-11T00:00:00Z",
+  "title": "How to build a stock watchlist that actually helps you trade | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "All I have to do is execute when the price hits my level. I check pre-market prices on my active watchlist. Have any of my setups already triggered overnight? Have any gapped past my entry level, making the setup invalid? Are there new pre-market movers that should replace something on my list? I also glance at futures (ES, NQ) and sector ETFs to assess the overall market direction.",
+  "context": "I check pre-market prices on my active watchlist. Have any of my setups already triggered overnight? Are there new pre-market movers that should replace something on my list? I also glance at futures (ES, NQ) and sector ETFs to assess the overall market direction.",
+  "asset_class": "futures",
+  "assets": [
+    "ES",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Have any gapped past my entry level, making the setup invalid?",
+  "exit_rule": null,
+  "stop_rule": "Have any gapped past my entry level, making the setup invalid?",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6223,
+    6312
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I also glance at futures (ES, NQ) and sector ETFs to assess the overall market direction.",
+  "context_fill_quotes": {
+    "asset": "I also glance at futures (ES, NQ) and sector ETFs to assess the overall market direction."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I also glance at futures (ES, NQ) and sector ETFs to assess the overall market direction."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Have any gapped past my entry level, making the setup invalid?"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

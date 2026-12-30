@@ -1,0 +1,86 @@
+{
+  "claim_id": "6df3140803cfdcca",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This daily time frame buy key level that we're having right here. Meaning price can um keep selling, get here, then reverse from here, right? And also since we have been seeing break of structure to the downside, BOS to the downside, price can keep selling and then take out this major low. So that's a higher time frame picture that I'm now having of this very market, right?",
+  "context": "This daily time frame buy key level that we're having right here. Meaning price can um keep selling, get here, then reverse from here, right? So that's a higher time frame picture that I'm now having of this very market, right? And based of what I'm now having now, it's either I keep selling, I keep looking for break of structure to the downside and keep joining sell for you to get to this possible buy level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This daily time frame buy key level that we're having right here.",
+  "exit_rule": "And also since we have been seeing break of structure to the downside, BOS to the downside, price can keep selling and then take out this major low.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7667,
+    7732
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This daily time frame buy key level that we're having right here.",
+  "context_fill_quotes": {
+    "entry_condition": "This daily time frame buy key level that we're having right here.",
+    "timeframe": "This daily time frame buy key level that we're having right here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This daily time frame buy key level that we're having right here."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This daily time frame buy key level that we're having right here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This daily time frame buy key level that we're having right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

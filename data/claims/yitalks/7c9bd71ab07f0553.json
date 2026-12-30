@@ -1,0 +1,130 @@
+{
+  "claim_id": "7c9bd71ab07f0553",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "08254db9648f62f2",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-trading-volatility-like-a-pro-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Bollinger Bands Strategies: Squeeze, Bounce, Band Walk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Band-walk execution guidelines: Identify trend context: Confirm that price has broken out of a multi-week consolidation and that the 20-period SMA is sloped decisively at greater than 30 degrees. Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA.",
+  "context": "Traders accustomed to range-bound conditions often attempt to short upper-band touches, suffering devastating losses as price continues grinding higher. Band-walk execution guidelines: Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA. Exit management: Trail protective stop losses behind the rising 20-period SMA.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA.",
+  "exit_rule": "Exit management: Trail protective stop losses behind the rising 20-period SMA.",
+  "stop_rule": "Exit management: Trail protective stop losses behind the rising 20-period SMA.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3716,
+    3932
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA.",
+  "context_fill_quotes": {
+    "entry_condition": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA.",
+    "stop": "Exit management: Trail protective stop losses behind the rising 20-period SMA.",
+    "exit": "Exit management: Trail protective stop losses behind the rising 20-period SMA."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Exit management: Trail protective stop losses behind the rising 20-period SMA."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Exit management: Trail protective stop losses behind the rising 20-period SMA."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Traders accustomed to range-bound conditions often attempt to short upper-band touches, suffering devastating losses as price continues grinding higher."
+      },
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 10.0,
+        "value": null,
+        "text": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Entry timing: Enter on the first shallow pullback that touches the 10-period EMA or upper envelope without closing below the middle SMA."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "text": "Exit management: Trail protective stop losses behind the rising 20-period SMA."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exit management: Trail protective stop losses behind the rising 20-period SMA."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "d9071ef25c09e0bd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1ae5f17d3e05e082",
+  "source_url": "https://chartmini.com/blog/how-to-trade-futures-beginners",
+  "published_at": "2026-05-08T00:00:00Z",
+  "title": "How to trade futures: a complete beginner's roadmap | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Enter the trade using a bracket order so your stop and target are placed simultaneously. Then let the trade work. Don't adjust the stop to give the trade \"more room\" after entry, and don't move the target closer because the P&L isn't moving fast enough. The trade either hits the target or the stop. Record the result in your trading journal. Futures positions are marked to market daily.",
+  "context": "Then let the trade work. Don't adjust the stop to give the trade \"more room\" after entry, and don't move the target closer because the P&L isn't moving fast enough. Record the result in your trading journal. Futures positions are marked to market daily.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The trade either hits the target or the stop.",
+  "stop_rule": null,
+  "target_rule": "The trade either hits the target or the stop.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7354,
+    7399
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Futures positions are marked to market daily.",
+  "context_fill_quotes": {
+    "timeframe": "Futures positions are marked to market daily."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Futures positions are marked to market daily."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,77 @@
+{
+  "claim_id": "36ed915e689e5e7a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Spreads are wider. Some of the more niche thematic ETFs have very lumpy, concentrated holdings. SOXX has Nvidia at 20%+ of the fund. Buying SOXX is essentially betting heavily on Nvidia plus the rest of the chip sector. Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index. TQQQ delivers 3x QQQ's daily return. If QQQ goes up 1% today, TQQQ should go up 3%.",
+  "context": "Some of the more niche thematic ETFs have very lumpy, concentrated holdings. SOXX has Nvidia at 20%+ of the fund. Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index. TQQQ delivers 3x QQQ's daily return.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying SOXX is essentially betting heavily on Nvidia plus the rest of the chip sector.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "If QQQ goes up 1% today, TQQQ should go up 3%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "SOXX has Nvidia at 20%+ of the fund. Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "1%",
+      "3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4556,
+    4638
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index.",
+  "context_fill_quotes": {
+    "timeframe": "Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Leveraged ETFs aim to deliver 2x or 3x the daily return of their underlying index."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

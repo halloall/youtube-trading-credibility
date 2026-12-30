@@ -1,0 +1,95 @@
+{
+  "claim_id": "dbe65122b8545627",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "04f9415d058a4bb6",
+  "source_url": "https://chartmini.com/blog/short-selling-explained",
+  "published_at": "2026-10-09T00:00:00Z",
+  "title": "Short Selling Explained: Borrowing, Fees & Margin | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the cover price were $70, the gross price result would be a $2,000 loss before costs. This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format. For one share shorted at price S: the largest possible gross price gain occurs if the stock reaches zero, producing a gain of S before costs",
+  "context": "If the cover price were $70, the gross price result would be a $2,000 loss before costs. This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format. the largest possible gross price gain occurs if the stock reaches zero, producing a gain of S before costs the loss grows as the stock rises, with no theoretical price ceiling.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format.",
+  "exit_rule": "If the cover price were $70, the gross price result would be a $2,000 loss before costs.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4628,
+    4871
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format.",
+  "context_fill_quotes": {
+    "entry_condition": "This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format.",
+    "exit": "If the cover price were $70, the gross price result would be a $2,000 loss before costs."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This is an educational illustration, not a statement that the $5,000 is withdrawable or that a particular broker will display the account in this format."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "If the cover price were $70, the gross price result would be a $2,000 loss before costs."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the largest possible gross price gain occurs if the stock reaches zero, producing a gain of S before costs"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the cover price were $70, the gross price result would be a $2,000 loss before costs."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

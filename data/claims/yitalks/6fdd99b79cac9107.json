@@ -1,0 +1,79 @@
+{
+  "claim_id": "6fdd99b79cac9107",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6f52dc6a4c08d9c5",
+  "source_url": "https://chartmini.com/blog/how-to-start-learning-trading-without-risking-real-money",
+  "published_at": "2026-07-25T00:00:00Z",
+  "title": "How to Start Learning Trading Without Risking Real Money: 30-Day Plan | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "There is no fixed number of days or trades. Before considering any live exposure, a beginner should have a written plan, a journal covering varied conditions, evidence of consistent rule-following, and a clear understanding of costs, drawdowns, order mechanics, and the amount they can afford to lose. Simulation results still do not guarantee live performance.",
+  "context": "chart replay is useful for repeating historical decision exercises. There is no fixed number of days or trades. Simulation results still do not guarantee live performance. Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11356,
+    11570
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session.",
+  "context_fill_quotes": {
+    "stop": "Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Track the date, instrument, timeframe, market context, setup, entry or skip decision, invalidation rule, assumed costs, exit or outcome, whether the written rules were followed, and one lesson for the next session."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

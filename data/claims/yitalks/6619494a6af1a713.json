@@ -1,0 +1,71 @@
+{
+  "claim_id": "6619494a6af1a713",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f1b0b642f9e482fc",
+  "source_url": "https://chartmini.com/blog/wyckoff-method-guide",
+  "published_at": "2026-08-19T00:00:00Z",
+  "title": "The Wyckoff method: reading institutional footprints on a price chart | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "He noticed patterns. Before a big rally, there was always a period of quiet, sideways price action where the operator was secretly accumulating shares. Before a big decline, there was a similar quiet period where they were distributing (selling) their position to unsuspecting retail traders. A hundred years later, the same dynamic plays out daily.",
+  "context": "He noticed patterns. Before a big rally, there was always a period of quiet, sideways price action where the operator was secretly accumulating shares. A hundred years later, the same dynamic plays out daily. The operators are now hedge funds and algorithmic trading desks instead of individual tycoons, but they face the same problem: how do you buy or sell millions of shares without moving the price?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": "Before a big decline, there was a similar quiet period where they were distributing (selling) their position to unsuspecting retail traders.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    974,
+    1030
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A hundred years later, the same dynamic plays out daily.",
+  "context_fill_quotes": {
+    "timeframe": "A hundred years later, the same dynamic plays out daily."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A hundred years later, the same dynamic plays out daily."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

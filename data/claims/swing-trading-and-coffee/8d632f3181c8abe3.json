@@ -1,0 +1,76 @@
+{
+  "claim_id": "8d632f3181c8abe3",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "01bcda8e832943bb",
+  "source_url": "https://swingtradingandcoffee.com/blog/santa-claus-rally-2026",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Santa Rally Likely. The Bottom Isn’t In.",
+  "language": "en",
+  "quoted_text": "But the equal-weight S&P 500, where every stock counts the same, is only about 7% off its high and still up 8% this year. Bulls call that a healthy market underneath. I read it as a market where a lot of stocks possibly haven’t been forced to sell yet. The Fed isn’t done The biggest reason I don’t trust a bounce yet: the thing that caused this selloff hasn’t changed.",
+  "context": "But the equal-weight S&P 500, where every stock counts the same, is only about 7% off its high and still up 8% this year. Bulls call that a healthy market underneath. The Fed isn’t done The biggest reason I don’t trust a bounce yet: the thing that caused this selloff hasn’t changed.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "I read it as a market where a lot of stocks possibly haven’t been forced to sell yet.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7%",
+      "8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5858,
+    5979
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But the equal-weight S&P 500, where every stock counts the same, is only about 7% off its high and still up 8% this year.",
+  "context_fill_quotes": {
+    "asset": "But the equal-weight S&P 500, where every stock counts the same, is only about 7% off its high and still up 8% this year."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "But the equal-weight S&P 500, where every stock counts the same, is only about 7% off its high and still up 8% this year."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,78 @@
+{
+  "claim_id": "ec01a658bc0448b0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e4ac1a9e53e22b5",
+  "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you're holding an ETF for years (investing, not trading), expense ratios matter. SPY charges 0.09%. Some niche ETFs charge 0.75%. On a $100,000 position, that's a $660 annual difference. Not all ETFs have SPY-level liquidity. Many niche and sector ETFs trade under 500,000 shares/day with wide spreads. Check the average daily volume before trading any ETF.",
+  "context": "SPY charges 0.09%. Some niche ETFs charge 0.75%. Not all ETFs have SPY-level liquidity. Many niche and sector ETFs trade under 500,000 shares/day with wide spreads.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "SPY charges 0.09%. Some niche ETFs charge 0.75%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.09%",
+      "0.75%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5466,
+    5504
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Not all ETFs have SPY-level liquidity.",
+  "context_fill_quotes": {
+    "asset": "Not all ETFs have SPY-level liquidity."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Not all ETFs have SPY-level liquidity."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

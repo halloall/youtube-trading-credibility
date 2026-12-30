@@ -1,0 +1,82 @@
+{
+  "claim_id": "94f40a578e95cefc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db222b01a9c7434c",
+  "source_url": "https://chartmini.com/blog/order-flow-trading-mastery-how-to-read-market-activity-like-a-pro-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Order Flow Trading: Footprint, Delta & Absorption | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Positive delta means the selected method classified more volume as buyer-aggressive. It does not mean price must rise. Price can fail to advance because: passive sell liquidity absorbs repeated marketable buys. new sell liquidity enters as earlier offers trade. the buying occurs after price has already moved. liquidity is thin and then changes abruptly.",
+  "context": "It does not mean price must rise. Price can fail to advance because: new sell liquidity enters as earlier offers trade. the buying occurs after price has already moved.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "the buying occurs after price has already moved.",
+  "exit_rule": "passive sell liquidity absorbs repeated marketable buys.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8164,
+    8212
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "the buying occurs after price has already moved.",
+  "context_fill_quotes": {
+    "entry_condition": "the buying occurs after price has already moved."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "the buying occurs after price has already moved."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "the buying occurs after price has already moved."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "a893531659697c43",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "fa07a64fc2c932fa",
+  "source_url": "https://haowenji.com/articles/x-2123297743498301440",
+  "published_at": "2026-11-19T06:17:37Z",
+  "title": "经常把小资金翻倍的 Barkawi 拿了交易冠军，8个月50000美元的账户翻28倍！我爬到了他小账户一直翻倍的策略 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "第二天股价涨到一百五十一 这张期权翻了一倍 他们就趁着上涨卖掉了大部分 再看一做空的例子 7 月中 标普五百涨不动了 纳指也在走弱",
+  "context": "这张期权翻了一倍 他们就趁着上涨卖掉了大部分 7 月中 标普五百涨不动了",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "再看一做空的例子",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "这张期权翻了一倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 1.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "翻了一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2656,
+    2664
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "标普五百涨不动了",
+  "context_fill_quotes": {
+    "asset": "标普五百涨不动了"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "标普五百涨不动了"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,79 @@
+{
+  "claim_id": "f09b2b8d3e65ef4d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "4173a182717fd02a",
+  "source_url": "https://chartmini.com/blog/how-to-stop-fomo-trading-the-psychology-of-missing-out-thats-killing-your-account-2026",
+  "published_at": "2026-08-16T00:00:00Z",
+  "title": "How to Stop FOMO Trading in 2026: Triggers, Rules & Checklist | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you feel that you must participate, that lack of choice is itself a warning. A trading plan should always permit skipping an opportunity. Missing an entry is not the same as missing every future opportunity in that instrument. There are three clean outcomes: If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.",
+  "context": "If you feel that you must participate, that lack of choice is itself a warning. A trading plan should always permit skipping an opportunity. There are three clean outcomes: If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Missing an entry is not the same as missing every future opportunity in that instrument.",
+  "exit_rule": null,
+  "stop_rule": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.",
+  "target_rule": null,
+  "risk_rule": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6628,
+    6754
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed.",
+  "context_fill_quotes": {
+    "stop": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If the current price no longer supports the planned invalidation, size, or reward-to-risk structure, mark the trade as missed."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 26,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

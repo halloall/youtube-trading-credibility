@@ -1,0 +1,87 @@
+{
+  "claim_id": "e7136bdd72b00d64",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "IW2F6rew0I4",
+  "source_url": "https://www.youtube.com/watch?v=IW2F6rew0I4",
+  "published_at": "2026-12-24T18:17:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)",
+  "language": "en",
+  "quoted_text": "And right now, I'm looking for 42 straight wins on stream, okay? So, I will find a way with this position. There is no stop loss on the trading position. Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here. Uh if it just rejects, then we're fine still and we can just go back down into the normal position of my trade.",
+  "context": "And right now, I'm looking for 42 straight wins on stream, okay? So, I will find a way with this position. Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here. Uh if it just rejects, then we're fine still and we can just go back down into the normal position of my trade.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    40577,
+    40679
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here.",
+  "context_fill_quotes": {
+    "entry_condition": "Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Uh when the price goes me, I will re-enter the trading position probably around 78.6 if it comes here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 19,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

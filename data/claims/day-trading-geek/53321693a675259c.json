@@ -1,0 +1,87 @@
+{
+  "claim_id": "53321693a675259c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This on the 5 minute time frame. Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame. Our stop loss can be slightly above the order block like this. Honestly, your good has just been crazy this week. That's what that's all I have to say because I was seeing profits.",
+  "context": "This on the 5 minute time frame. Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame. Honestly, your good has just been crazy this week. That's what that's all I have to say because I was seeing profits.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Our stop loss can be slightly above the order block like this.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8378,
+    8493
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+  "context_fill_quotes": {
+    "asset": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame.",
+    "timeframe": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "order_block",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Our stop loss can be slightly above the order block like this."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

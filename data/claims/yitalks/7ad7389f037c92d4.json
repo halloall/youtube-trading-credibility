@@ -1,0 +1,97 @@
+{
+  "claim_id": "7ad7389f037c92d4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e7355dc5e646beb",
+  "source_url": "https://chartmini.com/blog/margin-trading-explained",
+  "published_at": "2026-03-26T00:00:00Z",
+  "title": "Margin Trading Explained: How Leverage Works (And How It Can Destroy You) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The broker demands that you deposit more funds or close positions to restore the minimum equity level. You have $10,000 and use 2:1 margin to buy $20,000 worth of stock. Your broker requires 25% maintenance margin (typical for US stocks), meaning your equity must remain above $5,000.",
+  "context": "A margin call occurs when your account equity falls below the broker's required minimum — called the maintenance margin. The broker demands that you deposit more funds or close positions to restore the minimum equity level. Your broker requires 25% maintenance margin (typical for US stocks), meaning your equity must remain above $5,000. The stock drops 30%: your shares are now worth $14,000.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The broker demands that you deposit more funds or close positions to restore the minimum equity level.",
+  "exit_rule": "The broker demands that you deposit more funds or close positions to restore the minimum equity level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2995,
+    3097
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The broker demands that you deposit more funds or close positions to restore the minimum equity level.",
+  "context_fill_quotes": {
+    "entry_condition": "The broker demands that you deposit more funds or close positions to restore the minimum equity level.",
+    "exit": "The broker demands that you deposit more funds or close positions to restore the minimum equity level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The broker demands that you deposit more funds or close positions to restore the minimum equity level."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The broker demands that you deposit more funds or close positions to restore the minimum equity level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Your broker requires 25% maintenance margin (typical for US stocks), meaning your equity must remain above $5,000."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The broker demands that you deposit more funds or close positions to restore the minimum equity level."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

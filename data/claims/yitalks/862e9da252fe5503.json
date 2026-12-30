@@ -1,0 +1,99 @@
+{
+  "claim_id": "862e9da252fe5503",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6a4cfc0eb2b683ea",
+  "source_url": "https://chartmini.com/blog/is-bull-flag-still-effective-in-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Do Bull Flags Still Work? A Testing Framework | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick. Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level. Calculate the measured-move target by projecting flagpole height upward from the breakout point. A common statistical error is mixing distinct pattern classes.",
+  "context": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick. Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level. A common statistical error is mixing distinct pattern classes. An ordinary bull flag may describe a strong advance followed by a relatively contained pause.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick.",
+  "exit_rule": "Calculate the measured-move target by projecting flagpole height upward from the breakout point.",
+  "stop_rule": "Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level.",
+  "target_rule": "Calculate the measured-move target by projecting flagpole height upward from the breakout point.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9592,
+    9809
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick.",
+  "context_fill_quotes": {
+    "entry_condition": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick.",
+    "stop": "Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Wait for a decisive bar close above the upper resistance boundary rather than entering on an intrabar wick."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "text": "Place the invalidation stop beneath the lowest pivot of the flag consolidation or the 50% retracement level."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 12,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "9c2342a8768dbad9",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "TApcmhHgk5w",
+  "source_url": "https://www.youtube.com/watch?v=TApcmhHgk5w",
+  "published_at": "2026-11-23T11:52:34Z",
+  "title": "Is This a Generational Buying Opportunity According to My Data?",
+  "language": "en",
+  "quoted_text": "There isn't much else ARK that's on offer as well. Oh I did buy uranium miners that's really oversold at the moment. There still probably will be an energy shortage so nuclear really is the future and I think this is a good entry point. I don't know if gold and silver is here.",
+  "context": "There isn't much else ARK that's on offer as well. Oh I did buy uranium miners that's really oversold at the moment. I don't know if gold and silver is here. Oh the gold miners hasn't got huge score but if this turns into a crisis and they turn on the money printers that would be a really good entry point for gold.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Oh I did buy uranium miners that's really oversold at the moment.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8145,
+    8530
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Oh I did buy uranium miners that's really oversold at the moment.",
+  "context_fill_quotes": {
+    "entry_condition": "Oh I did buy uranium miners that's really oversold at the moment.",
+    "asset": "Oh the gold miners hasn't got huge score but if this turns into a crisis and they turn on the money printers that would be a really good entry point for gold."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Oh I did buy uranium miners that's really oversold at the moment."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Oh the gold miners hasn't got huge score but if this turns into a crisis and they turn on the money printers that would be a really good entry point for gold."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Oh the gold miners hasn't got huge score but if this turns into a crisis and they turn on the money printers that would be a really good entry point for gold."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

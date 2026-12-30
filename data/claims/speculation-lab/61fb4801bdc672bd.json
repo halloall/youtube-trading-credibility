@@ -1,0 +1,83 @@
+{
+  "claim_id": "61fb4801bdc672bd",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d55daa5b2fbef4b3",
+  "source_url": "https://haowenji.com/articles/x-2130153438394896384",
+  "published_at": "2026-12-08T04:22:43Z",
+  "title": "真正有用的指标只有10个了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "越靠近关键的支撑阻力 这个预警越可靠 我们把这个指标上下两条横线设在正负三十 做多要等 MACD 和价格出现底背离 前面的大波谷是后面小波谷的两三倍 差太多也不算 而且背离的过程中",
+  "context": "这个预警越可靠 我们把这个指标上下两条横线设在正负三十 前面的大波谷是后面小波谷的两三倍 差太多也不算",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "做多要等 MACD 和价格出现底背离",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "前面的大波谷是后面小波谷的两三倍",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "两三倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做多要等 MACD 和价格出现底背离"
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "做多要等 MACD 和价格出现底背离"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

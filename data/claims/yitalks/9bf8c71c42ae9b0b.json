@@ -1,0 +1,89 @@
+{
+  "claim_id": "9bf8c71c42ae9b0b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ff2604f2e2d9ae28",
+  "source_url": "https://chartmini.com/blog/robinhood-options-trading-guide",
+  "published_at": "2026-11-06T00:00:00Z",
+  "title": "Robinhood Options Trading (2026): Levels, Spreads & Risks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares. If buying power is insufficient, Robinhood may automatically submit market orders to close the position to prevent assignment deficit. Stock and ETF options have no per-contract commission.",
+  "context": "Level 3 requires a margin account and adds multi-leg defined-risk spreads, iron condors, and calendar spreads. At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares. Stock and ETF options have no per-contract commission. Index options incur exchange and regulatory pass-through fees.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares.",
+  "exit_rule": "If buying power is insufficient, Robinhood may automatically submit market orders to close the position to prevent assignment deficit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7207,
+    7368
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares.",
+  "context_fill_quotes": {
+    "entry_condition": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At approximately 3:30 PM ET on expiration day, Robinhood risk algorithms evaluate whether the account has sufficient equity to take delivery of exercised shares."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If buying power is insufficient, Robinhood may automatically submit market orders to close the position to prevent assignment deficit."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

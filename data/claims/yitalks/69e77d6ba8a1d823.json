@@ -1,0 +1,84 @@
+{
+  "claim_id": "69e77d6ba8a1d823",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c8f53a694464e0a4",
+  "source_url": "https://chartmini.com/blog/trend-following-strategies-how-to-ride-big-winners-for-maximum-profits-in-2026-2026",
+  "published_at": "2026-06-04T00:00:00Z",
+  "title": "Trend Following Guide: Practice Entries and Exits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Trend following is simple to describe and difficult to execute. You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding. The hard part is surviving pullbacks, false breakouts, whipsaws, and the temptation to take profit too early. This guide is for trading education and simulation practice only.",
+  "context": "Trend following is simple to describe and difficult to execute. You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding. This guide is for trading education and simulation practice only. It is not investment advice, a trade recommendation, or a promise of results.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding.",
+  "stop_rule": null,
+  "target_rule": "The hard part is surviving pullbacks, false breakouts, whipsaws, and the temptation to take profit too early.",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    211,
+    358
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding.",
+  "context_fill_quotes": {
+    "exit": "You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "You identify a trend, enter in the direction of that trend, and stay with the trade until your exit rule says the trend is no longer worth holding."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

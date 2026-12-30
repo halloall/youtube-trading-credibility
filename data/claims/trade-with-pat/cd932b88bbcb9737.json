@@ -1,0 +1,80 @@
+{
+  "claim_id": "cd932b88bbcb9737",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "1oBcr_pSTek",
+  "source_url": "https://www.youtube.com/shorts/1oBcr_pSTek",
+  "published_at": "2026-12-19T18:00:30Z",
+  "title": "Best Multi Timeframe Trading Strategy (Supply & Demand)",
+  "language": "en",
+  "quoted_text": "I use two time frames. The higher time frame tells me the direction I want to trade. The lower time frame tells me exactly where I want to enter. On the one hour, we had a huge push down, creating a level of supply. I simply waited for price to retrace to that level of supply.",
+  "context": "I use two time frames. The higher time frame tells me the direction I want to trade. On the one hour, we had a huge push down, creating a level of supply. I simply waited for price to retrace to that level of supply.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The higher time frame tells me the direction I want to trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    114,
+    175
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The higher time frame tells me the direction I want to trade.",
+  "context_fill_quotes": {
+    "entry_condition": "The higher time frame tells me the direction I want to trade."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The higher time frame tells me the direction I want to trade."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "On the one hour, we had a huge push down, creating a level of supply."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

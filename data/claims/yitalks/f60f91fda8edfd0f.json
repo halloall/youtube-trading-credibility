@@ -1,0 +1,88 @@
+{
+  "claim_id": "f60f91fda8edfd0f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5272b997dbe0f9f3",
+  "source_url": "https://chartmini.com/blog/day-trading-practice-simulator-replay-session",
+  "published_at": "2026-11-08T00:00:00Z",
+  "title": "Day Trading Practice Simulator: A Structured Replay Session | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In live day trading, order queue dynamics, market impact, and widening bid-ask spreads create execution drift. To maintain realistic training, log an assumed execution friction penalty for each simulated entry and stop-loss exit: If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets.",
+  "context": "A common trap in replay training is assuming every market order fills at the exact historical close and limit orders fill the instant price touches the level. In live day trading, order queue dynamics, market impact, and widening bid-ask spreads create execution drift. If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets. Documenting these frictions during replay prevents adopting strategies that only function on frictionless screens.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "To maintain realistic training, log an assumed execution friction penalty for each simulated entry and stop-loss exit:",
+  "exit_rule": "To maintain realistic training, log an assumed execution friction penalty for each simulated entry and stop-loss exit:",
+  "stop_rule": "To maintain realistic training, log an assumed execution friction penalty for each simulated entry and stop-loss exit:",
+  "target_rule": "If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7602,
+    7726
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets.",
+  "context_fill_quotes": {
+    "target": "If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "To maintain realistic training, log an assumed execution friction penalty for each simulated entry and stop-loss exit:"
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If a simulated strategy relies on 2-pip targets while absorbing 1.5-pip spread frictions, the edge vanishes in real markets."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

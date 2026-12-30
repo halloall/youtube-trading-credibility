@@ -1,0 +1,80 @@
+{
+  "claim_id": "b9941f6c96987c37",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "01bcda8e832943bb",
+  "source_url": "https://swingtradingandcoffee.com/blog/santa-claus-rally-2026",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Santa Rally Likely. The Bottom Isn’t In.",
+  "language": "en",
+  "quoted_text": "What Wall Street said this week On Monday night we counted 13 bulls and 0 bears in Not One Bear. Since then, two of those 13 desks have cut their 2027 targets. Every target is still above today’s price, so technically it’s still not one bear. But the bulls are backing up. The bulls Last week’s Fed meeting was peak hawkishness.",
+  "context": "On Monday night we counted 13 bulls and 0 bears in Not One Bear. Since then, two of those 13 desks have cut their 2027 targets. But the bulls are backing up. The bulls",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Every target is still above today’s price, so technically it’s still not one bear.",
+  "stop_rule": null,
+  "target_rule": "Since then, two of those 13 desks have cut their 2027 targets.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13919,
+    13981
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since then, two of those 13 desks have cut their 2027 targets.",
+  "context_fill_quotes": {
+    "target": "Since then, two of those 13 desks have cut their 2027 targets."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Since then, two of those 13 desks have cut their 2027 targets."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Since then, two of those 13 desks have cut their 2027 targets."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

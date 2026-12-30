@@ -1,0 +1,84 @@
+{
+  "claim_id": "93c0b1752a5c0110",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "90924765d1dd143e",
+  "source_url": "https://chartmini.com/blog/gap-trading-stocks-forex-guide",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "Gap Trading Strategies: How to Profit from Market Gaps (Stocks & Forex) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The stock should be above $10 (avoid low-float pennystocks). Best For: Common gaps and exhaustion gaps. The Gap Fill strategy is based on a statistically well-documented tendency: most gaps that lack institutional follow-through will \"fill\" — meaning price returns to the previous day's close. Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day.",
+  "context": "The stock should be above $10 (avoid low-float pennystocks). Best For: Common gaps and exhaustion gaps. Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day. The gap: A stock or index gaps up 0.5-2% at the open with no significant catalyst.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap_fill",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The Gap Fill strategy is based on a statistically well-documented tendency: most gaps that lack institutional follow-through will \"fill\" — meaning price returns to the previous day's close. Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5419,
+    5523
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day.",
+  "context_fill_quotes": {
+    "asset": "Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day.",
+    "timeframe": "Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Studies show that approximately 70-80% of small gap-ups in the S&P 500 fill within the same trading day."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

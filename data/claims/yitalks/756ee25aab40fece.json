@@ -1,0 +1,83 @@
+{
+  "claim_id": "756ee25aab40fece",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3a0c4a1c2e4cdb97",
+  "source_url": "https://chartmini.com/blog/three-white-soldiers-candlestick-pattern-bullish-reversal-signal-2026",
+  "published_at": "2026-01-25T00:00:00Z",
+  "title": "Three White Soldiers Candlestick Pattern: Bullish Reversal Signal | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The pattern's reliability increases significantly after prolonged declines. When a stock has dropped 30%, 40%, or more over weeks or months, sellers eventually become exhausted. Everyone who wanted to sell has sold. Remaining holders are stubborn or underwater. At this point, even moderate buying can trigger a reversal.",
+  "context": "The pattern's reliability increases significantly after prolonged declines. When a stock has dropped 30%, 40%, or more over weeks or months, sellers eventually become exhausted. Remaining holders are stubborn or underwater. At this point, even moderate buying can trigger a reversal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "At this point, even moderate buying can trigger a reversal.",
+  "exit_rule": "Everyone who wanted to sell has sold.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "30%",
+      "40%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6420,
+    6479
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "At this point, even moderate buying can trigger a reversal.",
+  "context_fill_quotes": {
+    "entry_condition": "At this point, even moderate buying can trigger a reversal."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "At this point, even moderate buying can trigger a reversal."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "When a stock has dropped 30%, 40%, or more over weeks or months, sellers eventually become exhausted."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "2bb107b0cba3af6c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9e7aed4a1bda47e4",
+  "source_url": "https://chartmini.com/blog/multiple-timeframe-analysis",
+  "published_at": "2026-10-04T00:00:00Z",
+  "title": "Multiple Timeframe Analysis: Examples & Top-Down Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "and display a 1-hour indicator. The 10:00–11:00 hourly bar is still forming. Its high, low, close, moving average input, RSI value, or other derived indicator may change before 11:00. TradingView's current MTF documentation distinguishes between higher-timeframe values that update while the larger bar is still forming and values that wait for the higher timeframe to close.",
+  "context": "and display a 1-hour indicator. The 10:00–11:00 hourly bar is still forming. TradingView's current MTF documentation distinguishes between higher-timeframe values that update while the larger bar is still forming and values that wait for the higher timeframe to close. The latter avoids treating an unfinished value as if it were final.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9574,
+    9618
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The 10:00–11:00 hourly bar is still forming.",
+  "context_fill_quotes": {
+    "timeframe": "The 10:00–11:00 hourly bar is still forming."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The 10:00–11:00 hourly bar is still forming."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

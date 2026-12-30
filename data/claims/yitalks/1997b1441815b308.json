@@ -1,0 +1,94 @@
+{
+  "claim_id": "1997b1441815b308",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "93387796111a2ef9",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-how-to-find-winning-trades-2026",
+  "published_at": "2026-12-17T00:00:00Z",
+  "title": "Risk-Reward Ratio in Trading: Formula, Win Rate & Expectancy | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If a trader forces a tight stop inside normal market noise or sets an unrealistic target beyond structural resistance, the realized win rate can drop below the 25% gross break-even threshold (or 27% to 30% after costs), resulting in negative expectancy.",
+  "context": "When round-trip friction C (commissions, spread, and slippage) is included per unit of risk, the cost-adjusted break-even win rate rises to (Risk + Cost) / (Reward + Risk). A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop. No. Tightening a stop loss purely to make the risk-reward number look larger places the stop inside normal price fluctuations, where routine pullbacks will trigger a loss before the trade thesis is actually invalidated.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If a trader forces a tight stop inside normal market noise or sets an unrealistic target beyond structural resistance, the realized win rate can drop below the 25% gross break-even threshold (or 27% to 30% after costs), resulting in negative expectancy.",
+  "stop_rule": "A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop.",
+  "target_rule": "If a trader forces a tight stop inside normal market noise or sets an unrealistic target beyond structural resistance, the realized win rate can drop below the 25% gross break-even threshold (or 27% to 30% after costs), resulting in negative expectancy.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "If a trader forces a tight stop inside normal market noise or sets an unrealistic target beyond structural resistance, the realized win rate can drop below the 25% gross break-even threshold (or 27% to 30% after costs), resulting in negative expectancy.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%",
+      "27%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9464,
+    9626
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop.",
+  "context_fill_quotes": {
+    "stop": "A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A 3:1 target sits three times farther from entry than the stop loss, which naturally lowers the probability that price reaches the target before hitting the stop."
+    },
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 25.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "If a trader forces a tight stop inside normal market noise or sets an unrealistic target beyond structural resistance, the realized win rate can drop below the 25% gross break-even threshold (or 27% to 30% after costs), resulting in negative expectancy."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

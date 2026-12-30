@@ -1,0 +1,83 @@
+{
+  "claim_id": "e8d02cfbbfca4eac",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dd38ddebd4721651",
+  "source_url": "https://chartmini.com/blog/how-to-build-your-own-trading-system-a-step-by-step-guide-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "How to Build a Trading System in 2026: A Step-by-Step Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The Setup (Condition): The context window that places you on high alert. Example: \"The daily price pulls back to test the rising 20-day EMA, and the daily RSI drops below 40.\" Example: \"The daily price pulls back to test the rising 20-day EMA, and the daily RSI drops below 40.\" The Trigger: The event that executes the trade.",
+  "context": "The Setup (Condition): The context window that places you on high alert. Example: \"The daily price pulls back to test the rising 20-day EMA, and the daily RSI drops below 40.\" The Trigger: The event that executes the trade. Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\"",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\"",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5140,
+    5238
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\"",
+  "context_fill_quotes": {
+    "entry_condition": "Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\""
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\""
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 20.0,
+        "value": null,
+        "text": "Example: \"Buy a stop-limit order 1 cent above the high of the candle that touched the 20-day EMA.\""
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,86 @@
+{
+  "claim_id": "77dcc18af258a7af",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "It's still the same zone where the weekly key level is at. So you can expect price to get here then maybe give you give us the MSS. And then we can see the buy happening. Right? Or more sales to take out this major low.",
+  "context": "It's still the same zone where the weekly key level is at. So you can expect price to get here then maybe give you give us the MSS. Right? Or more sales to take out this major low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So you can expect price to get here then maybe give you give us the MSS.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    49464,
+    49595
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So you can expect price to get here then maybe give you give us the MSS.",
+  "context_fill_quotes": {
+    "entry_condition": "So you can expect price to get here then maybe give you give us the MSS.",
+    "timeframe": "It's still the same zone where the weekly key level is at."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So you can expect price to get here then maybe give you give us the MSS."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It's still the same zone where the weekly key level is at."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It's still the same zone where the weekly key level is at."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "da3dc97d14f31089",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A day trade ends flat before the closing bell. Open your portfolio view well ahead of 3:30 PM ET (remember the 20-to-30-minute pending window), select Sell or Buy to Cover, and confirm the exit so the trade does not turn into an overnight swing position exposed to morning gap risk. Investopedia's web game works well for a college finance class or a multi-week portfolio challenge.",
+  "context": "Avoid submitting duplicate Market orders while the first ticket is waiting in queue, or you will double your exposure once both batches clear. A day trade ends flat before the closing bell. Investopedia's web game works well for a college finance class or a multi-week portfolio challenge. Once you try to drill intraday setups, four structural limits appear quickly:",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Open your portfolio view well ahead of 3:30 PM ET (remember the 20-to-30-minute pending window), select Sell or Buy to Cover, and confirm the exit so the trade does not turn into an overnight swing position exposed to morning gap risk.",
+  "exit_rule": "Open your portfolio view well ahead of 3:30 PM ET (remember the 20-to-30-minute pending window), select Sell or Buy to Cover, and confirm the exit so the trade does not turn into an overnight swing position exposed to morning gap risk.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Open your portfolio view well ahead of 3:30 PM ET (remember the 20-to-30-minute pending window), select Sell or Buy to Cover, and confirm the exit so the trade does not turn into an overnight swing position exposed to morning gap risk.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "open",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Open your portfolio view well ahead of 3:30 PM ET (remember the 20-to-30-minute pending window), select Sell or Buy to Cover, and confirm the exit so the trade does not turn into an overnight swing position exposed to morning gap risk."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

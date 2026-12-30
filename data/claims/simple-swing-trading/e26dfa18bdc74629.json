@@ -1,0 +1,83 @@
+{
+  "claim_id": "e26dfa18bdc74629",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "KriLkWb705E",
+  "source_url": "https://www.youtube.com/watch?v=KriLkWb705E",
+  "published_at": "2026-11-09T07:57:06Z",
+  "title": "Are Large Gaps Down Good for Swing Trading?",
+  "language": "en",
+  "quoted_text": "Uh, this is notorious elevance health. Been on a real roller coaster this year. So I bought here and unfortunately I was seeking a profit slightly too high. So we did reach a 6% rebound but I think I was looking for 7%. So I just missed it.",
+  "context": "Uh, this is notorious elevance health. Been on a real roller coaster this year. So we did reach a 6% rebound but I think I was looking for 7%. So I just missed it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Been on a real roller coaster this year.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So I bought here and unfortunately I was seeking a profit slightly too high. So we did reach a 6% rebound but I think I was looking for 7%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6%",
+      "7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5766,
+    5806
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Been on a real roller coaster this year.",
+  "context_fill_quotes": {
+    "entry_condition": "Been on a real roller coaster this year."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Been on a real roller coaster this year."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So we did reach a 6% rebound but I think I was looking for 7%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

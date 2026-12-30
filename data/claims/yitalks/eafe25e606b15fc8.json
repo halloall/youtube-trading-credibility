@@ -1,0 +1,82 @@
+{
+  "claim_id": "eafe25e606b15fc8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If the stock approaches your strike: decide whether to let your shares be called away or \"roll\" the option (buy back the current call and sell a new one at a higher strike and/or later expiration). Q: How much money do I need to sell covered calls? A: You need to own at least 100 shares of the underlying stock (since each options contract covers 100 shares). For a $50 stock, that's $5,000.",
+  "context": "If the stock approaches your strike: decide whether to let your shares be called away or \"roll\" the option (buy back the current call and sell a new one at a higher strike and/or later expiration). Q: How much money do I need to sell covered calls? For a $50 stock, that's $5,000. For a $400 stock like MSFT, that's $40,000.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A: You need to own at least 100 shares of the underlying stock (since each options contract covers 100 shares).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8283,
+    8326
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a $400 stock like MSFT, that's $40,000.",
+  "context_fill_quotes": {
+    "asset": "For a $400 stock like MSFT, that's $40,000."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "For a $400 stock like MSFT, that's $40,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "A: You need to own at least 100 shares of the underlying stock (since each options contract covers 100 shares)."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

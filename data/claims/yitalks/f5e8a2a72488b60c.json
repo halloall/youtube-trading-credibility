@@ -1,0 +1,66 @@
+{
+  "claim_id": "f5e8a2a72488b60c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fd83eb40a62be5d5",
+  "source_url": "https://chartmini.com/blog/cryptoquant-on-chain-analysis-a-complete-guide-for-crypto-traders-2026",
+  "published_at": "2026-08-11T00:00:00Z",
+  "title": "CryptoQuant Guide: On-Chain Metrics, Signals & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Its miner-flow API documentation also states that miner-wallet clustering is updated periodically and that historical data may change when new miner wallets are discovered and validated. That matters because miner outflow is not identical to miner selling. CryptoQuant's documentation notes that miner outflow can include transfers to exchanges, internal transfers, and transfers to other entities.",
+  "context": "CryptoQuant tracks metrics such as miner reserve, miner outflow and miner-to-exchange transfers. Its miner-flow API documentation also states that miner-wallet clustering is updated periodically and that historical data may change when new miner wallets are discovered and validated. CryptoQuant's documentation notes that miner outflow can include transfers to exchanges, internal transfers, and transfers to other entities. A more specific miner-to-exchange metric narrows the destination question, but still does not prove the final execution decision.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "That matters because miner outflow is not identical to miner selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

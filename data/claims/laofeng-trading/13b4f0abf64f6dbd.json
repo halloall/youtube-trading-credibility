@@ -1,0 +1,94 @@
+{
+  "claim_id": "13b4f0abf64f6dbd",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "uBji769Wvj0",
+  "source_url": "https://www.youtube.com/watch?v=uBji769Wvj0",
+  "published_at": "2026-12-15T04:48:04Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月14日 星期一",
+  "language": "en",
+  "quoted_text": "Our entry position was around here. And the stop loss was at this high. Take profit, first target is this low here, 1 to... A 1: 1.92 risk-reward ratio, and the second target is at this level. It's this level",
+  "context": "Our entry position was around here. And the stop loss was at this high. A 1: 1.92 risk-reward ratio, and the second target is at this level. It's this level",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Take profit, first target is this low here, 1 to...",
+  "stop_rule": "And the stop loss was at this high.",
+  "target_rule": "Take profit, first target is this low here, 1 to...",
+  "risk_rule": "A 1: 1.92 risk-reward ratio, and the second target is at this level.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19292,
+    19327
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And the stop loss was at this high.",
+  "context_fill_quotes": {
+    "stop": "And the stop loss was at this high."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "And the stop loss was at this high."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And the stop loss was at this high."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Take profit, first target is this low here, 1 to..."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 10,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

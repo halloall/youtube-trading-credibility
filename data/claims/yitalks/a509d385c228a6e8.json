@@ -1,0 +1,73 @@
+{
+  "claim_id": "a509d385c228a6e8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a896f0a1311073a0",
+  "source_url": "https://chartmini.com/blog/smart-money-concepts-how-institutional-traders-manipulate-liquidity-and-how-you-can-follow-their-money-2026",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "Smart Money Concepts: Sweeps, Order Blocks & FVGs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "ambiguous bars dominate the sample. Higher timeframe context: confirm daily and 4-hour trend, identifying major premium versus discount zones. Liquidity pool identification: mark prominent buy-side or sell-side swing points where resting orders concentrate. Sweep and displacement confirmation: verify that liquidity was swept and followed by a genuine expansion candle (displacement).",
+  "context": "ambiguous bars dominate the sample. Higher timeframe context: confirm daily and 4-hour trend, identifying major premium versus discount zones. Sweep and displacement confirmation: verify that liquidity was swept and followed by a genuine expansion candle (displacement). Market structure shift (MSS): ensure an opposing structural pivot broke on a closed candle basis on your execution timeframe.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Liquidity pool identification: mark prominent buy-side or sell-side swing points where resting orders concentrate.",
+  "exit_rule": "Liquidity pool identification: mark prominent buy-side or sell-side swing points where resting orders concentrate.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15837,
+    15943
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Higher timeframe context: confirm daily and 4-hour trend, identifying major premium versus discount zones.",
+  "context_fill_quotes": {
+    "timeframe": "Higher timeframe context: confirm daily and 4-hour trend, identifying major premium versus discount zones."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Higher timeframe context: confirm daily and 4-hour trend, identifying major premium versus discount zones."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

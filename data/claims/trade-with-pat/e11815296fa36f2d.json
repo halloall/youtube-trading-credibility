@@ -1,0 +1,89 @@
+{
+  "claim_id": "e11815296fa36f2d",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "IW2F6rew0I4",
+  "source_url": "https://www.youtube.com/watch?v=IW2F6rew0I4",
+  "published_at": "2026-12-24T18:17:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)",
+  "language": "en",
+  "quoted_text": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways. Fair value gaps, I don't really use them very much as as levels to enter from without other confluences. And there is uh the continued push.",
+  "context": "You know, I had these fair value gaps here. I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways. And there is uh the continued push. And this is not good for buyers right now.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    94153,
+    94406
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways.",
+  "context_fill_quotes": {
+    "entry_condition": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I basically just wanted to see them filled and basically if if I had kind of a closure, a candle closure, you know, below the FVG, it's telling me that we, you know, we're probably not going to bounce up off of the fair value gap, which is rare anyways."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 65,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

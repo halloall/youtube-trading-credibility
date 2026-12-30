@@ -1,0 +1,89 @@
+{
+  "claim_id": "fc7d2ca91b098645",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "220e5630a81dbbff",
+  "source_url": "https://chartmini.com/blog/finviz-elite-heatmap-market-visualization-made-simple-2026",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "Finviz Heatmap (2026): How to Read the Map & Free vs Elite | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Instead, ChartMini provides an isolated historical bar-by-bar replay environment so you can test whether your chart execution rules hold up when the right edge of the chart is hidden: Use Finviz Maps to spot a recurring theme, such as a high-relative-volume breakout in leading large-cap stocks or a sector divergence.",
+  "context": "ChartMini does not import live Finviz feeds, scan live heatmaps, or generate trade alerts. Instead, ChartMini provides an isolated historical bar-by-bar replay environment so you can test whether your chart execution rules hold up when the right edge of the chart is hidden: Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup. Open ChartMini's Stock Trading Simulator (199 daily US stock charts) or Market Replay to execute those rules candle by candle with zero signup.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "divergence",
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10495,
+    10735
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup.",
+  "context_fill_quotes": {
+    "stop": "Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup.",
+    "timeframe": "Open ChartMini's Stock Trading Simulator (199 daily US stock charts) or Market Replay to execute those rules candle by candle with zero signup."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Open ChartMini's Stock Trading Simulator (199 daily US stock charts) or Market Replay to execute those rules candle by candle with zero signup."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Write objective entry, stop-loss, and take-profit rules for how you intend to trade that setup."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

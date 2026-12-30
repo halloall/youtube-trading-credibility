@@ -1,0 +1,73 @@
+{
+  "claim_id": "766a9327d793f85a",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "KriLkWb705E",
+  "source_url": "https://www.youtube.com/watch?v=KriLkWb705E",
+  "published_at": "2026-11-09T07:57:06Z",
+  "title": "Are Large Gaps Down Good for Swing Trading?",
+  "language": "en",
+  "quoted_text": "I just bought Netflix. It's the first time I've ever bought this stock. I was a little bit wary of buying up here, but I think it will come good. Shall we look at Nvidia? I'm sure that's gapped down quite a bit.",
+  "context": "I just bought Netflix. It's the first time I've ever bought this stock. Shall we look at Nvidia? I'm sure that's gapped down quite a bit.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I was a little bit wary of buying up here, but I think it will come good.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8699,
+    8721
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I just bought Netflix.",
+  "context_fill_quotes": {
+    "asset": "I just bought Netflix."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I just bought Netflix."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

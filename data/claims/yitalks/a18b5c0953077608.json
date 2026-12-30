@@ -1,0 +1,83 @@
+{
+  "claim_id": "a18b5c0953077608",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c6c94e20b48f86a4",
+  "source_url": "https://chartmini.com/blog/how-to-read-trading-volume",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "How to Read Trading Volume: A Practical Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Volume is often reviewed alongside trend structure, but the relationship is probabilistic. This combination shows that more recorded activity accompanied the advance. It does not reveal whether the activity came from new buyers, short covering, hedging, market making, or another purpose. This may show that the move continued with less recorded activity.",
+  "context": "Volume is often reviewed alongside trend structure, but the relationship is probabilistic. This combination shows that more recorded activity accompanied the advance. This may show that the move continued with less recorded activity. It can precede a pause, continue for an extended period, or reflect normal session variation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "This combination shows that more recorded activity accompanied the advance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2104,
+    2179
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This combination shows that more recorded activity accompanied the advance.",
+  "context_fill_quotes": {
+    "entry_condition": "This combination shows that more recorded activity accompanied the advance."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This combination shows that more recorded activity accompanied the advance."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Volume is often reviewed alongside trend structure, but the relationship is probabilistic."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

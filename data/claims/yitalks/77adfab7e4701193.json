@@ -1,0 +1,73 @@
+{
+  "claim_id": "77adfab7e4701193",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ff05c7dc4c307191",
+  "source_url": "https://chartmini.com/blog/forex-lot-sizes-standard-mini-micro-nano",
+  "published_at": "2026-12-29T00:00:00Z",
+  "title": "Forex Lot Size Calculator | Stop Loss, Risk and Units | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "One standard forex lot is 100,000 units of the base currency. On a ticket denominated in standard lots, 0.01 means 1,000 units. Typing 1 instead of 0.01 makes the position 100 times as large. Open the forex lot size calculator to check a USD practice account. With a $20 budget and a 30-pip EUR/USD stop, 0.06 lots models an $18 loss.",
+  "context": "One standard forex lot is 100,000 units of the base currency. On a ticket denominated in standard lots, 0.01 means 1,000 units. Open the forex lot size calculator to check a USD practice account. With a $20 budget and a 30-pip EUR/USD stop, 0.06 lots models an $18 loss.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Open the forex lot size calculator to check a USD practice account.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    427,
+    501
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "With a $20 budget and a 30-pip EUR/USD stop, 0.06 lots models an $18 loss.",
+  "context_fill_quotes": {
+    "asset": "With a $20 budget and a 30-pip EUR/USD stop, 0.06 lots models an $18 loss."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "With a $20 budget and a 30-pip EUR/USD stop, 0.06 lots models an $18 loss."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

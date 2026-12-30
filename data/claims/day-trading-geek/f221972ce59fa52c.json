@@ -1,0 +1,80 @@
+{
+  "claim_id": "f221972ce59fa52c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And then it's giving you a buy setup, you might doubt that buy setup, right? Because the higher timeframe bias is showing you sells, right? But if you're on your entry timeframe, 15 minutes, 5 minutes, 30 minutes, depend on your the type of trader you are, once you have your break of structure on those timeframe, that's the break of structure you are working with. That also how I'm trading.",
+  "context": "And then it's giving you a buy setup, you might doubt that buy setup, right? Because the higher timeframe bias is showing you sells, right? That also how I'm trading. That also how I trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That also how I'm trading.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6008,
+    6034
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That also how I'm trading.",
+  "context_fill_quotes": {
+    "entry_condition": "That also how I'm trading."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That also how I'm trading."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But if you're on your entry timeframe, 15 minutes, 5 minutes, 30 minutes, depend on your the type of trader you are, once you have your break of structure on those timeframe, that's the break of structure you are working with."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

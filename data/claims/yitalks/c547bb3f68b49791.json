@@ -1,0 +1,83 @@
+{
+  "claim_id": "c547bb3f68b49791",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ba55f2aaa76e129f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-cardano-strategy",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "Cardano Trading Strategy: ADA Setups, Context & Risk | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Treat any claimed epoch-based price pattern as a hypothesis that requires data rather than as a built-in trading signal. Three useful setup families to test are breakout-and-retest, range rejection, and trend pullback. The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently.",
+  "context": "Cardano delegation is non-custodial, delegated ADA remains spendable, and reward timing includes protocol delays. Treat any claimed epoch-based price pattern as a hypothesis that requires data rather than as a built-in trading signal. The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently. That depends on the venue, jurisdiction, product terms, and risk tolerance.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14648,
+    14822
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently.",
+  "context_fill_quotes": {
+    "stop": "The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The important part is not the setup name but whether the entry condition, invalidation level, market context, and exit rule are defined clearly enough to replay consistently."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

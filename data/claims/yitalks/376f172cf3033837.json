@@ -1,0 +1,80 @@
+{
+  "claim_id": "376f172cf3033837",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c19154f889985ba9",
+  "source_url": "https://chartmini.com/blog/dividend-investing-guide",
+  "published_at": "2026-04-06T00:00:00Z",
+  "title": "Dividend Investing for Beginners: How to Build Passive Income from Stocks | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "No selling required. No timing the market. No staring at candlestick charts for hours. You buy, you hold, and every quarter, money lands in your account. Dividend investing won't make you rich overnight. But compounded over 10-20 years, dividends have generated more wealth for more people than any trading strategy ever has.",
+  "context": "No timing the market. No staring at candlestick charts for hours. Dividend investing won't make you rich overnight. But compounded over 10-20 years, dividends have generated more wealth for more people than any trading strategy ever has.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "No staring at candlestick charts for hours.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    556,
+    599
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "No staring at candlestick charts for hours.",
+  "context_fill_quotes": {
+    "entry_condition": "No staring at candlestick charts for hours."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "No staring at candlestick charts for hours."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "But compounded over 10-20 years, dividends have generated more wealth for more people than any trading strategy ever has."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

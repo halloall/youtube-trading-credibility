@@ -1,0 +1,75 @@
+{
+  "claim_id": "4d283527203fd009",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9dd5e62c87b3a0e3",
+  "source_url": "https://chartmini.com/blog/options-profit-calculator-gains-losses",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "Options Profit Calculator: How to Calculate Your Potential Gains and Losses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is the #1 surprise for beginners: the stock can move in your direction and you still lose. Put Option Profit = (Strike Price - Stock Price at Expiration) × 100 - Premium Paid TSLA current price: $250 You buy a Put option with a $240 strike price Premium: $6.00 per share ($600 total) Breakeven = Strike Price - Premium Paid $240 - $6.00 = $234.00",
+  "context": "Put Option Profit = (Strike Price - Stock Price at Expiration) × 100 - Premium Paid TSLA current price: $250 Premium: $6.00 per share ($600 total) Breakeven = Strike Price - Premium Paid",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You buy a Put option with a $240 strike price",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Put Option Profit = (Strike Price - Stock Price at Expiration) × 100 - Premium Paid",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 100.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "× 100"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2612,
+    2636
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "TSLA current price: $250",
+  "context_fill_quotes": {
+    "asset": "TSLA current price: $250"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "TSLA current price: $250"
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

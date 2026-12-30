@@ -1,0 +1,80 @@
+{
+  "claim_id": "a722a3095da00750",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "n-a3c27AYpQ",
+  "source_url": "https://www.youtube.com/watch?v=n-a3c27AYpQ",
+  "published_at": "2026-11-06T11:07:36Z",
+  "title": "Market Meltdown!!! Buy The Dip?",
+  "language": "en",
+  "quoted_text": "Obviously, if it went down here, then the bots would probably give it a high score. Maybe it will go down there. If it does, I'll buy some more. So, another thing that I like, your banks. The euro is very weak at the moment, so if that recovers, then the currency should go in our favour to help the swing trade there.",
+  "context": "Obviously, if it went down here, then the bots would probably give it a high score. Maybe it will go down there. So, another thing that I like, your banks. The euro is very weak at the moment, so if that recovers, then the currency should go in our favour to help the swing trade there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Maybe it will go down there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4722,
+    4750
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Maybe it will go down there.",
+  "context_fill_quotes": {
+    "entry_condition": "Maybe it will go down there."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Maybe it will go down there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Obviously, if it went down here, then the bots would probably give it a high score."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

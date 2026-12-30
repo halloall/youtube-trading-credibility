@@ -1,0 +1,73 @@
+{
+  "claim_id": "fbf26dd30d721480",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f132e1371c2a61c7",
+  "source_url": "https://chartmini.com/blog/futures-trading-simulator-free-practice",
+  "published_at": "2026-10-24T00:00:00Z",
+  "title": "Futures Trading Simulator: Best Free Platforms & Guide (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In live trading, price may touch your level and reverse without filling your order because hundreds of contracts were ahead of you in the queue. Simulators often execute market stop-loss orders at the exact stop price. During high-volatility events (such as 8:30 AM ET CPI or Non-Farm Payrolls), liquidity evaporates.",
+  "context": "In many simulators, if the price touches your limit price for a single millisecond, your order is treated as filled. In live trading, price may touch your level and reverse without filling your order because hundreds of contracts were ahead of you in the queue. During high-volatility events (such as 8:30 AM ET CPI or Non-Farm Payrolls), liquidity evaporates. A live 4-point stop in ES can easily experience 10 to 15 points of negative slippage ($500 to $750 unexpected loss).",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Simulators often execute market stop-loss orders at the exact stop price.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2170,
+    2286
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A live 4-point stop in ES can easily experience 10 to 15 points of negative slippage ($500 to $750 unexpected loss).",
+  "context_fill_quotes": {
+    "asset": "A live 4-point stop in ES can easily experience 10 to 15 points of negative slippage ($500 to $750 unexpected loss)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "A live 4-point stop in ES can easily experience 10 to 15 points of negative slippage ($500 to $750 unexpected loss)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

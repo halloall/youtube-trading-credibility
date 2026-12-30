@@ -1,0 +1,88 @@
+{
+  "claim_id": "a6dd6420669752df",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "154c338f51f82d2f",
+  "source_url": "https://chartmini.com/blog/cryptocurrency-trading-for-beginners-a-complete-getting-started-guide-2026",
+  "published_at": "2026-10-25T00:00:00Z",
+  "title": "Cryptocurrency Trading for Beginners in 2026: How to Practice BTC, ETH, and SOL Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders. Cryptocurrency trading means buying and selling digital assets on exchanges or decentralized platforms. Traders aim to profit from price changes rather than long-term ownership.",
+  "context": "This guide explains cryptocurrency trading basics in 2026 and shows how to practice BTC, ETH, and SOL chart reading with simulated historical data. Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders. Traders aim to profit from price changes rather than long-term ownership. Trading differs from investing.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders.",
+  "exit_rule": "Cryptocurrency trading means buying and selling digital assets on exchanges or decentralized platforms.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    596,
+    787
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders.",
+  "context_fill_quotes": {
+    "entry_condition": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Instead of opening a live exchange account first, beginners can use replay-based practice to study historical BTC, ETH, and SOL price action and practice before using Binance for live orders."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

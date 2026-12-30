@@ -1,0 +1,90 @@
+{
+  "claim_id": "3c457bd80f5063e8",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "3fa976d3d008774e",
+  "source_url": "https://haowenji.com/articles/x-2118931640013688832",
+  "published_at": "2026-11-07T05:08:16Z",
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！交易总盈利超过1500万美元的顶级交易员！！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "或者跌回开盘价附近 二是突然出现一根很长的大阴线 带着很大的成交量砸下来 这往往是做多的人止损一起被打掉了 是这一波的最后一跌 后面很容易弹回来 价格连着几根大阴线一下就砸下去",
+  "context": "二是突然出现一根很长的大阴线 带着很大的成交量砸下来 是这一波的最后一跌 后面很容易弹回来",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "带着很大的成交量砸下来",
+  "exit_rule": null,
+  "stop_rule": "这往往是做多的人止损一起被打掉了",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2283,
+    2294
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "带着很大的成交量砸下来",
+  "context_fill_quotes": {
+    "entry_condition": "带着很大的成交量砸下来"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "带着很大的成交量砸下来"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "带着很大的成交量砸下来"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这往往是做多的人止损一起被打掉了"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

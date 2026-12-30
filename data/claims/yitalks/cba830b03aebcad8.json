@@ -1,0 +1,79 @@
+{
+  "claim_id": "cba830b03aebcad8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade: For a short setup, reverse the subtraction (stop trigger price - entry price for price risk, and entry price - target price for reward).",
+  "context": "When the parent entry fills, the two exit children activate simultaneously as an OCO pair. For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade: Always include realistic stop-exit slippage and round-trip commissions in the denominator so that a stopped-out trade stays inside your actual dollar risk cap. Worked multi-asset comparison: sizing a $150 risk budget across Stocks, MES Futures, and Forex",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For a short setup, reverse the subtraction (stop trigger price - entry price for price risk, and entry price - target price for reward).",
+  "exit_rule": "For a short setup, reverse the subtraction (stop trigger price - entry price for price risk, and entry price - target price for reward).",
+  "stop_rule": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade:",
+  "target_rule": "For a short setup, reverse the subtraction (stop trigger price - entry price for price risk, and entry price - target price for reward).",
+  "risk_rule": "For a short setup, reverse the subtraction (stop trigger price - entry price for price risk, and entry price - target price for reward).",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7353,
+    7493
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade:",
+  "context_fill_quotes": {
+    "stop": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade:"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "For a long setup where the target sits above entry and the protective stop sits below entry, compute unit distances before sizing the trade:"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

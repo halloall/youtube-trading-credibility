@@ -1,0 +1,75 @@
+{
+  "claim_id": "6b30d6e697ad7cb7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e35ff5a03e961238",
+  "source_url": "https://chartmini.com/blog/moving-averages-sma-ema-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Moving Averages Explained: SMA vs EMA and How to Trade With Them | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pros: Smooth, stable, less prone to false signals. Cons: Slow to react to sudden price changes. By the time the SMA confirms a trend reversal, you've already missed a significant portion of the move. The EMA gives more weight to recent candles, making it react faster to new price data. A 20 EMA responds to yesterday's price more strongly than to the price 20 days ago.",
+  "context": "Pros: Smooth, stable, less prone to false signals. Cons: Slow to react to sudden price changes. The EMA gives more weight to recent candles, making it react faster to new price data. A 20 EMA responds to yesterday's price more strongly than to the price 20 days ago.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3451,
+    3534
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A 20 EMA responds to yesterday's price more strongly than to the price 20 days ago.",
+  "context_fill_quotes": {
+    "timeframe": "A 20 EMA responds to yesterday's price more strongly than to the price 20 days ago."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A 20 EMA responds to yesterday's price more strongly than to the price 20 days ago."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,104 @@
+{
+  "claim_id": "a3155931364633f9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce6dd3876dcbcb9c",
+  "source_url": "https://chartmini.com/blog/cup-and-handle-chart-pattern-trading-guide",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Cup and Handle Pattern: Breakout Rules & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1. Drawback: High-momentum market leaders may surge directly to target without offering a secondary entry pullback. Before entering a cup and handle trade, systematically verify each checkpoint:",
+  "context": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support. Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1. Before entering a cup and handle trade, systematically verify each checkpoint: Prior upward trend confirmed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support.",
+  "exit_rule": "Drawback: High-momentum market leaders may surge directly to target without offering a secondary entry pullback.",
+  "stop_rule": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1.",
+  "target_rule": "Drawback: High-momentum market leaders may surge directly to target without offering a secondary entry pullback.",
+  "risk_rule": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1.",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4018,
+    4281
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support.",
+  "context_fill_quotes": {
+    "entry_condition": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support.",
+    "stop": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Enter on an intraday breakout above the handle trendline, or wait for price to break the rim and test it as new support."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Advantage: Allows an exceptionally tight stop loss positioned just below the retest pivot, generating reward-to-risk multiples exceeding 4:1."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

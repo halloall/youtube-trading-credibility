@@ -1,0 +1,99 @@
+{
+  "claim_id": "8b84a1b5a439fb59",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "22e6c0d7038538ad",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-best-settings-for-trend-trading-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "MACD Settings: Test 12-26-9 Without Overfitting | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When applying MACD settings for trend review, the goal is not to treat every bullish crossover as an order. MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue. When you adjust your settings, you must start by asking: What specific problem am I trying to solve?",
+  "context": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities. When applying MACD settings for trend review, the goal is not to treat every bullish crossover as an order. When you adjust your settings, you must start by asking: What specific problem am I trying to solve? If you are constantly entering too late during strong, aggressive trends, a slightly faster setting might help.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3067,
+    3210
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities.",
+  "context_fill_quotes": {
+    "entry_condition": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "By the time a slow MACD setting registers a crossover, the trend may already be mature, which results in late entries and missed opportunities."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When applying MACD settings for trend review, the goal is not to treat every bullish crossover as an order."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD is a lagging calculation that summarizes relationships in completed price data, it cannot identify an exact turning point or prove that a trend will continue."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

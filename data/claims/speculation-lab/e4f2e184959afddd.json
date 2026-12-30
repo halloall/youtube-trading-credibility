@@ -1,0 +1,73 @@
+{
+  "claim_id": "e4f2e184959afddd",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "02edee6b3e3e3c27",
+  "source_url": "https://haowenji.com/articles/x-2129044847113977857",
+  "published_at": "2026-12-05T03:03:45Z",
+  "title": "被《巴伦周刊》称为华尔街终极交易高手的Trader Vic，连续18年收益率都超过72%，他最正宗的123法则和2B法则 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "先平掉一半 到了 11 月下旬 比特币最低跌到了八万出头 要是等一二三的三条都齐再做空 价格已经跌掉一大段 就很不合适 好了",
+  "context": "到了 11 月下旬 比特币最低跌到了八万出头 价格已经跌掉一大段 就很不合适",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "要是等一二三的三条都齐再做空",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2887,
+    2899
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "比特币最低跌到了八万出头",
+  "context_fill_quotes": {
+    "asset": "比特币最低跌到了八万出头"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "比特币最低跌到了八万出头"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

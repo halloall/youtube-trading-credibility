@@ -1,0 +1,83 @@
+{
+  "claim_id": "cca374e201bdec55",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for a completed candle close below the neckline (N) to confirm the transition from resistance test to lower-low structure break. Compare the immediate neckline-breakout entry against the post-breakout neckline retest using planned reward-to-risk (R) and cost-adjusted break-even math.",
+  "context": "Use an objective tolerance band (such as |P_2 - P_1| <= 0.35 x ATR_14) rather than expecting both peaks to print at the exact same penny or pip. Wait for a completed candle close below the neckline (N) to confirm the transition from resistance test to lower-low structure break. Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path. For the bullish mirror image of this setup, read our Double Bottom Chart Pattern Trading Guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Compare the immediate neckline-breakout entry against the post-breakout neckline retest using planned reward-to-risk (R) and cost-adjusted break-even math.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path.",
+  "risk_rule": "Compare the immediate neckline-breakout entry against the post-breakout neckline retest using planned reward-to-risk (R) and cost-adjusted break-even math.",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1500,
+    1669
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path.",
+  "context_fill_quotes": {
+    "target": "Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Measure pattern height (H = max(P_1, P_2) - N) to project the reference target (P_target = N - H), while checking for closer horizontal support obstacles along the path."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

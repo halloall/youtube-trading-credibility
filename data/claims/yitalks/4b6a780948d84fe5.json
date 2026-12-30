@@ -1,0 +1,92 @@
+{
+  "claim_id": "4b6a780948d84fe5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d9affd911c313fe8",
+  "source_url": "https://chartmini.com/blog/supply-and-demand-zones-trading",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Supply and demand zones: why they work better than traditional support and resistance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "I don't trade supply and demand zones in isolation. Here's what I check before entering: Higher timeframe trend. I only take demand zone longs when the daily trend is bullish (price above the 50 SMA, or higher highs and higher lows). Taking demand zone longs in a downtrend is fighting the current. RSI context. If RSI is near oversold (30-40) when price hits a demand zone, the odds improve.",
+  "context": "Here's what I check before entering: Higher timeframe trend. Taking demand zone longs in a downtrend is fighting the current. RSI context.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Here's what I check before entering:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "sma",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7213,
+    7249
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here's what I check before entering:",
+  "context_fill_quotes": {
+    "entry_condition": "Here's what I check before entering:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Here's what I check before entering:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "I only take demand zone longs when the daily trend is bullish (price above the 50 SMA, or higher highs and higher lows)."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI context."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

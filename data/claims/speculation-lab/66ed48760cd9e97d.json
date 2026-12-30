@@ -1,0 +1,87 @@
+{
+  "claim_id": "66ed48760cd9e97d",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "d55daa5b2fbef4b3",
+  "source_url": "https://haowenji.com/articles/x-2130153438394896384",
+  "published_at": "2026-12-08T04:22:43Z",
+  "title": "真正有用的指标只有10个了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "止损就用指标自带的那条线 也就是确认那根的最低点 再往下减一个 ATR 止盈到止损幅度的一点一倍就全平 我们拿比特币从二零二二年七月测到现在 每笔要是止损 就亏账户的百分之一",
+  "context": "也就是确认那根的最低点 再往下减一个 ATR 我们拿比特币从二零二二年七月测到现在 每笔要是止损",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "止盈到止损幅度的一点一倍就全平",
+  "stop_rule": "止盈到止损幅度的一点一倍就全平",
+  "target_rule": "止盈到止损幅度的一点一倍就全平",
+  "risk_rule": "就亏账户的百分之一",
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "止盈到止损幅度的一点一倍就全平 就亏账户的百分之一",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之一",
+      "一倍"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    463,
+    481
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "我们拿比特币从二零二二年七月测到现在",
+  "context_fill_quotes": {
+    "asset": "我们拿比特币从二零二二年七月测到现在"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "我们拿比特币从二零二二年七月测到现在"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "points",
+      "fraction": 1.0,
+      "text": "止盈到止损幅度的一点一倍就全平"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

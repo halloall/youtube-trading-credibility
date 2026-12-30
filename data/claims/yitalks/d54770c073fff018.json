@@ -1,0 +1,82 @@
+{
+  "claim_id": "d54770c073fff018",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fd3a8cc4cdd17e48",
+  "source_url": "https://chartmini.com/blog/head-and-shoulders-pattern-trading-trend-reversals-like-a-pro-2026",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "Head and Shoulders Pattern: Trading Trend Reversals Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Identify the left shoulder as an early peak followed by a pullback, then check that the head makes a higher high, and that the right shoulder forms a lower high that stalls below the head. Draw the neckline across the two pullback lows and wait for a candle to close below it — a wick is not enough. If volume data is available, check whether the break shows increased participation.",
+  "context": "Start by confirming a clear prior uptrend. Identify the left shoulder as an early peak followed by a pullback, then check that the head makes a higher high, and that the right shoulder forms a lower high that stalls below the head. If volume data is available, check whether the break shows increased participation. Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13466,
+    13571
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern.",
+  "context_fill_quotes": {
+    "stop": "Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Define an invalidation level (commonly a close above the right shoulder) before interpreting the pattern."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

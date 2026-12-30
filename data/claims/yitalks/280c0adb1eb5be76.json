@@ -1,0 +1,71 @@
+{
+  "claim_id": "280c0adb1eb5be76",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a896f0a1311073a0",
+  "source_url": "https://chartmini.com/blog/smart-money-concepts-how-institutional-traders-manipulate-liquidity-and-how-you-can-follow-their-money-2026",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "Smart Money Concepts: Sweeps, Order Blocks & FVGs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Order block or FVG qualification: locate the originating unmitigated order block or fair value gap within the discount/premium boundary. Invalidation and execution entry: set entry at the 50% mitigation level with invalidation locked strictly beyond the structural swing extreme. This worksheet makes disagreements visible.",
+  "context": "Market structure shift (MSS): ensure an opposing structural pivot broke on a closed candle basis on your execution timeframe. Order block or FVG qualification: locate the originating unmitigated order block or fair value gap within the discount/premium boundary. This worksheet makes disagreements visible. Two traders may use different SMC definitions, but each version can still be documented and evaluated.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Invalidation and execution entry: set entry at the 50% mitigation level with invalidation locked strictly beyond the structural swing extreme.",
+  "exit_rule": null,
+  "stop_rule": "Invalidation and execution entry: set entry at the 50% mitigation level with invalidation locked strictly beyond the structural swing extreme.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "text": "Invalidation and execution entry: set entry at the 50% mitigation level with invalidation locked strictly beyond the structural swing extreme."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

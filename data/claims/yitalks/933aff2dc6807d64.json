@@ -1,0 +1,99 @@
+{
+  "claim_id": "933aff2dc6807d64",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b041eda662776068",
+  "source_url": "https://chartmini.com/blog/how-to-draw-trend-lines",
+  "published_at": "2026-03-23T00:00:00Z",
+  "title": "How to Draw Trend Lines Correctly: The Beginner's Guide to Trend Analysis | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This retest is your entry. Enter on the retest with a reversal candle confirmation. Stop loss: On the opposite side of the broken trend line. Target: The next support/resistance level, or the measured length of the trend. Entering on the initial break is risky — many breaks fail and reverse immediately (fakeouts).",
+  "context": "This retest is your entry. Enter on the retest with a reversal candle confirmation. Target: The next support/resistance level, or the measured length of the trend. Entering on the initial break is risky — many breaks fail and reverse immediately (fakeouts).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Enter on the retest with a reversal candle confirmation.",
+  "exit_rule": null,
+  "stop_rule": "Stop loss: On the opposite side of the broken trend line.",
+  "target_rule": "Target: The next support/resistance level, or the measured length of the trend.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4885,
+    5081
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Enter on the retest with a reversal candle confirmation.",
+  "context_fill_quotes": {
+    "entry_condition": "Enter on the retest with a reversal candle confirmation.",
+    "target": "Target: The next support/resistance level, or the measured length of the trend."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Enter on the retest with a reversal candle confirmation."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: The next support/resistance level, or the measured length of the trend."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This retest is your entry."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: The next support/resistance level, or the measured length of the trend."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

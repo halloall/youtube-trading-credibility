@@ -1,0 +1,79 @@
+{
+  "claim_id": "d3a11cc148854bcb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Establish a fixed ambiguity rule before starting a backtest or replay session: Conservative rule: count any same-bar dual touch as a full stop-loss (-1.0R). Lower-timeframe drill-down: drop from the daily or 1-hour chart to 5-minute or 1-minute bars to verify chronological order.",
+  "context": "Because a completed candle shows only Open, High, Low, and Close without tick-by-tick sequence, you cannot tell from that bar alone which boundary traded first. Establish a fixed ambiguity rule before starting a backtest or replay session: Lower-timeframe drill-down: drop from the daily or 1-hour chart to 5-minute or 1-minute bars to verify chronological order. Unresolved flag: log the trade in a separate bucket and report strategy metrics both with and without ambiguous bars.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Conservative rule: count any same-bar dual touch as a full stop-loss (-1.0R).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10863,
+    10986
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Lower-timeframe drill-down: drop from the daily or 1-hour chart to 5-minute or 1-minute bars to verify chronological order.",
+  "context_fill_quotes": {
+    "timeframe": "Lower-timeframe drill-down: drop from the daily or 1-hour chart to 5-minute or 1-minute bars to verify chronological order."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Lower-timeframe drill-down: drop from the daily or 1-hour chart to 5-minute or 1-minute bars to verify chronological order."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Conservative rule: count any same-bar dual touch as a full stop-loss (-1.0R)."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

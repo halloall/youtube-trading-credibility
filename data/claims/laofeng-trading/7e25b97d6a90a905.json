@@ -1,0 +1,76 @@
+{
+  "claim_id": "7e25b97d6a90a905",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "uBji769Wvj0",
+  "source_url": "https://www.youtube.com/watch?v=uBji769Wvj0",
+  "published_at": "2026-12-15T04:48:04Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月14日 星期一",
+  "language": "en",
+  "quoted_text": "Of course, if you like scalping, this wick appearing is a good scalping opportunity, right here. This is a good opportunity for a scalp, at this position. Just place the stop loss at the high of the wick. However, in this situation, there is support below—the bullish FVG support—so you might get stopped out, but a small position should be fine. This FVG is very effective",
+  "context": "Of course, if you like scalping, this wick appearing is a good scalping opportunity, right here. This is a good opportunity for a scalp, at this position. However, in this situation, there is support below—the bullish FVG support—so you might get stopped out, but a small position should be fine. This FVG is very effective",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Just place the stop loss at the high of the wick.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Just place the stop loss at the high of the wick."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

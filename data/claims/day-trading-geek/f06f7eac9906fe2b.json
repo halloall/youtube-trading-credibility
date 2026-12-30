@@ -1,0 +1,73 @@
+{
+  "claim_id": "f06f7eac9906fe2b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "H5Rq8IAeMNY",
+  "source_url": "https://www.youtube.com/watch?v=H5Rq8IAeMNY",
+  "published_at": "2026-12-16T22:38:08Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work. Right? So if you still try selling from this PY, you might get caught up in in a bullish move, but you are still bearish. That's just a simple reason. If you are taking out that low here, you know, I won't hesitate.",
+  "context": "It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work. Right? That's just a simple reason. If you are taking out that low here, you know, I won't hesitate.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So if you still try selling from this PY, you might get caught up in in a bullish move, but you are still bearish.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13851,
+    13955
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work.",
+  "context_fill_quotes": {
+    "asset": "It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

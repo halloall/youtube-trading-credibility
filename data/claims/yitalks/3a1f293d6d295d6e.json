@@ -1,0 +1,79 @@
+{
+  "claim_id": "3a1f293d6d295d6e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96097fce1bf595e2",
+  "source_url": "https://chartmini.com/blog/bull-market-vs-bear-market",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Bull vs Bear Market: Differences & Trading Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results. Possible approaches include reducing or suspending long exposure, studying bearish continuation setups, short selling, or certain inverse products. Short selling and inverse ETFs carry additional risks and are not appropriate substitutes for a tested plan. Yes.",
+  "context": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results. Possible approaches include reducing or suspending long exposure, studying bearish continuation setups, short selling, or certain inverse products. Yes. For a trader whose tested edge does not fit bearish or highly volatile conditions, \"no trade\" can be a legitimate system state.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Short selling and inverse ETFs carry additional risks and are not appropriate substitutes for a tested plan.",
+  "stop_rule": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14743,
+    14880
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results.",
+  "context_fill_quotes": {
+    "stop": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The setup still needs explicit entry, invalidation, sizing, and exit rules, and historical performance does not guarantee future results."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

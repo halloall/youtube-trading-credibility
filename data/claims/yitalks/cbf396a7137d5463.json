@@ -1,0 +1,90 @@
+{
+  "claim_id": "cbf396a7137d5463",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "74b7f660ce50c6f1",
+  "source_url": "https://chartmini.com/blog/order-types-explained",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Order Types Explained (2026): Market, Limit & Stop Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Placing a buy limit at $101.00 expresses a very different intention. Because the current ask of $100.10 is lower than your $101.00 ceiling, the order becomes marketable immediately and fills against resting offers. A buy limit above market price is not an instruction to wait for an upside breakout. A buy stop at $101.00 stays dormant until market trades reach $101.00.",
+  "context": "Placing a buy limit at $101.00 expresses a very different intention. Because the current ask of $100.10 is lower than your $101.00 ceiling, the order becomes marketable immediately and fills against resting offers. A buy stop at $101.00 stays dormant until market trades reach $101.00. Once that trigger condition is satisfied, the instruction converts into an active market order.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A buy limit above market price is not an instruction to wait for an upside breakout.",
+  "exit_rule": null,
+  "stop_rule": "A buy stop at $101.00 stays dormant until market trades reach $101.00.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1906,
+    1976
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A buy stop at $101.00 stays dormant until market trades reach $101.00.",
+  "context_fill_quotes": {
+    "stop": "A buy stop at $101.00 stays dormant until market trades reach $101.00."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "A buy stop at $101.00 stays dormant until market trades reach $101.00."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A buy limit above market price is not an instruction to wait for an upside breakout."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A buy stop at $101.00 stays dormant until market trades reach $101.00."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

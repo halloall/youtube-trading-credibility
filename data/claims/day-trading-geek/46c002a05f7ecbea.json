@@ -1,0 +1,71 @@
+{
+  "claim_id": "46c002a05f7ecbea",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Price sold from this other order block. Remember like I told you guys that if the order block is not clear you can always switch to a different time frame. So this was the order block price sold from. This 15 minutes time frame order block directly from this key level from directly from this level. Right?",
+  "context": "Price sold from this other order block. Remember like I told you guys that if the order block is not clear you can always switch to a different time frame. This 15 minutes time frame order block directly from this key level from directly from this level. Right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7036,
+    7134
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This 15 minutes time frame order block directly from this key level from directly from this level.",
+  "context_fill_quotes": {
+    "timeframe": "This 15 minutes time frame order block directly from this key level from directly from this level."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This 15 minutes time frame order block directly from this key level from directly from this level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

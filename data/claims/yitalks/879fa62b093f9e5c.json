@@ -1,0 +1,101 @@
+{
+  "claim_id": "879fa62b093f9e5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e35ff5a03e961238",
+  "source_url": "https://chartmini.com/blog/moving-averages-sma-ema-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Moving Averages Explained: SMA vs EMA and How to Trade With Them | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If a stock can't hold above the 9 EMA, the short-term momentum is gone. Often used as a secondary support/resistance level between the 50 and 200. Less universally tracked, but can serve as a \"rescue\" bounce level in pullbacks. The Setup: In a clear uptrend (price above the 21 EMA and the 50 EMA), price pulls back to touch the 21 EMA. A bullish candle forms at the EMA. You buy.",
+  "context": "Often used as a secondary support/resistance level between the 50 and 200. Less universally tracked, but can serve as a \"rescue\" bounce level in pullbacks. A bullish candle forms at the EMA. You buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "You buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5728,
+    5736
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You buy.",
+  "context_fill_quotes": {
+    "entry_condition": "You buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Less universally tracked, but can serve as a \"rescue\" bounce level in pullbacks."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 21.0,
+        "value": null,
+        "text": "The Setup: In a clear uptrend (price above the 21 EMA and the 50 EMA), price pulls back to touch the 21 EMA."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "The Setup: In a clear uptrend (price above the 21 EMA and the 50 EMA), price pulls back to touch the 21 EMA."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

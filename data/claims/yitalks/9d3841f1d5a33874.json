@@ -1,0 +1,80 @@
+{
+  "claim_id": "9d3841f1d5a33874",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e26b35742953a25c",
+  "source_url": "https://chartmini.com/blog/top-5-trading-journal-strategies-beginners",
+  "published_at": "2026-08-18T00:00:00Z",
+  "title": "Trading Journal for Beginners: 5 Simple Practices | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Idea is invalid if price closes below the prior swing low. No entry if the trigger never appears. That is much easier to review later than: Looked bullish, so I bought. If you are still learning how to define a trade before entry, use a separate pre-trade checklist. The journal should record the decision it should not replace the trading plan itself.",
+  "context": "No entry if the trigger never appears. That is much easier to review later than: If you are still learning how to define a trade before entry, use a separate pre-trade checklist. The journal should record the decision",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That is much easier to review later than:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4408,
+    4449
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That is much easier to review later than:",
+  "context_fill_quotes": {
+    "entry_condition": "That is much easier to review later than:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That is much easier to review later than:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "No entry if the trigger never appears."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

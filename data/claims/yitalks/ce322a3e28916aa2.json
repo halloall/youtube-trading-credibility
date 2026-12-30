@@ -1,0 +1,81 @@
+{
+  "claim_id": "ce322a3e28916aa2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "24e9fbb32fb05a4d",
+  "source_url": "https://chartmini.com/blog/common-trading-mistakes-beginners",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "10 Trading Mistakes That Cost Beginners Thousands (And How to Fix Them) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Your hammer signal was a fakeout. Beginners focus on the setup (the candle pattern) and ignore the context (the trend). They see the tree but miss the forest. Before analyzing any setup, answer one question: \"What is the higher-timeframe trend?\" If the daily chart shows a downtrend, only look for SHORT setups on the 1-hour chart. Don't fight the trend. Your stop loss is at $48.00.",
+  "context": "Beginners focus on the setup (the candle pattern) and ignore the context (the trend). They see the tree but miss the forest. Don't fight the trend. Your stop loss is at $48.00.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Your stop loss is at $48.00.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7295,
+    7323
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Your stop loss is at $48.00.",
+  "context_fill_quotes": {
+    "stop": "Your stop loss is at $48.00."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Your stop loss is at $48.00."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Your stop loss is at $48.00."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

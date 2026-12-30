@@ -1,0 +1,131 @@
+{
+  "claim_id": "2ce6f07ad6193ff2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f84565b85fa0f56",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-trend-following-and-divergence-trading-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Divergence: Types and False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "MACD divergence happens when price action and MACD momentum do not confirm each other. If price moves in one direction (like making a lower low) while the MACD indicator moves in the opposite direction (like making a higher low), they are diverging. Divergence is a warning sign that the current trend's momentum is slowing down. However, it is not a standalone buy or sell signal.",
+  "context": "MACD divergence happens when price action and MACD momentum do not confirm each other. If price moves in one direction (like making a lower low) while the MACD indicator moves in the opposite direction (like making a higher low), they are diverging. However, it is not a standalone buy or sell signal. Strong trends can persist for a long time despite repeated divergence signals.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "However, it is not a standalone buy or sell signal.",
+  "exit_rule": "However, it is not a standalone buy or sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    497,
+    548
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "However, it is not a standalone buy or sell signal.",
+  "context_fill_quotes": {
+    "entry_condition": "However, it is not a standalone buy or sell signal.",
+    "exit": "However, it is not a standalone buy or sell signal."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "However, it is not a standalone buy or sell signal."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "However, it is not a standalone buy or sell signal."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD divergence happens when price action and MACD momentum do not confirm each other."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD divergence happens when price action and MACD momentum do not confirm each other."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If price moves in one direction (like making a lower low) while the MACD indicator moves in the opposite direction (like making a higher low), they are diverging."
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Divergence is a warning sign that the current trend's momentum is slowing down."
+      },
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Strong trends can persist for a long time despite repeated divergence signals."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "edc5282a5c225b1d",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "JBpm1pd1RF8",
+  "source_url": "https://www.youtube.com/watch?v=JBpm1pd1RF8",
+  "published_at": "2026-04-08T09:30:00Z",
+  "title": "Supply & Demand DOESN'T Work (Here's What Actually Does)",
+  "language": "en",
+  "quoted_text": "And this small difference alone can drastically improve the accuracy of your trades. And once everything is aligned, we open a long position. The stop loss goes slightly below the demand level, and we can set a take profit target of 2R. And in this example, price moved up and hit our take profit level perfectly. So, you can see just how powerful the SLC trading system is.",
+  "context": "And this small difference alone can drastically improve the accuracy of your trades. And once everything is aligned, we open a long position. And in this example, price moved up and hit our take profit level perfectly. So, you can see just how powerful the SLC trading system is.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And once everything is aligned, we open a long position.",
+  "exit_rule": "The stop loss goes slightly below the demand level, and we can set a take profit target of 2R.",
+  "stop_rule": "The stop loss goes slightly below the demand level, and we can set a take profit target of 2R.",
+  "target_rule": "The stop loss goes slightly below the demand level, and we can set a take profit target of 2R.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8393,
+    8449
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And once everything is aligned, we open a long position.",
+  "context_fill_quotes": {
+    "entry_condition": "And once everything is aligned, we open a long position."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And once everything is aligned, we open a long position."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And once everything is aligned, we open a long position."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop loss goes slightly below the demand level, and we can set a take profit target of 2R."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "The stop loss goes slightly below the demand level, and we can set a take profit target of 2R."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

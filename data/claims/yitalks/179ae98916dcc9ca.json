@@ -1,0 +1,82 @@
+{
+  "claim_id": "179ae98916dcc9ca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0afcce1658ca97d0",
+  "source_url": "https://chartmini.com/blog/short-selling-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Short Selling Explained: How It Works, Risks, and Bearish Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That's a $2,000 loss on your initial short. This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences. When you buy a stock, the worst-case scenario is the stock goes to zero. You lose 100% of what you invested, which is limited. When you short a stock, there's no ceiling on how high it can go.",
+  "context": "That's a $2,000 loss on your initial short. This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences. You lose 100% of what you invested, which is limited. When you short a stock, there's no ceiling on how high it can go.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences. You lose 100% of what you invested, which is limited.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2001,
+    2138
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences.",
+  "context_fill_quotes": {
+    "entry_condition": "This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This asymmetry is where short selling genuinely differs from buying stocks, and where inexperienced traders can face severe consequences."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When you short a stock, there's no ceiling on how high it can go."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

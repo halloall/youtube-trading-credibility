@@ -1,0 +1,114 @@
+{
+  "claim_id": "c7a2a9c3317ebe13",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0d3a81dd57d48103",
+  "source_url": "https://chartmini.com/blog/double-top-chart-pattern-trading-guide",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Double Top Chart Pattern: Neckline Break, Stop & Target Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Skip extended breakdowns unless price retraces to offer a structural entry. A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand. Always inspect one timeframe higher to verify there is room for the measured move to develop.",
+  "context": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R). Skip extended breakdowns unless price retraces to offer a structural entry. Always inspect one timeframe higher to verify there is room for the measured move to develop. Because completed M-patterns look obvious on static historical screenshots, the only honest way to train pattern recognition is bar-by-bar replay with the right edge hidden:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R).",
+  "exit_rule": null,
+  "stop_rule": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr",
+    "ema",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6052,
+    6135
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R).",
+  "context_fill_quotes": {
+    "entry_condition": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R).",
+    "stop": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R)."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ATR",
+        "operator": "above",
+        "period": 0.3,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "A 15-minute double top whose neckline sits 0.30 x ATR above a rising daily 50-EMA or a major weekly support zone is shorting directly into higher-timeframe demand."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Entering short at $493.50 with a stop at $501.50 risks $8.00 to make $3.50 (0.44R)."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

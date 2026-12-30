@@ -1,0 +1,89 @@
+{
+  "claim_id": "7e3af0bcb3532d39",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ef35480247e152c5",
+  "source_url": "https://chartmini.com/blog/stock-market-simulator-free-practice-before-buying",
+  "published_at": "2026-06-24T00:00:00Z",
+  "title": "Stock Market Simulator Free: Practice Before Buying Shares | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pick one stock: Select a ticker like AAPL, TSLA, or NVDA. (Note: These are practice examples, not investment advice). Pick one simple setup rule: Write down a single condition for entry. Define risk: Write down your entry, stop loss, target, and invalidation level before the trade.",
+  "context": "Pick one stock: Select a ticker like AAPL, TSLA, or NVDA. (Note: These are practice examples, not investment advice). Define risk: Write down your entry, stop loss, target, and invalidation level before the trade. Replay one candle at a time: Market replay is historical price playback that hides future candles and lets beginners practice stock decisions bar by bar.",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "TSLA",
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Pick one simple setup rule: Write down a single condition for entry.",
+  "exit_rule": null,
+  "stop_rule": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade.",
+  "target_rule": null,
+  "risk_rule": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3931,
+    4215
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade.",
+  "context_fill_quotes": {
+    "stop": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade.",
+    "asset": "Pick one stock: Select a ticker like AAPL, TSLA, or NVDA."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Pick one stock: Select a ticker like AAPL, TSLA, or NVDA."
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Define risk: Write down your entry, stop loss, target, and invalidation level before the trade."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

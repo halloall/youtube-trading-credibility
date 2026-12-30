@@ -1,0 +1,96 @@
+{
+  "claim_id": "f32532d7bcfecb7b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25226a610578f7c1",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-squeeze-strategy-catching-explosive-moves-2026",
+  "published_at": "2026-12-08T00:00:00Z",
+  "title": "Bollinger Bands Squeeze & Breakout Strategy: Rules & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In strong trends, price walks the band—printing consecutive closes near the upper envelope while %b remains above 0.50. Two objective exit rules keep you in winning trends without giving back the whole move: Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band.",
+  "context": "A common mistake after a squeeze breakout is taking profit on the very first touch of the upper band. In strong trends, price walks the band—printing consecutive closes near the upper envelope while %b remains above 0.50. Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band. Opposite-band hook warning: When BandWidth peaks and the opposite band (lower band in an uptrend) hooks sharply back inward toward price, tighten your stop—volatility expansion is decelerating.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band.",
+  "stop_rule": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3462,
+    3613
+  ],
+  "context_fill_parts": [
+    "stop",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band.",
+  "context_fill_quotes": {
+    "stop": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band.",
+    "exit": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "text": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Middle-band trailing stop: Hold while closes stay above the rising 20-SMA (%b > 0.50) and exit on the first confirmed close back below the middle band."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

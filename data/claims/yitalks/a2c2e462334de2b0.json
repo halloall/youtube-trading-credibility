@@ -1,0 +1,73 @@
+{
+  "claim_id": "a2c2e462334de2b0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6a4cfc0eb2b683ea",
+  "source_url": "https://chartmini.com/blog/is-bull-flag-still-effective-in-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Do Bull Flags Still Work? A Testing Framework | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "pullback depth below a stated maximum. upper and lower boundaries based on a defined close or wick method. first completed daily close above the saved upper boundary. entry reference is next session open. gaps through the trigger are accepted at next open rather than backfilled at the boundary. candidate invalid if it closes below the lower boundary before confirmation.",
+  "context": "upper and lower boundaries based on a defined close or wick method. first completed daily close above the saved upper boundary. gaps through the trigger are accepted at next open rather than backfilled at the boundary. candidate invalid if it closes below the lower boundary before confirmation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "entry reference is next session open.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    20193,
+    20252
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "first completed daily close above the saved upper boundary.",
+  "context_fill_quotes": {
+    "timeframe": "first completed daily close above the saved upper boundary."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "first completed daily close above the saved upper boundary."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

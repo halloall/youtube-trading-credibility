@@ -1,0 +1,83 @@
+{
+  "claim_id": "142823b9df99339e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "49ac1092cd7892a5",
+  "source_url": "https://chartmini.com/blog/moving-averages-the-ultimate-guide-to-trend-following-2026",
+  "published_at": "2026-01-04T00:00:00Z",
+  "title": "Moving Averages: The Ultimate Guide to Trend Following | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Price rallies to $95. The 50 SMA is at $88 and rising. You trail your stop below the 50 SMA, currently at $86. Price dips to $89 (above 50 SMA). You stay in. Price breaks below 50 SMA at $87. Your stop at $86 exits you.",
+  "context": "The 50 SMA is at $88 and rising. You trail your stop below the 50 SMA, currently at $86. You stay in. Price breaks below 50 SMA at $87.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "You trail your stop below the 50 SMA, currently at $86.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Your stop at $86 exits you.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 86,
+    "period": null,
+    "raw": [
+      "86 exits"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6454,
+    6509
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You trail your stop below the 50 SMA, currently at $86.",
+  "context_fill_quotes": {
+    "stop": "You trail your stop below the 50 SMA, currently at $86."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "You trail your stop below the 50 SMA, currently at $86."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 50.0,
+      "value": null,
+      "unit": "price",
+      "text": "You trail your stop below the 50 SMA, currently at $86."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

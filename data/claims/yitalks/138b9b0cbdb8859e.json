@@ -1,0 +1,76 @@
+{
+  "claim_id": "138b9b0cbdb8859e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b469617c998a9bf9",
+  "source_url": "https://chartmini.com/blog/price-action-trading-candlestick-patterns-without-indicators-2026",
+  "published_at": "2026-08-24T00:00:00Z",
+  "title": "Price Action Candlestick Patterns: Context & Testing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It defines the hypothesis you are testing. Classify the visible chart as trend, range, transition, or unclear using rules defined before the setup. A bullish candle after a pullback in an uptrend is a different test from the same candle against a downtrend or in the center of a range. Use the market structure guide for broad HH/HL/LH/LL state classification.",
+  "context": "It defines the hypothesis you are testing. Classify the visible chart as trend, range, transition, or unclear using rules defined before the setup. Use the market structure guide for broad HH/HL/LH/LL state classification. Keep exact BOS/CHoCH terminology with the structure verification owner.",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7768,
+    7842
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use the market structure guide for broad HH/HL/LH/LL state classification.",
+  "context_fill_quotes": {
+    "asset": "Use the market structure guide for broad HH/HL/LH/LL state classification."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Use the market structure guide for broad HH/HL/LH/LL state classification."
+    }
+  },
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

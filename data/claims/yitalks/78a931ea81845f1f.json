@@ -1,0 +1,90 @@
+{
+  "claim_id": "78a931ea81845f1f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "31c35b67b942d5a1",
+  "source_url": "https://chartmini.com/blog/trend-lines-and-channels-drawing-the-markets-roadmap-2026",
+  "published_at": "2026-11-06T00:00:00Z",
+  "title": "Trend Channels: How to Draw, Validate, and Trade Price Channels | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For instance, suppose an ascending channel in an index future has a vertical width of 40 points at the point of breakout. If price breaks above the upper boundary at 5,200 and closes cleanly outside: Projected Target: 5,200 + 40 = 5,240. Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility.",
+  "context": "For instance, suppose an ascending channel in an index future has a vertical width of 40 points at the point of breakout. If price breaks above the upper boundary at 5,200 and closes cleanly outside: Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility. A false breakout occurs when price briefly breaches a channel boundary to sweep liquidity before reversing back inside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Projected Target: 5,200 + 40 = 5,240.",
+  "stop_rule": "Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility.",
+  "target_rule": "Projected Target: 5,200 + 40 = 5,240.",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2877,
+    3024
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility.",
+  "context_fill_quotes": {
+    "stop": "Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Conservative Stop-Loss: Placed back inside the channel, roughly 0.25H below the broken line (5,190), protecting against ordinary retest volatility."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Projected Target: 5,200 + 40 = 5,240."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

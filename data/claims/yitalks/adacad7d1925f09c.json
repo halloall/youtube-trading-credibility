@@ -1,0 +1,92 @@
+{
+  "claim_id": "adacad7d1925f09c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3a0c4a1c2e4cdb97",
+  "source_url": "https://chartmini.com/blog/three-white-soldiers-candlestick-pattern-bullish-reversal-signal-2026",
+  "published_at": "2026-01-25T00:00:00Z",
+  "title": "Three White Soldiers Candlestick Pattern: Bullish Reversal Signal | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry: Only take Three White Soldiers patterns on your trading timeframe when the higher timeframe shows aligned bullish context. Stop Loss: Standard placement below the pattern low. Profit Target: Scale out at levels corresponding to higher timeframe resistance. Rationale: Three White Soldiers on a daily chart is more powerful when the weekly chart shows a bullish trend or a major support level.",
+  "context": "Entry: Only take Three White Soldiers patterns on your trading timeframe when the higher timeframe shows aligned bullish context. Stop Loss: Standard placement below the pattern low. Rationale: Three White Soldiers on a daily chart is more powerful when the weekly chart shows a bullish trend or a major support level. Conversely, a daily Three White Soldiers forming during a weekly downtrend might be a bear flag continuation pattern, not a reversal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Profit Target: Scale out at levels corresponding to higher timeframe resistance.",
+  "stop_rule": "Stop Loss: Standard placement below the pattern low.",
+  "target_rule": "Profit Target: Scale out at levels corresponding to higher timeframe resistance.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10995,
+    11047
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop Loss: Standard placement below the pattern low.",
+  "context_fill_quotes": {
+    "stop": "Stop Loss: Standard placement below the pattern low."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop Loss: Standard placement below the pattern low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop Loss: Standard placement below the pattern low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Profit Target: Scale out at levels corresponding to higher timeframe resistance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

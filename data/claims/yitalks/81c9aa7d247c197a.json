@@ -1,0 +1,80 @@
+{
+  "claim_id": "81c9aa7d247c197a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "In a strong downtrend, RSI can stay below 30 for weeks. If you buy every time RSI hits 30, you're catching falling knives. Each \"oversold\" reading is followed by another leg down. RSI above 70 in an uptrend = confirmation of strength, not a sell signal. RSI below 30 in a downtrend = confirmation of weakness, not a buy signal. RSI above 70 in a range = approaching resistance — possible sell signal.",
+  "context": "If you buy every time RSI hits 30, you're catching falling knives. Each \"oversold\" reading is followed by another leg down. RSI below 30 in a downtrend = confirmation of weakness, not a buy signal. RSI above 70 in a range = approaching resistance — possible sell signal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "RSI above 70 in an uptrend = confirmation of strength, not a sell signal.",
+  "exit_rule": "RSI above 70 in an uptrend = confirmation of strength, not a sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "above",
+        "period": null,
+        "value": 70.0,
+        "text": "RSI above 70 in an uptrend = confirmation of strength, not a"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "RSI",
+      "operator": "above",
+      "period": null,
+      "value": 70.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "RSI above 70 in an uptrend = confirmation of strength, not a sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

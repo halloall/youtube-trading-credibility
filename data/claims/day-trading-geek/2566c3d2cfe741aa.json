@@ -1,0 +1,71 @@
+{
+  "claim_id": "2566c3d2cfe741aa",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This was the one we had our limit order on. But it did not come back. So, later in the day I dropped this this sell setup from here for you guys, but it did not come back. It was a 15 minutes time frame order block and then I was going to sell from there. Then later on in the day I had this setup during New York section.",
+  "context": "This was the one we had our limit order on. But it did not come back. It was a 15 minutes time frame order block and then I was going to sell from there. Then later on in the day I had this setup during New York section.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "So, later in the day I dropped this this sell setup from here for you guys, but it did not come back.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18873,
+    18956
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It was a 15 minutes time frame order block and then I was going to sell from there.",
+  "context_fill_quotes": {
+    "timeframe": "It was a 15 minutes time frame order block and then I was going to sell from there."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It was a 15 minutes time frame order block and then I was going to sell from there."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

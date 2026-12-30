@@ -1,0 +1,83 @@
+{
+  "claim_id": "aa0958a2685c0649",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d8db645db5bda276",
+  "source_url": "https://chartmini.com/blog/binance-trading-guide-how-to-navigate-the-worlds-largest-crypto-exchange-2026",
+  "published_at": "2026-08-09T00:00:00Z",
+  "title": "Binance Trading Guide for Beginners: 20 Practice Trades Before Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Practice market, limit, stop-limit, and OCO-style decisions before placing live trades. Most beginner losses come from operational mistakes: wrong network withdrawals, rushed market orders, weak 2FA, oversized positions, and trading without exits. ChartMini can help you practice BTC, ETH, and other crypto chart decisions without depositing money or connecting to an exchange.",
+  "context": "Use Binance's official fee page, deposit instructions, and account screens as the source of truth because numbers change. Practice market, limit, stop-limit, and OCO-style decisions before placing live trades. ChartMini can help you practice BTC, ETH, and other crypto chart decisions without depositing money or connecting to an exchange. This guide is for a beginner who has heard of Binance and wants to understand what must be practiced before using real funds.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Most beginner losses come from operational mistakes: wrong network withdrawals, rushed market orders, weak 2FA, oversized positions, and trading without exits.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1536,
+    1665
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "ChartMini can help you practice BTC, ETH, and other crypto chart decisions without depositing money or connecting to an exchange.",
+  "context_fill_quotes": {
+    "asset": "ChartMini can help you practice BTC, ETH, and other crypto chart decisions without depositing money or connecting to an exchange."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "ChartMini can help you practice BTC, ETH, and other crypto chart decisions without depositing money or connecting to an exchange."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Most beginner losses come from operational mistakes: wrong network withdrawals, rushed market orders, weak 2FA, oversized positions, and trading without exits."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

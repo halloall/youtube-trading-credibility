@@ -1,0 +1,82 @@
+{
+  "claim_id": "aece387ca1dc7d04",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable. 💡 Before trading options: Selling calls profitably requires the ability to identify when a stock is range-bound or trending.",
+  "context": "When done carelessly—as a \"naked call\"—it can produce theoretically unlimited losses. This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable. Practice reading price action on historical charts for free using our market replay simulator. When you sell (also called \"write\") a call option, you are entering into a contract where you agree to sell 100 shares of a stock at a specific price (the \"strike price\") if the buyer exercises the contract before the expiration date.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable.",
+  "exit_rule": "💡 Before trading options: Selling calls profitably requires the ability to identify when a stock is range-bound or trending.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    726,
+    956
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable.",
+  "context_fill_quotes": {
+    "entry_condition": "This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This guide will teach you exactly how selling a call works, the two main forms of the strategy, real-world examples with specific numbers, and why mastering directional analysis first is the key to making this strategy profitable."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Practice reading price action on historical charts for free using our market replay simulator."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

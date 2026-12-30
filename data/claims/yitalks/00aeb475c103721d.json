@@ -1,0 +1,73 @@
+{
+  "claim_id": "00aeb475c103721d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25d3bf0443139029",
+  "source_url": "https://chartmini.com/blog/backtest-vs-real-trading-why-strategies-fail",
+  "published_at": "2026-10-26T00:00:00Z",
+  "title": "Backtest vs Real Trading: Why Strategies Fail & How to Fix It | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Using higher-timeframe indicators (such as a 4-hour moving average) that recalculate dynamically until the 4-hour candle closes, falsely signaling perfection on lower-timeframe historic bars. Calculating dynamic pivot ranges using high and low extremes that were established hours after the trade was supposed to initiate.",
+  "context": "Executing an entry based on the daily bar's closing price while simultaneously assuming the trade entered at the day's open. Using higher-timeframe indicators (such as a 4-hour moving average) that recalculate dynamically until the 4-hour candle closes, falsely signaling perfection on lower-timeframe historic bars. Given hundreds of parameters—moving average lengths, RSI thresholds, stop distances, and session filters—any optimization engine can find a combination that performed flawlessly on past price data. This process models historical noise rather than persistent market structure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1560,
+    1684
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Executing an entry based on the daily bar's closing price while simultaneously assuming the trade entered at the day's open.",
+  "context_fill_quotes": {
+    "timeframe": "Executing an entry based on the daily bar's closing price while simultaneously assuming the trade entered at the day's open."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Executing an entry based on the daily bar's closing price while simultaneously assuming the trade entered at the day's open."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

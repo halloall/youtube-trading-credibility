@@ -1,0 +1,98 @@
+{
+  "claim_id": "a776a46dd91f53f4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf384b2791d54634",
+  "source_url": "https://chartmini.com/blog/price-action-trading-guide",
+  "published_at": "2026-03-25T00:00:00Z",
+  "title": "Price Action Trading: How to Trade Without Indicators | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for the retest: Price pulls back to the broken level. The old resistance is now support (role reversal). Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support. Entry: Buy. Stop below the retested level. Target: The next resistance level or supply zone above. This is pure price action — no indicator needed.",
+  "context": "The old resistance is now support (role reversal). Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support. Stop below the retested level. Target: The next resistance level or supply zone above.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target: The next resistance level or supply zone above.",
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5798,
+    6002
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support.",
+  "context_fill_quotes": {
+    "entry_condition": "Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support.",
+    "target": "Target: The next resistance level or supply zone above."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: The next resistance level or supply zone above."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Entry trigger: A bullish candle at the retest level confirms that buyers are defending the new support."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: The next resistance level or supply zone above."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

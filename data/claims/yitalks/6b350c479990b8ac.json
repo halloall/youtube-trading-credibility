@@ -1,0 +1,95 @@
+{
+  "claim_id": "6b350c479990b8ac",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Volume dries up on the pullback. $49 is near the 50-day MA and the 38.2% Fibonacci retracement of the $35-$55 move. A bullish engulfing candle forms at $49 on slightly higher volume. I buy at $50 (above the engulfing candle high). Stop goes at $46 (below the pullback low). That's $4 risk per share. With a $50,000 account and 1% risk ($500), I buy 125 shares.",
+  "context": "$49 is near the 50-day MA and the 38.2% Fibonacci retracement of the $35-$55 move. A bullish engulfing candle forms at $49 on slightly higher volume. Stop goes at $46 (below the pullback low). That's $4 risk per share.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I buy at $50 (above the engulfing candle high).",
+  "exit_rule": null,
+  "stop_rule": "Stop goes at $46 (below the pullback low).",
+  "target_rule": null,
+  "risk_rule": "That's $4 risk per share. With a $50,000 account and 1% risk ($500), I buy 125 shares.",
+  "filters": [
+    "pullback",
+    "volume",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "38.2%",
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7024,
+    7066
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Stop goes at $46 (below the pullback low).",
+  "context_fill_quotes": {
+    "stop": "Stop goes at $46 (below the pullback low)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop goes at $46 (below the pullback low)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "I buy at $50 (above the engulfing candle high)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop goes at $46 (below the pullback low)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

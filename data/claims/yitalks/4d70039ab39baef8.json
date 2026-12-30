@@ -1,0 +1,76 @@
+{
+  "claim_id": "4d70039ab39baef8",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fecb5557acf8b732",
+  "source_url": "https://chartmini.com/blog/how-to-trade-forex-first-position",
+  "published_at": "2026-04-24T00:00:00Z",
+  "title": "How to trade forex: from zero to your first position | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Position size = (Account risk in dollars) ÷ (Stop distance in pips × pip value) Working example: your account has $2,000. You risk 1% per trade, which is $20. Your stop is 25 pips from entry. On EUR/USD with a micro lot (1,000 units), each pip is worth $0.10. $20 ÷ (25 × $0.10) = $20 ÷ $2.50 = 8 micro lots So you'd trade 0.08 lots (8 micro lots, or 8,000 units) on this trade.",
+  "context": "Working example: your account has $2,000. You risk 1% per trade, which is $20. On EUR/USD with a micro lot (1,000 units), each pip is worth $0.10. $20 ÷ (25 × $0.10) = $20 ÷ $2.50 = 8 micro lots",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Your stop is 25 pips from entry.",
+  "exit_rule": null,
+  "stop_rule": "Your stop is 25 pips from entry.",
+  "target_rule": null,
+  "risk_rule": "Position size = (Account risk in dollars) ÷ (Stop distance in pips × pip value) You risk 1% per trade, which is $20.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "You risk 1% per trade, which is $20. So you'd trade 0.08 lots (8 micro lots, or 8,000 units) on this trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Your stop is 25 pips from entry."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,76 @@
+{
+  "claim_id": "47ad7bf7a7d964b9",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "a85355570f12b565",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading",
+  "published_at": "2026-12-13T00:00:00Z",
+  "title": "Swing trading: what it is, how it works and how to start",
+  "language": "en",
+  "quoted_text": "Many swing traders keep that around 1%, and some go up to 2%. Then work out the shares: Position size Shares = (account × risk %) ÷ (entry − stop) Example trade · XYZ Hypothetical, before fees and slippage. The position uses a fifth of the account, but a stop-out costs only 1%.",
+  "context": "Then work out the shares: Position size Example trade · XYZ Hypothetical, before fees and slippage.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Shares = (account × risk %) ÷ (entry − stop)",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Shares = (account × risk %) ÷ (entry − stop)",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "Many swing traders keep that around 1%, and some go up to 2%. Example trade · XYZ",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%",
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5260,
+    5279
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Example trade · XYZ",
+  "context_fill_quotes": {
+    "asset": "Example trade · XYZ"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Example trade · XYZ"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

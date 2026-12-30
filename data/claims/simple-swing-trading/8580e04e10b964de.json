@@ -1,0 +1,71 @@
+{
+  "claim_id": "8580e04e10b964de",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "So moderate fear is if the S&P is 500% between the 52-week high and low. So we've done a lot better there. But the best one is simply if we buy 80% of the fear level. So really this just means we don't buy the S&P when it's at or very near to an all-time high. So I guess if I show it on the chart, we probably wouldn't buy this bit here.",
+  "context": "So moderate fear is if the S&P is 500% between the 52-week high and low. So we've done a lot better there. So really this just means we don't buy the S&P when it's at or very near to an all-time high. So I guess if I show it on the chart, we probably wouldn't buy this bit here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But the best one is simply if we buy 80% of the fear level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "500%",
+      "80%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But the best one is simply if we buy 80% of the fear level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 14,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

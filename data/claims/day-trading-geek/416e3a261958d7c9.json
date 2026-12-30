@@ -1,0 +1,94 @@
+{
+  "claim_id": "416e3a261958d7c9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now, directly on gold, we're having a sell key level around here on the monthly view. The year is almost ending. So from a monthly view, we're having this possible sell key level around um $3,875 per ounce right there at the top. Then from a weekly view, this is a weekly key level price got to last week. Did some rejection, but it didn't buy that much.",
+  "context": "Now, directly on gold, we're having a sell key level around here on the monthly view. The year is almost ending. Then from a weekly view, this is a weekly key level price got to last week. Did some rejection, but it didn't buy that much.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Did some rejection, but it didn't buy that much.",
+  "exit_rule": "So from a monthly view, we're having this possible sell key level around um $3,875 per ounce right there at the top.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28483,
+    28837
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Did some rejection, but it didn't buy that much.",
+  "context_fill_quotes": {
+    "entry_condition": "Did some rejection, but it didn't buy that much.",
+    "asset": "Now, directly on gold, we're having a sell key level around here on the monthly view.",
+    "timeframe": "Then from a weekly view, this is a weekly key level price got to last week."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Did some rejection, but it didn't buy that much."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, directly on gold, we're having a sell key level around here on the monthly view."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then from a weekly view, this is a weekly key level price got to last week."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, directly on gold, we're having a sell key level around here on the monthly view."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

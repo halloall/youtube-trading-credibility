@@ -1,0 +1,79 @@
+{
+  "claim_id": "0217bc516e593125",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b44abada8be1145b",
+  "source_url": "https://chartmini.com/blog/forex-factory-economic-calendar-trading-major-economic-events-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Forex Factory Calendar (2026): Setup, Tentative & Forecast | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws. Treating the Forex Factory calendar as a risk-filtering schedule rather than an instant entry trigger changes how you trade.",
+  "context": "Each week, statistical bureaus and central banks publish interest rate decisions, payroll counts, GDP growth figures, and inflation readings that reprice currency pairs within seconds. Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws. Once you synchronize the clock to your local timezone, filter out low-impact yellow folders, check prior-month revisions alongside the consensus forecast, and rehearse post-release pullbacks in our forex trading simulator, 5-minute day trading",
+  "asset_class": "fx",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Treating the Forex Factory calendar as a risk-filtering schedule rather than an instant entry trigger changes how you trade.",
+  "exit_rule": null,
+  "stop_rule": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws.",
+  "target_rule": null,
+  "risk_rule": "Treating the Forex Factory calendar as a risk-filtering schedule rather than an instant entry trigger changes how you trade.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    490,
+    712
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws.",
+  "context_fill_quotes": {
+    "stop": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

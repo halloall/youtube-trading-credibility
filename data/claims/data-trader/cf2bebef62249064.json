@@ -1,0 +1,80 @@
+{
+  "claim_id": "cf2bebef62249064",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "ExvoIqNglOk",
+  "source_url": "https://www.youtube.com/watch?v=ExvoIqNglOk",
+  "published_at": "2026-03-26T10:00:00Z",
+  "title": "The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "Now, once we've determined the high time frame structure, we move to the next step of the SLC system, which is marking the levels. To mark the levels, I'm going to drop back to the 5-minute time frame, because that's where I'll actually enter my trades. Now, the key to marking levels is you want to mark strong levels where price is the highest chance of reacting to.",
+  "context": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups. Now, once we've determined the high time frame structure, we move to the next step of the SLC system, which is marking the levels. Now, the key to marking levels is you want to mark strong levels where price is the highest chance of reacting to. And a simple yet effective way to do this is to find supply and demand levels.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4741,
+    4886
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups.",
+  "context_fill_quotes": {
+    "entry_condition": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That tells us that the high time frame structure is bearish, which means when I'm trading on low time frames later on, I only trade short setups."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

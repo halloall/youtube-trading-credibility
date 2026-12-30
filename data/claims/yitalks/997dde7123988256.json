@@ -1,0 +1,79 @@
+{
+  "claim_id": "997dde7123988256",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a3cca31a09f28152",
+  "source_url": "https://chartmini.com/blog/forex-leverage-explained-risk",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "What is leverage in forex? (And how it can destroy you) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "EUR/USD regularly moves 100 pips or more in a single day. The math is the same in both directions. At 100:1 leverage, the same position would wipe out your $2,000 account from a 200-pip adverse move. EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events. Leverage and margin are connected but different concepts.",
+  "context": "EUR/USD regularly moves 100 pips or more in a single day. The math is the same in both directions. EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events. Leverage and margin are connected but different concepts.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1347,
+    1464
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events.",
+  "context_fill_quotes": {
+    "asset": "EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events.",
+    "timeframe": "EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "EUR/USD has moved more than 200 pips on plenty of individual trading days, particularly around major economic events."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

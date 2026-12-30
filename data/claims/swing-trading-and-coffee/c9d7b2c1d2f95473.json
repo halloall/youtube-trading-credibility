@@ -1,0 +1,85 @@
+{
+  "claim_id": "c9d7b2c1d2f95473",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "df69cf62415a03ac",
+  "source_url": "https://swingtradingandcoffee.com/blog/stock-market-outlook-2027",
+  "published_at": "2026-12-14T00:00:00Z",
+  "title": "The Best Part Hasn’t Happened Yet",
+  "language": "en",
+  "quoted_text": "Lowest bank target (Bank of America)7,800 S&P 500 on Dec 146,985 How last year’s call went Last year’s FactSet target for 20268,017 The track record isn’t great, either. A year ago, analysts’ bottom-up target for 2026 was 8,017, and the index is about 13% below it with two weeks to go. FactSet also finds that analysts’ year-ahead profit estimates come in about 6% too high on average.",
+  "context": "S&P 500 on Dec 146,985 How last year’s call went The track record isn’t great, either. A year ago, analysts’ bottom-up target for 2026 was 8,017, and the index is about 13% below it with two weeks to go.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Last year’s FactSet target for 20268,017",
+  "stop_rule": null,
+  "target_rule": "Last year’s FactSet target for 20268,017",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A year ago, analysts’ bottom-up target for 2026 was 8,017, and the index is about 13% below it with two weeks to go. FactSet also finds that analysts’ year-ahead profit estimates come in about 6% too high on average.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13%",
+      "6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6865,
+    6887
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "S&P 500 on Dec 146,985",
+  "context_fill_quotes": {
+    "asset": "S&P 500 on Dec 146,985"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "S&P 500 on Dec 146,985"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Last year’s FactSet target for 20268,017"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

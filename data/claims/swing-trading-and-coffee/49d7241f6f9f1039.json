@@ -1,0 +1,85 @@
+{
+  "claim_id": "49d7241f6f9f1039",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "01bcda8e832943bb",
+  "source_url": "https://swingtradingandcoffee.com/blog/santa-claus-rally-2026",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Santa Rally Likely. The Bottom Isn’t In.",
+  "language": "en",
+  "quoted_text": "The S&P 500 is down 5% since the Fed hiked last Wednesday. So the question I keep getting in the Lounge is a fair one. Is the pessimism finally bad enough for a Santa rally? And if Santa shows up, is that the bottom, or just a breather before a deeper pullback in early 2027? Short answer: the market is scared, but the big money is still buying. That gap usually buys you a bounce, not a bottom.",
+  "context": "So the question I keep getting in the Lounge is a fair one. Is the pessimism finally bad enough for a Santa rally? Short answer: the market is scared, but the big money is still buying. That gap usually buys you a bounce, not a bottom.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "That gap usually buys you a bounce, not a bottom.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    646,
+    695
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That gap usually buys you a bounce, not a bottom.",
+  "context_fill_quotes": {
+    "entry_condition": "That gap usually buys you a bounce, not a bottom."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "That gap usually buys you a bounce, not a bottom."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That gap usually buys you a bounce, not a bottom."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

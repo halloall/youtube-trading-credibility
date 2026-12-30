@@ -1,0 +1,94 @@
+{
+  "claim_id": "980c0b67c365e588",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "All right. Now on BTC, there's this daily key level that our price got to early this morning. So for that reason, I was having a sell, but I was skeptical about the sell. So notice the buy key level. But if you pay attention very closely, now again see that price is invalidating that zone.",
+  "context": "All right. Now on BTC, there's this daily key level that our price got to early this morning. So notice the buy key level. But if you pay attention very closely, now again see that price is invalidating that zone.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So notice the buy key level.",
+  "exit_rule": "So for that reason, I was having a sell, but I was skeptical about the sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2118,
+    2306
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So notice the buy key level.",
+  "context_fill_quotes": {
+    "entry_condition": "So notice the buy key level.",
+    "asset": "Now on BTC, there's this daily key level that our price got to early this morning.",
+    "timeframe": "Now on BTC, there's this daily key level that our price got to early this morning."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So notice the buy key level."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now on BTC, there's this daily key level that our price got to early this morning."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now on BTC, there's this daily key level that our price got to early this morning."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So notice the buy key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

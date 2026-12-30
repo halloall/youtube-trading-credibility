@@ -1,0 +1,80 @@
+{
+  "claim_id": "b5d46e411d963f9d",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And I enter for a sell. So price has gotten here. So let's give us Let's Let it give us our MSS then we're going for the sell. I won't love to go aggressive cuz it's a key level. And it doesn't follow um give me the criterias I need for going aggressive.",
+  "context": "And I enter for a sell. So price has gotten here. I won't love to go aggressive cuz it's a key level. And it doesn't follow um give me the criterias I need for going aggressive.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And I enter for a sell.",
+  "exit_rule": "So let's give us Let's Let it give us our MSS then we're going for the sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23445,
+    23468
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I enter for a sell.",
+  "context_fill_quotes": {
+    "entry_condition": "And I enter for a sell."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And I enter for a sell."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I won't love to go aggressive cuz it's a key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "5154cf0741972cba",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "pFTjp4M4Pek",
+  "source_url": "https://www.youtube.com/watch?v=pFTjp4M4Pek",
+  "published_at": "2026-11-23T08:25:27Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "If you check on BTC after this mark outs, I marked this out on BTC. Price respected this first level and then that was where it started selling from. But I didn't talk on it that it respected it because definitely we didn't we didn't get an entry, right? From the move. It was later on in the week we did get an entry on BTC, but we didn't get an entry initially.",
+  "context": "If you check on BTC after this mark outs, I marked this out on BTC. Price respected this first level and then that was where it started selling from. From the move. It was later on in the week we did get an entry on BTC, but we didn't get an entry initially.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But I didn't talk on it that it respected it because definitely we didn't we didn't get an entry, right?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6647,
+    6740
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It was later on in the week we did get an entry on BTC, but we didn't get an entry initially.",
+  "context_fill_quotes": {
+    "asset": "It was later on in the week we did get an entry on BTC, but we didn't get an entry initially."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "It was later on in the week we did get an entry on BTC, but we didn't get an entry initially."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "346cee65448cdb90",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9940a9be85ac9a24",
+  "source_url": "https://chartmini.com/blog/crypto-trading-simulator",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "Crypto Trading Simulator: Practice Bitcoin and Ethereum Without Real Money | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure. Treat every simulated session like a real trade: define your plan before entering, log decisions, and review results weekly.",
+  "context": "The two main types are live paper trading (real-time price feeds) and historical chart replay (bar-by-bar practice on past data). Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure. A practical starting benchmark before moving to live trading is a documented sample of trades where you can consistently follow your own written rules — not a fixed calendar target. Short-term trading across asset classes is broadly associated with poor outcomes for most retail participants.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC",
+    "ETH"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1330,
+    1475
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure.",
+  "context_fill_quotes": {
+    "entry_condition": "Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The two main types are live paper trading (real-time price feeds) and historical chart replay (bar-by-bar practice on past data)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

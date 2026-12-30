@@ -1,0 +1,82 @@
+{
+  "claim_id": "c49c37ec6392e786",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2c696da1d5e0e1bf",
+  "source_url": "https://chartmini.com/blog/arnaud-legoux-moving-average-tradingview-tutorial",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Arnaud Legoux Moving Average Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It smooths historical price data while shifting the weight distribution toward a chosen point in the lookback window. Traders generally use ALMA as a trend filter, pullback reference, or comparison line against SMA and EMA—but because it is calculated from historical prices, it is a lagging indicator and should not be used as a standalone buy or sell signal.",
+  "context": "Arnaud Legoux Moving Average, or ALMA, is a Gaussian-weighted moving average available as a built-in TradingView indicator. It smooths historical price data while shifting the weight distribution toward a chosen point in the lookback window. ALMA is a Gaussian-weighted moving average developed by Arnaud Legoux and Dimitrios Douzis-Loukas. TradingView's built-in ALMA uses three key inputs: window, offset, and sigma.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Traders generally use ALMA as a trend filter, pullback reference, or comparison line against SMA and EMA—but because it is calculated from historical prices, it is a lagging indicator and should not be used as a standalone buy or sell signal.",
+  "exit_rule": "Traders generally use ALMA as a trend filter, pullback reference, or comparison line against SMA and EMA—but because it is calculated from historical prices, it is a lagging indicator and should not be used as a standalone buy or sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": "SMA",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Traders generally use ALMA as a trend filter, pullback reference, or comparison line against SMA and EMA—but because it is calculated from historical prices, it is a lagging indicator and should not be used as a standalone buy or"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

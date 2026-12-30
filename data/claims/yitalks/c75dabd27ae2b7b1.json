@@ -1,0 +1,88 @@
+{
+  "claim_id": "c75dabd27ae2b7b1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9f4f605f91ed4f18",
+  "source_url": "https://chartmini.com/blog/pattern-recognition-in-trading-how-practice-builds-intuition-2026",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "Pattern Recognition in Trading: How Practice Builds Intuition | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "At a support level, or in the middle of a downtrend with no structure nearby? What was the trend before the hammer appeared? Did subsequent candles confirm buying interest, or did sellers return immediately? Was volume unusually high or low during the session?",
+  "context": "At a support level, or in the middle of a downtrend with no structure nearby? What was the trend before the hammer appeared? Was volume unusually high or low during the session? Research in cognitive psychology shows that experts across many fields develop recognition not by memorizing isolated examples, but by building large libraries of contextual experiences.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Research in cognitive psychology shows that experts across many fields develop recognition not by memorizing isolated examples, but by building large libraries of contextual experiences.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2117,
+    2303
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Research in cognitive psychology shows that experts across many fields develop recognition not by memorizing isolated examples, but by building large libraries of contextual experiences.",
+  "context_fill_quotes": {
+    "entry_condition": "Research in cognitive psychology shows that experts across many fields develop recognition not by memorizing isolated examples, but by building large libraries of contextual experiences."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Research in cognitive psychology shows that experts across many fields develop recognition not by memorizing isolated examples, but by building large libraries of contextual experiences."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At a support level, or in the middle of a downtrend with no structure nearby?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

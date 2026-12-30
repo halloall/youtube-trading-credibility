@@ -1,0 +1,119 @@
+{
+  "claim_id": "fd58e7dab25f0208",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d933664a946fde43",
+  "source_url": "https://chartmini.com/blog/best-forex-pairs-to-trade-2026-major-minor-exotic-currency-guide-2026",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Best Forex Pairs to Trade 2026: Major, Minor & Exotic Currency Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Size smaller (half your normal position size) Example: GBP/JPY breaks above a major resistance at 185.00. You enter long at 185.50. Stop at 183.00 (250 pips). Target at 192.00 (650 pips). GBP/JPY trends higher for six weeks and hits 193.00.",
+  "context": "Example: GBP/JPY breaks above a major resistance at 185.00. Stop at 183.00 (250 pips). Target at 192.00 (650 pips).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "GBP/JPY breaks above a major resistance at 185.00.",
+  "exit_rule": null,
+  "stop_rule": "Stop at 183.00 (250 pips).",
+  "target_rule": "Target at 192.00 (650 pips).",
+  "risk_rule": "Size smaller (half your normal position size)",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11661,
+    11793
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "GBP/JPY breaks above a major resistance at 185.00.",
+  "context_fill_quotes": {
+    "entry_condition": "GBP/JPY breaks above a major resistance at 185.00.",
+    "stop": "Stop at 183.00 (250 pips).",
+    "target": "Target at 192.00 (650 pips)."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "GBP/JPY breaks above a major resistance at 185.00."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop at 183.00 (250 pips)."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target at 192.00 (650 pips)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "GBP/JPY breaks above a major resistance at 185.00."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "GBP/JPY breaks above a major resistance at 185.00."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop at 183.00 (250 pips)."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target at 192.00 (650 pips)."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

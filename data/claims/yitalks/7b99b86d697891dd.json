@@ -1,0 +1,83 @@
+{
+  "claim_id": "7b99b86d697891dd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c6c94e20b48f86a4",
+  "source_url": "https://chartmini.com/blog/how-to-read-trading-volume",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "How to Read Trading Volume: A Practical Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It should not be described as proof that institutions defended a level. Some indicators classify lower-timeframe volume according to price direction. The calculation method must be checked before treating the result as executed buy-versus-sell order flow. A standard volume bar records activity, not participant identity.",
+  "context": "It should not be described as proof that institutions defended a level. Some indicators classify lower-timeframe volume according to price direction. A standard volume bar records activity, not participant identity. Do not label a spike as institutional buying or selling without separate evidence.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Do not label a spike as institutional buying or selling without separate evidence.",
+  "exit_rule": "The calculation method must be checked before treating the result as executed buy-versus-sell order flow.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5660,
+    5742
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Do not label a spike as institutional buying or selling without separate evidence.",
+  "context_fill_quotes": {
+    "entry_condition": "Do not label a spike as institutional buying or selling without separate evidence."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Do not label a spike as institutional buying or selling without separate evidence."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Some indicators classify lower-timeframe volume according to price direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

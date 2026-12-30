@@ -1,0 +1,80 @@
+{
+  "claim_id": "475e4eab452067f6",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "H5Rq8IAeMNY",
+  "source_url": "https://www.youtube.com/watch?v=H5Rq8IAeMNY",
+  "published_at": "2026-12-16T22:38:08Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then from our six hour, we have it the same level around Then for possible sell, there's a sell key level around here from our four hour time frame. Then there's this initial buy key level. This initial buy key level, but this buy level now has failed because price price went up from there and then started dropping again. So this buy key level now has failed.",
+  "context": "Then from our six hour, we have it the same level around Then for possible sell, there's a sell key level around here from our four hour time frame. Then there's this initial buy key level. So this buy key level now has failed. So the next possible buy key level is going to be this daily level we're having.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "This initial buy key level, but this buy level now has failed because price price went up from there and then started dropping again.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3787,
+    3867
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So the next possible buy key level is going to be this daily level we're having.",
+  "context_fill_quotes": {
+    "timeframe": "So the next possible buy key level is going to be this daily level we're having."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So the next possible buy key level is going to be this daily level we're having."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This initial buy key level, but this buy level now has failed because price price went up from there and then started dropping again."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

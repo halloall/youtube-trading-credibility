@@ -1,0 +1,77 @@
+{
+  "claim_id": "350d5fd4f2d2f7fb",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96ecc623459aaab6",
+  "source_url": "https://chartmini.com/blog/how-to-practice-trading-with-historical-charts",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This method does not guarantee faster profits, but it significantly increases the number of structured decision-making repetitions you complete in a short time — which creates a much tighter feedback loop than passively watching live charts.",
+  "context": "You can build meaningful trading skill in 15 minutes a day by using a bar replay tool to replay historical charts bar-by-bar, making trade decisions based only on what is visible at each moment — exactly as you would in a live market. The key is deliberate practice: define one specific skill before each session, replay a random historical date to eliminate hindsight bias, log every decision with a written rationale, and spend three minutes reviewing rule adherence at the end. Historical chart practice is useful only when future candles are hidden — otherwise it becomes hindsight review, not skill training. A 15-minute replay session should train one skill, not an entire trading system.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    259,
+    493
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "You can build meaningful trading skill in 15 minutes a day by using a bar replay tool to replay historical charts bar-by-bar, making trade decisions based only on what is visible at each moment — exactly as you would in a live market.",
+  "context_fill_quotes": {
+    "timeframe": "You can build meaningful trading skill in 15 minutes a day by using a bar replay tool to replay historical charts bar-by-bar, making trade decisions based only on what is visible at each moment — exactly as you would in a live market."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "You can build meaningful trading skill in 15 minutes a day by using a bar replay tool to replay historical charts bar-by-bar, making trade decisions based only on what is visible at each moment — exactly as you would in a live market."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "732e2ba7fbfafc25",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "Zz6sqyobOto",
+  "source_url": "https://www.youtube.com/watch?v=Zz6sqyobOto",
+  "published_at": "2026-12-02T20:06:09Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So if you go to your breakout app, use the 15 minutes time frame order block on the chart, then you use it you use the entry that is showing. Right? Whatever entry that is showing, that's what you're going to make use of. Believe you got it. >> So once you've done breakouts, you're using breakouts you go to your charts, you see the order block.",
+  "context": "So if you go to your breakout app, use the 15 minutes time frame order block on the chart, then you use it you use the entry that is showing. Right? Believe you got it. >> So once you've done breakouts, you're using breakouts you go to your charts, you see the order block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Whatever entry that is showing, that's what you're going to make use of.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27056,
+    27197
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So if you go to your breakout app, use the 15 minutes time frame order block on the chart, then you use it you use the entry that is showing.",
+  "context_fill_quotes": {
+    "timeframe": "So if you go to your breakout app, use the 15 minutes time frame order block on the chart, then you use it you use the entry that is showing."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So if you go to your breakout app, use the 15 minutes time frame order block on the chart, then you use it you use the entry that is showing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

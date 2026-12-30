@@ -1,0 +1,96 @@
+{
+  "claim_id": "51f006d1801c0c21",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c496aca09e209599",
+  "source_url": "https://chartmini.com/blog/position-trading-guide",
+  "published_at": "2026-04-09T00:00:00Z",
+  "title": "Position trading: the strategy nobody talks about because it's boring | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A Fibonacci 38.2% or 50% retracement also works. The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level. Before entering, I check two things. Is the stock's sector in rotation (leading the broader market, not lagging)? Is the S&P 500 itself above its 200-day MA?",
+  "context": "A Fibonacci 38.2% or 50% retracement also works. The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level. Is the stock's sector in rotation (leading the broader market, not lagging)? Is the S&P 500 itself above its 200-day MA?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume",
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "38.2%",
+      "50%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4196,
+    4349
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level.",
+  "context_fill_quotes": {
+    "entry_condition": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The pullback needs to happen on declining volume (healthy correction, not distribution) and ideally shows a bullish reversal candle at the support level."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "Is the S&P 500 itself above its 200-day MA?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

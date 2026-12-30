@@ -1,0 +1,87 @@
+{
+  "claim_id": "4bfaddfb16221468",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9e7aed4a1bda47e4",
+  "source_url": "https://chartmini.com/blog/multiple-timeframe-analysis",
+  "published_at": "2026-10-04T00:00:00Z",
+  "title": "Multiple Timeframe Analysis: Examples & Top-Down Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For example: Daily chart: defines whether the market is trending, ranging, or near a major structural level. 1-hour chart: defines the actual setup. 15-minute chart: provides an entry trigger. If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated. That is timeframe switching after the fact.",
+  "context": "Daily chart: defines whether the market is trending, ranging, or near a major structural level. 1-hour chart: defines the actual setup. If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated. That is timeframe switching after the fact.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": "trending",
+  "entry_rule": "15-minute chart: provides an entry trigger.",
+  "exit_rule": null,
+  "stop_rule": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4443,
+    4598
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated.",
+  "context_fill_quotes": {
+    "stop": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated.",
+    "timeframe": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "If the daily chart is only a context filter, it should not suddenly become the reason to hold a losing 1-hour trade after the 1-hour setup has invalidated."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

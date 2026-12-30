@@ -1,0 +1,92 @@
+{
+  "claim_id": "0fbbcfcf6381e436",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e2953240e9b07621",
+  "source_url": "https://chartmini.com/blog/how-to-use-ichimoku-cloud-for-stock-trading-a-comprehensive-tutorial-2026",
+  "published_at": "2026-01-18T00:00:00Z",
+  "title": "How to Use Ichimoku Cloud for Stock Trading: A Comprehensive Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry: Price pulls back to cloud in uptrend, touches cloud, shows rejection (hammer, bullish engulfing) Stop: Below the cloud Target: Previous high or opposite cloud edge Why: You're buying support in an established uptrend Best for: Strong trends where you want better entries than chasing breakouts Strategy 3: Cloud Breakout Entry: Price closes above cloud after trading below",
+  "context": "Stop: Below the cloud Target: Previous high or opposite cloud edge Best for: Strong trends where you want better entries than chasing breakouts Strategy 3: Cloud Breakout",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Why: You're buying support in an established uptrend",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target: Previous high or opposite cloud edge",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11122,
+    11166
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Target: Previous high or opposite cloud edge",
+  "context_fill_quotes": {
+    "target": "Target: Previous high or opposite cloud edge"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: Previous high or opposite cloud edge"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Why: You're buying support in an established uptrend"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: Previous high or opposite cloud edge"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

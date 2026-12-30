@@ -1,0 +1,76 @@
+{
+  "claim_id": "30f141f1c2f0915e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8a4d289732cf6c44",
+  "source_url": "https://chartmini.com/blog/forex-trading-strategies-beginners",
+  "published_at": "2026-05-04T00:00:00Z",
+  "title": "Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Below the low of the pullback (the lowest point reached during the move back to the 20 EMA). Add 2-3 pips of buffer below that low. First target: the most recent swing high (before the pullback started). This is a conservative target that gives you a known reference point. If reached, you can close the full position or close half and trail the remainder.",
+  "context": "Below the low of the pullback (the lowest point reached during the move back to the 20 EMA). Add 2-3 pips of buffer below that low. This is a conservative target that gives you a known reference point. If reached, you can close the full position or close half and trail the remainder.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "First target: the most recent swing high (before the pullback started).",
+  "stop_rule": null,
+  "target_rule": "First target: the most recent swing high (before the pullback started).",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "First target: the most recent swing high (before the pullback started)."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

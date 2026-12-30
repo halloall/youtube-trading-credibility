@@ -1,0 +1,84 @@
+{
+  "claim_id": "821baed1434bc86c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b29032c489910200",
+  "source_url": "https://chartmini.com/blog/what-are-futures-explained",
+  "published_at": "2026-05-07T00:00:00Z",
+  "title": "What are futures? A clear explanation in under 5 minutes | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning. Once futures exchanges existed, it became obvious that you could buy and sell futures contracts without any intention of actually delivering or receiving the physical commodity. If you think wheat prices will rise, you buy a wheat futures contract.",
+  "context": "This is hedging, and it's the original purpose of futures markets. Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning. If you think wheat prices will rise, you buy a wheat futures contract. If the price does rise before the contract expires, you sell the contract at a profit.",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning.",
+  "exit_rule": "Once futures exchanges existed, it became obvious that you could buy and sell futures contracts without any intention of actually delivering or receiving the physical commodity.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1058,
+    1174
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning.",
+  "context_fill_quotes": {
+    "entry_condition": "Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Commodity producers and consumers use futures to lock in prices and remove uncertainty from their business planning."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the price does rise before the contract expires, you sell the contract at a profit."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

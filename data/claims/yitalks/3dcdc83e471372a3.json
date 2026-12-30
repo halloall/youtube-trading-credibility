@@ -1,0 +1,80 @@
+{
+  "claim_id": "3dcdc83e471372a3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ec97252a832f4481",
+  "source_url": "https://chartmini.com/blog/tech-finance-consumer-understanding-stock-market-sectors-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "11 Stock Market Sectors (2026): GICS List & Market Leaders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts. Defensive companies sell goods and services that households buy regardless of GDP growth: groceries, prescription drugs, medical procedures, and residential electricity.",
+  "context": "If a free stock screener uses a custom label that differs from GICS, note the difference before running correlation math. Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts. Because baseline demand is inelastic, earnings and cash flows tend to contract less during economic slowdowns. Even so, defensive sectors are not immune to drawdowns: Utilities and high-dividend Staples often face valuation pressure when Treasury bond yields surge, because risk-free Treasury bills begin competing directly with utility dividend yields.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts.",
+  "exit_rule": "Defensive companies sell goods and services that households buy regardless of GDP growth: groceries, prescription drugs, medical procedures, and residential electricity.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4523,
+    4689
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts.",
+  "context_fill_quotes": {
+    "entry_condition": "Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Separating defensive sectors from cyclical sectors helps explain why institutional capital rotates rather than leaving the equity market entirely during macro shifts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Even so, defensive sectors are not immune to drawdowns: Utilities and high-dividend Staples often face valuation pressure when Treasury bond yields surge, because risk-free Treasury bills begin competing directly with utility dividend yields."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

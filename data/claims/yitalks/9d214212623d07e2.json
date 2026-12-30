@@ -1,0 +1,87 @@
+{
+  "claim_id": "9d214212623d07e2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e2953240e9b07621",
+  "source_url": "https://chartmini.com/blog/how-to-use-ichimoku-cloud-for-stock-trading-a-comprehensive-tutorial-2026",
+  "published_at": "2026-01-18T00:00:00Z",
+  "title": "How to Use Ichimoku Cloud for Stock Trading: A Comprehensive Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When they align—cloud support sits at the 61.8% Fibonacci retracement—that's a powerful confluence zone. RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high. That's bearish divergence. If you also see a bearish TK Cross with price at the top of the cloud, you have multiple reasons to exit longs or enter shorts.",
+  "context": "When they align—cloud support sits at the 61.8% Fibonacci retracement—that's a powerful confluence zone. RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high. If you also see a bearish TK Cross with price at the top of the cloud, you have multiple reasons to exit longs or enter shorts. Combining Ichimoku with oscillators improves your market timing.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence",
+    "support",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16594,
+    16686
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high.",
+  "context_fill_quotes": {
+    "entry_condition": "RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "RSI divergence with Ichimoku signals: Price makes a higher high, but RSI makes a lower high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If you also see a bearish TK Cross with price at the top of the cloud, you have multiple reasons to exit longs or enter shorts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

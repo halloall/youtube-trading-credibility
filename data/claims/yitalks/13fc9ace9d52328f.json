@@ -1,0 +1,97 @@
+{
+  "claim_id": "13fc9ace9d52328f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e26b35742953a25c",
+  "source_url": "https://chartmini.com/blog/top-5-trading-journal-strategies-beginners",
+  "published_at": "2026-08-18T00:00:00Z",
+  "title": "Trading Journal for Beginners: 5 Simple Practices | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pullback setup in an existing uptrend. Entry only if price rejects the marked support area. Idea is invalid if price closes below the prior swing low. No entry if the trigger never appears. That is much easier to review later than: Looked bullish, so I bought. If you are still learning how to define a trade before entry, use a separate pre-trade checklist.",
+  "context": "Entry only if price rejects the marked support area. Idea is invalid if price closes below the prior swing low. That is much easier to review later than: Looked bullish, so I bought.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Looked bullish, so I bought.",
+  "exit_rule": null,
+  "stop_rule": "Idea is invalid if price closes below the prior swing low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4309,
+    4479
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Looked bullish, so I bought.",
+  "context_fill_quotes": {
+    "entry_condition": "Looked bullish, so I bought.",
+    "stop": "Idea is invalid if price closes below the prior swing low."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Looked bullish, so I bought."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Idea is invalid if price closes below the prior swing low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Entry only if price rejects the marked support area."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Idea is invalid if price closes below the prior swing low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

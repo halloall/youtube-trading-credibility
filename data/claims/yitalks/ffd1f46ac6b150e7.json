@@ -1,0 +1,83 @@
+{
+  "claim_id": "ffd1f46ac6b150e7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "79979e37bb99cdbe",
+  "source_url": "https://chartmini.com/blog/why-90-of-retail-traders-lose-money-common-psychological-traps-2026",
+  "published_at": "2026-12-11T00:00:00Z",
+  "title": "Do Retail Traders Always Lose Money? 90% Claim vs 2026 Data | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "As Profile A in the 100-trade table above demonstrates, cutting winners at +0.6R while letting losers stretch to -1.4R turns a 60% win rate into a steady -25% account loss. Checking whether your realized average winner matches your planned target—and whether your realized average loser matches your initial stop—immediately reveals whether the disposition effect is draining your account.",
+  "context": "The disposition effect is the behavioral habit of closing winners too early to lock in relief while holding losers too long in hopes of getting back to break-even. As Profile A in the 100-trade table above demonstrates, cutting winners at +0.6R while letting losers stretch to -1.4R turns a 60% win rate into a steady -25% account loss. Retail order flow clusters heavily around stocks featured in breaking headlines, social feeds, and top-gainer scanners. Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts.",
+  "exit_rule": "Checking whether your realized average winner matches your planned target—and whether your realized average loser matches your initial stop—immediately reveals whether the disposition effect is draining your account.",
+  "stop_rule": "Checking whether your realized average winner matches your planned target—and whether your realized average loser matches your initial stop—immediately reveals whether the disposition effect is draining your account.",
+  "target_rule": "Checking whether your realized average winner matches your planned target—and whether your realized average loser matches your initial stop—immediately reveals whether the disposition effect is draining your account.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "As Profile A in the 100-trade table above demonstrates, cutting winners at +0.6R while letting losers stretch to -1.4R turns a 60% win rate into a steady -25% account loss. Checking whether your realized average winner matches your planned target—and whether your realized average loser matches your initial stop—immediately reveals whether the disposition effect is draining your account.",
+  "claimed_numbers": {
+    "win_rate_pct": 60.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "60%",
+      "25%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10655,
+    10864
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts.",
+  "context_fill_quotes": {
+    "entry_condition": "Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Barber and Odean's attention-buying research documented that individual investors disproportionately buy attention-grabbing stocks after sharp price spikes, frequently entering as short-term momentum exhausts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

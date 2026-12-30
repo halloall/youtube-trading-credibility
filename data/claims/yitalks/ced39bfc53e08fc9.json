@@ -1,0 +1,83 @@
+{
+  "claim_id": "ced39bfc53e08fc9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c3bfae0a98ba2dce",
+  "source_url": "https://chartmini.com/blog/smoothed-moving-average-tradingview",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Smoothed Moving Average (SMMA) in TradingView: Formula, Settings, and Uses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Plot a fast SMMA (e.g., 5–9) and a slow SMMA (e.g., 20–50). A potential long signal appears when the fast line crosses above the slow line a short signal on the reverse cross. Crossovers are smoother than EMA crossovers and tend to produce fewer signals — this reduces whipsaws in trending markets but delays entries. Always back-test crossover thresholds on your specific market and timeframe.",
+  "context": "Plot a fast SMMA (e.g., 5–9) and a slow SMMA (e.g., 20–50). A potential long signal appears when the fast line crosses above the slow line Crossovers are smoother than EMA crossovers and tend to produce fewer signals — this reduces whipsaws in trending markets but delays entries. Always back-test crossover thresholds on your specific market and timeframe.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "trending",
+  "entry_rule": "A potential long signal appears when the fast line crosses above the slow line",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5433,
+    5511
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A potential long signal appears when the fast line crosses above the slow line",
+  "context_fill_quotes": {
+    "entry_condition": "A potential long signal appears when the fast line crosses above the slow line"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A potential long signal appears when the fast line crosses above the slow line"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": null,
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "A potential long signal appears when the fast line crosses above the slow line"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

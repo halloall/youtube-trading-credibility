@@ -1,0 +1,87 @@
+{
+  "claim_id": "347013d92ea53842",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "46771a7bedf21353",
+  "source_url": "https://swingtradingandcoffee.com/blog/stac-report-dec-10-2026",
+  "published_at": "2026-12-10T00:00:00Z",
+  "title": "Every sector finished red: the Fed, Nvidia and the levels to watch",
+  "language": "en",
+  "quoted_text": "Swing points So what do you do with that? Right now, nothing aggressive in either direction. Why not short SPY here It's only 2.4% above the Nov 20 capitulation low (686.75, or 6,883 on SPX) but 4.2% below resistance. Why not lean long yet ×There's no reversal candle.",
+  "context": "So what do you do with that? Right now, nothing aggressive in either direction. It's only 2.4% above the Nov 20 capitulation low (686.75, or 6,883 on SPX) but 4.2% below resistance. Why not lean long yet",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Right now, nothing aggressive in either direction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.4%",
+      "4.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2838,
+    2888
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Right now, nothing aggressive in either direction.",
+  "context_fill_quotes": {
+    "entry_condition": "Right now, nothing aggressive in either direction."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Right now, nothing aggressive in either direction."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 4.2,
+        "value": null,
+        "text": "It's only 2.4% above the Nov 20 capitulation low (686.75, or 6,883 on SPX) but 4.2% below resistance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

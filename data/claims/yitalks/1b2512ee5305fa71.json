@@ -1,0 +1,75 @@
+{
+  "claim_id": "1b2512ee5305fa71",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "694437b8d5d797ed",
+  "source_url": "https://chartmini.com/blog/sector-rotation-strategy",
+  "published_at": "2026-04-05T00:00:00Z",
+  "title": "Sector Rotation Strategy: How Money Flows Between Industries During Market Cycles | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "On TradingView, create a chart of XLK/SPY (Technology vs. S&P 500). Add a 21 EMA to the ratio. When the ratio is above the 21 EMA and rising → Technology is leading. Consider overweighting. When the ratio is below the 21 EMA and falling → Technology is lagging. Consider underweighting.",
+  "context": "S&P 500). Add a 21 EMA to the ratio. Consider overweighting. When the ratio is below the 21 EMA and falling → Technology is lagging.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3475,
+    3484
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "S&P 500).",
+  "context_fill_quotes": {
+    "asset": "S&P 500)."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "S&P 500)."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

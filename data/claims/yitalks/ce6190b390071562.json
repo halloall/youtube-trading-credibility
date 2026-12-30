@@ -1,0 +1,80 @@
+{
+  "claim_id": "ce6190b390071562",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b350c80edaf29422",
+  "source_url": "https://chartmini.com/blog/gap-trading-strategies",
+  "published_at": "2026-09-22T00:00:00Z",
+  "title": "Gap Trading Strategies: Gap-and-Go and Gap Fill | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact. Replay results are not proof of live profitability. NYSE Auctions — opening-auction schedule, order entry, imbalance, and auction mechanics. NYSE Opening Auction and Price Discovery — opening liquidity aggregation and price-discovery role.",
+  "context": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact. Replay results are not proof of live profitability. NYSE Opening Auction and Price Discovery — opening liquidity aggregation and price-discovery role. Nasdaq Opening and Closing Crosses — on-open orders, opening-cross timing, and official opening process.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    27811,
+    27958
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact.",
+  "context_fill_quotes": {
+    "entry_condition": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It also does not reproduce auction imbalances, live spreads, queue priority, partial fills, short locates, slippage, commissions, or market impact."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Nasdaq Opening and Closing Crosses — on-open orders, opening-cross timing, and official opening process."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

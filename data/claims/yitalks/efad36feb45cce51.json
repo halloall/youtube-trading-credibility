@@ -1,0 +1,73 @@
+{
+  "claim_id": "efad36feb45cce51",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "04f9415d058a4bb6",
+  "source_url": "https://chartmini.com/blog/short-selling-explained",
+  "published_at": "2026-10-09T00:00:00Z",
+  "title": "Short Selling Explained: Borrowing, Fees & Margin | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "FINRA's short-interest explanation notes that short interest is reported position data. Daily short-sale volume is flow data. A high value in either field does not by itself prove that a squeeze will occur. A short squeeze is a feedback process in which a price rise, risk limits, and covering demand reinforce one another. Potential contributors include: crowded positioning limited tradable float",
+  "context": "Daily short-sale volume is flow data. A high value in either field does not by itself prove that a squeeze will occur. Potential contributors include: crowded positioning",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A short squeeze is a feedback process in which a price rise, risk limits, and covering demand reinforce one another.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14048,
+    14085
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Daily short-sale volume is flow data.",
+  "context_fill_quotes": {
+    "timeframe": "Daily short-sale volume is flow data."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Daily short-sale volume is flow data."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

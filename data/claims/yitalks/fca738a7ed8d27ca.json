@@ -1,0 +1,102 @@
+{
+  "claim_id": "fca738a7ed8d27ca",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bc355599c676fd14",
+  "source_url": "https://chartmini.com/blog/head-and-shoulders-pattern-trading-guide",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Head and Shoulders Pattern: Neckline Math & Trading Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When price closes above the head peak, the reversal hypothesis is invalidated, and the prevailing uptrend resumes. Price may print an intraday wick below the neckline to trigger retail sell-stop orders, followed by an immediate intraday reclaim and close back above the line. Entering before candle confirmation exposes traders to these liquidity sweeps.",
+  "context": "The most frequent failure occurs when the right shoulder exceeds the price height of the left shoulder or rallies completely above the head. When price closes above the head peak, the reversal hypothesis is invalidated, and the prevailing uptrend resumes. Entering before candle confirmation exposes traders to these liquidity sweeps. A protective stop placed above the right shoulder high caps loss if the breakdown turns into a bear trap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Entering before candle confirmation exposes traders to these liquidity sweeps.",
+  "exit_rule": "Price may print an intraday wick below the neckline to trigger retail sell-stop orders, followed by an immediate intraday reclaim and close back above the line.",
+  "stop_rule": "A protective stop placed above the right shoulder high caps loss if the breakdown turns into a bear trap.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4471,
+    4655
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entering before candle confirmation exposes traders to these liquidity sweeps.",
+  "context_fill_quotes": {
+    "entry_condition": "Entering before candle confirmation exposes traders to these liquidity sweeps.",
+    "stop": "A protective stop placed above the right shoulder high caps loss if the breakdown turns into a bear trap."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entering before candle confirmation exposes traders to these liquidity sweeps."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "A protective stop placed above the right shoulder high caps loss if the breakdown turns into a bear trap."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The most frequent failure occurs when the right shoulder exceeds the price height of the left shoulder or rallies completely above the head."
+      },
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Price may print an intraday wick below the neckline to trigger retail"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A protective stop placed above the right shoulder high caps loss if the breakdown turns into a bear trap."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

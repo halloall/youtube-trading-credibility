@@ -1,0 +1,82 @@
+{
+  "claim_id": "f6c3d353fabe2872",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d933664a946fde43",
+  "source_url": "https://chartmini.com/blog/best-forex-pairs-to-trade-2026-major-minor-exotic-currency-guide-2026",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "Best Forex Pairs to Trade 2026: Major, Minor & Exotic Currency Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Best during London session Warning: GBP/USD can spike 50+ pips in seconds on news. Avoid trading during UK economic releases unless you're a news trader. Target 10-25 pip profits Use 5-10 pip stops Trade only during London session (3 AM - 12 PM EST) Avoid news releases",
+  "context": "Warning: GBP/USD can spike 50+ pips in seconds on news. Avoid trading during UK economic releases unless you're a news trader. Use 5-10 pip stops Trade only during London session (3 AM - 12 PM EST)",
+  "asset_class": "equity",
+  "assets": [
+    "PM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target 10-25 pip profits",
+  "stop_rule": null,
+  "target_rule": "Target 10-25 pip profits",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8573,
+    8624
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trade only during London session (3 AM - 12 PM EST)",
+  "context_fill_quotes": {
+    "asset": "Trade only during London session (3 AM - 12 PM EST)"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Trade only during London session (3 AM - 12 PM EST)"
+    }
+  },
+  "rules_normalised": {
+    "asset": "PM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target 10-25 pip profits"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

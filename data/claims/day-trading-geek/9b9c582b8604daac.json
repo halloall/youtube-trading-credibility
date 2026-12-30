@@ -1,0 +1,88 @@
+{
+  "claim_id": "9b9c582b8604daac",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Crazy, right? Crazy. It really later went in our favor and then hit full take profit of the 5 RR. But, because of the stop loss that I have had, I just told you guys to close. If I didn't hit stop loss, I would have still told you guys to keep holding the trade.",
+  "context": "Crazy, right? Crazy. But, because of the stop loss that I have had, I just told you guys to close. If I didn't hit stop loss, I would have still told you guys to keep holding the trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It really later went in our favor and then hit full take profit of the 5 RR.",
+  "stop_rule": "But, because of the stop loss that I have had, I just told you guys to close.",
+  "target_rule": "It really later went in our favor and then hit full take profit of the 5 RR.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    30741,
+    30818
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But, because of the stop loss that I have had, I just told you guys to close.",
+  "context_fill_quotes": {
+    "stop": "But, because of the stop loss that I have had, I just told you guys to close."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "But, because of the stop loss that I have had, I just told you guys to close."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "But, because of the stop loss that I have had, I just told you guys to close."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It really later went in our favor and then hit full take profit of the 5 RR."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

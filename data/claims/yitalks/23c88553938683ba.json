@@ -1,0 +1,80 @@
+{
+  "claim_id": "23c88553938683ba",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9246f86a9c001ceb",
+  "source_url": "https://chartmini.com/blog/replay-speed-trading-practice",
+  "published_at": "2026-07-28T00:00:00Z",
+  "title": "Chart Replay Speed: How Fast Should You Practice? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This matters especially when evaluating order size and market impact. Use chart replay for historical decision practice. Use a broker demo account when you need to learn platform order entry and account controls. The demo account, paper trading, and chart replay comparison explains those boundaries. A short session can be structured as follows:",
+  "context": "This matters especially when evaluating order size and market impact. Use chart replay for historical decision practice. The demo account, paper trading, and chart replay comparison explains those boundaries. A short session can be structured as follows:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A short session can be structured as follows:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11106,
+    11151
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A short session can be structured as follows:",
+  "context_fill_quotes": {
+    "entry_condition": "A short session can be structured as follows:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A short session can be structured as follows:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Use a broker demo account when you need to learn platform order entry and account controls."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

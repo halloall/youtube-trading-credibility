@@ -1,0 +1,82 @@
+{
+  "claim_id": "ad1a4f45e07c4b74",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2785fbcccbaf1cd3",
+  "source_url": "https://chartmini.com/blog/advanced-trendspider-features-automated-trendline-detection-2026",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "Advanced TrendSpider Features: Automated Trendline Detection | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "wait for the full period candle to close to confirm rejection or breakout. Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor. Verify risk-to-reward ratio: Target the prior swing pivot if the potential reward is less than twice the measured stop distance, pass on the trade.",
+  "context": "wait for the full period candle to close to confirm rejection or breakout. Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor. if the potential reward is less than twice the measured stop distance, pass on the trade. Relying entirely on live market data to learn trendline mechanics is expensive.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Verify risk-to-reward ratio: Target the prior swing pivot",
+  "stop_rule": "Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor.",
+  "target_rule": "Verify risk-to-reward ratio: Target the prior swing pivot",
+  "risk_rule": "Verify risk-to-reward ratio: Target the prior swing pivot",
+  "filters": [
+    "atr",
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4670,
+    4796
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor.",
+  "context_fill_quotes": {
+    "stop": "Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "atr",
+      "indicator": "ATR",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "atr",
+      "text": "Set volatility-adjusted stop loss: Calculate 1.0 to 1.5 times the 14-period ATR and position the stop beyond the swing anchor."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "c3f3c1843746883e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e40eebde9bead8d2",
+  "source_url": "https://chartmini.com/blog/the-uncertainty-trap-how-to-trade-confidently-when-you-dont-know-what-happens-next-2026",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Trading Under Uncertainty: Scenario Planning, Position Sizing, and Risk Control | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Failure version: The Fed announces a hawkish tone. The trader immediately shorts the market. Price initially drops 0.8%, then reverses and rallies 1.5% by close. The trader's short is stopped out. The error was entering before the one-hour confirmation window. Review question: Did the trade follow the plan's confirmation rule, or did emotion drive the entry? Situation: A stock gaps up at the open.",
+  "context": "The trader immediately shorts the market. Price initially drops 0.8%, then reverses and rallies 1.5% by close. The error was entering before the one-hour confirmation window. Review question: Did the trade follow the plan's confirmation rule, or did emotion drive the entry?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The error was entering before the one-hour confirmation window.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The trader immediately shorts the market. Price initially drops 0.8%, then reverses and rallies 1.5% by close.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.8%",
+      "1.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7858,
+    7921
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The error was entering before the one-hour confirmation window.",
+  "context_fill_quotes": {
+    "entry_condition": "The error was entering before the one-hour confirmation window."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The error was entering before the one-hour confirmation window."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Review question: Did the trade follow the plan's confirmation rule, or did emotion drive the entry?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

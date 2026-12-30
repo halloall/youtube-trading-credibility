@@ -1,0 +1,73 @@
+{
+  "claim_id": "c2de4d1ea100e946",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "fa07a64fc2c932fa",
+  "source_url": "https://haowenji.com/articles/x-2123297743498301440",
+  "published_at": "2026-11-19T06:17:37Z",
+  "title": "经常把小资金翻倍的 Barkawi 拿了交易冠军，8个月50000美元的账户翻28倍！我爬到了他小账户一直翻倍的策略 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "第二天三个一起跳空高开 Coinbase 从一百六十直接开到了一百七十二 他就趁着高开卖掉了大部分 这一周平仓的时候 他已经赚了二十一万美元 好了 娱乐节目没有任何投资建议",
+  "context": "Coinbase 从一百六十直接开到了一百七十二 他就趁着高开卖掉了大部分 他已经赚了二十一万美元 好了",
+  "asset_class": "equity",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这一周平仓的时候",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3033,
+    3057
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Coinbase 从一百六十直接开到了一百七十二",
+  "context_fill_quotes": {
+    "asset": "Coinbase 从一百六十直接开到了一百七十二"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Coinbase 从一百六十直接开到了一百七十二"
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

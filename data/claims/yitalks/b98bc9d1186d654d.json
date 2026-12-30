@@ -1,0 +1,74 @@
+{
+  "claim_id": "b98bc9d1186d654d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9e7aed4a1bda47e4",
+  "source_url": "https://chartmini.com/blog/multiple-timeframe-analysis",
+  "published_at": "2026-10-04T00:00:00Z",
+  "title": "Multiple Timeframe Analysis: Examples & Top-Down Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The decision timeframe is where the trade thesis lives. Example: Context: daily structure is above a defined prior swing low and still classified as an uptrend. Decision chart: 1-hour pullback reaches a previously defined support zone. Setup rule: the 1-hour bar must close back above the zone after trading through it. At this point, the setup should already have: an entry condition",
+  "context": "Example: Context: daily structure is above a defined prior swing low and still classified as an uptrend. Setup rule: the 1-hour bar must close back above the zone after trading through it. At this point, the setup should already have:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6292,
+    6387
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Context: daily structure is above a defined prior swing low and still classified as an uptrend.",
+  "context_fill_quotes": {
+    "timeframe": "Context: daily structure is above a defined prior swing low and still classified as an uptrend."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Context: daily structure is above a defined prior swing low and still classified as an uptrend."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

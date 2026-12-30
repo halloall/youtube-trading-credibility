@@ -1,0 +1,80 @@
+{
+  "claim_id": "7b8b1ecf6cf02cd1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b0a400028a8abb23",
+  "source_url": "https://chartmini.com/blog/call-option-payoff-diagram",
+  "published_at": "2026-09-29T00:00:00Z",
+  "title": "Call Option Payoff Diagram: Long vs Short Call P&L | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A covered call is not the same position as a naked short call because the investor also owns the underlying shares. Its combined payoff, assignment considerations, dividend risk, and capped-upside trade-off belong in the dedicated covered call strategy guide. Why an expiration payoff diagram is not a forecast of the option price before expiration",
+  "context": "Fidelity's educational short-call diagram shows this same mirror-image relationship. A covered call is not the same position as a naked short call because the investor also owns the underlying shares. Why an expiration payoff diagram is not a forecast of the option price before expiration This is the most common interpretation error.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "A covered call is not the same position as a naked short call because the investor also owns the underlying shares.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Its combined payoff, assignment considerations, dividend risk, and capped-upside trade-off belong in the dedicated covered call strategy guide.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5360,
+    5475
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A covered call is not the same position as a naked short call because the investor also owns the underlying shares.",
+  "context_fill_quotes": {
+    "entry_condition": "A covered call is not the same position as a naked short call because the investor also owns the underlying shares."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A covered call is not the same position as a naked short call because the investor also owns the underlying shares."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Why an expiration payoff diagram is not a forecast of the option price before expiration"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

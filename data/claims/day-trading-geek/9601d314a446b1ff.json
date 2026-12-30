@@ -1,0 +1,71 @@
+{
+  "claim_id": "9601d314a446b1ff",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That's what that's all I have to say because I was seeing profits. Even the initial sale we had on Monday, that was a loss. It showed profits, but it reversed and then hit stop loss. So let's see, this is a setup I'm currently watching on good. Then, aside that move, the other move that happened during Asia section around here, there's this sale from this 5 minutes order block during Asia section.",
+  "context": "That's what that's all I have to say because I was seeing profits. Even the initial sale we had on Monday, that was a loss. So let's see, this is a setup I'm currently watching on good. Then, aside that move, the other move that happened during Asia section around here, there's this sale from this 5 minutes order block during Asia section.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "It showed profits, but it reversed and then hit stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8853,
+    9008
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then, aside that move, the other move that happened during Asia section around here, there's this sale from this 5 minutes order block during Asia section.",
+  "context_fill_quotes": {
+    "timeframe": "Then, aside that move, the other move that happened during Asia section around here, there's this sale from this 5 minutes order block during Asia section."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Then, aside that move, the other move that happened during Asia section around here, there's this sale from this 5 minutes order block during Asia section."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

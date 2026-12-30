@@ -1,0 +1,83 @@
+{
+  "claim_id": "2b9b464545779bd0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a1e765b36420b724",
+  "source_url": "https://chartmini.com/blog/how-to-keep-trading-journal",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "How to Keep a Trading Journal: Daily Habit & Routine | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "At execution: record the actual fill, size, time, and any material difference from the plan. After exit: record the actual exit, costs if available, result, whether the plan was followed, and one short lesson. End of session: close missing records and add only session-level context that will matter later.",
+  "context": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade. At execution: record the actual fill, size, time, and any material difference from the plan. End of session: close missing records and add only session-level context that will matter later. Weekly: review groups of trades for repeated behavior",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "After exit: record the actual exit, costs if available, result, whether the plan was followed, and one short lesson.",
+  "stop_rule": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1843,
+    1996
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade.",
+  "context_fill_quotes": {
+    "stop": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Before entry: preserve the setup, planned entry, invalidation/stop logic, target or exit rule, intended size/risk, and one-sentence reason for the trade."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

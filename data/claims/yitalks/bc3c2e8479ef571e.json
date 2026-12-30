@@ -1,0 +1,73 @@
+{
+  "claim_id": "bc3c2e8479ef571e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0149f883f3abf61b",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-crypto",
+  "published_at": "2026-11-02T00:00:00Z",
+  "title": "How to Day Trade Crypto: A Practical Guide to Strategies, Execution, and Risk Management | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Select isolated margin: Never utilize cross-margin for intraday scalps ensure individual trade losses cannot liquidate your account balance. Calculate volatility-adjusted size: Determine position size using a 1% risk ceiling divided by your stop distance from the structural pivot. Set hard limit orders: Use post-only limit orders where feasible to earn maker rebates and avoid taker fee drag.",
+  "context": "Select isolated margin: Never utilize cross-margin for intraday scalps ensure individual trade losses cannot liquidate your account balance. Set hard limit orders: Use post-only limit orders where feasible to earn maker rebates and avoid taker fee drag. Enforce a daily stop limit: Stop trading for the calendar day if cumulative drawdown reaches 3% of total account capital.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Calculate volatility-adjusted size: Determine position size using a 1% risk ceiling divided by your stop distance from the structural pivot.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "ensure individual trade losses cannot liquidate your account balance. Calculate volatility-adjusted size: Determine position size using a 1% risk ceiling divided by your stop distance from the structural pivot.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3637,
+    3758
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Enforce a daily stop limit: Stop trading for the calendar day if cumulative drawdown reaches 3% of total account capital.",
+  "context_fill_quotes": {
+    "timeframe": "Enforce a daily stop limit: Stop trading for the calendar day if cumulative drawdown reaches 3% of total account capital."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Enforce a daily stop limit: Stop trading for the calendar day if cumulative drawdown reaches 3% of total account capital."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

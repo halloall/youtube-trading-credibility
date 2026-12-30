@@ -1,0 +1,88 @@
+{
+  "claim_id": "cd54a202cc84acb2",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "yTa50p2XAH0",
+  "source_url": "https://www.youtube.com/watch?v=yTa50p2XAH0",
+  "published_at": "2026-12-08T04:39:54Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月7日 星期一",
+  "language": "en",
+  "quoted_text": "There's a bearish...above. No intention to short at all, no intention to short at all, because the discount zone is basically Let's check the hourly chart for a moment. When this hourly chart touches the top, after the hourly fair value gap take a look at the position of the hourly chart's wick, it just happened to reach movement Oh my, it's really stalling, been messing around all day.",
+  "context": "This here is a liquidity sweep. There's a bearish...above. When this hourly chart touches the top, after the hourly fair value gap take a look at the position of the hourly chart's wick, it just happened to reach movement Oh my, it's really stalling, been messing around all day. All morning it only moved this right, yeah, upward direction even our trad- ing time was a bit hesitant to go long, it's no prob- lem anymore.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "All morning it only moved this right, yeah, upward direction even our trad- ing time was a bit hesitant to go long, it's no prob- lem anymore.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    23954,
+    24096
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "All morning it only moved this right, yeah, upward direction even our trad- ing time was a bit hesitant to go long, it's no prob- lem anymore.",
+  "context_fill_quotes": {
+    "entry_condition": "All morning it only moved this right, yeah, upward direction even our trad- ing time was a bit hesitant to go long, it's no prob- lem anymore."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "All morning it only moved this right, yeah, upward direction even our trad- ing time was a bit hesitant to go long, it's no prob- lem anymore."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "1h",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When this hourly chart touches the top, after the hourly fair value gap take a look at the position of the hourly chart's wick, it just happened to reach movement Oh my, it's really stalling, been messing around all day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "5a51bd2f95111048",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dd38ddebd4721651",
+  "source_url": "https://chartmini.com/blog/how-to-build-your-own-trading-system-a-step-by-step-guide-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "How to Build a Trading System in 2026: A Step-by-Step Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Your trading system is a living document. Professional trading is a continuous loop of execution, data collection, analysis, and refinement. Keep a Comprehensive Journal: Every trade must have a screenshot of the entry, a screenshot of the exit, and columns tracking the math (R-multiple, fees, slippage). The Weekly Review: Every weekend, review your open and closed positions.",
+  "context": "Your trading system is a living document. Professional trading is a continuous loop of execution, data collection, analysis, and refinement. The Weekly Review: Every weekend, review your open and closed positions. Did you make any execution errors?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Keep a Comprehensive Journal: Every trade must have a screenshot of the entry, a screenshot of the exit, and columns tracking the math (R-multiple, fees, slippage).",
+  "exit_rule": "Keep a Comprehensive Journal: Every trade must have a screenshot of the entry, a screenshot of the exit, and columns tracking the math (R-multiple, fees, slippage).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9624,
+    9696
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The Weekly Review: Every weekend, review your open and closed positions.",
+  "context_fill_quotes": {
+    "timeframe": "The Weekly Review: Every weekend, review your open and closed positions."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The Weekly Review: Every weekend, review your open and closed positions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit, and columns tracking the math (R-multiple, fees, slippage)."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

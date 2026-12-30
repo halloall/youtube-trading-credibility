@@ -1,0 +1,80 @@
+{
+  "claim_id": "d28465f288db7665",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "vfJClsS1wPw",
+  "source_url": "https://www.youtube.com/watch?v=vfJClsS1wPw",
+  "published_at": "2026-11-18T20:05:56Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So obviously we're going to look for more more sales on this market. Then on BTC let's see what we having right here. So, from a daily view, we're having this daily time frame sell key level at the top, which to this candle is what is is minute. Right? Then, from a weekly, nothing much going on for possible buy.",
+  "context": "So obviously we're going to look for more more sales on this market. Then on BTC let's see what we having right here. Right? Then, from a weekly, nothing much going on for possible buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Then, from a weekly, nothing much going on for possible buy.",
+  "exit_rule": "So, from a daily view, we're having this daily time frame sell key level at the top, which to this candle is what is is minute.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15114,
+    15174
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then, from a weekly, nothing much going on for possible buy.",
+  "context_fill_quotes": {
+    "entry_condition": "Then, from a weekly, nothing much going on for possible buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then, from a weekly, nothing much going on for possible buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, from a daily view, we're having this daily time frame sell key level at the top, which to this candle is what is is minute."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

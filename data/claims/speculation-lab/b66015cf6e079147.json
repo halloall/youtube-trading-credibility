@@ -1,0 +1,73 @@
+{
+  "claim_id": "b66015cf6e079147",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "3fa976d3d008774e",
+  "source_url": "https://haowenji.com/articles/x-2118931640013688832",
+  "published_at": "2026-11-07T05:08:16Z",
+  "title": "我爬到了百万网红交易员 Umar Ashraf 最拿手的策略！交易总盈利超过1500万美元的顶级交易员！！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "前几天价格一碰到这里就掉头 剧本是低开以后 看开盘能不能涨回这块供给区 就在那里找做空的机会 九点半开盘 SPY 从前一天收的四百二十九点五四 开在四百二十七点五八",
+  "context": "剧本是低开以后 看开盘能不能涨回这块供给区 九点半开盘 SPY 从前一天收的四百二十九点五四",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "就在那里找做空的机会",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3059,
+    3077
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "SPY 从前一天收的四百二十九点五四",
+  "context_fill_quotes": {
+    "asset": "SPY 从前一天收的四百二十九点五四"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "SPY 从前一天收的四百二十九点五四"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

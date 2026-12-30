@@ -1,0 +1,84 @@
+{
+  "claim_id": "46e0f5ff470f6dbe",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a12437ea76ab9350",
+  "source_url": "https://chartmini.com/blog/triple-ema-tradingview-tutorial",
+  "published_at": "2026-06-13T00:00:00Z",
+  "title": "Triple EMA Explained: TradingView Built-in Indicator Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Consider only taking longs if a longer-period EMA on a higher timeframe is rising. Trigger on the crossover. Enter when the fast TEMA crosses the slow TEMA in the direction of the higher-timeframe trend. Check volume. Crossovers accompanied by above-average volume are often used as higher-quality confirmations, though you should backtest this on your own market before relying on it.",
+  "context": "Consider only taking longs if a longer-period EMA on a higher timeframe is rising. Trigger on the crossover. Check volume. Crossovers accompanied by above-average volume are often used as higher-quality confirmations, though you should backtest this on your own market before relying on it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Trigger on the crossover.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5597,
+    5622
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trigger on the crossover.",
+  "context_fill_quotes": {
+    "entry_condition": "Trigger on the crossover."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Trigger on the crossover."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Crossovers accompanied by above-average volume are often used as higher-quality confirmations, though you should backtest this on your own market before relying on it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

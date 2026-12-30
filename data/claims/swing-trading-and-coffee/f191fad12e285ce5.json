@@ -1,0 +1,116 @@
+{
+  "claim_id": "f191fad12e285ce5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "340518c443f26688",
+  "source_url": "https://swingtradingandcoffee.com/blog/best-moving-averages-for-swing-trading",
+  "published_at": "2026-12-25T18:57:00Z",
+  "title": "The Best Moving Averages for Swing Trading: We Tested 72,000 Pullbacks",
+  "language": "en",
+  "quoted_text": "That’s 635 companies. Another 110 had no usable prices, and those are often the ones that failed or were bought. An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before. For pullbacks to the 200-day, the 200-day itself had to be rising, with the 50 above it.",
+  "context": "That’s 635 companies. Another 110 had no usable prices, and those are often the ones that failed or were bought. For pullbacks to the 200-day, the 200-day itself had to be rising, with the 50 above it. A pullback counts when the day’s low reaches the line after at least ten days above it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Another 110 had no usable prices, and those are often the ones that failed or were bought.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8031,
+    8121
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Another 110 had no usable prices, and those are often the ones that failed or were bought.",
+  "context_fill_quotes": {
+    "entry_condition": "Another 110 had no usable prices, and those are often the ones that failed or were bought."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Another 110 had no usable prices, and those are often the ones that failed or were bought."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 21.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "EMA",
+        "operator": "above",
+        "period": 50.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "SMA",
+        "operator": "above",
+        "period": 200.0,
+        "value": null,
+        "text": "An uptrend means the price is above its 200-day SMA, the 21 EMA is above the 50 EMA, and the 50 EMA is higher than it was ten days before."
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "For pullbacks to the 200-day, the 200-day itself had to be rising, with the 50 above it."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A pullback counts when the day’s low reaches the line after at least ten days above it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

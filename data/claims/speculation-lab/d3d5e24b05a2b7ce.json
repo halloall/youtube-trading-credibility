@@ -1,0 +1,81 @@
+{
+  "claim_id": "d3d5e24b05a2b7ce",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "a7736dbcf3582734",
+  "source_url": "https://haowenji.com/articles/x-2114233984863686656",
+  "published_at": "2026-10-25T06:05:58Z",
+  "title": "这个MACD三背离策略太强了，西班牙交易员 David 用它连拿五届交易冠军，90天收益率 2200% 破了交易赛纪录！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点拉到新的那个高点 新高那头是零 往下是二十三点六、三十八点二、五十、六十一点八",
+  "context": "三样都背离 所以他一共下了三手 做空就从背离那两个高点中间的最低点拉到新的那个高点 新高那头是零",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "第三步是用斐波那契定进场和止损",
+  "exit_rule": null,
+  "stop_rule": "第三步是用斐波那契定进场和止损",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "rsi",
+    "divergence",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "第三步是用斐波那契定进场和止损"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "第三步是用斐波那契定进场和止损"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

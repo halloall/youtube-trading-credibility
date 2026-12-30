@@ -1,0 +1,73 @@
+{
+  "claim_id": "b90ce84c3d167c3d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c2ee49a62e938e81",
+  "source_url": "https://chartmini.com/blog/how-to-sell-call-option",
+  "published_at": "2026-03-06T00:00:00Z",
+  "title": "How to Sell a Call Option: The Complete Guide to Covered Calls and Beyond | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For a $50 stock, that's $5,000. For a $400 stock like MSFT, that's $40,000. If that's too much, consider the Poor Man's Covered Call (a diagonal spread using a deep-in-the-money LEAPS option instead of shares). Q: What happens if I sell a call and the stock crashes? A: The call option expires worthless (you keep the premium), but you still own the shares, which have lost value.",
+  "context": "For a $50 stock, that's $5,000. For a $400 stock like MSFT, that's $40,000. Q: What happens if I sell a call and the stock crashes? A: The call option expires worthless (you keep the premium), but you still own the shares, which have lost value.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8283,
+    8326
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a $400 stock like MSFT, that's $40,000.",
+  "context_fill_quotes": {
+    "asset": "For a $400 stock like MSFT, that's $40,000."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "For a $400 stock like MSFT, that's $40,000."
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

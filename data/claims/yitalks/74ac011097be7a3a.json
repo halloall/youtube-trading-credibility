@@ -1,0 +1,82 @@
+{
+  "claim_id": "74ac011097be7a3a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "31c35b67b942d5a1",
+  "source_url": "https://chartmini.com/blog/trend-lines-and-channels-drawing-the-markets-roadmap-2026",
+  "published_at": "2026-11-06T00:00:00Z",
+  "title": "Trend Channels: How to Draw, Validate, and Trade Price Channels | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Step forward to observe whether the market respects Touch 3. If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target. If price pierces the line, evaluate whether the bar qualifies as a false breakout or a genuine structural breach. Record 30 consecutive channel trade attempts in a practice journal before deploying real capital.",
+  "context": "Step forward to observe whether the market respects Touch 3. If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target. Record 30 consecutive channel trade attempts in a practice journal before deploying real capital. A trend channel consists of two parallel trend lines that frame price action during an ongoing move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target.",
+  "risk_rule": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4639,
+    4725
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target.",
+  "context_fill_quotes": {
+    "target": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "If it rejects cleanly, log a simulated long trade with a fixed 1:2 risk-reward target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

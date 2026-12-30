@@ -1,0 +1,82 @@
+{
+  "claim_id": "fc000c01a7d354d3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "20df6ab1e1e41c9e",
+  "source_url": "https://chartmini.com/blog/wyckoff-method-explained-accumulation-and-distribution-phases-2026",
+  "published_at": "2026-08-19T00:00:00Z",
+  "title": "Wyckoff Accumulation & Distribution: Phases A-E | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Redistribution appears inside a broader downtrend. This matters because the early events may look different. You should not require a dramatic selling climax in every re-accumulation or a textbook buying climax in every redistribution. Use the larger trend to define the hypothesis before trying to force event labels onto the range.",
+  "context": "Redistribution appears inside a broader downtrend. This matters because the early events may look different. Use the larger trend to define the hypothesis before trying to force event labels onto the range. Four mistakes that make Wyckoff schematics look better in hindsight than in real time",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "This matters because the early events may look different.",
+  "exit_rule": "You should not require a dramatic selling climax in every re-accumulation or a textbook buying climax in every redistribution.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    12469,
+    12526
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This matters because the early events may look different.",
+  "context_fill_quotes": {
+    "entry_condition": "This matters because the early events may look different."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This matters because the early events may look different."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Use the larger trend to define the hypothesis before trying to force event labels onto the range."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "14193143330ed2c9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1352fe8d67eee894",
+  "source_url": "https://chartmini.com/blog/what-is-a-pip-forex-pip-explained",
+  "published_at": "2026-12-24T00:00:00Z",
+  "title": "What Is a Pip in Forex? Pip Value Calculator and Examples | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "EUR/GBP moves from 0.8500 to 0.8525. Convert £25 at $1.28 per pound to get $32. Open the forex trading simulator, select EUR/USD and record two prices in replay. Divide their absolute difference by 0.0001 and enter the result as pips. Halve the units and check that the dollar amount halves. Is a pip the same in all forex pairs?",
+  "context": "Convert £25 at $1.28 per pound to get $32. Open the forex trading simulator, select EUR/USD and record two prices in replay. Halve the units and check that the dollar amount halves. Is a pip the same in all forex pairs?",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Divide their absolute difference by 0.0001 and enter the result as pips.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7367,
+    7448
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Open the forex trading simulator, select EUR/USD and record two prices in replay.",
+  "context_fill_quotes": {
+    "asset": "Open the forex trading simulator, select EUR/USD and record two prices in replay."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Open the forex trading simulator, select EUR/USD and record two prices in replay."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

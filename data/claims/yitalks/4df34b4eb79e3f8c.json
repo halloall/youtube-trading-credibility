@@ -1,0 +1,86 @@
+{
+  "claim_id": "4df34b4eb79e3f8c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6518993dbd32d9f8",
+  "source_url": "https://chartmini.com/blog/gold-trading-practice-xauusd-replay",
+  "published_at": "2026-10-14T00:00:00Z",
+  "title": "XAUUSD Replay Practice: Gold Historical Chart Training | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Now consider a separate fictional quote example, not an order filled in the candle sequence above. Suppose the displayed Bid is 2,500 and the Ask is 2,502. A hypothetical long buys at the Ask, 2,502. If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices.",
+  "context": "Now consider a separate fictional quote example, not an order filled in the candle sequence above. Suppose the displayed Bid is 2,500 and the Ask is 2,502. If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices. For an assumed two-ounce exposure, that is $14 before commission, financing and any additional slippage.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A hypothetical long buys at the Ask, 2,502.",
+  "exit_rule": "If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2955,
+    3083
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices.",
+  "context_fill_quotes": {
+    "exit": "If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If the exit can sell at Bid 2,495, the price loss is $7 per ounce, not the $5 suggested by subtracting the two Bid-chart prices."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

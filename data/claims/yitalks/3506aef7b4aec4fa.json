@@ -1,0 +1,82 @@
+{
+  "claim_id": "3506aef7b4aec4fa",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "817eb66b310f5fb1",
+  "source_url": "https://chartmini.com/blog/etf-trading-for-beginners",
+  "published_at": "2026-04-13T00:00:00Z",
+  "title": "ETF trading for beginners: why index funds aren't the only way to use ETFs | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock. When you buy one share of SPY, you're buying proportional exposure to all 500 stocks in the S&P 500 index, weighted by market cap. Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours.",
+  "context": "This guide covers that side of ETFs: how they work, which ones are most useful for active trading, and where the real risks are. An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock. Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours. You buy and sell them at live market prices, with bid-ask spreads and real-time execution.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1065,
+    1161
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock.",
+  "context_fill_quotes": {
+    "entry_condition": "An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "An ETF (Exchange Traded Fund) is a basket of securities that trades on an exchange like a stock."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Unlike mutual funds, which price once per day at close, ETFs trade continuously during market hours."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

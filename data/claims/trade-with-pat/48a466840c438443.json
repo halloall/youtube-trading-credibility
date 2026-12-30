@@ -1,0 +1,90 @@
+{
+  "claim_id": "48a466840c438443",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "QtMVQXOmIJc",
+  "source_url": "https://www.youtube.com/watch?v=QtMVQXOmIJc",
+  "published_at": "2026-12-22T16:30:49Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)",
+  "language": "en",
+  "quoted_text": "Uh what strategy does the robot use? It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries. So on this on this one, the robot would have got us in on a buy on this retest right here. And the robot would have won that trade. Okay?",
+  "context": "Uh what strategy does the robot use? It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries. And the robot would have won that trade. Okay?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    51814,
+    51932
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries.",
+  "context_fill_quotes": {
+    "entry_condition": "It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It uses all my strategies, orb, support and resistance, supply and demand, but the main concept is orb for my entries."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

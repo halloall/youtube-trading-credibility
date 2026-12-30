@@ -1,0 +1,80 @@
+{
+  "claim_id": "1a2f1dc75df344c1",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7a37a572d7a8b472",
+  "source_url": "https://chartmini.com/blog/optionstrat-strategy-builder-visual-options-analysis-tool-2026",
+  "published_at": "2026-01-24T00:00:00Z",
+  "title": "OptionStrat Strategy Builder: Visual Options Analysis Tool | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For stocks paying dividends, OptionStrat incorporates dividend yields into pricing models. This is important for strategies like covered calls (where early exercise risk exists before ex-dividend) or for arbitrage strategies around dividend payments. OptionStrat lets you display multiple strategies simultaneously for comparison.",
+  "context": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance. For stocks paying dividends, OptionStrat incorporates dividend yields into pricing models. OptionStrat lets you display multiple strategies simultaneously for comparison. Should you do a vertical spread or an iron condor?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "This is important for strategies like covered calls (where early exercise risk exists before ex-dividend) or for arbitrage strategies around dividend payments.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8604,
+    8876
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance.",
+  "context_fill_quotes": {
+    "entry_condition": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You can model scenarios like \"short straddle before earnings, close right after announcement\" or \"long calendar spread positioning for post-earnings stability.\" Seeing the P&L curves at different time points helps evaluate whether these strategies fit your risk tolerance."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

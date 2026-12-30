@@ -1,0 +1,88 @@
+{
+  "claim_id": "33e5d656eafee2f7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b76aa9002cc9d90",
+  "source_url": "https://chartmini.com/blog/futures-trading-strategies-for-beginners",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "4 Futures Trading Strategies for Beginners (MES Math & Rules) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Includes CME Micro E-mini (MES, MNQ, MGC) tick math and cost tables. A beginner futures trading strategy requires five written rules before you place a single order: a market regime filter, an exact entry trigger, a price invalidation level, a profit-taking or time exit rule, and a skip condition when risk is too wide.",
+  "context": "Compare 4 beginner futures trading strategies with entry, stop, exit, and skip rules. Includes CME Micro E-mini (MES, MNQ, MGC) tick math and cost tables. Four foundational setups worth researching are opening-range breakouts, trend pullbacks, VWAP mean reversion, and double-bottom or double-top reversals. None of these setups guarantees an edge merely because it has a familiar name.",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A beginner futures trading strategy requires five written rules before you place a single order: a market regime filter, an exact entry trigger, a price invalidation level, a profit-taking or time exit rule, and a skip condition when risk is too wide.",
+  "exit_rule": "Compare 4 beginner futures trading strategies with entry, stop, exit, and skip rules.",
+  "stop_rule": "A beginner futures trading strategy requires five written rules before you place a single order: a market regime filter, an exact entry trigger, a price invalidation level, a profit-taking or time exit rule, and a skip condition when risk is too wide.",
+  "target_rule": null,
+  "risk_rule": "A beginner futures trading strategy requires five written rules before you place a single order: a market regime filter, an exact entry trigger, a price invalidation level, a profit-taking or time exit rule, and a skip condition when risk is too wide.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    85
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Compare 4 beginner futures trading strategies with entry, stop, exit, and skip rules.",
+  "context_fill_quotes": {
+    "exit": "Compare 4 beginner futures trading strategies with entry, stop, exit, and skip rules."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Compare 4 beginner futures trading strategies with entry, stop, exit, and skip rules."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A beginner futures trading strategy requires five written rules before you place a single order: a market regime filter, an exact entry trigger, a price invalidation level, a profit-taking or time exit rule, and a skip condition when risk is too wide."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit, and skip rules."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

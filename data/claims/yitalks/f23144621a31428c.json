@@ -1,0 +1,89 @@
+{
+  "claim_id": "f23144621a31428c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "856e2335f54d8e1f",
+  "source_url": "https://chartmini.com/blog/what-are-etfs-a-guide-to-spy-qqq-and-popular-index-funds-2026",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "What Are ETFs? SPY, QQQ, VOO & VTI Explained for Beginners | ChartMini Blog",
+  "language": "en",
+  "quoted_text": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year. : The most popular ETFs trade millions of shares daily, ensuring you can enter and exit positions instantly with minimal transaction slippage.",
+  "context": "stock market or specific sectors with a single trade. : Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year. : Because broad ETFs reduce company-specific noise, beginners may find it easier to observe support and resistance, moving averages, and trend structure on ETF charts. Below is a beginner-focused comparison using publicly available fund information checked in May 2026.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year.",
+  "exit_rule": ": The most popular ETFs trade millions of shares daily, ensuring you can enter and exit positions instantly with minimal transaction slippage.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year. : The most popular ETFs trade millions of shares daily, ensuring you can enter and exit positions instantly with minimal transaction slippage.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.03%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2415,
+    2514
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year.",
+  "context_fill_quotes": {
+    "entry_condition": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": ": Many popular index ETFs charge nominal management fees (expense ratios) as low as 0.03% per year."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Below is a beginner-focused comparison using publicly available fund information checked in May 2026."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

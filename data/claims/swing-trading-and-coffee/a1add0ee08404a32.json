@@ -1,0 +1,82 @@
+{
+  "claim_id": "a1add0ee08404a32",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "5a2ffcb3ea1fe9aa",
+  "source_url": "https://swingtradingandcoffee.com/blog/oracle-earnings-q2-fiscal-2027",
+  "published_at": "2026-12-14T00:00:00Z",
+  "title": "Oracle Earnings: Cloud Infrastructure Up 146%. Why Is the Stock Down 60%?",
+  "language": "en",
+  "quoted_text": "Wall Street’s price targets vs. the stock Highest price target$400 Average price target$224 Lowest price target$100 ORCL’s Dec 14 close$98.60 This quarter answered one question: is the demand real?",
+  "context": "the stock Highest price target$400 Lowest price target$100 ORCL’s Dec 14 close$98.60",
+  "asset_class": "equity",
+  "assets": [
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Average price target$224",
+  "stop_rule": null,
+  "target_rule": "Average price target$224",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7616,
+    7641
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "ORCL’s Dec 14 close$98.60",
+  "context_fill_quotes": {
+    "asset": "ORCL’s Dec 14 close$98.60"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "ORCL’s Dec 14 close$98.60"
+    }
+  },
+  "rules_normalised": {
+    "asset": "ORCL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Average price target$224"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

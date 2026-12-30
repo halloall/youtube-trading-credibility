@@ -1,0 +1,80 @@
+{
+  "claim_id": "9aca056c2a4a3b26",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "01bcda8e832943bb",
+  "source_url": "https://swingtradingandcoffee.com/blog/santa-claus-rally-2026",
+  "published_at": "2026-12-15T00:00:00Z",
+  "title": "Santa Rally Likely. The Bottom Isn’t In.",
+  "language": "en",
+  "quoted_text": "It’s a small sample, so use it as a lens, not a forecast. How often January to March brings a pullback A pullback of 5% or more61% of years A pullback of 10% or more17% of years And even in normal years, the first quarter is bumpy. Since 1951, the S&P 500 has had a 5% pullback at some point between January and March in about 6 out of every 10 years. An early-2027 pullback isn’t a bold call.",
+  "context": "How often January to March brings a pullback A pullback of 5% or more61% of years And even in normal years, the first quarter is bumpy. Since 1951, the S&P 500 has had a 5% pullback at some point between January and March in about 6 out of every 10 years.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "A pullback of 5% or more61% of years",
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "61%",
+      "10%",
+      "17%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9031,
+    9150
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since 1951, the S&P 500 has had a 5% pullback at some point between January and March in about 6 out of every 10 years.",
+  "context_fill_quotes": {
+    "asset": "Since 1951, the S&P 500 has had a 5% pullback at some point between January and March in about 6 out of every 10 years."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Since 1951, the S&P 500 has had a 5% pullback at some point between January and March in about 6 out of every 10 years."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

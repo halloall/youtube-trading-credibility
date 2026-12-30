@@ -1,0 +1,86 @@
+{
+  "claim_id": "302366e4e54a6f16",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Then here we wait for either a break of structure or we wait for the MSS around there for it to sell and then get to this buy level. Right. So so I'm watching for on BTC.",
+  "context": "This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Right. So so I'm watching for on BTC.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "4h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So we're waiting for we're definitely going to wait for MSS around there.",
+  "exit_rule": "Then here we wait for either a break of structure or we wait for the MSS around there for it to sell and then get to this buy level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    52676,
+    52796
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we're waiting for we're definitely going to wait for MSS around there.",
+  "context_fill_quotes": {
+    "entry_condition": "So we're waiting for we're definitely going to wait for MSS around there.",
+    "timeframe": "This is a possible sell key level from 4 hour."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So we're waiting for we're definitely going to wait for MSS around there."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This is a possible sell key level from 4 hour."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "4h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This is a possible sell key level from 4 hour."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

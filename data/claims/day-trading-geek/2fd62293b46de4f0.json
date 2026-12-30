@@ -1,0 +1,73 @@
+{
+  "claim_id": "2fd62293b46de4f0",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So maybe as gold price is coming back to that key level we marked out at the top silver will likely also do that do the same and push up to this other key level from the four hour and also it's also on the two hour time frame. Right? Maybe push up to this key level before it starts selling. Since we are still expecting more buys on gold before it gives the MSS and sell.",
+  "context": "So maybe as gold price is coming back to that key level we marked out at the top silver will likely also do that do the same and push up to this other key level from the four hour and also it's also on the two hour time frame. Right? Since we are still expecting more buys on gold before it gives the MSS and sell. So silver is going to do the same thing very likely.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Maybe push up to this key level before it starts selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    42913,
+    42993
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Since we are still expecting more buys on gold before it gives the MSS and sell.",
+  "context_fill_quotes": {
+    "asset": "Since we are still expecting more buys on gold before it gives the MSS and sell."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Since we are still expecting more buys on gold before it gives the MSS and sell."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

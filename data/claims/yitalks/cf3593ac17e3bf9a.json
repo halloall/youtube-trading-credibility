@@ -1,0 +1,83 @@
+{
+  "claim_id": "cf3593ac17e3bf9a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "32862fa174c0c594",
+  "source_url": "https://chartmini.com/blog/chart-patterns-cheat-sheet",
+  "published_at": "2026-06-22T00:00:00Z",
+  "title": "Chart Patterns Cheat Sheet: Visual Guide to 10 Common Formations | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Low-volume breakouts often reverse, which is one of the most common sources of false breakouts. A head and shoulders on a daily chart represents more accumulated buying and selling pressure than the same shape on a five-minute chart.",
+  "context": "Volume does not need to be dramatically higher every time, but a noticeable expansion compared to the consolidation period suggests conviction behind the move. Low-volume breakouts often reverse, which is one of the most common sources of false breakouts. Patterns on higher time frames tend to be more structurally significant because they reflect decisions made by a wider range of market participants over a longer period. Candlestick patterns show what happened within one or a few periods.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Low-volume breakouts often reverse, which is one of the most common sources of false breakouts.",
+  "exit_rule": "A head and shoulders on a daily chart represents more accumulated buying and selling pressure than the same shape on a five-minute chart.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9250,
+    9345
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Low-volume breakouts often reverse, which is one of the most common sources of false breakouts.",
+  "context_fill_quotes": {
+    "entry_condition": "Low-volume breakouts often reverse, which is one of the most common sources of false breakouts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Low-volume breakouts often reverse, which is one of the most common sources of false breakouts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "range",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Patterns on higher time frames tend to be more structurally significant because they reflect decisions made by a wider range of market participants over a longer period."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

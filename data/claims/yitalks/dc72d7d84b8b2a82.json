@@ -1,0 +1,67 @@
+{
+  "claim_id": "dc72d7d84b8b2a82",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "7b2548ad1308b35e",
+  "source_url": "https://chartmini.com/blog/major-currency-pairs-explained-eurusd-usdjpy-gbpusd-2026",
+  "published_at": "2026-07-31T00:00:00Z",
+  "title": "EUR/USD vs USD/JPY vs GBP/USD: Major Forex Pairs Explained | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This table identifies evidence categories. It does not supply a trade direction. The target's historical Bing query included the word forecast. A useful forecast section should not pretend that a dated directional opinion remains current indefinitely. Use the following verification process instead.",
+  "context": "This table identifies evidence categories. It does not supply a trade direction. A useful forecast section should not pretend that a dated directional opinion remains current indefinitely. Use the following verification process instead.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The target's historical Bing query included the word forecast.",
+  "stop_rule": null,
+  "target_rule": "The target's historical Bing query included the word forecast.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

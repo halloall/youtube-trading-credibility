@@ -1,0 +1,80 @@
+{
+  "claim_id": "2355200a42621541",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And market kept on dropping. While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level. And the level I marked out was this daily time frame possible buy zone, which was the bottom. Let me show you guys. All right, someone is saying what's an edge if you can describe it.",
+  "context": "And market kept on dropping. While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level. Let me show you guys. All right, someone is saying what's an edge if you can describe it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    31025,
+    31142
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level.",
+  "context_fill_quotes": {
+    "entry_condition": "While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "While it was selling, you know, my job is to know the next possible key level, of which I did mark out the key level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,96 @@
+{
+  "claim_id": "4703ffbc5286ee16",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cc48580da81d2fb5",
+  "source_url": "https://chartmini.com/blog/order-book-depth-of-market-guide",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Depth of Market (DOM) & Order Book Guide: Absorption & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Liquidity vacuum (thin book sweep): Only 35 contracts sit on the offer at 5,850.25, 5,850.50, and 5,850.75. A single 150-contract aggressive buy sweep clears all three price levels in milliseconds, creating a multi-tick slippage jump.",
+  "context": "Once aggressive selling dries up, price bounces back to 5,850.50 as trapped short sellers cover. Liquidity vacuum (thin book sweep): Only 35 contracts sit on the offer at 5,850.25, 5,850.50, and 5,850.75. On CME Globex, E-mini S&P 500 (ES, $12.50 per 0.25-point tick) and Micro E-mini S&P 500 (MES, $1.25 per 0.25-point tick) match orders using a First-In, First-Out (FIFO) queue. The table below traces a 4-tick DOM ladder around a 5,850.00 support test to show how queue priority, absorption, and sweep slippage affect a 2-contract ES trade ($25.00 per tick) or 20-contract MES equivalent.",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once aggressive selling dries up, price bounces back to 5,850.50 as trapped short sellers cover.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1944,
+    2664
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once aggressive selling dries up, price bounces back to 5,850.50 as trapped short sellers cover.",
+  "context_fill_quotes": {
+    "entry_condition": "Once aggressive selling dries up, price bounces back to 5,850.50 as trapped short sellers cover.",
+    "asset": "The table below traces a 4-tick DOM ladder around a 5,850.00 support test to show how queue priority, absorption, and sweep slippage affect a 2-contract ES trade ($25.00 per tick) or 20-contract MES equivalent."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once aggressive selling dries up, price bounces back to 5,850.50 as trapped short sellers cover."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The table below traces a 4-tick DOM ladder around a 5,850.00 support test to show how queue priority, absorption, and sweep slippage affect a 2-contract ES trade ($25.00 per tick) or 20-contract MES equivalent."
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The table below traces a 4-tick DOM ladder around a 5,850.00 support test to show how queue priority, absorption, and sweep slippage affect a 2-contract ES trade ($25.00 per tick) or 20-contract MES equivalent."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 850.0,
+        "value": null,
+        "text": "The table below traces a 4-tick DOM ladder around a 5,850.00 support test to show how queue priority, absorption, and sweep slippage affect a 2-contract ES trade ($25.00 per tick) or 20-contract MES equivalent."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

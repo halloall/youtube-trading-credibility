@@ -1,0 +1,71 @@
+{
+  "claim_id": "19e9e08b7234b895",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This was the drawn liquidity and then price did not come back. Just came close and then dropped. So it was a missed entry. I deleted this sell right as it was going down I had a new opportunity which was from here. This 5 minutes time frame order block this last opposite candle then this high was my drawn liquidity.",
+  "context": "This was the drawn liquidity and then price did not come back. Just came close and then dropped. I deleted this sell right as it was going down I had a new opportunity which was from here. This 5 minutes time frame order block this last opposite candle then this high was my drawn liquidity.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So it was a missed entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    33637,
+    33739
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This 5 minutes time frame order block this last opposite candle then this high was my drawn liquidity.",
+  "context_fill_quotes": {
+    "timeframe": "This 5 minutes time frame order block this last opposite candle then this high was my drawn liquidity."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This 5 minutes time frame order block this last opposite candle then this high was my drawn liquidity."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

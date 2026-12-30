@@ -1,0 +1,82 @@
+{
+  "claim_id": "4ba33010369311cf",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Now on on BTC from our daily view right, from our daily view, what I can expect is for BTC to at least clear this low. You can see this major low right here from the daily time frame, this daily low. So BTC to at least clear this low and maybe if it's going to buy after clearing the low to get to somewhere here before buying. Right, but at least it should clear that low from a daily view.",
+  "context": "Now on on BTC from our daily view right, from our daily view, what I can expect is for BTC to at least clear this low. You can see this major low right here from the daily time frame, this daily low. Right, but at least it should clear that low from a daily view. But if you pay attention now, why did I mark out that low from a daily time frame?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So BTC to at least clear this low and maybe if it's going to buy after clearing the low to get to somewhere here before buying.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14752,
+    14832
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can see this major low right here from the daily time frame, this daily low.",
+  "context_fill_quotes": {
+    "timeframe": "You can see this major low right here from the daily time frame, this daily low."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You can see this major low right here from the daily time frame, this daily low."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So BTC to at least clear this low and maybe if it's going to buy after clearing the low to get to somewhere here before buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

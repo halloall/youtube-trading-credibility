@@ -1,0 +1,88 @@
+{
+  "claim_id": "794169c78d3c91c7",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "TApcmhHgk5w",
+  "source_url": "https://www.youtube.com/watch?v=TApcmhHgk5w",
+  "published_at": "2026-11-23T11:52:34Z",
+  "title": "Is This a Generational Buying Opportunity According to My Data?",
+  "language": "en",
+  "quoted_text": "It pretty much went sideways so it did really pull back a lot in 2022 and that was a really interesting signal. So, healthcare is still too expensive really at the moment. So, if it goes back up then it's definitely not a generational buying opportunity. If it crashes down but it's going to have to go quite a bit more to about this level.",
+  "context": "It pretty much went sideways so it did really pull back a lot in 2022 and that was a really interesting signal. So, healthcare is still too expensive really at the moment. If it crashes down but it's going to have to go quite a bit more to about this level. If it tests this support here, that's probably good support, then that probably will be a bottom if we have a major crash.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "So, healthcare is still too expensive really at the moment.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9215,
+    9274
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, healthcare is still too expensive really at the moment.",
+  "context_fill_quotes": {
+    "entry_condition": "So, healthcare is still too expensive really at the moment."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, healthcare is still too expensive really at the moment."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It pretty much went sideways so it did really pull back a lot in 2022 and that was a really interesting signal."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If it tests this support here, that's probably good support, then that probably will be a bottom if we have a major crash."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

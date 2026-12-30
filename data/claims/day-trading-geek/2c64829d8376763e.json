@@ -1,0 +1,88 @@
+{
+  "claim_id": "2c64829d8376763e",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So this what can possibly happen on gold from the 4-hour view. A buy retracement that's more buys, that's temporary buys. It can sell from any of these key level which I'm going to still check out on a more lower time frame.",
+  "context": "And then by zooming the other ones we're having is is this we are still going to make use of this daily time frame and then the weekly time frame key level at the top around here. So this what can possibly happen on gold from the 4-hour view. It can sell from any of these key level which I'm going to still check out on a more lower time frame. So price can sell from any of these key level, right?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So this what can possibly happen on gold from the 4-hour view.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    31114,
+    31176
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So this what can possibly happen on gold from the 4-hour view.",
+  "context_fill_quotes": {
+    "entry_condition": "So this what can possibly happen on gold from the 4-hour view.",
+    "asset": "So this what can possibly happen on gold from the 4-hour view."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So this what can possibly happen on gold from the 4-hour view."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "So this what can possibly happen on gold from the 4-hour view."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And then by zooming the other ones we're having is is this we are still going to make use of this daily time frame and then the weekly time frame key level at the top around here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

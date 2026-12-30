@@ -1,0 +1,86 @@
+{
+  "claim_id": "e587ec939ebe63a7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d551624c59ce1db3",
+  "source_url": "https://chartmini.com/blog/technical-analysis-vs-fundamental-analysis-whats-the-difference-2026",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Technical vs Fundamental Analysis: Key Differences & Hybrid Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average. Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "context": "Map the higher-timeframe daily and weekly chart structure to locate the nearest horizontal support shelf, 20-day and 50-day moving averages, and current 14-day ATR. Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average. Log the trade in a written journal and trail your exit using closed daily bars rather than reacting to intraday financial-news commentary. Learning to read financial statements takes textbook reading, but timing entries, placing structural stops, and managing multi-bar pullbacks requires chart repetition.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "target_rule": null,
+  "risk_rule": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity.",
+  "filters": [
+    "atr",
+    "volume",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5089,
+    5237
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average.",
+  "context_fill_quotes": {
+    "timeframe": "Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Wait for price to either consolidate above support with contracting volume or break out above resistance on volume at least 1.5x the 20-day average."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "Set your protective stop loss below the structural swing low (typically 1.0x to 1.5x ATR beyond the level) and size the share count so a stop-out loses no more than 1% of account equity."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

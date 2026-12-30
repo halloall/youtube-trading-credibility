@@ -1,0 +1,72 @@
+{
+  "claim_id": "2fb652d6ccb3ec3c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2469e57c5e97e6a9",
+  "source_url": "https://chartmini.com/blog/forex-risk-management-guide",
+  "published_at": "2026-05-05T00:00:00Z",
+  "title": "Forex risk management: the only skill that keeps you alive | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Stops should be placed at a price level where the trade thesis is invalidated. If you're buying EUR/USD because price bounced off support at 1.1000, the stop belongs below that support level, perhaps 1.0985. If price reaches 1.0985, the support has failed and there's no reason to remain in the trade.",
+  "context": "Without it, a single trade that moves against you can damage the account beyond what any position size calculation intended. Stops should be placed at a price level where the trade thesis is invalidated. If price reaches 1.0985, the support has failed and there's no reason to remain in the trade. The stop placement determines the stop distance (entry price minus stop price), which feeds into the position sizing formula.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If you're buying EUR/USD because price bounced off support at 1.1000, the stop belongs below that support level, perhaps 1.0985.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": 0.0,
+        "value": null,
+        "text": "If you're buying EUR/USD because price bounced off support at 1.1000, the stop belongs below that support level, perhaps 1.0985."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

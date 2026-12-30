@@ -1,0 +1,79 @@
+{
+  "claim_id": "48e750e9a33417c9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5657491b8ab18ade",
+  "source_url": "https://chartmini.com/blog/learn-forex-trading-30-day-study-plan",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "Learn forex trading in 30 days: a structured self-study plan | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Days 3-4: trading mechanics Learn how orders work: market orders, limit orders, stop-limit orders. Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable. Learn what take profit orders do. Understand spread, pip value, and lot sizes. Be able to calculate the dollar value of a 10-pip move on a mini lot (EUR/USD: 10 pips × $1/pip = $10).",
+  "context": "Learn how orders work: market orders, limit orders, stop-limit orders. Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable. Understand spread, pip value, and lot sizes. Be able to calculate the dollar value of a 10-pip move on a mini lot (EUR/USD: 10 pips × $1/pip = $10).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Learn what take profit orders do.",
+  "stop_rule": "Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable.",
+  "target_rule": "Learn what take profit orders do.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2639,
+    2734
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable.",
+  "context_fill_quotes": {
+    "stop": "Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Understand what a stop loss is and why placing one simultaneously with entry is non-negotiable."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,66 @@
+{
+  "claim_id": "0289a38403780a84",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "OXGyUK4mh9A",
+  "source_url": "https://www.youtube.com/shorts/OXGyUK4mh9A",
+  "published_at": "2026-12-23T20:14:31Z",
+  "title": "MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理",
+  "language": "zh-Hans",
+  "quoted_text": "节前行情容易单边上涨 所以到了第一个目标位 我就把止损往下移 第二个目标位也到了 这单就结束了",
+  "context": "节前行情容易单边上涨 所以到了第一个目标位 第二个目标位也到了 这单就结束了",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "单边",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "我就把止损往下移",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,101 @@
+{
+  "claim_id": "4508674e04bb32f2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cfc059868a68e50d",
+  "source_url": "https://chartmini.com/blog/fibonacci-retracement-trading-guide",
+  "published_at": "2026-03-18T00:00:00Z",
+  "title": "Fibonacci Retracement: How to Use It for Trading (And When to Ignore It) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "You draw Fibonacci from the swing low to the swing high. The 50% Fibonacci level happens to coincide with the 50 EMA position. Price reaches this confluence zone and forms a bullish candle. Enter long. Stop below the 61.8% / 50 EMA. This setup combines three different signals at one price: Fibonacci says \"pullback should stall here.\"",
+  "context": "The 50% Fibonacci level happens to coincide with the 50 EMA position. Price reaches this confluence zone and forms a bullish candle. Stop below the 61.8% / 50 EMA. This setup combines three different signals at one price:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Price reaches this confluence zone and forms a bullish candle.",
+  "exit_rule": null,
+  "stop_rule": "Stop below the 61.8% / 50 EMA.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%",
+      "61.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5809,
+    5915
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Price reaches this confluence zone and forms a bullish candle.",
+  "context_fill_quotes": {
+    "entry_condition": "Price reaches this confluence zone and forms a bullish candle.",
+    "stop": "Stop below the 61.8% / 50 EMA."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Price reaches this confluence zone and forms a bullish candle."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop below the 61.8% / 50 EMA."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price reaches this confluence zone and forms a bullish candle."
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 61.8,
+      "unit": "percent",
+      "text": "Stop below the 61.8% / 50 EMA."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

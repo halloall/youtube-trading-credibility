@@ -1,0 +1,91 @@
+{
+  "claim_id": "9b71d7f62813992a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "60148582573cd51c",
+  "source_url": "https://chartmini.com/blog/bull-flag-cheat-sheet-everything-you-need-to-know",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Bull Flag Cheat Sheet: Everything You Need to Know | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A wick that briefly touches or exceeds the boundary but closes back inside is not a confirmed breakout. Not every consolidation after a rally is a bull flag. Several characteristics distinguish a meaningful flag from a loose or failed pullback: Depth: If the consolidation retraces too deeply into the flagpole, the orderly nature of the pattern breaks down.",
+  "context": "A wick that briefly touches or exceeds the boundary but closes back inside is not a confirmed breakout. Not every consolidation after a rally is a bull flag. Depth: If the consolidation retraces too deeply into the flagpole, the orderly nature of the pattern breaks down. A deep retracement weakens the continuation structure and may indicate that buying pressure has faded rather than merely paused.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A deep retracement weakens the continuation structure and may indicate that buying pressure has faded rather than merely paused.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3592,
+    3720
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A deep retracement weakens the continuation structure and may indicate that buying pressure has faded rather than merely paused.",
+  "context_fill_quotes": {
+    "entry_condition": "A deep retracement weakens the continuation structure and may indicate that buying pressure has faded rather than merely paused."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A deep retracement weakens the continuation structure and may indicate that buying pressure has faded rather than merely paused."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "A wick that briefly touches or exceeds the boundary but closes back inside is not a confirmed breakout."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A wick that briefly touches or exceeds the boundary but closes back inside is not a confirmed breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

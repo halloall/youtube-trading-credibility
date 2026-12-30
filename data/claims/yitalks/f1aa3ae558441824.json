@@ -1,0 +1,90 @@
+{
+  "claim_id": "f1aa3ae558441824",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25226a610578f7c1",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-squeeze-strategy-catching-explosive-moves-2026",
+  "published_at": "2026-12-08T00:00:00Z",
+  "title": "Bollinger Bands Squeeze & Breakout Strategy: Rules & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Short-term (10-period): 1.9 standard deviations (faster intraday reaction). Standard (20-period): 2.0 standard deviations (default for daily swings and 5m–15m charts). Long-term (50-period): 2.1 standard deviations (position trades and weekly bases). Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:",
+  "context": "Short-term (10-period): 1.9 standard deviations (faster intraday reaction). Standard (20-period): 2.0 standard deviations (default for daily swings and 5m–15m charts). Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap: Notice the opposite-band check: in a real expansion, both outer bands flare away from each other.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2552,
+    2676
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:",
+  "context_fill_quotes": {
+    "entry_condition": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Before entering on the first bar that touches an outer band, compare a verified breakout against a head-fake liquidity trap:"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

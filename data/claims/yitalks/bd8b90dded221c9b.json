@@ -1,0 +1,92 @@
+{
+  "claim_id": "bd8b90dded221c9b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae7433d05c6ce1eb",
+  "source_url": "https://chartmini.com/blog/position-sizing-dont-let-one-trade-ruin-your-portfolio-2026",
+  "published_at": "2026-10-23T00:00:00Z",
+  "title": "Position Sizing Explained: Risk Per Trade Formula and Simulator Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "$$\\text{Position Size (Contracts)} = \\frac{\\text{Dollar Risk}}{\\text{Stop Distance (Points)} \\times \\text{Point Value}}$$ Worked Numerical Example (CME E-mini S&P 500 / ES vs Micro E-mini / MES): Account Size: $$15,000$ Risk Per Trade: $1.5% \\implies $225$ dollar risk Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance) ES Contract ($1 \\text{ pt} = $50$):",
+  "context": "Worked Numerical Example (CME E-mini S&P 500 / ES vs Micro E-mini / MES): Account Size: $$15,000$ Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance) ES Contract ($1 \\text{ pt} = $50$):",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance)",
+  "target_rule": null,
+  "risk_rule": "Risk Per Trade: $1.5% \\implies $225$ dollar risk",
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Risk Per Trade: $1.5% \\implies $225$ dollar risk",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2803,
+    2934
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance)",
+  "context_fill_quotes": {
+    "stop": "Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance)",
+    "asset": "ES Contract ($1 \\text{ pt} = $50$):"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance)"
+    },
+    "assets": {
+      "source": "context",
+      "quote": "ES Contract ($1 \\text{ pt} = $50$):"
+    }
+  },
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Setup: Breakout pullback entry at $5,040.00$, Stop-loss at $5,035.00$ ($5.00$ points distance)"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

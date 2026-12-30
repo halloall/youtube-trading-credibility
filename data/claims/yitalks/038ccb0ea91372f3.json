@@ -1,0 +1,93 @@
+{
+  "claim_id": "038ccb0ea91372f3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0023a8edfee0ef71",
+  "source_url": "https://chartmini.com/blog/forex-trading-journal-template",
+  "published_at": "2026-05-06T00:00:00Z",
+  "title": "Forex trading journal template: what to track and why | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Direction. Long or short. Setup type. What specific pattern or condition triggered the entry. Examples: \"20 EMA pullback,\" \"support bounce,\" \"London breakout.\" Use consistent labels so you can filter and compare performance by setup later. Entry price. The exact price you entered.",
+  "context": "Long or short. Setup type. Examples: \"20 EMA pullback,\" \"support bounce,\" \"London breakout.\" Use consistent labels so you can filter and compare performance by setup later. Entry price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Long or short.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "breakout",
+    "pullback",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1960,
+    1974
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Long or short.",
+  "context_fill_quotes": {
+    "entry_condition": "Long or short."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Long or short."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "EMA",
+        "operator": "breaks_above",
+        "period": 20.0,
+        "value": null,
+        "text": "Examples: \"20 EMA pullback,\" \"support bounce,\" \"London breakout.\" Use consistent labels so you can filter and compare performance by setup later."
+      },
+      {
+        "block": "pullback",
+        "indicator": "EMA",
+        "operator": null,
+        "period": 20.0,
+        "value": null,
+        "text": "Examples: \"20 EMA pullback,\" \"support bounce,\" \"London breakout.\" Use consistent labels so you can filter and compare performance by setup later."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

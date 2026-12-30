@@ -1,0 +1,83 @@
+{
+  "claim_id": "1407455f361899d4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1e4f32c70be4cc5b",
+  "source_url": "https://chartmini.com/blog/moving-averages-explained-tradingview-built-in-indicator-tutorial",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Moving Averages Explained (2026): SMA vs EMA & TradingView | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Free TradingView Basic accounts allow only 2 indicators per chart. You can plot the 9 EMA, 20 EMA, 50 SMA, and 200 SMA inside a single indicator slot by pasting the 10-line Pine Script v5 overlay script above into the Pine Editor and clicking Add to chart.",
+  "context": "How can I plot 4 moving averages on TradingView without hitting the free indicator limit? Free TradingView Basic accounts allow only 2 indicators per chart. Moving average crossovers (such as the 50/200 Golden Cross or 9/20 EMA cross) capture sustained directional trends but generate repeated whipsaw losses during sideways ranges. Filter crossovers with higher-timeframe structure and volume before entering.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Filter crossovers with higher-timeframe structure and volume before entering.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "sma"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9210,
+    9287
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Filter crossovers with higher-timeframe structure and volume before entering.",
+  "context_fill_quotes": {
+    "entry_condition": "Filter crossovers with higher-timeframe structure and volume before entering."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Filter crossovers with higher-timeframe structure and volume before entering."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Filter crossovers with higher-timeframe structure and volume before entering."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

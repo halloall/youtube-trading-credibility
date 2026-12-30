@@ -1,0 +1,88 @@
+{
+  "claim_id": "9e900414e13a0e3b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce6dd3876dcbcb9c",
+  "source_url": "https://chartmini.com/blog/cup-and-handle-chart-pattern-trading-guide",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Cup and Handle Pattern: Breakout Rules & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Wait for a completed daily candle close above the rim line before taking action. Favorable reward-to-risk multiple. Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop. Identifying textbook chart patterns in retrospective static diagrams is easy, but identifying them candle by candle under live market conditions requires deliberate practice.",
+  "context": "Wait for a completed daily candle close above the rim line before taking action. Favorable reward-to-risk multiple. Identifying textbook chart patterns in retrospective static diagrams is easy, but identifying them candle by candle under live market conditions requires deliberate practice. Using ChartMini free market replay, you can train your eye on historical price action:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop.",
+  "stop_rule": "Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop.",
+  "target_rule": "Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop.",
+  "risk_rule": "Favorable reward-to-risk multiple.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4956,
+    5036
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Wait for a completed daily candle close above the rim line before taking action.",
+  "context_fill_quotes": {
+    "timeframe": "Wait for a completed daily candle close above the rim line before taking action."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Wait for a completed daily candle close above the rim line before taking action."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Ensure the distance to the measured move target is at least 3.0 times the distance to the protective stop."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

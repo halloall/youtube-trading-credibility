@@ -1,0 +1,80 @@
+{
+  "claim_id": "8cce29f3d5e30cd2",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So from our daily view it's still around the same. But on the daily time frame now I want to mark out this actual opposite candle as my order block right here. So this is an order block for possible buy. It's still the same zone where the weekly key level is at. So you can expect price to get here then maybe give you give us the MSS.",
+  "context": "So from our daily view it's still around the same. But on the daily time frame now I want to mark out this actual opposite candle as my order block right here. It's still the same zone where the weekly key level is at. So you can expect price to get here then maybe give you give us the MSS.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "But on the daily time frame now I want to mark out this actual opposite candle as my order block right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    49311,
+    49419
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But on the daily time frame now I want to mark out this actual opposite candle as my order block right here.",
+  "context_fill_quotes": {
+    "entry_condition": "But on the daily time frame now I want to mark out this actual opposite candle as my order block right here."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But on the daily time frame now I want to mark out this actual opposite candle as my order block right here."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "But on the daily time frame now I want to mark out this actual opposite candle as my order block right here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

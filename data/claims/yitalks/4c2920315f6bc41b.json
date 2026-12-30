@@ -1,0 +1,80 @@
+{
+  "claim_id": "4c2920315f6bc41b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8b53e424d4cf9c2b",
+  "source_url": "https://chartmini.com/blog/best-day-trading-simulators-2026-honest-comparison",
+  "published_at": "2026-11-30T00:00:00Z",
+  "title": "Best Day Trading Simulators (2026): Free & TradingSim Alt | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If budget or signup friction is your bottleneck, pair thinkorswim OnDemand (for intraday stock and options history) with ChartMini (for instant browser repetition). The table below compares nine widely used browser, desktop, and brokerage simulators across data source, free entry path, workflow, and execution boundaries.",
+  "context": "Stay with TradingSim only if you want a lightweight browser workspace dedicated specifically to intraday US stock sessions and do not want to install thinkorswim desktop. If budget or signup friction is your bottleneck, pair thinkorswim OnDemand (for intraday stock and options history) with ChartMini (for instant browser repetition). Open ChartMini's Day Trading Simulator, pick Forex (14 pairs) or Crypto (30 USDT markets), and advance one 5-minute candle at a time with future bars concealed. You can open simulated long or short trades, inspect realized P&L, and review your session summary without creating an account.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "You can open simulated long or short trades, inspect realized P&L, and review your session summary without creating an account.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3349,
+    3476
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can open simulated long or short trades, inspect realized P&L, and review your session summary without creating an account.",
+  "context_fill_quotes": {
+    "entry_condition": "You can open simulated long or short trades, inspect realized P&L, and review your session summary without creating an account."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You can open simulated long or short trades, inspect realized P&L, and review your session summary without creating an account."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "entry",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "The table below compares nine widely used browser, desktop, and brokerage simulators across data source, free entry path, workflow, and execution boundaries."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

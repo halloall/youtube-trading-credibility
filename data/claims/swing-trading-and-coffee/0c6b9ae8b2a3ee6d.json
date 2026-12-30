@@ -1,0 +1,99 @@
+{
+  "claim_id": "0c6b9ae8b2a3ee6d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "a85355570f12b565",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading",
+  "published_at": "2026-12-13T00:00:00Z",
+  "title": "Swing trading: what it is, how it works and how to start",
+  "language": "en",
+  "quoted_text": "Shares = (account × risk %) ÷ (entry − stop) Example trade · XYZ Hypothetical, before fees and slippage. The position uses a fifth of the account, but a stop-out costs only 1%. The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less. The math behind that is below. Try your own numbers in the position size calculator in the free guide.",
+  "context": "Example trade · XYZ Hypothetical, before fees and slippage. The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less. The math behind that is below.",
+  "asset_class": "equity",
+  "assets": [
+    "XYZ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The position uses a fifth of the account, but a stop-out costs only 1%.",
+  "target_rule": "The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less.",
+  "risk_rule": "The position uses a fifth of the account, but a stop-out costs only 1%.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "Example trade · XYZ The position uses a fifth of the account, but a stop-out costs only 1%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "1%",
+      "1 trade"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5260,
+    5500
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less.",
+  "context_fill_quotes": {
+    "target": "The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less.",
+    "asset": "Example trade · XYZ"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Example trade · XYZ"
+    }
+  },
+  "rules_normalised": {
+    "asset": "XYZ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "percent",
+      "text": "The position uses a fifth of the account, but a stop-out costs only 1%."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The target is twice as far away as the stop, a 2 to 1 trade, and many swing traders pass on anything less."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

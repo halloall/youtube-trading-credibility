@@ -1,0 +1,90 @@
+{
+  "claim_id": "aa05ec9dc717a36a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0eae617ac214825f",
+  "source_url": "https://chartmini.com/blog/flag-and-pennant-chart-patterns-guide",
+  "published_at": "2026-11-05T00:00:00Z",
+  "title": "Flag & Pennant Chart Patterns: Anatomy, Math & Breakout Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Retracement = ($510.00 - $498.00) / $30.00 = $12.00 / $30.00 = 40.0% (healthy pullback inside the 38.2% to 50% Fibonacci zone). Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume. Calculated Profit Target:",
+  "context": "Retracement = ($510.00 - $498.00) / $30.00 = $12.00 / $30.00 = 40.0% (healthy pullback inside the 38.2% to 50% Fibonacci zone). Retracement = ($510.00 - $498.00) / $30.00 = $12.00 / $30.00 = 40.0% (healthy pullback inside the 38.2% to 50% Fibonacci zone). Calculated Profit Target: Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback",
+    "volume",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Retracement = ($510.00 - $498.00) / $30.00 = $12.00 / $30.00 = 40.0% (healthy pullback inside the 38.2% to 50% Fibonacci zone). Breakout Point: A daily candle breaks above the upper flag boundary at $504.00, accompanied by a 180% surge in daily volume.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40.0%",
+      "38.2%",
+      "50%",
+      "180%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1833,
+    1903
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00",
+  "context_fill_quotes": {
+    "target": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00"
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target = Breakout Point ($504.00) + Flagpole Height ($30.00) = $534.00"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

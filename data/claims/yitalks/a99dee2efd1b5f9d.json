@@ -1,0 +1,94 @@
+{
+  "claim_id": "a99dee2efd1b5f9d",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "821aa7ec9653d715",
+  "source_url": "https://chartmini.com/blog/futures-demo-account-guide",
+  "published_at": "2026-11-13T00:00:00Z",
+  "title": "Futures Demo Trading Account: Free Options & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Historical chart replay differs by advancing stored candles rather than streaming current or delayed quotes. No fixed calendar streak guarantees readiness. Move to live capital only after consistently choosing dated quarterly months, pricing tick risk pre-entry, deducting fees and slippage, and honoring stops. ChartMini cannot replace a futures broker demo account.",
+  "context": "Historical chart replay differs by advancing stored candles rather than streaming current or delayed quotes. No fixed calendar streak guarantees readiness. ChartMini cannot replace a futures broker demo account. It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin.",
+  "asset_class": "equity",
+  "assets": [
+    "CME"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Move to live capital only after consistently choosing dated quarterly months, pricing tick risk pre-entry, deducting fees and slippage, and honoring stops.",
+  "exit_rule": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Move to live capital only after consistently choosing dated quarterly months, pricing tick risk pre-entry, deducting fees and slippage, and honoring stops.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15338,
+    15537
+  ],
+  "context_fill_parts": [
+    "exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin.",
+  "context_fill_quotes": {
+    "exit": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin.",
+    "asset": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin.",
+    "timeframe": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin."
+    },
+    "assets": {
+      "source": "context",
+      "quote": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin."
+    }
+  },
+  "rules_normalised": {
+    "asset": "CME",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "It replays historical daily stocks, forex, and crypto (plus 5-minute forex and crypto) without login, whereas broker demos cover CME quotes, DOM queues, contract expiry, rollover, and futures margin."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

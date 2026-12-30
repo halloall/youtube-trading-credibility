@@ -1,0 +1,71 @@
+{
+  "claim_id": "5efc79ed4624a756",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "854aaac4d960f9d9",
+  "source_url": "https://chartmini.com/blog/market-replay-how-to-practice-trading-with-historical-charts",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "ChartMini Market Replay Tutorial: Historical Chart Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "on an hourly chart, it advances to the next complete hourly bar. This avoids presenting a partially formed aggregated candle as though it were complete. Use Buy, Sell, quantity, and Next Bar to create the practice record. The controls update simulated positions and P&L against the replayed chart. They do not model all live-market mechanics.",
+  "context": "on an hourly chart, it advances to the next complete hourly bar. This avoids presenting a partially formed aggregated candle as though it were complete. The controls update simulated positions and P&L against the replayed chart. They do not model all live-market mechanics.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Use Buy, Sell, quantity, and Next Bar to create the practice record.",
+  "exit_rule": "Use Buy, Sell, quantity, and Next Bar to create the practice record.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6221,
+    6285
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "on an hourly chart, it advances to the next complete hourly bar.",
+  "context_fill_quotes": {
+    "timeframe": "on an hourly chart, it advances to the next complete hourly bar."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "on an hourly chart, it advances to the next complete hourly bar."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

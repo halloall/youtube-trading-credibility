@@ -1,0 +1,89 @@
+{
+  "claim_id": "000525db47556a5a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "db7cd3809325736f",
+  "source_url": "https://chartmini.com/blog/how-to-day-trade-on-investopedia-simulator",
+  "published_at": "2026-11-28T00:00:00Z",
+  "title": "Investopedia Simulator Day Trading: Rules, Delay & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY. High daily volume keeps you far below the 10% daily volume ceiling and avoids the $1 long / $5 short minimum price filters. Check the quote timestamp before sizing your position so you know you are reading prices from 20 minutes earlier.",
+  "context": "If you want to practice entering, sizing, and closing same-day virtual trades on Investopedia without getting tripped up by public contest defaults, set up a custom game first. Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY. Check the quote timestamp before sizing your position so you know you are reading prices from 20 minutes earlier. Review every field on the order ticket before submitting your trade to the queue.",
+  "asset_class": "equity",
+  "assets": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "High daily volume keeps you far below the 10% daily volume ceiling and avoids the $1 long / $5 short minimum price filters.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY. High daily volume keeps you far below the 10% daily volume ceiling and avoids the $1 long / $5 short minimum price filters.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3056,
+    3147
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY.",
+  "context_fill_quotes": {
+    "asset": "Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Open the Trade tab and look up high-volume stocks or ETFs such as AAPL, MSFT, NVDA, or SPY."
+    }
+  },
+  "rules_normalised": {
+    "asset": "AAPL",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "High daily volume keeps you far below the 10% daily volume ceiling and avoids the $1 long / $5 short minimum price filters."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

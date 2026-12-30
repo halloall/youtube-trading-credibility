@@ -1,0 +1,80 @@
+{
+  "claim_id": "69de9f1acc430f44",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "75842171c818ce26",
+  "source_url": "https://chartmini.com/blog/straightforward-forex-trading-strategies",
+  "published_at": "2026-02-27T00:00:00Z",
+  "title": "3 Simple Forex Trading Strategies (And How to Test Them Safely in 2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Execution: Enter the trade at the start of the next day. Place your stop loss below the wick of the engulfing candle. Target a 1:2 risk-to-reward ratio. A daily engulfing candle at a key structural level is the visual representation of a massive shift in institutional sentiment.",
+  "context": "Execution: Enter the trade at the start of the next day. Place your stop loss below the wick of the engulfing candle. A daily engulfing candle at a key structural level is the visual representation of a massive shift in institutional sentiment. It shows that buyers have completely overpowered sellers and erased an entire day's worth of selling pressure in a single session.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Target a 1:2 risk-to-reward ratio.",
+  "stop_rule": null,
+  "target_rule": "Target a 1:2 risk-to-reward ratio.",
+  "risk_rule": "Target a 1:2 risk-to-reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4307,
+    4433
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A daily engulfing candle at a key structural level is the visual representation of a massive shift in institutional sentiment.",
+  "context_fill_quotes": {
+    "timeframe": "A daily engulfing candle at a key structural level is the visual representation of a massive shift in institutional sentiment."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A daily engulfing candle at a key structural level is the visual representation of a massive shift in institutional sentiment."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Target a 1:2 risk-to-reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

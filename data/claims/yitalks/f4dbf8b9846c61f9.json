@@ -1,0 +1,74 @@
+{
+  "claim_id": "f4dbf8b9846c61f9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f33abf0d29d3a8bb",
+  "source_url": "https://chartmini.com/blog/macd-indicator-catching-trend-changes-before-they-happen-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Crossover Signals: Confirm Trend Changes | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Ignoring the Higher Timeframe: Taking a bullish crossover on a 15-minute chart while the daily chart is in a strong downtrend. (Note: If you notice the MACD moving in the opposite direction of price, you are dealing with MACD divergence, which is a separate signal entirely from a standard crossover).",
+  "context": "Overfitting Settings: Constantly tweaking the 12-26-9 settings to perfectly match past crossovers will lead to a curve-fitted system that fails in live markets. Ignoring the Higher Timeframe: Taking a bullish crossover on a 15-minute chart while the daily chart is in a strong downtrend. Because MACD crossovers require context, replay can help you compare the same observation rules across hidden historical candles. You can use ChartMini to load a historical chart, apply MACD, mark each crossover before revealing the outcome, and record whether price followed through or whipsawed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3608,
+    3734
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Ignoring the Higher Timeframe: Taking a bullish crossover on a 15-minute chart while the daily chart is in a strong downtrend.",
+  "context_fill_quotes": {
+    "timeframe": "Ignoring the Higher Timeframe: Taking a bullish crossover on a 15-minute chart while the daily chart is in a strong downtrend."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Ignoring the Higher Timeframe: Taking a bullish crossover on a 15-minute chart while the daily chart is in a strong downtrend."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

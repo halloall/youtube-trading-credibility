@@ -1,0 +1,86 @@
+{
+  "claim_id": "1e9dde0bd5918a68",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fd83eb40a62be5d5",
+  "source_url": "https://chartmini.com/blog/cryptoquant-on-chain-analysis-a-complete-guide-for-crypto-traders-2026",
+  "published_at": "2026-08-11T00:00:00Z",
+  "title": "CryptoQuant Guide: On-Chain Metrics, Signals & Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That can be relevant when price is already weakening or when the same pattern persists across multiple observations. But avoid the shortcut: Exchange inflow = confirmed selling. Coins can move to an exchange for custody changes, collateral, internal operational reasons, market making, or future trading.",
+  "context": "That can be relevant when price is already weakening or when the same pattern persists across multiple observations. But avoid the shortcut: Coins can move to an exchange for custody changes, collateral, internal operational reasons, market making, or future trading. Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure.",
+  "exit_rule": "Exchange inflow = confirmed selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3445,
+    3569
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure.",
+  "context_fill_quotes": {
+    "entry_condition": "Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Derivatives exchanges also introduce another layer because transferred collateral can support either long or short exposure."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

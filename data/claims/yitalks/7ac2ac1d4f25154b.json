@@ -1,0 +1,81 @@
+{
+  "claim_id": "7ac2ac1d4f25154b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d2dcc96e919cefe7",
+  "source_url": "https://chartmini.com/blog/minimalist-day-trading-desk-setup",
+  "published_at": "2026-03-02T00:00:00Z",
+  "title": "The Minimalist Day Trading Desk Setup: What You Actually Need (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is the one place you absolutely must not compromise. Do not day trade on a coffee shop's public Wi-Fi. A 2-second lag spike from a weak Wi-Fi signal right when you are trying to hit your stop-loss hotkey can cost you hundreds of dollars. Hardwire your laptop to your router using a $10 Ethernet cable.",
+  "context": "This is the one place you absolutely must not compromise. Do not day trade on a coffee shop's public Wi-Fi. Hardwire your laptop to your router using a $10 Ethernet cable. If you are staring at a screen for four hours straight analyzing price action, you will destroy your lower back if you are sitting on a cheap kitchen chair.",
+  "asset_class": "equity",
+  "assets": [
+    "SHOP"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "A 2-second lag spike from a weak Wi-Fi signal right when you are trying to hit your stop-loss hotkey can cost you hundreds of dollars.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2380,
+    2429
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Do not day trade on a coffee shop's public Wi-Fi.",
+  "context_fill_quotes": {
+    "asset": "Do not day trade on a coffee shop's public Wi-Fi."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Do not day trade on a coffee shop's public Wi-Fi."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SHOP",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "A 2-second lag spike from a weak Wi-Fi signal right when you are trying to hit your stop-loss hotkey can cost you hundreds of dollars."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

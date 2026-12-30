@@ -1,0 +1,74 @@
+{
+  "claim_id": "56e618ba3ed8abc2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "2d276d17e318ba52",
+  "source_url": "https://chartmini.com/blog/can-you-backtest-for-free-on-tradingview",
+  "published_at": "2026-10-22T00:00:00Z",
+  "title": "Can You Backtest for Free on TradingView? Free Limits vs Pro & Alternatives (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Open any chart on TradingView, click on the 'Pine Editor' or 'Strategy Tester' tab at the bottom, select a built-in strategy (such as RSI Strategy or Moving Average Cross) from the Indicators library, and view the automated performance metrics, trade list, and drawdown reports in the Strategy Tester panel.",
+  "context": "It provides instant, unlimited intraday bar replay (1-minute, 5-minute, 15-minute, daily) with zero paywalls, zero subscription fees, and no account or login required. Open any chart on TradingView, click on the 'Pine Editor' or 'Strategy Tester' tab at the bottom, select a built-in strategy list, and drawdown reports in the Strategy Tester panel.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8820,
+    8987
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It provides instant, unlimited intraday bar replay (1-minute, 5-minute, 15-minute, daily) with zero paywalls, zero subscription fees, and no account or login required.",
+  "context_fill_quotes": {
+    "timeframe": "It provides instant, unlimited intraday bar replay (1-minute, 5-minute, 15-minute, daily) with zero paywalls, zero subscription fees, and no account or login required."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It provides instant, unlimited intraday bar replay (1-minute, 5-minute, 15-minute, daily) with zero paywalls, zero subscription fees, and no account or login required."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

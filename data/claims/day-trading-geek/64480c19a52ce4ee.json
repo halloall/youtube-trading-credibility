@@ -1,0 +1,84 @@
+{
+  "claim_id": "64480c19a52ce4ee",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, notice the key level, the major resistance right there from gold, and that was where this price got to. And immediately it got there, you know, that's a possible reversal zone, which when this market was even buying, when this market was even buying, I I was looking for more ways to join the buy, then I had that level marked out.",
+  "context": "It was a major resistance right here from gold, right? So, notice the key level, the major resistance right there from gold, and that was where this price got to. So, I already marked out that level for possible on reversal if it gets there. So, immediately it got there, it dropped with this aggressive move, and that aggressive move gave the MSS.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "And immediately it got there, you know, that's a possible reversal zone, which when this market was even buying, when this market was even buying, I I was looking for more ways to join the buy, then I had that level marked out.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16693,
+    16800
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, notice the key level, the major resistance right there from gold, and that was where this price got to.",
+  "context_fill_quotes": {
+    "asset": "So, notice the key level, the major resistance right there from gold, and that was where this price got to."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, notice the key level, the major resistance right there from gold, and that was where this price got to."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And immediately it got there, you know, that's a possible reversal zone, which when this market was even buying, when this market was even buying, I I was looking for more ways to join the buy, then I had that level marked out."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

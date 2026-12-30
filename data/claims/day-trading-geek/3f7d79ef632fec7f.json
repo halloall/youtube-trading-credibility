@@ -1,0 +1,82 @@
+{
+  "claim_id": "3f7d79ef632fec7f",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bxPCE4Yx9fY",
+  "source_url": "https://www.youtube.com/watch?v=bxPCE4Yx9fY",
+  "published_at": "2026-11-04T21:10:44Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct. That gold trade we had, the stop loss I typed on that gold trade was not correct. That trade later hit full take profit, but I told you guys to close that trade at entry. So, my stop loss was not correct.",
+  "context": "And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct. That gold trade we had, the stop loss I typed on that gold trade was not correct. So, my stop loss was not correct. So, meaning I got stopped out, but the trade did not hit stop loss that I provided.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "exit_rule": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "stop_rule": null,
+  "target_rule": "That trade later hit full take profit, but I told you guys to close that trade at entry.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    28999,
+    29080
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "That gold trade we had, the stop loss I typed on that gold trade was not correct.",
+  "context_fill_quotes": {
+    "asset": "That gold trade we had, the stop loss I typed on that gold trade was not correct."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "That gold trade we had, the stop loss I typed on that gold trade was not correct."
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "That trade later hit full take profit, but I told you guys to close that trade at entry."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

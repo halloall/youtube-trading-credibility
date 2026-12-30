@@ -1,0 +1,88 @@
+{
+  "claim_id": "f2a48028941701a3",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "TXiSJfAYVpY",
+  "source_url": "https://www.youtube.com/watch?v=TXiSJfAYVpY",
+  "published_at": "2026-12-22T04:18:06Z",
+  "title": "【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月21日 星期一",
+  "language": "en",
+  "quoted_text": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade. The main consideration for this trade is that there’s an SMT here, an SMT here. Then, a small bullish structure formed below, the pullback held, and I placed a long order at the upper edge. The stop loss is just one candle, just the wick.",
+  "context": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade. The main consideration for this trade is that there’s an SMT here, an SMT here. The stop loss is just one candle, just the wick. Just doing a bit of speculation.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9373,
+    9507
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade.",
+  "context_fill_quotes": {
+    "entry_condition": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This trade is purely based on observation because it hasn't reached my planned long entry level, so it’s strictly a speculative trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

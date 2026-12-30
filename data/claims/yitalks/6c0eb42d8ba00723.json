@@ -1,0 +1,80 @@
+{
+  "claim_id": "6c0eb42d8ba00723",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f0b56f9473e1cd62",
+  "source_url": "https://chartmini.com/blog/2026-investment-outlook-key-trends-and-strategies-for-the-year-ahead-2026",
+  "published_at": "2026-08-12T00:00:00Z",
+  "title": "2026 Investment Outlook: Rates, Inflation & AI | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others. The investment implication is not \"buy the countries with the highest GDP forecast.\" Growth, valuations, currencies, financing conditions and market expectations interact.",
+  "context": "The IMF's July 2026 World Economic Outlook Update projected global growth of 3.0% in 2026 and 3.4% in 2027. It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others. A strong economy can still be a poor investment if the price already discounts exceptional outcomes. AI spending remains one of the most visible structural themes in 2026.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2719,
+    2851
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others.",
+  "context_fill_quotes": {
+    "entry_condition": "It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It described the outlook as uneven: energy and geopolitical shocks hurt some economies while technology investment supported others."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A strong economy can still be a poor investment if the price already discounts exceptional outcomes."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

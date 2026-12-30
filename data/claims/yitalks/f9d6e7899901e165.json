@@ -1,0 +1,73 @@
+{
+  "claim_id": "f9d6e7899901e165",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bdf2b456dbbb7a59",
+  "source_url": "https://chartmini.com/blog/what-is-forex-meaning-explained",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "What is forex? The simplest explanation you'll find anywhere | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "That low entry barrier brings in a lot of beginners who couldn't afford to trade stocks at the same position sizes. Liquidity. Major pairs like EUR/USD, GBP/USD, and USD/JPY have enormous daily volume, which means you can enter and exit positions quickly at near-quoted prices. Leverage. This cuts both ways, as discussed above.",
+  "context": "That low entry barrier brings in a lot of beginners who couldn't afford to trade stocks at the same position sizes. Liquidity. Leverage. This cuts both ways, as discussed above.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "USDJPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Major pairs like EUR/USD, GBP/USD, and USD/JPY have enormous daily volume, which means you can enter and exit positions quickly at near-quoted prices.",
+  "exit_rule": "Major pairs like EUR/USD, GBP/USD, and USD/JPY have enormous daily volume, which means you can enter and exit positions quickly at near-quoted prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "That low entry barrier brings in a lot of beginners who couldn't afford to trade stocks at the same position sizes.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Major pairs like EUR/USD, GBP/USD, and USD/JPY have enormous daily volume, which means you can enter and exit positions quickly at near-quoted prices."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

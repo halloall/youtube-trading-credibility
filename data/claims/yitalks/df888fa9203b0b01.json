@@ -1,0 +1,79 @@
+{
+  "claim_id": "df888fa9203b0b01",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "dd38ddebd4721651",
+  "source_url": "https://chartmini.com/blog/how-to-build-your-own-trading-system-a-step-by-step-guide-2026",
+  "published_at": "2026-05-31T00:00:00Z",
+  "title": "How to Build a Trading System in 2026: A Step-by-Step Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard. Replay Historical Price Action: Use the replay function to step through historical bars one by one. Execute Mechanically: Only enter or exit when your written rules are met. Do not look ahead. Journal Every Outcome: Record every simulated trade in your backtesting log, noting the R-multiple.",
+  "context": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard. Replay Historical Price Action: Use the replay function to step through historical bars one by one. Do not look ahead. Journal Every Outcome: Record every simulated trade in your backtesting log, noting the R-multiple.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Execute Mechanically: Only enter or exit when your written rules are met.",
+  "exit_rule": "Execute Mechanically: Only enter or exit when your written rules are met.",
+  "stop_rule": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11234,
+    11341
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard.",
+  "context_fill_quotes": {
+    "stop": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Draft Your Rules: Write your entry, stop-loss, and exit criteria on a piece of paper next to your keyboard."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "c7c947cb6447d061",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "5bbce43b5500c124",
+  "source_url": "https://haowenji.com/articles/x-2120720732355538944",
+  "published_at": "2026-11-12T03:46:45Z",
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元组冠军！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "他平时单笔风险约为账户的千分之三 以一个 10 万美元账户为例 如果这笔最多亏 350 美元（0.35%） 100 美元买进 95 美元止损 每股计划承担 5 美元风险 仓位就是 350 ÷ 5 = 70 股",
+  "context": "以一个 10 万美元账户为例 如果这笔最多亏 350 美元（0.35%） 95 美元止损 每股计划承担 5 美元风险",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "100 美元买进",
+  "exit_rule": null,
+  "stop_rule": "95 美元止损",
+  "target_rule": null,
+  "risk_rule": "他平时单笔风险约为账户的千分之三 每股计划承担 5 美元风险",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "如果这笔最多亏 350 美元（0.35%）",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.35,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.35%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1513,
+    1520
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "95 美元止损",
+  "context_fill_quotes": {
+    "stop": "95 美元止损"
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "95 美元止损"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 95.0,
+      "unit": "price",
+      "text": "95 美元止损"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

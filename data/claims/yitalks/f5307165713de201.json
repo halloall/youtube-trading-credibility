@@ -1,0 +1,89 @@
+{
+  "claim_id": "f5307165713de201",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ce6dd3876dcbcb9c",
+  "source_url": "https://chartmini.com/blog/cup-and-handle-chart-pattern-trading-guide",
+  "published_at": "2026-10-30T00:00:00Z",
+  "title": "Cup and Handle Pattern: Breakout Rules & Target Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "To avoid subjective chart interpretation, professional traders apply strict numerical boundaries before marking a candidate structure: The standard technical objective projects the vertical height of the cup upward from the rim breakout point: $$\\text{Cup Height } (H) = \\text{Rim Resistance Price} - \\text{Cup Trough Low}$$",
+  "context": "Validation requirement: Require a completed daily candle close above the rim line, accompanied by volume at least 40% to 50% above the 50-day moving average volume. To avoid subjective chart interpretation, professional traders apply strict numerical boundaries before marking a candidate structure: $$\\text{Cup Height } (H) = \\text{Rim Resistance Price} - \\text{Cup Trough Low}$$ $$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "$$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$",
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2867,
+    3429
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "$$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$",
+  "context_fill_quotes": {
+    "target": "$$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$",
+    "timeframe": "Validation requirement: Require a completed daily candle close above the rim line, accompanied by volume at least 40% to 50% above the 50-day moving average volume."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "$$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Validation requirement: Require a completed daily candle close above the rim line, accompanied by volume at least 40% to 50% above the 50-day moving average volume."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "$$\\text{Primary Measured Target} = \\text{Rim Resistance Price} + H$$"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

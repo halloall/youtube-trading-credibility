@@ -1,0 +1,82 @@
+{
+  "claim_id": "184b203ce7849fa3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e2953240e9b07621",
+  "source_url": "https://chartmini.com/blog/how-to-use-ichimoku-cloud-for-stock-trading-a-comprehensive-tutorial-2026",
+  "published_at": "2026-01-18T00:00:00Z",
+  "title": "How to Use Ichimoku Cloud for Stock Trading: A Comprehensive Tutorial | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Banking partial profits at the opposite edge locks in gains while letting you hold the remainder for a potential breakout. Time-based exits: Ichimoku parameters (9, 26, 52) are based on Japanese trading calendar data. Some traders exit positions after a set number of periods related to these parameters—9 days for short-term trades, 26 days for swing trades.",
+  "context": "Markets often oscillate within the cloud before breaking out. Banking partial profits at the opposite edge locks in gains while letting you hold the remainder for a potential breakout. Some traders exit positions after a set number of periods related to these parameters—9 days for short-term trades, 26 days for swing trades. This adds a time dimension to your exits and prevents you from holding trades too long.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Time-based exits: Ichimoku parameters (9, 26, 52) are based on Japanese trading calendar data.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10323,
+    10464
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Some traders exit positions after a set number of periods related to these parameters—9 days for short-term trades, 26 days for swing trades.",
+  "context_fill_quotes": {
+    "timeframe": "Some traders exit positions after a set number of periods related to these parameters—9 days for short-term trades, 26 days for swing trades."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Some traders exit positions after a set number of periods related to these parameters—9 days for short-term trades, 26 days for swing trades."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Time-based exits: Ichimoku parameters (9, 26, 52) are based on Japanese trading calendar data."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

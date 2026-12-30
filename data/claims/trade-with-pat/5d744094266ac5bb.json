@@ -1,0 +1,80 @@
+{
+  "claim_id": "5d744094266ac5bb",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "GMM2hhBWHHY",
+  "source_url": "https://www.youtube.com/watch?v=GMM2hhBWHHY",
+  "published_at": "2026-12-28T16:28:57Z",
+  "title": "3 Best Forex Robots for 2027 that ACTUALLY Work",
+  "language": "en",
+  "quoted_text": "And this is the main reason I don't like using robots that are completely indicator-based, which is why later in the video, when I show you the number one robot, I'll explain how its strategy doesn't use indicators to determine buying and selling.",
+  "context": "And when the market is in a [music] trading range like this, it's very easy for the Bollinger Bands to give winning trading positions multiple times without much issue. But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown. But before we do that, let's take a look at one of my live accounts using the Dark Venus. This trading account started with 3,000, and at one point, the balance was all the way up to 12.7 thousand, but then I got hit with a huge drawdown and actually blew the entire account.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown.",
+  "exit_rule": "And this is the main reason I don't like using robots that are completely indicator-based, which is why later in the video, when I show you the number one robot, I'll explain how its strategy doesn't use indicators to determine buying and selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2754,
+    3024
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown.",
+  "context_fill_quotes": {
+    "entry_condition": "But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "BOLLINGER",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "But if the market decides to trend in [music] a single direction like it is right here, the robot actually gets in a ton of trouble because it continues to open more buy trades as the market taps that Bollinger Bands over and over again, creating a significant drawdown."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

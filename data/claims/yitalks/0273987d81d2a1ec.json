@@ -1,0 +1,81 @@
+{
+  "claim_id": "0273987d81d2a1ec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0143c2816960a373",
+  "source_url": "https://chartmini.com/blog/breakout-trading-practice-simulator",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "Breakout Practice: Entries, Fakeouts and Retests | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error. Useful outcome categories include follow-through, immediate fakeout, successful retest, failed retest, and no valid breakout. No.",
+  "context": "Backtesting evaluates a defined strategy across a larger historical sample and usually emphasizes performance statistics, assumptions, and repeatability. Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error. No. ChartMini replays historical candles for chart-reading practice.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10047,
+    10199
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error.",
+  "context_fill_quotes": {
+    "stop": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Record the structure, boundary, entry choice, invalidation, whether you waited for a close or retest, the outcome category, and the main decision error."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

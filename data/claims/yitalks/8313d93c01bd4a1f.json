@@ -1,0 +1,80 @@
+{
+  "claim_id": "8313d93c01bd4a1f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b0a400028a8abb23",
+  "source_url": "https://chartmini.com/blog/call-option-payoff-diagram",
+  "published_at": "2026-09-29T00:00:00Z",
+  "title": "Call Option Payoff Diagram: Long vs Short Call P&L | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use the Options Profit Calculator guide when the task is scenario analysis, multi-leg aggregation, or comparing expiration payoff with pre-expiration theoretical P&L. For a single call position, you only need a few inputs. Is the call long or short? The same strike and premium create opposite expiration P&L profiles for buyer and seller. Example:",
+  "context": "Use the Options Profit Calculator guide when the task is scenario analysis, multi-leg aggregation, or comparing expiration payoff with pre-expiration theoretical P&L. For a single call position, you only need a few inputs. The same strike and premium create opposite expiration P&L profiles for buyer and seller. Example:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For a single call position, you only need a few inputs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6929,
+    6984
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For a single call position, you only need a few inputs.",
+  "context_fill_quotes": {
+    "entry_condition": "For a single call position, you only need a few inputs."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For a single call position, you only need a few inputs."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Use the Options Profit Calculator guide when the task is scenario analysis, multi-leg aggregation, or comparing expiration payoff with pre-expiration theoretical P&L."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

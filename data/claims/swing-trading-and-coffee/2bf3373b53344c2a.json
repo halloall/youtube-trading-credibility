@@ -1,0 +1,74 @@
+{
+  "claim_id": "2bf3373b53344c2a",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "a291e72284a9b37b",
+  "source_url": "https://swingtradingandcoffee.com/blog/ai-chip-law-chip-stocks",
+  "published_at": "2026-12-29T02:03:00Z",
+  "title": "Bad News Hit Chip Stocks. Buyers Showed Up Anyway.",
+  "language": "en",
+  "quoted_text": "It just means the short-term trend dropped under the long-term trend. On a chart, that’s the 50-day average falling below the 200-day. Most of the time, it’s no big deal. A death cross and two big rallies Up closeCross: Tuesday 50-day200-day But this one is weird, because the S&P 500 is still above its 200-day average.",
+  "context": "On a chart, that’s the 50-day average falling below the 200-day. Most of the time, it’s no big deal. Up closeCross: Tuesday 50-day200-day",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "death_cross",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3609,
+    3673
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On a chart, that’s the 50-day average falling below the 200-day.",
+  "context_fill_quotes": {
+    "timeframe": "On a chart, that’s the 50-day average falling below the 200-day."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On a chart, that’s the 50-day average falling below the 200-day."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

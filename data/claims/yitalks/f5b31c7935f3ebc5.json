@@ -1,0 +1,73 @@
+{
+  "claim_id": "f5b31c7935f3ebc5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bdf2b456dbbb7a59",
+  "source_url": "https://chartmini.com/blog/what-is-forex-meaning-explained",
+  "published_at": "2026-07-30T00:00:00Z",
+  "title": "What is forex? The simplest explanation you'll find anywhere | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "EUR/USD is euros against the US dollar. The first currency (EUR) is the base currency. The second (USD) is the quote currency. The number you see is how many quote currency units it takes to buy one unit of the base. If EUR/USD is 1.1000, it takes 1.10 dollars to buy one euro. If that number rises to 1.1200, the euro got stronger (or the dollar got weaker, same thing from the other side).",
+  "context": "The first currency (EUR) is the base currency. The second (USD) is the quote currency. If EUR/USD is 1.1000, it takes 1.10 dollars to buy one euro. If that number rises to 1.1200, the euro got stronger (or the dollar got weaker, same thing from the other side).",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The number you see is how many quote currency units it takes to buy one unit of the base.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1410,
+    1470
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If EUR/USD is 1.1000, it takes 1.10 dollars to buy one euro.",
+  "context_fill_quotes": {
+    "asset": "If EUR/USD is 1.1000, it takes 1.10 dollars to buy one euro."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "If EUR/USD is 1.1000, it takes 1.10 dollars to buy one euro."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

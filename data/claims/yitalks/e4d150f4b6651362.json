@@ -1,0 +1,73 @@
+{
+  "claim_id": "e4d150f4b6651362",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96097fce1bf595e2",
+  "source_url": "https://chartmini.com/blog/bull-market-vs-bear-market",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Bull vs Bear Market: Differences & Trading Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A correction can occur inside a larger bull trend. Check the relevant timeframe and market structure before changing the entire playbook. Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks. If you do not have a tested bearish strategy, staying flat may be more consistent with your process. Many inverse products target daily results.",
+  "context": "A correction can occur inside a larger bull trend. Check the relevant timeframe and market structure before changing the entire playbook. If you do not have a tested bearish strategy, staying flat may be more consistent with your process. Many inverse products target daily results.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Short selling has borrowing, margin, squeeze, and theoretically unlimited-loss risks.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13607,
+    13650
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Many inverse products target daily results.",
+  "context_fill_quotes": {
+    "timeframe": "Many inverse products target daily results."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Many inverse products target daily results."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

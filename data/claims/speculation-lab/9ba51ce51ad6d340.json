@@ -1,0 +1,76 @@
+{
+  "claim_id": "9ba51ce51ad6d340",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "b997db491792fc0b",
+  "source_url": "https://haowenji.com/articles/x-2122563343869423617",
+  "published_at": "2026-11-17T05:40:27Z",
+  "title": "现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏完了。 · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "因为还没卖掉 但可以直接拿去当保证金 再买更多的以太坊 保证金就是开仓时押在交易所的钱 到五月 账户第一次到了一百万 那时候杠杆还只有两倍多",
+  "context": "但可以直接拿去当保证金 再买更多的以太坊 到五月 账户第一次到了一百万",
+  "asset_class": "crypto",
+  "assets": [
+    "ETH"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "保证金就是开仓时押在交易所的钱",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "那时候杠杆还只有两倍多",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "账户第一次到了一百万 那时候杠杆还只有两倍多",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 2.0,
+    "trade_count": 1,
+    "period": null,
+    "raw": [
+      "两倍",
+      "一次"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    713,
+    721
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "再买更多的以太坊",
+  "context_fill_quotes": {
+    "asset": "再买更多的以太坊"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "再买更多的以太坊"
+    }
+  },
+  "rules_normalised": {
+    "asset": "ETH",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

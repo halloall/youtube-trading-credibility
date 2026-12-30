@@ -1,0 +1,82 @@
+{
+  "claim_id": "eefaec854b95e195",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "77d532b88d88064d",
+  "source_url": "https://chartmini.com/blog/metatrader-5-vs-metatrader-4-which-forex-platform-should-you-choose-2026",
+  "published_at": "2026-08-10T00:00:00Z",
+  "title": "MetaTrader 5 vs MetaTrader 4: Which Forex Platform Should You Choose? | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If you trade based on order flow or want to see where the liquidity is, MT5 has the edge. For most retail Forex traders who don't care about order book depth, this doesn't matter. Hedging capability: When MT5 first launched, it didn't allow hedging (holding simultaneous long and short positions in the same instrument). Traders revolted.",
+  "context": "If you trade based on order flow or want to see where the liquidity is, MT5 has the edge. For most retail Forex traders who don't care about order book depth, this doesn't matter. Traders revolted. MetaQuotes eventually added hedging support to MT5, but it required brokers to enable it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "For most retail Forex traders who don't care about order book depth, this doesn't matter.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2780,
+    2869
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For most retail Forex traders who don't care about order book depth, this doesn't matter.",
+  "context_fill_quotes": {
+    "entry_condition": "For most retail Forex traders who don't care about order book depth, this doesn't matter."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "For most retail Forex traders who don't care about order book depth, this doesn't matter."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MetaQuotes eventually added hedging support to MT5, but it required brokers to enable it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

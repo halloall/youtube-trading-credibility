@@ -1,0 +1,96 @@
+{
+  "claim_id": "9722ab811d9b536a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f17fd78f15f14715",
+  "source_url": "https://chartmini.com/blog/how-to-read-candlestick-charts-complete-guide-for-traders-2026",
+  "published_at": "2026-10-24T00:00:00Z",
+  "title": "How to Read Candlestick Charts: A Complete Reading Workflow | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance. Score Execution Discipline: Track how often you were tempted to move your stop or exit early before price hit your predetermined invalidation.",
+  "context": "Record Raw OHLC Geometry: For each new candle, record whether the close was in the top third, middle, or lower third without looking at the next bar. Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance. Then move to the candlestick patterns guide and test whether named patterns add information beyond the measurements you already recorded. For a broader no-indicator decision workflow, use the price action reading guide.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Score Execution Discipline: Track how often you were tempted to move your stop or exit early before price hit your predetermined invalidation.",
+  "stop_rule": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance.",
+  "target_rule": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    17497,
+    17647
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance.",
+  "context_fill_quotes": {
+    "stop": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance.",
+    "target": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Log Anticipated Invalidation: When a setup candle forms (e.g., a hammer at support), record your entry, target, and stop loss before pressing advance."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

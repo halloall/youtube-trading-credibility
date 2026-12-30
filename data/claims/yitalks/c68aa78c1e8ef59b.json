@@ -1,0 +1,83 @@
+{
+  "claim_id": "c68aa78c1e8ef59b",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "96097fce1bf595e2",
+  "source_url": "https://chartmini.com/blog/bull-market-vs-bear-market",
+  "published_at": "2026-08-15T00:00:00Z",
+  "title": "Bull vs Bear Market: Differences & Trading Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "they are not precise entry signals for an individual trade. Market structure, benchmark trend, participation, volatility, and timeframe should be evaluated together rather than relying on one moving average or indicator. A strategy should be tested separately in rising, falling, and sideways regimes instead of assuming one rule set works everywhere.",
+  "context": "Bull/bear labels describe a broad market environment they are not precise entry signals for an individual trade. A strategy should be tested separately in rising, falling, and sideways regimes instead of assuming one rule set works everywhere. Short selling and inverse ETFs introduce risks that do not exist in ordinary long positions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": "Short selling and inverse ETFs introduce risks that do not exist in ordinary long positions.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1640,
+    1732
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Short selling and inverse ETFs introduce risks that do not exist in ordinary long positions.",
+  "context_fill_quotes": {
+    "entry_condition": "Short selling and inverse ETFs introduce risks that do not exist in ordinary long positions."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Short selling and inverse ETFs introduce risks that do not exist in ordinary long positions."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Market structure, benchmark trend, participation, volatility, and timeframe should be evaluated together rather than relying on one moving average or indicator."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

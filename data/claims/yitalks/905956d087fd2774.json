@@ -1,0 +1,85 @@
+{
+  "claim_id": "905956d087fd2774",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e35ff5a03e961238",
+  "source_url": "https://chartmini.com/blog/moving-averages-sma-ema-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Moving Averages Explained: SMA vs EMA and How to Trade With Them | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Less universally tracked, but can serve as a \"rescue\" bounce level in pullbacks. The Setup: In a clear uptrend (price above the 21 EMA and the 50 EMA), price pulls back to touch the 21 EMA. A bullish candle forms at the EMA. You buy. Why it works: In a trend, the 21 EMA acts as \"dynamic support\" — a moving floor that rises with price. Buying at the EMA is buying at a discount within the trend.",
+  "context": "The Setup: In a clear uptrend (price above the 21 EMA and the 50 EMA), price pulls back to touch the 21 EMA. A bullish candle forms at the EMA. Why it works: In a trend, the 21 EMA acts as \"dynamic support\" — a moving floor that rises with price. Buying at the EMA is buying at a discount within the trend.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Buying at the EMA is buying at a discount within the trend.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "support",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5841,
+    5900
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buying at the EMA is buying at a discount within the trend.",
+  "context_fill_quotes": {
+    "entry_condition": "Buying at the EMA is buying at a discount within the trend."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buying at the EMA is buying at a discount within the trend."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buying at the EMA is buying at a discount within the trend."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

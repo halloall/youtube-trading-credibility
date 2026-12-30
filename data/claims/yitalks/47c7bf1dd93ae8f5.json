@@ -1,0 +1,80 @@
+{
+  "claim_id": "47c7bf1dd93ae8f5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6cc0c8f5ab0b070e",
+  "source_url": "https://chartmini.com/blog/futures-contract-expiration-margin-settlement",
+  "published_at": "2026-08-06T00:00:00Z",
+  "title": "Futures Expiration, Margin, Settlement & Rollover | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The gold-futures guide provides product-specific context, but the current exchange specification remains the controlling source. Offsetting means taking the opposite position in the same contract month and quantity. A trader long one June contract sells one June contract. A trader short two September contracts buys two September contracts.",
+  "context": "The gold-futures guide provides product-specific context, but the current exchange specification remains the controlling source. Offsetting means taking the opposite position in the same contract month and quantity. A trader short two September contracts buys two September contracts. After matching at the clearing level, the net open quantity is zero.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A trader short two September contracts buys two September contracts.",
+  "exit_rule": "A trader long one June contract sells one June contract.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10545,
+    10613
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A trader short two September contracts buys two September contracts.",
+  "context_fill_quotes": {
+    "entry_condition": "A trader short two September contracts buys two September contracts."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A trader short two September contracts buys two September contracts."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After matching at the clearing level, the net open quantity is zero."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

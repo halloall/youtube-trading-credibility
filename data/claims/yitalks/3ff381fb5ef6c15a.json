@@ -1,0 +1,103 @@
+{
+  "claim_id": "3ff381fb5ef6c15a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fb59bf103ee262e5",
+  "source_url": "https://chartmini.com/blog/scalping-strategies-guide",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Scalping for Beginners (2026): 1m & 5m Setups + Cost Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Entry is modeled at the next candle's open, never hindsight-filled at the prior bar's low. Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016. Round-trip spread and slippage friction is set at 0.8 pips, with a minimum required net reward-to-risk ratio of 1.50 : 1.",
+  "context": "Valid setup requires a completed 5-minute close above 1.1000, followed by a retest candle that holds and closes above 1.1000. Entry is modeled at the next candle's open, never hindsight-filled at the prior bar's low. Round-trip spread and slippage friction is set at 0.8 pips, with a minimum required net reward-to-risk ratio of 1.50 : 1. Notice why Scenario B is skipped even though the chart pattern is identical: entering 6 pips late flips a +1.65 R setup into a -0.41 R trap.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Notice why Scenario B is skipped even though the chart pattern is identical: entering 6 pips late flips a +1.65 R setup into a -0.41 R trap.",
+  "exit_rule": "Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016.",
+  "stop_rule": "Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016.",
+  "target_rule": "Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016.",
+  "risk_rule": "Round-trip spread and slippage friction is set at 0.8 pips, with a minimum required net reward-to-risk ratio of 1.50 : 1.",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6723,
+    6863
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Notice why Scenario B is skipped even though the chart pattern is identical: entering 6 pips late flips a +1.65 R setup into a -0.41 R trap.",
+  "context_fill_quotes": {
+    "entry_condition": "Notice why Scenario B is skipped even though the chart pattern is identical: entering 6 pips late flips a +1.65 R setup into a -0.41 R trap."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Notice why Scenario B is skipped even though the chart pattern is identical: entering 6 pips late flips a +1.65 R setup into a -0.41 R trap."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Valid setup requires a completed 5-minute close above 1.1000, followed by a retest candle that holds and closes above 1.1000."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Invalidation stop is fixed at 1.0998 (below the broken level) and opposing resistance target is 1.1016."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 7,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

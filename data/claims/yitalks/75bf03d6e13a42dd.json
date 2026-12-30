@@ -1,0 +1,79 @@
+{
+  "claim_id": "75bf03d6e13a42dd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f15c178675a527b0",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-the-math-behind-profitable-trading-2026",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Risk-Reward Ratio: Mathematical Expectancy and Position Sizing | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "When win rate collapses below the required threshold, overall strategy expectancy turns negative. The Kelly Criterion calculates the mathematically optimal percentage of capital to risk per trade: K% = Win Rate - [(1 - Win Rate) / Reward Multiplier]. In active trading, professionals typically use a fractional Kelly (such as half-Kelly or quarter-Kelly) to prevent severe drawdown runs.",
+  "context": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise. When win rate collapses below the required threshold, overall strategy expectancy turns negative. In active trading, professionals typically use a fractional Kelly (such as half-Kelly or quarter-Kelly) to prevent severe drawdown runs. Most systematic day traders aim for a minimum of 1:1.5 to 1:2.0.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise.",
+  "target_rule": null,
+  "risk_rule": "The Kelly Criterion calculates the mathematically optimal percentage of capital to risk per trade: K% = Win Rate - [(1 - Win Rate) / Reward Multiplier].",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5872,
+    6019
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise.",
+  "context_fill_quotes": {
+    "stop": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Artificially tightening a stop loss to manufacture a theoretical 1:5 ratio increases the probability of getting stopped out by normal market noise."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

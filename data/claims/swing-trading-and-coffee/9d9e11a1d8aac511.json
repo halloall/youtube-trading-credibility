@@ -1,0 +1,80 @@
+{
+  "claim_id": "9d9e11a1d8aac511",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "cf1a9dbe2be0b7e8",
+  "source_url": "https://swingtradingandcoffee.com/blog/q1-2027-stock-market-outlook",
+  "published_at": "2026-12-14T00:00:00Z",
+  "title": "Not One Bear: Wall Street’s Q1 2027 Stock Market Outlook",
+  "language": "en",
+  "quoted_text": "×AI budgets get trimmedBarclays sees chips and hardware driving at least half of 2027’s earnings growth. ×Estimates get cutAnalysts overestimated full-year earnings in 16 of 25 years. ×Everyone’s already inFund managers held just 3.6% cash in November, under the 4% line BofA treats as a sell signal. To be fair to the banks, they usually miss by being too careful.",
+  "context": "×AI budgets get trimmedBarclays sees chips and hardware driving at least half of 2027’s earnings growth. ×Estimates get cutAnalysts overestimated full-year earnings in 16 of 25 years. To be fair to the banks, they usually miss by being too careful. One study found strategists lowballed the S&P 500’s return in 13 of 16 years.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "×Everyone’s already inFund managers held just 3.6% cash in November, under the 4% line BofA treats as a sell signal.",
+  "exit_rule": "×Everyone’s already inFund managers held just 3.6% cash in November, under the 4% line BofA treats as a sell signal.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.6%",
+      "4%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "×Everyone’s already inFund managers held just 3.6% cash in November, under the 4% line BofA treats as a"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 3.6,
+      "unit": "percent",
+      "fraction": null,
+      "text": "×Everyone’s already inFund managers held just 3.6% cash in November, under the 4% line BofA treats as a sell signal."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

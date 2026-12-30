@@ -1,0 +1,109 @@
+{
+  "claim_id": "dcc9136e1cde82c4",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "Xa2fB097ajs",
+  "source_url": "https://www.youtube.com/watch?v=Xa2fB097ajs",
+  "published_at": "2026-09-15T08:47:13Z",
+  "title": "The BEST Volume Profile Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "First we have the previous session closing outside of the value area. Then we have price moving into the PC and we also have bearish confirmation from the price action. If all those conditions are met, we have a valid setup which means we can enter a short position here. Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R.",
+  "context": "First we have the previous session closing outside of the value area. Then we have price moving into the PC and we also have bearish confirmation from the price action. Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R. And as you can see, price bounced off the PC and hits our take-profit target perfectly.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Then we have price moving into the PC and we also have bearish confirmation from the price action.",
+  "exit_rule": null,
+  "stop_rule": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R.",
+  "target_rule": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13186,
+    13485
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then we have price moving into the PC and we also have bearish confirmation from the price action.",
+  "context_fill_quotes": {
+    "entry_condition": "Then we have price moving into the PC and we also have bearish confirmation from the price action.",
+    "stop": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R.",
+    "target": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then we have price moving into the PC and we also have bearish confirmation from the price action."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R."
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Then we have price moving into the PC and we also have bearish confirmation from the price action."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "Next, the stop loss can be placed just slightly above the PC and we set our profit target at 2 R."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,80 @@
+{
+  "claim_id": "7d7a25a900dba5d9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1310421eab885374",
+  "source_url": "https://chartmini.com/blog/mastering-support-and-resistance-the-foundation-of-technical-analysis-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Support and Resistance: How to Validate Price Levels Without Hindsight | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "See the BOS and CHoCH structure guide for pivot confirmation timing. Treating a chart touch as a guaranteed limit fill: a historical candle touching $484.10 does not prove that a live limit buy order at $484.10 would have been filled ahead of the order-book queue. Copy this structure when logging prospective or historical replay tests across 20 to 30 candidate levels.",
+  "context": "Marking future-confirmed swing points too early: if your swing-low rule requires two higher lows to the right of the pivot bar, the level does not exist until bar +2 closes. See the BOS and CHoCH structure guide for pivot confirmation timing. Copy this structure when logging prospective or historical replay tests across 20 to 30 candidate levels. You can run a blind level-validation workout in the ChartMini replay simulator without hindsight contamination:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "See the BOS and CHoCH structure guide for pivot confirmation timing.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7794,
+    7862
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "See the BOS and CHoCH structure guide for pivot confirmation timing.",
+  "context_fill_quotes": {
+    "entry_condition": "See the BOS and CHoCH structure guide for pivot confirmation timing."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "See the BOS and CHoCH structure guide for pivot confirmation timing."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Marking future-confirmed swing points too early: if your swing-low rule requires two higher lows to the right of the pivot bar, the level does not exist until bar +2 closes."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

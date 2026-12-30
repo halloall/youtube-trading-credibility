@@ -1,0 +1,89 @@
+{
+  "claim_id": "655dc5e39ef44ad0",
+  "channel": "布欧的量化日记",
+  "channel_id": "UCph2WI_i_AVpsxsDfSZ3w6w",
+  "source_type": "video",
+  "source_id": "XBxhhHaP-sk",
+  "source_url": "https://www.youtube.com/watch?v=XBxhhHaP-sk",
+  "published_at": "2026-11-30T11:10:41Z",
+  "title": "平替BTCDOM实测年化30%+！新手老手都能玩的傻瓜式邪修，直接虐杀各类复杂中性策略",
+  "language": "zh-Hans",
+  "quoted_text": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊 就三句大实话 第一呢涨的时候大饼吸血 跌的时候山寨躺平嘛 那么牛市或者反弹的时候呢 ETF华尔街大资金进来 他会先买比特币 大币吭吭吭的往上拉 很多山寨呢 就趴着不动 可大饼只要打个喷嚏 是吧回个回调个5% 山寨呢就会给你干个15% 20% 甚至腰斩 所以你看过去这一年的数据啊你不 非常的直观 大饼跌了腰斩 但是山寨呢 跌得更惨 BTCDOM这个币呢 反而涨了30% 你根本不用猜明天是涨是跌 只要大饼比山寨抗跌",
+  "context": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊 就三句大实话 第一呢涨的时候大饼吸血 跌的时候山寨躺平嘛 那么牛市或者反弹的时候呢 ETF华尔街大资金进来 山寨呢就会给你干个15% 20% 甚至腰斩 所以你看过去这一年的数据啊你不 非常的直观 大饼跌了腰斩 但是山寨呢 跌得更惨 BTCDOM这个币呢 反而涨了30% 你根本不用猜明天是涨是跌 只要大饼比山寨抗跌",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "牛市",
+  "entry_rule": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊 他会先买比特币 大币吭吭吭的往上拉 很多山寨呢 就趴着不动 可大饼只要打个喷嚏 是吧回个回调个5%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 30.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "15%",
+      "20%",
+      "30%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    771,
+    821
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊",
+  "context_fill_quotes": {
+    "entry_condition": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "同时做空一篮子大市值的山寨币 那他为什么能赚钱呢 其实原理非常简单 咱们在币圈混过一两轮牛熊的都懂啊"
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "他会先买比特币 大币吭吭吭的往上拉 很多山寨呢 就趴着不动 可大饼只要打个喷嚏 是吧回个回调个5%"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

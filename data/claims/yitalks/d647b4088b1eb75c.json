@@ -1,0 +1,71 @@
+{
+  "claim_id": "d647b4088b1eb75c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "08b17c177bf7cf53",
+  "source_url": "https://chartmini.com/blog/webull-paper-trading-review-alternatives",
+  "published_at": "2026-12-12T00:00:00Z",
+  "title": "Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Export your records periodically if you rely on multi-month journal continuity. Webull's customizable desktop grid is powerful for active order entry, but beginners often spend more time configuring widgets than practicing setups. Meanwhile, fills based on last traded price cannot simulate live queue position, partial fills on large size, or real-money emotional tilt.",
+  "context": "In legacy paperTrade, 180 days of inactivity automatically clears all trade and P&L history, and desktop platform updates can also reset stored paper trading data. Export your records periodically if you rely on multi-month journal continuity. Meanwhile, fills based on last traded price cannot simulate live queue position, partial fills on large size, or real-money emotional tilt. No single simulator covers every job.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Webull's customizable desktop grid is powerful for active order entry, but beginners often spend more time configuring widgets than practicing setups.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6596,
+    6759
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In legacy paperTrade, 180 days of inactivity automatically clears all trade and P&L history, and desktop platform updates can also reset stored paper trading data.",
+  "context_fill_quotes": {
+    "timeframe": "In legacy paperTrade, 180 days of inactivity automatically clears all trade and P&L history, and desktop platform updates can also reset stored paper trading data."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "In legacy paperTrade, 180 days of inactivity automatically clears all trade and P&L history, and desktop platform updates can also reset stored paper trading data."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

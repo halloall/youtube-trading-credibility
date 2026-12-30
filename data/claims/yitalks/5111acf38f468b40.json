@@ -1,0 +1,89 @@
+{
+  "claim_id": "5111acf38f468b40",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "6aca192e06659138",
+  "source_url": "https://chartmini.com/blog/trading-taxes-guide",
+  "published_at": "2026-04-05T00:00:00Z",
+  "title": "Trading Taxes Explained: What Traders Need to Know (US Tax Guide 2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders. Trade instruments that aren't \"substantially identical\" — selling SPY at a loss and buying QQQ is NOT a wash sale (different securities, different indices). If you qualify as a \"trader in securities\" (not just an investor), you can elect Section 475 Mark-to-Market accounting.",
+  "context": "Section 475 election (see below) — exempts you from the wash sale rule entirely. Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders. If you qualify as a \"trader in securities\" (not just an investor), you can elect Section 475 Mark-to-Market accounting. This is the most powerful tax tool for active traders.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders.",
+  "exit_rule": "Trade instruments that aren't \"substantially identical\" — selling SPY at a loss and buying QQQ is NOT a wash sale (different securities, different indices).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2519,
+    2637
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders.",
+  "context_fill_quotes": {
+    "entry_condition": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders.",
+    "timeframe": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Avoid trading the same security within 30 days of a loss — impractical for day traders but feasible for swing traders."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Section 475 election (see below) — exempts you from the wash sale rule entirely."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

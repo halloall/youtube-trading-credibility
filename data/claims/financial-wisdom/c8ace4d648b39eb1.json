@@ -1,0 +1,73 @@
+{
+  "claim_id": "c8ace4d648b39eb1",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "_SITixqxJkM",
+  "source_url": "https://www.youtube.com/watch?v=_SITixqxJkM",
+  "published_at": "2026-12-17T15:15:09Z",
+  "title": "How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year",
+  "language": "en",
+  "quoted_text": "The index fell by 16.5% during this period. We took four trades and all of them ended in losses for a total decline of 6.64%. That's not the outcome we'd want, but it represents roughly 10 percentage points less loss than a buy and hold approach. What about the pandemic at the beginning of 2020 when the market fell quickly and sharply?",
+  "context": "The index fell by 16.5% during this period. We took four trades and all of them ended in losses for a total decline of 6.64%. What about the pandemic at the beginning of 2020 when the market fell quickly and sharply? The index fell 30% from peak to trough, while the strategy didn't take trades until shortly after the bottom had formed.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That's not the outcome we'd want, but it represents roughly 10 percentage points less loss than a buy and hold approach.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The index fell by 16.5% during this period. We took four trades and all of them ended in losses for a total decline of 6.64%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "16.5%",
+      "6.64%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

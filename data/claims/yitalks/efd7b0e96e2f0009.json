@@ -1,0 +1,80 @@
+{
+  "claim_id": "efd7b0e96e2f0009",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0afcce1658ca97d0",
+  "source_url": "https://chartmini.com/blog/short-selling-guide",
+  "published_at": "2026-08-05T00:00:00Z",
+  "title": "Short Selling Explained: How It Works, Risks, and Bearish Practice | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The mechanics are relatively simple, but the risks are fundamentally different from traditional investing. We will walk through how to understand how short selling works, learn the risks, and discuss how to practice bearish chart patterns before considering any real trades. Short selling is an investment strategy aimed at a declining market or stock.",
+  "context": "Short selling is an advanced concept that beginners often misunderstand. The mechanics are relatively simple, but the risks are fundamentally different from traditional investing. Short selling is an investment strategy aimed at a declining market or stock. When you buy a stock, the sequence is: pay money, receive shares, hope the price goes up, sell shares, and get your money back.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Short selling is an investment strategy aimed at a declining market or stock.",
+  "exit_rule": "We will walk through how to understand how short selling works, learn the risks, and discuss how to practice bearish chart patterns before considering any real trades.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    483,
+    560
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Short selling is an investment strategy aimed at a declining market or stock.",
+  "context_fill_quotes": {
+    "entry_condition": "Short selling is an investment strategy aimed at a declining market or stock."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Short selling is an investment strategy aimed at a declining market or stock."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When you buy a stock, the sequence is: pay money, receive shares, hope the price goes up, sell shares, and get your money back."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

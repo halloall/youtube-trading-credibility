@@ -1,0 +1,80 @@
+{
+  "claim_id": "782dc3583cdff8b7",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cc48580da81d2fb5",
+  "source_url": "https://chartmini.com/blog/order-book-depth-of-market-guide",
+  "published_at": "2026-11-04T00:00:00Z",
+  "title": "Depth of Market (DOM) & Order Book Guide: Absorption & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Confirm that aggressive flow shifts in your favor (for example, sellers fail to break 5,850.00 after 500 traded contracts and buyers begin lifting 5,850.25 in size). Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.",
+  "context": "Watch how price behaves when it touches your pre-marked level: look for high traded volume with zero tick progression (absorption) rather than placing blind limit orders at the back of a crowded FIFO queue. Confirm that aggressive flow shifts in your favor (for example, sellers fail to break 5,850.00 after 500 traded contracts and buyers begin lifting 5,850.25 in size). Step away from the ladder immediately if spreads widen abnormally or if two consecutive absorption setups fail at the same price zone. Reading a fast DOM ladder only works when you already know how to identify higher-timeframe support, resistance, and volatility expansion on the price chart.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.",
+  "exit_rule": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.",
+  "stop_rule": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.",
+  "target_rule": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Confirm that aggressive flow shifts in your favor (for example, sellers fail to break 5,850.00 after 500 traded contracts and buyers begin lifting 5,850.25 in size).",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 500,
+    "period": null,
+    "raw": [
+      "500 trade"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Submit your entry with an automated bracket order (hard stop loss 1 to 2 ticks below the absorption low and a predefined target at the next high-volume node) so a sudden liquidity vacuum cannot cause an uncapped loss."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,71 @@
+{
+  "claim_id": "1ecf5c9e470cb51b",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Always like the live. And manage your risk on this BTC. Set your sell limit. You guys saw what I used. I used a 15 minutes time frame order block.",
+  "context": "Always like the live. And manage your risk on this BTC. You guys saw what I used. I used a 15 minutes time frame order block.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Set your sell limit.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "And manage your risk on this BTC.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    26345,
+    26388
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I used a 15 minutes time frame order block.",
+  "context_fill_quotes": {
+    "timeframe": "I used a 15 minutes time frame order block."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "I used a 15 minutes time frame order block."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

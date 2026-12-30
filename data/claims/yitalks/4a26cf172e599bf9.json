@@ -1,0 +1,73 @@
+{
+  "claim_id": "4a26cf172e599bf9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "bd608bc0c0bc13cb",
+  "source_url": "https://chartmini.com/blog/hindsight-bias-trading-replay-eliminates-bias",
+  "published_at": "2026-04-20T00:00:00Z",
+  "title": "How market replay eliminates hindsight bias in your analysis | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "To use replay specifically against hindsight bias, you need to log your predictions before advancing the chart. The logging creates accountability that prevents your brain from silently revising what you \"would have predicted\" after the fact. A minimal prediction log entry looks like this: Chart date: March 15, 2025. EUR/USD 15-min.",
+  "context": "To use replay specifically against hindsight bias, you need to log your predictions before advancing the chart. The logging creates accountability that prevents your brain from silently revising what you \"would have predicted\" after the fact. Chart date: March 15, 2025. EUR/USD 15-min.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A minimal prediction log entry looks like this:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5348,
+    5363
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "EUR/USD 15-min.",
+  "context_fill_quotes": {
+    "asset": "EUR/USD 15-min."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "EUR/USD 15-min."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "1537bf615c8ffdc5",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a6772925cb526ed3",
+  "source_url": "https://chartmini.com/blog/tradingview-screener-finding-winning-stocks-in-minutes-2026",
+  "published_at": "2026-06-11T00:00:00Z",
+  "title": "TradingView Screener Guide: Build Better Watchlists Before You Trade | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "How to adjust this filter: If results are fewer than 10, loosen one filter. If results are above 200, add one liquidity or trend filter. If most results fail chart review, change the trend or volume condition. This is a candidate filter, not a buy signal. Look for names consolidating after a move, with volume confirming the trend. Set lower position sizes when volatility is high.",
+  "context": "If results are above 200, add one liquidity or trend filter. If most results fail chart review, change the trend or volume condition. Look for names consolidating after a move, with volume confirming the trend. Set lower position sizes when volatility is high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If most results fail chart review, change the trend or volume condition.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Set lower position sizes when volatility is high.",
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5581,
+    5653
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If most results fail chart review, change the trend or volume condition.",
+  "context_fill_quotes": {
+    "entry_condition": "If most results fail chart review, change the trend or volume condition."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If most results fail chart review, change the trend or volume condition."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "If results are above 200, add one liquidity or trend filter."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

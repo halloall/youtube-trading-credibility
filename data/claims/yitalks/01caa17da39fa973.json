@@ -1,0 +1,85 @@
+{
+  "claim_id": "01caa17da39fa973",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "8f84565b85fa0f56",
+  "source_url": "https://chartmini.com/blog/macd-indicator-explained-trend-following-and-divergence-trading-2026",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Divergence: Types and False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Sideways markets create noise: In tight ranges, MACD will whip up and down, creating endless \"divergence\" signals that mean nothing. No support/resistance confirmation: Divergence hanging in the middle of nowhere is less reliable than divergence forming at a major daily support or resistance level.",
+  "context": "MACD is lagging: Because it uses MACD settings based on completed price data, its divergence appears only after the underlying swings have formed. Sideways markets create noise: In tight ranges, MACD will whip up and down, creating endless \"divergence\" signals that mean nothing. Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio. Overfitting historical examples: Looking back, traders only notice the divergences that worked perfectly and ignore the dozens that failed.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "Sideways",
+  "entry_rule": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3853,
+    3979
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio.",
+  "context_fill_quotes": {
+    "entry_condition": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Poor risk/reward: Entering early on divergence often requires a very wide stop loss, ruining the trade's risk-to-reward ratio."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

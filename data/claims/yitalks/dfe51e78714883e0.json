@@ -1,0 +1,91 @@
+{
+  "claim_id": "dfe51e78714883e0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a0c39bbd145b56a3",
+  "source_url": "https://chartmini.com/blog/heikin-ashi-vs-candlestick-charts",
+  "published_at": "2026-12-19T00:00:00Z",
+  "title": "Heikin Ashi vs Candlestick Charts & Normal Candles | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Real brokerage fills always match against live quotes on normal price series, never synthetic averages. To keep tests honest, generate your trend rule from programmatic Heikin Ashi equations while routing every simulated entry and exit onto standard market bars. Our manual backtesting guide outlines how to log realistic execution assumptions step by step.",
+  "context": "If Bar C triggers a short exit on Bar B's close, a naive engine assuming execution at HA open = 102.9375 logs an imaginary price nearly 4 points above the real 99.00 gap open. Real brokerage fills always match against live quotes on normal price series, never synthetic averages. Our manual backtesting guide outlines how to log realistic execution assumptions step by step. If you study Heikin Ashi on TradingView Supercharts, two built-in controls prevent misreading levels (verified against current docs on November 14, 2026):",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If Bar C triggers a short exit on Bar B's close, a naive engine assuming execution at HA open = 102.9375 logs an imaginary price nearly 4 points above the real 99.00 gap open.",
+  "exit_rule": "To keep tests honest, generate your trend rule from programmatic Heikin Ashi equations while routing every simulated entry and exit onto standard market bars.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4175,
+    4350
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If Bar C triggers a short exit on Bar B's close, a naive engine assuming execution at HA open = 102.9375 logs an imaginary price nearly 4 points above the real 99.00 gap open.",
+  "context_fill_quotes": {
+    "entry_condition": "If Bar C triggers a short exit on Bar B's close, a naive engine assuming execution at HA open = 102.9375 logs an imaginary price nearly 4 points above the real 99.00 gap open."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If Bar C triggers a short exit on Bar B's close, a naive engine assuming execution at HA open = 102.9375 logs an imaginary price nearly 4 points above the real 99.00 gap open."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Real brokerage fills always match against live quotes on normal price series, never synthetic averages."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit onto standard market bars."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

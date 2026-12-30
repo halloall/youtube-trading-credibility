@@ -1,0 +1,80 @@
+{
+  "claim_id": "dbddc50f07018e3c",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? Then from our weekly view, we're having a sell key level. So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?",
+  "context": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy.",
+  "exit_rule": "Then from our weekly view, we're having a sell key level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    29553,
+    29701
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy.",
+  "context_fill_quotes": {
+    "entry_condition": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

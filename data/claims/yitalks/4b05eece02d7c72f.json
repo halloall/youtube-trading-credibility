@@ -1,0 +1,86 @@
+{
+  "claim_id": "4b05eece02d7c72f",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cd4523aee5f3f3ab",
+  "source_url": "https://chartmini.com/blog/market-structure-trading-guide",
+  "published_at": "2026-08-20T00:00:00Z",
+  "title": "Market Structure Trading Guide: HH, HL, LH & LL | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Assume the daily chart has confirmed HH/HL structure. A reasonable planning statement is: “Daily structure remains bullish while the selected higher low remains intact. If that level breaks under my trigger rule, I will reclassify the chart rather than automatically buy the dip.” That statement is better than: “The market's true direction is up.” The first has an invalidation point.",
+  "context": "A reasonable planning statement is: “Daily structure remains bullish while the selected higher low remains intact. That statement is better than: “The market's true direction is up.”",
+  "asset_class": "equity",
+  "assets": [
+    "LH"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If that level breaks under my trigger rule, I will reclassify the chart rather than automatically buy the dip.”",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10863,
+    10941
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "“Daily structure remains bullish while the selected higher low remains intact.",
+  "context_fill_quotes": {
+    "timeframe": "“Daily structure remains bullish while the selected higher low remains intact."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "“Daily structure remains bullish while the selected higher low remains intact."
+    }
+  },
+  "rules_normalised": {
+    "asset": "LH",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If that level breaks under my trigger rule, I will reclassify the chart rather than automatically buy the dip.”"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

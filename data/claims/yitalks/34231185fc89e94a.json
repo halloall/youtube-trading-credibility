@@ -1,0 +1,70 @@
+{
+  "claim_id": "34231185fc89e94a",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9fdf0b698f0a6cbf",
+  "source_url": "https://chartmini.com/blog/how-to-place-first-forex-trade-walkthrough",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "How to Place Your First Forex Trade: Order Ticket Guide | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Read the context. A label is not enough to determine what the instruction will do. In EUR/USD, EUR is the base currency and USD is the quote currency. Buying EUR/USD generally opens exposure that benefits if EUR strengthens relative to USD. Selling EUR/USD generally opens exposure that benefits if EUR weakens relative to USD. A retail platform usually displays two prices:",
+  "context": "A label is not enough to determine what the instruction will do. In EUR/USD, EUR is the base currency and USD is the quote currency. Selling EUR/USD generally opens exposure that benefits if EUR weakens relative to USD. A retail platform usually displays two prices:",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying EUR/USD generally opens exposure that benefits if EUR strengthens relative to USD.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buying EUR/USD generally opens exposure that benefits if EUR strengthens relative to USD."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

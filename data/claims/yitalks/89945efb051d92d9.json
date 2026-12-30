@@ -1,0 +1,79 @@
+{
+  "claim_id": "89945efb051d92d9",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fa77340d43064d6a",
+  "source_url": "https://chartmini.com/blog/tradingview-bar-replay-alternative-free",
+  "published_at": "2026-12-01T00:00:00Z",
+  "title": "Free TradingView Bar Replay Alternatives: 7 Tools (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Outdated reviews still claim you cannot place trades during Bar Replay. In fact, TradingView's Replay Trading documentation confirms that Replay Trading supports historical market, limit, stop, and stop-limit orders, draggable take-profit and stop-loss brackets, custom starting capital, commission settings, and an in-session statistics panel. Two practical caveats remain:",
+  "context": "Plus, Premium, Expert, and Ultimate: capped at 1 year on 1-minute charts for synthetic continuous contracts, and 30 days for seconds-based intervals on Premium and above. Outdated reviews still claim you cannot place trades during Bar Replay. Two practical caveats remain: No permanent trade archive: TradingView states that Replay Trading order history and performance statistics exist only inside the active session and are not saved once the session closes.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "In fact, TradingView's Replay Trading documentation confirms that Replay Trading supports historical market, limit, stop, and stop-limit orders, draggable take-profit and stop-loss brackets, custom starting capital, commission settings, and an in-session statistics panel.",
+  "stop_rule": "In fact, TradingView's Replay Trading documentation confirms that Replay Trading supports historical market, limit, stop, and stop-limit orders, draggable take-profit and stop-loss brackets, custom starting capital, commission settings, and an in-session statistics panel.",
+  "target_rule": "In fact, TradingView's Replay Trading documentation confirms that Replay Trading supports historical market, limit, stop, and stop-limit orders, draggable take-profit and stop-loss brackets, custom starting capital, commission settings, and an in-session statistics panel.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4836,
+    5006
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Plus, Premium, Expert, and Ultimate: capped at 1 year on 1-minute charts for synthetic continuous contracts, and 30 days for seconds-based intervals on Premium and above.",
+  "context_fill_quotes": {
+    "timeframe": "Plus, Premium, Expert, and Ultimate: capped at 1 year on 1-minute charts for synthetic continuous contracts, and 30 days for seconds-based intervals on Premium and above."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Plus, Premium, Expert, and Ultimate: capped at 1 year on 1-minute charts for synthetic continuous contracts, and 30 days for seconds-based intervals on Premium and above."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "In fact, TradingView's Replay Trading documentation confirms that Replay Trading supports historical market, limit, stop, and stop-limit orders, draggable take-profit and stop-loss brackets, custom starting capital, commission settings, and an in-session statistics panel."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

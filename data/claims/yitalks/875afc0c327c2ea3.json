@@ -1,0 +1,80 @@
+{
+  "claim_id": "875afc0c327c2ea3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "803ef192b53907f3",
+  "source_url": "https://chartmini.com/blog/best-free-fx-replay-alternatives-paper-trading",
+  "published_at": "2026-11-21T00:00:00Z",
+  "title": "Free FX Replay Alternatives (2026): No-Login & Paid Limits | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "FX Replay is market-replay backtesting software. You load historical currency candles, step forward bar by bar, place simulated orders with stop-loss and take-profit targets, and export performance metrics. FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators.",
+  "context": "Search traffic frequently mixes two unrelated websites with similar initials: FX Replay (fxreplay.com) and FXRecap (fxrecap.com). FX Replay is market-replay backtesting software. FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators. It is not a historical bar-replay simulator.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD",
+    "GOLD"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "You load historical currency candles, step forward bar by bar, place simulated orders with stop-loss and take-profit targets, and export performance metrics.",
+  "stop_rule": "You load historical currency candles, step forward bar by bar, place simulated orders with stop-loss and take-profit targets, and export performance metrics.",
+  "target_rule": "You load historical currency candles, step forward bar by bar, place simulated orders with stop-loss and take-profit targets, and export performance metrics.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3914,
+    4091
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators.",
+  "context_fill_quotes": {
+    "asset": "FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators.",
+    "timeframe": "FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "FXRecap is an independent forex education and commentary site publishing daily pair outlooks (such as EUR/USD and XAU/USD commentary), broker reviews, and financial calculators."
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

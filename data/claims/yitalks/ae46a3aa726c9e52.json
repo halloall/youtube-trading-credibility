@@ -1,0 +1,80 @@
+{
+  "claim_id": "ae46a3aa726c9e52",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "745f35da7697fbbb",
+  "source_url": "https://chartmini.com/blog/best-free-paper-trading-apps",
+  "published_at": "2026-12-04T00:00:00Z",
+  "title": "Best Free Paper Trading Apps (2026): 7 Platforms Compared | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power. moomoo offers $1 million in virtual funds for stocks and options plus $10 million for futures on desktop and mobile. Webull paperTrade supports stocks, ETFs, options, and futures, while Interactive Brokers covers global multi-asset markets for approved account holders. No.",
+  "context": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power. moomoo offers $1 million in virtual funds for stocks and options plus $10 million for futures on desktop and mobile. No. Real trading introduces emotional pressure, live bid-ask spreads, slippage during news, partial fills, and order-book queue priority.",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7435,
+    7554
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power.",
+  "context_fill_quotes": {
+    "exit": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Charles Schwab thinkorswim paperMoney covers stocks, options, futures, and forex with $100,000 in virtual buying power."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

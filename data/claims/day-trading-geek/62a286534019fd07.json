@@ -1,0 +1,71 @@
+{
+  "claim_id": "62a286534019fd07",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "So this is where we're having the level right here, and on the 15 minutes time frame we can just redefine it and then make use of that long wick. We can make use of this this exact long wick right here. So this exact long wick right here as an entry for us, like this, something like this. But if you watch closely now, the break of structure that is currently happening is to the upside.",
+  "context": "So this is where we're having the level right here, and on the 15 minutes time frame we can just redefine it and then make use of that long wick. We can make use of this this exact long wick right here. But if you watch closely now, the break of structure that is currently happening is to the upside. So if we pay attention, we are seeing this high being taken out, BOS to the upside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So this exact long wick right here as an entry for us, like this, something like this.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    50412,
+    50557
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So this is where we're having the level right here, and on the 15 minutes time frame we can just redefine it and then make use of that long wick.",
+  "context_fill_quotes": {
+    "timeframe": "So this is where we're having the level right here, and on the 15 minutes time frame we can just redefine it and then make use of that long wick."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So this is where we're having the level right here, and on the 15 minutes time frame we can just redefine it and then make use of that long wick."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

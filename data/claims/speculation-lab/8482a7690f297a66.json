@@ -1,0 +1,73 @@
+{
+  "claim_id": "8482a7690f297a66",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "blog",
+  "source_id": "5bbce43b5500c124",
+  "source_url": "https://haowenji.com/articles/x-2120720732355538944",
+  "published_at": "2026-11-12T03:46:45Z",
+  "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元组冠军！ · 好文集",
+  "language": "zh-Hans",
+  "quoted_text": "盈利约 106% 用的是趁强卖 Judy Lai 用同一套系统 选择跟着 10 日均线抬高止盈位 持有更久 盈利约 157% J Law 复盘认为",
+  "context": "用的是趁强卖 Judy Lai 用同一套系统 持有更久 盈利约 157%",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "选择跟着 10 日均线抬高止盈位",
+  "stop_rule": null,
+  "target_rule": "选择跟着 10 日均线抬高止盈位",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "盈利约 106% 选择跟着 10 日均线抬高止盈位",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 106.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "106%",
+      "157%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": null,
+      "period": 10.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "选择跟着 10 日均线抬高止盈位"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

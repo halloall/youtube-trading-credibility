@@ -1,0 +1,82 @@
+{
+  "claim_id": "3a9bf694b7949e5c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "ae21d07e41db0c28",
+  "source_url": "https://chartmini.com/blog/how-to-build-stock-watchlist",
+  "published_at": "2026-04-11T00:00:00Z",
+  "title": "How to build a stock watchlist that actually helps you trade | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For breakout trades: stock near 52-week high, ATR increasing (volatility expanding), price within 5% of resistance. For pullback trades: stock above the 50-day MA, RSI between 30 and 50 (pulled back but not crashing), currently below the 21 EMA (in the pullback zone).",
+  "context": "From those 1,200 names, I add filters based on what I'm looking for. For breakout trades: stock near 52-week high, ATR increasing (volatility expanding), price within 5% of resistance. For swing trades: weekly market structure bullish (higher highs, higher lows on the weekly chart), relative strength above the S&P 500. I run one screener per setup type and save them as presets.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "atr",
+    "ema",
+    "breakout",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "For breakout trades: stock near 52-week high, ATR increasing (volatility expanding), price within 5% of resistance. For pullback trades: stock above the 50-day MA, RSI between 30 and 50 (pulled back but not crashing), currently below the 21 EMA (in the pullback zone).",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3251,
+    3386
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "For swing trades: weekly market structure bullish (higher highs, higher lows on the weekly chart), relative strength above the S&P 500.",
+  "context_fill_quotes": {
+    "asset": "For swing trades: weekly market structure bullish (higher highs, higher lows on the weekly chart), relative strength above the S&P 500."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "For swing trades: weekly market structure bullish (higher highs, higher lows on the weekly chart), relative strength above the S&P 500."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

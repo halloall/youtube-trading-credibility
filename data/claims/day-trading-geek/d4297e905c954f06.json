@@ -1,0 +1,86 @@
+{
+  "claim_id": "d4297e905c954f06",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "lHtPrkR1Hu4",
+  "source_url": "https://www.youtube.com/watch?v=lHtPrkR1Hu4",
+  "published_at": "2026-11-25T19:52:13Z",
+  "title": "Living Day Trading Using Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce. So we can now expect price to get there. And we're going to look for sell. So this is a key level for possible sell on the 4-hour time frame. This is a long wick at the top around here.",
+  "context": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce. So we can now expect price to get there. So this is a key level for possible sell on the 4-hour time frame. This is a long wick at the top around here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce.",
+  "exit_rule": "And we're going to look for sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5194,
+    5312
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce.",
+  "context_fill_quotes": {
+    "entry_condition": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce.",
+    "timeframe": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So this is a key level for possible sell on the 4-hour time frame."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

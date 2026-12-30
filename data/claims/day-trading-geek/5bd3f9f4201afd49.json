@@ -1,0 +1,73 @@
+{
+  "claim_id": "5bd3f9f4201afd49",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "GiUMxjfs2Ok",
+  "source_url": "https://www.youtube.com/watch?v=GiUMxjfs2Ok",
+  "published_at": "2026-11-09T08:23:14Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "This on a one hour time frame. And no clear direction no clear break of structure and all of that. So what you can expect is more consolidation and then a breakout before you can start knowing what to do. So from a daily time frame, we are seeing a range like this. We are seeing a range which is from this high, this daily high to this daily low right here.",
+  "context": "This on a one hour time frame. And no clear direction no clear break of structure and all of that. So from a daily time frame, we are seeing a range like this. We are seeing a range which is from this high, this daily high to this daily low right here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    45168,
+    45228
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So from a daily time frame, we are seeing a range like this.",
+  "context_fill_quotes": {
+    "timeframe": "So from a daily time frame, we are seeing a range like this."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "So from a daily time frame, we are seeing a range like this."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

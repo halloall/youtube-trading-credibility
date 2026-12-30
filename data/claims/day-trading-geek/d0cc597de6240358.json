@@ -1,0 +1,73 @@
+{
+  "claim_id": "d0cc597de6240358",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "M4zv652xBdE",
+  "source_url": "https://www.youtube.com/watch?v=M4zv652xBdE",
+  "published_at": "2026-11-16T09:24:56Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "Notice that all the break of structure now are to the downside. Right we are seeing BS to the downside. So it was only somewhere here that we started seeing break of structure to the upside of which I've given you guys the reason why the buy was just temporary. Similar thing happened on BTC. Someone was trying to buy BTC.",
+  "context": "Notice that all the break of structure now are to the downside. Right we are seeing BS to the downside. Similar thing happened on BTC. Someone was trying to buy BTC.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So it was only somewhere here that we started seeing break of structure to the upside of which I've given you guys the reason why the buy was just temporary.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    19902,
+    19932
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Similar thing happened on BTC.",
+  "context_fill_quotes": {
+    "asset": "Similar thing happened on BTC."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Similar thing happened on BTC."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,88 @@
+{
+  "claim_id": "4f827c16a3f06dec",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "377e87af8e61ea0d",
+  "source_url": "https://chartmini.com/blog/candlestick-patterns-that-actually-work-high-probability-trading-setups-2026",
+  "published_at": "2026-06-02T00:00:00Z",
+  "title": "Candlestick Pattern Setups 2026: Confirmation Checklist and Trade Filters | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A hammer candle in a strong, established downtrend is likely just a brief pause before price continues lower. Focus on trading setups in the direction of the dominant trend. Never enter a trade before the pattern completes. A candle that looks like a massive bullish engulfing with 5 minutes left in the session can quickly reverse into a shooting star before the close. Wait for the candle to close.",
+  "context": "A hammer candle in a strong, established downtrend is likely just a brief pause before price continues lower. Focus on trading setups in the direction of the dominant trend. A candle that looks like a massive bullish engulfing with 5 minutes left in the session can quickly reverse into a shooting star before the close. Wait for the candle to close.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Focus on trading setups in the direction of the dominant trend.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11987,
+    12248
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Focus on trading setups in the direction of the dominant trend.",
+  "context_fill_quotes": {
+    "entry_condition": "Focus on trading setups in the direction of the dominant trend.",
+    "timeframe": "A candle that looks like a massive bullish engulfing with 5 minutes left in the session can quickly reverse into a shooting star before the close."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Focus on trading setups in the direction of the dominant trend."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "A candle that looks like a massive bullish engulfing with 5 minutes left in the session can quickly reverse into a shooting star before the close."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A hammer candle in a strong, established downtrend is likely just a brief pause before price continues lower."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

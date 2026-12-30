@@ -1,0 +1,80 @@
+{
+  "claim_id": "7948e30241677bf3",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "637b1df0fc4aa882",
+  "source_url": "https://chartmini.com/blog/risk-reward-ratio-explained",
+  "published_at": "2026-10-16T00:00:00Z",
+  "title": "Risk-Reward Ratio vs Win Rate: R-Multiples and Expectancy | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The math is identical the notation is not. State the convention before comparing statistics from different journals, brokers, or educational sources. For a short trade, the direction of the subtraction changes, but the concept does not: This calculation describes the plan. It does not establish the probability that either level will be reached first, and it does not model the actual fill price.",
+  "context": "the notation is not. State the convention before comparing statistics from different journals, brokers, or educational sources. This calculation describes the plan. It does not establish the probability that either level will be reached first, and it does not model the actual fill price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "State the convention before comparing statistics from different journals, brokers, or educational sources.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2112,
+    2218
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "State the convention before comparing statistics from different journals, brokers, or educational sources.",
+  "context_fill_quotes": {
+    "entry_condition": "State the convention before comparing statistics from different journals, brokers, or educational sources."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "State the convention before comparing statistics from different journals, brokers, or educational sources."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It does not establish the probability that either level will be reached first, and it does not model the actual fill price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

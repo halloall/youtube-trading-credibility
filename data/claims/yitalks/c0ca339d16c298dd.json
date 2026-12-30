@@ -1,0 +1,114 @@
+{
+  "claim_id": "c0ca339d16c298dd",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "cf384b2791d54634",
+  "source_url": "https://chartmini.com/blog/price-action-trading-guide",
+  "published_at": "2026-03-25T00:00:00Z",
+  "title": "Price Action Trading: How to Trade Without Indicators | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Identify a key resistance level. The false break: Price pushes above resistance briefly (1-3 candles) but FAILS to hold. A candle closes back below the resistance level. Entry trigger: A bearish candle closes below resistance, confirming the failure. Entry: Sell (short). Stop loss above the false breakout high. Target: The nearest demand zone or structure support.",
+  "context": "The false break: Price pushes above resistance briefly (1-3 candles) but FAILS to hold. A candle closes back below the resistance level. Entry: Sell (short). Stop loss above the false breakout high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Entry: Sell (short).",
+  "exit_rule": null,
+  "stop_rule": "Stop loss above the false breakout high.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6765,
+    6826
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry: Sell (short).",
+  "context_fill_quotes": {
+    "entry_condition": "Entry: Sell (short).",
+    "stop": "Stop loss above the false breakout high."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry: Sell (short)."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss above the false breakout high."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The false break: Price pushes above resistance briefly (1-3 candles) but FAILS to hold."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "A candle closes back below the resistance level."
+      },
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Entry trigger: A bearish candle closes below resistance, confirming the failure."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss above the false breakout high."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

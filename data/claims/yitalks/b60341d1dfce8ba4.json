@@ -1,0 +1,99 @@
+{
+  "claim_id": "b60341d1dfce8ba4",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "563431a5ebf8358f",
+  "source_url": "https://chartmini.com/blog/how-i-made-profit-using-macd-strategy",
+  "published_at": "2026-07-24T00:00:00Z",
+  "title": "MACD Strategy Case Study: A Replay Review | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one. A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals.",
+  "context": "Before diving into the bar-by-bar review, keep these core lessons in mind: MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one. Price structure and trend context matter: A MACD signal is only as good as the market structure (support, resistance, and dominant trend) surrounding it. False signals are common in ranges: When the market moves sideways, the MACD will generate frequent, conflicting crossovers known as whipsaws.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one.",
+  "exit_rule": "A crossover alone is not enough: Blindly buying or selling on MACD line crosses is a recipe for false signals.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1409,
+    1551
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one.",
+  "context_fill_quotes": {
+    "entry_condition": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "MACD can help review momentum shifts: It visualizes changes in speed and trend direction, but it is a lagging indicator, not a predictive one."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Price structure and trend context matter: A MACD signal is only as good as the market structure (support, resistance, and dominant trend) surrounding it."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "False signals are common in ranges: When the market moves sideways, the MACD will generate frequent, conflicting crossovers known as whipsaws."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

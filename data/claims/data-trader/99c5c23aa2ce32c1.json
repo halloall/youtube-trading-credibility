@@ -1,0 +1,75 @@
+{
+  "claim_id": "99c5c23aa2ce32c1",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss. Or, if you're aiming for a bigger move, you can instead target the liquidity resting at the highs. And in this setup, price moved up and hit that take profit level. Now, as promised, here are some real trading examples of the manipulation strategy in action.",
+  "context": "The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss. Or, if you're aiming for a bigger move, you can instead target the liquidity resting at the highs. Now, as promised, here are some real trading examples of the manipulation strategy in action. I personally found that this strategy works best on the Nasdaq futures, especially on lower time frames.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And in this setup, price moved up and hit that take profit level.",
+  "stop_rule": null,
+  "target_rule": "And in this setup, price moved up and hit that take profit level.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6109,
+    6213
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I personally found that this strategy works best on the Nasdaq futures, especially on lower time frames.",
+  "context_fill_quotes": {
+    "asset": "I personally found that this strategy works best on the Nasdaq futures, especially on lower time frames."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I personally found that this strategy works best on the Nasdaq futures, especially on lower time frames."
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

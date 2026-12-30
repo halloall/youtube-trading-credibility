@@ -1,0 +1,80 @@
+{
+  "claim_id": "27e3a3a4bcbdbcb5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "bIrdKVkpzZg",
+  "source_url": "https://www.youtube.com/watch?v=bIrdKVkpzZg",
+  "published_at": "2026-12-14T08:17:37Z",
+  "title": "Backtesting and Study Structure, Liquidity and POI",
+  "language": "en",
+  "quoted_text": "That's Monday, Tuesday, Wednesday, only two trades. One loss and then one win. I missed the I didn't I I was I didn't trust the the loss, the buy, but the sell was an opportunity I was considering, but I didn't quite watch it out closely again, right? And now, after the news, after the FOMC, notice what the price did. Came down, cleared the low, did that and then shoot up again.",
+  "context": "That's Monday, Tuesday, Wednesday, only two trades. One loss and then one win. And now, after the news, after the FOMC, notice what the price did. Came down, cleared the low, did that and then shoot up again.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "One loss and then one win.",
+  "exit_rule": "I missed the I didn't I I was I didn't trust the the loss, the buy, but the sell was an opportunity I was considering, but I didn't quite watch it out closely again, right?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    16050,
+    16076
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "One loss and then one win.",
+  "context_fill_quotes": {
+    "entry_condition": "One loss and then one win."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "One loss and then one win."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And now, after the news, after the FOMC, notice what the price did."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

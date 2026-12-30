@@ -1,0 +1,80 @@
+{
+  "claim_id": "d51eab9f70b44088",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "187dce6f1c0196f3",
+  "source_url": "https://chartmini.com/blog/elliott-wave-theory-impulse-corrective-waves-2026",
+  "published_at": "2026-08-01T00:00:00Z",
+  "title": "Impulse vs Corrective Elliott Waves: Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "It can organize chart observations, but it cannot guarantee a forecast or identify the intentions of market participants. ChartMini separates broad Elliott Wave theory from the narrower classification problem covered here. This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast.",
+  "context": "Educational note: Elliott Wave analysis is interpretive technical analysis. It can organize chart observations, but it cannot guarantee a forecast or identify the intentions of market participants. This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast. A common beginner shortcut treats motive wave and impulse wave as identical.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1793,
+    1917
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast.",
+  "context_fill_quotes": {
+    "exit": "This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast."
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "This page does not provide a Wave 3 entry system, a Wave 5 exit signal, fixed retracement percentages, or a market forecast."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "exit signal, fixed retracement percentages, or a market forecast."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

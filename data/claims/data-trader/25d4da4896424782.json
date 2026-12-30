@@ -1,0 +1,75 @@
+{
+  "claim_id": "25d4da4896424782",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "vK28i-qy8Ec",
+  "source_url": "https://www.youtube.com/watch?v=vK28i-qy8Ec",
+  "published_at": "2026-02-26T15:17:48Z",
+  "title": "The PERFECT SCALPING Strategy That Actually Works...",
+  "language": "en",
+  "quoted_text": "Then, it finds one resting at the highs, and it also detected a manipulation and a fair value gap. Then, once price breaks below that gap, it prints a red mark on the chart, signaling that this is a valid bearish manipulation setup, which can be a potential sell trade.",
+  "context": "Here, I'm using it on the Bitcoin chart, and you'll notice that the indicator automatically looks for the strongest liquidity level. Then, it finds one resting at the highs, and it also detected a manipulation and a fair value gap. And, as you can see, after the signal appears, price pushes lower and runs into the liquidity at the lows, resulting in a clean profit. Now, if you want to copy the exact settings I used in this video, you can slow this part of the video down.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Then, once price breaks below that gap, it prints a red mark on the chart, signaling that this is a valid bearish manipulation setup, which can be a potential sell trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9682,
+    9814
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here, I'm using it on the Bitcoin chart, and you'll notice that the indicator automatically looks for the strongest liquidity level.",
+  "context_fill_quotes": {
+    "asset": "Here, I'm using it on the Bitcoin chart, and you'll notice that the indicator automatically looks for the strongest liquidity level."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Here, I'm using it on the Bitcoin chart, and you'll notice that the indicator automatically looks for the strongest liquidity level."
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

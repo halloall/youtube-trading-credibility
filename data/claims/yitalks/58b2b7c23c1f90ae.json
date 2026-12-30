@@ -1,0 +1,93 @@
+{
+  "claim_id": "58b2b7c23c1f90ae",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "3fc7cbcceb99632a",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategy-golden-cross-and-death-cross-explained-2026",
+  "published_at": "2026-10-31T00:00:00Z",
+  "title": "Golden Cross vs Death Cross Strategy in 2026: How to Avoid False Signals | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Trading plan: Wait for the crossover. Look for a pullback to the 50 SMA or 200 SMA. Place stop-loss below the recent swing low or below the 200 SMA. Target previous resistance or use a trailing stop. A Death Cross typically develops in four stages: Uptrend weakens - Price fails to make new highs.",
+  "context": "Wait for the crossover. Look for a pullback to the 50 SMA or 200 SMA. Target previous resistance or use a trailing stop. A Death Cross typically develops in four stages:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Place stop-loss below the recent swing low or below the 200 SMA.",
+  "target_rule": "Target previous resistance or use a trailing stop.",
+  "risk_rule": null,
+  "filters": [
+    "sma",
+    "pullback",
+    "death_cross",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2767,
+    2817
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Target previous resistance or use a trailing stop.",
+  "context_fill_quotes": {
+    "target": "Target previous resistance or use a trailing stop."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Target previous resistance or use a trailing stop."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": "below",
+      "period": 200.0,
+      "value": null,
+      "unit": "price",
+      "text": "Place stop-loss below the recent swing low or below the 200 SMA."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target previous resistance or use a trailing stop."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

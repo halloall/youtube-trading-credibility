@@ -1,0 +1,91 @@
+{
+  "claim_id": "15334cfd3a8fcb09",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "25226a610578f7c1",
+  "source_url": "https://chartmini.com/blog/bollinger-bands-squeeze-strategy-catching-explosive-moves-2026",
+  "published_at": "2026-12-08T00:00:00Z",
+  "title": "Bollinger Bands Squeeze & Breakout Strategy: Rules & Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Mark horizontal range structure: Draw the exact consolidation high and low so you do not chase noise inside the box. Wait for a closed breakout bar: Require a full candle close outside both the range line and the outer band—never enter on an unclosed wick. Verify volume and opposite-band flare: Confirm breakout volume exceeds the 20-period average and the opposite band turns outward.",
+  "context": "Confirm objective compression: Verify BandWidth sits at a 3-to-6-month low (or Bollinger Bands sit inside 1.5 ATR Keltner Channels). Mark horizontal range structure: Draw the exact consolidation high and low so you do not chase noise inside the box. Verify volume and opposite-band flare: Confirm breakout volume exceeds the 20-period average and the opposite band turns outward. Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Wait for a closed breakout bar: Require a full candle close outside both the range line and the outer band—never enter on an unclosed wick.",
+  "exit_rule": null,
+  "stop_rule": "Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4334,
+    4534
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide).",
+  "context_fill_quotes": {
+    "stop": "Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide)."
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide)."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "close",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Wait for a closed breakout bar: Require a full candle close outside both the range line and the outer band—never enter on an unclosed wick."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "SMA",
+      "operator": null,
+      "period": 20.0,
+      "value": null,
+      "unit": "price",
+      "text": "Size from invalidation: Place your initial stop beyond the 20-SMA or consolidation midpoint, then size position from your fixed dollar risk (see our trading risk management and position sizing guide)."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

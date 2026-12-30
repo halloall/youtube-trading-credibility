@@ -1,0 +1,74 @@
+{
+  "claim_id": "309ef7b5c6ad7863",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "fecb5557acf8b732",
+  "source_url": "https://chartmini.com/blog/how-to-trade-forex-first-position",
+  "published_at": "2026-04-24T00:00:00Z",
+  "title": "How to trade forex: from zero to your first position | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The most common execution mistake is entering a position without a stop loss placed simultaneously, then planning to add it afterward. \"Afterward\" sometimes becomes never because price moved quickly and you didn't want to lock in a larger loss. The stop goes in with the entry, every time. Once you're in a trade, your job changes. You're no longer analyzing the market to find an entry.",
+  "context": "The most common execution mistake is entering a position without a stop loss placed simultaneously, then planning to add it afterward. \"Afterward\" sometimes becomes never because price moved quickly and you didn't want to lock in a larger loss. Once you're in a trade, your job changes. You're no longer analyzing the market to find an entry.",
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The stop goes in with the entry, every time.",
+  "exit_rule": null,
+  "stop_rule": "The stop goes in with the entry, every time.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "EURUSD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The stop goes in with the entry, every time."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

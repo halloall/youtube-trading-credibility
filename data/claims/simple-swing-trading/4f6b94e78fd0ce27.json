@@ -1,0 +1,82 @@
+{
+  "claim_id": "4f6b94e78fd0ce27",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "RNGUTzwNRo4",
+  "source_url": "https://www.youtube.com/watch?v=RNGUTzwNRo4",
+  "published_at": "2026-12-07T09:41:20Z",
+  "title": "What Happens If You Only Swing Trade Extreme Fear? (Backtest)",
+  "language": "en",
+  "quoted_text": "So now we get this one. So the original regular one is the light blue. When we were buying extreme fear, we get the red line here. So moderate fear is if the S&P is 500% between the 52-week high and low. So we've done a lot better there.",
+  "context": "So now we get this one. So the original regular one is the light blue. So moderate fear is if the S&P is 500% between the 52-week high and low. So we've done a lot better there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So the original regular one is the light blue.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "500%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7550,
+    7596
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So the original regular one is the light blue.",
+  "context_fill_quotes": {
+    "entry_condition": "So the original regular one is the light blue."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So the original regular one is the light blue."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So moderate fear is if the S&P is 500% between the 52-week high and low."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

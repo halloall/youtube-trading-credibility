@@ -1,0 +1,73 @@
+{
+  "claim_id": "7788ca680798f0bc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "24e9fbb32fb05a4d",
+  "source_url": "https://chartmini.com/blog/common-trading-mistakes-beginners",
+  "published_at": "2026-07-29T00:00:00Z",
+  "title": "10 Trading Mistakes That Cost Beginners Thousands (And How to Fix Them) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "☐ I have a written trading plan with specific rules. ☐ I have backtested my strategy for 50+ trades with positive expectancy. ☐ I know my win rate, average R, and maximum drawdown. ☐ I use the 1% risk rule and can calculate position size. ☐ I have a daily loss limit and will stick to it. ☐ I keep a trading journal with emotional notes.",
+  "context": "☐ I have backtested my strategy for 50+ trades with positive expectancy. ☐ I know my win rate, average R, and maximum drawdown. ☐ I have a daily loss limit and will stick to it. ☐ I keep a trading journal with emotional notes.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "☐ I use the 1% risk rule and can calculate position size.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "☐ I have backtested my strategy for 50+ trades with positive expectancy. ☐ I know my win rate, average R, and maximum drawdown.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9140,
+    9189
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "☐ I have a daily loss limit and will stick to it.",
+  "context_fill_quotes": {
+    "timeframe": "☐ I have a daily loss limit and will stick to it."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "☐ I have a daily loss limit and will stick to it."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

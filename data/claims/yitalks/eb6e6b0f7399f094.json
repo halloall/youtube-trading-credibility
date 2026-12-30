@@ -1,0 +1,80 @@
+{
+  "claim_id": "eb6e6b0f7399f094",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "1ae5f17d3e05e082",
+  "source_url": "https://chartmini.com/blog/how-to-trade-futures-beginners",
+  "published_at": "2026-05-08T00:00:00Z",
+  "title": "How to trade futures: a complete beginner's roadmap | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Use for exits when speed matters more than price precision. A limit order buys or sells only at your specified price or better. A buy limit at 5,195.00 will only fill at 5,195.00 or lower. You control the entry price but risk the order not being filled if price doesn't reach your level. A stop order (stop-loss) becomes a market order when price reaches your specified level.",
+  "context": "Use for exits when speed matters more than price precision. A limit order buys or sells only at your specified price or better. You control the entry price but risk the order not being filled if price doesn't reach your level. A stop order (stop-loss) becomes a market order when price reaches your specified level.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A limit order buys or sells only at your specified price or better.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "You control the entry price but risk the order not being filled if price doesn't reach your level.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4227,
+    4294
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A limit order buys or sells only at your specified price or better.",
+  "context_fill_quotes": {
+    "entry_condition": "A limit order buys or sells only at your specified price or better."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A limit order buys or sells only at your specified price or better."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "You control the entry price but risk the order not being filled if price doesn't reach your level."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

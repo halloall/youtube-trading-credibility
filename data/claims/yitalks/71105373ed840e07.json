@@ -1,0 +1,81 @@
+{
+  "claim_id": "71105373ed840e07",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5490dc95135ed716",
+  "source_url": "https://chartmini.com/blog/wedge-pattern-trading-guide",
+  "published_at": "2026-11-03T00:00:00Z",
+  "title": "Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "For a falling wedge breakout: $$\\text{Target Price} = \\text{Breakout Price} + H_{\\text{base}}$$ For a rising wedge breakdown: $$\\text{Target Price} = \\text{Breakout Price} - H_{\\text{base}}$$ Consider an hourly chart setup on the Invesco QQQ Trust: Base swing high (Point A): $486.50 Base swing low (Point B): $474.00",
+  "context": "$$\\text{Target Price} = \\text{Breakout Price} + H_{\\text{base}}$$ For a rising wedge breakdown: Consider an hourly chart setup on the Invesco QQQ Trust: Base swing high (Point A): $486.50",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "$$\\text{Target Price} = \\text{Breakout Price} - H_{\\text{base}}$$",
+  "stop_rule": null,
+  "target_rule": "$$\\text{Target Price} = \\text{Breakout Price} - H_{\\text{base}}$$",
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2358,
+    2414
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Consider an hourly chart setup on the Invesco QQQ Trust:",
+  "context_fill_quotes": {
+    "asset": "Consider an hourly chart setup on the Invesco QQQ Trust:",
+    "timeframe": "Consider an hourly chart setup on the Invesco QQQ Trust:"
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Consider an hourly chart setup on the Invesco QQQ Trust:"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Consider an hourly chart setup on the Invesco QQQ Trust:"
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

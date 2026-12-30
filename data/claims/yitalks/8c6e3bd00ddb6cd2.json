@@ -1,0 +1,105 @@
+{
+  "claim_id": "8c6e3bd00ddb6cd2",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "73e3433fb90a9c39",
+  "source_url": "https://chartmini.com/blog/elliott-wave-theory-guide",
+  "published_at": "2026-04-06T00:00:00Z",
+  "title": "Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Volume begins increasing as price moves above Wave 2's starting high. Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun). Stop loss: Below the Wave 2 low. Target: 1.618× the length of Wave 1, measured from the Wave 2 low. If you missed Wave 3, Wave 4 offers a second entry point. How to identify Wave 4: Wave 3 has produced a strong rally with clear momentum.",
+  "context": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun). Stop loss: Below the Wave 2 low. If you missed Wave 3, Wave 4 offers a second entry point. How to identify Wave 4:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun).",
+  "exit_rule": "Target: 1.618× the length of Wave 1, measured from the Wave 2 low.",
+  "stop_rule": "Stop loss: Below the Wave 2 low.",
+  "target_rule": "Target: 1.618× the length of Wave 1, measured from the Wave 2 low.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4028,
+    4145
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun).",
+  "context_fill_quotes": {
+    "entry_condition": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun).",
+    "stop": "Stop loss: Below the Wave 2 low."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun)."
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop loss: Below the Wave 2 low."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Entry: Buy when price exceeds the Wave 1 high (confirmation that Wave 3 has begun)."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss: Below the Wave 2 low."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: 1.618× the length of Wave 1, measured from the Wave 2 low."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

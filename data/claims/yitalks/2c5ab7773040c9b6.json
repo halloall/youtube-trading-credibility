@@ -1,0 +1,70 @@
+{
+  "claim_id": "2c5ab7773040c9b6",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "858fc0c41c93fc78",
+  "source_url": "https://chartmini.com/blog/ninjatrader-backtesting-validating-your-futures-trading-strategies-2026",
+  "published_at": "2026-07-27T00:00:00Z",
+  "title": "NinjaTrader Strategy Analyzer: Futures Backtest Checklist | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The platform also includes sample strategies that can be used to learn the interface. This distinction matters. Strategy Analyzer is not a generic chart-scrolling tool and it does not convert an informal idea such as “buy strong support” into a test automatically. The decision rules must already exist in a strategy that NinjaTrader can execute.",
+  "context": "The platform also includes sample strategies that can be used to learn the interface. This distinction matters. The decision rules must already exist in a strategy that NinjaTrader can execute. The main test types available in the settings panel include:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Strategy Analyzer is not a generic chart-scrolling tool and it does not convert an informal idea such as “buy strong support” into a test automatically.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Strategy Analyzer is not a generic chart-scrolling tool and it does not convert an informal idea such as “buy strong support” into a test automatically."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

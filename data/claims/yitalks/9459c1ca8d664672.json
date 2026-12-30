@@ -1,0 +1,86 @@
+{
+  "claim_id": "9459c1ca8d664672",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5205046ca7ba0845",
+  "source_url": "https://chartmini.com/blog/the-5-deadly-day-trading-mistakes-that-will-blow-up-your-account-in-2026-2026",
+  "published_at": "2026-08-17T00:00:00Z",
+  "title": "5 Day Trading Mistakes to Avoid in 2026 | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "moving a target farther away after a sudden favorable candle switching from a fixed target to a trailing stop only after seeing the move exiting because the P&L number feels large, even though the original market condition has not changed. The issue is not that one exit method is always superior.",
+  "context": "moving a target farther away after a sudden favorable candle switching from a fixed target to a trailing stop only after seeing the move The issue is not that one exit method is always superior. Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods.",
+  "stop_rule": null,
+  "target_rule": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10102,
+    10232
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods.",
+  "context_fill_quotes": {
+    "target": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods.",
+    "exit": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods."
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Fixed targets, structural exits, trailing stops, time exits, partial exits, and combinations of these can all be testable methods."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,75 @@
+{
+  "claim_id": "0c6c8130d0e1388e",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "05098dd044c63083",
+  "source_url": "https://chartmini.com/blog/crypto-trading-for-beginners",
+  "published_at": "2026-03-13T00:00:00Z",
+  "title": "Crypto Trading for Beginners: A Realistic Guide to Getting Started (2026) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "This is not trading — it's a coin flip with catastrophic downside. Rule: As a beginner, use zero leverage. Trade spot markets only (buy and sell actual crypto, not leveraged derivatives). Once you have 6+ months of profitable spot trading, you can consider 2-5x leverage maximum. Because crypto trades 24/7, your position can move 20% against you while you sleep.",
+  "context": "This is not trading — it's a coin flip with catastrophic downside. Rule: As a beginner, use zero leverage. Once you have 6+ months of profitable spot trading, you can consider 2-5x leverage maximum. Because crypto trades 24/7, your position can move 20% against you while you sleep.",
+  "asset_class": "crypto",
+  "assets": [
+    "COIN"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Trade spot markets only (buy and sell actual crypto, not leveraged derivatives).",
+  "exit_rule": "Trade spot markets only (buy and sell actual crypto, not leveraged derivatives).",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Trade spot markets only (buy and sell actual crypto, not leveraged derivatives). Once you have 6+ months of profitable spot trading, you can consider 2-5x leverage maximum.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3619,
+    3685
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This is not trading — it's a coin flip with catastrophic downside.",
+  "context_fill_quotes": {
+    "asset": "This is not trading — it's a coin flip with catastrophic downside."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "This is not trading — it's a coin flip with catastrophic downside."
+    }
+  },
+  "rules_normalised": {
+    "asset": "COIN",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

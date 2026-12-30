@@ -1,0 +1,88 @@
+{
+  "claim_id": "fd8f0d627e79beaa",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "257667ec5240dde2",
+  "source_url": "https://chartmini.com/blog/how-to-set-stop-loss-and-take-profit-orders-a-guide-to-protecting-your-capital-2026",
+  "published_at": "2026-10-27T00:00:00Z",
+  "title": "Stop-Loss & Take-Profit: Levels, Orders, Position Size | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Pause the historical chart before clicking Next Bar when a setup appears. Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above. Step forward one bar at a time without moving the stop or target lines to fit unfolding candles.",
+  "context": "You can use ChartMini to rehearse the analytical half of pre-entry planning on historical daily stock candles and 5-minute forex or crypto bars: Pause the historical chart before clicking Next Bar when a setup appears. Step forward one bar at a time without moving the stop or target lines to fit unfolding candles. Apply your predeclared same-bar ambiguity rule whenever a single candle crosses both boundaries.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above.",
+  "exit_rule": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above.",
+  "stop_rule": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above.",
+  "target_rule": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11193,
+    11337
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You can use ChartMini to rehearse the analytical half of pre-entry planning on historical daily stock candles and 5-minute forex or crypto bars:",
+  "context_fill_quotes": {
+    "timeframe": "You can use ChartMini to rehearse the analytical half of pre-entry planning on historical daily stock candles and 5-minute forex or crypto bars:"
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You can use ChartMini to rehearse the analytical half of pre-entry planning on historical daily stock candles and 5-minute forex or crypto bars:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "Write down the exact entry price, structural invalidation level, buffered stop trigger, target price, and rounded unit quantity using the all-in downside formula above."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

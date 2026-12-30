@@ -1,0 +1,73 @@
+{
+  "claim_id": "74645cdb45f5a763",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "f9569be9400e73f7",
+  "source_url": "https://chartmini.com/blog/iron-condor-explained-a-complete-guide-to-neutral-market-options-trading-2026",
+  "published_at": "2026-08-08T00:00:00Z",
+  "title": "Iron Condor Explained: Payoff, Risk, and Breakevens | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "If such a rule is used, it should be tested as one explicit version against alternatives rather than presented as universally optimal. A short iron condor is generally short vega, so a decline in implied volatility can help the position while an increase can hurt it, all else equal. That does not imply:",
+  "context": "A rule such as “always open at 45 DTE” or “always close at 21 DTE” is a strategy parameter, not a law of options pricing. If such a rule is used, it should be tested as one explicit version against alternatives rather than presented as universally optimal. That does not imply: high implied volatility must fall",
+  "asset_class": "equity",
+  "assets": [
+    "DTE"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7665,
+    7786
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A rule such as “always open at 45 DTE” or “always close at 21 DTE” is a strategy parameter, not a law of options pricing.",
+  "context_fill_quotes": {
+    "asset": "A rule such as “always open at 45 DTE” or “always close at 21 DTE” is a strategy parameter, not a law of options pricing."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "A rule such as “always open at 45 DTE” or “always close at 21 DTE” is a strategy parameter, not a law of options pricing."
+    }
+  },
+  "rules_normalised": {
+    "asset": "DTE",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

@@ -1,0 +1,83 @@
+{
+  "claim_id": "23836c990b371ff0",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "e553929da9d7f810",
+  "source_url": "https://chartmini.com/blog/rsi-indicator-explained",
+  "published_at": "2026-06-28T00:00:00Z",
+  "title": "RSI Indicator Explained: How to Use the Relative Strength Index (Without Getting Fooled) | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "RSI: Makes a LOWER high (the momentum peak is lower than the previous one). Meaning: Buyers pushed price higher, but the buying momentum is weaker. The rally is losing steam. Action: Look for a sell setup at the next resistance level. Price: Makes a lower low (new trough). RSI: Makes a HIGHER low (the momentum trough is higher than the previous one).",
+  "context": "Meaning: Buyers pushed price higher, but the buying momentum is weaker. The rally is losing steam. Price: Makes a lower low (new trough). RSI: Makes a HIGHER low (the momentum trough is higher than the previous one).",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Meaning: Buyers pushed price higher, but the buying momentum is weaker.",
+  "exit_rule": "Action: Look for a sell setup at the next resistance level.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5788,
+    5859
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Meaning: Buyers pushed price higher, but the buying momentum is weaker.",
+  "context_fill_quotes": {
+    "entry_condition": "Meaning: Buyers pushed price higher, but the buying momentum is weaker."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Meaning: Buyers pushed price higher, but the buying momentum is weaker."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI: Makes a HIGHER low (the momentum trough is higher than the previous one)."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

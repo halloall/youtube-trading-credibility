@@ -1,0 +1,74 @@
+{
+  "claim_id": "935d1bec013b8cac",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "c3bfae0a98ba2dce",
+  "source_url": "https://chartmini.com/blog/smoothed-moving-average-tradingview",
+  "published_at": "2026-06-21T00:00:00Z",
+  "title": "Smoothed Moving Average (SMMA) in TradingView: Formula, Settings, and Uses | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "always use additional confluence (volume, momentum, structure) before acting. SMMA Use Case Decision Table Use SMMA when you want a smoother trend filter and do not need fast entry signals. It fits situations where stability matters more than responsiveness: holding a daily bias across multi-week trends, filtering noise on volatile instruments, or acting as the slow line in a multi-average stack.",
+  "context": "always use additional confluence (volume, momentum, structure) before acting. SMMA Use Case Decision Table It fits situations where stability matters more than responsiveness: holding a daily bias across multi-week trends, filtering noise on volatile instruments, or acting as the slow line in a multi-average stack. Because older bars are never fully dropped, SMMA produces a calmer line that flips less often than an SMA or EMA of the same length — useful when you want fewer whipsaws in trending conditions.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Use SMMA when you want a smoother trend filter and do not need fast entry signals.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6284,
+    6493
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It fits situations where stability matters more than responsiveness: holding a daily bias across multi-week trends, filtering noise on volatile instruments, or acting as the slow line in a multi-average stack.",
+  "context_fill_quotes": {
+    "timeframe": "It fits situations where stability matters more than responsiveness: holding a daily bias across multi-week trends, filtering noise on volatile instruments, or acting as the slow line in a multi-average stack."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It fits situations where stability matters more than responsiveness: holding a daily bias across multi-week trends, filtering noise on volatile instruments, or acting as the slow line in a multi-average stack."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

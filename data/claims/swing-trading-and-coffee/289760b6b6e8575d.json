@@ -1,0 +1,89 @@
+{
+  "claim_id": "289760b6b6e8575d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "2dba029cd91414d3",
+  "source_url": "https://swingtradingandcoffee.com/blog/swing-trading-discord",
+  "published_at": "2026-12-25T17:45:00Z",
+  "title": "How to Find the Best Swing Trading Discord, From Someone Who Runs One",
+  "language": "en",
+  "quoted_text": "Entry Price: $100 Target: $109 Stop: $97 Notes: A pullback in an uptrend. Price came back to its 21-day average on lighter volume, then bounced. Tap a line in the post to find it on the chart. The first post could still turn out to be right.",
+  "context": "Target: $109 Stop: $97 Price came back to its 21-day average on lighter volume, then bounced. Tap a line in the post to find it on the chart.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Target: $109",
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2485,
+    2613
+  ],
+  "context_fill_parts": [
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Target: $109",
+  "context_fill_quotes": {
+    "target": "Target: $109",
+    "timeframe": "Price came back to its 21-day average on lighter volume, then bounced."
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: $109"
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Price came back to its 21-day average on lighter volume, then bounced."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: $109"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

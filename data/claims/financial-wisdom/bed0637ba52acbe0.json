@@ -1,0 +1,78 @@
+{
+  "claim_id": "bed0637ba52acbe0",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KHlttie44A0",
+  "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+  "published_at": "2026-12-24T11:17:08Z",
+  "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+  "language": "en",
+  "quoted_text": "The price reclaimed the nine and 21 EMA. An entry at the close of this hourly bar could have given a trade with a risk of 2%. The fourth is the pullback to a gap. Price tests or reclaims an unfilled gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
+  "context": "The price reclaimed the nine and 21 EMA. An entry at the close of this hourly bar could have given a trade with a risk of 2%. Price tests or reclaims an unfilled gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "An entry at the close of this hourly bar could have given a trade with a risk of 2%.",
+  "filters": [
+    "ema",
+    "pullback",
+    "gap",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "An entry at the close of this hourly bar could have given a trade with a risk of 2%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15950,
+    16034
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An entry at the close of this hourly bar could have given a trade with a risk of 2%.",
+  "context_fill_quotes": {
+    "timeframe": "An entry at the close of this hourly bar could have given a trade with a risk of 2%."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "An entry at the close of this hourly bar could have given a trade with a risk of 2%."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

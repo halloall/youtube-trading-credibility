@@ -1,0 +1,83 @@
+{
+  "claim_id": "665ff92720655f71",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "5cea097cea1a237c",
+  "source_url": "https://chartmini.com/blog/copy-trading-2026-best-platforms-for-social-trading-success-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Best Copy Trading Platforms (2026): Verified Track Records | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "The closed-trade balance shows a $2,000 gain (+20%), yet the account's real liquidation equity is $9,500 (-5%). Both numbers come from the exact same account at the same timestamp. Any leaderboard that ranks traders by closed balance alone hides that -$2,500 open loss until the position finally liquidates. Now consider a follower who starts copying with $1,000.",
+  "context": "The closed-trade balance shows a $2,000 gain (+20%), yet the account's real liquidation equity is $9,500 (-5%). Both numbers come from the exact same account at the same timestamp. Now consider a follower who starts copying with $1,000. Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The closed-trade balance shows a $2,000 gain (+20%), yet the account's real liquidation equity is $9,500 (-5%). Any leaderboard that ranks traders by closed balance alone hides that -$2,500 open loss until the position finally liquidates.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 20.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "20%",
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8985,
+    9204
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:",
+  "context_fill_quotes": {
+    "exit": "Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:"
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Over the same period, their closed trades net +$180, their open copied positions carry a -$230 floating loss, and they pay a separate $20 monthly signal subscription fee that is not deducted inside the brokerage ledger:"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

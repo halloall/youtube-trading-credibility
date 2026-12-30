@@ -1,0 +1,76 @@
+{
+  "claim_id": "4c31a874a7df6b48",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "0e4ac1a9e53e22b5",
+  "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+  "published_at": "2026-06-05T00:00:00Z",
+  "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "An ETF (Exchange-Traded Fund) is a basket of securities (stocks, bonds, commodities, or a mix) that trades on a stock exchange like a regular stock. For day traders: SPY and QQQ are the gold standard. Their massive liquidity means $0.01 spreads, instant fills, and enough volume to handle any position size. Many full-time day traders trade ONLY SPY or QQQ.",
+  "context": "An ETF (Exchange-Traded Fund) is a basket of securities (stocks, bonds, commodities, or a mix) that trades on a stock exchange like a regular stock. For day traders: SPY and QQQ are the gold standard. Many full-time day traders trade ONLY SPY or QQQ. For swing traders: Sector ETFs let you trade a theme without the single-stock risk.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY",
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Their massive liquidity means $0.01 spreads, instant fills, and enough volume to handle any position size.",
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1221,
+    1270
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Many full-time day traders trade ONLY SPY or QQQ.",
+  "context_fill_quotes": {
+    "asset": "Many full-time day traders trade ONLY SPY or QQQ."
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Many full-time day traders trade ONLY SPY or QQQ."
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

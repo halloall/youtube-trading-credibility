@@ -1,0 +1,82 @@
+{
+  "claim_id": "eaaa0ce2f7878a19",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "74b7f660ce50c6f1",
+  "source_url": "https://chartmini.com/blog/order-types-explained",
+  "published_at": "2026-11-16T00:00:00Z",
+  "title": "Order Types Explained (2026): Market, Limit & Stop Rules | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Your broker places the order in the book where it can fill only at $99.00 or lower. With offers resting at $100.10, the order sits open. Even if an intraday candle wick dips down to touch $99.00, your 10 shares will not fill unless sufficient sell volume matches your position in the queue. Placing a buy limit at $101.00 expresses a very different intention.",
+  "context": "Your broker places the order in the book where it can fill only at $99.00 or lower. With offers resting at $100.10, the order sits open. Placing a buy limit at $101.00 expresses a very different intention. Because the current ask of $100.10 is lower than your $101.00 ceiling, the order becomes marketable immediately and fills against resting offers.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Placing a buy limit at $101.00 expresses a very different intention.",
+  "exit_rule": "Even if an intraday candle wick dips down to touch $99.00, your 10 shares will not fill unless sufficient sell volume matches your position in the queue.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1605,
+    1673
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Placing a buy limit at $101.00 expresses a very different intention.",
+  "context_fill_quotes": {
+    "entry_condition": "Placing a buy limit at $101.00 expresses a very different intention."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Placing a buy limit at $101.00 expresses a very different intention."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Because the current ask of $100.10 is lower than your $101.00 ceiling, the order becomes marketable immediately and fills against resting offers."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

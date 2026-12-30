@@ -1,0 +1,82 @@
+{
+  "claim_id": "17c1a60b61a4beae",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "KriLkWb705E",
+  "source_url": "https://www.youtube.com/watch?v=KriLkWb705E",
+  "published_at": "2026-11-09T07:57:06Z",
+  "title": "Are Large Gaps Down Good for Swing Trading?",
+  "language": "en",
+  "quoted_text": "So I think we nearly tripled our money in two years. But then look what happened. We bought gaps up here. Then the stock plunged. It did bounce around a bit and then we had a mega gap down and this one incidentally has never become profitable either.",
+  "context": "So I think we nearly tripled our money in two years. But then look what happened. Then the stock plunged. It did bounce around a bit and then we had a mega gap down and this one incidentally has never become profitable either.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "But then look what happened.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7813,
+    7841
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But then look what happened.",
+  "context_fill_quotes": {
+    "entry_condition": "But then look what happened."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But then look what happened."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It did bounce around a bit and then we had a mega gap down and this one incidentally has never become profitable either."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

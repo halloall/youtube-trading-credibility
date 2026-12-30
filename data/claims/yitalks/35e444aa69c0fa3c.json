@@ -1,0 +1,79 @@
+{
+  "claim_id": "35e444aa69c0fa3c",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "b44abada8be1145b",
+  "source_url": "https://chartmini.com/blog/forex-factory-economic-calendar-trading-major-economic-events-2026",
+  "published_at": "2026-11-22T00:00:00Z",
+  "title": "Forex Factory Calendar (2026): Setup, Tentative & Forecast | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws.",
+  "context": "The Forex Factory economic calendar is the standard daily schedule of macroeconomic releases used by retail and institutional currency traders. Each week, statistical bureaus and central banks publish interest rate decisions, payroll counts, GDP growth figures, and inflation readings that reprice currency pairs within seconds. Treating the Forex Factory calendar as a risk-filtering schedule rather than an instant entry trigger changes how you trade. Once you synchronize the clock to your local timezone, filter out low-impact yellow folders, check prior-month revisions",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    160,
+    303
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The Forex Factory economic calendar is the standard daily schedule of macroeconomic releases used by retail and institutional currency traders.",
+  "context_fill_quotes": {
+    "timeframe": "The Forex Factory economic calendar is the standard daily schedule of macroeconomic releases used by retail and institutional currency traders."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The Forex Factory economic calendar is the standard daily schedule of macroeconomic releases used by retail and institutional currency traders."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Many beginner traders use the calendar backward: they place market or pending stop orders seconds before an 8:30 AM release and immediately lose money to five-pip spread expansion, stop-loss slippage, and two-way whipsaws."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

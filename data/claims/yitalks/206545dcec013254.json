@@ -1,0 +1,86 @@
+{
+  "claim_id": "206545dcec013254",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "d9affd911c313fe8",
+  "source_url": "https://chartmini.com/blog/supply-and-demand-zones-trading",
+  "published_at": "2026-08-02T00:00:00Z",
+  "title": "Supply and demand zones: why they work better than traditional support and resistance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Here's my actual process when I trade a demand zone. I start by finding a fresh demand zone on the daily chart. Price needs to be above the zone and heading down toward it. Then I switch to the 1-hour or 4-hour chart and wait for price to enter the zone. I'm looking for a bullish rejection candle (hammer, engulfing, pin bar) inside the zone. I don't blindly buy when price touches the zone.",
+  "context": "I start by finding a fresh demand zone on the daily chart. Price needs to be above the zone and heading down toward it. I'm looking for a bullish rejection candle (hammer, engulfing, pin bar) inside the zone. I don't blindly buy when price touches the zone.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I don't blindly buy when price touches the zone.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5565,
+    5904
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I don't blindly buy when price touches the zone.",
+  "context_fill_quotes": {
+    "entry_condition": "I don't blindly buy when price touches the zone.",
+    "timeframe": "I start by finding a fresh demand zone on the daily chart."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I don't blindly buy when price touches the zone."
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "I start by finding a fresh demand zone on the daily chart."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I don't blindly buy when price touches the zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

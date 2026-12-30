@@ -1,0 +1,75 @@
+{
+  "claim_id": "29ff9846b001cb6e",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "OXGyUK4mh9A",
+  "source_url": "https://www.youtube.com/shorts/OXGyUK4mh9A",
+  "published_at": "2026-12-23T20:14:31Z",
+  "title": "MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理",
+  "language": "zh-Hans",
+  "quoted_text": "再次向下 形成 CISD 这里的 15 分钟 FVG 是第一个止盈位 第二个止盈位是 First FVG 的中线 也可以放在上沿",
+  "context": "再次向下 形成 CISD 第二个止盈位是 First FVG 的中线 也可以放在上沿",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这里的 15 分钟 FVG 是第一个止盈位",
+  "stop_rule": null,
+  "target_rule": "这里的 15 分钟 FVG 是第一个止盈位",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "这里的 15 分钟 FVG 是第一个止盈位"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

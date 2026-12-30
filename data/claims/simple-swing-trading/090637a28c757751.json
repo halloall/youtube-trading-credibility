@@ -1,0 +1,80 @@
+{
+  "claim_id": "090637a28c757751",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "qCIjZXoGjAc",
+  "source_url": "https://www.youtube.com/watch?v=qCIjZXoGjAc",
+  "published_at": "2026-12-16T18:07:47Z",
+  "title": "How to Use Machine Learning to Improve a Trading Strategy",
+  "language": "en",
+  "quoted_text": "And if you're doing sentiment analysis, then be very careful to see what data it was using. So, how to avoid overfitting when you're coding something like this? So, if you are buying on this candle here, then we need to ensure that we're only using data in this blue section and previous to that. So, I had a problem that I was actually buying on this candle to start with.",
+  "context": "And if you're doing sentiment analysis, then be very careful to see what data it was using. So, how to avoid overfitting when you're coding something like this? So, I had a problem that I was actually buying on this candle to start with. I was using the midpoint between the open and the close price, but of course, on this candle, we don't yet know the close price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, I had a problem that I was actually buying on this candle to start with.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    14011,
+    14087
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, I had a problem that I was actually buying on this candle to start with.",
+  "context_fill_quotes": {
+    "entry_condition": "So, I had a problem that I was actually buying on this candle to start with."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, I had a problem that I was actually buying on this candle to start with."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I was using the midpoint between the open and the close price, but of course, on this candle, we don't yet know the close price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

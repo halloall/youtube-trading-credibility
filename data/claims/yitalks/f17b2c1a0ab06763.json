@@ -1,0 +1,88 @@
+{
+  "claim_id": "f17b2c1a0ab06763",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "a8ae5584fc8922e4",
+  "source_url": "https://chartmini.com/blog/moving-average-trading-strategies-that-actually-work-in-2026-2026",
+  "published_at": "2026-10-28T00:00:00Z",
+  "title": "Moving Average Trading Strategies: 5 Rule Sets & Lag Math | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion: Compression (Normalized width falls into the lowest historical quartile) indicates that short, medium, and longer lookback averages have converged during a consolidation range.",
+  "context": "Combine dynamic moving-average pullbacks with horizontal support and resistance zones when you want structural price anchors. A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion: Early expansion (M1 > M2 > M3 with width increasing from a compressed base) signals a move out of congestion. Late extension (Normalized width reaches extreme highs) warns that price has stretched far from the slow average (M3_t), where chasing new breakout entries carries poor structural reward-to-risk.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion:",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5707,
+    5863
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion:",
+  "context_fill_quotes": {
+    "entry_condition": "A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion:"
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A moving-average ribbon plots three or more averages (M1_t, M2_t, M3_t, ordered from fastest to slowest) to evaluate multi-horizon alignment and dispersion:"
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Late extension (Normalized width reaches extreme highs) warns that price has stretched far from the slow average (M3_t), where chasing new breakout entries carries poor structural reward-to-risk."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Late extension (Normalized width reaches extreme highs) warns that price has stretched far from the slow average (M3_t), where chasing new breakout entries carries poor structural reward-to-risk."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

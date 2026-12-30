@@ -1,0 +1,73 @@
+{
+  "claim_id": "a143d96023348d38",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "931b507bffda4767",
+  "source_url": "https://chartmini.com/blog/mastering-ichimoku-cloud-advanced-strategies-for-stock-traders-2026",
+  "published_at": "2026-08-03T00:00:00Z",
+  "title": "Advanced Ichimoku Strategies for Stock Traders | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Replay practice can expose vague rules, but simulated results have inherent limitations and do not establish live performance. Two traders can say they tested the same “Ichimoku breakout strategy” while testing materially different systems. One may use adjusted daily bars and regular-session closes.",
+  "context": "Advanced testing should separate setup quality from execution assumptions and from the later profitability calculation. Replay practice can expose vague rules, but simulated results have inherent limitations and do not establish live performance. One may use adjusted daily bars and regular-session closes. Another may include pre-market data on an intraday chart, accept intrabar cloud breaks, and exclude earnings days after seeing losses.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1539,
+    1598
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "One may use adjusted daily bars and regular-session closes.",
+  "context_fill_quotes": {
+    "timeframe": "One may use adjusted daily bars and regular-session closes."
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "One may use adjusted daily bars and regular-session closes."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

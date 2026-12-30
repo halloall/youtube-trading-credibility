@@ -1,0 +1,80 @@
+{
+  "claim_id": "a9d48031da763cfc",
+  "channel": "已泰",
+  "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+  "source_type": "blog",
+  "source_id": "9d3f3e5a81a77e56",
+  "source_url": "https://chartmini.com/blog/protective-put-strategy-using-options-as-portfolio-insurance-2026",
+  "published_at": "2026-01-26T00:00:00Z",
+  "title": "Protective Put Strategy: Using Options as Portfolio Insurance | ChartMini Blog",
+  "language": "en",
+  "quoted_text": "Fix: Understand the ex-dividend calendar and strike selection dynamics when combining options strategies. If your protective put is ITM near expiration, you face assignment risk. Do you want to sell the stock? If not, you need to close or roll the put before expiration. Fix: Don't just buy puts and forget them.",
+  "context": "Fix: Understand the ex-dividend calendar and strike selection dynamics when combining options strategies. If your protective put is ITM near expiration, you face assignment risk. If not, you need to close or roll the put before expiration. Fix: Don't just buy puts and forget them.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Fix: Don't just buy puts and forget them.",
+  "exit_rule": "Do you want to sell the stock?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "If your protective put is ITM near expiration, you face assignment risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    15876,
+    15917
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Fix: Don't just buy puts and forget them.",
+  "context_fill_quotes": {
+    "entry_condition": "Fix: Don't just buy puts and forget them."
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Fix: Don't just buy puts and forget them."
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If your protective put is ITM near expiration, you face assignment risk."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}
