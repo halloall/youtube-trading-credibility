@@ -80,7 +80,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add MEMORY.md TODO.md .github/workflows/claims-batch.yml docs/batch-runner.md scripts/incremental/run_batch.py src/incremental tests/test_incremental_runner.py
+          git add MEMORY.md TODO.md docs/batch-runner.md scripts/incremental/run_batch.py src/incremental tests/test_incremental_runner.py
           git diff --cached --stat
           git commit -m "feat(incremental): add claims batch runner"
           for i in 1 2 3 4 5; do
@@ -107,3 +107,5 @@ jobs:
             sleep $((i * 5))
             if [ "$i" = "5" ]; then exit 1; fi
           done
+
+# rerun 2
