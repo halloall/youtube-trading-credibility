@@ -1,6 +1,260 @@
 {
-  "generated_at": "2026-12-30T04:40:59+00:00",
+  "generated_at": "2026-12-30T04:50:37+00:00",
   "price_data_through": "2026-12-29",
+  "price_files": {
+    "AAPL": {
+      "path": "data/daily/ticker=AAPL/part.parquet",
+      "exists": true,
+      "rows": 11603,
+      "sha256": "aaaeec66fe819fe7d2331ab41894fb17ad513ab7ed7105b6c6ab39def2efd888"
+    },
+    "ALL": {
+      "path": "data/daily/ticker=ALL/part.parquet",
+      "exists": true,
+      "rows": 8450,
+      "sha256": "cdcf5099f58c368574239edefe6e0903cfa5242e16a5c6478dfa8a7c4d5c1e24"
+    },
+    "AMD": {
+      "path": "data/daily/ticker=AMD/part.parquet",
+      "exists": true,
+      "rows": 11791,
+      "sha256": "eda80adbefb7c5ee11879cd005a060a1c0148145bba049c8f175ce0156d646ce"
+    },
+    "AMZN": {
+      "path": "data/daily/ticker=AMZN/part.parquet",
+      "exists": true,
+      "rows": 7451,
+      "sha256": "bfdaa114d6a60198a83f706ff36cab5ec9cf28333abd23ea6b339c7da272e9d2"
+    },
+    "BALL": {
+      "path": "data/daily/ticker=BALL/part.parquet",
+      "exists": true,
+      "rows": 13577,
+      "sha256": "ef4caf94b8da2dd51a74b58db507712eeaa895db7318ce6ff6bcfeb3718bf3c4"
+    },
+    "BNB-USD": {
+      "path": "data/daily/ticker=BNB-USD/part.parquet",
+      "exists": true,
+      "rows": 3338,
+      "sha256": "9ba86b97c78f916a3bb22edb39e72cc5aed523b2fba2854ebbe29a14102fab02"
+    },
+    "BTC-USD": {
+      "path": "data/daily/ticker=BTC-USD/part.parquet",
+      "exists": true,
+      "rows": 4487,
+      "sha256": "aff875a96070c880c0061514e1f52a1d7510040c59bc02d353b8df0cfcdbafda"
+    },
+    "CB": {
+      "path": "data/daily/ticker=CB/part.parquet",
+      "exists": true,
+      "rows": 8498,
+      "sha256": "62048524c728e9e83d1eaa1aa00040ff4e2b46f3a530280b4c7c4ea9f608e4cb"
+    },
+    "COIN": {
+      "path": "data/daily/ticker=COIN/part.parquet",
+      "exists": true,
+      "rows": 1434,
+      "sha256": "194f68fc375d801455f3a69dfd1b033df3973c7b4b4e927f4d12805f21e4c494"
+    },
+    "DIA": {
+      "path": "data/daily/ticker=DIA/part.parquet",
+      "exists": true,
+      "rows": 7280,
+      "sha256": "552f2e63f061cc26e4ba9aa81f802abae320a2a446f763b53efa8fecec030c3b"
+    },
+    "DOGE-USD": {
+      "path": "data/daily/ticker=DOGE-USD/part.parquet",
+      "exists": true,
+      "rows": 3338,
+      "sha256": "7a9bd13f74fe4d056cbb4c8e7f164ab10ec3e60a8b56d98ab7eb49fc5025e032"
+    },
+    "DXY": {
+      "path": "data/daily/ticker=DXY/part.parquet",
+      "exists": true,
+      "rows": 14216,
+      "sha256": "314f0f200e221681cbe375d45155eb0df4c4bdf1a804f91bb71fefeaf8c25e39"
+    },
+    "ETH-USD": {
+      "path": "data/daily/ticker=ETH-USD/part.parquet",
+      "exists": true,
+      "rows": 3338,
+      "sha256": "561aed58d01b50d0206aa098261f664511063f716fc081ab2226f2dd78f74b23"
+    },
+    "ETR": {
+      "path": "data/daily/ticker=ETR/part.parquet",
+      "exists": true,
+      "rows": 13757,
+      "sha256": "6116cfda3a2fbed5ef8cf9eab9056c7c15f19499449d1a68d6d92276c497dd68"
+    },
+    "EURUSD": {
+      "path": "data/daily/ticker=EURUSD/part.parquet",
+      "exists": true,
+      "rows": 5987,
+      "sha256": "2e26e30ce99fa523c2177b41485cb2dc2729b1906e83fabd016592f69b9f741e"
+    },
+    "GLD": {
+      "path": "data/daily/ticker=GLD/part.parquet",
+      "exists": true,
+      "rows": 5561,
+      "sha256": "c9817d75fb3671d52e7b04292dbd4d384f358f73ee84724afd817ae6c966fcb6"
+    },
+    "GOOGL": {
+      "path": "data/daily/ticker=GOOGL/part.parquet",
+      "exists": true,
+      "rows": 5625,
+      "sha256": "b7fbc9dd79fa80218471a6a6181d6a3b8cfd5b1ec4f75ff8d2a5d4e70411745b"
+    },
+    "INTC": {
+      "path": "data/daily/ticker=INTC/part.parquet",
+      "exists": true,
+      "rows": 11791,
+      "sha256": "29bc708a5aa6d2218b9eb0965e4b6e3f4fe2ce303b770b535941b9976711d3cd"
+    },
+    "IWM": {
+      "path": "data/daily/ticker=IWM/part.parquet",
+      "exists": true,
+      "rows": 6686,
+      "sha256": "36678663964b89c9e88b688546fe54bda57fafb5dc00b6cb5ef2cfba8899d63e"
+    },
+    "LH": {
+      "path": "data/daily/ticker=LH/part.parquet",
+      "exists": true,
+      "rows": 9254,
+      "sha256": "83540d08dc09c966fcbbbda24d08f8cabd4099dabb9dd41ed0fc0ea6d9e88af8"
+    },
+    "MAR": {
+      "path": "data/daily/ticker=MAR/part.parquet",
+      "exists": true,
+      "rows": 7237,
+      "sha256": "386cee97b7a477657d18ccd493563b10d7d887c858105ccd0613f244ebd548ff"
+    },
+    "MCD": {
+      "path": "data/daily/ticker=MCD/part.parquet",
+      "exists": true,
+      "rows": 15221,
+      "sha256": "fd562fef2ec82b1ab54d8c3350aee5efe824f96f49c1de0ece78109645d1e3a3"
+    },
+    "META": {
+      "path": "data/daily/ticker=META/part.parquet",
+      "exists": true,
+      "rows": 3673,
+      "sha256": "c321602c30b1a23d0394335d54ddb2e6cb5902fad2f140f650a4819c6e97ed1f"
+    },
+    "MLM": {
+      "path": "data/daily/ticker=MLM/part.parquet",
+      "exists": true,
+      "rows": 8269,
+      "sha256": "0c86515219a19d90a234574d0136025726dd2f778132d4f797694ba23d209968"
+    },
+    "MSFT": {
+      "path": "data/daily/ticker=MSFT/part.parquet",
+      "exists": true,
+      "rows": 10277,
+      "sha256": "21b7c33a3b2b50e7e679045442b01aea3cf70153038c9191ca12d1560949e32e"
+    },
+    "MU": {
+      "path": "data/daily/ticker=MU/part.parquet",
+      "exists": true,
+      "rows": 10726,
+      "sha256": "4483f0e7ce8ff19725c03f5e0aa717c5cb1db03b9f131ea25152b22e2dd45224"
+    },
+    "NOW": {
+      "path": "data/daily/ticker=NOW/part.parquet",
+      "exists": true,
+      "rows": 3644,
+      "sha256": "14a96d9c96c9bf3af135fe96d7a58ea1d39092426f21518a15c7ab4f524f4927"
+    },
+    "NVDA": {
+      "path": "data/daily/ticker=NVDA/part.parquet",
+      "exists": true,
+      "rows": 7026,
+      "sha256": "411351c2c3045efba6c3e2fa4b92cdbc727e0b277105e2ae23d09cce228ee394"
+    },
+    "PLTR": {
+      "path": "data/daily/ticker=PLTR/part.parquet",
+      "exists": true,
+      "rows": 1568,
+      "sha256": "5cba51612fcd92ff7751a8de98f2381dcec5413a7965708ab28483e954676b51"
+    },
+    "PM": {
+      "path": "data/daily/ticker=PM/part.parquet",
+      "exists": true,
+      "rows": 4726,
+      "sha256": "75039dc988648e0f39937c511ea74be38f056157a003f6d715368c88b8ba127d"
+    },
+    "QQQ": {
+      "path": "data/daily/ticker=QQQ/part.parquet",
+      "exists": true,
+      "rows": 6994,
+      "sha256": "a88c2e9ef351f4788b8b67405ed18c1c1ae8eb6c75e28df050784b8548b34980"
+    },
+    "RKLB": {
+      "path": "data/daily/ticker=RKLB/part.parquet",
+      "exists": true,
+      "rows": 1529,
+      "sha256": "d5ac677c041b2de0b26453df51f8e6b776002b5fe28b79c66000cba1bfe82616"
+    },
+    "SHOP": {
+      "path": "data/daily/ticker=SHOP/part.parquet",
+      "exists": true,
+      "rows": 2919,
+      "sha256": "c370a3c6fe10d95b2ddb15ca790d7fed4d45819141a409fcce7ac5f51496cd42"
+    },
+    "SOL-USD": {
+      "path": "data/daily/ticker=SOL-USD/part.parquet",
+      "exists": true,
+      "rows": 2455,
+      "sha256": "fb6e7da7df60a476427c20718d78ba25ef68694246202a21f1ec554ab0584ad0"
+    },
+    "SPCX": {
+      "path": "data/daily/ticker=SPCX/part.parquet",
+      "exists": true,
+      "rows": 137,
+      "sha256": "4f3f16d2e5d7b399c9be8adc8e7154ee45a11265bcba40680f1ef4afe7d62119"
+    },
+    "SPY": {
+      "path": "data/daily/ticker=SPY/part.parquet",
+      "exists": true,
+      "rows": 8536,
+      "sha256": "f4556f0d00bc3b4e3a860b64fcffe1b99a56964180cda73d6a6801c251ee7f9d"
+    },
+    "TLT": {
+      "path": "data/daily/ticker=TLT/part.parquet",
+      "exists": true,
+      "rows": 6143,
+      "sha256": "83ecd58a02d1ea7e5c42e267433dceb3c5471c2041eb45c6ebb6c37f93345e1d"
+    },
+    "TSLA": {
+      "path": "data/daily/ticker=TSLA/part.parquet",
+      "exists": true,
+      "rows": 4150,
+      "sha256": "7992f013b2b90bf03af308c6ce28cb4e681e1c1af1a37cc7c83c89ae708cdd8c"
+    },
+    "TSM": {
+      "path": "data/daily/ticker=TSM/part.parquet",
+      "exists": true,
+      "rows": 7349,
+      "sha256": "c95df34217e0542a27c88df8b7fd7f2e897c73e5f6ae0c16d71fcc7dc9a3dbb2"
+    },
+    "USO": {
+      "path": "data/daily/ticker=USO/part.parquet",
+      "exists": true,
+      "rows": 5212,
+      "sha256": "ae4b20d660b0017614b2a3540aeda96cd73207abcf1ada36bf3eeedad65b62b0"
+    },
+    "VIX": {
+      "path": "data/daily/ticker=VIX/part.parquet",
+      "exists": true,
+      "rows": 9343,
+      "sha256": "8db2f1cce71ac22d3f6203520215412be998ad87ea93ddbde7ea81cbc779e85e"
+    },
+    "XYZ": {
+      "path": "data/daily/ticker=XYZ/part.parquet",
+      "exists": true,
+      "rows": 2791,
+      "sha256": "3c7d87893c5acc6b6d3567bc5db44f2b69feac1e7577103e163bbc916576ac86"
+    }
+  },
   "horizons": [
     {
       "key": "1w",

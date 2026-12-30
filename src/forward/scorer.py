@@ -9,6 +9,7 @@ No fees or slippage are applied here.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -621,6 +622,169 @@ def _claim_with_source_text(root: Path, claim: dict[str, Any]) -> dict[str, Any]
     return merged
 
 
+def _fingerprint_price_file(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"exists": False, "rows": 0, "sha256": None}
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    rows = int(len(pd.read_parquet(path, columns=["date"])))
+    return {"exists": True, "rows": rows, "sha256": digest.hexdigest()}
+
+
+def price_file_fingerprints(
+    root: str | Path, tickers: list[str] | set[str]
+) -> dict[str, dict[str, Any]]:
+    """Return path, row count and SHA-256 hash for each daily price file."""
+    root_path = Path(root).resolve()
+    fingerprints: dict[str, dict[str, Any]] = {}
+    for ticker in sorted({str(value) for value in tickers if value}):
+        rel = f"data/daily/ticker={ticker}/part.parquet"
+        fingerprints[ticker] = {
+            "path": rel,
+            **_fingerprint_price_file(root_path / rel),
+        }
+    return fingerprints
+
+
+def format_stale_price_files(stale: list[dict[str, Any]]) -> str:
+    labels: list[str] = []
+    for row in stale:
+        ticker = row.get("ticker") or "forward_summary"
+        reason = row.get("reason")
+        labels.append(f"{ticker} ({reason})" if reason else str(ticker))
+    return ", ".join(labels)
+
+
+def check_forward_price_freshness(root: str | Path) -> list[dict[str, Any]]:
+    """Return stale price-file entries for stored forward results.
+
+    Compares the SHA-256 hash, row count and existence stored in
+    data/forward/summary.json with each current daily price file. An empty list
+    means the stored forward results match current files, or no stored forward
+    results exist yet.
+    """
+    root_path = Path(root).resolve()
+    forward_dir = root_path / "data" / "forward"
+    summary_path = forward_dir / "summary.json"
+    calls_path = forward_dir / "calls.json"
+    if not summary_path.is_file():
+        if calls_path.is_file():
+            return [
+                {
+                    "ticker": None,
+                    "path": "data/forward/summary.json",
+                    "reason": "missing_forward_summary",
+                    "detail": "calls.json exists but summary.json is missing; rescore forward returns",
+                }
+            ]
+        return []
+    try:
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [
+            {
+                "ticker": None,
+                "path": "data/forward/summary.json",
+                "reason": "invalid_forward_summary",
+                "detail": str(exc),
+            }
+        ]
+    if not isinstance(summary, dict):
+        return [
+            {
+                "ticker": None,
+                "path": "data/forward/summary.json",
+                "reason": "invalid_forward_summary",
+                "detail": "summary.json must be a JSON object",
+            }
+        ]
+    stored = summary.get("price_files")
+    if not isinstance(stored, dict):
+        return [
+            {
+                "ticker": None,
+                "path": "data/forward/summary.json",
+                "reason": "missing_price_file_fingerprints",
+                "detail": "stored forward results have no price file fingerprints; rescore forward returns",
+            }
+        ]
+    stale: list[dict[str, Any]] = []
+    for ticker in sorted(str(key) for key in stored):
+        entry = stored.get(ticker)
+        if not isinstance(entry, dict):
+            stale.append(
+                {
+                    "ticker": ticker,
+                    "path": f"data/daily/ticker={ticker}/part.parquet",
+                    "reason": "invalid_price_file_fingerprint",
+                }
+            )
+            continue
+        rel = str(entry.get("path") or f"data/daily/ticker={ticker}/part.parquet")
+        current = _fingerprint_price_file(root_path / rel)
+        stored_exists = bool(entry.get("exists", entry.get("sha256") is not None))
+        if stored_exists != current["exists"]:
+            stale.append(
+                {
+                    "ticker": ticker,
+                    "path": rel,
+                    "reason": "price_file_missing" if stored_exists else "price_file_added",
+                    "stored_rows": entry.get("rows"),
+                    "current_rows": current["rows"],
+                    "stored_sha256": entry.get("sha256"),
+                    "current_sha256": current["sha256"],
+                }
+            )
+            continue
+        if current["exists"] and (
+            entry.get("sha256") != current["sha256"]
+            or entry.get("rows") != current["rows"]
+        ):
+            stale.append(
+                {
+                    "ticker": ticker,
+                    "path": rel,
+                    "reason": "price_file_changed",
+                    "stored_rows": entry.get("rows"),
+                    "current_rows": current["rows"],
+                    "stored_sha256": entry.get("sha256"),
+                    "current_sha256": current["sha256"],
+                }
+            )
+    if calls_path.is_file():
+        try:
+            calls = json.loads(calls_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            return stale + [
+                {
+                    "ticker": None,
+                    "path": "data/forward/calls.json",
+                    "reason": "invalid_forward_calls",
+                    "detail": str(exc),
+                }
+            ]
+        if isinstance(calls, list):
+            referenced: set[str] = set()
+            for call in calls:
+                if not isinstance(call, dict):
+                    continue
+                for field in ("asset", "benchmark"):
+                    value = call.get(field)
+                    if value:
+                        referenced.add(str(value))
+            for ticker in sorted(referenced - set(stored)):
+                stale.append(
+                    {
+                        "ticker": ticker,
+                        "path": f"data/daily/ticker={ticker}/part.parquet",
+                        "reason": "not_fingerprinted",
+                    }
+                )
+    return stale
+
+
 def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     root_path = Path(root).resolve()
     claims = load_claims(root_path)
@@ -729,6 +893,13 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
             date_source_split.get(str(call.get("date_source") or "claim"), 0) + 1
         )
     price_through = max(all_used_dates).isoformat() if all_used_dates else None
+    price_tickers = {
+        str(call.get(key))
+        for call in calls
+        for key in ("asset", "benchmark")
+        if call.get(key)
+    }
+    price_files = price_file_fingerprints(root_path, price_tickers)
     channels = aggregate_calls(calls)
 
     horizon_outcomes: dict[str, Any] = {}
@@ -762,6 +933,7 @@ def score_from_root(root: str | Path) -> tuple[list[dict[str, Any]], dict[str, A
     summary: dict[str, Any] = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "price_data_through": price_through,
+        "price_files": price_files,
         "horizons": [
             {"key": key, "label": label, "trading_days": days}
             for key, label, days in HORIZONS
@@ -970,8 +1142,15 @@ def write_forward_outputs(root: str | Path, calls: list[dict[str, Any]], summary
 
 def run_forward_scoring(root: str | Path) -> dict[str, Any]:
     root_path = Path(root).resolve()
+    stale_before = check_forward_price_freshness(root_path)
     calls, summary = score_from_root(root_path)
     write_forward_outputs(root_path, calls, summary)
+    stale_after = check_forward_price_freshness(root_path)
+    if stale_after:
+        raise ForwardError(
+            "forward price freshness check failed after scoring: "
+            + format_stale_price_files(stale_after)
+        )
     counts = {
         "claims_checked": summary["input_counts"]["claims_total"],
         "directional_claims": summary["input_counts"]["directional_claims"],
@@ -986,4 +1165,9 @@ def run_forward_scoring(root: str | Path) -> dict[str, Any]:
         "date_post": summary["date_source_split"].get("post", 0),
         "date_none": summary["date_source_split"].get("none", 0),
     }
-    return {"calls": calls, "summary": summary, "counts": counts}
+    return {
+        "calls": calls,
+        "summary": summary,
+        "counts": counts,
+        "stale_price_files": stale_before,
+    }

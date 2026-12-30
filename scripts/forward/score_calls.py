@@ -17,18 +17,44 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from forward.scorer import ForwardError, run_forward_scoring  # noqa: E402
+from forward.scorer import (  # noqa: E402
+    ForwardError,
+    check_forward_price_freshness,
+    format_stale_price_files,
+    run_forward_scoring,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score forward returns for dated channel calls.")
     parser.add_argument("--root", default=str(ROOT), help="Repo root (default: repo root)")
+    parser.add_argument(
+        "--check-freshness",
+        action="store_true",
+        help="Check stored forward results against current price files and exit 1 when stale",
+    )
     args = parser.parse_args(argv)
+    if args.check_freshness:
+        stale = check_forward_price_freshness(args.root)
+        if stale:
+            print(
+                "FAIL: stale forward price inputs: "
+                + format_stale_price_files(stale),
+                file=sys.stderr,
+            )
+            return 1
+        print("PASS: forward price inputs match stored forward results")
+        return 0
     try:
         result = run_forward_scoring(args.root)
     except (ForwardError, FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if result.get("stale_price_files"):
+        print(
+            "Stale forward price inputs detected and rescored: "
+            + format_stale_price_files(result["stale_price_files"])
+        )
     counts = result["counts"]
     print("forward " + " ".join(f"{key}={value}" for key, value in counts.items()))
     print(

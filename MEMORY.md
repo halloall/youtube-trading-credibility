@@ -2,6 +2,10 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-30 (Forward rescore and price freshness guard)
+
+- Rescored all 1,398 forward calls across 11 channels on latest main, including the merged discovery promotion and rebuilt BTC-USD series. Relative to the 1,397 calls stored before the fix, 195 calls changed (505 horizon values; 166 BTC-USD, 22 ETH-USD, 4 DOGE-USD, 2 SOL-USD, 1 BNB-USD; max raw-return change 51.10 bp at 1w; 15 open 1m horizons became scored, 2 no-next-bar calls became open); the extra call is Laofeng's new QQQ call and final call metrics match the 28f3d0d1 rebuild. No existing channel changed a forward band; Laofeng is gray at all horizons. Added `price_files` fingerprints (path, exists, rows, SHA-256) for 42 price files in `data/forward/summary.json`, stale-price guard in `src/forward/scorer.py` and `scripts/data/check_freshness.py` (`forward_prices` group), `--check-freshness` verification step in `.github/workflows/forward.yml`, and tests in `tests/test_forward.py` and `tests/test_freshness.py`. Regenerated forward bands, scorecards and site (121 pages); full pytest and `scripts/validate.py --samples` pass. See `docs/forward-returns.md`.
+
 ## 2026-12-30 (Five approved discovery picks promoted; free audio + whisper first pass)
 
 - Promoted exactly five owner-approved discovery picks from `candidates.yaml` into `channels.yaml` (25 tracked channels): 已泰 `UCLIFrck8EUhjRySvJAALa9Q` `@Yitalks` (rule_score 4), Laofeng Trading `UC6WClMPoj6kuZCG556SWnBg` `@laofengtrading` (4), Financial Wisdom `UC3z9dDPBBClk-9IJJlXuMQg` `@FinancialWisdom` (3), Data Trader `UCwIsRM8qBXobpAnzVJ0c4IQ` `@DataTraders` (3) and 交易倫 - AT `UCGTDHRerNo4eIyaliexDxtA` `@LunTrading` (3), with channel URLs and rule evidence from `candidates.yaml`/`docs/discovery.md`. Added `scan: true` entries in `config/claims_sources.yaml` and `sources.yaml`, plus `band: gray`/rule evidence in `channels.yaml`; all start gray until tested. Removed only these 5 from `candidates.yaml` (49 -> 44); EllyDTrades, Theta Profits, Louis Trading, mio来了 and Raghee Horner were left untouched.

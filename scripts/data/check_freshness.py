@@ -5,10 +5,12 @@ Reads data/manifest.json and the stored Parquet parts, finds the newest
 timestamp per source group, prints a short table and exits 1 when:
 - the newest daily equity date is older than 5 trading days (weekday calendar,
   no holiday library), or
-- the newest BTC 5m timestamp is older than 3 days.
+- the newest BTC 5m timestamp is older than 3 days, or
+- a daily price file used by stored forward results no longer matches the
+  SHA-256 hash and row count recorded in data/forward/summary.json.
 
-`--max-staleness-days` overrides both limits. BTC 1m is shown for information.
-This script never writes into data/.
+`--max-staleness-days` overrides both age limits. BTC 1m is shown for
+information. This script never writes into data/.
 """
 
 from __future__ import annotations
@@ -22,6 +24,15 @@ from pathlib import Path
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+SRC = REPO_ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from forward.scorer import (  # noqa: E402
+    check_forward_price_freshness,
+    format_stale_price_files,
+)
+
 DEFAULT_DAILY_LIMIT = 5
 DEFAULT_BTC_5M_LIMIT = 3
 DEFAULT_BTC_1M_LIMIT = 3
@@ -232,6 +243,53 @@ def check_freshness(
             "enforced": False,
         })
 
+    # Stored forward results: daily price files must match recorded fingerprints.
+    forward_dir = root / "data" / "forward"
+    forward_summary = forward_dir / "summary.json"
+    forward_calls = forward_dir / "calls.json"
+    if forward_summary.is_file() or forward_calls.is_file():
+        try:
+            stale_forward = check_forward_price_freshness(root)
+        except Exception as exc:  # unreadable parquet or malformed state must fail loudly
+            stale_forward = [
+                {"ticker": "forward_summary", "reason": f"check_failed: {exc}"}
+            ]
+        if stale_forward:
+            rows.append({
+                "group": "forward_prices",
+                "newest": "STALE",
+                "age_days": "n/a",
+                "status": "FAIL",
+                "detail": "stale price series: " + format_stale_price_files(stale_forward),
+                "enforced": True,
+            })
+            ok = False
+        else:
+            fingerprint_count = 0
+            try:
+                summary = json.loads(forward_summary.read_text(encoding="utf-8"))
+                if isinstance(summary, dict):
+                    fingerprint_count = len(summary.get("price_files") or {})
+            except (OSError, json.JSONDecodeError):
+                fingerprint_count = 0
+            rows.append({
+                "group": "forward_prices",
+                "newest": "MATCH",
+                "age_days": "0",
+                "status": "OK",
+                "detail": f"{fingerprint_count} price files match stored forward results",
+                "enforced": True,
+            })
+    else:
+        rows.append({
+            "group": "forward_prices",
+            "newest": "none",
+            "age_days": "n/a",
+            "status": "INFO",
+            "detail": "no stored forward results (not enforced)",
+            "enforced": False,
+        })
+
     return rows, ok
 
 
@@ -259,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{row['group']:<16} {row['newest']:<30} {row['age_days']:>10}  {row['status']}")
     print()
     for row in rows:
-        if row["group"] in ("daily_equities", "btc_5m"):
+        if row["group"] in ("daily_equities", "btc_5m", "forward_prices"):
             print(f"{row['group']}: {row['detail']}")
     if ok:
         print("PASS: required data is fresh")

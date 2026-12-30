@@ -15,9 +15,12 @@ from scripts.site.build_site import render_forward_section
 from forward.aliases import load_asset_aliases
 from forward.scorer import (
     benchmark_for_ticker,
+    check_forward_price_freshness,
     run_forward_scoring,
     score_from_root,
 )
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 DATES = [
     date(2026, 1, 2),
@@ -598,3 +601,70 @@ def test_claim_ticker_gains_a_price_when_daily_series_is_added(tmp_path: Path):
     assert call["horizons"]["1w"]["status"] == "scored"
     assert call["horizons"]["1w"]["raw_return"] == pytest.approx(0.10)
     assert summary["excluded"]["by_reason"]["unknown_ticker"] == 0
+
+
+def test_price_file_freshness_guard_and_rescore(tmp_path: Path, capsys):
+    root = _base_root(tmp_path)
+    _write_inputs(
+        root,
+        [_claim("long1", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z")],
+    )
+    assert forward_main(["--root", str(root)]) == 0
+    capsys.readouterr()
+
+    summary_path = root / "data" / "forward" / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert set(summary["price_files"]) == {"AAA", "SPY"}
+    assert summary["price_files"]["AAA"]["exists"] is True
+    assert summary["price_files"]["AAA"]["rows"] == len(DATES)
+    assert len(summary["price_files"]["AAA"]["sha256"]) == 64
+    assert check_forward_price_freshness(root) == []
+    assert forward_main(["--root", str(root), "--check-freshness"]) == 0
+
+    # Change the exit close in AAA; hash and stored return become stale.
+    _write_daily(root, "AAA", [90, 100, 101, 102, 103, 104], [91, 102, 104, 106, 108, 111])
+    stale = check_forward_price_freshness(root)
+    assert [row["ticker"] for row in stale] == ["AAA"]
+    assert stale[0]["reason"] == "price_file_changed"
+    assert stale[0]["stored_rows"] == len(DATES)
+    assert stale[0]["current_rows"] == len(DATES)
+
+    assert forward_main(["--root", str(root), "--check-freshness"]) == 1
+    captured = capsys.readouterr()
+    assert "FAIL: stale forward price inputs" in captured.err
+    assert "AAA" in captured.err
+
+    assert forward_main(["--root", str(root)]) == 0
+    captured = capsys.readouterr()
+    assert "Stale forward price inputs detected and rescored" in captured.out
+    assert "AAA" in captured.out
+    assert check_forward_price_freshness(root) == []
+    assert forward_main(["--root", str(root), "--check-freshness"]) == 0
+    calls = json.loads(
+        (root / "data" / "forward" / "calls.json").read_text(encoding="utf-8")
+    )
+    assert calls[0]["horizons"]["1w"]["raw_return"] == pytest.approx(111.0 / 100.0 - 1.0)
+
+
+def test_freshness_guard_rejects_summary_without_fingerprints(tmp_path: Path):
+    root = _base_root(tmp_path)
+    _write_inputs(
+        root,
+        [_claim("long1", "Stock Channel", "long", ["AAA"], "2026-01-02T12:00:00Z")],
+    )
+    assert forward_main(["--root", str(root)]) == 0
+    summary_path = root / "data" / "forward" / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary.pop("price_files", None)
+    summary_path.write_text(json.dumps(summary), encoding="utf-8")
+
+    stale = check_forward_price_freshness(root)
+    assert stale[0]["reason"] == "missing_price_file_fingerprints"
+    assert forward_main(["--root", str(root), "--check-freshness"]) == 1
+
+
+def test_forward_workflow_runs_price_freshness_guard():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "forward.yml").read_text(
+        encoding="utf-8"
+    )
+    assert "score_calls.py --check-freshness" in workflow

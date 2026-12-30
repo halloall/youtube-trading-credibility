@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -113,6 +114,52 @@ def test_stale_btc_5m_fails(tmp_path):
     assert by_group["daily_equities"]["status"] == "OK"
     assert by_group["btc_5m"]["status"] == "FAIL"
     assert float(by_group["btc_5m"]["age_days"]) > 3
+
+
+def test_stale_forward_price_file_fails(tmp_path):
+    cf = load_freshness()
+    data_dir = make_data(
+        tmp_path,
+        daily=["2026-12-24", "2026-12-28"],
+        btc5=["2026-12-28 23:10:00+00:00"],
+        btc1=["2026-12-28 23:20:00+00:00"],
+    )
+    daily_path = data_dir / "daily" / "ticker=AAA" / "part.parquet"
+    row_count = len(pd.read_parquet(daily_path))
+    digest = hashlib.sha256(daily_path.read_bytes()).hexdigest()
+    forward_dir = data_dir / "forward"
+    forward_dir.mkdir(parents=True, exist_ok=True)
+    (forward_dir / "summary.json").write_text(
+        json.dumps(
+            {
+                "price_files": {
+                    "AAA": {
+                        "path": "data/daily/ticker=AAA/part.parquet",
+                        "exists": True,
+                        "rows": row_count,
+                        "sha256": digest,
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    now = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+
+    rows, ok = cf.check_freshness(data_dir, now=now)
+    assert ok is True
+    by_group = {row["group"]: row for row in rows}
+    assert by_group["forward_prices"]["status"] == "OK"
+    assert "1 price files match stored forward results" in by_group["forward_prices"]["detail"]
+
+    changed = pd.read_parquet(daily_path)
+    changed["close"] = [2.0] * len(changed)
+    changed.to_parquet(daily_path, index=False)
+    rows, ok = cf.check_freshness(data_dir, now=now)
+    assert ok is False
+    by_group = {row["group"]: row for row in rows}
+    assert by_group["forward_prices"]["status"] == "FAIL"
+    assert "AAA" in by_group["forward_prices"]["detail"]
 
 
 def test_cli_override_flag(tmp_path):

@@ -153,6 +153,70 @@ is `src/forward/aliases.py`.
   number, and mark the row as thin. There is no separate minimum for a channel
   total; every horizon is judged on its own `n`.
 
+## Latest rescore and freshness guard (2026-12-30)
+
+- The current tree has 1,398 eligible calls across 11 channels; all were
+  rescored on the current daily price files, including the rebuilt BTC-USD
+  series (4,487 rows through 2026-12-29). Relative to the 1,397 calls stored
+  before the fix, 195 calls changed (505 horizon values): 166 BTC-USD, 22
+  ETH-USD, 4 DOGE-USD, 2 SOL-USD and 1 BNB-USD. The remaining call is a new
+  QQQ call from 老冯交易 | Laofeng Trading added by the merged discovery
+  promotion; that channel is gray at every horizon. Non-BTC raw returns did
+  not change; their excess returns changed where BTC-USD is the crypto
+  benchmark.
+- Horizon status changes: 15 open 1-month BTC-USD horizons became scored, and
+  2 BTC-USD calls dated 2026-12-28 moved from `no_next_bar` to `open` (entry
+  2026-12-29).
+- Largest absolute return change at each horizon:
+
+| Horizon | Max raw-return change | Max excess-return change |
+| --- | ---: | ---: |
+| 1 week (5 trading days) | 51.10 bp | 15.49 bp |
+| 1 month (21 trading days) | 22.23 bp | 18.08 bp |
+| 1 quarter (63 trading days) | 21.91 bp | 11.96 bp |
+| 1 year (252 trading days) | 19.88 bp | 15.98 bp |
+
+- Channels with changed summary numbers: Quantified Strategies, The
+  Algorithmic Advantage, The Inner Circle Trader, The Rumers, Swing Trading
+  and Coffee, PyQuant News, 投机实验室 and 罗尼交易指南. `投机实验室` at 1
+  month moved from n=192 to n=207, hit rate 46.35% to 50.24%, open calls 50 to
+  35, and average excess return -0.90% to -0.84%. `罗尼交易指南` open calls
+  moved from 27/53/135/204 to 29/55/137/206 at 1w/1m/1q/1y.
+- **No existing channel changed a forward band at any horizon.** All 11
+  channel bands before and after (Laofeng Trading is new, so it has no before
+  band):
+
+| Channel | 1w (before -> after) | 1m (before -> after) | 1q (before -> after) | 1y (before -> after) |
+| --- | --- | --- | --- | --- |
+| Algomatic Trading Database | black -> black | black -> black | black -> black | gray -> gray |
+| HangukQuant Research | gray -> gray | gray -> gray | gray -> gray | gray -> gray |
+| PyQuant News | red -> red | red -> red | red -> red | gray -> gray |
+| Quantified Strategies | red -> red | black -> black | black -> black | black -> black |
+| Swing Trading and Coffee | gray -> gray | gray -> gray | gray -> gray | gray -> gray |
+| The Algorithmic Advantage | black -> black | black -> black | gray -> gray | gray -> gray |
+| The Inner Circle Trader | black -> black | red -> red | black -> black | gray -> gray |
+| The Rumers | black -> black | black -> black | red -> red | black -> black |
+| 投机实验室 | black -> black | black -> black | black -> black | gray -> gray |
+| 罗尼交易指南 | black -> black | black -> black | black -> black | gray -> gray |
+| 老冯交易 | Laofeng Trading | — -> gray | — -> gray | — -> gray | — -> gray |
+
+### Price-file freshness guard
+
+- `data/forward/summary.json` stores `price_files` for every ticker used by a
+  call (asset and benchmark): relative path, `exists`, row count and SHA-256
+  hash. The current output covers 42 daily price files. Hash and row count are
+  used instead of mtime because a git checkout changes file mtimes.
+- `scripts/forward/score_calls.py` compares stored fingerprints with current
+  files before scoring. When a file is changed, missing, added or has no
+  stored fingerprint, it prints `Stale forward price inputs detected and
+  rescored: <list>` and rescores every call. `--check-freshness` exits 1 and
+  lists every stale series.
+- `scripts/data/check_freshness.py` adds an enforced `forward_prices` group.
+  It fails loudly with the stale series when any stored price file no longer
+  matches its recorded hash and row count.
+- `.github/workflows/forward.yml` runs `score_calls.py --check-freshness`
+  after scoring, so a bad or partial scoring run fails.
+
 ## Limits
 
 - Forward scoring only sees claims that name an asset we can map to a stored
@@ -177,7 +241,8 @@ is `src/forward/aliases.py`.
   `date_source` (`claim`, `video` or `post`), entry date and price, asset source
   and detail, `repeat_count`, each horizon's numbers and status.
 - `data/forward/summary.json`: input counts, `date_source_split`, excluded
-  counts by reason and channel, `horizon_outcomes`, `dedup`, benchmarks, and per
+  counts by reason and channel, `horizon_outcomes`, `dedup`, benchmarks,
+  `price_files` (path, row count and SHA-256 hash per price file), and per
   channel / per horizon aggregates.
 - `data/forward/summary.md`: readable version of the summary.
 - `data/forward/excluded_claims.json`: every excluded directional claim with its
@@ -187,6 +252,7 @@ Run with:
 
 ```sh
 uv run python scripts/forward/score_calls.py
+uv run python scripts/forward/score_calls.py --check-freshness
 ```
 
 No result is investment advice.
