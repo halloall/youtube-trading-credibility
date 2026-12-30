@@ -8,8 +8,8 @@
   "published_at": "2026-09-27T23:08:16Z",
   "title": "ICT策略回测有效，实盘为什么失效？5个原因与修复方法",
   "language": "zh-Hans",
-  "quoted_text": "实盘入场、止损和止盈变了 假设你的回测规则是等待价格回到FVG再入场 实盘看到强势位移后却立即追价 回测使用结构止损 实盘为了少亏一点把止损压得更紧 回测固定看2R 实盘浮盈0.5R就因为害怕回撤而平仓",
-  "context": "假设你的回测规则是等待价格回到FVG再入场 实盘看到强势位移后却立即追价 实盘为了少亏一点把止损压得更紧 回测固定看2R",
+  "quoted_text": "假设你的回测规则是等待价格回到FVG再入场 实盘看到强势位移后却立即追价 回测使用结构止损 实盘为了少亏一点把止损压得更紧 回测固定看2R 实盘浮盈0.5R就因为害怕回撤而平仓 即使图表形态完全相同",
+  "context": "而是你的决策环境改变了 如果想重新理解ICT的流动性、订单块和FVG 可以先阅读ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 本文重点不再解释概念 而是检查这些概念在执行过程中有没有被你偷偷改写 1. 2. 你把预期当成了MSS确认 价格扫过低点后开始反弹 很多人马上认为MSS即将出现 于是先买入 可是“可能发生”不等于“已经确认” 市场还可能再次扫低、回到区间 甚至直接延续原来的方向 此时你交易的是扫流动性加主观猜测 不是原本回测的扫流动性加MSS确认 规则很简单：模型要求MSS 就等MSS 模型要求位移 就等有意义的位移 模型要求回撤到FVG 就不要用追价替代回撤 ICT交易的优势不在于预测每一根K线 而在于用条件过滤掉没有完成的形态 关于MSS本身的结构判断 可参考什么是ICT Market Structure Shift（MSS） 3. 实盘入场、止损和止盈变了 4. 亏损时改变了风险管理 回测不会让你害怕 实盘账户会 你原计划每笔承担1R 价格触及失效点后却移动止损、扩大止损 或者在亏损时加仓 最后把正常的-1R变成-2R甚至更大 问题不在这笔交易是否看错 而在亏损没有被限制在系统允许的范围内 风险必须在进场前确定：入场价、失效点、仓位大小和最大损失都要先算好 止损不是证明你错了 而是定义这笔交易何时不再符合原来的逻辑 若某次亏损超过预设R值 应把它标记为“执行错误” 单独统计 不要和正常止损混在一起 5. 连续亏损后不断重写策略 任何有统计基础的策略都会出现亏损串 问题是 交易者往往经历三五笔亏损就改掉入场条件 接着又因为错过行情而换回原规则 最后永远没有足够样本判断系统是否有优势 在开始实盘前先设定复盘门槛 例如完成100笔有效交易后才做一次系统评估 评估时看胜率、平均R、期望值、最大回撤、连续亏损长度和执行偏差 而不是只看最近几笔结果 如果回测本来就显示可能连续亏损五到七笔 实盘出现同样的序列并不能单独证明策略失效 从回测到实盘的五步过渡法 写出模型：明确方向偏见、流动性、位置、确认、入场触发、止损、目标和不交易条件 逐根K线回测：隐藏未来走势 一根一根向前推进",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -31,25 +31,14 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    1075,
-    1090
-  ],
-  "context_fill_parts": [
-    "stop"
-  ],
-  "field_source": "context",
-  "field_source_sentence": "实盘为了少亏一点把止损压得更紧",
-  "context_fill_quotes": {
-    "stop": "实盘为了少亏一点把止损压得更紧"
-  },
-  "field_sources": {
-    "stop_rule": {
-      "source": "context",
-      "quote": "实盘为了少亏一点把止损压得更紧"
-    }
-  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
@@ -71,7 +60,7 @@
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
-  "merged_count": 3,
+  "merged_count": 4,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

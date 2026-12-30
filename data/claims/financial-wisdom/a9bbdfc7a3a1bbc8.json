@@ -8,8 +8,8 @@
   "published_at": "2026-11-16T15:12:17Z",
   "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
   "language": "en",
-  "quoted_text": "A business may remain excellent while its share price forms a poor setup. A company may eventually recover after the stop is hit, yet the original trade can still have failed. Investment quality, entry quality and current risk are related but separate questions. One useful test is to ask whether you would buy the position today if you did not already own it.",
-  "context": "A business may remain excellent while its share price forms a poor setup. A company may eventually recover after the stop is hit, yet the original trade can still have failed. One useful test is to ask whether you would buy the position today if you did not already own it. Another is to write the strongest evidence against the trade before entry.",
+  "quoted_text": "A company may eventually recover after the stop is hit, yet the original trade can still have failed. Investment quality, entry quality and current risk are related but separate questions. One useful test is to ask whether you would buy the position today if you did not already own it. Another is to write the strongest evidence against the trade before entry.",
+  "context": "",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -31,39 +31,19 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    5899,
-    5996
-  ],
-  "context_fill_parts": [
-    "entry_condition"
-  ],
-  "field_source": "context",
-  "field_source_sentence": "One useful test is to ask whether you would buy the position today if you did not already own it.",
-  "context_fill_quotes": {
-    "entry_condition": "One useful test is to ask whether you would buy the position today if you did not already own it."
-  },
-  "field_sources": {
-    "entry_rule": {
-      "source": "context",
-      "quote": "One useful test is to ask whether you would buy the position today if you did not already own it."
-    }
-  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": "long",
-    "entry_blocks": [
-      {
-        "block": "generic",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "Another is to write the strongest evidence against the trade before entry."
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
@@ -73,7 +53,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.2,
+  "confidence": 0.15,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

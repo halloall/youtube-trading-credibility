@@ -1,0 +1,110 @@
+{
+  "claim_id": "1ab00fa8a4bc1f90",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "341d9ac50460a92b",
+  "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+  "published_at": "2026-12-28T13:51:41Z",
+  "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+  "language": "zh-Hans",
+  "quoted_text": "2028 年营收预估下修 2.3% 下修后的 2027 年与 2028 年营收年增率分别为 84% 与 52% 与此同时 高盛将 12 个月目标价同步调降至 18 900 元 高盛维持\"买进\"评等的逻辑基础在于 服务器整体需求持续成长",
+  "context": "与此同时 900 元 高盛维持\"买进\"评等的逻辑基础在于 服务器整体需求持续成长 且 AI 服务器设计复杂度提升 这直接有利于信骅出货量的扩张以及单机芯片用量的增加 从而支撑其长期成长动能",
+  "asset_class": "equity",
+  "assets": [
+    "GS"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "高盛维持\"买进\"评等的逻辑基础在于",
+  "exit_rule": "高盛将 12 个月目标价同步调降至 18",
+  "stop_rule": null,
+  "target_rule": "高盛将 12 个月目标价同步调降至 18",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "2028 年营收预估下修 2.3% 下修后的 2027 年与 2028 年营收年增率分别为 84% 与 52%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2028 年",
+    "raw": [
+      "2.3%",
+      "84%",
+      "52%",
+      "2028 年"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    772,
+    789
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "高盛维持\"买进\"评等的逻辑基础在于",
+  "context_fill_quotes": {
+    "entry_condition": "高盛维持\"买进\"评等的逻辑基础在于"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "高盛维持\"买进\"评等的逻辑基础在于",
+      "window": "paragraph",
+      "distance_chars": 7
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "高盛维持\"买进\"评等的逻辑基础在于",
+      "window": "paragraph",
+      "distance_chars": 7
+    }
+  },
+  "rules_normalised": {
+    "asset": "GS",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "从而支撑其长期成长动能"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "高盛将 12 个月目标价同步调降至 18"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe.",
+  "missing_field": "timeframe",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

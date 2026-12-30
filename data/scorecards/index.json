@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T09:33:01+00:00",
+  "generated_at": "2026-12-30T13:02:14+00:00",
   "computed_on": "2026-12-30",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
   "min_claims": 3,
   "min_trades": 100,
   "min_claim_trades": 20,
-  "multiple_testing_attempts": 102,
+  "multiple_testing_attempts": 104,
   "cost_bps_side": 5.0,
   "low_cost_bps_side": 2.0,
   "cost_levels": {
@@ -33,7 +33,7 @@
     "duplicate_penalty": 5.0,
     "max_duplicate_penalty": 20.0
   },
-  "channel_count": 9,
+  "channel_count": 12,
   "channels": [
     {
       "name": "The Algorithmic Advantage",
@@ -140,31 +140,99 @@
       ]
     },
     {
+      "name": "已泰",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "tested_claims": 1,
+      "total_trades": 454,
+      "score": 48.51,
+      "band": "gray",
+      "reason": "Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": 55.94,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 1,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": 48.51,
+          "band": "gray",
+          "reason": "Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": 55.94,
+          "band": "gray",
+          "reason": "Gray: 1 tested claims (minimum 3) and 454 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 1,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-30",
+      "blocked_claims": [
+        "1685cf36fe43c450"
+      ],
+      "no_signal_claims": [],
+      "claims": [
+        {
+          "claim_id": "44a07b0f0ce0f294",
+          "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+          "asset": "SPY",
+          "timeframe": "1d",
+          "rule_source": "mixed",
+          "interpretation": "literal",
+          "defaults": {},
+          "trades": 454,
+          "profit_factor": 1.1480226332273211,
+          "total_return": 0.3070155293793897,
+          "max_drawdown": 0.24632000152053596,
+          "random_control_percentile": 0.455,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": 0.193644817713023,
+          "score": 48.51,
+          "winning": true,
+          "score_2bp": 55.94,
+          "adjusted_percentile_2bp": 0.0,
+          "profit_factor_2bp": 1.297333596446172,
+          "total_return_2bp": 0.6358872180418207,
+          "max_drawdown_2bp": 0.22422890695905912,
+          "random_control_percentile_2bp": 0.455,
+          "out_of_sample_return_2bp": 0.2636268896567975,
+          "winning_2bp": true,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        }
+      ]
+    },
+    {
       "name": "PyQuant News",
       "channel_id": "web-pyquantnews",
       "tested_claims": 8,
       "total_trades": 3510,
-      "score": 21.71,
+      "score": 21.65,
       "band": "black",
-      "reason": "Black: score 21.71 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.",
+      "reason": "Black: score 21.65 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.",
       "cost_bps_side": 5.0,
-      "score_2bp": 26.17,
+      "score_2bp": 26.11,
       "band_2bp": "black",
-      "reason_2bp": "Black: score 26.17 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.",
+      "reason_2bp": "Black: score 26.11 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty.",
       "winning_claims_2bp": 4,
       "low_cost_bps_side": 2.0,
       "cost_levels": {
         "5": {
           "cost_bps_side": 5.0,
-          "score": 21.71,
+          "score": 21.65,
           "band": "black",
-          "reason": "Black: score 21.71 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty."
+          "reason": "Black: score 21.65 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty."
         },
         "2": {
           "cost_bps_side": 2.0,
-          "score": 26.17,
+          "score": 26.11,
           "band": "black",
-          "reason": "Black: score 26.17 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty."
+          "reason": "Black: score 26.11 is below the 40 black threshold across 8 tested claims and 3510 trades after a 15-point duplicate-rule penalty."
         }
       },
       "winning_claims": 4,
@@ -174,7 +242,9 @@
       "blocked_claims": [
         "55bcb5a8210b6a6d",
         "69995e3a5f9e4241",
-        "77c49dd516ddb9d9"
+        "77c49dd516ddb9d9",
+        "87b1d8fd9b58ec79",
+        "da08cc56fd3b8ff1"
       ],
       "no_signal_claims": [],
       "claims": [
@@ -328,12 +398,12 @@
           "total_return": -0.919790800597574,
           "max_drawdown": 0.953054220542922,
           "random_control_percentile": 0.995,
-          "adjusted_percentile": 0.49,
+          "adjusted_percentile": 0.48,
           "out_of_sample_return": 0.4809241794160668,
-          "score": 30.07,
+          "score": 29.82,
           "winning": false,
-          "score_2bp": 30.8,
-          "adjusted_percentile_2bp": 0.49,
+          "score_2bp": 30.55,
+          "adjusted_percentile_2bp": 0.48,
           "profit_factor_2bp": 0.28361345191809134,
           "total_return_2bp": -0.8934542922836605,
           "max_drawdown_2bp": 0.9474192593816142,
@@ -876,10 +946,12 @@
       "duplicate_penalty": 10.0,
       "computed_on": "2026-12-30",
       "blocked_claims": [
+        "0ad769c4e05ddc45",
         "0d1e7f02ea4e3a74",
         "0dade134e3b77712",
         "12347f0f41fb8cd8",
         "1d06f47299b8080d",
+        "31c6b999cb9c567e",
         "381dc039380965f2",
         "39e71ecdd2371f00",
         "3dac300833062768",
@@ -889,6 +961,7 @@
         "4aead28691501412",
         "6526f7ad1e5b84ea",
         "66fbcf8c11e589a2",
+        "6d22629753820372",
         "6d2d37c2099ab0f1",
         "7265874122edaca4",
         "7c65c9220b6d7f42",
@@ -900,6 +973,7 @@
         "e8c8f701091ab197",
         "e94db514f94d59e6",
         "f2eb96cd35bb62a1",
+        "faeed49f5ecc3643",
         "fcbcf704904da589"
       ],
       "no_signal_claims": [],
@@ -1337,6 +1411,7 @@
         "10c6937ce7652fcf",
         "1964df721b64778a",
         "1a738d761dc090f6",
+        "2b23a9779cc6bb15",
         "34886288fa24e0e4",
         "368b44bc7323a92d",
         "3752d7c70de0ed63",
@@ -1503,12 +1578,12 @@
           "total_return": 0.203179601726454,
           "max_drawdown": 0.06870183500312069,
           "random_control_percentile": 0.995,
-          "adjusted_percentile": 0.49,
+          "adjusted_percentile": 0.48,
           "out_of_sample_return": 0.17347254332647588,
-          "score": 65.6,
+          "score": 65.35,
           "winning": true,
-          "score_2bp": 73.05,
-          "adjusted_percentile_2bp": 0.49,
+          "score_2bp": 72.8,
+          "adjusted_percentile_2bp": 0.48,
           "profit_factor_2bp": 1.5548251114734177,
           "total_return_2bp": 0.3542140560903706,
           "max_drawdown_2bp": 0.04690702063094863,
@@ -2728,15 +2803,15 @@
     {
       "name": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "tested_claims": 21,
-      "total_trades": 25867,
+      "tested_claims": 22,
+      "total_trades": 26513,
       "score": 0.0,
       "band": "black",
-      "reason": "Black: score 0.00 is below the 40 black threshold across 21 tested claims and 25867 trades after a 20-point duplicate-rule penalty.",
+      "reason": "Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty.",
       "cost_bps_side": 5.0,
       "score_2bp": 0.0,
       "band_2bp": "black",
-      "reason_2bp": "Black: score 0.00 is below the 40 black threshold across 21 tested claims and 25867 trades after a 20-point duplicate-rule penalty.",
+      "reason_2bp": "Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty.",
       "winning_claims_2bp": 8,
       "low_cost_bps_side": 2.0,
       "cost_levels": {
@@ -2744,13 +2819,13 @@
           "cost_bps_side": 5.0,
           "score": 0.0,
           "band": "black",
-          "reason": "Black: score 0.00 is below the 40 black threshold across 21 tested claims and 25867 trades after a 20-point duplicate-rule penalty."
+          "reason": "Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty."
         },
         "2": {
           "cost_bps_side": 2.0,
           "score": 0.0,
           "band": "black",
-          "reason": "Black: score 0.00 is below the 40 black threshold across 21 tested claims and 25867 trades after a 20-point duplicate-rule penalty."
+          "reason": "Black: score 0.00 is below the 40 black threshold across 22 tested claims and 26513 trades after a 20-point duplicate-rule penalty."
         }
       },
       "winning_claims": 7,
@@ -2771,7 +2846,10 @@
         "379ba5de8f0d8d81",
         "3f4910ea6fc35ff9",
         "4188bc31ba3ce08a",
+        "4786d6ed9a74a9e4",
         "4d0bb112c0f237eb",
+        "5b8a2bbde9a8f985",
+        "5cf193d69d7f4b2e",
         "62fabcf407558fbb",
         "6a22e371a10acab1",
         "6e4d703c654981c1",
@@ -2780,12 +2858,16 @@
         "7f0e337371e892c5",
         "843aff8604e1485e",
         "8477b0908b514df5",
+        "8df7d38883a68b5d",
+        "977cced420f866c0",
         "9cf3bd72ebe969ea",
         "9de8c230f77bfd60",
         "a64118e0dd753009",
+        "b149452a848ff79c",
         "b6303b2784f99fa5",
         "b998bd3bfdc8412c",
         "ba1d93ebe1fd19db",
+        "c7ea89b2802ed2b8",
         "c81acb0abd8f34c9",
         "cc1846b029c1f5b3",
         "daa6bc9c8d34da4d",
@@ -3270,6 +3352,35 @@
           "excluded_reason": null
         },
         {
+          "claim_id": "be1aea9a1e1d6fef",
+          "title": "180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！",
+          "asset": "QQQ",
+          "timeframe": "5m",
+          "rule_source": "mixed",
+          "interpretation": "literal",
+          "defaults": {},
+          "trades": 646,
+          "profit_factor": 0.4926864417191925,
+          "total_return": -0.5285421400248429,
+          "max_drawdown": 0.5285421400248429,
+          "random_control_percentile": 0.285,
+          "adjusted_percentile": 0.0,
+          "out_of_sample_return": -0.18861076763746132,
+          "score": 10.83,
+          "winning": false,
+          "score_2bp": 24.56,
+          "adjusted_percentile_2bp": 0.0,
+          "profit_factor_2bp": 0.700946822530956,
+          "total_return_2bp": -0.3054420345767648,
+          "max_drawdown_2bp": 0.3114590252915574,
+          "random_control_percentile_2bp": 0.285,
+          "out_of_sample_return_2bp": -0.08342827280757315,
+          "winning_2bp": false,
+          "counted": true,
+          "duplicate_of": null,
+          "excluded_reason": null
+        },
+        {
           "claim_id": "cab3112311184766",
           "title": "969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）",
           "asset": "QQQ",
@@ -3604,6 +3715,83 @@
           "excluded_reason": "fewer_than_20_trades"
         }
       ]
+    },
+    {
+      "name": "Trade with Pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-30",
+      "blocked_claims": [
+        "c1b5c8050ffccf71"
+      ],
+      "no_signal_claims": [],
+      "claims": []
+    },
+    {
+      "name": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2026-12-30",
+      "blocked_claims": [
+        "aaa1f0e18e509eea",
+        "fb8c15a17904ee0f"
+      ],
+      "no_signal_claims": [],
+      "claims": []
     },
     {
       "name": "The Inner Circle Trader",

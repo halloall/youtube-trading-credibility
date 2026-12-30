@@ -1,0 +1,84 @@
+{
+  "claim_id": "bdd8842d9f798a92",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "c9dda35f4b9a72c9",
+  "source_url": "https://www.financialwisdomtv.com/post/how-i-trade-rules-based-consolidation-breakouts-without-emotion",
+  "published_at": "2026-01-03T17:42:21Z",
+  "title": "Consolidation Breakout Strategy: Rules Without Emotion",
+  "language": "en",
+  "quoted_text": "Trend Comes First A lateral consolidation must be preceded by a trend. My rule: Price must be above the 20-week moving average On the daily chart, this equates roughly to the 100-day moving average No trend, no trade. Defining the Consolidation Structure",
+  "context": "I primarily trade this pattern on the weekly chart. Why? Evidence Check Is the sample broad enough to include difficult markets? Do the results include spreads, fees, slippage and failed signals?",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2749,
+    2800
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I primarily trade this pattern on the weekly chart.",
+  "context_fill_quotes": {
+    "timeframe": "I primarily trade this pattern on the weekly chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "I primarily trade this pattern on the weekly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 649
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "I primarily trade this pattern on the weekly chart.",
+      "window": "bounded_1500",
+      "distance_chars": 649
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

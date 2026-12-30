@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T09:27:37+00:00",
+  "generated_at": "2026-12-30T12:54:31+00:00",
   "source": "data/claims/index.jsonl",
-  "testable_claims": 816,
-  "cluster_count": 406,
+  "testable_claims": 821,
+  "cluster_count": 411,
   "thresholds": {
     "shingle_size": 3,
     "shingle_jaccard": 0.55,
@@ -14,7 +14,7 @@
     "rule": "Same channel, asset, side, normalised rule text and stop/exit values collapse into one backtest cluster inside the rolling window; the newest claim date is kept, repeat_count and source_videos are stored. Forward scoring stays per call and per video or post."
   },
   "blog_video_matches": {
-    "matches_loaded": 7,
+    "matches_loaded": 19,
     "collapsed_clusters": 0,
     "by_channel": {},
     "rule": "A blog post claim and its matched video claim (data/claims/blog_video_matches.json) in the same channel and inside the idea window collapse when they state the same normalised idea; the matched pair uses a looser rule-text threshold and stores preferred_source with the fullest side leading the cluster."
@@ -33,6 +33,15 @@
     "algorithmic-advantage": {
       "channel": "The Algorithmic Advantage",
       "channel_id": "web-algoadvantage",
+      "testable_claims": 2,
+      "clusters": 2,
+      "repeated_clusters": 0,
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
+    },
+    "financial-wisdom": {
+      "channel": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
       "testable_claims": 2,
       "clusters": 2,
       "repeated_clusters": 0,
@@ -90,6 +99,24 @@
       "testable_claims": 45,
       "clusters": 32,
       "repeated_clusters": 9,
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
+    },
+    "trade-with-pat": {
+      "channel": "Trade with Pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "testable_claims": 1,
+      "clusters": 1,
+      "repeated_clusters": 0,
+      "multi_video_clusters": 0,
+      "cross_source_clusters": 0
+    },
+    "yitalks": {
+      "channel": "已泰",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "testable_claims": 2,
+      "clusters": 2,
+      "repeated_clusters": 0,
       "multi_video_clusters": 0,
       "cross_source_clusters": 0
     }
@@ -2368,6 +2395,288 @@
         "extractor_version": "rules-v2",
         "review": "pending",
         "channel_slug": "algorithmic-advantage"
+      }
+    },
+    {
+      "cluster_id": "cl_9dcae01acdea",
+      "channel": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "representative_claim_id": "fb8c15a17904ee0f",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "fb8c15a17904ee0f"
+      ],
+      "idea_key": "idea_a32d5e2dbfe2",
+      "latest_date": "2026-12-24",
+      "date": "2026-12-24",
+      "newest_claim_id": "fb8c15a17904ee0f",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=KHlttie44A0"
+      ],
+      "source_video_count": 1,
+      "asset": "MRVL",
+      "timeframe": "daily",
+      "direction": null,
+      "rule_text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+      "completeness": 19,
+      "quote_length": 268,
+      "representative": {
+        "claim_id": "fb8c15a17904ee0f",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "video",
+        "source_id": "KHlttie44A0",
+        "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+        "published_at": "2026-12-24T11:17:08Z",
+        "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+        "language": "en",
+        "quoted_text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. That's a 33X our multiple.",
+        "context": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip. He bought the five-minute candle breakout as the stock stabilized near its nine EMA. That's a 33X our multiple. The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names.",
+        "asset_class": "equity",
+        "assets": [
+          "MRVL"
+        ],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+        "exit_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "stop_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "ema",
+          "breakout"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": 67.0,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "2%",
+            "67%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          14162,
+          14750
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "asset",
+          "timeframe"
+        ],
+        "field_source": "context",
+        "field_source_sentence": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+        "context_fill_quotes": {
+          "entry_condition": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+          "asset": "The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names.",
+          "timeframe": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip."
+        },
+        "field_sources": {
+          "entry_rule": {
+            "source": "context",
+            "quote": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+          },
+          "assets": {
+            "source": "context",
+            "quote": "The key lesson to take from this trade is that MRVL already sat on Martin's focus list because of its relative strength versus the index and other semis names."
+          },
+          "timeframe": {
+            "source": "context",
+            "quote": "It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip."
+          }
+        },
+        "rules_normalised": {
+          "asset": "MRVL",
+          "timeframe": "daily",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "EMA",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": 2.0,
+            "unit": "percent",
+            "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": 2.0,
+            "unit": "percent",
+            "fraction": null,
+            "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 1,
+        "confidence": 0.95,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "financial-wisdom"
+      }
+    },
+    {
+      "cluster_id": "cl_a69ccbf300f4",
+      "channel": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "representative_claim_id": "aaa1f0e18e509eea",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "aaa1f0e18e509eea"
+      ],
+      "idea_key": "idea_192f5434e466",
+      "latest_date": "2026-12-24",
+      "date": "2026-12-24",
+      "newest_claim_id": "aaa1f0e18e509eea",
+      "source_videos": [
+        "https://www.youtube.com/watch?v=KHlttie44A0"
+      ],
+      "source_video_count": 1,
+      "asset": null,
+      "timeframe": "daily",
+      "direction": null,
+      "rule_text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+      "completeness": 18,
+      "quote_length": 352,
+      "representative": {
+        "claim_id": "aaa1f0e18e509eea",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "video",
+        "source_id": "KHlttie44A0",
+        "source_url": "https://www.youtube.com/watch?v=KHlttie44A0",
+        "published_at": "2026-12-24T11:17:08Z",
+        "title": "How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk",
+        "language": "en",
+        "quoted_text": "For example, MRVL on April 1st was a focus watchlist stock that opened with a big gap on the 31st of March. It showed massive relative strength since its earning announcement on 5th of March, and it then pulled back to its daily nine EMA intraday during an index dip. He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+        "context": "This setup helped Martin catch several stocks that went from bouncing off the EMAs to breaking out, offering massive R multiples. For example, MRVL on April 1st was a focus watchlist stock that opened with a big gap on the 31st of March. He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "asset_class": null,
+        "assets": [],
+        "timeframe": "daily",
+        "direction": null,
+        "regime": null,
+        "entry_rule": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+        "exit_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "stop_rule": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "ema",
+          "breakout",
+          "gap"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          14322,
+          14563
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "stop",
+          "exit"
+        ],
+        "field_source": "context",
+        "field_source_sentence": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+        "context_fill_quotes": {
+          "entry_condition": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA.",
+          "stop": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades.",
+          "exit": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+        },
+        "field_sources": {
+          "entry_rule": {
+            "source": "context",
+            "quote": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+          },
+          "stop_rule": {
+            "source": "context",
+            "quote": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          },
+          "exit_rule": {
+            "source": "context",
+            "quote": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          }
+        },
+        "rules_normalised": {
+          "asset": null,
+          "timeframe": "daily",
+          "direction": null,
+          "entry_blocks": [
+            {
+              "block": "breakout",
+              "indicator": "EMA",
+              "operator": "breaks_above",
+              "period": null,
+              "value": null,
+              "text": "He bought the five-minute candle breakout as the stock stabilized near its nine EMA."
+            }
+          ],
+          "stop_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": 2.0,
+            "unit": "percent",
+            "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          },
+          "target_rule": {
+            "block": "percentage",
+            "indicator": null,
+            "operator": "below",
+            "period": null,
+            "value": 2.0,
+            "unit": "percent",
+            "fraction": null,
+            "text": "It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable trades."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 4,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "financial-wisdom"
       }
     },
     {
@@ -48768,6 +49077,432 @@
         "extractor_version": "rules-v2",
         "review": "pending",
         "channel_slug": "the-rumers"
+      }
+    },
+    {
+      "cluster_id": "cl_eada2c3dfce5",
+      "channel": "Trade with Pat",
+      "channel_slug": "trade-with-pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "representative_claim_id": "c1b5c8050ffccf71",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "c1b5c8050ffccf71"
+      ],
+      "idea_key": "idea_98ea58049244",
+      "latest_date": "2026-12-18",
+      "date": "2026-12-18",
+      "newest_claim_id": "c1b5c8050ffccf71",
+      "source_videos": [
+        "https://t.me/tradewithpatfree/2035"
+      ],
+      "source_video_count": 1,
+      "asset": "EURAUD",
+      "timeframe": null,
+      "direction": "long",
+      "rule_text": "Buy Limit Order @ 1.65160 Stop Loss @ 1.64611 Target Profit @ 1.65707",
+      "completeness": 13,
+      "quote_length": 118,
+      "representative": {
+        "claim_id": "c1b5c8050ffccf71",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "telegram",
+        "source_id": "tradewithpatfree_2035",
+        "source_url": "https://t.me/tradewithpatfree/2035",
+        "published_at": "2026-12-18T08:11:23Z",
+        "title": "EUR/AUD | Potential Upward Movement",
+        "language": "en",
+        "quoted_text": "EUR/AUD | Potential Upward Movement Buy Limit Order @ 1.65160 Target Profit @ 1.65707 Stop Loss @ 1.64611 Trade Safely",
+        "context": "EUR/AUD | Potential Upward Movement Buy Limit Order @ 1.65160 Stop Loss @ 1.64611 Trade Safely",
+        "asset_class": "fx",
+        "assets": [
+          "EURAUD"
+        ],
+        "timeframe": null,
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Buy Limit Order @ 1.65160",
+        "exit_rule": "Target Profit @ 1.65707",
+        "stop_rule": "Stop Loss @ 1.64611",
+        "target_rule": "Target Profit @ 1.65707",
+        "risk_rule": null,
+        "filters": [],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          36,
+          105
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "stop"
+        ],
+        "field_source": "post_header",
+        "field_source_sentence": "Buy Limit Order @ 1.65160",
+        "context_fill_quotes": {
+          "entry_condition": "Buy Limit Order @ 1.65160",
+          "stop": "Stop Loss @ 1.64611"
+        },
+        "context_fill_details": {
+          "entry_condition": {
+            "field": "entry_rule",
+            "quote": "Buy Limit Order @ 1.65160",
+            "window": "paragraph",
+            "distance_chars": 1
+          },
+          "stop": {
+            "field": "stop_rule",
+            "quote": "Stop Loss @ 1.64611",
+            "window": "paragraph",
+            "distance_chars": 1
+          }
+        },
+        "field_sources": {
+          "assets": {
+            "source": "post_header",
+            "quote": null
+          },
+          "entry_rule": {
+            "source": "context",
+            "quote": "Buy Limit Order @ 1.65160",
+            "window": "paragraph",
+            "distance_chars": 1
+          },
+          "stop_rule": {
+            "source": "context",
+            "quote": "Stop Loss @ 1.64611",
+            "window": "paragraph",
+            "distance_chars": 1
+          }
+        },
+        "rules_normalised": {
+          "asset": "EURAUD",
+          "timeframe": null,
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Buy Limit Order @ 1.65160"
+            }
+          ],
+          "stop_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "text": "Stop Loss @ 1.64611"
+          },
+          "target_rule": {
+            "block": "price_level",
+            "indicator": null,
+            "operator": null,
+            "period": null,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Target Profit @ 1.65707"
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 2,
+        "confidence": 0.7,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "trade-with-pat"
+      }
+    },
+    {
+      "cluster_id": "cl_a666b7d805d4",
+      "channel": "已泰",
+      "channel_slug": "yitalks",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "representative_claim_id": "44a07b0f0ce0f294",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "44a07b0f0ce0f294"
+      ],
+      "idea_key": "idea_d47756bd15bd",
+      "latest_date": "2026-06-05",
+      "date": "2026-06-05",
+      "newest_claim_id": "44a07b0f0ce0f294",
+      "source_videos": [
+        "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide"
+      ],
+      "source_video_count": 1,
+      "asset": "SPY",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+      "completeness": 15,
+      "quote_length": 356,
+      "representative": {
+        "claim_id": "44a07b0f0ce0f294",
+        "channel": "已泰",
+        "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+        "source_type": "blog",
+        "source_id": "0e4ac1a9e53e22b5",
+        "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+        "published_at": "2026-06-05T00:00:00Z",
+        "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+        "language": "en",
+        "quoted_text": "Which sectors are outperforming the broad market? Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY. Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Hold: 1-4 weeks, until the sector's relative strength begins to weaken. Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+        "context": "Which sectors are outperforming the broad market? Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY. Hold: 1-4 weeks, until the sector's relative strength begins to weaken. Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+        "asset_class": "etf",
+        "assets": [
+          "SPY"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.",
+        "exit_rule": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "ema",
+          "pullback",
+          "fibonacci"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": []
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          4144,
+          4453
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "exit",
+          "asset",
+          "timeframe"
+        ],
+        "field_source": "context",
+        "field_source_sentence": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.",
+        "context_fill_quotes": {
+          "entry_condition": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.",
+          "exit": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+          "asset": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY.",
+          "timeframe": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+        },
+        "field_sources": {
+          "entry_rule": {
+            "source": "context",
+            "quote": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY."
+          },
+          "exit_rule": {
+            "source": "context",
+            "quote": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          },
+          "assets": {
+            "source": "context",
+            "quote": "Identify the leaders: Buy the 2-3 sector ETFs that are in clear uptrends AND outperforming SPY."
+          },
+          "timeframe": {
+            "source": "context",
+            "quote": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          }
+        },
+        "rules_normalised": {
+          "asset": "SPY",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "pullback",
+              "indicator": "EMA",
+              "operator": null,
+              "period": 50.0,
+              "value": null,
+              "text": "Entry: On a pullback to the 50 EMA or a Fibonacci retracement level."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "EMA",
+            "operator": "below",
+            "period": 21.0,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 1,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "yitalks"
+      }
+    },
+    {
+      "cluster_id": "cl_14ebb8f2b80b",
+      "channel": "已泰",
+      "channel_slug": "yitalks",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "representative_claim_id": "1685cf36fe43c450",
+      "repeat_count": 1,
+      "member_claim_ids": [
+        "1685cf36fe43c450"
+      ],
+      "idea_key": "idea_5e545d509bd6",
+      "latest_date": "2026-06-05",
+      "date": "2026-06-05",
+      "newest_claim_id": "1685cf36fe43c450",
+      "source_videos": [
+        "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide"
+      ],
+      "source_video_count": 1,
+      "asset": "QQQ",
+      "timeframe": "daily",
+      "direction": "long",
+      "rule_text": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart. Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+      "completeness": 13,
+      "quote_length": 373,
+      "representative": {
+        "claim_id": "1685cf36fe43c450",
+        "channel": "已泰",
+        "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+        "source_type": "blog",
+        "source_id": "0e4ac1a9e53e22b5",
+        "source_url": "https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide",
+        "published_at": "2026-06-05T00:00:00Z",
+        "title": "ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog",
+        "language": "en",
+        "quoted_text": "Hold: 1-4 weeks, until the sector's relative strength begins to weaken. Exit: When the sector ETF breaks below its 21 EMA on the daily chart. ETFs are powerful hedging tools for protecting your existing portfolio: Option 1: Buy SQQQ (Inverse Nasdaq 3x) Buy $5,000 of SQQQ. If the Nasdaq drops 10%, SQQQ rises approximately 30%, generating $1,500 to offset your tech losses.",
+        "context": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart. ETFs are powerful hedging tools for protecting your existing portfolio: Buy $5,000 of SQQQ. If the Nasdaq drops 10%, SQQQ rises approximately 30%, generating $1,500 to offset your tech losses.",
+        "asset_class": "etf",
+        "assets": [
+          "QQQ"
+        ],
+        "timeframe": "daily",
+        "direction": "long",
+        "regime": null,
+        "entry_rule": "Buy $5,000 of SQQQ.",
+        "exit_rule": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+        "stop_rule": null,
+        "target_rule": null,
+        "risk_rule": null,
+        "filters": [
+          "ema"
+        ],
+        "costs_mentioned": false,
+        "claimed_result": null,
+        "claimed_numbers": {
+          "win_rate_pct": null,
+          "return_pct": null,
+          "multiple": null,
+          "trade_count": null,
+          "period": null,
+          "raw": [
+            "10%",
+            "30%"
+          ]
+        },
+        "filled_from_context": true,
+        "context_fill_range": [
+          4384,
+          4586
+        ],
+        "context_fill_parts": [
+          "entry_condition",
+          "exit",
+          "timeframe"
+        ],
+        "field_source": "context",
+        "field_source_sentence": "Buy $5,000 of SQQQ.",
+        "context_fill_quotes": {
+          "entry_condition": "Buy $5,000 of SQQQ.",
+          "exit": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart.",
+          "timeframe": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+        },
+        "field_sources": {
+          "entry_rule": {
+            "source": "context",
+            "quote": "Buy $5,000 of SQQQ."
+          },
+          "exit_rule": {
+            "source": "context",
+            "quote": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          },
+          "timeframe": {
+            "source": "context",
+            "quote": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          }
+        },
+        "rules_normalised": {
+          "asset": "QQQ",
+          "timeframe": "daily",
+          "direction": "long",
+          "entry_blocks": [
+            {
+              "block": "generic",
+              "indicator": null,
+              "operator": null,
+              "period": null,
+              "value": null,
+              "text": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+            }
+          ],
+          "stop_rule": null,
+          "target_rule": {
+            "block": "exit_condition",
+            "indicator": "EMA",
+            "operator": "below",
+            "period": 21.0,
+            "value": null,
+            "unit": "price",
+            "fraction": null,
+            "text": "Exit: When the sector ETF breaks below its 21 EMA on the daily chart."
+          }
+        },
+        "testability": "testable",
+        "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+        "missing_field": null,
+        "short_reason": null,
+        "policy_reason": null,
+        "merged_count": 2,
+        "confidence": 0.75,
+        "extractor": "rule_based",
+        "extractor_version": "rules-v2",
+        "review": "pending",
+        "channel_slug": "yitalks"
       }
     }
   ]

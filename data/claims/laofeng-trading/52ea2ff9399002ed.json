@@ -9,7 +9,7 @@
   "title": "ICT ATM模型实战讲解：我如何等破位、回踩与确认",
   "language": "zh-Hans",
   "quoted_text": "不会先问“这根K线能不能买” 我先看这段价格变化有没有拿掉一处关键的短期结构 结构给出方向证据以后 我才等回踩和低周期确认 这个顺序很重要：ATM不是追突破的口令 而是把方向判断和入场判断拆开的方法 很多人会把急涨当成看多理由",
-  "context": "我先看这段价格变化有没有拿掉一处关键的短期结构 结构给出方向证据以后 这个顺序很重要：ATM不是追突破的口令 而是把方向判断和入场判断拆开的方法",
+  "context": "我讲 ICT ATM 模型时 不会先问“这根K线能不能买” 我先看这段价格变化有没有拿掉一处关键的短期结构 结构给出方向证据以后 这个顺序很重要：ATM不是追突破的口令 而是把方向判断和入场判断拆开的方法",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -47,10 +47,20 @@
   "context_fill_quotes": {
     "entry_condition": "而是把方向判断和入场判断拆开的方法"
   },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "而是把方向判断和入场判断拆开的方法",
+      "window": "paragraph",
+      "distance_chars": 21
+    }
+  },
   "field_sources": {
     "entry_rule": {
       "source": "context",
-      "quote": "而是把方向判断和入场判断拆开的方法"
+      "quote": "而是把方向判断和入场判断拆开的方法",
+      "window": "paragraph",
+      "distance_chars": 21
     }
   },
   "rules_normalised": {
@@ -75,7 +85,7 @@
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
-  "merged_count": 2,
+  "merged_count": 1,
   "confidence": 0.2,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

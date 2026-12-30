@@ -117,6 +117,7 @@ ENTRY_ACTION_RE = re.compile(
     r"\b(?:enter|entering|go\s+long|go\s+short|sell\s+short|"
     r"open(?:s|ed)?\s+(?:a\s+)?(?:long|short|position)|"
     r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
+    r"(?:buy|sell)\s+(?:limit|stop)\s*(?:order)?|"
     r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
     + ZH_ENTRY_ACTION,
@@ -130,6 +131,7 @@ PROSE_ENTRY_ACTION_RE = re.compile(
     r"entry\s+is\s+at\s+(?:the\s+)?close\s+when|"
     r"open(?:s|ed)?\s+(?:a\s+)?(?:long|short|position)|"
     r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
+    r"(?:buy|sell)\s+(?:limit|stop)\s*(?:order)?|"
     r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
     + ZH_ENTRY_ACTION,
@@ -151,7 +153,7 @@ TARGET_KEYWORD_RE = re.compile(
 
 EXIT_ACTION_RE = re.compile(
     r"\b(?:exit|exiting|exited|close(?:s|d)?\s+(?:the\s+)?(?:position|trade)|"
-    r"cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade)?|"
+    r"cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade|shares)|"
     r"sell(?:ing)?\s+(?:half|all|part|some|the\s+(?:position|rest|long\s+position)|into|"
     r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
     r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
@@ -162,7 +164,7 @@ EXIT_ACTION_RE = re.compile(
 PROSE_EXIT_ACTION_RE = re.compile(
     r"(?<![\w-])(?:exit|exits|exiting|exited|sells|close(?:s|d)?\s+(?:the\s+)?(?:both\s+|all\s+)?(?:position|trade|trades|positions)|"
     r"close(?:s|d)?\s+(?:both|all)\s+(?:trades?|positions?)|"
-    r"sell\s+signal|cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade)?|"
+    r"sell\s+signal|cover(?:s|ed|ing)?\s+(?:the\s+)?(?:short\s+)?(?:position|trade|shares)|"
     r"sell(?:s|ing)?\s+(?:half|all|part|some|them|it|the\s+(?:position|rest|long\s+position)|into|"
     r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
     r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
@@ -453,6 +455,13 @@ def _has_condition_content(sentence: str, prose: bool = False) -> bool:
     if TRIGGER_RE.search(sentence) and re.search(
         r"\b(?:included|inclusion|expiration|expiry|rebalance|opens?|closes?|bounces?|rebounds?|pulls?\s+back|drops?|declines?)\b|"
         r"纳入|调出|到期|交割|反弹|回落|回调",
+        sentence,
+        re.I,
+    ):
+        return True
+    # Explicit signal orders state the entry price level directly.
+    if re.search(
+        r"\b(?:buy|sell)\s+(?:limit|stop)\s*(?:order)?\s*(?:@|at)?\s*\d",
         sentence,
         re.I,
     ):

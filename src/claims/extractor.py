@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +38,25 @@ from .chinese import (
     normalize_for_detection,
 )
 from .complete_rules import analyze_rule_sentences
+
+
+_ENTRY_INVALIDATION_RE = re.compile(
+    r"(?:导致|触发|作为|当作|当成)入场的?(?:结构|低点|高点)|入场(?:的)?结构(?:低点|高点)",
+    re.I,
+)
+
+
+@lru_cache(maxsize=32768)
+def _analyze_one_sentence(sentence: str, prose: bool) -> dict[str, Any]:
+    """Cache single-sentence rule analysis; callers only read the result."""
+    result = analyze_rule_sentences([sentence], prose=prose)
+    if _ENTRY_INVALIDATION_RE.search(sentence):
+        result["has_entry"] = False
+        result["has_entry_action"] = False
+        result["entry_rule"] = None
+        result["entry_blocks"] = []
+        result["condition_blocks"] = []
+    return result
 from .context_fill import CREDIBLE_CHANNELS, get_reviewed_fill, one_field_missing, reviewed_exit_normalised
 from .merge import merge_overlapping_claims
 from .policy import apply_policy
@@ -45,6 +65,7 @@ from .schema import validate_claim
 EXTRACTOR = "rule_based"
 EXTRACTOR_VERSION = "rules-v2"
 MAX_QUOTE_CHARS = 400
+CONTEXT_WINDOW_CHARS = 1500
 
 # ---------------------------------------------------------------------------
 # Vocabulary (English + Chinese)
@@ -260,6 +281,9 @@ ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"罗素(?:2000)?|russell\s*2000|\bIWM\b", re.I), "IWM", "etf"),
     (re.compile(r"美元指数|dxy|dollar\s*index", re.I), "DXY", "fx"),
     (re.compile(r"eur\s*/?\s*usd|欧元(?:兑美元)?", re.I), "EURUSD", "fx"),
+    (re.compile(r"eur\s*/?\s*aud|欧元(?:兑|/)?澳元", re.I), "EURAUD", "fx"),
+    (re.compile(r"gbp\s*/?\s*usd|英镑(?:兑美元)?", re.I), "GBPUSD", "fx"),
+    (re.compile(r"aud\s*/?\s*usd|澳元(?:兑美元)?", re.I), "AUDUSD", "fx"),
     (re.compile(r"usd\s*/?\s*jpy|美元兑日元", re.I), "USDJPY", "fx"),
     (re.compile(r"美光|micron|\bMU\b", re.I), "MU", "equity"),
     (re.compile(r"英伟达|nvidia|\bNVDA\b", re.I), "NVDA", "equity"),
@@ -297,6 +321,8 @@ TICKER_STOPWORDS = {
     "MFI", "CCI", "DMI", "BOLL", "ICH", "YT", "IG", "FB", "INS", "JSON", "CSV", "SQL", "ML",
     "LLM", "GPT", "SPAC", "VC", "PS", "CNY", "RMB", "HKD", "JPY", "EUR", "GBP", "AUD", "CAD",
     "CHF", "NZD", "XAG", "BRENT", "VIX", "DJI", "RUT", "YM", "SIBY",
+    "PM", "LH", "LL", "HH", "HL", "HM", "HD", "HC", "HG", "HU", "HB", "HY",
+    "FLEX", "CME", "NYSE", "NASDAQ", "SPX500", "US30", "FTSE",
 }
 
 
@@ -1140,7 +1166,7 @@ def detect_post_header_fields(
 
 _CONTEXT_OTHER_TRADE_RE = re.compile(
     r"\b(?:for example|for instance|e\.g\.|another (?:trade|example|setup|strategy|case)|"
-    r"in (?:this|that|one) example|example\s*\d+|case study|suppose|imagine|back in \d{4}|"
+    r"in (?:this|that|one) example|examples?|case stud(?:y|ies)|suppose|imagine|back in \d{4}|"
     r"when i (?:bought|sold|traded|entered|exited)|my (?:previous|last|recent) (?:trade|position)|"
     r"this (?:example|trade) (?:was|is) (?:a )?(?:different|another)|"
     r"different (?:trade|ticker|setup|stock|instrument)|separately,|elsewhere,)\b|"
@@ -1150,10 +1176,45 @@ _CONTEXT_OTHER_TRADE_RE = re.compile(
 _CONTEXT_TRADE_CONTEXT_RE = re.compile(
     r"\b(?:trade|trades|trading|setup|strategy|rule|rules|entry|enter|buy|sell|long|short|"
     r"stop|target|exit|chart|timeframe|position|signal|breakout|pullback|candle|bar|price|"
+    r"close|closing|hold|holding|sell|selling|"
     r"stock|ticker|instrument|market|pair|contract|backtest|test|daily|weekly|hourly|"
     r"minutes?|hours?)\b|"
     r"交易|策略|规则|入场|进场|止损|止盈|目标|出场|图表|图|周期|K线|价格|股票|品种|均线|突破|回调|"
-    r"日线|周线|小时|分钟",
+    r"日线|周线|小时|分钟|收盘|持有|收盤|回踩|结构|失效点|支撑|阻力|"
+    r"日線|週線|小時|分鐘|止損|均線|結構|圖表|價格",
+    re.I,
+)
+_CONTEXT_ASSET_TRADE_RE = re.compile(
+    r"\b(?:trade|trades|trading|setup|strategy|system|model|framework|buy|buys|buying|"
+    r"sell|sells|selling|short|long|entry|enter|stop|target|exit|position|signal|"
+    r"contract|pair|instrument|stock|futures|forex|crypto|etf|backtest|chart|"
+    r"ema|sma|rsi|macd|atr|vwap|breakout|pullback|candle|price|level)\b|"
+    r"做多|做空|买入|卖出|买进|开多|开空|入场|进场|止损|止盈|目标|出场|持仓|仓位|"
+    r"策略|模型|框架|系统|信号|品种|合约|股票|期货|外汇|加密|交易计划|复盘|流程|计划|条件|"
+    r"图表|图|周期|K线|均线|走势|分析",
+    re.I,
+)
+_CONTEXT_BROAD_MARKET_LIST_RE = re.compile(
+    r"(?:外汇|货币对|forex)[^。.\n]{0,40}(?:黄金|白银|gold|silver)[^。.\n]{0,40}"
+    r"(?:股指|指数|能源|原油|加密|crypto|期货|futures)|"
+    r"(?:黄金|白银|gold|silver)[^。.\n]{0,30}(?:白银|原油|能源|股指|指数|加密|crypto)[^。.\n]{0,30}"
+    r"(?:期货|futures|指数|index)|"
+    r"(?:原油|crude|美债|treasury)[^。.\n]{0,30}(?:收益率|yield|波动|volatility|CPI|FOMC|非农|VIX)",
+    re.I,
+)
+_CONTEXT_EXPLICIT_TRADE_ACTION_RE = re.compile(
+    r"\b(?:trade|trades|trading|buy|buys|buying|sell|sells|selling|short|go\s+long|"
+    r"go\s+short|enter|entry|stop|target|exit|long\s+entry|short\s+entry)\b|"
+    r"做多|做空|买入|卖出|买进|开多|开空|入场|进场|止损|止盈|目标|出场",
+    re.I,
+)
+_CONTEXT_TIMEFRAME_CONTEXT_RE = re.compile(
+    r"\b(?:chart|charts|graph|graphs|timeframe|time\s*frame|candle|candles|bar|bars|"
+    r"setup|strategy|system|signal|entry|exit|stop|target|trade|trading|backtest|"
+    r"test|analysis|trend|indicator|ema|sma|rsi|macd|atr|vwap|breakout|pullback|"
+    r"position|session|range)\b|"
+    r"图表|图|周期|K线|均线|区间|结构|趋势|策略|信号|级别|收盘|开盘|入场|进场|止损|止盈|"
+    r"目标|交易|突破|回调",
     re.I,
 )
 _ENTRY_LONG_ACTION_RE = re.compile(
@@ -1176,6 +1237,172 @@ def surrounding_context_sentences(
     before_list = [s.strip() for s in sentences[max(0, index - before):index] if s.strip()]
     after_list = [s.strip() for s in sentences[index + 1:index + after + 1] if s.strip()]
     return before_list, after_list
+
+
+def _sentence_spans(sentences: list[str], source_text: str) -> list[tuple[int, int] | None]:
+    """Locate each split sentence in the original text, in order."""
+    text = str(source_text or "")
+    spans: list[tuple[int, int] | None] = []
+    cursor = 0
+    for sentence in sentences:
+        if not sentence:
+            spans.append(None)
+            continue
+        start = text.find(sentence, cursor)
+        if start < 0:
+            start = text.find(sentence)
+        if start < 0:
+            spans.append(None)
+            continue
+        end = start + len(sentence)
+        spans.append((start, end))
+        cursor = end
+    return spans
+
+
+def _paragraph_bounds(text: str, start: int, end: int) -> tuple[int, int]:
+    """Return the blank-line paragraph bounds around a sentence span."""
+    para_start = 0
+    for match in re.finditer(r"\n[ \t]*\n", text[:start]):
+        para_start = match.end()
+    forward = re.search(r"\n[ \t]*\n", text[end:])
+    para_end = end + forward.start() if forward else len(text)
+    return para_start, para_end
+
+
+_SECTION_HEADING_RE = re.compile(
+    r"^\s*(?:[一二三四五六七八九十百]+[、.．]|[0-9]+[、.．)]|"
+    r"第[一二三四五六七八九十0-9]+[步章节部分]|结语|总结|附[录]?|风险提示|常见问题|#)"
+)
+
+
+def _sentence_is_section_heading(sentence: str) -> bool:
+    return bool(_SECTION_HEADING_RE.match(sentence.strip()))
+
+
+def _example_block_sentence_indices(sentences: list[str]) -> set[int]:
+    """Mark marker sentences and the example/other-trade blocks they open."""
+    in_example = False
+    marked: set[int] = set()
+    for index, sentence in enumerate(sentences):
+        if _CONTEXT_OTHER_TRADE_RE.search(sentence):
+            in_example = True
+            marked.add(index)
+            continue
+        if in_example:
+            if _sentence_is_section_heading(sentence):
+                in_example = False
+            else:
+                marked.add(index)
+    return marked
+
+
+def _context_entry(
+    sentence: str, distance_chars: int = 0, window: str = "paragraph"
+) -> dict[str, Any]:
+    return {
+        "sentence": sentence,
+        "distance_chars": max(0, int(distance_chars)),
+        "window": window,
+    }
+
+
+def lookup_context_sentences(
+    sentences: list[str],
+    index: int,
+    source_text: str,
+    max_chars: int = CONTEXT_WINDOW_CHARS,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Return same-post lookup context within a bounded character window.
+
+    The scope is the claim's paragraph, or a bounded window of up to
+    ``max_chars`` characters on each side of the claim sentence, snapped to
+    split sentence boundaries. Entries carry their character distance from
+    the claim sentence and whether they came from its own paragraph or from
+    the wider bounded window (the next or previous block).
+    """
+    if not (0 <= index < len(sentences)):
+        return [], []
+    text = str(source_text or "")
+    spans = _sentence_spans(sentences, text)
+    example_indices = _example_block_sentence_indices(sentences)
+    if not text or spans[index] is None:
+        # Fallback when the source text cannot be aligned: keep a bounded
+        # sentence range around the claim and estimate character distances.
+        before_entries: list[dict[str, Any]] = []
+        after_entries: list[dict[str, Any]] = []
+        used = 0
+        for j in range(index - 1, -1, -1):
+            if j in example_indices:
+                continue
+            sentence = sentences[j].strip()
+            if not sentence:
+                continue
+            if used + len(sentence) > max_chars:
+                break
+            used += len(sentence) + 1
+            before_entries.insert(
+                0, _context_entry(sentence, max(0, used - len(sentence) - 1), "bounded_1500")
+            )
+        used = 0
+        for j in range(index + 1, len(sentences)):
+            if j in example_indices:
+                continue
+            sentence = sentences[j].strip()
+            if not sentence:
+                continue
+            if used + len(sentence) > max_chars:
+                break
+            after_entries.append(
+                _context_entry(sentence, max(0, used), "bounded_1500")
+            )
+            used += len(sentence) + 1
+        return before_entries, after_entries
+
+    claim_start, claim_end = spans[index]
+    para_start, para_end = _paragraph_bounds(text, claim_start, claim_end)
+    bounded_label = f"bounded_{max_chars}"
+    # Use the claim's own paragraph, or a max_chars window centered on the
+    # claim sentence when the paragraph is larger; whichever scope is tighter.
+    # A one-sentence paragraph (for example blank-line separated sentences in
+    # an extracted article) has no same-paragraph neighbours, so fall back to
+    # the centered character window to keep same-post context lookup useful.
+    paragraph_has_context = any(
+        j != index
+        and j not in example_indices
+        and spans[j] is not None
+        and spans[j][0] >= para_start
+        and spans[j][1] <= para_end
+        for j in range(len(sentences))
+    )
+    if paragraph_has_context and para_end - para_start <= max_chars:
+        scope_start, scope_end = para_start, para_end
+        scope_window = "paragraph"
+    else:
+        claim_center = (claim_start + claim_end) // 2
+        half = max_chars // 2
+        scope_start = max(0, claim_center - half)
+        scope_end = min(len(text), claim_center + half)
+        scope_window = bounded_label
+    before_entries = []
+    after_entries = []
+    for j, sentence in enumerate(sentences):
+        if j == index or spans[j] is None or j in example_indices:
+            continue
+        s_start, s_end = spans[j]
+        if s_start < scope_start or s_end > scope_end:
+            continue
+        if s_end <= claim_start:
+            distance_chars = claim_start - s_end
+            before_entries.append(
+                _context_entry(sentence, distance_chars, scope_window)
+            )
+        elif s_start >= claim_end:
+            distance_chars = s_start - claim_end
+            after_entries.append(
+                _context_entry(sentence, distance_chars, scope_window)
+            )
+    return before_entries, after_entries
 
 
 def _explicit_entry_direction(text: str | None) -> str | None:
@@ -1223,9 +1450,59 @@ def _context_sentence_is_question_or_advice(sentence: str) -> bool:
         r"\b(?:buy|sell|enter|exit|stop|target|take)\b", stripped, re.I
     ):
         return True
-    if re.match(r"(?i)^(?:if|when)\s+you\b|^(?:如果你|当你)", stripped):
+    if re.match(r"(?i)^(?:if|when)\s+you\b|^(?:但|但是|可是|不过)?(?:如果你|当你)", stripped):
         return True
     return False
+
+
+_CONTEXT_META_RE = re.compile(
+    r"\b(?:journal|log|record|checklist|template|review(?:ing)?|document(?:ing)?)\b"
+    r"[^.\n]{0,80}\b(?:entry|stop|target|exit|risk)\b|"
+    r"\bdefine\s+(?:the\s+)?(?:setup|entry|trade)\b[^.\n]{0,80}"
+    r"\b(?:invalidation|before acting|before entering)\b|"
+    r"(?:复盘|记录|清单|检查表)[^。！？\n]{0,30}(?:入场|出场|依据|止损|止盈|目标|距离)|"
+    r"(?:入场|止损|止盈|目标)(?:依据|距离|记录)|同时记录|"
+    r"\bdefine\b[^.\n]{0,60}\b(?:entry|stop|setup|invalidation)\b[^.\n]{0,40}\bbefore\b|"
+    r"(?:写出|建立|制定)(?:一个)?(?:模型|清单|计划)[^。！？\n]{0,50}(?:入场|止损|目标)|"
+    r"(?:风险|止损|目标)[^。！？\n]{0,20}(?:必须|要)(?:在进场前|提前)?确定|"
+    r"先算好|提前确定|逐项对齐|"
+    r"SEO关键词|关键词[：:]|相关文章|发表回复|取消回复|手机APP|下载APP|扫码|"
+    r"关注公众号|第一时间|免责声明|风险提示|广告|返佣|优惠|折扣|"
+    r"未平仓合约|持仓量|open interest|^\d+\s*(?:当作|作为|当成)|"
+    r"^\s*(?:in this guide|in this article|this guide|this article|watch)\b",
+    re.I,
+)
+_CONTEXT_WARNING_RE = re.compile(
+    r"把[^。\n]{0,12}(?:当|当作|当成)[^。\n]{0,6}(?:入场|信号)|"
+    r"(?:而是|作为|视为|当作|当成)[^。\n]{0,8}(?:入场区域|回调入场|入场信号)|"
+    r"(?:误区|错误|陷阱|不要|不能|别|不应该|切忌)[^。\n]{0,20}(?:入场|追|追涨|追空|买|卖|做多|做空)|"
+    r"\b(?:mistake|common error|avoid|never|do not|don't)\b[^.\n]{0,60}\b(?:entry|enter|buy|sell|short|long)\b|"
+    r"\bnot (?:a |an )?(?:entry|signal|trade)\b",
+    re.I,
+)
+_CONTEXT_ILLUSTRATIVE_RE = re.compile(
+    r"\b(?:before gaps|before slippage|before fees|before costs|before commissions|"
+    r"assuming that|this represents|is approximately|late\s+(?:entry|exit)|early\s+(?:entry|exit))\b|"
+    r"(?:^|[。；;，,\s])(?:例如|比如|譬如|诸如)",
+    re.I,
+)
+_CONTEXT_COMPARISON_RE = re.compile(
+    r"比较对象|放在同一|同一时间框架|相关性|对比|却|没有完成|尚未完成|落后|滞后|"
+    r"correlat|compare|comparison",
+    re.I,
+)
+_CONTEXT_DIRECT_ASSET_ACTION_RE = re.compile(
+    r"\b(?:trade|trades|trading|buy|buys|buying|sell|sells|selling|short|shorting|"
+    r"go\s+long|go\s+short|enter|entry|long\s+entry|short\s+entry)\b|"
+    r"做多|做空|买入|卖出|买进|开多|开空|入场|进场",
+    re.I,
+)
+_CONTEXT_AMBIGUOUS_TIMEFRAME_RE = re.compile(
+    r"(?:周线|周圖|日线|日線|日内|日內|小时|小時|分钟|分鐘|月线|月線)"
+    r"[^。\n]{0,10}(?:或|或者|和|与|及|/|、)"
+    r"[^。\n]{0,10}(?:周线|周圖|日线|日線|日内|日內|小时|小時|分钟|分鐘|月线|月線)",
+    re.I,
+)
 
 
 def _context_sentence_status(
@@ -1233,6 +1510,12 @@ def _context_sentence_status(
 ) -> str:
     """Classify one context sentence as usable, a question, or a different trade."""
     if _context_sentence_is_question_or_advice(sentence):
+        return "skip"
+    if _CONTEXT_META_RE.search(sentence):
+        return "skip"
+    if _CONTEXT_WARNING_RE.search(sentence):
+        return "skip"
+    if _CONTEXT_ILLUSTRATIVE_RE.search(sentence):
         return "skip"
     if _CONTEXT_OTHER_TRADE_RE.search(sentence):
         return "other"
@@ -1247,6 +1530,93 @@ def _context_sentence_status(
     return "ok"
 
 
+def _context_asset_candidate_ok(sentence: str, ctx_assets: list[str]) -> bool:
+    """Return True only when a context sentence clearly trades these assets."""
+    if not ctx_assets:
+        return False
+    if not _CONTEXT_ASSET_TRADE_RE.search(sentence):
+        return False
+    if _CONTEXT_BROAD_MARKET_LIST_RE.search(sentence) and not _CONTEXT_EXPLICIT_TRADE_ACTION_RE.search(sentence):
+        return False
+    if (
+        re.search(
+            r"\b(?:market\s+(?:filter|health|breadth|environment)|benchmark|environment\s+supports)\b|"
+            r"市场(?:过滤|环境|健康|宽度)|大盘",
+            sentence,
+            re.I,
+        )
+        and not _CONTEXT_EXPLICIT_TRADE_ACTION_RE.search(sentence)
+    ):
+        return False
+    # A bare mention of a commodity or bond in a macro list is not a trade.
+    if set(ctx_assets) <= {"CL", "TLT"} and not _CONTEXT_EXPLICIT_TRADE_ACTION_RE.search(sentence):
+        return False
+    # A comparison list, heading, marketing footer or contrast sentence is not an asset for one trade.
+    if _CONTEXT_COMPARISON_RE.search(sentence) or _sentence_is_section_heading(sentence):
+        return False
+    if _CONTEXT_META_RE.search(sentence):
+        return False
+    if sum(1 for word in ("黄金", "白银", "原油", "股指", "加密", "货币对", "外汇", "期货", "指数", "gold", "silver", "oil", "crypto", "forex", "futures") if word in sentence.lower()) >= 2:
+        return False
+    if len(ctx_assets) > 1 and not _CONTEXT_DIRECT_ASSET_ACTION_RE.search(sentence):
+        return False
+    return True
+
+
+def _context_timeframe_candidate_ok(sentence: str) -> bool:
+    """Return True when a timeframe is tied to a chart, rule or trade."""
+    if _CONTEXT_AMBIGUOUS_TIMEFRAME_RE.search(sentence):
+        return False
+    if re.search(r"\b(?:average\s+)?daily\s+(?:volume|volumes|range|loss|gain|return|returns|move|moves|limit|limits)\b", sentence, re.I):
+        return False
+    if re.search(
+        r"\btrading\s+days?\b|每个交易日|交易日|最低盈利|盈利要求|payout|出金|每日奖励|回撤|drawdown|bonus|选出",
+        sentence,
+        re.I,
+    ):
+        return False
+    if re.search(r"\b(?:intraday|multi[- ]?timeframe|1-min|5-min|15-min|daily\s+and|weekly\s+and|hourly\s+and)\b", sentence, re.I):
+        return False
+    if "每天" in sentence and not re.search(r"日线|K线|图表|均线|周期", sentence):
+        return False
+    if re.search(r"每一分钟|每分钟|分钟都|全天", sentence):
+        return False
+    return bool(_CONTEXT_TIMEFRAME_CONTEXT_RE.search(sentence))
+
+
+def _context_entry_candidate_ok(sentence: str) -> bool:
+    return bool(
+        re.search(
+            r"\b(?:when|if|once|after|above|below|cross(?:es|ed|ing)?|break(?:s|out)?|"
+            r"signal|reading|trigger|confirm(?:s|ed|ation)?)\b|"
+            r"回调|回踩|突破|站上|站稳|跌破|确认|条件|出现|高于|低于|超过|位于|触发",
+            sentence,
+            re.I,
+        )
+    )
+
+
+def _context_entry_action_candidate_ok(sentence: str) -> bool:
+    """Reject a detached entry-action sentence with only a vague object."""
+    if _CONTEXT_OTHER_TRADE_RE.search(sentence) or _CONTEXT_META_RE.search(sentence):
+        return False
+    if _sentence_is_section_heading(sentence):
+        return False
+    if re.match(
+        r"^(?:买入|卖出|做多|做空|进场|入场|开仓)[^，。；]{0,6}"
+        r"(?:这些|这类|上述|该公司|该股|其)(?:公司|股票|标的|资产)?[。.]?$",
+        sentence.strip(),
+    ):
+        return False
+    if re.match(
+        r"^(?:buy|sell|short|long|enter)\s+(?:these|those|such|the\s+above)\b",
+        sentence.strip(),
+        re.I,
+    ):
+        return False
+    return True
+
+
 _STOP_DISTANCE_RE = re.compile(
     r"\b(?:stop[\s-]*(?:loss\s+)?(?:distance|width|size)|distance\s+to\s+(?:the\s+)?stop)\b|"
     r"止损(?:距离|幅度|空间)|亏损幅度",
@@ -1256,12 +1626,17 @@ _TARGET_WORD_RE = re.compile(r"\b(?:target|targets|take[\s-]?profit|profit\s+tar
 
 
 def _pick_context_candidate(
-    candidates: list[tuple[int, int, str, Any]], field: str
-) -> tuple[int, int, str, Any] | None:
+    candidates: list[tuple[int, int, str, Any, str]], field: str
+) -> tuple[int, int, str, Any, str] | None:
     """Pick the nearest sentence only when the context states one value."""
     if not candidates:
         return None
-    ordered = sorted(candidates, key=lambda item: (item[0], item[1]))
+    # Prefer the claim's own paragraph first; only fall back to the bounded
+    # wider window when the paragraph states no candidate. Conflicts inside the
+    # selected scope stay ambiguous, while unrelated values in another block
+    # do not override a clear nearest paragraph statement.
+    paragraph = [item for item in candidates if len(item) > 4 and item[4] == "paragraph"]
+    ordered = sorted(paragraph or candidates, key=lambda item: (item[0], item[1]))
     if field == "entry":
         signatures = {
             json.dumps(item[3].get("entry_blocks"), sort_keys=True, ensure_ascii=False)
@@ -1282,37 +1657,68 @@ def _pick_context_candidate(
     return ordered[0]
 
 
+def _normalise_context_entries(items: list[Any] | None) -> list[dict[str, Any]]:
+    """Accept context entry dicts (or plain sentence strings for callers/tests)."""
+    entries: list[dict[str, Any]] = []
+    for item in items or []:
+        if isinstance(item, dict):
+            sentence = str(item.get("sentence") or "").strip()
+            if not sentence:
+                continue
+            entries.append(
+                _context_entry(
+                    sentence,
+                    int(item.get("distance_chars") or 0),
+                    str(item.get("window") or "paragraph"),
+                )
+            )
+        else:
+            sentence = str(item or "").strip()
+            if sentence:
+                entries.append(_context_entry(sentence, 0, "paragraph"))
+    return entries
+
+
 def _fill_missing_from_context(
     *,
-    before_context: list[str],
-    after_context: list[str],
+    before_context: list[dict[str, Any]],
+    after_context: list[dict[str, Any]],
     analysis: dict[str, Any],
     assets: list[str],
     asset_class: str | None,
     timeframe: str | None,
     claim_sentence: str,
     prose: bool,
+    claim_quote: str | None = None,
 ) -> tuple[
     list[str],
     str | None,
     str | None,
     list[str],
     dict[str, str],
-    dict[str, dict[str, str | None]],
+    dict[str, dict[str, Any]],
     list[str],
+    dict[str, dict[str, Any]],
 ]:
-    """Fill only missing fields from the two-sentence context, with provenance.
+    """Fill only missing fields from the same-post lookup context, with provenance.
 
     Every fill comes from one plain context sentence about the same trade.
-    A different ticker, an example/other-trade sentence, an opposite entry
-    direction, a question or ambiguous repeated context stops the lookup.
+    The lookup uses the claim's paragraph or bounded character window, nearest
+    sentence first. A different ticker, an example/other-trade sentence, an
+    opposite entry direction, a question or conflicting repeated context stops
+    the lookup. Each fill records its exact sentence, window and distance.
     """
     if _CONTEXT_OTHER_TRADE_RE.search(claim_sentence):
-        return assets, asset_class, timeframe, [], {}, {}, []
+        return assets, asset_class, timeframe, [], {}, {}, [], {}
+    warning_list = re.compile(
+        r"^\s*(?:常见错误|错误包括|常见误区|误区包括|学习[^。\n]{0,10}错误)"
+    )
+    if warning_list.match(claim_sentence) or warning_list.match(claim_quote or ""):
+        return assets, asset_class, timeframe, [], {}, {}, [], {}
     entry_direction = _explicit_entry_direction(claim_sentence)
     if entry_direction is None and analysis.get("entry_rule"):
         entry_direction = _explicit_entry_direction(str(analysis.get("entry_rule")))
-    candidates: dict[str, list[tuple[int, int, str, Any]]] = {
+    candidates: dict[str, list[tuple[int, int, str, Any, str]]] = {
         "entry": [],
         "stop": [],
         "target": [],
@@ -1320,9 +1726,15 @@ def _fill_missing_from_context(
         "asset": [],
         "timeframe": [],
     }
+    entry_meta: dict[str, tuple[str, int]] = {}
+    for entry in before_context + after_context:
+        entry_meta.setdefault(entry["sentence"], (entry["window"], entry["distance_chars"]))
     guard_assets = list(assets)
     for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
-        for distance, sentence in enumerate(side, start=1):
+        for entry in side:
+            sentence = entry["sentence"]
+            distance_chars = int(entry["distance_chars"])
+            window = str(entry["window"])
             if not sentence.strip():
                 continue
             status = _context_sentence_status(sentence, guard_assets, entry_direction)
@@ -1331,93 +1743,166 @@ def _fill_missing_from_context(
             if status in ("skip", "ambiguous"):
                 continue
             ctx_assets, _ = detect_assets(sentence)
-            if ctx_assets and not guard_assets:
-                guard_assets = list(ctx_assets)
             if (
                 not assets
                 and ctx_assets
-                and (
-                    _CONTEXT_TRADE_CONTEXT_RE.search(sentence)
-                    or _detect_context_timeframe(sentence) is not None
-                    or len(sentence.split()) <= 6
-                )
+                and _context_asset_candidate_ok(sentence, ctx_assets)
             ):
-                candidates["asset"].append((distance, side_index, sentence, list(ctx_assets)))
-            ran = analyze_rule_sentences([sentence], prose=prose)
-            if not analysis.get("has_entry") and ran.get("has_entry"):
+                candidates["asset"].append(
+                    (distance_chars, side_index, sentence, list(ctx_assets), window)
+                )
+            ran = _analyze_one_sentence(sentence, prose)
+            if not analysis.get("has_entry") and ran.get("has_entry") and _context_entry_candidate_ok(sentence):
                 blocks = ran.get("entry_blocks") or ran.get("condition_blocks")
                 if blocks:
-                    candidates["entry"].append((distance, side_index, sentence, ran))
+                    candidates["entry"].append(
+                        (distance_chars, side_index, sentence, ran, window)
+                    )
             if (
                 not analysis.get("has_stop")
                 and ran.get("has_stop")
                 and ran.get("stop_normalised")
+                and _CONTEXT_TRADE_CONTEXT_RE.search(sentence)
                 and not (_STOP_DISTANCE_RE.search(sentence) and _TARGET_WORD_RE.search(sentence))
             ):
-                candidates["stop"].append((distance, side_index, sentence, ran))
+                candidates["stop"].append(
+                    (distance_chars, side_index, sentence, ran, window)
+                )
             if not analysis.get("has_target_or_exit") and ran.get("has_target_or_exit") and ran.get("target_normalised"):
                 if ran.get("has_target"):
-                    candidates["target"].append((distance, side_index, sentence, ran))
-                if ran.get("has_exit"):
-                    candidates["exit"].append((distance, side_index, sentence, ran))
+                    candidates["target"].append(
+                        (distance_chars, side_index, sentence, ran, window)
+                    )
+                if ran.get("has_exit") and _CONTEXT_TRADE_CONTEXT_RE.search(sentence):
+                    candidates["exit"].append(
+                        (distance_chars, side_index, sentence, ran, window)
+                    )
             if timeframe is None:
                 ctx_tf = _detect_context_timeframe(sentence)
-                if ctx_tf and _CONTEXT_TRADE_CONTEXT_RE.search(sentence):
-                    candidates["timeframe"].append((distance, side_index, sentence, ctx_tf))
+                if ctx_tf and _context_timeframe_candidate_ok(sentence):
+                    candidates["timeframe"].append(
+                        (distance_chars, side_index, sentence, ctx_tf, window)
+                    )
 
     filled_parts: list[str] = []
     fill_quotes: dict[str, str] = {}
-    field_sources: dict[str, dict[str, str | None]] = {}
+    field_sources: dict[str, dict[str, Any]] = {}
+    fill_details: dict[str, dict[str, Any]] = {}
     used_sentences: list[str] = []
 
     def record(part: str, field_name: str, sentence: str) -> None:
         if part not in filled_parts:
             filled_parts.append(part)
         fill_quotes[part] = sentence
-        field_sources[field_name] = {"source": "context", "quote": sentence}
+        window, distance_chars = entry_meta.get(sentence, ("paragraph", 0))
+        field_sources[field_name] = {
+            "source": "context",
+            "quote": sentence,
+            "window": window,
+            "distance_chars": distance_chars,
+        }
+        fill_details[part] = {
+            "field": field_name,
+            "quote": sentence,
+            "window": window,
+            "distance_chars": distance_chars,
+        }
         if sentence not in used_sentences:
             used_sentences.append(sentence)
+
+    asset_pick = _pick_context_candidate(candidates["asset"], "asset") if not assets else None
+    effective_guard = list(assets) if assets else (list(asset_pick[3]) if asset_pick else [])
+    for field_name, items in candidates.items():
+        if field_name == "asset":
+            continue
+        kept = []
+        for item in items:
+            sentence_assets, _ = detect_assets(item[2])
+            if sentence_assets and (
+                not effective_guard or not set(sentence_assets) <= set(effective_guard)
+            ):
+                continue
+            kept.append(item)
+        candidates[field_name] = kept
 
     entry_pick = _pick_context_candidate(candidates["entry"], "entry")
     if entry_pick is None and not analysis.get("has_entry"):
         # A split entry can span the claim sentence and a nearby context
         # sentence (e.g. "calculate RSI ... a reading below 10 signals a
-        # purchase"). Analyze that bounded window, but keep the context action
+        # purchase"). Analyze the claim paragraph only, keep the context action
         # sentence as the field quote and stay off other-trade context.
-        all_sentences = before_context + [claim_sentence] + after_context
+        def _safe_paragraph_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            safe: list[dict[str, Any]] = []
+            for entry in entries:
+                if entry["window"] != "paragraph":
+                    continue
+                sentence = entry["sentence"]
+                sent_ran = _analyze_one_sentence(sentence, prose)
+                if (
+                    sent_ran.get("has_stop")
+                    or sent_ran.get("has_target_or_exit")
+                    or _STOP_DISTANCE_RE.search(sentence)
+                ):
+                    break
+                safe.append(entry)
+            return safe
+
+        safe_before = _safe_paragraph_entries(before_context)
+        safe_after = _safe_paragraph_entries(after_context)
+        local_entries = safe_before + safe_after
+        all_sentences = (
+            [entry["sentence"] for entry in safe_before]
+            + [claim_sentence]
+            + [entry["sentence"] for entry in safe_after]
+        )
         all_status_ok = True
-        for sentence in before_context + after_context:
-            status = _context_sentence_status(sentence, guard_assets, entry_direction)
+        for entry in local_entries:
+            sentence = entry["sentence"]
+            status = _context_sentence_status(sentence, effective_guard, entry_direction)
             if status == "other":
+                all_status_ok = False
+                break
+            sentence_assets, _ = detect_assets(sentence)
+            if sentence_assets and (
+                not effective_guard or not set(sentence_assets) <= set(effective_guard)
+            ):
                 all_status_ok = False
                 break
         combined_ran = analyze_rule_sentences(all_sentences, prose=prose) if all_status_ok else {}
         blocks = combined_ran.get("entry_blocks") or combined_ran.get("condition_blocks")
         if combined_ran.get("has_entry") and blocks:
             quoted_sentence: str | None = None
-            best_distance = 99
-            for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
-                for distance, sentence in enumerate(side, start=1):
-                    status = _context_sentence_status(sentence, guard_assets, entry_direction)
-                    if status != "ok":
-                        continue
-                    sent_ran = analyze_rule_sentences([sentence], prose=prose)
-                    if sent_ran.get("has_entry_action") and distance < best_distance:
-                        quoted_sentence = sentence
-                        best_distance = distance
-            if quoted_sentence is None:
-                for side_index, side in enumerate((list(reversed(before_context)), list(after_context))):
-                    for distance, sentence in enumerate(side, start=1):
-                        if distance >= best_distance:
-                            continue
-                        status = _context_sentence_status(sentence, guard_assets, entry_direction)
-                        if status == "ok":
-                            quoted_sentence = sentence
-                            best_distance = distance
+            best_distance = 10**9
+            quoted_window = "paragraph"
+            ordered_local = list(reversed(safe_before)) + safe_after
+            for entry in ordered_local:
+                sentence = entry["sentence"]
+                distance_chars = int(entry["distance_chars"])
+                status = _context_sentence_status(sentence, effective_guard, entry_direction)
+                if status != "ok":
+                    continue
+                sentence_assets, _ = detect_assets(sentence)
+                if sentence_assets and (
+                    not effective_guard or not set(sentence_assets) <= set(effective_guard)
+                ):
+                    continue
+                if not _context_entry_action_candidate_ok(sentence):
+                    continue
+                sent_ran = _analyze_one_sentence(sentence, prose)
+                if sent_ran.get("has_entry_action") and distance_chars < best_distance:
+                    quoted_sentence = sentence
+                    best_distance = distance_chars
+                    quoted_window = str(entry["window"])
             if quoted_sentence is not None:
-                entry_pick = (best_distance, 0, quoted_sentence, combined_ran)
+                entry_pick = (
+                    best_distance,
+                    0,
+                    quoted_sentence,
+                    combined_ran,
+                    quoted_window,
+                )
     if entry_pick is not None:
-        _, _, sentence, ran = entry_pick
+        _, _, sentence, ran, _window = entry_pick
         analysis["has_entry"] = True
         analysis["has_entry_action"] = True
         analysis["has_condition"] = True
@@ -1428,7 +1913,7 @@ def _fill_missing_from_context(
 
     stop_pick = _pick_context_candidate(candidates["stop"], "stop")
     if stop_pick is not None:
-        _, _, sentence, ran = stop_pick
+        _, _, sentence, ran, _window = stop_pick
         analysis["has_stop"] = True
         analysis["stop_rule"] = sentence
         analysis["stop_normalised"] = ran.get("stop_normalised")
@@ -1441,20 +1926,19 @@ def _fill_missing_from_context(
         analysis["has_target"] = target_pick is not None
         analysis["has_exit"] = exit_pick is not None
         if target_pick is not None:
-            _, _, sentence, ran = target_pick
+            _, _, sentence, ran, _window = target_pick
             analysis["target_rule"] = sentence
             record("target", "target_rule", sentence)
             analysis["target_normalised"] = ran.get("target_normalised")
         if exit_pick is not None:
-            _, _, sentence, ran = exit_pick
+            _, _, sentence, ran, _window = exit_pick
             analysis["exit_rule"] = sentence
             if target_pick is None:
                 analysis["target_normalised"] = ran.get("target_normalised")
             record("exit", "exit_rule", sentence)
 
-    asset_pick = _pick_context_candidate(candidates["asset"], "asset") if not assets else None
     if asset_pick is not None:
-        _, _, sentence, value = asset_pick
+        _, _, sentence, value, _window = asset_pick
         ctx_assets = list(value)
         ctx_class = detect_assets(sentence)[1]
         assets = ctx_assets
@@ -1465,7 +1949,7 @@ def _fill_missing_from_context(
         _pick_context_candidate(candidates["timeframe"], "timeframe") if timeframe is None else None
     )
     if timeframe_pick is not None:
-        _, _, sentence, value = timeframe_pick
+        _, _, sentence, value, _window = timeframe_pick
         timeframe = str(value)
         record("timeframe", "timeframe", sentence)
 
@@ -1477,6 +1961,7 @@ def _fill_missing_from_context(
         fill_quotes,
         field_sources,
         used_sentences,
+        fill_details,
     )
 
 
@@ -1495,9 +1980,11 @@ def _claim_from_window(
         if claim_sentence is not None
         else (window_sentences[-1] if window_sentences else quoted_text)
     )
-    before_ctx = list(before_context or [])
-    after_ctx = list(after_context or [])
-    context_text = " ".join(before_ctx + after_ctx)
+    before_ctx = _normalise_context_entries(before_context)
+    after_ctx = _normalise_context_entries(after_context)
+    context_text = " ".join(
+        entry["sentence"] for entry in before_ctx + after_ctx if entry.get("sentence")
+    )
     assets, asset_class = detect_assets(rule_sentence)
     timeframe = detect_timeframe(rule_sentence)
     direction = detect_direction(quoted_text)
@@ -1505,6 +1992,12 @@ def _claim_from_window(
     filters = detect_filters(quoted_text)
     prose = meta.get("source_type") == "blog"
     analysis = analyze_rule_sentences([rule_sentence], prose=prose)
+    if _ENTRY_INVALIDATION_RE.search(rule_sentence):
+        analysis["has_entry"] = False
+        analysis["has_entry_action"] = False
+        analysis["entry_rule"] = None
+        analysis["entry_blocks"] = []
+        analysis["condition_blocks"] = []
     if (
         analysis.get("has_stop")
         and _STOP_DISTANCE_RE.search(str(analysis.get("stop_rule") or ""))
@@ -1518,7 +2011,8 @@ def _claim_from_window(
     field_source: str | None = None
     field_source_sentence: str | None = None
     fill_quotes: dict[str, str] = {}
-    field_sources: dict[str, dict[str, str | None]] = {}
+    field_sources: dict[str, dict[str, Any]] = {}
+    context_fill_details: dict[str, dict[str, Any]] = {}
     header_assets, header_class, header_tf = detect_post_header_fields(
         meta.get("title"), source_text, quoted_text
     )
@@ -1548,6 +2042,7 @@ def _claim_from_window(
             fill_quotes,
             context_sources,
             used_context_sentences,
+            context_fill_details,
         ) = _fill_missing_from_context(
             before_context=before_ctx,
             after_context=after_ctx,
@@ -1557,6 +2052,7 @@ def _claim_from_window(
             timeframe=timeframe,
             claim_sentence=rule_sentence,
             prose=prose,
+            claim_quote=quoted_text,
         )
         for key, value in context_sources.items():
             field_sources[key] = value
@@ -1564,23 +2060,23 @@ def _claim_from_window(
         filled_from_context = True
         field_source = "post_header" if header_used else "context"
         field_source_sentence = used_context_sentences[0] if used_context_sentences else None
-        if source_text is not None and context_text:
-            span = _find_quote_span(source_text, context_text)
-            if span is not None:
-                context_fill_range = [span[0], span[1]]
-            else:
-                spans = [
-                    found
-                    for found in (
-                        _find_quote_span(source_text, sent) for sent in used_context_sentences
-                    )
-                    if found is not None
+        if source_text is not None and used_context_sentences:
+            spans = [
+                found
+                for found in (
+                    _find_quote_span(source_text, sentence) for sentence in used_context_sentences
+                )
+                if found is not None
+            ]
+            if spans:
+                context_fill_range = [
+                    min(found[0] for found in spans),
+                    max(found[1] for found in spans),
                 ]
-                if spans:
-                    context_fill_range = [
-                        min(found[0] for found in spans),
-                        max(found[1] for found in spans),
-                    ]
+            elif context_text:
+                span = _find_quote_span(source_text, context_text)
+                if span is not None:
+                    context_fill_range = [span[0], span[1]]
     elif field_source is None and header_tf and timeframe == header_tf:
         field_source = "post_header"
 
@@ -1718,6 +2214,7 @@ def _claim_from_window(
         "field_source": field_source,
         "field_source_sentence": field_source_sentence,
         "context_fill_quotes": fill_quotes,
+        "context_fill_details": context_fill_details,
         "field_sources": field_sources,
         "rules_normalised": rules_normalised,
         "testability": "partly_testable",
@@ -1751,7 +2248,7 @@ def _claim_from_window(
                 )
             else:
                 claim["short_reason"] = (
-                    f"No explicit {missing} statement in the quote or its two-sentence context; "
+                    f"No explicit {missing} statement in the quote or its lookup context; "
                     f"left short, nothing inferred."
                 )
     claim["review"] = "pending" if testability == "testable" and confidence >= 0.5 else "needs_human"
@@ -1777,10 +2274,13 @@ def extract_claims(
     for index, sentence in enumerate(sentences):
         if not _is_candidate_sentence(sentence, prose=meta.get("source_type") == "blog"):
             continue
-        before_context, after_context = surrounding_context_sentences(sentences, index)
+        before_context, after_context = lookup_context_sentences(sentences, index, text)
         if meta.get("source_type") == "blog":
             selected_sentences = window_sentences(sentences, index, before=3, after=3)
-            paid_check = selected_sentences + before_context + after_context
+            nearest_context = [
+                entry["sentence"] for entry in before_context[-2:] + after_context[:2]
+            ]
+            paid_check = selected_sentences + nearest_context
             if any(PAID_WINDOW_RE.search(s) for s in paid_check):
                 continue
         else:

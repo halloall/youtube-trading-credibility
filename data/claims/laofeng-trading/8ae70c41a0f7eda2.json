@@ -1,0 +1,90 @@
+{
+  "claim_id": "8ae70c41a0f7eda2",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "e9bd3298ed23bda3",
+  "source_url": "https://www.laofengtrading.com/archives/3012",
+  "published_at": "2026-09-05T07:40:40Z",
+  "title": "FTMO Futures最新规则详解：Growth与Pro账户、出金、回撤",
+  "language": "zh-Hans",
+  "quoted_text": "不要开新仓 收盘后继续保留持仓或有效挂单 或者通过快速开平仓规避收盘限制 使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为 虚假成交、洗售、spoofing、layering 等违反交易所规则的市场操纵行为 平台还会关注交易行为是否前后一致 例如是否在评估阶段和 Sim-Funded 阶段突然改变风险规模",
+  "context": "不能因为单张微型合约金额小 就忽略总名义风险 交易品种：目前覆盖金属、能源、股指、外汇和加密货币等期货 包含 Mini 和 Micro 合约 具体可交易列表以交易平台当日显示为准 交易平台：NinjaTrader、Tradovate 和 TradingView 均在可用平台范围内 账户不提供传统意义上的杠杆 风险控制以账户规则和合约保证金要求为基础 费用方面 Mini 合约的佣金约为每边 $0.50 Micro 合约约为每边 $0.20 另外还可能有交易所和监管费用 不要只用策略回测中的毛利润判断能否过关 手续费、滑点和数据延迟都会影响最终结果 六、交易时间与持仓限制 FTMO Futures 的交易日通常在美国东部时间下午 4:10 结束 晚上 6:00 重新开放 到收盘时间 持仓和挂单会被自动处理 因此不能把它当成允许隔夜、跨周末持仓的账户 节假日、维护和交易所临时调整可能改变时段 交易前要以平台当天的时间提示为准 七、必须避开的禁用交易行为 利用平台、行情数据、延迟或模拟环境错误进行套利、操纵或技术性获利 在自己的不同账户、不同公司账户之间建立相反方向的对冲仓位 包括对相关合约进行实质上的风险抵消 复制其他交易者、第三方信号、Master 账户或复制服务的交易 自己名下账户之间的复制 在每个账户都独立符合规则的前提下才可能被允许 自动化交易可以使用 但不能是高频延迟套利、操纵性策略或其他不公平行为 机器人出错造成的后果由交易者承担 当价格接近 CME 当日价格涨跌停限制的 2% 范围内时 不要开新仓 收盘后继续保留持仓或有效挂单 或者通过快速开平仓规避收盘限制 虚假成交、洗售、spoofing、layering 等违反交易所规则的市场操纵行为 平台还会关注交易行为是否前后一致 例如是否在评估阶段和 Sim-Funded 阶段突然改变风险规模 是否把全部结果集中在重大新闻或单一事件上 是否出现与正常交易能力明显不匹配的仓位变化 通过某一阶段不等于可以在下一阶段采用完全不同的风险模式 八、出金流程、账户关闭与 Live Funded 满足对应 Growth 或 Pro 的交易日、最低日利润、新利润和金额上限后 在 Client Area 发起申请 确认出金时 系统可能要求先关闭持仓和挂单 可申请金额以页面计算器显示为准 申请金额会从可用金额中扣除并进入审核 审核通过后按可用方式支付 最低申请金额为 $20 常见收款方式包括 Wise、Revolut、银行电汇 以及部分地区可用的 Visa Direct 或 Mastercard Send 不同国家的可用方式不同 美国用户还可能需要额外税务和账户证明 税务申报和相关税费由交易者自行负责 Sim-Funded 账户如果连续 30 个日历日没有交易 通常会收到不活跃提醒 再连续 30 天没有交易 账户可能被关闭 Live Funded 不是通过评估后自动获得 而是由 FTMO 根据表现和内部标准决定是否邀请 如果你希望先把提款条件、申请节奏和常见误区看得更细 可以参考站内的 FTMO 盈利提现全攻略 但要注意 旧文章中的产品参数可能属于其他账户体系 Futures 出金仍应以本文列出的 Futures 账户页面和后台状态为准 九、Growth 还是 Pro 我的选择逻辑",
+  "asset_class": "futures",
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "单边",
+  "entry_rule": "使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为",
+  "exit_rule": "或者通过快速开平仓规避收盘限制",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "使用不符合真实期货交易逻辑的极端加仓、单边押注、账户滚动和其他明显规避风险规则的行为",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3333,
+    3348
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "或者通过快速开平仓规避收盘限制",
+  "context_fill_quotes": {
+    "exit": "或者通过快速开平仓规避收盘限制"
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "或者通过快速开平仓规避收盘限制",
+      "window": "bounded_1500",
+      "distance_chars": 3
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "或者通过快速开平仓规避收盘限制",
+      "window": "bounded_1500",
+      "distance_chars": 3
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "或者通过快速开平仓规避收盘限制"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

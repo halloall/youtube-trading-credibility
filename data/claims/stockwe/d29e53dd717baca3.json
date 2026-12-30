@@ -9,7 +9,7 @@
   "title": "艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%",
   "language": "zh-Hans",
   "quoted_text": "华尔街对Alphabet整体仍持乐观态度 根据Barchart的数据 54位分析师对Alphabet股票给出的综合评级为“强力买入” 平均目标价为393.96美元 以当前约290美元的股价计算 这意味着约36%的潜在上涨空间 分析师给出的最高目标价为515美元",
-  "context": "根据Barchart的数据 54位分析师对Alphabet股票给出的综合评级为“强力买入” 以当前约290美元的股价计算 这意味着约36%的潜在上涨空间",
+  "context": "尽管近期股价表现疲弱 华尔街对Alphabet整体仍持乐观态度 根据Barchart的数据 54位分析师对Alphabet股票给出的综合评级为“强力买入” 以当前约290美元的股价计算 这意味着约36%的潜在上涨空间",
   "asset_class": "equity",
   "assets": [
     "GOOGL"
@@ -48,6 +48,14 @@
   "context_fill_quotes": {
     "entry_condition": "54位分析师对Alphabet股票给出的综合评级为“强力买入”"
   },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
   "field_sources": {
     "assets": {
       "source": "post_header",
@@ -55,7 +63,9 @@
     },
     "entry_rule": {
       "source": "context",
-      "quote": "54位分析师对Alphabet股票给出的综合评级为“强力买入”"
+      "quote": "54位分析师对Alphabet股票给出的综合评级为“强力买入”",
+      "window": "paragraph",
+      "distance_chars": 1
     }
   },
   "rules_normalised": {
@@ -87,7 +97,7 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: timeframe.",
   "missing_field": "timeframe",
-  "short_reason": "No explicit timeframe statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
   "policy_reason": null,
   "merged_count": 1,
   "confidence": 0.55,

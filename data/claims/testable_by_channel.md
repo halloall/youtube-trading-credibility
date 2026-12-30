@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T11:10:53Z
-Total testable claims: 820
+Generated: 2026-12-30T12:52:38Z
+Total testable claims: 821
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
 
@@ -76,7 +76,7 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
+## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
 
 No testable claims.
 
@@ -910,9 +910,11 @@ No testable claims.
 | 7265874122edaca4 | - | 15m | entry: So for our entry confirmation, we want to switch to the 15 minute chart. / stop: The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath. / target/exit: The target goes at the upper part of the range. |
 | bf41de2ae5001ed0 | - | 15m | entry: So for our entry confirmation, we want to switch to the 15 minute chart. / stop: The entry happens as soon as the next candle crosses the high of that first green candlestick, and the stop loss goes slightly underneath. / target/exit: The target goes at the upper part of the range. |
 
-## Trade with Pat (trade-with-pat, UC04-HvUvHG4hpMnQx07ObYQ) - 0 testable
+## Trade with Pat (trade-with-pat, UC04-HvUvHG4hpMnQx07ObYQ) - 1 testable
 
-No testable claims.
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| c1b5c8050ffccf71 | EURAUD | - | entry: Buy Limit Order @ 1.65160 / stop: Stop Loss @ 1.64611 / target/exit: Target Profit @ 1.65707 |
 
 ## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 2 testable
 

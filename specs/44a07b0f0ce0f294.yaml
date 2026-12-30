@@ -1,0 +1,55 @@
+claim_id: 44a07b0f0ce0f294
+channel: 已泰
+title: 'ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog'
+source_url: https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide
+source_type: blog
+published_at: '2026-06-05T00:00:00Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback
+  basis: 'Cluster representative rule: Entry: On a pullback to the 50 EMA or a Fibonacci retracement level.'
+  target: ma
+  ma_type: ema
+  ma_period: 50
+  lookback: 20
+exit:
+- block: ema_exit
+  basis: 'Cluster representative target rule: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. Exit when
+    price closes below 21-period EMA.'
+  ma_type: ema
+  period: 21
+  relation: below
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Exit: When the sector ETF breaks below its 21 EMA on the daily chart.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2026-06-05.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

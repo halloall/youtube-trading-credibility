@@ -1,0 +1,18 @@
+claim_id: 2b23a9779cc6bb15
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: '2026-03-19T10:04:17Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 1d
+blocker: rule
+blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+direction_source: quoted
+notes:
+- 'If SPY closes under that band you calculated and the IBS is lower than 0.3, you go long at the close. The exit is simple.
+  You sell when the close is higher than yesterday’s high. You are selling into strength. The green and red arrows show you
+  where you buy and sell: Looking at the numbers from 1993 to 2025, a $100,000 starting capital grew to 1.2 million dollars:
+  That’s an 8% annual return.'

@@ -8,14 +8,14 @@
   "published_at": "2026-09-30T07:49:34Z",
   "title": "ICT ATM模型实战讲解：我如何等破位、回踩与确认",
   "language": "zh-Hans",
-  "quoted_text": "还是区间 关键结构：哪个短期高点或低点是进场前就标出的 破位标准是什么 回踩：价格有没有回到观察区 还是我在追第一段位移 确认：低周期的 MSS / CISD 是否按原规则出现 没有出现时是否按计划放弃",
-  "context": "关键结构：哪个短期高点或低点是进场前就标出的 破位标准是什么 还是我在追第一段位移 确认：低周期的 MSS / CISD 是否按原规则出现",
+  "quoted_text": "我会记下这五件事 背景：高周期当时是连续上行、连续下行 还是区间 关键结构：哪个短期高点或低点是进场前就标出的 破位标准是什么 回踩：价格有没有回到观察区 还是我在追第一段位移",
+  "context": "破位标准是什么",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
   "direction": null,
   "regime": "区间",
-  "entry_rule": "关键结构：哪个短期高点或低点是进场前就标出的",
+  "entry_rule": "关键结构:哪个短期高点或低点是进场前就标出的",
   "exit_rule": null,
   "stop_rule": null,
   "target_rule": null,
@@ -33,39 +33,19 @@
     "period": null,
     "raw": []
   },
-  "filled_from_context": true,
-  "context_fill_range": [
-    1854,
-    1876
-  ],
-  "context_fill_parts": [
-    "entry_condition"
-  ],
-  "field_source": "context",
-  "field_source_sentence": "关键结构：哪个短期高点或低点是进场前就标出的",
-  "context_fill_quotes": {
-    "entry_condition": "关键结构：哪个短期高点或低点是进场前就标出的"
-  },
-  "field_sources": {
-    "entry_rule": {
-      "source": "context",
-      "quote": "关键结构：哪个短期高点或低点是进场前就标出的"
-    }
-  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
   "rules_normalised": {
     "asset": null,
     "timeframe": null,
     "direction": null,
-    "entry_blocks": [
-      {
-        "block": "pullback",
-        "indicator": null,
-        "operator": null,
-        "period": null,
-        "value": null,
-        "text": "回踩:价格有没有回到观察区"
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
@@ -74,8 +54,8 @@
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
-  "merged_count": 7,
-  "confidence": 0.2,
+  "merged_count": 6,
+  "confidence": 0.15,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

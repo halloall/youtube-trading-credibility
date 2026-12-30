@@ -9,7 +9,7 @@
   "title": "华尔街罕见一致唱多！AI行业不确定性加剧下，Arista(ANET)凭什么被看好",
   "language": "zh-Hans",
   "quoted_text": "在覆盖这家网络设备制造商的35位卖方分析师中 所有人都给予了“买入”或同等评级 不过 自11月初大多数分析师更新其评级和目标价以来 该股已出现大幅反弹 截至本文撰写时 目标价中位数虽仍高于当前股价",
-  "context": "所有人都给予了“买入”或同等评级 不过 该股已出现大幅反弹 截至本文撰写时",
+  "context": "在覆盖这家网络设备制造商的35位卖方分析师中 所有人都给予了“买入”或同等评级 不过 该股已出现大幅反弹 截至本文撰写时 目标价中位数虽仍高于当前股价 但溢价空间已收窄至约10% 尽管如此 市场对Arista的前景仍有充分的乐观理由 且站在2027年的节点上看 该股依然显得物超所值",
   "asset_class": "equity",
   "assets": [
     "ANET"
@@ -46,6 +46,14 @@
   "context_fill_quotes": {
     "entry_condition": "所有人都给予了“买入”或同等评级"
   },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "所有人都给予了“买入”或同等评级",
+      "window": "paragraph",
+      "distance_chars": 4
+    }
+  },
   "field_sources": {
     "assets": {
       "source": "post_header",
@@ -53,7 +61,9 @@
     },
     "entry_rule": {
       "source": "context",
-      "quote": "所有人都给予了“买入”或同等评级"
+      "quote": "所有人都给予了“买入”或同等评级",
+      "window": "paragraph",
+      "distance_chars": 4
     }
   },
   "rules_normalised": {
@@ -85,7 +95,7 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: timeframe.",
   "missing_field": "timeframe",
-  "short_reason": "No explicit timeframe statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "short_reason": "No explicit timeframe statement in the quote or its lookup context; left short, nothing inferred.",
   "policy_reason": null,
   "merged_count": 2,
   "confidence": 0.55,

@@ -1,0 +1,109 @@
+{
+  "claim_id": "f4a75921f69d6e73",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "aa3b0b1fc8e3e1d2",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-1358-swing-trading-strategy-from-gamestop-blow-up-to-us-investing-champion",
+  "published_at": "2026-02-12T11:31:41Z",
+  "title": "Martin Luk Trading Strategy: Championship Lessons",
+  "language": "en",
+  "quoted_text": "Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity. 2. What role does the 20-week moving average play in this strategy? The 20-week moving average acts as a dynamic support and resistance level and helps confirm trend direction. 3. Is this a predictive trading strategy? No.",
+  "context": "Download the Free strategy PDF Join the group where I share trades, portfolio management, and execution logic in real time Those interested in a structured, rules-based approach can explore the Financial Wisdom Strategy Blueprint, available free, which outlines a complete framework refined over decades. Risk Management in Trading: The Foundation of Long-Term Profitability Frequently Asked Questions 1. Why use weekly charts instead of daily charts? Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity. 2. What role does the 20-week moving average play in this strategy? 3. Is this a predictive trading strategy? No. This is a reaction-based approach that responds to confirmed price action rather than trying to forecast outcomes. 4. 5. When is an entry confirmed? Entries are taken only after price closes above resistance or a trendline, often in confluence with reclaiming the 20-week moving average. 6. How are exits determined? Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes. 7.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "support",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8256,
+    9240
+  ],
+  "context_fill_parts": [
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes.",
+  "context_fill_quotes": {
+    "exit": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes.",
+    "timeframe": "Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Weekly charts reduce noise, highlight true market structure, and align better with longer-term trends and institutional activity.",
+      "window": "bounded_1500",
+      "distance_chars": 71
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Exits are considered when price breaks key support levels, trendlines, or shows confirmed weakness through structure changes."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

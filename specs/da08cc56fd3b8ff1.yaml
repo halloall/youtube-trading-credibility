@@ -1,0 +1,17 @@
+claim_id: da08cc56fd3b8ff1
+channel: PyQuant News
+title: 'PyQuant News: Mastering Trading with Backtrader: A Guide'
+source_url: https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide
+source_type: blog
+published_at: '2026-04-04T12:12:52Z'
+status: blocked
+rule_source: quoted
+asset: AAPL
+timeframe: 1d
+blocker: rule
+blocked_reason: Entry rule is only a generic mention with no executable condition.
+direction_source: quoted
+notes:
+- 'self.sma_long = bt.indicators.SimpleMovingAverage(self.data.close, period=self.params.long_period) def next(self): if self.sma_short
+  > self.sma_long and not self.position: self.buy() elif self.sma_short < self.sma_long and self.position: self.sell() Backtesting
+  Your Strategy'

@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2026-12-30T09:27:37+00:00
-Testable claims: 816; clusters: 406.
+Generated: 2026-12-30T12:54:31+00:00
+Testable claims: 821; clusters: 411.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -36,6 +36,13 @@ Representative = most complete `rules_normalised`, then longest quote.
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | cl_d02cbfe0ad4b | 1 | 1 | 2025-12-03 | 7388f86b6412614c | SPY | daily | short | If SPX 3-day RSI < 20 (strongly oversold) and VIX term-structure still in contango, initiate a small short VIX ETF position (or equivalent options spread). Exit when RSI crosses back above ~50, or when term-structure flips into backwarda... |
 | cl_268e11d67e9a | 1 | 1 | 2025-12-03 | b7a254a0e673c208 | SPY | daily | long | When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s early afternoon (pre-announcement). When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hol... |
+
+## Financial Wisdom (financial-wisdom) - 2 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_9dcae01acdea | 1 | 1 | 2026-12-24 | fb8c15a17904ee0f | MRVL | daily | - | He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable tra... |
+| cl_a69ccbf300f4 | 1 | 1 | 2026-12-24 | aaa1f0e18e509eea | - | daily | - | He bought the five-minute candle breakout as the stock stabilized near its nine EMA. It was a 2% stop loss trade that delivered a return of 67% before it closed below the nine EMA, which is Martin's standard exit level for profitable tra... |
 
 ## The Inner Circle Trader (inner-circle-trader) - 2 clusters
 
@@ -453,3 +460,16 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_15ac335a67bb | 1 | 1 | - | 6d22629753820372 | - | 15m | long | The moment it pushes above the candle, that's the entry. Now remember, this is a little bit late on the entry, but what we're going to do is place that stop loss right underneath the big buyer. They all struggle with I struggle with targ... |
 | cl_11c968a84360 | 1 | 1 | 2026-10-31 | 0dade134e3b77712 | NQ | 1h | both | Remember, we want to connect the previous swing high and the previous swing low on the 1-hour chart. Using three nano contracts in this case, if I put the stop loss slightly above, I would risk $52. And as a target, I want to close the t... |
 | cl_b92bd5ebfac4 | 1 | 1 | 2026-01-03 | 0d1e7f02ea4e3a74 | - | 1d | long | Again, you guys can clearly see there's a substantial separation between the current VWAP and the price of that asset. The stop loss goes above the high of the day. And our target's going to be back into the VWAP or the standard 2:1 some... |
+
+## Trade with Pat (trade-with-pat) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_eada2c3dfce5 | 1 | 1 | 2026-12-18 | c1b5c8050ffccf71 | EURAUD | - | long | Buy Limit Order @ 1.65160 Stop Loss @ 1.64611 Target Profit @ 1.65707 |
+
+## 已泰 (yitalks) - 2 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_a666b7d805d4 | 1 | 1 | 2026-06-05 | 44a07b0f0ce0f294 | SPY | daily | long | Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
+| cl_14ebb8f2b80b | 1 | 1 | 2026-06-05 | 1685cf36fe43c450 | QQQ | daily | long | Exit: When the sector ETF breaks below its 21 EMA on the daily chart. Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |

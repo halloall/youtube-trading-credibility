@@ -1,0 +1,100 @@
+{
+  "claim_id": "b12d33f32e4e7b29",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "cff7942bd92c7e37",
+  "source_url": "https://www.laofengtrading.com/archives/2557",
+  "published_at": "2026-05-13T07:55:32Z",
+  "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "例如长上影线、低周期再次破位 就可以开始规划空头入场 一个简单计划可能是： 入场：价格回调至 Bearish FVG 后出现低周期确认 止损：扫流动性高点上方 目标一：日内中间区域或前低 目标二：前一日低点或下方流动性池",
+  "context": "很多高质量机会 不是出现在价格安静横盘时 而是出现在市场先制造诱多或诱空之后 如果你想做空 更理想的情况是价格先扫上方买方流动性 如果你想做多 更理想的情况是价格先扫下方卖方流动性 4. 等待 MSS 确认 扫流动性之后 不要急着进场 观察价格是否真正打破小周期结构 例如做空模型中 价格扫掉前高后 需要看到小周期跌破关键低点 才说明空头开始接管市场 没有 MSS 就不要把扫单当成反转信号 5. 等待回调到 POI POI 指的是你计划关注的价格区域 比如 Order Block、FVG、Breaker Block 或支撑阻力翻转区域 ICT 交易不应该追着快速推动的 K 线进场 更稳健的方式是等待价格回调到计划区域 再看低周期反应 6. 设置止损和目标 止损应该放在交易逻辑失效的位置 而不是随便放几个点 如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 例如日内低点、前低、未回补 FVG 或更高周期目标位 七、学习 ICT 最常见的几个错误 很多交易者学习 ICT 后 不是概念太少 而是概念太多 图表上画满了线 却不知道哪一个真正重要 常见错误包括： 每一个高低点都当成流动性 每一根反向 K 线都标成 Order Block 看到 FVG 就直接入场 不看高周期方向 只在小周期找信号 扫流动性后不等 MSS 止损太小 经常被正常波动扫掉 同时盯太多品种 导致执行混乱 八、ICT 策略适合哪些交易者 ICT 策略比较适合愿意研究价格行为、愿意等待高质量机会的交易者 尤其适合： 喜欢裸 K 和价格行为的人 想理解流动性和机构订单逻辑的人 交易外汇、黄金、指数、期货的人 愿意做复盘和交易计划的人 不想完全依赖指标信号的人 但如果你希望每天频繁交易 或者只想找一个简单机械信号 ICT 可能并不适合你 因为 ICT 更强调背景、等待和确认 九、总结：ICT 的重点不是预测 而是建立交易逻辑 ICT 策略真正有价值的地方 不是让你预测每一根 K 线 而是帮助你理解市场为什么这样走 一套成熟的 ICT 交易思路 至少要回答这些问题： 当前高周期结构是什么 哪一侧存在明显流动性 价格是否已经扫掉流动性",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "入场:价格回调至 Bearish FVG 后出现低周期确认",
+  "exit_rule": null,
+  "stop_rule": "那么止损通常应放在扫流动性的高点上方",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2547,
+    2565
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "那么止损通常应放在扫流动性的高点上方",
+  "context_fill_quotes": {
+    "stop": "那么止损通常应放在扫流动性的高点上方"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "那么止损通常应放在扫流动性的高点上方",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "那么止损通常应放在扫流动性的高点上方",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "入场:价格回调至 Bearish FVG 后出现低周期确认"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "那么止损通常应放在扫流动性的高点上方"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

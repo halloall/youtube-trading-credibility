@@ -9,7 +9,7 @@
   "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
   "language": "zh-Hans",
   "quoted_text": "必要时再等回踩FVG或订单块 只有当结构、位置和目标同时成立 才有理由考虑做多 止损应放在导致判断失效的摆动低点或价格反应区之外 目标优先看此前未完成的买方流动性 五、看跌ICT Sick Sister怎么做 看跌模型是看涨模型的镜像：两个相关市场已经向下打出新的低点",
-  "context": "只有当结构、位置和目标同时成立 才有理由考虑做多 目标优先看此前未完成的买方流动性 五、看跌ICT Sick Sister怎么做",
+  "context": "价格进入折价后 等待向上的市场结构转变（MSS）和有力度的位移 必要时再等回踩FVG或订单块 只有当结构、位置和目标同时成立 才有理由考虑做多 目标优先看此前未完成的买方流动性",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -46,10 +46,20 @@
   "context_fill_quotes": {
     "entry_condition": "才有理由考虑做多"
   },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "才有理由考虑做多",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
   "field_sources": {
     "entry_rule": {
       "source": "context",
-      "quote": "才有理由考虑做多"
+      "quote": "才有理由考虑做多",
+      "window": "paragraph",
+      "distance_chars": 1
     }
   },
   "rules_normalised": {
@@ -58,12 +68,12 @@
     "direction": "long",
     "entry_blocks": [
       {
-        "block": "generic",
+        "block": "pullback",
         "indicator": null,
         "operator": null,
         "period": null,
         "value": null,
-        "text": "只有当结构、位置和目标同时成立"
+        "text": "必要时再等回踩FVG或订单块"
       }
     ],
     "stop_rule": {

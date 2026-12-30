@@ -1,0 +1,93 @@
+{
+  "claim_id": "7ba3cb88d761392e",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "blog",
+  "source_id": "ac5695de85a7b8dd",
+  "source_url": "https://www.laofengtrading.com/archives/3057",
+  "published_at": "2026-09-19T16:18:38Z",
+  "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+  "language": "zh-Hans",
+  "quoted_text": "假设ES和YM都突破前高 NQ只形成较低的高点 先在NQ上标出它此前没有触及的买方流动性 不要因为NQ看起来落后就直接买入 目标必须具体 例如前高、相对等高点或两个领先市场已经完成的同一段上方流动性 2.",
+  "context": "三、什么市场环境更适合这套方法 Sick Sister更适合市场处于整理、轮动和区间交易的阶段 此时相关市场容易出现暂时的节奏差异 滞后者也更有机会在回到价值区后重新跟随 可以优先观察以下条件： 周线或日内区间有重叠 价格没有持续单边扩张 波动相对收缩 市场在溢价与折价之间来回轮换 前方没有明显会改变相关性结构的重要新闻时段 两个领先市场的方向较清楚 滞后市场的未完成高点或低点可以被准确标出 强趋势环境下 所谓的滞后可能不是暂时落后 而是市场真实分化 四、看涨ICT Sick Sister怎么做 看涨模型的基本画面是：两个相关市场先向上推进并触及新的买方流动性 第三个市场没有完成同样的高点 之后该滞后市场回撤到折价区域 1. 先确认滞后者和未完成目标 2. 等价格回到折价和价格反应区 滞后市场回撤到折价区域后 再寻找看涨的PD Array（价格反应区） 包括看涨订单块、Fair Value Gap（FVG 公允价值缺口）或OTE回撤区域 常见的OTE区间是摆动幅度的62%至79% 但它只是观察位置 不是单独的入场信号 3. 用低周期结构确认进场 价格进入折价后 等待向上的市场结构转变（MSS）和有力度的位移 必要时再等回踩FVG或订单块 只有当结构、位置和目标同时成立 才有理由考虑做多 止损应放在导致判断失效的摆动低点或价格反应区之外 目标优先看此前未完成的买方流动性 五、看跌ICT Sick Sister怎么做 看跌模型是看涨模型的镜像：两个相关市场已经向下打出新的低点 第三个市场没有跟随 之后滞后市场反弹到溢价区域 这里的抗跌不是买入理由 而是先用来锁定后续观察对象 先确认NQ、ES或YM中哪一个没有完成其他两个市场已经完成的卖方流动性 等待滞后市场反弹进入溢价 寻找看跌订单块、看跌FVG或其他明确的看跌PD Array 在低周期等待向下MSS、位移或拒绝 不在刚进入溢价时提前做空 六、六步执行流程：把观察变成可复盘的规则 先看环境：判断市场是区间轮动还是强趋势 记录当天是否有可能改变波动结构的重要事件 固定比较对象：把NQ、ES和YM放在同一时间框架 比较相同摆动点",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "不要因为NQ看起来落后就直接买入",
+  "exit_rule": null,
+  "stop_rule": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1655,
+    1679
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+  "context_fill_quotes": {
+    "stop": "止损应放在导致判断失效的摆动低点或价格反应区之外"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+      "window": "bounded_1500",
+      "distance_chars": 267
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "止损应放在导致判断失效的摆动低点或价格反应区之外",
+      "window": "bounded_1500",
+      "distance_chars": 267
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "止损应放在导致判断失效的摆动低点或价格反应区之外"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

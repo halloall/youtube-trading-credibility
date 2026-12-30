@@ -108,6 +108,7 @@ def export_claims_parquet(
             ("field_source", pa.string()),
             ("field_source_sentence", pa.string()),
             ("context_fill_quotes_json", pa.string()),
+            ("context_fill_details_json", pa.string()),
             ("field_sources_json", pa.string()),
             ("rules_normalised_json", pa.string()),
             ("missing_field", pa.string()),
@@ -176,6 +177,9 @@ def export_claims_parquet(
             "field_source_sentence": [r.get("field_source_sentence") for r in rows],
             "context_fill_quotes_json": [
                 json.dumps(r.get("context_fill_quotes") or {}, ensure_ascii=False) for r in rows
+            ],
+            "context_fill_details_json": [
+                json.dumps(r.get("context_fill_details") or {}, ensure_ascii=False) for r in rows
             ],
             "field_sources_json": [
                 json.dumps(r.get("field_sources") or {}, ensure_ascii=False) for r in rows

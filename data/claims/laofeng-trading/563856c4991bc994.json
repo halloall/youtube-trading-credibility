@@ -9,7 +9,7 @@
   "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
   "language": "zh-Hans",
   "quoted_text": "如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 例如日内低点、前低、未回补 FVG 或更高周期目标位 六、一个 ICT 做空模型案例 假设 EUR/USD 在伦敦盘前形成明显前高 市场上方堆积了买方流动性",
-  "context": "那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性 六、一个 ICT 做空模型案例 假设 EUR/USD 在伦敦盘前形成明显前高",
+  "context": "如果你做空的逻辑是“扫高后反转” 那么止损通常应放在扫流动性的高点上方 目标则可以看向下方流动性",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -44,10 +44,20 @@
   "context_fill_quotes": {
     "stop": "那么止损通常应放在扫流动性的高点上方"
   },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "那么止损通常应放在扫流动性的高点上方",
+      "window": "paragraph",
+      "distance_chars": 14
+    }
+  },
   "field_sources": {
     "stop_rule": {
       "source": "context",
-      "quote": "那么止损通常应放在扫流动性的高点上方"
+      "quote": "那么止损通常应放在扫流动性的高点上方",
+      "window": "paragraph",
+      "distance_chars": 14
     }
   },
   "rules_normalised": {

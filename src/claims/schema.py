@@ -48,6 +48,7 @@ CLAIM_FIELDS = (
     "field_source",
     "field_source_sentence",
     "context_fill_quotes",
+    "context_fill_details",
     "field_sources",
     "rules_normalised",
     "testability",

@@ -1,0 +1,86 @@
+{
+  "claim_id": "5910e39536251780",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "28db1603a8cde619",
+  "source_url": "https://www.financialwisdomtv.com/post/martin-luk-s-swing-trading-strategy-entries-risk-and-watchlists",
+  "published_at": "2026-12-24T11:28:29Z",
+  "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+  "language": "en",
+  "quoted_text": "Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move. Position Sizing: The Difference Between Exposure and Risk The video describes planned risk of around 0.1% to 0.3% of account equity per trade. The principle is to choose the amount of account risk first, then calculate the share quantity from the entry-to-stop distance.",
+  "context": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA. Martin then looks for a potential reversal at another relevant level and a trigger on a shorter intraday chart.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The video describes planned risk of around 0.1% to 0.3% of account equity per trade.",
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The video describes planned risk of around 0.1% to 0.3% of account equity per trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.1%",
+      "0.3%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8991,
+    9091
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA.",
+  "context_fill_quotes": {
+    "timeframe": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 564
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Here the starting point is an unusually extended move away from a reference such as the daily 9 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 564
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

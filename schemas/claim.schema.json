@@ -94,7 +94,7 @@
     },
     "context": {
       "type": "string",
-      "description": "The two sentences before and two sentences after the claim sentence in the same post, kept separately and used only for lookup."
+      "description": "Same-post lookup context: the claim paragraph or a centered bounded window of 1,500 characters total (about 750 each side, clipped to the post), whichever is smaller, separated from the claim quote and used only for lookup."
     },
     "asset_class": {
       "type": [
@@ -292,7 +292,7 @@
         "post_header",
         null
       ],
-      "description": "Set to context when a missing field was filled from a same-trade sentence in the two-sentence context, quote when filled from a reviewed explicit creator statement, or post_header when read from the post title or a labelled section."
+      "description": "Set to context when a missing field was filled from a same-trade sentence in the claim paragraph or bounded lookup window, quote when filled from a reviewed explicit creator statement, or post_header when read from the post title or a labelled section."
     },
     "field_source_sentence": {
       "type": [
@@ -304,6 +304,35 @@
     "context_fill_quotes": {
       "type": "object",
       "description": "Map from each field part filled from context to the exact context sentence used as its quote."
+    },
+    "context_fill_details": {
+      "type": "object",
+      "description": "Per-part lookup metadata for each context fill: exact quote, window kind (paragraph or bounded_1500), and distance_chars from the claim sentence.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "quote",
+          "window",
+          "distance_chars"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "window": {
+            "type": "string"
+          },
+          "distance_chars": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
     },
     "field_sources": {
       "type": "object",
@@ -333,40 +362,18 @@
               "string",
               "null"
             ]
+          },
+          "window": {
+            "type": "string",
+            "description": "Lookup window kind for a context fill: paragraph or bounded_1500."
+          },
+          "distance_chars": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Character distance from the claim sentence to the filled context sentence."
           }
         }
       }
-    },
-    "missing_field": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "For a partly_testable claim that stays one field short, the single missing field (asset, timeframe, entry condition, exit or stop, stop/invalidation, target/exit)."
-    },
-    "short_reason": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Written reason the claim stays short after the 4000-character context check."
-    },
-    "policy_reason": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "enum": [
-        "trade_case_study",
-        "own_position",
-        null
-      ],
-      "description": "Owner policy reason when the claim is a historical trade case study or a personal position update/plan; such claims stay partly_testable and cannot produce a spec."
-    },
-    "merged_count": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Number of overlapping same-source candidates merged into this claim; 1 when not merged."
     },
     "rules_normalised": {
       "type": "object",
@@ -644,6 +651,37 @@
     },
     "testability_reason": {
       "type": "string"
+    },
+    "missing_field": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "For a partly_testable claim that stays one field short, the single missing field (asset, timeframe, entry condition, exit or stop, stop/invalidation, target/exit)."
+    },
+    "short_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Written reason the claim stays short after the 4000-character context check."
+    },
+    "policy_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "trade_case_study",
+        "own_position",
+        null
+      ],
+      "description": "Owner policy reason when the claim is a historical trade case study or a personal position update/plan; such claims stay partly_testable and cannot produce a spec."
+    },
+    "merged_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of overlapping same-source candidates merged into this claim; 1 when not merged."
     },
     "confidence": {
       "type": "number",

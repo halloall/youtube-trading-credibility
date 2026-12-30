@@ -8,8 +8,8 @@
   "published_at": "2026-09-14T13:02:00Z",
   "title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
   "language": "zh-Hans",
-  "quoted_text": "并出现向下位移或有效拒绝 入场可以放在 15:50–16:00 窗口内的确认之后 而不是在窗口刚开始时预埋方向 止损应放在最近的有效摆动高点上方 或者放在最后一小时区间高点上方 目标优先选择最近、最清晰的卖方流动性 例如相对等低点、PM 低点或前一摆动低点",
-  "context": "入场可以放在 15:50–16:00 窗口内的确认之后 而不是在窗口刚开始时预埋方向 或者放在最后一小时区间高点上方 目标优先选择最近、最清晰的卖方流动性",
+  "quoted_text": "下方能看见相对等低点、PM 低点或前一个摆动低点等卖方流动性 5 分钟结构向下转变 并出现向下位移或有效拒绝 入场可以放在 15:50–16:00 窗口内的确认之后 而不是在窗口刚开始时预埋方向 止损应放在最近的有效摆动高点上方 或者放在最后一小时区间高点上方",
+  "context": "而不是在窗口刚开始时预埋方向 止损应放在最近的有效摆动高点上方 或者放在最后一小时区间高点上方 目标优先选择最近、最清晰的卖方流动性 例如相对等低点、PM 低点或前一摆动低点",
   "asset_class": null,
   "assets": [],
   "timeframe": "1h",
@@ -33,43 +33,52 @@
   },
   "filled_from_context": true,
   "context_fill_range": [
-    2350,
+    2393,
     2425
   ],
   "context_fill_parts": [
-    "entry_condition",
+    "stop",
     "timeframe"
   ],
   "field_source": "context",
-  "field_source_sentence": "入场可以放在 15:50–16:00 窗口内的确认之后",
+  "field_source_sentence": "止损应放在最近的有效摆动高点上方",
   "context_fill_quotes": {
-    "entry_condition": "入场可以放在 15:50–16:00 窗口内的确认之后",
+    "stop": "止损应放在最近的有效摆动高点上方",
     "timeframe": "或者放在最后一小时区间高点上方"
   },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "止损应放在最近的有效摆动高点上方",
+      "window": "paragraph",
+      "distance_chars": 16
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "或者放在最后一小时区间高点上方",
+      "window": "paragraph",
+      "distance_chars": 33
+    }
+  },
   "field_sources": {
-    "entry_rule": {
+    "stop_rule": {
       "source": "context",
-      "quote": "入场可以放在 15:50–16:00 窗口内的确认之后"
+      "quote": "止损应放在最近的有效摆动高点上方",
+      "window": "paragraph",
+      "distance_chars": 16
     },
     "timeframe": {
       "source": "context",
-      "quote": "或者放在最后一小时区间高点上方"
+      "quote": "或者放在最后一小时区间高点上方",
+      "window": "paragraph",
+      "distance_chars": 33
     }
   },
   "rules_normalised": {
     "asset": null,
     "timeframe": "1h",
     "direction": null,
-    "entry_blocks": [
-      {
-        "block": "price_action",
-        "indicator": "range",
-        "operator": "above",
-        "period": null,
-        "value": null,
-        "text": "或者放在最后一小时区间高点上方"
-      }
-    ],
+    "entry_blocks": null,
     "stop_rule": {
       "block": "price_level",
       "indicator": "high",
@@ -82,12 +91,12 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
-  "missing_field": "asset",
-  "short_reason": "No explicit asset statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "testability_reason": "Missing: asset, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

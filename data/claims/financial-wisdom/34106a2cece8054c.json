@@ -9,7 +9,7 @@
   "title": "High Tight Flag Pattern: Rules, Examples and Trading Guide | Financial Wisdom",
   "language": "en",
   "quoted_text": "It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high. Traders then watch for a confirmed breakout, but the shape alone is never a guarantee: liquidity, volume, market conditions and risk still determine whether the candidate belongs in a portfolio.",
-  "context": "The High Tight Flag pattern is one of the rarest momentum continuation setups in stock trading. It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high. The video introduces Mark Minervini’s related Power Play setup. The guide below answers the narrower search question: what strictly qualifies as a High Tight Flag, how it differs from a normal bull flag, and how to turn the pattern into a testable trade plan.",
+  "context": "The High Tight Flag pattern is one of the rarest momentum continuation setups in stock trading. It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high.",
   "asset_class": null,
   "assets": [],
   "timeframe": null,
@@ -47,10 +47,20 @@
   "context_fill_quotes": {
     "entry_condition": "It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high."
   },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
   "field_sources": {
     "entry_rule": {
       "source": "context",
-      "quote": "It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high."
+      "quote": "It begins with an unusually fast price advance, often close to a doubling, followed by a short, comparatively shallow consolidation near the high.",
+      "window": "paragraph",
+      "distance_chars": 1
     }
   },
   "rules_normalised": {
@@ -65,14 +75,6 @@
         "period": null,
         "value": null,
         "text": "Traders then watch for a confirmed breakout, but the shape alone is never a guarantee: liquidity, volume, market conditions and risk still determine whether the candidate belongs in a portfolio."
-      },
-      {
-        "block": "price_action",
-        "indicator": "high",
-        "operator": "below",
-        "period": null,
-        "value": null,
-        "text": "The guide below answers the narrower search question: what strictly qualifies as a High Tight Flag, how it differs from a normal bull flag, and how to turn the pattern into a testable trade plan."
       }
     ],
     "stop_rule": null,
