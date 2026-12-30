@@ -4,7 +4,8 @@ Source claim: The Rumers (`f5f88f2fee09ca7b`), video/source: https://www.youtube
 Claim quote (truncated): "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick."
 
 Spec: [specs/f5f88f2fee09ca7b.yaml](../../specs/f5f88f2fee09ca7b.yaml). Machine-readable results: [data/backtest/f5f88f2fee09ca7b.json](../../data/backtest/f5f88f2fee09ca7b.json).
-Generated: 2026-12-30T04:03:35+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T04:12:54+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Rerun reason: 5m QQQ off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24; owner decision rerun 2026-12-30)
 
 ## Verdict
 

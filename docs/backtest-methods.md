@@ -162,10 +162,26 @@ fills at the open, which can be better than the target price.
 - Specs that stay blocked despite these blocks: `6bfc9527805424f0` (Hull MA + MACD histogram hook) because the full stored post gives no HMA period, no MACD fast/slow/signal values and no histogram pullback length/code block; `7c516c7303459e38` (NQ 1m) because 2026 and 30s NQ bars are missing, the transcript gives no divergence pivot lookback, and Fibonacci 23.6%/38.2% blocks are absent; `3122c5dca91047d0`, `ab029c390a2674bd`, `e6f037e942fc87b0` because the ProRealCode RSI Divergence [3,40,70,20] plot/pivot lookback and +/-1 exit signal are not defined; and the four Nasdaq-100 inclusion specs (`4780868ba7dbd38f`, `5f20080ff1a1c2b7`, `87b46f83d5bd132c`, `981f993b53252bfe`) because a historical additions calendar with source per row, daily bars for added/delisted constituents and a single stated N are not stored (the article uses Norgate data; `4780868ba7dbd38f` also extracted QQQ, not the added stock).
 - Count study found no other small honest block that unblocks 3+ blocked specs: Bollinger band rules appear in 4 blocked specs but the quote omits band period/width, middle period or exit; SMA-filter rules appear in 7 but the SMA periods are not stated; ADX has 1 spec with no numeric threshold; named-price breakout has 1 spec with no numeric level. Order-flow, options/GEX, value-area/POC and MNQ-volume specs stay blocked without proxy data. Full table: `docs/backtest-status.md`.
 
+## Close-only rows and per-symbol exclusions (2026-12-30)
+
+- `DEFAULT_OHLC_START = "2000-01-01"` in `src/backtest/defaults.py` is the named default OHLC
+  backtest start. A close-only daily row is `open == high == low == close`. OHLC-sensitive blocks
+  (entries, exits, signal-bar stops, targets and sequential legs) skip close-only rows and refuse
+  OHLC actions on them; close-to-close rules still use those rows. If a daily series has pre-2000
+  close-only rows, its effective OHLC window starts at `DEFAULT_OHLC_START`. The engine records
+  `default_ohlc_start` and `close_only_skip` in the yahoo loader metadata and a
+  `skipped_close_only` count. Tests: `tests/test_backtest_close_only.py`.
+- Manifest `datasets.daily_us_stocks.exclusions` sets per-symbol backtest start dates: HUBB
+  `start_date`/`split_date` 1994-10-31 and NVR 1993-10-01, with one-line reasons. Rows before
+  `start_date` are filtered when the daily series is loaded (`meta.symbol_exclusion`); both symbols
+  stay in the daily files. No stored spec uses HUBB or NVR.
+- These rules changed only the 5 close-only specs (rerun 2026-12-30 with window start 2000-01-03);
+  the other pre-2000 SPY/QQQ/CL specs have no close-only rows and keep their windows.
+
 ## Data limits and blocked claims
 
 - We only use stored repo OHLCV and the checked-in FOMC date calendar. No futures, order flow, order-book, options, M2/economic data or proxy data are used. Claims that need those, or need a rule definition we cannot pin down without guessing, are `status: blocked` and are not backtested.
-- Current blocked totals: **65** = **59 rule** + **3 indicator** + **3 both** + **0 data-only**. Indicator-blocked (3): ProRealCode RSI Divergence `3122c5dca91047d0`, `ab029c390a2674bd`, `e6f037e942fc87b0` (lookback/plot/exit undefined). Both-blocked (3): `7c516c7303459e38` (NQ 1m/30s data + divergence lookback/Fibonacci blocks), `1476abb0f1665be8` (QQQ 1m gap/order-flow/options/value-area), `c81acb0abd8f34c9` (MNQ volume/order-flow/GEX/value-area). Rule-blocked 59 include `6bfc9527805424f0` (no HMA period or MACD fast/slow/signal/pullback length), the four Nasdaq-100 inclusion specs (no additions calendar, delisted constituents or stated N), and specs needing a numeric threshold, period, exit, executable action or asset/direction. No data-only blocked spec remains. Full table with each spec and exact reason is in `docs/backtest-status.md`.
+- Current blocked totals (2026-12-30 summary on latest `main`): **130** = **112 rule** + **9 indicator** + **3 both** + **6 data-only**. Data-only (6): `06c9dd802ffd914c` (GOLD 15m -> GLD 15m not stored), `8939411ec25d22be` (GOLD 1h -> GLD 1h not stored), `133d61d8098dad49` (BTC weekly), `4d0bb112c0f237eb` (NVDA 4h), `843aff8604e1485e` (NQ 5m), `9de8c230f77bfd60` (NQ daily). Both-blocked (3): `7c516c7303459e38` (NQ 1m/30s data + divergence lookback/Fibonacci blocks), `1476abb0f1665be8` (QQQ 1m gap/order-flow/options/value-area), `c81acb0abd8f34c9` (MNQ volume/order-flow/GEX/value-area). Indicator-blocked 9 include ProRealCode RSI Divergence `3122c5dca91047d0`, `ab029c390a2674bd`, `e6f037e942fc87b0` (lookback/plot/exit undefined) and other rules whose indicator definition is incomplete. Rule-blocked 112 include `6bfc9527805424f0` (no HMA period or MACD fast/slow/signal/pullback length), the four Nasdaq-100 inclusion specs (no additions calendar, delisted constituents or stated N), and specs needing a numeric threshold, period, exit, executable action or asset/direction. Full table with each spec and exact reason is in `docs/backtest-status.md`.
 - No result is investment advice. Backtests are historical simulations on a
   small number of claims; they do not predict future returns and they do not
   tell you whether to trade.

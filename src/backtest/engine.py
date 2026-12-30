@@ -43,6 +43,114 @@ BINANCE_RULES = {
     "1d": ("1D", 288),
 }
 
+# Blocks that read open, high, low or volume. Close-only daily rows
+# (open == high == low == close) are unusable for these blocks and are skipped
+# (owner decision 2026-12-30).
+OHLC_ENTRY_BLOCKS = frozenset(
+    {
+        "adx",
+        "qullamaggie_breakout",
+        "outside_bar",
+        "body_multiple",
+        "close_beyond_prev_extreme",
+        "macd_triple_divergence",
+        "support_resistance",
+        "breakout",
+        "pullback",
+        "price_action",
+        "trendline",
+        "order_block",
+        "range_midpoint",
+        "pullback_depth",
+        "large_down_day_volume",
+        "volume_support_resistance",
+        "prev_close_break",
+        "rolling_vwap_discount",
+        "demarker",
+        "williams_r",
+        "keltner_breakout",
+        "weekday_pullback",
+        "opening_range_breakout",
+        "linreg_hook",
+        "rsi_divergence",
+    }
+)
+OHLC_EXIT_BLOCKS = frozenset(
+    {
+        "prev_high_exit",
+        "williams_r_exit",
+        "typical_price_exit",
+        "rsi_divergence_exit",
+        "next_open_exit",
+        "fpo_exit",
+    }
+)
+OHLC_STOP_BLOCKS = frozenset(
+    {"signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr"}
+)
+OHLC_TARGET_BLOCKS = frozenset({"swing_level", "range_midpoint"})
+CLOSE_ONLY_TIMEFRAMES = frozenset({"1d", "weekly", "monthly"})
+
+
+def _block_uses_ohlc(block: dict[str, Any] | None) -> bool:
+    if not isinstance(block, dict):
+        return False
+    kind = block.get("block")
+    if kind in OHLC_ENTRY_BLOCKS or kind in OHLC_EXIT_BLOCKS:
+        return True
+    if kind in OHLC_STOP_BLOCKS or kind in OHLC_TARGET_BLOCKS:
+        return True
+    if kind == "sequential_legs":
+        for leg in block.get("legs") or []:
+            if isinstance(leg, dict) and (
+                _block_uses_ohlc(leg.get("entry")) or _block_uses_ohlc(leg.get("exit"))
+            ):
+                return True
+    return False
+
+
+def _spec_uses_ohlc_blocks(spec: dict[str, Any]) -> bool:
+    for key in ("entry", "exit"):
+        for block in spec.get(key) or []:
+            if _block_uses_ohlc(block):
+                return True
+    return _block_uses_ohlc(spec.get("stop")) or _block_uses_ohlc(spec.get("target"))
+
+
+def _close_only_mask_for_frame(df: pd.DataFrame) -> np.ndarray:
+    o = df["open"].to_numpy(dtype=np.float64)
+    h = df["high"].to_numpy(dtype=np.float64)
+    l = df["low"].to_numpy(dtype=np.float64)
+    c = df["close"].to_numpy(dtype=np.float64)
+    return np.asarray((o == h) & (h == l) & (l == c), dtype=bool)
+
+
+def _close_only_rule_applies(spec: dict[str, Any]) -> bool:
+    """Close-only rows exist in stored Yahoo daily bars, not in intraday or BTC data."""
+    return spec.get("venue") == "yahoo" and spec.get("timeframe") in CLOSE_ONLY_TIMEFRAMES
+
+
+def _has_close_only_before_cutoff(df: pd.DataFrame, spec: dict[str, Any]) -> bool:
+    if not _close_only_rule_applies(spec) or len(df) == 0:
+        return False
+    mask = _close_only_mask_for_frame(df)
+    if not bool(mask.any()):
+        return False
+    idx = pd.DatetimeIndex(df.index)
+    idx = idx.tz_convert("UTC") if idx.tz is not None else idx.tz_localize("UTC")
+    cutoff = pd.Timestamp(dflt.DEFAULT_OHLC_START, tz="UTC")
+    return bool((mask & np.asarray(idx < cutoff)).any())
+
+
+def _mask_close_only(mask: np.ndarray, block: dict[str, Any] | None, ctx: dict[str, Any]) -> np.ndarray:
+    """Skip close-only rows for OHLC blocks (no-op for close-only-safe blocks)."""
+    if not _block_uses_ohlc(block) or not ctx.get("close_only_rule"):
+        return mask
+    close_only = ctx.get("close_only")
+    if close_only is None:
+        return mask
+    return np.asarray(mask, dtype=bool) & ~np.asarray(close_only, dtype=bool)
+
 
 # ---------------------------------------------------------------------------
 # Data loading
@@ -127,6 +235,31 @@ def _resample_daily(df: pd.DataFrame, timeframe: str) -> tuple[pd.DataFrame, dic
     return out, info
 
 
+def _daily_exclusions(root: Path) -> dict[str, dict[str, Any]]:
+    """Read per-symbol start-date exclusions from data/manifest.json."""
+    path = root / "data" / "manifest.json"
+    if not path.exists():
+        return {}
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    daily = (manifest.get("datasets") or {}).get("daily_us_stocks") or {}
+    exclusions = daily.get("exclusions") or {}
+    return exclusions if isinstance(exclusions, dict) else {}
+
+
+def _apply_daily_exclusion(root: Path, ticker: str, raw: pd.DataFrame) -> pd.DataFrame:
+    """Exclude pre-split daily rows listed in the manifest for this ticker."""
+    exclusions = _daily_exclusions(root)
+    rule = exclusions.get(ticker) or exclusions.get(str(ticker).upper())
+    if not isinstance(rule, dict) or not rule.get("start_date") or raw.empty:
+        return raw
+    cutoff = pd.Timestamp(str(rule["start_date"]), tz="UTC")
+    dates = pd.to_datetime(raw["date"], utc=True)
+    return raw.loc[dates >= cutoff].reset_index(drop=True)
+
+
 def _read_daily_bars(root: Path, ticker: str) -> pd.DataFrame:
     path = root / "data" / "daily" / f"ticker={ticker}" / "part.parquet"
     if not path.exists():
@@ -134,6 +267,7 @@ def _read_daily_bars(root: Path, ticker: str) -> pd.DataFrame:
     raw = pd.read_parquet(path)
     if "date" not in raw.columns:
         raise ValueError("daily ticker file must have a date column")
+    raw = _apply_daily_exclusion(root, ticker, raw)
     raw = raw.sort_values("date").drop_duplicates("date", keep="last")
     dt = pd.to_datetime(raw["date"], utc=True)
     raw = raw.set_index(dt)
@@ -298,6 +432,7 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
         raw = pd.read_parquet(path)
         if "date" not in raw.columns:
             raise ValueError("daily ticker file must have a date column")
+        raw = _apply_daily_exclusion(root, asset, raw)
         raw = raw.sort_values("date").drop_duplicates("date", keep="last")
         dt = pd.to_datetime(raw["date"], utc=True)
         raw = raw.set_index(dt)
@@ -340,6 +475,16 @@ def load_market_data(spec: dict[str, Any], root: str | Path = ".") -> tuple[pd.D
         }
         if resampling:
             meta["resampling"] = resampling
+        excl = _daily_exclusions(root).get(str(asset)) or _daily_exclusions(root).get(str(asset).upper())
+        if isinstance(excl, dict) and excl.get("start_date"):
+            meta["symbol_exclusion"] = excl
+        if _spec_uses_ohlc_blocks(spec):
+            meta["ohlc_blocks"] = True
+            meta["default_ohlc_start"] = dflt.DEFAULT_OHLC_START
+            meta["close_only_skip"] = (
+                "OHLC blocks skip close-only rows (open==high==low==close); when pre-2000 "
+                f"close-only rows exist the OHLC window starts at {dflt.DEFAULT_OHLC_START}."
+            )
         meta.update(aux_meta)
         return bars, meta
     raise ValueError(f"unsupported venue: {venue}")
@@ -353,6 +498,10 @@ def window_indices(df: pd.DataFrame, spec: dict[str, Any]) -> tuple[int, int]:
         start = start.tz_localize("UTC")
     else:
         start = start.tz_convert("UTC")
+    if _spec_uses_ohlc_blocks(spec) and _has_close_only_before_cutoff(df, spec):
+        ohlc_start = pd.Timestamp(dflt.DEFAULT_OHLC_START, tz="UTC")
+        if start < ohlc_start:
+            start = ohlc_start
     end_raw = data.get("end_ts", data.get("end"))
     end = None if end_raw is None else pd.Timestamp(end_raw)
     if end is not None:
@@ -1579,12 +1728,15 @@ def _prepare_sequential(ctx: dict[str, Any], block: dict[str, Any]) -> dict[str,
         exit_block = leg["exit"]
         entry_kind = str(entry["block"])
         entry_mask = None if entry_kind == "after_previous_exit" else _event_mask(entry, ctx)
+        if entry_mask is not None:
+            entry_mask = _mask_close_only(entry_mask, entry, ctx)
         exit_kind = str(exit_block["block"])
         if exit_kind == "time_exit":
             exit_mask = None
             exit_bars = int(exit_block["bars"])
         else:
             exit_mask = _event_mask(exit_block, ctx)
+            exit_mask = _mask_close_only(exit_mask, exit_block, ctx)
             exit_bars = None
         legs.append(
             {
@@ -1641,6 +1793,11 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             (int(b.get("bars", 1)) for b in spec["exit"] if b.get("block") == "time_exit"), None
         ),
     }
+    ctx["ohlc_blocks"] = _spec_uses_ohlc_blocks(spec)
+    ctx["close_only_rule"] = _close_only_rule_applies(spec)
+    ctx["close_only"] = (
+        _close_only_mask_for_frame(df) if ctx["close_only_rule"] else np.zeros(len(df), dtype=bool)
+    )
     dates = idx.tz_convert("UTC").normalize().to_numpy()
     ctx["session_first"] = np.r_[True, dates[1:] != dates[:-1]] if len(dates) else np.array([], dtype=bool)
     ctx["session_last"] = np.r_[dates[:-1] != dates[1:], True] if len(dates) else np.array([], dtype=bool)
@@ -1654,12 +1811,12 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "short_asset": (_pair_block(spec) or {}).get("short_asset", "SPY"),
         }
     ctx["exit_event_masks"] = [
-        (str(b.get("block")), _event_mask(b, ctx))
+        (str(b.get("block")), _mask_close_only(_event_mask(b, ctx), b, ctx))
         for b in spec["exit"]
         if b.get("block") in ("calendar_exit", "futures_expiration_exit")
     ]
     ctx["exit_event_masks"].extend(
-        (str(b.get("block")), _rule_exit_mask(b, ctx))
+        (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
         if b.get("block") in (
             "rsi_exit",
@@ -1682,7 +1839,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         )
     )
     ctx["exit_next_open_masks"] = [
-        (str(b.get("block")), _rule_exit_mask(b, ctx))
+        (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
         if b.get("block") in ("prev_close_exit", "next_open_exit")
     ]
@@ -1720,7 +1877,10 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     for s in sides:
         mask = np.ones(ctx["n"], dtype=bool)
         for block in spec["entry"]:
-            mask &= _entry_block_mask(block, ctx, s)
+            block_mask = _entry_block_mask(block, ctx, s)
+            mask &= _mask_close_only(block_mask, block, ctx)
+        if _block_uses_ohlc(spec.get("stop")):
+            mask = _mask_close_only(mask, spec.get("stop"), ctx)
         signals[s] = mask
     ctx["entry_signals"] = signals
     return ctx
@@ -1735,6 +1895,15 @@ def prepare_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
 def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
     stop = ctx["spec"]["stop"]
     kind = stop["block"]
+    close_only = ctx.get("close_only")
+    if (
+        ctx.get("close_only_rule")
+        and kind in OHLC_STOP_BLOCKS
+        and close_only is not None
+        and 0 <= sig_bar < len(close_only)
+        and bool(close_only[sig_bar])
+    ):
+        return float("nan")
     if kind == "signal_bar_extreme":
         return float(ctx["low"][sig_bar]) if side == "long" else float(ctx["high"][sig_bar])
     if kind == "signal_bar_extreme_atr":
@@ -1765,6 +1934,15 @@ def _target_ladder(
     target = ctx["spec"]["target"]
     kind = target["block"]
     if kind == "none":
+        return []
+    close_only = ctx.get("close_only")
+    if (
+        ctx.get("close_only_rule")
+        and kind in OHLC_TARGET_BLOCKS
+        and close_only is not None
+        and 0 <= sig_bar < len(close_only)
+        and bool(close_only[sig_bar])
+    ):
         return []
     sign = 1.0 if side == "long" else -1.0
     risk = abs(entry_ref - stop_ref)
@@ -2000,6 +2178,7 @@ def _simulate_pair_context(
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
+        "skipped_close_only": 0,
     }
     if nb <= 0 or len(lc) != n or len(sc) != n:
         metrics = _window_metrics(
@@ -2196,6 +2375,7 @@ def _simulate_sequential_context(
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
+        "skipped_close_only": 0,
     }
     if nb <= 0:
         metrics = _window_metrics(
@@ -2385,6 +2565,7 @@ def simulate_context(
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
+        "skipped_close_only": 0,
     }
     exposure_bars = 0
     close_exposure_bars = 0
@@ -2395,6 +2576,15 @@ def simulate_context(
         side: str, sig_bar: int, entry_bar: int, entry_raw: float, equity_before: float
     ) -> tuple[dict[str, Any] | None, str | None]:
         sign = 1.0 if side == "long" else -1.0
+        close_only = ctx.get("close_only")
+        if (
+            ctx.get("ohlc_blocks")
+            and ctx.get("close_only_rule")
+            and close_only is not None
+            and 0 <= entry_bar < len(close_only)
+            and bool(close_only[entry_bar])
+        ):
+            return None, "skipped_close_only"
         stop_ref = _stop_price(ctx, side, sig_bar)
         if not np.isfinite(stop_ref) or stop_ref <= 0:
             return None, "skipped_invalid_stop"
@@ -2540,6 +2730,12 @@ def simulate_context(
 
     for i in range(start_idx, end_idx):
         active_bar = False
+        ohlc_bar_ok = not (
+            ctx.get("ohlc_blocks")
+            and ctx.get("close_only_rule")
+            and ctx.get("close_only") is not None
+            and bool(ctx["close_only"][i])
+        )
         # 1) Next-open entry from a signal on the previous bar.
         if position is None and pending is not None:
             side = pending["side"]
@@ -2559,7 +2755,8 @@ def simulate_context(
             pos = position
             for event_name, event_mask in ctx.get("exit_next_open_masks") or []:
                 if (
-                    i - pos["entry_bar"] >= dflt.NEXT_OPEN_EXIT_DELAY_BARS
+                    ohlc_bar_ok
+                    and i - pos["entry_bar"] >= dflt.NEXT_OPEN_EXIT_DELAY_BARS
                     and i > 0
                     and bool(event_mask[i - 1])
                 ):
@@ -2572,7 +2769,7 @@ def simulate_context(
             active_bar = True
             pos = position
             sign = pos["sign"]
-            if ctx.get("exit_fpo") and i > pos["entry_bar"] and sign * (float(o[i]) - pos["entry_fill"]) > 0:
+            if ohlc_bar_ok and ctx.get("exit_fpo") and i > pos["entry_bar"] and sign * (float(o[i]) - pos["entry_fill"]) > 0:
                 exit_leg(pos, i, pos["remaining_size"], float(o[i]), "fpo_open")
                 close_position(pos, i)
                 position = None
@@ -2582,10 +2779,10 @@ def simulate_context(
             sign = pos["sign"]
             stop_level = pos["stop_active"]
             if sign > 0:
-                stop_hit = l[i] <= stop_level
+                stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
                 raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
             else:
-                stop_hit = h[i] >= stop_level
+                stop_hit = bool(ohlc_bar_ok and h[i] >= stop_level)
                 raw_stop = max(float(o[i]), stop_level) if o[i] >= stop_level else stop_level
             if stop_hit:
                 reason = (
@@ -2602,7 +2799,7 @@ def simulate_context(
                         break
                     if leg["filled"]:
                         continue
-                    hit = h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"]
+                    hit = bool(ohlc_bar_ok and (h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"]))
                     if not hit:
                         break
                     exit_size = min(pos["orig_size"] * leg["fraction"], pos["remaining_size"])

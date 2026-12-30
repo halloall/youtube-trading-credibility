@@ -47,7 +47,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 1,
-        "skipped_invalid_target": 160
+        "skipped_invalid_target": 160,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -176,7 +177,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
-            "skipped_invalid_target": 114
+            "skipped_invalid_target": 114,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -4705,7 +4707,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 1,
-            "skipped_invalid_target": 46
+            "skipped_invalid_target": 46,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6597,7 +6600,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
-            "skipped_invalid_target": 19
+            "skipped_invalid_target": 19,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6661,7 +6665,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 1,
-            "skipped_invalid_target": 141
+            "skipped_invalid_target": 141,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -6728,7 +6733,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 1,
-        "skipped_invalid_target": 160
+        "skipped_invalid_target": 160,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -6857,7 +6863,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
-            "skipped_invalid_target": 114
+            "skipped_invalid_target": 114,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -11386,7 +11393,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 1,
-            "skipped_invalid_target": 46
+            "skipped_invalid_target": 46,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -13278,7 +13286,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 0,
-            "skipped_invalid_target": 19
+            "skipped_invalid_target": 19,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -13342,7 +13351,8 @@
             "skipped_stop_too_wide": 0,
             "skipped_no_equity": 0,
             "skipped_no_next_bar": 1,
-            "skipped_invalid_target": 141
+            "skipped_invalid_target": 141,
+            "skipped_close_only": 0
           },
           "benchmark": {
             "label": "buy_and_hold",
@@ -13649,7 +13659,7 @@
       "raw": []
     },
     "spec_path": "specs/f5f88f2fee09ca7b.yaml",
-    "generated_at": "2026-12-30T04:03:35+00:00",
+    "generated_at": "2026-12-30T04:12:54+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "f5f88f2fee09ca7b",
@@ -13713,7 +13723,7 @@
         "Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.",
         "Previous resistance target uses a 20-bar lookback and 3-bar swing pivots."
       ],
-      "spec_path": "/workspace/chats/fb773e5ed110d518258a4bb2/repo/specs/f5f88f2fee09ca7b.yaml"
+      "spec_path": "/workspace/chats/317f428517ce10de740336aa/repo/specs/f5f88f2fee09ca7b.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -13743,7 +13753,8 @@
     "notes": [
       "Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.",
       "Previous resistance target uses a 20-bar lookback and 3-bar swing pivots."
-    ]
+    ],
+    "rerun_reason": "5m QQQ off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24; owner decision rerun 2026-12-30)"
   },
   "metrics": {
     "trades": 131,
@@ -13784,7 +13795,8 @@
     "skipped_stop_too_wide": 0,
     "skipped_no_equity": 0,
     "skipped_no_next_bar": 1,
-    "skipped_invalid_target": 160
+    "skipped_invalid_target": 160,
+    "skipped_close_only": 0
   },
   "benchmark": {
     "label": "buy_and_hold",
@@ -13913,7 +13925,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
-        "skipped_invalid_target": 114
+        "skipped_invalid_target": 114,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -18442,7 +18455,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 1,
-        "skipped_invalid_target": 46
+        "skipped_invalid_target": 46,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -20334,7 +20348,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 0,
-        "skipped_invalid_target": 19
+        "skipped_invalid_target": 19,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",
@@ -20398,7 +20413,8 @@
         "skipped_stop_too_wide": 0,
         "skipped_no_equity": 0,
         "skipped_no_next_bar": 1,
-        "skipped_invalid_target": 141
+        "skipped_invalid_target": 141,
+        "skipped_close_only": 0
       },
       "benchmark": {
         "label": "buy_and_hold",

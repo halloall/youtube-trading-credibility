@@ -2,7 +2,7 @@
 
 Full market data is tracked in git as Apache Parquet with zstd level 17. There is no archive and no tar step: check out the files you need and read them directly with pandas or pyarrow.
 
-- Total: **549 Parquet files, 190,068,118 bytes (190.1 MB; 181.3 MiB)**
+- Total: **549 Parquet files, 190,082,189 bytes (190.1 MB; 181.3 MiB)**
 - Largest file: `data/intraday/interval=1m/symbol=NQ/part.parquet`, **39,129,411 bytes (39.1 MB)**
 - Repo rule: a single file above 100 MB goes to GitHub Releases. No file is close to that, so there is no data release.
 
@@ -10,7 +10,7 @@ Full market data is tracked in git as Apache Parquet with zstd level 17. There i
 
 | Path | Files | Rows | Date range (UTC) | Size (bytes) |
 | --- | ---: | ---: | --- | ---: |
-| `data/daily/ticker=<TICKER>/part.parquet` (537 tickers) | 537 | 4,550,446 | 1962-01-02 .. 2026-12-29 | 108,874,327 |
+| `data/daily/ticker=<TICKER>/part.parquet` (537 tickers) | 537 | 4,550,447 | 1962-01-02 .. 2026-12-29 | 108,888,398 |
 | `data/intraday/interval=15m/symbol=META/part.parquet` | 1 | 70,413 | 2016-01-04 14:30 .. 2026-10-23 19:45 | 1,705,920 |
 | `data/intraday/interval=1h/symbol=CL/part.parquet` | 1 | 13,501 | 2024-08-07 04:00 .. 2026-12-29 18:00 | 242,468 |
 | `data/intraday/interval=1h/symbol=IWM/part.parquet` | 1 | 5,084 | 2024-02-01 14:30 .. 2026-12-29 20:30 | 131,224 |
@@ -23,7 +23,7 @@ Full market data is tracked in git as Apache Parquet with zstd level 17. There i
 | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | 1 | 22,710 | 2025-10-28 13:30 .. 2026-12-28 20:55 | 530,151 |
 | `data/intraday/interval=5m/symbol=SPY/part.parquet` | 1 | 214,590 | 2016-01-04 14:30 .. 2026-12-28 20:55 | 4,406,608 |
 | `data/intraday/interval=5m/symbol=YM/part.parquet` | 1 | 13,305 | 2026-10-19 04:00 .. 2026-12-29 16:40 | 199,010 |
-| **Total** | **549** | **10,157,423** | | **190,068,118** |
+| **Total** | **549** | **10,157,430** | | **190,082,189** |
 
 Column schemas: daily `date, open, high, low, close, adj_close, volume, ticker`; intraday `timestamp, open, high, low, close, volume, symbol`. Details: [docs/data.md](../docs/data.md), [docs/data-gaps.md](../docs/data-gaps.md) and `data/manifest.json`. Quality checks and known limits: [docs/data-quality.md](../docs/data-quality.md).
 
@@ -41,10 +41,11 @@ The sparse blob filter downloads only the `data/` files (plus the small root fil
 
 ## Notes
 
+- 2026-12-30 owner decisions: 838 remaining intraday equity bars (1,070 minutes) accepted as a limit (no free source; 1m license forbids raw copies; no paid feed) and recorded in manifest `accepted_limits.intraday_equity_gaps` and [docs/data-gaps.md](../docs/data-gaps.md); close-only rows skipped in OHLC backtest blocks via `DEFAULT_OHLC_START = "2000-01-01"`; HUBB/NVR pre-split periods excluded in backtests via manifest `exclusions` (start/split dates 1994-10-31 / 1993-10-01), data kept; daily BTC-USD rebuilt from Binance BTCUSDT 1d UTC from 2017-08-17 with Yahoo only before; 19 specs rerun with `meta.rerun_reason`. See [docs/data-quality.md](../docs/data-quality.md).
 - 2026-12-30 price-data quality pass: 5m SPY history filled to 2,762 sessions from derived syncster SPY 1m (214,590 rows, 2016-01-04..2026-12-28); 5m QQQ 2 off-grid 18:00Z bars removed (22,710 rows, 0 missing bars); 1h IWM gaps filled (5,084 rows, 2 bars left); 15m META 233 off-grid early-close bars removed (70,413 rows, 3 bars left). See [docs/data-gaps.md](../docs/data-gaps.md).
-- Close-only daily rows (open == high == low == close) stay in the daily files unchanged: 46,547 rows before 2000 in 266 tickers (23,194 zero volume), 58,714 flat rows in all. They are valid for close/adj_close rules only; rules that use open, high, low, range or volume must skip them. HUBB 1994-10-31 and NVR 1993-10-01 are not confirmed reverse splits; data unchanged with SEC evidence in [docs/data-quality.md](../docs/data-quality.md).
-- Daily BTC-USD is Yahoo (UTC close); 5m and 1m BTC-USD are Binance BTCUSDT. Daily close vs last Binance 5m close differs >1% on 224/3,421 common days (max 10.52%). Recommended daily venue for mixed work: Binance BTCUSDT (see manifest `venues`).
+- Close-only daily rows (open == high == low == close) stay in the daily files unchanged: 46,547 rows before 2000 in 266 tickers (23,194 zero volume), 58,714 flat rows in all. They are valid for close/adj_close rules only; OHLC backtest blocks skip them (`DEFAULT_OHLC_START = "2000-01-01"`). HUBB 1994-10-31 and NVR 1993-10-01 are not confirmed reverse splits; data unchanged, pre-split periods excluded in backtests through manifest `exclusions` (SEC evidence in [docs/data-quality.md](../docs/data-quality.md)).
+- Daily BTC-USD primary series is Binance BTCUSDT 1d UTC klines from 2017-08-17 (3,422 rows); Yahoo is kept only for 2014-09-17..2017-08-16 (1,065 rows). Total 4,487 rows, `adj_close = close`, volume float64, 169,309 bytes. Overlap with Binance 5m: 3,421 common days, 0 days >1%, max 0.51% (0.5062%), median 0.0%. Venue and reason: manifest `venues`/`venue_notes`.
 - 1m BTC-USD is Binance BTCUSDT 1m klines (rebuilt 2026-12-29): 501,082 rows, complete 24/7 grid, 0 zero-volume bars, 0 flat bars.
 - Daily: 14 rows on 2026-12-28 had high/low widened to contain open/close; open/close unchanged (recorded in the manifest). EURUSD has 134 rows repaired the same way.
 - `data/sample/` holds tiny tracked samples for tests. `data/_state/` and `data/_cache/` are ignored scratch paths.
-- Data pulled 2026-12-28 UTC. 1m BTC-USD rebuilt and price-data pass added 2026-12-29 UTC. Quality pass run 2026-12-30 UTC.
+- Data pulled 2026-12-28 UTC. 1m BTC-USD rebuilt and price-data pass added 2026-12-29 UTC. Quality pass and owner-decisions pass run 2026-12-30 UTC.

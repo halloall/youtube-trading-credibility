@@ -1,4 +1,48 @@
-# Backtest status and blocked-spec reports (2026-12-29)
+# Backtest status and blocked-spec reports (2026-12-29; owner-decisions update 2026-12-30)
+
+## Owner decisions and rerun pass (2026-12-30): 217 specs = 85 done, 2 no signal, 130 blocked; site 116 pages
+
+`data/backtest/summary.json`: **217 specs** = **85 done**, **2 no signal**, **130 blocked** (112 rule, 9 indicator, 3 both, 6 data), **0 not run**. Multiple-testing attempts N = **85**. All five owner decisions are applied (details in `docs/data-quality.md`, `docs/data-gaps.md`, `docs/data.md`): (1) 838 remaining intraday equity bars / 1,070 minutes accepted as a limit (manifest `accepted_limits`, not an open flag); (2) close-only skip enforced in OHLC backtest blocks via `DEFAULT_OHLC_START = "2000-01-01"` with tests; (3) HUBB/NVR pre-split periods excluded in backtests via manifest per-symbol `start_date`/`split_date` (data kept); (4) daily BTC-USD rebuilt from Binance BTCUSDT 1d UTC from 2017-08-17 with Yahoo only before 2017-08-17 (overlap 0/3,421 days >1%, max 0.51%); (5) 19 specs rerun with `meta.rerun_reason`. No threshold, cap, cost or band rule changed; no paid spend.
+
+### Rerun results (19 specs; 5 bp / 2 bp per side)
+
+| Spec id | Channel | Asset / timeframe | Window change | Trades before -> after | Return 5 bp before -> after | Return 2 bp before -> after | Rerun reason (short) |
+| --- | --- | --- | --- | ---: | --- | --- | --- |
+| `066299cf3dc5d91d` | Quantified Strategies | MLM / 1d | close-only skip; start 2000-01-03 | 1,560 -> 1,232 | -89.89% -> -79.93% | -80.18% -> -66.16% | Close-only OHLC skip |
+| `1f8dcaf0f4b7d1c0` | PyQuant News | AAPL / 1d | close-only skip; start 2000-01-03 | 1,527 -> 819 | -100.00% -> -91.98% | -100.00% -> -89.35% | Close-only OHLC skip |
+| `35f79339ad39c787` | PyQuant News | AAPL / 1d | close-only skip; start 2000-01-03 | 395 -> 242 | -61.36% -> +67.51% | -57.74% -> +80.74% | Close-only OHLC skip |
+| `3ace55e26575b86a` | PyQuant News | AAPL / 1d | close-only skip; start 2000-01-03 | 28 -> 13 | +441.11% -> +466.04% | +445.07% -> +469.21% | Close-only OHLC skip; now <20 trades, not counted |
+| `acac1e17008be39c` | Algomatic Trading Database | ES / 1d | close-only skip; start 2000-01-03 | 488 -> 362 | -72.17% -> -46.15% | -63.66% -> -34.21% | Close-only OHLC skip |
+| `06844373f85010dc` | Quantified Strategies | SPY / 5m | 60 -> 2,762 sessions | 25 -> 1,225 | -2.87% -> -65.87% | -1.40% -> -29.01% | 5m SPY history filled 2016-2026 |
+| `59e8a56be6858dfd` | Algomatic Trading Database | SPY / 1d (from 5m) | 60 -> 2,762 sessions | 2 -> 119 | -0.31% -> -6.62% | -0.24% -> -1.11% | 5m SPY history; now counted |
+| `709048237771f867` | Quantified Strategies | SPY / 5m | 60 -> 2,762 sessions | 47 -> 2,360 | +2.08% -> -90.79% | +4.99% -> -62.26% | 5m SPY history filled |
+| `b7a254a0e673c208` | The Algorithmic Advantage | SPY / 5m | 60 -> 2,762 sessions; was no_signal | 0 -> 11 | — -> +3.95% | — -> +4.63% | 5m SPY history; set ready, <20 trades |
+| `36b0616e442cdbe1` | 投机实验室 | QQQ / 1d (from 5m) | source rows filled; was no_signal | 0 -> 2 | — -> +1.23% | — -> +1.35% | 5m QQQ history; set ready, <20 trades |
+| `a705487a122f33fb` | 投机实验室 | QQQ / 1d (from 5m) | source rows filled; was no_signal | 0 -> 3 | — -> +0.37% | — -> +0.55% | 5m QQQ history; set ready, <20 trades |
+| `c00eaa4cf140ac2b` | The Rumers | QQQ / 15m | early-close bars removed | 362 -> 361 | -43.30% -> -42.89% | -29.63% -> -29.16% | 2 off-grid 18:00Z bars removed |
+| `cab3112311184766` | 投机实验室 | QQQ / 5m | early-close bars removed | 603 -> 602 | -49.14% -> -48.63% | -27.04% -> -26.35% | 2 off-grid 18:00Z bars removed |
+| `f5f88f2fee09ca7b` | The Rumers | QQQ / 1h | 2 early-close bars removed | 131 -> 131 | -15.88% -> -15.89% | -9.13% -> -9.14% | Source rows/bars changed |
+| `09596bba17a1f4d2` | The Rumers | IWM / 1h | fill + refresh | 470 -> 470 | -32.14% -> -33.00% | -11.05% -> -12.17% | IWM 1h bars changed |
+| `76c09414158d2a6f` | The Rumers | IWM / 1h | fill + refresh | 377 -> 377 | -36.67% -> -36.37% | -20.88% -> -20.51% | IWM 1h bars changed |
+| `c6efdd89a6679b01` | The Rumers | IWM / 1h | fill + refresh | 377 -> 377 | -36.67% -> -36.37% | -20.88% -> -20.51% | IWM 1h bars changed (duplicate) |
+| `ce2bc9c136c8978f` | The Rumers | IWM / 1h | fill + refresh | 145 -> 147 | -13.74% -> -15.17% | -6.27% -> -7.71% | IWM 1h bars changed |
+| `d214beb0af74c2c3` | The Rumers | IWM / 1h | fill + refresh | 470 -> 470 | -32.14% -> -33.00% | -11.05% -> -12.17% | IWM 1h bars changed (duplicate) |
+
+### Scorecards at both cost levels (rules and thresholds unchanged)
+
+| Channel | Tested claims | Trades | Score 5 bp | Band 5 bp | Score 2 bp | Band 2 bp | Change |
+| --- | ---: | ---: | ---: | --- | ---: | --- | --- |
+| Quantified Strategies | 32 | 23,186 | 2.11 | black | 9.90 | black | was 3.35/10.71, 20,001 trades |
+| PyQuant News | 6 | 2,639 | 27.65 | black | 31.22 | black | was 31.23/33.69, 7 claims, 3,528 trades |
+| Algomatic Trading Database | 4 | 1,288 | 17.39 | black | 25.44 | black | was 13.31/19.78, 3 claims, 1,295 trades |
+| The Algorithmic Advantage | 1 | 196 | 58.13 | gray | 60.56 | gray | unchanged |
+| The Rumers | 5 | 1,486 | 11.39 | black | 20.00 | black | was 11.50/20.11 |
+| 罗尼交易指南 | 3 | 2,353 | 6.95 | black | 9.17 | black | unchanged |
+| 投机实验室 | 20 | 25,738 | 0.00 | black | 0.00 | black | was 2.21/5.07; duplicate penalty 10 -> 20 cap |
+| HangukQuant Research | 0 | 0 | — | gray | — | gray | unchanged |
+| The Inner Circle Trader | 0 | 0 | — | gray | — | gray | unchanged |
+
+Scorecards and site rebuilt (116 pages, 25 channels, 71 tested claims, 56,886 trades, 85 tested-rule rows, 89 rule cards); forward bands rebuilt byte-identical (unchanged). The 3 newly ready specs are below 20 trades, so counted-claim totals change only via `59e8a56be6858dfd` entering and `3ace55e26575b86a` leaving; multiple-testing N rises 82 -> 85. The two newly done duplicate extras (`36b0616e442cdbe1`, `a705487a122f33fb`) put 投机实验室 at the 20-point duplicate penalty cap. Deep validation: 0 hard failures, 628 warnings; full pytest and `scripts/validate.py --samples` passed.
 
 ## Credible queue finish and blocked-spec pass (2026-12-30): 4 blocked specs unblocked, 2 QS waiting clusters built; 188 specs = 82 done, 5 no signal, 101 blocked
 

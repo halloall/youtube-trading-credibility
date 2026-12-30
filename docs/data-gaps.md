@@ -7,6 +7,15 @@ no bar was invented or interpolated.
 
 Checked 2026-12-30 after the price-data quality pass (`scripts/data/fix_quality_flags.py`):
 
+**Status: accepted limit (owner decision 2026-12-30).** The **838 remaining bars / 1,070 minutes**
+are recorded as an accepted integration limit, not an open flag. No paid feed is authorized now.
+Reason: no free source in the repo can fill these bars, and raw 1m copies from HF
+`syncster-data/historical-market-data` (license other) must not be copied to this public repo.
+The manifest records this in `accepted_limits.intraday_equity_gaps` (count, per-dataset split and
+reason) and `owner_decisions_2026_12_30`, and each affected intraday dataset has
+`accepted_limit` plus a note. No further fill is planned under this decision; the exact list below
+is kept for traceability and for any future licensed feed.
+
 | Dataset | Stored rows | Sessions covered | Expected bars | Missing bars | Missing minutes | Filled in this pass | Remaining |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | 5m SPY | 214,590 | 2,762 / 2,762 | 214,608 | 18 | 90 | +209,986 derived syncster 5m bars (2016-01-04..2026-10-01) | 18 |
@@ -15,9 +24,9 @@ Checked 2026-12-30 after the price-data quality pass (`scripts/data/fix_quality_
 | 15m META | 70,413 | 2,718 / 2,718 | 70,416 | 3 | 45 | 0 (233 off-grid early-close bars removed) | 3 |
 | 1m SPY | 2,536 | 7 / 7 | 2,550 | 14 | 14 | 0 | 14 |
 | 1m QQQ | 93,219 | 240 / 242 | 94,020 | 801 | 801 | 0 | 801 |
-| **Total rem. equity intraday** | | | | **838** | **1,070** | | **838** |
+| **Total rem. equity intraday** | | | | **838** | **1,070** | | **838 accepted limit** |
 
-## Exact remaining gap list
+## Exact gap list (accepted limit)
 
 ### 5m SPY - 18 bars (90 minutes), 8 sessions
 
@@ -99,10 +108,11 @@ file. The 1m history before 2026-12-17 is not stored.
 
 1m QQQ starts 2026-01-12 (fork snapshot) and has no earlier history.
 
-## What source would fix each gap
+## What source would fix each gap (reference only)
 
 No remaining gap has an honest free source inside this repo. The table lists the source type that
-would fix it; paid/licensed feeds are examples, not recommendations to buy.
+would fix it; paid/licensed feeds are examples, not recommendations to buy. Under the 2026-12-30
+owner decision these gaps are accepted and no feed purchase is planned.
 
 | Gap | Why the repo's free sources cannot fill it | Source that would fix it |
 | --- | --- | --- |
@@ -114,7 +124,7 @@ would fix it; paid/licensed feeds are examples, not recommendations to buy.
 | 15m META after 2026-10-23 | Syncster META 1m ends 2026-10-23; Yahoo 15m (~60 days) would leave 2026-10-24..10-30 missing | Licensed 1m META feed or a refreshed download; a partial Yahoo 15m extension is an owner option |
 | 1m SPY 14 bars on 2026-12-24 and history before 2026-12-17 | Yahoo 1m covers ~8 days; fork has no SPY; syncster SPY 1m has license "other" (raw 1m bars must not be copied to this public repo) | Licensed 1m SPY feed (or owner guidance on the syncster 1m license) |
 | 1m QQQ 801 bars and history before 2026-01-12 | Yahoo 1m covers ~8 days; fork starts 2026-01-12; syncster QQQ 1m has license "other" (raw 1m bars must not be copied) | Licensed 1m QQQ feed (or owner guidance on the syncster 1m license) |
-| 5m QQQ before 2025-10-28 | Fork starts 2025-10-28; not a flagged gap | Can be extended from derived syncster QQQ 1m 5m bars (free, same method as SPY) if the owner wants longer QQQ 5m history |
+| 5m QQQ before 2025-10-28 | Fork starts 2025-10-28; not a flagged gap | Not part of the accepted 838-bar limit; could be extended later from derived syncster QQQ 1m 5m bars (free, same method as SPY), not requested |
 
 ## Other intraday gaps (not equity, for the quality report)
 

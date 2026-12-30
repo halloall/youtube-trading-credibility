@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=str(ROOT), help="Repo root (default: repo root)")
     parser.add_argument("--random-runs", type=int, default=200, help="Random-entry control runs (default 200)")
     parser.add_argument("--seed", type=int, default=20261229, help="Random-entry control seed")
+    parser.add_argument("--rerun-reason", default=None, help="Why this spec is rerun; stored in result meta")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     spec_path = Path(args.spec)
@@ -36,7 +37,13 @@ def main(argv: list[str] | None = None) -> int:
         candidate = root / spec_path
         spec_path = candidate if candidate.exists() else Path.cwd() / spec_path
     try:
-        result = run_and_write(spec_path, root=root, random_runs=args.random_runs, seed=args.seed)
+        result = run_and_write(
+            spec_path,
+            root=root,
+            random_runs=args.random_runs,
+            seed=args.seed,
+            rerun_reason=args.rerun_reason,
+        )
     except BlockedSpecError as exc:
         print(str(exc), file=sys.stderr)
         return 3

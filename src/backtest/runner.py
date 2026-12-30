@@ -196,6 +196,8 @@ def render_markdown(result: dict[str, Any]) -> str:
         f"Generated: {meta.get('generated_at')} by `scripts/backtest/run.py` on the repo's stored data. "
         "No market data was downloaded; all numbers come from the committed JSON."
     )
+    if meta.get("rerun_reason"):
+        lines.append(f"Rerun reason: {meta['rerun_reason']}")
     lines.append("")
     cost_bps = float(result.get("cost_bps_side") or spec.get("costs", {}).get("cost_bps_side") or CURRENT_COST_BPS_SIDE)
     scenarios = result.get("cost_scenarios") or {}
@@ -344,6 +346,14 @@ def render_markdown(result: dict[str, Any]) -> str:
     lines.append(f"- Source file: `{data.get('source_path')}` ({data.get('source_rows')} source rows; {data.get('source_first_timestamp')} .. {data.get('source_last_timestamp')}).")
     if data.get("resampling"):
         lines.append(f"- Resampling: {data['resampling']}.")
+    if data.get("close_only_skip"):
+        lines.append(f"- Close-only rule: {data['close_only_skip']}")
+    if data.get("symbol_exclusion"):
+        ex = data["symbol_exclusion"]
+        lines.append(
+            f"- Manifest exclusion: rows before {ex.get('start_date')} are excluded "
+            f"(split/reference date {ex.get('split_date')}); {ex.get('reason')}"
+        )
     lines.append(
         f"- Bars used: {win.get('bars', m.get('bars'))}; window: {win.get('start')} .. {win.get('end')} (end exclusive in spec; last bar + timeframe shown); "
         f"first bar {data.get('first_bar')}; last bar {data.get('last_bar')}."
@@ -707,6 +717,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                     "result_json": str(result_path.relative_to(root)),
                     "result_md": f"docs/strategies/{claim_id}.md",
                     "generated_at": res.get("meta", {}).get("generated_at"),
+                    "rerun_reason": res.get("meta", {}).get("rerun_reason"),
                     "cost_bps_side": res.get("cost_bps_side", res.get("meta", {}).get("cost_bps_side", CURRENT_COST_BPS_SIDE)),
                     "low_cost_bps_side": res.get("low_cost_bps_side", res.get("meta", {}).get("low_cost_bps_side", LOW_COST_BPS_SIDE)),
                 }
@@ -798,6 +809,7 @@ def build_result(
     random_runs: int = 200,
     seed: int = 20261229,
     cost_bps_side: float | None = None,
+    rerun_reason: str | None = None,
 ) -> dict[str, Any]:
     root = Path(root)
     spec_path = Path(spec_path)
@@ -876,6 +888,8 @@ def build_result(
         "random_seed": int(seed),
         "notes": spec.get("notes", []),
     }
+    if rerun_reason:
+        meta["rerun_reason"] = str(rerun_reason)
     result = {
         "claim_id": spec["claim_id"],
         "cost_bps_side": headline_bps,
@@ -914,8 +928,11 @@ def run_and_write(
     root: str | Path = ".",
     random_runs: int = 200,
     seed: int = 20261229,
+    rerun_reason: str | None = None,
 ) -> dict[str, Any]:
-    result = build_result(spec_path, root=root, random_runs=random_runs, seed=seed)
+    result = build_result(
+        spec_path, root=root, random_runs=random_runs, seed=seed, rerun_reason=rerun_reason
+    )
     write_result(result, root=root)
     update_summary(root)
     return result

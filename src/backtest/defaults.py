@@ -64,6 +64,14 @@ DEFAULT_ASSET = "SPY"
 DEFAULT_TIMEFRAME = "1d"
 """Daily bars are the default timeframe when the claim names none."""
 
+# Daily close-only rule (owner decision 2026-12-30). Yahoo daily rows before 2000
+# are mostly close-only (open == high == low == close). OHLC backtest blocks skip
+# those rows, and when a data file has close-only rows before this date the OHLC
+# backtest window starts here by default. Close-only and adj_close rules keep the
+# full stored history.
+DEFAULT_OHLC_START = "2000-01-01"
+"""Default OHLC backtest start: 2000-01-01, where pre-2000 close-only rows are excluded."""
+
 # Event-rule defaults.
 MULTI_DAY_LOW_LOOKBACK = 5
 """Five trading days is the default multi-day low window when a claim says multi-day without a number."""

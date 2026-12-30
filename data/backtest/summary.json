@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:03:47+00:00",
+  "generated_at": "2026-12-30T04:13:08+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -31,8 +31,8 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 217,
-  "done_count": 82,
-  "no_signal_count": 5,
+  "done_count": 85,
+  "no_signal_count": 2,
   "blocked_count": 130,
   "not_run_count": 0,
   "specs": [
@@ -43,27 +43,27 @@
       "timeframe": "1d",
       "rule_source": "mixed",
       "direction_source": "quoted",
-      "signal_count": 4915,
-      "signals_rejected": 433,
-      "trades": 1527,
-      "win_rate": 0.16764898493778652,
-      "profit_factor": 0.0038497095048241866,
-      "total_return": -0.9999965423866893,
-      "max_drawdown": 0.9999979621432038,
-      "random_control_percentile": 1.0,
-      "in_sample_return": -0.9999978598085214,
-      "out_of_sample_return": 0.5505645516018853,
+      "signal_count": 2611,
+      "signals_rejected": 202,
+      "trades": 819,
+      "win_rate": 0.2600732600732601,
+      "profit_factor": 0.24853954650874513,
+      "total_return": -0.919790800597574,
+      "max_drawdown": 0.953054220542922,
+      "random_control_percentile": 0.995,
+      "in_sample_return": -0.9452372388916567,
+      "out_of_sample_return": 0.4809241794160668,
       "status": "done",
       "interpretation": "default",
       "cost_bps_side": 5.0,
       "low_cost_bps_side": 2.0,
-      "low_cost_trades": 1527,
-      "low_cost_profit_factor": 0.003996491786776688,
-      "low_cost_total_return": -0.9999950500993803,
-      "low_cost_max_drawdown": 0.9999975398573342,
-      "low_cost_random_control_percentile": 1.0,
-      "low_cost_in_sample_return": -0.9999974107100003,
-      "low_cost_out_of_sample_return": 0.8353328378929312,
+      "low_cost_trades": 819,
+      "low_cost_profit_factor": 0.28361345191809134,
+      "low_cost_total_return": -0.8934542922836605,
+      "low_cost_max_drawdown": 0.9474192593816142,
+      "low_cost_random_control_percentile": 0.995,
+      "low_cost_in_sample_return": -0.9336061232168728,
+      "low_cost_out_of_sample_return": 0.6217827301471166,
       "defaults": {
         "entry_timing": "next_open",
         "default_stop": "signal_bar_extreme"
@@ -76,75 +76,20 @@
       "side": "long",
       "blocked_reason": null,
       "spec_status": "ready",
-      "wins": 256,
-      "expectancy_R": -0.7839507588480011,
-      "avg_hold_bars": 2.934512115258677,
-      "exposure": 0.38619322588985605,
-      "benchmark_return": 2482.433683367244,
-      "benchmark_max_drawdown": 0.8222532447742447,
+      "wins": 213,
+      "expectancy_R": -0.24520883123506707,
+      "avg_hold_bars": 2.9401709401709404,
+      "exposure": 0.35479593340209226,
+      "benchmark_return": 362.042542452286,
+      "benchmark_max_drawdown": 0.8183152389907374,
       "random_control_runs": 200,
-      "random_control_total_return_median": -0.9999999999997145,
-      "walk_forward_is_trades": 1148,
-      "walk_forward_oos_trades": 380,
+      "random_control_total_return_median": -0.9908271480256623,
+      "walk_forward_is_trades": 607,
+      "walk_forward_oos_trades": 211,
       "result_json": "data/backtest/1f8dcaf0f4b7d1c0.json",
       "result_md": "docs/strategies/1f8dcaf0f4b7d1c0.md",
-      "generated_at": "2026-12-30T03:59:26+00:00"
-    },
-    {
-      "claim_id": "35f79339ad39c787",
-      "channel": "PyQuant News",
-      "asset": "AAPL",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 439,
-      "signals_rejected": 44,
-      "trades": 395,
-      "win_rate": 0.25569620253164554,
-      "profit_factor": 0.5211055352806494,
-      "total_return": -0.6136229012961205,
-      "max_drawdown": 0.8677142735375106,
-      "random_control_percentile": 1.0,
-      "in_sample_return": -0.8216491999545489,
-      "out_of_sample_return": 1.166388368347183,
-      "status": "done",
-      "interpretation": "default",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": 395,
-      "low_cost_profit_factor": 0.5508971044408179,
-      "low_cost_total_return": -0.5773866028522561,
-      "low_cost_max_drawdown": 0.864014032492966,
-      "low_cost_random_control_percentile": 1.0,
-      "low_cost_in_sample_return": -0.8137787157511174,
-      "low_cost_out_of_sample_return": 1.269415114670383,
-      "defaults": {
-        "macd_fast": 12,
-        "macd_slow": 26,
-        "macd_signal": 9,
-        "default_stop": "signal_bar_extreme"
-      },
-      "blocker": null,
-      "needed_data": null,
-      "title": "PyQuant News: Creating and Backtesting Trading Strategies with Backtrader",
-      "spec_path": "specs/35f79339ad39c787.yaml",
-      "venue": "yahoo",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 101,
-      "expectancy_R": -0.23059416354017373,
-      "avg_hold_bars": 8.430379746835444,
-      "exposure": 0.2869947427389468,
-      "benchmark_return": 2482.433683367244,
-      "benchmark_max_drawdown": 0.8222532447742447,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.9985185395908066,
-      "walk_forward_is_trades": 281,
-      "walk_forward_oos_trades": 114,
-      "result_json": "data/backtest/35f79339ad39c787.json",
-      "result_md": "docs/strategies/35f79339ad39c787.md",
-      "generated_at": "2026-12-30T03:59:38+00:00"
+      "generated_at": "2026-12-30T04:12:24+00:00",
+      "rerun_reason": "close-only skip + DEFAULT_OHLC_START=2000-01-01 (owner decision 2026-12-30); pre-2000 close-only rows excluded from OHLC blocks"
     },
     {
       "claim_id": "d0fecb79ec7e47f5",
@@ -195,7 +140,64 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/d0fecb79ec7e47f5.json",
       "result_md": "docs/strategies/d0fecb79ec7e47f5.md",
-      "generated_at": "2026-12-30T04:03:25+00:00"
+      "generated_at": "2026-12-30T04:03:25+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "b7a254a0e673c208",
+      "channel": "The Algorithmic Advantage",
+      "asset": "SPY",
+      "timeframe": "5m",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 11,
+      "signals_rejected": 0,
+      "trades": 11,
+      "win_rate": 0.6363636363636364,
+      "profit_factor": 5.414389498029909,
+      "total_return": 0.039454060524117374,
+      "max_drawdown": 0.010800484092157921,
+      "random_control_percentile": 0.985,
+      "in_sample_return": 0.042007313602742125,
+      "out_of_sample_return": -0.002450321648700071,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 11,
+      "low_cost_profit_factor": 8.150404994054085,
+      "low_cost_total_return": 0.046326457158241574,
+      "low_cost_max_drawdown": 0.010797304058646616,
+      "low_cost_random_control_percentile": 0.985,
+      "low_cost_in_sample_return": 0.04575321701126067,
+      "low_cost_out_of_sample_return": 0.0005481600607637471,
+      "defaults": {
+        "low_lookback": 5,
+        "exit_time_et": "13:00",
+        "default_stop": "signal_bar_extreme"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
+      "spec_path": "specs/b7a254a0e673c208.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 7,
+      "expectancy_R": -0.2541610238284029,
+      "avg_hold_bars": 27.90909090909091,
+      "exposure": 0.0014818957080945058,
+      "benchmark_return": 2.6816481516302013,
+      "benchmark_max_drawdown": 0.35518926140433577,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.009723966796073125,
+      "walk_forward_is_trades": 6,
+      "walk_forward_oos_trades": 5,
+      "result_json": "data/backtest/b7a254a0e673c208.json",
+      "result_md": "docs/strategies/b7a254a0e673c208.md",
+      "generated_at": "2026-12-30T04:12:49+00:00",
+      "rerun_reason": "5m SPY history filled 2016-01-04..2026-10-01 (+209,986 derived syncster bars; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "7be39b3ee9ba48ff",
@@ -253,7 +255,65 @@
       "walk_forward_oos_trades": 85,
       "result_json": "data/backtest/7be39b3ee9ba48ff.json",
       "result_md": "docs/strategies/7be39b3ee9ba48ff.md",
-      "generated_at": "2026-12-30T04:01:42+00:00"
+      "generated_at": "2026-12-30T04:01:42+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "35f79339ad39c787",
+      "channel": "PyQuant News",
+      "asset": "AAPL",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 260,
+      "signals_rejected": 18,
+      "trades": 242,
+      "win_rate": 0.2975206611570248,
+      "profit_factor": 1.4052102773314812,
+      "total_return": 0.675051797228307,
+      "max_drawdown": 0.4265047162423336,
+      "random_control_percentile": 0.96,
+      "in_sample_return": 0.08321578969161325,
+      "out_of_sample_return": 0.5463694428837544,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 242,
+      "low_cost_profit_factor": 1.4842598430185858,
+      "low_cost_total_return": 0.8073644494334162,
+      "low_cost_max_drawdown": 0.41843726452406127,
+      "low_cost_random_control_percentile": 0.96,
+      "low_cost_in_sample_return": 0.13740523741979427,
+      "low_cost_out_of_sample_return": 0.5890242017290381,
+      "defaults": {
+        "macd_fast": 12,
+        "macd_slow": 26,
+        "macd_signal": 9,
+        "default_stop": "signal_bar_extreme"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "PyQuant News: Creating and Backtesting Trading Strategies with Backtrader",
+      "spec_path": "specs/35f79339ad39c787.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 72,
+      "expectancy_R": 0.2222511349739018,
+      "avg_hold_bars": 8.326446280991735,
+      "exposure": 0.29689111536761453,
+      "benchmark_return": 362.042542452286,
+      "benchmark_max_drawdown": 0.8183152389907374,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.38198957172345954,
+      "walk_forward_is_trades": 173,
+      "walk_forward_oos_trades": 69,
+      "result_json": "data/backtest/35f79339ad39c787.json",
+      "result_md": "docs/strategies/35f79339ad39c787.md",
+      "generated_at": "2026-12-30T04:12:26+00:00",
+      "rerun_reason": "close-only skip + DEFAULT_OHLC_START=2000-01-01 (owner decision 2026-12-30); pre-2000 close-only rows excluded from OHLC blocks"
     },
     {
       "claim_id": "93f4fb89a10d5b58",
@@ -304,7 +364,8 @@
       "walk_forward_oos_trades": 48,
       "result_json": "data/backtest/93f4fb89a10d5b58.json",
       "result_md": "docs/strategies/93f4fb89a10d5b58.md",
-      "generated_at": "2026-12-30T04:02:31+00:00"
+      "generated_at": "2026-12-30T04:02:31+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "90d132fdb617a4eb",
@@ -355,7 +416,8 @@
       "walk_forward_oos_trades": 153,
       "result_json": "data/backtest/90d132fdb617a4eb.json",
       "result_md": "docs/strategies/90d132fdb617a4eb.md",
-      "generated_at": "2026-12-30T04:01:46+00:00"
+      "generated_at": "2026-12-30T04:01:46+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "02c4ae01b95ce445",
@@ -409,7 +471,8 @@
       "walk_forward_oos_trades": 158,
       "result_json": "data/backtest/02c4ae01b95ce445.json",
       "result_md": "docs/strategies/02c4ae01b95ce445.md",
-      "generated_at": "2026-12-30T03:58:13+00:00"
+      "generated_at": "2026-12-30T03:58:13+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c2b4d90956af2376",
@@ -460,7 +523,8 @@
       "walk_forward_oos_trades": 30,
       "result_json": "data/backtest/c2b4d90956af2376.json",
       "result_md": "docs/strategies/c2b4d90956af2376.md",
-      "generated_at": "2026-12-30T04:03:09+00:00"
+      "generated_at": "2026-12-30T04:03:09+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "7388f86b6412614c",
@@ -516,7 +580,8 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/7388f86b6412614c.json",
       "result_md": "docs/strategies/7388f86b6412614c.md",
-      "generated_at": "2026-12-30T04:01:38+00:00"
+      "generated_at": "2026-12-30T04:01:38+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "943188fcdb64b070",
@@ -567,7 +632,8 @@
       "walk_forward_oos_trades": 74,
       "result_json": "data/backtest/943188fcdb64b070.json",
       "result_md": "docs/strategies/943188fcdb64b070.md",
-      "generated_at": "2026-12-30T04:02:32+00:00"
+      "generated_at": "2026-12-30T04:02:32+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "ccef35102b853e9f",
@@ -618,65 +684,8 @@
       "walk_forward_oos_trades": 150,
       "result_json": "data/backtest/ccef35102b853e9f.json",
       "result_md": "docs/strategies/ccef35102b853e9f.md",
-      "generated_at": "2026-12-30T04:03:23+00:00"
-    },
-    {
-      "claim_id": "3ace55e26575b86a",
-      "channel": "PyQuant News",
-      "asset": "AAPL",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 30,
-      "signals_rejected": 2,
-      "trades": 28,
-      "win_rate": 0.14285714285714285,
-      "profit_factor": 9.58261350921188,
-      "total_return": 4.411147245803849,
-      "max_drawdown": 0.3424373966097094,
-      "random_control_percentile": 0.92,
-      "in_sample_return": 2.963994032177735,
-      "out_of_sample_return": 0.36507451875024133,
-      "status": "done",
-      "interpretation": "default",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": 28,
-      "low_cost_profit_factor": 9.920353442712885,
-      "low_cost_total_return": 4.450653024621752,
-      "low_cost_max_drawdown": 0.340655931295851,
-      "low_cost_random_control_percentile": 0.92,
-      "low_cost_in_sample_return": 2.976711324384334,
-      "low_cost_out_of_sample_return": 0.37064337338230335,
-      "defaults": {
-        "ma_periods": [
-          50,
-          200
-        ],
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open"
-      },
-      "blocker": null,
-      "needed_data": null,
-      "title": "PyQuant News: Building and Backtesting Trading Strategies with Python",
-      "spec_path": "specs/3ace55e26575b86a.yaml",
-      "venue": "yahoo",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 4,
-      "expectancy_R": 22.798136203007935,
-      "avg_hold_bars": 77.60714285714286,
-      "exposure": 0.1872791519434629,
-      "benchmark_return": 2482.433683367244,
-      "benchmark_max_drawdown": 0.8222532447742447,
-      "random_control_runs": 200,
-      "random_control_total_return_median": 0.39209317952352374,
-      "walk_forward_is_trades": 21,
-      "walk_forward_oos_trades": 7,
-      "result_json": "data/backtest/3ace55e26575b86a.json",
-      "result_md": "docs/strategies/3ace55e26575b86a.md",
-      "generated_at": "2026-12-30T03:59:40+00:00"
+      "generated_at": "2026-12-30T04:03:23+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "09596bba17a1f4d2",
@@ -727,7 +736,8 @@
       "walk_forward_oos_trades": 154,
       "result_json": "data/backtest/09596bba17a1f4d2.json",
       "result_md": "docs/strategies/09596bba17a1f4d2.md",
-      "generated_at": "2026-12-30T03:58:35+00:00"
+      "generated_at": "2026-12-30T04:12:55+00:00",
+      "rerun_reason": "1h IWM gaps filled (+33 derived syncster bars; Yahoo refresh +4 bars for 2026-12-29; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "d214beb0af74c2c3",
@@ -778,7 +788,8 @@
       "walk_forward_oos_trades": 154,
       "result_json": "data/backtest/d214beb0af74c2c3.json",
       "result_md": "docs/strategies/d214beb0af74c2c3.md",
-      "generated_at": "2026-12-30T04:03:26+00:00"
+      "generated_at": "2026-12-30T04:13:01+00:00",
+      "rerun_reason": "1h IWM gaps filled (+33 derived syncster bars; Yahoo refresh +4 bars for 2026-12-29; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "d80724427ae8b260",
@@ -829,7 +840,8 @@
       "walk_forward_oos_trades": 169,
       "result_json": "data/backtest/d80724427ae8b260.json",
       "result_md": "docs/strategies/d80724427ae8b260.md",
-      "generated_at": "2026-12-30T04:03:28+00:00"
+      "generated_at": "2026-12-30T04:03:28+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "4848ec3bd05ff6d4",
@@ -880,7 +892,8 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/4848ec3bd05ff6d4.json",
       "result_md": "docs/strategies/4848ec3bd05ff6d4.md",
-      "generated_at": "2026-12-30T03:59:54+00:00"
+      "generated_at": "2026-12-30T03:59:54+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "930afb32a1e0d7f1",
@@ -931,7 +944,8 @@
       "walk_forward_oos_trades": 1306,
       "result_json": "data/backtest/930afb32a1e0d7f1.json",
       "result_md": "docs/strategies/930afb32a1e0d7f1.md",
-      "generated_at": "2026-12-30T04:02:03+00:00"
+      "generated_at": "2026-12-30T04:02:03+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "6402cb3dff051450",
@@ -985,7 +999,8 @@
       "walk_forward_oos_trades": 10,
       "result_json": "data/backtest/6402cb3dff051450.json",
       "result_md": "docs/strategies/6402cb3dff051450.md",
-      "generated_at": "2026-12-30T04:01:16+00:00"
+      "generated_at": "2026-12-30T04:01:16+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "44180427e6edbc57",
@@ -1036,7 +1051,8 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/44180427e6edbc57.json",
       "result_md": "docs/strategies/44180427e6edbc57.md",
-      "generated_at": "2026-12-30T03:59:42+00:00"
+      "generated_at": "2026-12-30T03:59:42+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "6c1d84ff8f2ff1fb",
@@ -1087,7 +1103,67 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/6c1d84ff8f2ff1fb.json",
       "result_md": "docs/strategies/6c1d84ff8f2ff1fb.md",
-      "generated_at": "2026-12-30T04:01:19+00:00"
+      "generated_at": "2026-12-30T04:01:19+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "3ace55e26575b86a",
+      "channel": "PyQuant News",
+      "asset": "AAPL",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 13,
+      "signals_rejected": 0,
+      "trades": 13,
+      "win_rate": 0.15384615384615385,
+      "profit_factor": 16.385202396767582,
+      "total_return": 4.660373028352983,
+      "max_drawdown": 0.2847597973290122,
+      "random_control_percentile": 0.785,
+      "in_sample_return": 3.0616043804478776,
+      "out_of_sample_return": 0.39362983150239916,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 13,
+      "low_cost_profit_factor": 17.27945978832414,
+      "low_cost_total_return": 4.6920902329808545,
+      "low_cost_max_drawdown": 0.28197901802368086,
+      "low_cost_random_control_percentile": 0.785,
+      "low_cost_in_sample_return": 3.0725895864699595,
+      "low_cost_out_of_sample_return": 0.3976586916322804,
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "PyQuant News: Building and Backtesting Trading Strategies with Python",
+      "spec_path": "specs/3ace55e26575b86a.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 2,
+      "expectancy_R": 49.33540461299045,
+      "avg_hold_bars": 95.6923076923077,
+      "exposure": 0.18329158685722705,
+      "benchmark_return": 362.042542452286,
+      "benchmark_max_drawdown": 0.8183152389907374,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 2.0917610013798953,
+      "walk_forward_is_trades": 8,
+      "walk_forward_oos_trades": 5,
+      "result_json": "data/backtest/3ace55e26575b86a.json",
+      "result_md": "docs/strategies/3ace55e26575b86a.md",
+      "generated_at": "2026-12-30T04:12:26+00:00",
+      "rerun_reason": "close-only skip + DEFAULT_OHLC_START=2000-01-01 (owner decision 2026-12-30); pre-2000 close-only rows excluded from OHLC blocks"
     },
     {
       "claim_id": "16de0bd7621a1d1e",
@@ -1138,7 +1214,8 @@
       "walk_forward_oos_trades": 144,
       "result_json": "data/backtest/16de0bd7621a1d1e.json",
       "result_md": "docs/strategies/16de0bd7621a1d1e.md",
-      "generated_at": "2026-12-30T03:59:17+00:00"
+      "generated_at": "2026-12-30T03:59:17+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "526f7564a50744c0",
@@ -1189,7 +1266,8 @@
       "walk_forward_oos_trades": 7,
       "result_json": "data/backtest/526f7564a50744c0.json",
       "result_md": "docs/strategies/526f7564a50744c0.md",
-      "generated_at": "2026-12-30T03:59:54+00:00"
+      "generated_at": "2026-12-30T03:59:54+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "84c78c47223708f7",
@@ -1243,7 +1321,8 @@
       "walk_forward_oos_trades": 21,
       "result_json": "data/backtest/84c78c47223708f7.json",
       "result_md": "docs/strategies/84c78c47223708f7.md",
-      "generated_at": "2026-12-30T04:01:43+00:00"
+      "generated_at": "2026-12-30T04:01:43+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "242f92a1d357b3f2",
@@ -1294,7 +1373,8 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/242f92a1d357b3f2.json",
       "result_md": "docs/strategies/242f92a1d357b3f2.md",
-      "generated_at": "2026-12-30T03:59:27+00:00"
+      "generated_at": "2026-12-30T03:59:27+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "447493867ff60685",
@@ -1345,7 +1425,60 @@
       "walk_forward_oos_trades": 9,
       "result_json": "data/backtest/447493867ff60685.json",
       "result_md": "docs/strategies/447493867ff60685.md",
-      "generated_at": "2026-12-30T03:59:43+00:00"
+      "generated_at": "2026-12-30T03:59:43+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "36b0616e442cdbe1",
+      "channel": "投机实验室",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2,
+      "signals_rejected": 0,
+      "trades": 2,
+      "win_rate": 0.5,
+      "profit_factor": 4.176650150072919,
+      "total_return": 0.012338658628668675,
+      "max_drawdown": 0.0038841729638957987,
+      "random_control_percentile": 0.745,
+      "in_sample_return": -0.00388417296389576,
+      "out_of_sample_return": 0.016286089581404317,
+      "status": "done",
+      "interpretation": "literal",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 2,
+      "low_cost_profit_factor": 5.124551333224572,
+      "low_cost_total_return": 0.013542172984439604,
+      "low_cost_max_drawdown": 0.0032833081444163326,
+      "low_cost_random_control_percentile": 0.745,
+      "low_cost_in_sample_return": -0.0032833081444163525,
+      "low_cost_out_of_sample_return": 0.016880906346147473,
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
+      "spec_path": "specs/36b0616e442cdbe1.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "short",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 1,
+      "expectancy_R": 0.6437329349773366,
+      "avg_hold_bars": 2.0,
+      "exposure": 0.013651877133105802,
+      "benchmark_return": 0.07568336318868751,
+      "benchmark_max_drawdown": 0.19698212193029624,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.0006770926635646379,
+      "walk_forward_is_trades": 1,
+      "walk_forward_oos_trades": 1,
+      "result_json": "data/backtest/36b0616e442cdbe1.json",
+      "result_md": "docs/strategies/36b0616e442cdbe1.md",
+      "generated_at": "2026-12-30T04:12:49+00:00",
+      "rerun_reason": "5m QQQ history filled 2025-10-28..2026-12-28 (derived syncster + Yahoo) and 2 early-close bars removed; owner decision rerun 2026-12-30"
     },
     {
       "claim_id": "0ab8021fcb04eb4d",
@@ -1396,7 +1529,8 @@
       "walk_forward_oos_trades": 340,
       "result_json": "data/backtest/0ab8021fcb04eb4d.json",
       "result_md": "docs/strategies/0ab8021fcb04eb4d.md",
-      "generated_at": "2026-12-30T03:58:42+00:00"
+      "generated_at": "2026-12-30T03:58:42+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "740e62e5d7ea3d59",
@@ -1450,58 +1584,8 @@
       "walk_forward_oos_trades": 49,
       "result_json": "data/backtest/740e62e5d7ea3d59.json",
       "result_md": "docs/strategies/740e62e5d7ea3d59.md",
-      "generated_at": "2026-12-30T04:01:38+00:00"
-    },
-    {
-      "claim_id": "066299cf3dc5d91d",
-      "channel": "Quantified Strategies",
-      "asset": "MLM",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 3707,
-      "signals_rejected": 213,
-      "trades": 1560,
-      "win_rate": 0.3435897435897436,
-      "profit_factor": 0.601904722774417,
-      "total_return": -0.898927665676456,
-      "max_drawdown": 0.9023225052942999,
-      "random_control_percentile": 0.715,
-      "in_sample_return": -0.8220690798939774,
-      "out_of_sample_return": -0.4257370440518722,
-      "status": "done",
-      "interpretation": "literal",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": 1560,
-      "low_cost_profit_factor": 0.6983010337045368,
-      "low_cost_total_return": -0.8017505855418531,
-      "low_cost_max_drawdown": 0.8087677463297862,
-      "low_cost_random_control_percentile": 0.715,
-      "low_cost_in_sample_return": -0.7110166335665606,
-      "low_cost_out_of_sample_return": -0.30679860852949503,
-      "defaults": {},
-      "blocker": null,
-      "needed_data": null,
-      "title": "This Simple Trading Rule Can Make You Money",
-      "spec_path": "specs/066299cf3dc5d91d.yaml",
-      "venue": "yahoo",
-      "side": "short",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 536,
-      "expectancy_R": -0.1981324008853545,
-      "avg_hold_bars": 2.892948717948718,
-      "exposure": 0.5457733704196396,
-      "benchmark_return": 21.194982359858884,
-      "benchmark_max_drawdown": 0.6428168497922784,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.9391182748756743,
-      "walk_forward_is_trades": 1124,
-      "walk_forward_oos_trades": 435,
-      "result_json": "data/backtest/066299cf3dc5d91d.json",
-      "result_md": "docs/strategies/066299cf3dc5d91d.md",
-      "generated_at": "2026-12-30T03:58:21+00:00"
+      "generated_at": "2026-12-30T04:01:38+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "1b3648078f29bd3e",
@@ -1552,7 +1636,8 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/1b3648078f29bd3e.json",
       "result_md": "docs/strategies/1b3648078f29bd3e.md",
-      "generated_at": "2026-12-30T03:59:18+00:00"
+      "generated_at": "2026-12-30T03:59:18+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "a5db66a995619ea6",
@@ -1603,7 +1688,8 @@
       "walk_forward_oos_trades": 69,
       "result_json": "data/backtest/a5db66a995619ea6.json",
       "result_md": "docs/strategies/a5db66a995619ea6.md",
-      "generated_at": "2026-12-30T04:03:00+00:00"
+      "generated_at": "2026-12-30T04:03:00+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "709048237771f867",
@@ -1660,7 +1746,8 @@
       "walk_forward_oos_trades": 712,
       "result_json": "data/backtest/709048237771f867.json",
       "result_md": "docs/strategies/709048237771f867.md",
-      "generated_at": "2026-12-30T04:01:34+00:00"
+      "generated_at": "2026-12-30T04:12:45+00:00",
+      "rerun_reason": "5m SPY history filled 2016-01-04..2026-10-01 (+209,986 derived syncster bars; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "f4e64b9a6d77dce8",
@@ -1711,7 +1798,60 @@
       "walk_forward_oos_trades": 15,
       "result_json": "data/backtest/f4e64b9a6d77dce8.json",
       "result_md": "docs/strategies/f4e64b9a6d77dce8.md",
-      "generated_at": "2026-12-30T04:03:34+00:00"
+      "generated_at": "2026-12-30T04:03:34+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "066299cf3dc5d91d",
+      "channel": "Quantified Strategies",
+      "asset": "MLM",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 3018,
+      "signals_rejected": 142,
+      "trades": 1232,
+      "win_rate": 0.3474025974025974,
+      "profit_factor": 0.6883608917708752,
+      "total_return": -0.7992735532164907,
+      "max_drawdown": 0.8246036412697164,
+      "random_control_percentile": 0.645,
+      "in_sample_return": -0.6857945959121337,
+      "out_of_sample_return": -0.3645506168569941,
+      "status": "done",
+      "interpretation": "literal",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 1232,
+      "low_cost_profit_factor": 0.7720997484486525,
+      "low_cost_total_return": -0.661550199617739,
+      "low_cost_max_drawdown": 0.7070970437576395,
+      "low_cost_random_control_percentile": 0.645,
+      "low_cost_in_sample_return": -0.5442817232868834,
+      "low_cost_out_of_sample_return": -0.26119712948582696,
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "This Simple Trading Rule Can Make You Money",
+      "spec_path": "specs/066299cf3dc5d91d.yaml",
+      "venue": "yahoo",
+      "side": "short",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 428,
+      "expectancy_R": -0.2032428124112264,
+      "avg_hold_bars": 3.0665584415584415,
+      "exposure": 0.5566524237512892,
+      "benchmark_return": 12.764098395526924,
+      "benchmark_max_drawdown": 0.6428466099309493,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.8498994335529659,
+      "walk_forward_is_trades": 880,
+      "walk_forward_oos_trades": 353,
+      "result_json": "data/backtest/066299cf3dc5d91d.json",
+      "result_md": "docs/strategies/066299cf3dc5d91d.md",
+      "generated_at": "2026-12-30T04:12:21+00:00",
+      "rerun_reason": "close-only skip + DEFAULT_OHLC_START=2000-01-01 (owner decision 2026-12-30); pre-2000 close-only rows excluded from OHLC blocks"
     },
     {
       "claim_id": "1d4909dc59397bb2",
@@ -1764,7 +1904,8 @@
       "walk_forward_oos_trades": 101,
       "result_json": "data/backtest/1d4909dc59397bb2.json",
       "result_md": "docs/strategies/1d4909dc59397bb2.md",
-      "generated_at": "2026-12-30T03:59:19+00:00"
+      "generated_at": "2026-12-30T03:59:19+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "fd12780896a2a9cc",
@@ -1818,7 +1959,8 @@
       "walk_forward_oos_trades": 17,
       "result_json": "data/backtest/fd12780896a2a9cc.json",
       "result_md": "docs/strategies/fd12780896a2a9cc.md",
-      "generated_at": "2026-12-30T04:03:40+00:00"
+      "generated_at": "2026-12-30T04:03:40+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "5e4f11c7bcf7390a",
@@ -1873,7 +2015,8 @@
       "walk_forward_oos_trades": 97,
       "result_json": "data/backtest/5e4f11c7bcf7390a.json",
       "result_md": "docs/strategies/5e4f11c7bcf7390a.md",
-      "generated_at": "2026-12-30T03:59:56+00:00"
+      "generated_at": "2026-12-30T03:59:56+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "3e5764b3d4ffed5d",
@@ -1924,7 +2067,60 @@
       "walk_forward_oos_trades": 48,
       "result_json": "data/backtest/3e5764b3d4ffed5d.json",
       "result_md": "docs/strategies/3e5764b3d4ffed5d.md",
-      "generated_at": "2026-12-30T03:59:41+00:00"
+      "generated_at": "2026-12-30T03:59:41+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "a705487a122f33fb",
+      "channel": "投机实验室",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 5,
+      "signals_rejected": 2,
+      "trades": 3,
+      "win_rate": 0.3333333333333333,
+      "profit_factor": 1.3039114147597164,
+      "total_return": 0.0037490818679120075,
+      "max_drawdown": 0.012336100869643997,
+      "random_control_percentile": 0.585,
+      "in_sample_return": -0.012336100869643984,
+      "out_of_sample_return": 0.016286089581404317,
+      "status": "done",
+      "interpretation": "literal",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 3,
+      "low_cost_profit_factor": 1.497842987155334,
+      "low_cost_total_return": 0.005548232834585276,
+      "low_cost_max_drawdown": 0.01114454351619479,
+      "low_cost_random_control_percentile": 0.585,
+      "low_cost_in_sample_return": -0.01114454351619476,
+      "low_cost_out_of_sample_return": 0.016880906346147473,
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
+      "spec_path": "specs/a705487a122f33fb.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "both",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 1,
+      "expectancy_R": 0.050655652303732555,
+      "avg_hold_bars": 1.6666666666666667,
+      "exposure": 0.017064846416382253,
+      "benchmark_return": 0.07568336318868751,
+      "benchmark_max_drawdown": 0.19698212193029624,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.004206331059244062,
+      "walk_forward_is_trades": 2,
+      "walk_forward_oos_trades": 1,
+      "result_json": "data/backtest/a705487a122f33fb.json",
+      "result_md": "docs/strategies/a705487a122f33fb.md",
+      "generated_at": "2026-12-30T04:12:49+00:00",
+      "rerun_reason": "5m QQQ history filled 2025-10-28..2026-12-28 (derived syncster + Yahoo) and 2 early-close bars removed; owner decision rerun 2026-12-30"
     },
     {
       "claim_id": "9d140ae408cb2c8f",
@@ -1979,7 +2175,8 @@
       "walk_forward_oos_trades": 115,
       "result_json": "data/backtest/9d140ae408cb2c8f.json",
       "result_md": "docs/strategies/9d140ae408cb2c8f.md",
-      "generated_at": "2026-12-30T04:02:38+00:00"
+      "generated_at": "2026-12-30T04:02:38+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "38c841fa9b3a680e",
@@ -2036,7 +2233,8 @@
       "walk_forward_oos_trades": 38,
       "result_json": "data/backtest/38c841fa9b3a680e.json",
       "result_md": "docs/strategies/38c841fa9b3a680e.md",
-      "generated_at": "2026-12-30T03:59:40+00:00"
+      "generated_at": "2026-12-30T03:59:40+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c495056adf96b2e5",
@@ -2090,7 +2288,8 @@
       "walk_forward_oos_trades": 214,
       "result_json": "data/backtest/c495056adf96b2e5.json",
       "result_md": "docs/strategies/c495056adf96b2e5.md",
-      "generated_at": "2026-12-30T04:03:11+00:00"
+      "generated_at": "2026-12-30T04:03:11+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "72f7f1619a73a26d",
@@ -2145,7 +2344,8 @@
       "walk_forward_oos_trades": 128,
       "result_json": "data/backtest/72f7f1619a73a26d.json",
       "result_md": "docs/strategies/72f7f1619a73a26d.md",
-      "generated_at": "2026-12-30T04:01:37+00:00"
+      "generated_at": "2026-12-30T04:01:37+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "76c09414158d2a6f",
@@ -2201,7 +2401,8 @@
       "walk_forward_oos_trades": 107,
       "result_json": "data/backtest/76c09414158d2a6f.json",
       "result_md": "docs/strategies/76c09414158d2a6f.md",
-      "generated_at": "2026-12-30T04:01:40+00:00"
+      "generated_at": "2026-12-30T04:12:57+00:00",
+      "rerun_reason": "1h IWM gaps filled (+33 derived syncster bars; Yahoo refresh +4 bars for 2026-12-29; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "bb98d46fa212b651",
@@ -2254,7 +2455,8 @@
       "walk_forward_oos_trades": 141,
       "result_json": "data/backtest/bb98d46fa212b651.json",
       "result_md": "docs/strategies/bb98d46fa212b651.md",
-      "generated_at": "2026-12-30T04:03:05+00:00"
+      "generated_at": "2026-12-30T04:03:05+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c6efdd89a6679b01",
@@ -2310,7 +2512,8 @@
       "walk_forward_oos_trades": 107,
       "result_json": "data/backtest/c6efdd89a6679b01.json",
       "result_md": "docs/strategies/c6efdd89a6679b01.md",
-      "generated_at": "2026-12-30T04:03:13+00:00"
+      "generated_at": "2026-12-30T04:12:59+00:00",
+      "rerun_reason": "1h IWM gaps filled (+33 derived syncster bars; Yahoo refresh +4 bars for 2026-12-29; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "a3b91fc14c0c9bbe",
@@ -2361,7 +2564,8 @@
       "walk_forward_oos_trades": 1658,
       "result_json": "data/backtest/a3b91fc14c0c9bbe.json",
       "result_md": "docs/strategies/a3b91fc14c0c9bbe.md",
-      "generated_at": "2026-12-30T04:02:56+00:00"
+      "generated_at": "2026-12-30T04:02:56+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "bc70096a4b6f2493",
@@ -2415,7 +2619,8 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/bc70096a4b6f2493.json",
       "result_md": "docs/strategies/bc70096a4b6f2493.md",
-      "generated_at": "2026-12-30T04:03:05+00:00"
+      "generated_at": "2026-12-30T04:03:05+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "7d2de03051f4a2d0",
@@ -2469,7 +2674,8 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/7d2de03051f4a2d0.json",
       "result_md": "docs/strategies/7d2de03051f4a2d0.md",
-      "generated_at": "2026-12-30T04:01:43+00:00"
+      "generated_at": "2026-12-30T04:01:43+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "35303c03c0d6376b",
@@ -2520,7 +2726,8 @@
       "walk_forward_oos_trades": 46,
       "result_json": "data/backtest/35303c03c0d6376b.json",
       "result_md": "docs/strategies/35303c03c0d6376b.md",
-      "generated_at": "2026-12-30T03:59:36+00:00"
+      "generated_at": "2026-12-30T03:59:36+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "8779212a84a2c555",
@@ -2576,7 +2783,8 @@
       "walk_forward_oos_trades": 46,
       "result_json": "data/backtest/8779212a84a2c555.json",
       "result_md": "docs/strategies/8779212a84a2c555.md",
-      "generated_at": "2026-12-30T04:01:44+00:00"
+      "generated_at": "2026-12-30T04:01:44+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "1162491b1c5cf85a",
@@ -2627,7 +2835,8 @@
       "walk_forward_oos_trades": 239,
       "result_json": "data/backtest/1162491b1c5cf85a.json",
       "result_md": "docs/strategies/1162491b1c5cf85a.md",
-      "generated_at": "2026-12-30T03:59:14+00:00"
+      "generated_at": "2026-12-30T03:59:14+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "0ea51420353dde27",
@@ -2678,7 +2887,8 @@
       "walk_forward_oos_trades": 957,
       "result_json": "data/backtest/0ea51420353dde27.json",
       "result_md": "docs/strategies/0ea51420353dde27.md",
-      "generated_at": "2026-12-30T03:59:07+00:00"
+      "generated_at": "2026-12-30T03:59:07+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "59e8a56be6858dfd",
@@ -2729,7 +2939,8 @@
       "walk_forward_oos_trades": 39,
       "result_json": "data/backtest/59e8a56be6858dfd.json",
       "result_md": "docs/strategies/59e8a56be6858dfd.md",
-      "generated_at": "2026-12-30T03:59:55+00:00"
+      "generated_at": "2026-12-30T04:12:35+00:00",
+      "rerun_reason": "5m SPY history filled 2016-01-04..2026-10-01 (+209,986 derived syncster bars; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "06844373f85010dc",
@@ -2786,7 +2997,8 @@
       "walk_forward_oos_trades": 371,
       "result_json": "data/backtest/06844373f85010dc.json",
       "result_md": "docs/strategies/06844373f85010dc.md",
-      "generated_at": "2026-12-30T03:58:30+00:00"
+      "generated_at": "2026-12-30T04:12:34+00:00",
+      "rerun_reason": "5m SPY history filled 2016-01-04..2026-10-01 (+209,986 derived syncster bars; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "df5415f05762e4e7",
@@ -2837,7 +3049,8 @@
       "walk_forward_oos_trades": 382,
       "result_json": "data/backtest/df5415f05762e4e7.json",
       "result_md": "docs/strategies/df5415f05762e4e7.md",
-      "generated_at": "2026-12-30T04:03:32+00:00"
+      "generated_at": "2026-12-30T04:03:32+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "cbc040232b8f111b",
@@ -2891,7 +3104,8 @@
       "walk_forward_oos_trades": 150,
       "result_json": "data/backtest/cbc040232b8f111b.json",
       "result_md": "docs/strategies/cbc040232b8f111b.md",
-      "generated_at": "2026-12-30T04:03:21+00:00"
+      "generated_at": "2026-12-30T04:03:21+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "2aa9e63198d017e3",
@@ -2942,7 +3156,8 @@
       "walk_forward_oos_trades": 33,
       "result_json": "data/backtest/2aa9e63198d017e3.json",
       "result_md": "docs/strategies/2aa9e63198d017e3.md",
-      "generated_at": "2026-12-30T03:59:31+00:00"
+      "generated_at": "2026-12-30T03:59:31+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "ce2bc9c136c8978f",
@@ -2993,7 +3208,8 @@
       "walk_forward_oos_trades": 39,
       "result_json": "data/backtest/ce2bc9c136c8978f.json",
       "result_md": "docs/strategies/ce2bc9c136c8978f.md",
-      "generated_at": "2026-12-30T04:03:24+00:00"
+      "generated_at": "2026-12-30T04:13:00+00:00",
+      "rerun_reason": "1h IWM gaps filled (+33 derived syncster bars; Yahoo refresh +4 bars for 2026-12-29; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "f5f88f2fee09ca7b",
@@ -3048,7 +3264,8 @@
       "walk_forward_oos_trades": 38,
       "result_json": "data/backtest/f5f88f2fee09ca7b.json",
       "result_md": "docs/strategies/f5f88f2fee09ca7b.md",
-      "generated_at": "2026-12-30T04:03:35+00:00"
+      "generated_at": "2026-12-30T04:12:54+00:00",
+      "rerun_reason": "5m QQQ off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "02ed90d7d29b6c2f",
@@ -3101,7 +3318,8 @@
       "walk_forward_oos_trades": 8,
       "result_json": "data/backtest/02ed90d7d29b6c2f.json",
       "result_md": "docs/strategies/02ed90d7d29b6c2f.md",
-      "generated_at": "2026-12-30T03:58:14+00:00"
+      "generated_at": "2026-12-30T03:58:14+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "2e947d69150d8010",
@@ -3155,7 +3373,8 @@
       "walk_forward_oos_trades": 24,
       "result_json": "data/backtest/2e947d69150d8010.json",
       "result_md": "docs/strategies/2e947d69150d8010.md",
-      "generated_at": "2026-12-30T03:59:32+00:00"
+      "generated_at": "2026-12-30T03:59:32+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "68d47ced40806c08",
@@ -3206,7 +3425,8 @@
       "walk_forward_oos_trades": 8,
       "result_json": "data/backtest/68d47ced40806c08.json",
       "result_md": "docs/strategies/68d47ced40806c08.md",
-      "generated_at": "2026-12-30T04:01:18+00:00"
+      "generated_at": "2026-12-30T04:01:18+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "fd06d3e616e2bb2a",
@@ -3260,7 +3480,8 @@
       "walk_forward_oos_trades": 123,
       "result_json": "data/backtest/fd06d3e616e2bb2a.json",
       "result_md": "docs/strategies/fd06d3e616e2bb2a.md",
-      "generated_at": "2026-12-30T04:03:39+00:00"
+      "generated_at": "2026-12-30T04:03:39+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "26d5c0d8ef27f1b8",
@@ -3314,7 +3535,8 @@
       "walk_forward_oos_trades": 116,
       "result_json": "data/backtest/26d5c0d8ef27f1b8.json",
       "result_md": "docs/strategies/26d5c0d8ef27f1b8.md",
-      "generated_at": "2026-12-30T03:59:29+00:00"
+      "generated_at": "2026-12-30T03:59:29+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "cab3112311184766",
@@ -3365,7 +3587,8 @@
       "walk_forward_oos_trades": 172,
       "result_json": "data/backtest/cab3112311184766.json",
       "result_md": "docs/strategies/cab3112311184766.md",
-      "generated_at": "2026-12-30T04:03:19+00:00"
+      "generated_at": "2026-12-30T04:12:53+00:00",
+      "rerun_reason": "5m QQQ off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "9c5f8d684510157a",
@@ -3418,7 +3641,8 @@
       "walk_forward_oos_trades": 122,
       "result_json": "data/backtest/9c5f8d684510157a.json",
       "result_md": "docs/strategies/9c5f8d684510157a.md",
-      "generated_at": "2026-12-30T04:02:36+00:00"
+      "generated_at": "2026-12-30T04:02:36+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "6d2989961b8af214",
@@ -3476,7 +3700,8 @@
       "walk_forward_oos_trades": 204,
       "result_json": "data/backtest/6d2989961b8af214.json",
       "result_md": "docs/strategies/6d2989961b8af214.md",
-      "generated_at": "2026-12-30T04:01:23+00:00"
+      "generated_at": "2026-12-30T04:01:23+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "46fa43b22ad6b20d",
@@ -3536,7 +3761,8 @@
       "walk_forward_oos_trades": 26,
       "result_json": "data/backtest/46fa43b22ad6b20d.json",
       "result_md": "docs/strategies/46fa43b22ad6b20d.md",
-      "generated_at": "2026-12-30T03:59:53+00:00"
+      "generated_at": "2026-12-30T03:59:53+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "e51a061daccde2a2",
@@ -3587,7 +3813,8 @@
       "walk_forward_oos_trades": 11,
       "result_json": "data/backtest/e51a061daccde2a2.json",
       "result_md": "docs/strategies/e51a061daccde2a2.md",
-      "generated_at": "2026-12-30T04:03:33+00:00"
+      "generated_at": "2026-12-30T04:03:33+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "45e03c54e4d4f62c",
@@ -3638,7 +3865,60 @@
       "walk_forward_oos_trades": 190,
       "result_json": "data/backtest/45e03c54e4d4f62c.json",
       "result_md": "docs/strategies/45e03c54e4d4f62c.md",
-      "generated_at": "2026-12-30T03:59:46+00:00"
+      "generated_at": "2026-12-30T03:59:46+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "acac1e17008be39c",
+      "channel": "Algomatic Trading Database",
+      "asset": "ES",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 451,
+      "signals_rejected": 87,
+      "trades": 362,
+      "win_rate": 0.287292817679558,
+      "profit_factor": 0.6566352227800575,
+      "total_return": -0.46146948744361627,
+      "max_drawdown": 0.502202965779979,
+      "random_control_percentile": 0.17,
+      "in_sample_return": -0.2903894827279543,
+      "out_of_sample_return": -0.24109000719626505,
+      "status": "done",
+      "interpretation": "literal",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 362,
+      "low_cost_profit_factor": 0.7458653142534821,
+      "low_cost_total_return": -0.3420907100983651,
+      "low_cost_max_drawdown": 0.4014919244478268,
+      "low_cost_random_control_percentile": 0.17,
+      "low_cost_in_sample_return": -0.18697478490353048,
+      "low_cost_out_of_sample_return": -0.19078857864996202,
+      "defaults": {},
+      "blocker": null,
+      "needed_data": null,
+      "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
+      "spec_path": "specs/acac1e17008be39c.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 104,
+      "expectancy_R": -0.40197606209305736,
+      "avg_hold_bars": 1.2734806629834254,
+      "exposure": 0.06792397229998527,
+      "benchmark_return": 2.430255907375831,
+      "benchmark_max_drawdown": 0.46767604445626526,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.31305930643834845,
+      "walk_forward_is_trades": 244,
+      "walk_forward_oos_trades": 118,
+      "result_json": "data/backtest/acac1e17008be39c.json",
+      "result_md": "docs/strategies/acac1e17008be39c.md",
+      "generated_at": "2026-12-30T04:12:28+00:00",
+      "rerun_reason": "close-only skip + DEFAULT_OHLC_START=2000-01-01 (owner decision 2026-12-30); pre-2000 close-only rows excluded from OHLC blocks"
     },
     {
       "claim_id": "3036b5f78d82e0a8",
@@ -3689,7 +3969,8 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/3036b5f78d82e0a8.json",
       "result_md": "docs/strategies/3036b5f78d82e0a8.md",
-      "generated_at": "2026-12-30T03:59:34+00:00"
+      "generated_at": "2026-12-30T03:59:34+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c0db376fafd2b387",
@@ -3740,7 +4021,8 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/c0db376fafd2b387.json",
       "result_md": "docs/strategies/c0db376fafd2b387.md",
-      "generated_at": "2026-12-30T04:03:08+00:00"
+      "generated_at": "2026-12-30T04:03:08+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "095734a56b55dcf5",
@@ -3796,7 +4078,8 @@
       "walk_forward_oos_trades": 50,
       "result_json": "data/backtest/095734a56b55dcf5.json",
       "result_md": "docs/strategies/095734a56b55dcf5.md",
-      "generated_at": "2026-12-30T03:58:32+00:00"
+      "generated_at": "2026-12-30T03:58:32+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c89b981149f808b9",
@@ -3851,7 +4134,8 @@
       "walk_forward_oos_trades": 254,
       "result_json": "data/backtest/c89b981149f808b9.json",
       "result_md": "docs/strategies/c89b981149f808b9.md",
-      "generated_at": "2026-12-30T04:03:16+00:00"
+      "generated_at": "2026-12-30T04:03:16+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "9b3a1574f91f43b8",
@@ -3906,7 +4190,8 @@
       "walk_forward_oos_trades": 176,
       "result_json": "data/backtest/9b3a1574f91f43b8.json",
       "result_md": "docs/strategies/9b3a1574f91f43b8.md",
-      "generated_at": "2026-12-30T04:02:34+00:00"
+      "generated_at": "2026-12-30T04:02:34+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "5ee894fef00f3bb8",
@@ -3957,7 +4242,8 @@
       "walk_forward_oos_trades": 121,
       "result_json": "data/backtest/5ee894fef00f3bb8.json",
       "result_md": "docs/strategies/5ee894fef00f3bb8.md",
-      "generated_at": "2026-12-30T03:59:58+00:00"
+      "generated_at": "2026-12-30T03:59:58+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "318537e983c70a24",
@@ -4015,7 +4301,8 @@
       "walk_forward_oos_trades": 3,
       "result_json": "data/backtest/318537e983c70a24.json",
       "result_md": "docs/strategies/318537e983c70a24.md",
-      "generated_at": "2026-12-30T03:59:35+00:00"
+      "generated_at": "2026-12-30T03:59:35+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "67fe9990807db390",
@@ -4072,7 +4359,8 @@
       "walk_forward_oos_trades": 139,
       "result_json": "data/backtest/67fe9990807db390.json",
       "result_md": "docs/strategies/67fe9990807db390.md",
-      "generated_at": "2026-12-30T04:01:18+00:00"
+      "generated_at": "2026-12-30T04:01:18+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "c00eaa4cf140ac2b",
@@ -4127,7 +4415,8 @@
       "walk_forward_oos_trades": 101,
       "result_json": "data/backtest/c00eaa4cf140ac2b.json",
       "result_md": "docs/strategies/c00eaa4cf140ac2b.md",
-      "generated_at": "2026-12-30T04:03:06+00:00"
+      "generated_at": "2026-12-30T04:12:51+00:00",
+      "rerun_reason": "5m QQQ off-grid 18:00Z early-close bars removed (2025-11-28, 2025-12-24; owner decision rerun 2026-12-30)"
     },
     {
       "claim_id": "ac6a588f1f217c38",
@@ -4183,7 +4472,8 @@
       "walk_forward_oos_trades": 149,
       "result_json": "data/backtest/ac6a588f1f217c38.json",
       "result_md": "docs/strategies/ac6a588f1f217c38.md",
-      "generated_at": "2026-12-30T04:03:01+00:00"
+      "generated_at": "2026-12-30T04:03:01+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "f96f6f1403e3a74a",
@@ -4234,58 +4524,8 @@
       "walk_forward_oos_trades": 122,
       "result_json": "data/backtest/f96f6f1403e3a74a.json",
       "result_md": "docs/strategies/f96f6f1403e3a74a.md",
-      "generated_at": "2026-12-30T04:03:37+00:00"
-    },
-    {
-      "claim_id": "acac1e17008be39c",
-      "channel": "Algomatic Trading Database",
-      "asset": "ES",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 686,
-      "signals_rejected": 196,
-      "trades": 488,
-      "win_rate": 0.2581967213114754,
-      "profit_factor": 0.47118199465246174,
-      "total_return": -0.7217191303755472,
-      "max_drawdown": 0.7217191303755471,
-      "random_control_percentile": 0.025,
-      "in_sample_return": -0.5770967350438152,
-      "out_of_sample_return": -0.34197512130041263,
-      "status": "done",
-      "interpretation": "literal",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": 488,
-      "low_cost_profit_factor": 0.5425530331616284,
-      "low_cost_total_return": -0.6366345504597146,
-      "low_cost_max_drawdown": 0.6371490202514131,
-      "low_cost_random_control_percentile": 0.025,
-      "low_cost_in_sample_return": -0.5133055967192042,
-      "low_cost_out_of_sample_return": -0.25340121626456447,
-      "defaults": {},
-      "blocker": null,
-      "needed_data": null,
-      "title": "Strategy #4: A Mean-Reversion Strategy Using Linear Regression",
-      "spec_path": "specs/acac1e17008be39c.yaml",
-      "venue": "yahoo",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "ready",
-      "wins": 126,
-      "expectancy_R": -0.47125701875173065,
-      "avg_hold_bars": 1.2438524590163935,
-      "exposure": 0.04470796199454961,
-      "benchmark_return": 3.536237824647216,
-      "benchmark_max_drawdown": 0.7306318626119845,
-      "random_control_runs": 200,
-      "random_control_total_return_median": -0.4848220618027428,
-      "walk_forward_is_trades": 264,
-      "walk_forward_oos_trades": 224,
-      "result_json": "data/backtest/acac1e17008be39c.json",
-      "result_md": "docs/strategies/acac1e17008be39c.md",
-      "generated_at": "2026-12-30T04:03:03+00:00"
+      "generated_at": "2026-12-30T04:03:37+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "609b561528766b13",
@@ -4341,7 +4581,8 @@
       "walk_forward_oos_trades": 3242,
       "result_json": "data/backtest/609b561528766b13.json",
       "result_md": "docs/strategies/609b561528766b13.md",
-      "generated_at": "2026-12-30T04:01:09+00:00"
+      "generated_at": "2026-12-30T04:01:09+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "934503589fb9492a",
@@ -4398,58 +4639,8 @@
       "walk_forward_oos_trades": 1287,
       "result_json": "data/backtest/934503589fb9492a.json",
       "result_md": "docs/strategies/934503589fb9492a.md",
-      "generated_at": "2026-12-30T04:02:28+00:00"
-    },
-    {
-      "claim_id": "36b0616e442cdbe1",
-      "channel": "投机实验室",
-      "asset": "QQQ",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 0,
-      "signals_rejected": 0,
-      "trades": 0,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": 0.0,
-      "max_drawdown": 0.0,
-      "random_control_percentile": null,
-      "in_sample_return": 0.0,
-      "out_of_sample_return": 0.0,
-      "status": "no_signal",
-      "interpretation": "literal",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": null,
-      "needed_data": null,
-      "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
-      "spec_path": "specs/36b0616e442cdbe1.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "short",
-      "blocked_reason": null,
-      "spec_status": "no_signal",
-      "wins": 0,
-      "expectancy_R": null,
-      "avg_hold_bars": null,
-      "exposure": 0.0,
-      "benchmark_return": 0.07568336318868751,
-      "benchmark_max_drawdown": 0.19698212193029624,
-      "random_control_runs": 200,
-      "random_control_total_return_median": null,
-      "walk_forward_is_trades": 0,
-      "walk_forward_oos_trades": 0,
-      "result_json": "data/backtest/36b0616e442cdbe1.json",
-      "result_md": "docs/strategies/36b0616e442cdbe1.md",
-      "generated_at": "2026-12-29T06:23:48+00:00"
+      "generated_at": "2026-12-30T04:02:28+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "458bc40e7e2b9c42",
@@ -4500,113 +4691,8 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/458bc40e7e2b9c42.json",
       "result_md": "docs/strategies/458bc40e7e2b9c42.md",
-      "generated_at": "2026-12-29T08:37:50+00:00"
-    },
-    {
-      "claim_id": "a705487a122f33fb",
-      "channel": "投机实验室",
-      "asset": "QQQ",
-      "timeframe": "1d",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 1,
-      "signals_rejected": 1,
-      "trades": 0,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": 0.0,
-      "max_drawdown": 0.0,
-      "random_control_percentile": null,
-      "in_sample_return": 0.0,
-      "out_of_sample_return": 0.0,
-      "status": "no_signal",
-      "interpretation": "literal",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": null,
-      "needed_data": null,
-      "title": "西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！",
-      "spec_path": "specs/a705487a122f33fb.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "both",
-      "blocked_reason": null,
-      "spec_status": "no_signal",
-      "wins": 0,
-      "expectancy_R": null,
-      "avg_hold_bars": null,
-      "exposure": 0.0,
-      "benchmark_return": 0.07568336318868751,
-      "benchmark_max_drawdown": 0.19698212193029624,
-      "random_control_runs": 200,
-      "random_control_total_return_median": null,
-      "walk_forward_is_trades": 0,
-      "walk_forward_oos_trades": 0,
-      "result_json": "data/backtest/a705487a122f33fb.json",
-      "result_md": "docs/strategies/a705487a122f33fb.md",
-      "generated_at": "2026-12-29T06:23:52+00:00"
-    },
-    {
-      "claim_id": "b7a254a0e673c208",
-      "channel": "The Algorithmic Advantage",
-      "asset": "SPY",
-      "timeframe": "5m",
-      "rule_source": "mixed",
-      "direction_source": "quoted",
-      "signal_count": 0,
-      "signals_rejected": 0,
-      "trades": 0,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": 0.0,
-      "max_drawdown": 0.0,
-      "random_control_percentile": null,
-      "in_sample_return": 0.0,
-      "out_of_sample_return": 0.0,
-      "status": "no_signal",
-      "interpretation": "default",
-      "cost_bps_side": 5.0,
-      "low_cost_bps_side": 2.0,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {
-        "low_lookback": 5,
-        "exit_time_et": "13:00",
-        "default_stop": "signal_bar_extreme"
-      },
-      "blocker": null,
-      "needed_data": null,
-      "title": "045 - Rob Hanna - Trading the VIX in a Diversified Portfolio",
-      "spec_path": "specs/b7a254a0e673c208.yaml",
-      "venue": "nasdaq_intraday",
-      "side": "long",
-      "blocked_reason": null,
-      "spec_status": "no_signal",
-      "wins": 0,
-      "expectancy_R": null,
-      "avg_hold_bars": null,
-      "exposure": 0.0,
-      "benchmark_return": -0.042440995822971006,
-      "benchmark_max_drawdown": 0.11893191820051763,
-      "random_control_runs": 200,
-      "random_control_total_return_median": null,
-      "walk_forward_is_trades": 0,
-      "walk_forward_oos_trades": 0,
-      "result_json": "data/backtest/b7a254a0e673c208.json",
-      "result_md": "docs/strategies/b7a254a0e673c208.md",
-      "generated_at": "2026-12-29T17:10:41+00:00"
+      "generated_at": "2026-12-29T08:37:50+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "ce4a8e2b24fb74be",
@@ -4657,7 +4743,8 @@
       "walk_forward_oos_trades": 0,
       "result_json": "data/backtest/ce4a8e2b24fb74be.json",
       "result_md": "docs/strategies/ce4a8e2b24fb74be.md",
-      "generated_at": "2026-12-29T08:37:52+00:00"
+      "generated_at": "2026-12-29T08:37:52+00:00",
+      "rerun_reason": null
     },
     {
       "claim_id": "0665fe0baeeda459",
