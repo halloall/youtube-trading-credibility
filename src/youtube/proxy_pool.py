@@ -36,6 +36,7 @@ import shutil
 import ssl
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -47,6 +48,9 @@ from typing import Any, Callable
 from .constants import (
     PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
     PROXY_AUDIO_MAX_AGE_SECONDS,
+    PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+    PROXY_AUDIO_TEST_VIDEO_ID,
+    PROXY_AUDIO_TEST_WORKERS,
     PROXY_BENCH_SECONDS,
     PROXY_DROP_CONSECUTIVE_FAILURES,
     PROXY_DURATION_MARGIN_RATIO,
@@ -64,6 +68,7 @@ from .constants import (
     PROXY_PROBE_VIDEO_ID,
     PROXY_PROBE_WORKERS,
     PROXY_SOURCES,
+    PROXY_SOURCE_LICENSES,
     PROXY_USER_AGENT,
     PROXY_YTDLP_TIMEOUT_SECONDS,
     YOUTUBE_WATCH_URL,
@@ -74,8 +79,10 @@ Logger = Callable[[str], None]
 
 POOL_SCHEMA = (
     "Free proxy pool: health per proxy (last_ok, last_checked, last_download, last_failed, "
-    "successes, downloads, failures, consecutive_failures, source). At most 200 entries; "
-    "refresh at least every 4 hours."
+    "successes, downloads, failures, consecutive_failures, source, audio_ok, audio_checked, "
+    "audio_test_seconds, audio_test_bytes, audio_error). At most 200 entries; refresh at "
+    "least every 4 hours. With verify_audio the saved pool keeps only proxies that "
+    "delivered a real yt-dlp audio file."
 )
 
 
@@ -123,10 +130,16 @@ def _normalize_entry(raw: dict | None) -> dict:
         "failures": failures,
         "consecutive_failures": int(consecutive or 0),
     }
-    for key in ("last_download", "last_failed", "source", "last_error"):
+    for key in ("last_download", "last_failed", "source", "last_error", "audio_checked", "audio_error"):
         value = data.get(key)
         if value:
             entry[key] = value
+    if data.get("audio_ok") is not None:
+        entry["audio_ok"] = bool(data.get("audio_ok"))
+    if data.get("audio_test_seconds") is not None:
+        entry["audio_test_seconds"] = data.get("audio_test_seconds")
+    if data.get("audio_test_bytes") is not None:
+        entry["audio_test_bytes"] = int(data.get("audio_test_bytes") or 0)
     return entry
 
 
@@ -155,6 +168,10 @@ def load_pool(data_dir: str | Path) -> dict:
     pool["updated_at"] = raw.get("updated_at")
     if isinstance(raw.get("last_refresh"), dict):
         pool["last_refresh"] = raw["last_refresh"]
+    if raw.get("audio_verified"):
+        pool["audio_verified"] = True
+        if raw.get("audio_verified_at"):
+            pool["audio_verified_at"] = raw["audio_verified_at"]
     return pool
 
 
@@ -425,17 +442,24 @@ def probe_proxies(
 
 
 def _candidates_for_source(listed: list[str], scheme: str, *, seen: set[str], probe_limit: int) -> list[str]:
+    limit = max(0, int(probe_limit))
+    if limit <= 0:
+        return []
     candidates: list[str] = []
+    picked: set[str] = set()
     for raw in listed or []:
         item = str(raw).strip()
         if not item:
             continue
         if "://" not in item:
             item = f"{scheme}://{item}"
-        if item in seen or item in candidates:
+        if item in seen or item in picked:
             continue
+        picked.add(item)
         candidates.append(item)
-    return candidates[: max(0, int(probe_limit))]
+        if len(candidates) >= limit:
+            break
+    return candidates
 
 
 def refresh_pool(
@@ -452,12 +476,20 @@ def refresh_pool(
     now: Callable[[], datetime] | datetime | None = None,
     log: Logger | None = None,
     recheck_existing: bool = True,
+    verify_audio: bool = False,
+    audio_test_fn: Callable[[str, str], dict] | None = None,
+    audio_test_workers: int = PROXY_AUDIO_TEST_WORKERS,
+    audio_test_timeout: float = PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+    audio_video_id: str = PROXY_AUDIO_TEST_VIDEO_ID,
 ) -> dict:
     """Probe the hourly-tested source lists, update health records and save the pool.
 
     Only the first ``probe_limit`` entries of each source are probed (the lists are
     sorted fastest first).  Existing pool entries not in the lists are re-checked too
-    so dead ones can be dropped on the schedule.  Returns refresh statistics.
+    so dead ones can be dropped on the schedule.  With ``verify_audio`` every
+    watch-alive proxy gets one real yt-dlp audio try; the result is stored per proxy
+    in ``last_refresh.audio_results`` and only audio-delivering proxies stay in the
+    saved pool.  Returns refresh statistics.
     """
     logger = log or (lambda msg: None)
     moment = _utc(now() if callable(now) else now)
@@ -471,6 +503,7 @@ def refresh_pool(
     worked = 0
     seen: set[str] = set()
     by_source: dict[str, dict] = {}
+    audio_targets: list[tuple[str, str]] = []
 
     def apply_result(proxy: str, ok: bool, source: str, *, count_source: bool = True) -> None:
         nonlocal tested, worked
@@ -493,7 +526,11 @@ def refresh_pool(
         entries[proxy] = entry
 
     for name, url, scheme in chosen_sources:
-        stats = {"tested": 0, "worked": 0}
+        stats: dict = {"tested": 0, "worked": 0}
+        if verify_audio:
+            stats["audio_capable"] = 0
+        if name in PROXY_SOURCE_LICENSES:
+            stats["license"] = PROXY_SOURCE_LICENSES[name]
         by_source[name] = stats
         try:
             listed = fetcher(url)
@@ -523,6 +560,8 @@ def refresh_pool(
         for proxy in candidates:
             apply_result(proxy, proxy in working_set, name)
         stats["worked"] = len(working)
+        if verify_audio:
+            audio_targets.extend((proxy, name) for proxy in candidates if proxy in working_set)
         logger(f"[proxy] {name}: {len(working)} of {len(candidates)} proxies reached YouTube")
 
     recheck_names: list[str] = []
@@ -530,6 +569,8 @@ def refresh_pool(
         recheck_names = [proxy for proxy in entries if proxy not in seen][: max(0, int(max_entries))]
     if recheck_names:
         stats = {"tested": len(recheck_names), "worked": 0, "recheck": True}
+        if verify_audio:
+            stats["audio_capable"] = 0
         by_source["pool-recheck"] = stats
         tested += len(recheck_names)
         working = probe_proxies(
@@ -543,6 +584,81 @@ def refresh_pool(
         for proxy in recheck_names:
             apply_result(proxy, proxy in working_set, "", count_source=True)
         stats["worked"] = len(working)
+        if verify_audio:
+            audio_targets.extend((proxy, "pool-recheck") for proxy in recheck_names if proxy in working_set)
+
+    audio_results: dict[str, dict] = {}
+    dropped_not_audio = 0
+    if verify_audio:
+        test_fn = audio_test_fn or (
+            lambda proxy, vid: test_proxy_audio(proxy, vid, timeout=audio_test_timeout)
+        )
+
+        def _safe_audio(item: tuple[str, str]) -> tuple[str, str, dict]:
+            proxy, source = item
+            try:
+                value = test_fn(proxy, audio_video_id)
+            except Exception as exc:  # noqa: BLE001 - one broken proxy must not stop the run
+                value = {"ok": False, "error": str(exc)[:200]}
+            if not isinstance(value, dict):
+                value = {"ok": bool(value)}
+            ok = bool(value.get("ok"))
+            result: dict = {"ok": ok}
+            if value.get("seconds") is not None:
+                result["seconds"] = value["seconds"]
+            if value.get("bytes") is not None:
+                result["bytes"] = int(value["bytes"] or 0)
+            if not ok:
+                result["error"] = str(value.get("error") or "audio test failed")[:200]
+            return proxy, source, result
+
+        if audio_targets:
+            workers = max(1, int(audio_test_workers))
+            with ThreadPoolExecutor(max_workers=min(workers, len(audio_targets))) as apool:
+                tested_rows = list(apool.map(_safe_audio, audio_targets))
+            logger(
+                f"[proxy] audio test: one yt-dlp audio try for {len(audio_targets)} "
+                f"watch-alive proxies ({audio_video_id}, {audio_test_timeout:.0f}s, {workers} workers)"
+            )
+        else:
+            tested_rows = []
+        for proxy, source, result in tested_rows:
+            audio_results[proxy] = result
+            ok = bool(result.get("ok"))
+            if source in by_source:
+                by_source[source]["audio_capable"] = int(by_source[source].get("audio_capable") or 0) + (1 if ok else 0)
+            entry = _normalize_entry(entries.get(proxy))
+            entry["audio_checked"] = stamp
+            entry["audio_ok"] = ok
+            if result.get("seconds") is not None:
+                entry["audio_test_seconds"] = result["seconds"]
+            if result.get("bytes") is not None:
+                entry["audio_test_bytes"] = int(result["bytes"] or 0)
+            if ok:
+                entry.pop("audio_error", None)
+                entry.pop("last_failed", None)
+                entry["last_ok"] = stamp
+                entry["last_download"] = stamp
+                entry["downloads"] = int(entry.get("downloads") or 0) + 1
+                entry["successes"] = int(entry.get("successes") or 0) + 1
+                entry["consecutive_failures"] = 0
+            else:
+                error = str(result.get("error") or "audio test failed")[:200]
+                entry["audio_error"] = error
+                entry["last_error"] = f"audio test: {error}"[:200]
+                entry["failures"] = int(entry.get("failures") or 0) + 1
+            entries[proxy] = entry
+        audio_ok_proxies = {proxy for proxy, result in audio_results.items() if result.get("ok")}
+        before = len(entries)
+        entries = {proxy: entry for proxy, entry in entries.items() if proxy in audio_ok_proxies}
+        pool["proxies"] = entries
+        pool["audio_verified"] = True
+        pool["audio_verified_at"] = stamp
+        dropped_not_audio = before - len(entries)
+        logger(
+            f"[proxy] audio test: {sum(1 for r in audio_results.values() if r.get('ok'))} "
+            f"of {len(audio_results)} watch-alive proxies delivered audio; pool keeps audio-capable only"
+        )
 
     pool, pruned = prune_pool(pool, moment, max_entries=max_entries)
     usable = usable_proxies(pool, moment, limit=max_entries)
@@ -558,12 +674,24 @@ def refresh_pool(
         "max_entries": int(max_entries),
         "probe_limit": int(probe_limit),
     }
+    if verify_audio:
+        stats_out["verify_audio"] = True
+        stats_out["audio_video_id"] = audio_video_id
+        stats_out["audio_tested"] = len(audio_results)
+        stats_out["audio_capable"] = sum(1 for result in audio_results.values() if result.get("ok"))
+        stats_out["audio_results"] = audio_results
+        stats_out["dropped_not_audio"] = dropped_not_audio
     pool["last_refresh"] = stats_out
     save_pool(data_dir, pool, now=moment, max_entries=max_entries)
     logger(
         f"[proxy] pool refreshed: tested {tested}, worked {worked}, usable {len(usable)}, "
         f"kept {len(pool['proxies'])}/{max_entries} (dropped dead {pruned['dead']}, "
         f"over cap {pruned['over_cap']})"
+        + (
+            f"; audio tested {stats_out['audio_tested']}, audio capable {stats_out['audio_capable']}"
+            if verify_audio
+            else ""
+        )
     )
     return stats_out
 
@@ -639,6 +767,46 @@ def verify_audio_file(
             if abs(float(actual) - float(expected_duration)) > margin:
                 return False, f"duration mismatch ({actual:.0f}s vs catalog {float(expected_duration):.0f}s)"
     return True, "ok"
+
+
+def test_proxy_audio(
+    proxy: str,
+    video_id: str = PROXY_AUDIO_TEST_VIDEO_ID,
+    *,
+    timeout: float = PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+    command: list[str] | None = None,
+) -> dict:
+    """One real yt-dlp audio download try through ``proxy``; returns the per-proxy result."""
+    started = time.monotonic()
+    workdir = tempfile.mkdtemp(prefix="yt-audio-test-")
+    try:
+        path = _run_ytdlp_proxy(proxy, video_id, workdir, command=command, timeout=timeout)
+        ok, reason = verify_audio_file(path)
+        size = Path(path).stat().st_size if Path(path).is_file() else 0
+        result: dict[str, Any] = {
+            "ok": bool(ok),
+            "seconds": round(time.monotonic() - started, 2),
+            "bytes": int(size),
+        }
+        if not ok:
+            result["error"] = reason[:200]
+        return result
+    except ProxyPoolError as exc:
+        return {
+            "ok": False,
+            "seconds": round(time.monotonic() - started, 2),
+            "bytes": 0,
+            "error": exc.message[:200],
+        }
+    except Exception as exc:  # noqa: BLE001 - a broken proxy must never crash the run
+        return {
+            "ok": False,
+            "seconds": round(time.monotonic() - started, 2),
+            "bytes": 0,
+            "error": str(exc)[:200],
+        }
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
 
 
 def _ytdlp_command() -> list[str]:
@@ -730,6 +898,11 @@ class ProxyPool:
         attempt_fn: Callable[[str, str, Path], Path] | None = None,
         duration_probe: Callable[[str | Path], float | None] | None = None,
         attempts_per_proxy: int = PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
+        verify_audio: bool = False,
+        audio_test_fn: Callable[[str, str], dict] | None = None,
+        audio_test_workers: int = PROXY_AUDIO_TEST_WORKERS,
+        audio_test_timeout: float = PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+        audio_video_id: str = PROXY_AUDIO_TEST_VIDEO_ID,
         now: Callable[[], datetime] | None = None,
         log: Logger | None = None,
     ):
@@ -757,6 +930,11 @@ class ProxyPool:
         self.duration_probe = duration_probe
         # Initial attempt + one retry per proxy before it is benched.
         self.attempts_per_proxy = max(1, int(attempts_per_proxy))
+        self.verify_audio = bool(verify_audio)
+        self.audio_test_fn = audio_test_fn
+        self.audio_test_workers = max(1, int(audio_test_workers))
+        self.audio_test_timeout = float(audio_test_timeout)
+        self.audio_video_id = audio_video_id
         self.now = now or utcnow
         self.log: Logger = log or (lambda msg: None)
         self.tried = 0
@@ -789,12 +967,15 @@ class ProxyPool:
         entries = self._pool.setdefault("proxies", {})
         entry = _normalize_entry(entries.get(proxy))
         entry["last_ok"] = stamp
+        entry["audio_ok"] = True
+        entry["audio_checked"] = stamp
         if download:
             entry["last_download"] = stamp
             entry["downloads"] = int(entry.get("downloads") or 0) + 1
         entry["successes"] = int(entry.get("successes") or 0) + 1
         entry["consecutive_failures"] = 0
         entry.pop("last_error", None)
+        entry.pop("audio_error", None)
         entries[proxy] = entry
         save_pool(self.data_dir, self._pool, now=self._moment(), max_entries=self.max_entries)
 
@@ -829,6 +1010,11 @@ class ProxyPool:
             probe_fn=self.probe_fn,
             now=self.now,
             log=self.log,
+            verify_audio=self.verify_audio,
+            audio_test_fn=self.audio_test_fn,
+            audio_test_workers=self.audio_test_workers,
+            audio_test_timeout=self.audio_test_timeout,
+            audio_video_id=self.audio_video_id,
         )
         self.last_refresh = stats
         self._pool = load_pool(self.data_dir)

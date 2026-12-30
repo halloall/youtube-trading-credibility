@@ -505,6 +505,7 @@ from .proxy_pool import (  # noqa: E402,F401
     PROXY_MIN_AUDIO_BYTES,
     PROXY_PROBE_WORKERS,
     PROXY_SOURCES,
+    PROXY_SOURCE_LICENSES,
     ProxyPool,
     ProxyPoolError,
     fetch_proxy_list,

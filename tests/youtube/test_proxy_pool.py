@@ -320,3 +320,82 @@ def test_parse_proxy_list_accepts_plain_and_scheme_lines():
         "http://5.6.7.8:3128",
         "socks5://9.9.9.9:1080",
     ]
+
+
+def test_refresh_verify_audio_keeps_only_audio_capable_and_records_results(tmp_path):
+    lists = {
+        "https://a/http.txt": ["http://p1:1", "http://p2:2"],
+        "https://b/http.txt": ["http://p3:3"],
+    }
+    results = {
+        "http://p1:1": {"ok": True, "seconds": 4.2, "bytes": 548362},
+        "http://p2:2": {"ok": False, "seconds": 60.0, "error": "timed out"},
+        "http://p3:3": {"ok": True, "seconds": 9.9, "bytes": 548362},
+    }
+    stats = refresh_pool(
+        tmp_path,
+        max_entries=200,
+        probe_limit=10,
+        sources=(("a-http", "https://a/http.txt", "http"), ("b-http", "https://b/http.txt", "http")),
+        list_fetcher=lambda url: lists[url],
+        probe_fn=lambda proxy, vid: True,
+        audio_test_fn=lambda proxy, vid: results[proxy],
+        verify_audio=True,
+        now=lambda: NOW,
+    )
+    assert stats["worked"] == 3
+    assert stats["verify_audio"] is True
+    assert stats["audio_tested"] == 3
+    assert stats["audio_capable"] == 2
+    assert stats["by_source"]["a-http"]["audio_capable"] == 1
+    assert stats["by_source"]["b-http"]["audio_capable"] == 1
+    assert stats["audio_results"]["http://p2:2"]["ok"] is False
+    assert "timed out" in stats["audio_results"]["http://p2:2"]["error"]
+    pool = load_pool(tmp_path)
+    assert pool["audio_verified"] is True
+    assert set(pool["proxies"]) == {"http://p1:1", "http://p3:3"}
+    entry = pool["proxies"]["http://p1:1"]
+    assert entry["audio_ok"] is True
+    assert entry["audio_checked"] == STAMP
+    assert entry["audio_test_bytes"] == 548362
+    assert entry["last_download"] == STAMP
+    assert entry["downloads"] == 1
+    assert sorted(usable_proxies(pool, NOW)) == ["http://p1:1", "http://p3:3"]
+
+
+def test_proxy_audio_records_success_and_failure(monkeypatch, tmp_path):
+    import youtube.proxy_pool as pool_mod
+
+    def fake_run(proxy, video_id, workdir, *, command=None, timeout=60.0):
+        if proxy == "http://bad:1":
+            raise pool_mod.ProxyPoolError("failed", "boom")
+        return make_audio(Path(workdir) / f"{video_id}.m4a")
+
+    monkeypatch.setattr(pool_mod, "_run_ytdlp_proxy", fake_run)
+    good = pool_mod.test_proxy_audio("http://good:1", "vid123", timeout=5)
+    assert good["ok"] is True and good["bytes"] > 100 * 1024
+    bad = pool_mod.test_proxy_audio("http://bad:1", "vid123", timeout=5)
+    assert bad["ok"] is False and "boom" in bad["error"]
+
+
+def test_pool_refresh_with_verify_audio_calls_audio_test(tmp_path):
+    seen: dict[str, str] = {}
+
+    def audio_fn(proxy, vid):
+        seen[proxy] = vid
+        return {"ok": proxy == "http://good:1", "seconds": 1.0, "bytes": 200000}
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        sources=(("s-http", "https://s/http.txt", "http"),),
+        list_fetcher=lambda url: ["http://good:1", "http://bad:2"],
+        probe_fn=lambda proxy, vid: True,
+        verify_audio=True,
+        audio_test_fn=audio_fn,
+        now=lambda: NOW,
+    )
+    assert pool_obj.candidates("vid") == ["http://good:1"]
+    assert set(seen) == {"http://good:1", "http://bad:2"}
+    assert all(vid for vid in seen.values())

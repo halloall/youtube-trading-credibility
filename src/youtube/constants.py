@@ -152,16 +152,28 @@ WEBDL_USAGE_FILENAME = "webdl_usage.json"
 
 # Free HTTP proxy pool for yt-dlp audio downloads (no key, no cost).
 # Only use free proxies for public video fetches; never for logins, keys or payments.
-# Sources in probe order: hourly-tested monosans http first, then the two new sources
-# that measured best in the 2026-12-30 watch-page probe (ALIILAPRO HTTP 1.8% alive,
-# roosterkid HTTPS 2.0% alive; ALIILAPRO also yielded the audio-capable proxies),
-# then monosans socks5, proxifly and raw proxyscrape last.
+# Sources in probe order: hourly-tested monosans http first, then the two sources that
+# measured best in the 2026-12-30 watch-page probe (ALIILAPRO HTTP, roosterkid HTTPS),
+# then the 2026-12-30 wide round of GitHub lists that auto-test their own proxies
+# (Vann-Dev checked against YouTube, iplocate, ProxyHatCom, mzyui working subset,
+# didsoft, elliottophellia, maximilianfeix, ErcinDedeoglu), then monosans socks5,
+# proxifly and raw proxyscrape last.
 # A source list is already sorted fastest first, so only the first N entries from each
 # source are probed (N = --proxy-pool-size, default 120).
 PROXY_SOURCES = (
     ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
     ("aliilapro-http", "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt", "http"),
     ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt", "http"),
+    ("vann-youtube-http", "https://raw.githubusercontent.com/Vann-Dev/proxy-list/main/proxies/http-tested/youtube.txt", "http"),
+    ("vann-youtube-https", "https://raw.githubusercontent.com/Vann-Dev/proxy-list/main/proxies/https-tested/youtube.txt", "http"),
+    ("thespeedx-http", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt", "http"),
+    ("iplocate-http", "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt", "http"),
+    ("proxyhat-http", "https://raw.githubusercontent.com/ProxyHatCom/free-proxy-list/main/proxies/http.txt", "http"),
+    ("mzyui-working-http", "https://raw.githubusercontent.com/mzyui/proxy-list/main/working/http.txt", "http"),
+    ("didsoft-http", "https://raw.githubusercontent.com/didsoft-ltd/free-proxy-list/main/proxies/free-proxy-list.txt", "http"),
+    ("elliottophellia-http", "https://raw.githubusercontent.com/elliottophellia/proxylist/master/results/http/global/http_checked.txt", "http"),
+    ("maxfeix-http", "https://raw.githubusercontent.com/maximilianfeix/free-proxy-list/main/http.txt", "http"),
+    ("ercin-http", "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/http.txt", "http"),
     ("monosans-socks5", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt", "socks5"),
     ("proxifly-http", "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt", "http"),
     (
@@ -171,6 +183,25 @@ PROXY_SOURCES = (
         "http",
     ),
 )
+# Licence note for every source list (shown in the pool file by_source entries and docs).
+PROXY_SOURCE_LICENSES = {
+    "monosans-http": "MIT (monosans/proxy-list)",
+    "aliilapro-http": "MIT (ALIILAPRO/Proxy)",
+    "roosterkid-https": "No licence file (roosterkid/openproxylist; public list, link only)",
+    "vann-youtube-http": "No licence file (Vann-Dev/proxy-list; public list, link only)",
+    "vann-youtube-https": "No licence file (Vann-Dev/proxy-list; public list, link only)",
+    "thespeedx-http": "No licence file (TheSpeedX/PROXY-List; public list, link only)",
+    "iplocate-http": "MIT (iplocate/free-proxy-list)",
+    "proxyhat-http": "MIT (ProxyHatCom/free-proxy-list)",
+    "mzyui-working-http": "MIT (mzyui/proxy-list)",
+    "didsoft-http": "CC-BY-4.0 (didsoft-ltd/free-proxy-list; attribution in docs)",
+    "elliottophellia-http": "WTFPL (elliottophellia/proxylist)",
+    "maxfeix-http": "MIT (maximilianfeix/free-proxy-list)",
+    "ercin-http": "MIT (ErcinDedeoglu/proxies)",
+    "monosans-socks5": "MIT (monosans/proxy-list)",
+    "proxifly-http": "GPL-3.0 (proxifly/free-proxy-list)",
+    "proxyscrape-http": "ProxyScrape free API (ProxyScrape/free-proxy-list repo MIT)",
+}
 PROXY_LIST_URL = PROXY_SOURCES[-1][1]
 PROXY_POOL_FILENAME = "proxy_pool.json"
 PROXY_PROBE_URL = "https://www.youtube.com/watch?v={video_id}"
@@ -199,6 +230,11 @@ PROXY_BENCH_SECONDS = 3600.0
 PROXY_USER_AGENT = "youtube-credibility-bot/1.0 (+https://github.com/halloall/youtube-trading-credibility)"
 # Public video used for the watch-page probe.
 PROXY_PROBE_VIDEO_ID = "946sFU0XHCc"
+# Audio-capability test: one real yt-dlp audio try per watch-alive proxy on a short
+# public test video (34 s, ~548 KB m4a in the 2026-12-30 measured download).
+PROXY_AUDIO_TEST_VIDEO_ID = "4a_80du_GCg"
+PROXY_AUDIO_TEST_TIMEOUT_SECONDS = 90.0
+PROXY_AUDIO_TEST_WORKERS = 8
 
 # Free captions-through-proxy route: youtube-transcript-api (pinned 1.2.6) through
 # free HTTP proxies.  Separate from the yt-dlp proxy pool above.

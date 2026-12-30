@@ -2026,7 +2026,7 @@ def _setup_proxy_pool(
     if int(max_tries) <= 0 or int(pool_size) <= 0:
         info["disabled_reason"] = "--proxy-max-tries or --proxy-pool-size is 0 (proxy pool is off)"
         return None, info
-    pool = ProxyPool(data_dir, max_tries=max_tries, pool_size=pool_size, log=log)
+    pool = ProxyPool(data_dir, max_tries=max_tries, pool_size=pool_size, log=log, verify_audio=True)
     info["enabled"] = True
     return pool, info
 

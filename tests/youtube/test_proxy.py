@@ -76,14 +76,26 @@ def test_parse_proxy_list_bare_lines_use_source_scheme():
 def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
     from youtube.webdl import PROXY_SOURCES
 
-    assert [name for name, _url, _scheme in PROXY_SOURCES] == [
-        "monosans-http",
-        "aliilapro-http",
-        "roosterkid-https",
-        "monosans-socks5",
-        "proxifly-http",
-        "proxyscrape-http",
-    ]
+    names = [name for name, _url, _scheme in PROXY_SOURCES]
+    assert names[:3] == ["monosans-http", "aliilapro-http", "roosterkid-https"]
+    assert names[-3:] == ["monosans-socks5", "proxifly-http", "proxyscrape-http"]
+    for new_source in (
+        "vann-youtube-http",
+        "vann-youtube-https",
+        "thespeedx-http",
+        "iplocate-http",
+        "proxyhat-http",
+        "mzyui-working-http",
+        "didsoft-http",
+        "elliottophellia-http",
+        "maxfeix-http",
+        "ercin-http",
+    ):
+        assert new_source in names
+    from youtube.webdl import PROXY_SOURCE_LICENSES
+
+    assert set(names) <= set(PROXY_SOURCE_LICENSES)
+    assert all(PROXY_SOURCE_LICENSES[name] for name in names)
     assert "ALIILAPRO/Proxy" in PROXY_SOURCES[1][1]
     assert "roosterkid/openproxylist" in PROXY_SOURCES[2][1]
     lists = {source[1]: [f"10.0.{i}.{j}:8080" for j in range(1, 6)] for i, source in enumerate(PROXY_SOURCES)}
