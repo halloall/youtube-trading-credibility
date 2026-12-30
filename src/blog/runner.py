@@ -194,7 +194,7 @@ def _row(
         "url": url,
         "source_type": source.type,
         "source_url": source.base_url,
-        "language": channel.lang or None,
+        "language": source.language or channel.lang or None,
         "match": source.match,
         "fetched_at": fetched_at,
         "char_count": len(text),

@@ -56,6 +56,17 @@ def test_extract_brooks_article():
     assert art["char_count"] == len(art["text"])
 
 
+def test_extract_jdb_tofu_transcript():
+    art = extract_article(fixture("jdb_tofu_article.html"), "https://www.jdbinvesting.com/tofu/example-TOFU")
+    assert art["title"] == "测试视频文字稿"
+    assert art["published_at"] == "2026-11-02T22:45:27Z"
+    assert "第一段文字稿" in art["text"]
+    assert "第二段文字稿" in art["text"]
+    assert "不应该进入正文" not in art["text"]
+    assert "开通服务" not in art["text"]
+    assert art["char_count"] == len(art["text"])
+
+
 def test_extract_tradesmax_article():
     art = extract_article(fixture("tradesmax_article.html"), "https://www.tradesmax.com/x")
     assert "华尔街神秘资金" in art["title"]
@@ -288,6 +299,75 @@ def test_sources_yaml_is_valid():
             if src.fetchable:
                 assert src.free == "free" and src.type in {"rss", "sitemap", "html_index", "telegram"}
                 assert src.base_url
+
+
+def test_config_blog_sources_merges_round2_sources():
+    channels = load_extra_sources(load_sources("data/youtube/sources.yaml"))
+    by_name = {c.name: c for c in channels}
+    stac = by_name["Swing Trading and Coffee"].sources
+    assert any(s.type == "rss" and s.base_url == "https://swingtradingandcoffee.substack.com/feed" and s.fetchable for s in stac)
+    assert any(s.type == "sitemap" and s.base_url == "https://swingtradingandcoffee.com/sitemap.xml" and s.link_pattern == "/blog/[^/]+$" and s.fetchable for s in stac)
+    simple = by_name["Simple Swing Trading"].sources
+    assert any(s.type == "rss" and s.base_url == "https://simpleswingtrading.substack.com/feed" and s.fetchable for s in simple)
+    charts = by_name["罗尼的图表"].sources
+    assert any(s.type == "telegram" and s.base_url == "https://t.me/s/Ronnie_Moments" and s.fetchable for s in charts)
+    meitou = by_name["美投讲美股"].sources
+    assert any(s.type == "sitemap" and s.base_url == "https://www.jdbinvesting.com/sitemap.xml" and s.link_pattern == "/tofu/[^/]+$" and s.fetchable for s in meitou)
+    yitai = by_name["已泰"].sources
+    chartmini = [s for s in yitai if s.type == "sitemap" and s.base_url == "https://chartmini.com/sitemap.xml"]
+    assert chartmini and chartmini[0].fetchable and chartmini[0].link_pattern == "/blog/[^/]+$"
+    assert chartmini[0].language == "en"
+    new_sources = [s for name in ("Swing Trading and Coffee", "Simple Swing Trading", "罗尼的图表", "美投讲美股", "已泰") for s in by_name[name].sources if s.fetchable]
+    assert len(new_sources) == 6
+    assert all(s.free == "free" and s.match in {"same_content", "different_content"} for s in new_sources)
+
+
+def test_source_language_overrides_channel_lang_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: English Source Channel
+    channel_id: web-lang
+    slug: lang-test
+    lang: zh-Hant
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://example.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        language: en
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>English post</title><link>https://example.com/p/en</link><pubDate>Mon, 28 Dec 2026 10:16:22 GMT</pubDate></item>
+</channel></rss>"""
+    article_html = (
+        "<html><body><article><h1>English post</h1>"
+        "<p>This is a long enough English article body about trading rules and tests so the extractor stores it.</p>"
+        "</article></body></html>"
+    )
+    fake = FakeFetcher(
+        {
+            "https://example.com/feed": feed_xml,
+            "https://example.com/p/en": article_html,
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=5,
+        fetcher=fake,
+        now="2026-12-30T07:00:00Z",
+    )
+    assert summary["totals"]["stored"] == 1
+    items = load_all_items(data_dir)
+    assert items[0]["language"] == "en"
 
 
 def test_config_blog_sources_merges_new_sources():

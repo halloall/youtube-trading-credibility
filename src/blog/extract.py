@@ -152,6 +152,7 @@ def _score_container(el) -> float:
 def _main_container(tree):
     selectors = [
         '//*[@itemprop="articleBody"]',
+        '//*[contains(@class, "mt-rich-text-display-container")]',
         "//article",
         "//main",
         '//*[contains(concat(" ", normalize-space(@class), " "), " itemFullText ")]',
@@ -183,7 +184,14 @@ def _main_container(tree):
 def _blocks_to_text(container) -> str:
     blocks: list[str] = []
     seen: set[str] = set()
-    nodes = container.xpath(".//h2|.//h3|.//h4|.//p|.//li|.//blockquote")
+    # Slate rich-text editors (e.g. 美投 /tofu transcripts) store paragraphs as
+    # divs/h1s marked data-slate-node="element" with spans inside, not <p> tags.
+    slate_nodes = [
+        node
+        for node in container.xpath('.//*[@data-slate-node="element"]')
+        if not node.xpath('ancestor::*[@data-slate-node="element"]')
+    ]
+    nodes = slate_nodes or container.xpath(".//h2|.//h3|.//h4|.//p|.//li|.//blockquote")
     if not nodes:
         nodes = [container]
     for node in nodes:

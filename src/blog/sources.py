@@ -20,6 +20,7 @@ class BlogSource:
     fetchable: bool = False
     link_pattern: str | None = None
     note: str = ""
+    language: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -30,6 +31,7 @@ class BlogSource:
             "fetchable": self.fetchable,
             "link_pattern": self.link_pattern,
             "note": self.note,
+            "language": self.language or None,
         }
 
 
@@ -81,6 +83,7 @@ def load_sources(path: str | Path | None = None) -> list[BlogChannel]:
                     fetchable=bool(src.get("fetchable", False)),
                     link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
                     note=str(src.get("note") or "").strip(),
+                    language=str(src.get("language") or "").strip(),
                 )
             )
         slug = str(item.get("slug") or channel_id).strip()
@@ -138,6 +141,7 @@ def load_extra_sources(
                         fetchable=bool(src.get("fetchable", False)),
                         link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
                         note=str(src.get("note") or "").strip(),
+                        language=str(src.get("language") or "").strip(),
                     )
                 )
     if not extras:

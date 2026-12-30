@@ -15,11 +15,11 @@ survey:
   - name: XTrader猫姐美股
     channel_id: UCjuvy7VvUGPtTnbpfYY1QQ
     status: none
-    reason: "Paid club site (xtradermaojie.com), X login and Weibo; no free public written feed."
+    reason: "Official site xtradermaojie.com has only the paid club landing page (sitemap = 1 page; /blog and /feed 404); X/Weibo login only; laohu8 interview is a one-off third-party post."
   - name: ARK Invest
     channel_id: UCK-zlnUfoDHzUwXcbddtnkg
-    status: existing_feed
-    reason: "Sitewide RSS exists (https://ark-invest.com/feed) but article pages return HTTP 403 and the feed has only short teasers; not fetchable."
+    status: none
+    reason: "Sitewide RSS https://ark-invest.com/feed works but items have only short teasers (no full content); article pages, /articles/ and /sitemap.xml return HTTP 403; Big Ideas page 403."
   - name: Brooks Trading Course
     channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
     status: existing_feed
@@ -31,15 +31,15 @@ survey:
   - name: The Rumers
     channel_id: UCehQbRD_hqaurXYn0rFyNYA
     status: none
-    reason: "therumers.com and its subdomains return Cloudflare HTTP 403 to plain fetchers; X is login-only."
+    reason: "therumers.com is a LeadConnector email signup for the free weekly Gains Guide (sitemap empty, /feed 404); X login only; Substack guesses 404."
   - name: StockTalkwithJay美股
     channel_id: UCfAcqaaxkb6LJkeOcKlbSJQ
     status: none
-    reason: "X @stocktalkjay is login-only; no site, newsletter or Telegram found."
+    reason: "Channel about says only YouTube + WeChat member group + X; stocktalkjay.com DNS fails; t.me/s/stocktalkjay is a contact page; Substack 404; X login/robots."
   - name: 投机实验室 (Speculation Lab)
     channel_id: UCjQfmtuNPsHXVMhK74hFpog
     status: none
-    reason: "X is login-only and haowenji.com mirror returns 403; only one public Weibo article was found (no feed or index)."
+    reason: "X login; haowenji.com 403; t.me/SpeculationLab is a user account (not a channel); Threads/Bilibili/Weibo/Zhihu robots disallow; speculationlab.substack.com is an unrelated Italian author."
   - name: 美股投资网
     channel_id: UCWyPo32TSKPr8Py7gb7NhYw
     status: existing_html_index
@@ -47,23 +47,23 @@ survey:
   - name: The Inner Circle Trader
     channel_id: UCtjxa77NqamhVC8atV85Rog
     status: none
-    reason: "No official blog/newsletter; innercircletrader.net is a third-party guide and the free PDF is one-off."
+    reason: "Official channel link theinnercircletrader.com is one static home page with YouTube links (no feed/posts); innercircletrader.net is third-party (Ayub Rana); innercircletrader.substack.com links innercircletrader.de and is not official."
   - name: Money or Life 美股频道
     channel_id: UC9cfcOuTT9rYkyUimMjLxuw
     status: none
-    reason: "Patreon notes are paid/member-only; X is login-only; ace-moneyorlife.com is a landing page."
+    reason: "ace-moneyorlife.com landing only (/sitemap.xml /feed /blog 404); Patreon returns 403 and notes are paid; X login; Google Doc is a Patreon/Discord join guide."
   - name: 牛顿师兄
     channel_id: UCveCI6CK6oPtuy24YH9ii9g
     status: none
-    reason: "Paid 知识星球 group and YouTube members only; no free public written feed."
+    reason: "Paid 知识星球 (t.zsxq.com/5xsjS and /e5him join page) and YouTube members only; no external site/feed; X login."
   - name: Swing Trading and Coffee
     channel_id: UC8RPLwZ7_EgF4kR0KlBQEOQ
-    status: none
-    reason: "swingtradingandcoffee.com sitemap lists only static pages (learn, patterns, course, charts); no dated written posts."
+    status: new
+    reason: "Free Substack https://swingtradingandcoffee.substack.com/feed (2 public posts) and own site blog sitemap https://swingtradingandcoffee.com/sitemap.xml (24 free /blog/ posts); email-gated Free Weekly Newsletter not used."
   - name: Simple Swing Trading
-    channel_id: UCE07m5dviDYgkJsnvXJNvBg
-    status: none
-    reason: "Only link is btfdbot.com, a stock screener tool; no creator blog, newsletter or Telegram found."
+    channel_id: UCE07m5dviDYGkJsnvXJNvBg
+    status: new
+    reason: "Free Substack https://simpleswingtrading.substack.com/feed (3 public posts); btfdbot.com has no blog/feed/sitemap."
   - name: Day Trading Geek
     channel_id: UC0kZJEdb71gpMuJ9q04WyYg
     status: new
@@ -74,12 +74,12 @@ survey:
     reason: "Official StockWe.com sitemap has 6,338 free /doc/ articles (lastmod up to 2026-12-30)."
   - name: 罗尼的图表
     channel_id: UCxrzgR-F4jG2ISilVvAZZkA
-    status: none
-    reason: "No external links in channel or video descriptions; shorts only, no written source found."
+    status: new
+    reason: "Public Telegram https://t.me/s/Ronnie_Moments (罗尼的朋友圈, linked as 个人电报频道; 3 posts); main 电报频道 https://t.me/s/LNJYZN is already stored for 罗尼交易指南; X/Weibo/Zhihu/Bilibili blocked or robots-disallowed."
   - name: "AI賦能:量化交易策略Lab(原財富自由大師的頻道)"
     channel_id: UCQ_ur3qOQhzPLpX5zNk9lWQ
     status: none
-    reason: "No website, newsletter or Telegram link found in channel or video descriptions."
+    reason: "No external links in channel or video descriptions; YouTube only; Substack guesses 404; no free blog/feed found."
   - name: Trade with Pat
     channel_id: UC04-HvUvHG4hpMnQx07ObYQ
     status: existing_telegram
@@ -87,15 +87,15 @@ survey:
   - name: 布欧的量化日记
     channel_id: UCph2WI_i_AVpsxsDfSZ3w6w
     status: none
-    reason: "Telegram invite link is private (t.me/+...) and needs joining; X is login-only; GitHub only hosts code."
+    reason: "Telegram invite t.me/+... is private; X @huojichuanqi login; GitHub huojichuanqi has 15 code repos only (no Pages/blog); tvcbot.com tool docs only, /blog 404."
   - name: 美投讲美股
     channel_id: UCBUH38E0ngqvmTqdchWunwQ
-    status: none
-    reason: "jdbinvesting.com 美投Pro is a paid subscription platform; no free blog or newsletter found."
+    status: new
+    reason: "Official jdbinvesting.com sitemap has 1,213 public /tofu/ video transcript pages (full text in HTML; comments need paid service; no login used); robots allows /tofu/."
   - name: 已泰
     channel_id: UCLIFrck8EUhjRySvJAALa9Q
-    status: none
-    reason: "X @YiTalksx is login-only; only broker affiliate links were found."
+    status: new
+    reason: "ChartMini free trading blog https://chartmini.com/sitemap.xml (380 /blog/ posts) from the site linked in channel Links as 交易模拟; About names founder Iven W.; channel TradingView link uses ivenwang89."
   - name: Laofeng Trading
     channel_id: UC6WClMPoj6kuZCG556SWnBg
     status: new
@@ -111,7 +111,7 @@ survey:
   - name: 交易倫 - AT
     channel_id: UCGTDHRerNo4eIyaliexDxtA
     status: none
-    reason: "Skool community about page is public but posts need login; no blog, newsletter or Telegram found."
+    reason: "Skool about page is public but it is a paid $698/year private community (login for posts); no blog/newsletter/Telegram found; Substack 404."
 
 channels:
   - name: 美股大数据
@@ -177,3 +177,73 @@ channels:
         match: different_content
         fetchable: true
         note: "Free public Telegram channel linked from the YouTube description (short link tinyurl.com/TGVolumeProfile)."
+  - name: Swing Trading and Coffee
+    channel_id: UC8RPLwZ7_EgF4kR0KlBQEOQ
+    slug: swing-trading-and-coffee
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://swingtradingandcoffee.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Free public Substack (2 public posts, 0 paid); channel Links label 'Substack'."
+      - type: sitemap
+        base_url: https://swingtradingandcoffee.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/blog/[^/]+$'
+        note: "Creator's own STAC blog (24 free /blog/ posts; some posts end with a VIP room upsell)."
+  - name: Simple Swing Trading
+    channel_id: UCE07m5dviDYGkJsnvXJNvBg
+    slug: simple-swing-trading
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://simpleswingtrading.substack.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Free public Substack (3 public posts, 0 paid); channel Links label 'My SubStack'."
+  - name: 罗尼的图表
+    channel_id: UCxrzgR-F4jG2ISilVvAZZkA
+    slug: luoni-charts
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: telegram
+        base_url: https://t.me/s/Ronnie_Moments
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Public Telegram 罗尼的朋友圈 linked from channel Links as 个人电报频道; main 电报频道 t.me/s/LNJYZN is already stored under 罗尼交易指南."
+  - name: 美投讲美股
+    channel_id: UCBUH38E0ngqvmTqdchWunwQ
+    slug: meitou
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: sitemap
+        base_url: https://www.jdbinvesting.com/sitemap.xml
+        free: free
+        match: same_content
+        fetchable: true
+        link_pattern: '/tofu/[^/]+$'
+        note: "Public /tofu/ video transcript pages (1,213 URLs; full text in page HTML; comments need the paid service; no login used)."
+  - name: 已泰
+    channel_id: UCLIFrck8EUhjRySvJAALa9Q
+    slug: yitalks
+    lang: zh-Hant
+    tracked: true
+    sources:
+      - type: sitemap
+        base_url: https://chartmini.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/blog/[^/]+$'
+        language: en
+        note: "Creator's ChartMini free trading blog (380 posts; English) from the site linked in channel Links as 交易模拟; About names founder Iven W. and channel TradingView link uses ivenwang89."

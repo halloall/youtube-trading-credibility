@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30T07:10:47Z",
+  "updated_at": "2026-12-30T09:28:35Z",
   "totals": {
-    "stored": 19,
+    "stored": 131,
     "existing": 88,
     "errors": 0,
     "skipped_paid": 0,
     "skipped_old": 0,
-    "sources_fetched": 12,
+    "sources_fetched": 18,
     "sources_skipped": 35
   },
   "channels": {
@@ -212,6 +212,30 @@
           "type": "none",
           "base_url": "",
           "skipped": "no written source"
+        },
+        {
+          "type": "rss",
+          "base_url": "https://swingtradingandcoffee.substack.com/feed",
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 2,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://swingtradingandcoffee.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 24,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     },
@@ -224,6 +248,18 @@
           "type": "none",
           "base_url": "",
           "skipped": "no written source"
+        },
+        {
+          "type": "rss",
+          "base_url": "https://simpleswingtrading.substack.com/feed",
+          "listing_sources": [
+            "substack_archive"
+          ],
+          "stored": 3,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     },
@@ -284,6 +320,18 @@
           "type": "none",
           "base_url": "",
           "skipped": "no written source"
+        },
+        {
+          "type": "telegram",
+          "base_url": "https://t.me/s/Ronnie_Moments",
+          "listing_sources": [
+            "telegram"
+          ],
+          "stored": 3,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     },
@@ -440,6 +488,18 @@
           "type": "html_index",
           "base_url": "https://www.jdbinvesting.com/",
           "skipped": "paid source"
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://www.jdbinvesting.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 40,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     },
@@ -536,6 +596,18 @@
           "type": "x",
           "base_url": "https://x.com/YiTalksx",
           "skipped": "login wall (X requires login)"
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://chartmini.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 40,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
         }
       ]
     }
@@ -702,26 +774,6 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "channel_name": "Swing Trading and Coffee",
-      "channel_slug": "swing-trading-and-coffee",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
-      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
-      "channel_name": "Simple Swing Trading",
-      "channel_slug": "simple-swing-trading",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
       "channel_name": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
@@ -735,16 +787,6 @@
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
       "channel_name": "美股大数据",
       "channel_slug": "stockwe",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
-      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
-      "channel_name": "罗尼的图表",
-      "channel_slug": "luoni-charts",
       "type": "none",
       "base_url": "",
       "free": "none",
@@ -832,16 +874,6 @@
       "reason": "paid source"
     },
     {
-      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
-      "channel_name": "美投讲美股",
-      "channel_slug": "meitou",
-      "type": "html_index",
-      "base_url": "https://www.jdbinvesting.com/",
-      "free": "paid",
-      "match": "none",
-      "reason": "paid source"
-    },
-    {
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
       "channel_name": "Laofeng Trading",
       "channel_slug": "laofeng-trading",
@@ -882,6 +914,46 @@
       "reason": "no written source"
     },
     {
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "channel_name": "Swing Trading and Coffee",
+      "channel_slug": "swing-trading-and-coffee",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "channel_name": "Simple Swing Trading",
+      "channel_slug": "simple-swing-trading",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "channel_name": "罗尼的图表",
+      "channel_slug": "luoni-charts",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "channel_name": "美投讲美股",
+      "channel_slug": "meitou",
+      "type": "html_index",
+      "base_url": "https://www.jdbinvesting.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
+    },
+    {
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
       "channel_name": "已泰",
       "channel_slug": "yitalks",
@@ -893,10 +965,10 @@
     }
   ],
   "last_run": {
-    "at": "2026-12-30T07:10:47Z",
-    "channel": "all",
-    "max_items": 10,
+    "at": "2026-12-30T09:28:35Z",
+    "channel": "swing-trading-and-coffee,simple-swing-trading,luoni-charts,meitou,yitalks",
+    "max_items": 40,
     "include_candidates": false,
-    "months": 0
+    "months": 12
   }
 }
