@@ -1,0 +1,115 @@
+name: Incremental backtest batch
+
+# Nightly at 11:30 UTC: claims-daily runs at 10:00 UTC, so a nightly batch
+# tests new claims the same day. One job; the shared backtest-pipeline
+# concurrency group keeps backtest work at one heavy job at a time.
+# No secrets and no paid spend: market data comes from the checkout.
+
+on:
+  schedule:
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      max_wall_minutes:
+        description: "Wall-clock cap for this run in minutes (default 25; 0 = no cap)"
+        default: "25"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  incremental:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Run incremental runner tests (offline)
+        run: uv run --frozen pytest tests/test_backtest_incremental.py -q
+
+      - name: Run one incremental batch
+        id: run
+        shell: bash
+        run: |
+          set +e
+          uv run --frozen python scripts/backtest/incremental.py \
+            --max-wall-minutes "${{ inputs.max_wall_minutes || '25' }}" \
+            2>&1 | tee run.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Incremental backtest batch"
+            echo '```'
+            tail -n 80 run.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-incremental-log-${{ github.run_id }}
+          path: run.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit results and results index
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add specs data/backtest/incremental_state.json data/backtest/results_index.parquet \
+            data/backtest/summary.json data/backtest/summary.md data/backtest/*.json \
+            docs/strategies data/scorecards/index.json data/scorecards/index.md
+          if git diff --cached --quiet; then
+            echo "No new backtest results to commit."
+            exit 0
+          fi
+          git commit -m "data(backtest): incremental batch $(date -u +%F)"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed incremental batch."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push incremental backtest results after 5 attempts"
+          exit 1

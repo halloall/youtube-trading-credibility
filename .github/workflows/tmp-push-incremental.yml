@@ -1,0 +1,50 @@
+name: Temporary push (incremental code)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-push-incremental
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge code from temporary branch and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin tmp-incremental-code
+          git checkout FETCH_HEAD -- src/backtest/incremental.py scripts/backtest/incremental.py tests/test_backtest_incremental.py
+          git add src/backtest/incremental.py scripts/backtest/incremental.py tests/test_backtest_incremental.py
+          if git diff --cached --quiet; then
+            echo "No code changes to push."
+            exit 0
+          fi
+          git commit -m "Add incremental backtest batch runner and tests"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "Pushed incremental code."
+              git push origin --delete tmp-incremental-code || true
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push incremental code after 5 attempts"
+          exit 1

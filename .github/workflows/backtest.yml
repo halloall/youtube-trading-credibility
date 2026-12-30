@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: backtest-${{ github.event.inputs.claim_id || 'all' }}
+  group: backtest-pipeline
   cancel-in-progress: false
 
 env:
