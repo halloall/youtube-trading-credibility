@@ -18,6 +18,26 @@ Key point: the tested video was one of the 582 rows marked as needing whisper,
 and it did have captions. Many queue rows are blocked by YouTube on data-centre
 addresses, not captions-less.
 
+### 50-row workflow run (2026-12-30, GitHub Actions run 52702244275)
+
+Inputs: `limit=50`, `refresh_pool=true`, `probe_limit=0`, `probe_workers=100`,
+`max_proxies_per_video=8`, `timeout=8`. Data commit `4187f6fc`.
+
+| Step | Result |
+| --- | --- |
+| Queue before / after | **582 -> 536** (46 rows cleared) |
+| Rows tried | **50** |
+| Captions found (`route: proxy_captions`) | **9** (18% of rows tried; 8 auto `en`, 1 manual `zh-Hans`) |
+| `NoTranscriptFound` / `TranscriptsDisabled` (terminal `unavailable/no_transcript_found`) | **37** (74%) |
+| Blocked / all proxies failed (still pending for audio) | **4** (8%) |
+| Proxy attempts | **125** |
+| Proxies alive-tested on refresh | **7853 tested, 1135 alive** (14.5%); pool usable **496** (cap 500) |
+| Wall time / average | **1062.19 s total, 21.24 s per row** |
+
+Rows cleared = 9 + 37 = **46 of 50** (92%). The 4 blocked rows remain in the
+whisper queue for the audio route. `remaining_effective_minutes` went from
+9929.6 to 9499.8.
+
 ## How the route works
 
 1. **Proxy pool refresher** (`refresh_captions_pool`):
@@ -78,7 +98,8 @@ Merged beside the existing whisper fields (`videos_done`, `audio_minutes`,
   `queue_size`, `run_id`, `updated_at`
 
 `proxies_tested` / `proxies_alive` are the pool refresh/re-test numbers for the
-batch (for example 800 tested / 53 alive). `avg_seconds_per_row` is the row
+batch (for example 800 tested / 53 alive in the cloud probe; 7853 tested /
+1135 alive in the 50-row workflow run). `avg_seconds_per_row` is the row
 loop wall time divided by `rows_tried`.
 
 ## Exact commands
@@ -89,7 +110,7 @@ Run from the repository root (needs `uv sync --frozen` once):
 # 50 queue rows: refresh the pool from the three free lists, alive-test, then try 50 rows
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 50
 
-# Whole queue (582 rows on 2026-12-30; --limit 0 = all remaining rows)
+# Whole queue (536 rows after the 50-row run on 2026-12-30; --limit 0 = all remaining rows)
 uv run python scripts/youtube/captions_proxy.py --refresh-pool --limit 0
 
 # Later batch without a full list refresh: re-tests the saved pool, drops dead proxies
