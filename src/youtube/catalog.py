@@ -38,7 +38,8 @@ TRANSCRIPT_SOURCES = ("manual", "auto", "whisper")
 #   whisper   - captions-off row queued for the free audio route (yt-dlp via free proxies, then whisper)
 #   ytdlp_proxy - transcript fetched through the free yt-dlp proxy captions route
 #   paid_captions - transcript fetched through the optional paid Apify captions route (config switch, off by default)
-TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper", "ytdlp_proxy", "paid_captions")
+#   proxy_captions - transcript fetched through the free captions-through-proxy route (youtube-transcript-api)
+TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper", "ytdlp_proxy", "paid_captions", "proxy_captions")
 
 _METADATA_FIELDS = (
     "channel_id",

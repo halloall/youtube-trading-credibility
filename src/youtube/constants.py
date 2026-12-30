@@ -187,6 +187,34 @@ PROXY_USER_AGENT = "youtube-credibility-bot/1.0 (+https://github.com/halloall/yo
 # Public video used for the watch-page probe.
 PROXY_PROBE_VIDEO_ID = "946sFU0XHCc"
 
+# Free captions-through-proxy route: youtube-transcript-api (pinned 1.2.6) through
+# free HTTP proxies.  Separate from the yt-dlp proxy pool above.
+# Measured 2026-12-30 (Buffy cloud): 800 random proxy probes -> 53 alive;
+# captions fetch for one real queue video through the 53 alive -> 16 successes (30%).
+CAPTIONS_PROXY_ROUTE = "proxy_captions"
+CAPTIONS_PROXY_POOL_FILENAME = "captions_proxy_pool.json"
+CAPTIONS_PROXY_SOURCES = (
+    ("thespeedx-http", "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt", "http"),
+    ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
+    (
+        "proxifly-http",
+        "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt",
+        "http",
+    ),
+)
+CAPTIONS_PROXY_ALIVE_URL = "https://www.youtube.com/generate_204"
+CAPTIONS_PROXY_ALIVE_TIMEOUT_SECONDS = 6.5
+CAPTIONS_PROXY_ALIVE_WORKERS = 100
+CAPTIONS_PROXY_RETEST_WORKERS = 50
+CAPTIONS_PROXY_LIST_TIMEOUT_SECONDS = 20.0
+CAPTIONS_PROXY_PROBE_LIMIT_DEFAULT = 0  # 0 = alive-test all de-duplicated list proxies
+CAPTIONS_PROXY_PER_VIDEO_MAX = 8
+CAPTIONS_PROXY_PER_VIDEO_DEFAULT = 8
+CAPTIONS_PROXY_TIMEOUT_SECONDS = 8.0
+CAPTIONS_PROXY_POOL_MAX_ENTRIES = 500
+CAPTIONS_PROXY_DROP_FAILURES = 3
+CAPTIONS_PROXY_USER_AGENT = PROXY_USER_AGENT
+
 # HTTP behaviour for the RSS fetcher.
 RSS_TIMEOUT_SECONDS = 25
 RSS_RETRIES = 2
