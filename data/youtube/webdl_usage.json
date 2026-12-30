@@ -1,14 +1,14 @@
 {
   "schema": "loader.to / p.savenow.to download ledger: one request per video; free key has 25 requests on the account, then pay-as-you-go. calls[] records timestamp, video_id, format, title, success. Buckets are UTC calendar months.",
-  "updated_at": "2026-12-30T01:37:33Z",
+  "updated_at": "2026-12-30T12:09:55Z",
   "monthly_cap": 500,
   "months": {
     "2026-12": {
-      "requests": 96,
+      "requests": 100,
       "successes": 34,
-      "errors": 62,
+      "errors": 66,
       "transcripts": 19,
-      "invocations": 8,
+      "invocations": 9,
       "calls": [
         {
           "timestamp": "2026-12-29T05:29:15Z",
@@ -743,32 +743,64 @@
           "title": "12月14日-比特币周线收小K，继续观察一周。",
           "success": false,
           "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-30T11:51:37Z",
+          "video_id": "oZKiAfWfQso",
+          "format": "mp3",
+          "title": "头铁再次看多CRWV，朱雀3回收成功但我仍然无限看好SPCX RKLB",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-30T11:59:24Z",
+          "video_id": "D24jFFyBJCE",
+          "format": "mp3",
+          "title": "半导体要回调了么？QQQ走势会复刻8月初的走势么？AMD、INTC、ARM、MU、SNDK观点更新，AMZN、GOOG大跌分析",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-30T12:02:48Z",
+          "video_id": "5kL2vTdHqk0",
+          "format": "mp3",
+          "title": "9月14日一周美股复盘，空头全蒸发多方控场；下周降息决议对市场影响；交易计划及大盘关键点；主要指标及个股走势技术分析；SPY标普500；QQQ纳斯达克；TSLA特斯拉；UPST；COIN等；战争与交易",
+          "success": false,
+          "error": "start: Not enough balance"
+        },
+        {
+          "timestamp": "2026-12-30T12:06:29Z",
+          "video_id": "Gaz0j4idCZo",
+          "format": "mp3",
+          "title": "8月17日一周美股复盘，创新高后准备开启回调了吗？下周美股交易三个关键点；一只中期好标的；SPY标普500，QQQ纳斯达克；TSLA特斯拉；BTCUSD比特币；COIN及其他走势技术分析；交易心得分享",
+          "success": false,
+          "error": "start: Not enough balance"
         }
       ],
-      "last_run_at": "2026-12-30T01:37:33Z"
+      "last_run_at": "2026-12-30T12:09:55Z"
     }
   },
   "totals": {
-    "requests": 96,
+    "requests": 100,
     "successes": 34,
-    "errors": 62,
+    "errors": 66,
     "transcripts": 19,
-    "invocations": 8
+    "invocations": 9
   },
   "last_run": {
     "enabled": true,
     "month": "2026-12",
     "max_requests": 439,
     "monthly_cap": 500,
-    "requests": 11,
+    "requests": 4,
     "successes": 0,
-    "errors": 11,
+    "errors": 4,
     "transcripts": 0,
-    "requests_this_month": 96,
-    "monthly_remaining": 404,
-    "run_remaining": 404,
+    "requests_this_month": 100,
+    "monthly_remaining": 400,
+    "run_remaining": 400,
     "stop_reason": "",
-    "started_at": "2026-12-30T01:20:41Z",
-    "finished_at": "2026-12-30T01:37:33Z"
+    "started_at": "2026-12-30T11:51:34Z",
+    "finished_at": "2026-12-30T12:09:55Z"
   }
 }
