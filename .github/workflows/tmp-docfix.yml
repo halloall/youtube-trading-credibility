@@ -1,0 +1,69 @@
+name: Temp doc fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: fix docs and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'PY'
+          from pathlib import Path
+          edits = [
+              ('docs/youtube-extraction.md',
+               "The merged push keeps the remote `5kL2vTdHqk0` row and merges our 3 measured rows (same IDs, newer timestamps); final main has",
+               "The merged push keeps the scheduled run's 4 remote transcript rows (our 3 local transcripts overlap the same IDs; remote rows kept); final main has"),
+              ('docs/youtube-download-sources.md',
+               "The merged main keeps its `5kL2vTdHqk0` row, merges our 3 measured rows, rebuilds the queue to",
+               "The merged main keeps the scheduled run's 4 remote transcript rows (our 3 local transcripts overlap the same IDs; remote rows kept), rebuilds the queue to"),
+              ('MEMORY.md',
+               "kept the scheduled run's `5kL2vTdHqk0` transcript/catalog row and its `webdl_usage.json` changes, merged our 3 measured transcript rows (same IDs, our timestamps 11:58:51Z / 12:07:10Z / 12:16:31Z) into catalog and the 3 transcript files, dropped unrelated local RSS drift, kept remote catalog 1,559 rows,",
+               "kept the scheduled run's 4 transcript/catalog rows (oZKi/D24/Gaz/5k; our 3 local transcripts overlap the same IDs and remote rows were kept) and its `webdl_usage.json` changes, dropped local catalog/transcript overwrites, kept remote catalog 1,559 rows,"),
+              ('MEMORY.md',
+               "catalog/queue/transcripts/status/manifest commit, then the temporary workflow and payload deleted in a second commit.",
+               "queue/status/manifest commit (catalog and transcripts were already on latest main), then the temporary workflow and payload deleted in a second commit."),
+              ('TODO.md',
+               "all with health records and in the 200 cap; pool has 4 fresh usable.",
+               "all with health records and in the 200 cap; after scheduled-run refresh and merge the pool has 200 entries and 37 fresh usable."),
+              ('TODO.md',
+               "kept remote `5kL2vTdHqk0` row and webdl ledger changes, merged our 3 transcript rows and 4 verified proxy health records",
+               "kept the remote 4 whisper transcript rows (our 3 local transcripts overlap the same IDs; remote rows kept) and webdl ledger changes, merged in 4 verified proxy health records"),
+          ]
+          for path, old, new in edits:
+              p = Path(path)
+              t = p.read_text()
+              assert old in t, (path, old[:40])
+              p.write_text(t.replace(old, new, 1))
+          print('docs fixed')
+          PY
+          git add docs/youtube-extraction.md docs/youtube-download-sources.md MEMORY.md TODO.md
+          git commit -m "docs(youtube): correct whisper handoff merge wording [skip ci]"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            if git rebase origin/main && git push origin HEAD:main; then break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+            test "$i" -lt 6
+          done
+          git rm .github/workflows/tmp-docfix.yml
+          git commit -m "chore: remove temporary doc fix workflow [skip ci]"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            if git rebase origin/main && git push origin HEAD:main; then break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+            test "$i" -lt 6
+          done
