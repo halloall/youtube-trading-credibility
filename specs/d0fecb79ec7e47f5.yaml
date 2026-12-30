@@ -4,16 +4,51 @@ title: 146 ETF Trading Strategies (Settings And Rules)
 source_url: https://quantifiedstrategies.substack.com/p/etf-trading-strategies
 source_type: blog
 published_at: '2026-03-05T14:06:00Z'
-status: blocked
-rule_source: quoted
-asset: TLT
-timeframe: 1d
-blocker: rule
-blocked_reason: Quote mentions a QQQ third-Friday open-to-close short as one item in a 146-strategy list; daily bars cannot
-  enter at the third-Friday open and exit at that session's close, and the extracted asset is TLT while the quote describes
-  QQQ.
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: calendar_entry
+  basis: 'Cluster representative rule: The public test shorts at the third Friday’s open and covers at that session’s close.
+    Calendar rule enters at the stated nth-weekday open, so the signal fires on the previous trading bar.'
+  rule: day_before_nth_weekday
+  month: any
+  nth: 3
+  weekday: 4
+exit:
+- block: same_bar_close_exit
+  basis: 'Cluster representative target rule: The public test shorts at the third Friday’s open and covers at that session’s
+    close. Sell at the close of the entry session.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: The public test shorts at the third Friday’s open and covers at that session’s
+    close. Exit is the stated session close; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- The weekday filter is applied in the long Treasury market. Comparing it with equity weekday effects helps separate a bond-specific
-  result from a general calendar pattern. 123. QQQ third-Friday short. The public test shorts at the third Friday’s open and
-  covers at that session’s close. It reports 322 trades and a 1.7 profit factor, with costs unspecified. 124.
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2026-03-05.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

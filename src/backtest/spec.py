@@ -95,6 +95,8 @@ ALLOWED_EXIT_BLOCKS = (
     "macd_hist_hook_exit",
     "rsi_divergence_exit",
     "sequential_legs_exit",
+    "next_open_exit",
+    "same_bar_close_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
@@ -144,17 +146,23 @@ def _validate_calendar_block(block: dict[str, Any], prefix: str) -> None:
     month = block.get("month")
     rule = block.get("rule")
     _require(
-        rule in ("nth_weekday", "nth_trading_day", "nth_last_trading_day", "first_trading_day_after"),
+        rule in (
+            "nth_weekday",
+            "day_before_nth_weekday",
+            "nth_trading_day",
+            "nth_last_trading_day",
+            "first_trading_day_after",
+        ),
         f"{prefix}.rule is invalid",
     )
     month_any = month == "any"
     _require(month_any or (_is_int(month) and 1 <= month <= 12), f"{prefix}.month must be 1..12 or 'any'")
     if month_any:
         _require(
-            rule in ("nth_trading_day", "nth_last_trading_day"),
-            f"{prefix}.month 'any' supports only nth_trading_day or nth_last_trading_day",
+            rule in ("nth_trading_day", "nth_last_trading_day", "day_before_nth_weekday"),
+            f"{prefix}.month 'any' supports only nth_trading_day, nth_last_trading_day or day_before_nth_weekday",
         )
-    if rule == "nth_weekday":
+    if rule in ("nth_weekday", "day_before_nth_weekday"):
         _require(_is_int(block.get("nth")) and 1 <= block.get("nth", 0) <= 5, f"{prefix}.nth must be 1..5")
         _require(
             _is_int(block.get("weekday")) and 0 <= block.get("weekday", -1) <= 6,

@@ -1,0 +1,55 @@
+claim_id: 68d47ced40806c08
+channel: Quantified Strategies
+title: 3 IWM Trading Strategies for the Russell 2000 ETF
+source_url: https://quantifiedstrategies.substack.com/p/iwm-trading-strategies
+source_type: blog
+published_at: '2026-08-19T20:22:00Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: IWM
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  basis: 'Cluster representative rule: The original test buys at the close of the first trading day after June 23'
+  rule: first_trading_day_after
+  month: 6
+  day: 23
+exit:
+- block: calendar_exit
+  basis: 'Cluster representative target rule: exit was Tuesday, July 1. Stated exit: sells at the close of the first trading
+    day in july. Exit at the close when the bar matches the stated calendar date.'
+  rule: nth_trading_day
+  month: 7
+  nth: 1
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: exit was Tuesday, July 1. Stated exit: sells at the close of the first trading
+    day in july. Calendar exit is modeled as an exit block; no price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 1.'
+- 'Source videos: 1; latest claim date: 2026-08-19.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

@@ -491,6 +491,17 @@ def _calendar_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         days = np.asarray(idx.day)
         weekdays = np.asarray(idx.day_of_week)
         return base & (weekdays == weekday) & (days > 7 * (nth - 1)) & (days <= 7 * nth)
+    if rule == "day_before_nth_weekday":
+        nth = int(block["nth"])
+        weekday = int(block["weekday"])
+        days = np.asarray(idx.day)
+        weekdays = np.asarray(idx.day_of_week)
+        target = base & (weekdays == weekday) & (days > 7 * (nth - 1)) & (days <= 7 * nth)
+        out = np.zeros(n, dtype=bool)
+        shift = int(dflt.CALENDAR_SIGNAL_ONE_BAR_BEFORE)
+        if n > shift:
+            out[: n - shift] = target[shift:]
+        return out
     years = np.asarray(idx.year)
     months = np.asarray(idx.month)
     days = np.asarray(idx.day)
@@ -1475,6 +1486,8 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
     kind = block.get("block")
     c = ctx["close"]
     n = ctx["n"]
+    if kind in ("next_open_exit", "same_bar_close_exit"):
+        return np.ones(n, dtype=bool)
     if kind == "rsi_exit":
         return ind.rsi_threshold_signal(c, int(block["period"]), str(block["op"]), float(block["value"]))
     if kind == "macd_cross_exit":
@@ -1665,12 +1678,13 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "macd_hist_hook_exit",
             "rsi_divergence_exit",
             "sequential_legs_exit",
+            "same_bar_close_exit",
         )
     )
     ctx["exit_next_open_masks"] = [
         (str(b.get("block")), _rule_exit_mask(b, ctx))
         for b in spec["exit"]
-        if b.get("block") == "prev_close_exit"
+        if b.get("block") in ("prev_close_exit", "next_open_exit")
     ]
     seq_block = _sequential_block(spec)
     ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
@@ -2544,7 +2558,11 @@ def simulate_context(
         if position is not None:
             pos = position
             for event_name, event_mask in ctx.get("exit_next_open_masks") or []:
-                if i > pos["entry_bar"] and i > 0 and bool(event_mask[i - 1]):
+                if (
+                    i - pos["entry_bar"] >= dflt.NEXT_OPEN_EXIT_DELAY_BARS
+                    and i > 0
+                    and bool(event_mask[i - 1])
+                ):
                     active_bar = True
                     exit_leg(pos, i, pos["remaining_size"], float(o[i]), event_name)
                     close_position(pos, i)
@@ -2649,6 +2667,11 @@ def simulate_context(
                             position = None
                     if position is not None:
                         for event_name, event_mask in ctx.get("exit_event_masks") or []:
+                            if (
+                                event_name == "same_bar_close_exit"
+                                and i - pos["entry_bar"] < dflt.SAME_BAR_EXIT_OFFSET_BARS
+                            ):
+                                continue
                             if bool(event_mask[i]):
                                 exit_leg(pos, i, pos["remaining_size"], float(c[i]), event_name)
                                 close_position(pos, i)

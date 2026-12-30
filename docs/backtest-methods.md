@@ -241,3 +241,17 @@ standard deviation (ddof=0). The new blocks are covered in
 thresholds are unchanged. The 15 ready specs from this pass use the documented
 default path where a period, stop or timing is not quoted and show the default
 badge.
+
+Scheduled open/close pass (2026-12-30): exit block `next_open_exit` closes an
+entry at the next bar open (used only when the claim says to buy at the close
+and sell at the next open). Exit block `same_bar_close_exit` closes at the
+entry session's close (used only when the claim says buy at the open and sell
+at the close, or short the third-Friday open and cover at that session's
+close). Calendar entry rule `day_before_nth_weekday` signals on the prior
+trading bar so a next-open entry lands on the stated weekday open (for example
+the third-Friday open). The named timing constants are
+`NEXT_OPEN_EXIT_DELAY_BARS = 1`, `SAME_BAR_EXIT_OFFSET_BARS = 0`, and
+`CALENDAR_SIGNAL_ONE_BAR_BEFORE = 1`; a plain "moving average" uses
+`PLAIN_MOVING_AVERAGE_TYPE = "sma"` and the claim's stated period (the 200-day
+filter claim states 200). No claim threshold, stop, target, asset or period was
+invented. Unit tests are in `tests/test_backtest_extra_blocks.py`.

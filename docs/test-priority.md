@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-30T00:06:04+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2026-12-30T00:36:12+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -38,14 +38,14 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 - Clusters total: 394
 - Clusters eligible (complete rule): 388
-- Clusters waiting for a spec: 211
-- Clusters already covered by an existing spec (same cluster): 174
+- Clusters waiting for a spec: 209
+- Clusters already covered by an existing spec (same cluster): 176
 - **Specs skipped because the creator has a black band and the idea repeats:** 3
 - Incomplete clusters (not eligible): 6
 
 ## Creators that move to the front
 
-- Quantified Strategies
+- None
 
 Skipped now because the creator has a black band and the idea repeats: **3**.
 
@@ -57,7 +57,7 @@ Skipped now because the creator has a black band and the idea repeats: **3**.
 | The Algorithmic Advantage | yes | gray | 1 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | The Inner Circle Trader | yes | gray | 0 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | PyQuant News | yes | black | 7 | yes | 0 | 18 | 17 | 0 | 0 | 17 | 1 |
-| Quantified Strategies | yes | black | 28 | yes | 0 | 72 | 70 | 2 | 0 | 68 | 2 |
+| Quantified Strategies | yes | black | 32 | yes | 0 | 72 | 70 | 0 | 0 | 70 | 2 |
 | The Rumers | yes | black | 5 | yes | 0 | 28 | 28 | 0 | 0 | 28 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 17 | 17 | 5 | 0 | 12 | 0 |

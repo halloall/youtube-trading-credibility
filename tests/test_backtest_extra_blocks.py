@@ -233,6 +233,61 @@ def test_opening_range_breakout_and_session_end_exit():
     assert end_mask.tolist() == [False, False, False, True, False, True]
 
 
+def test_scheduled_open_close_exits_and_day_before_calendar():
+    from backtest import defaults as dflt
+
+    assert dflt.NEXT_OPEN_EXIT_DELAY_BARS == 1
+    assert dflt.SAME_BAR_EXIT_OFFSET_BARS == 0
+    assert dflt.CALENDAR_SIGNAL_ONE_BAR_BEFORE == 1
+    assert dflt.PLAIN_MOVING_AVERAGE_TYPE == "sma"
+
+    # Buy at the close and sell at the next open: the fill uses the next bar open.
+    idx = pd.date_range("2024-01-01", periods=5, freq="D", tz="UTC")
+    df = pd.DataFrame(
+        {
+            "open": [10.0, 11.0, 12.0, 13.0, 14.0],
+            "high": [10.5, 11.5, 12.5, 13.5, 14.5],
+            "low": [9.5, 10.5, 11.5, 12.5, 13.5],
+            "close": [10.0, 12.0, 13.0, 14.0, 15.0],
+            "volume": 100.0,
+        },
+        index=idx,
+    )
+    spec = _spec([{"block": "always"}], [{"block": "next_open_exit"}])
+    spec["entry_timing"] = "close_of_bar"
+    ctx = engine.prepare_context(df, spec)
+    assert "next_open_exit" in dict(ctx["exit_next_open_masks"])
+    result = engine.simulate_context(ctx, start_idx=0, end_idx=3)
+    assert result["trades"]
+    trade = result["trades"][0]
+    assert trade["entry_bar"] == 0 and trade["exit_bar"] == 1
+    assert trade["exit_reason"] == "next_open_exit"
+    assert trade["exit_raw"] == 11.0
+
+    # Buy at the open and sell at the close: exit on the close of the entry bar.
+    df2 = _df([10.0, 11.0, 12.0, 13.0, 14.0])
+    spec2 = _spec([{"block": "always"}], [{"block": "same_bar_close_exit"}])
+    ctx2 = engine.prepare_context(df2, spec2)
+    assert "same_bar_close_exit" in dict(ctx2["exit_event_masks"])
+    result2 = engine.simulate_context(ctx2, start_idx=0, end_idx=3)
+    assert result2["trades"]
+    trade2 = result2["trades"][0]
+    assert trade2["entry_bar"] == 1 and trade2["exit_bar"] == 1
+    assert trade2["exit_reason"] == "same_bar_close_exit"
+
+    # Third-Friday open entry signals on the prior bar so the next open is Friday.
+    calendar_df = _df([10.0] * 31)
+    calendar_spec = _spec(
+        [{"block": "calendar_entry", "rule": "day_before_nth_weekday", "month": "any", "nth": 3, "weekday": 4}],
+        [{"block": "same_bar_close_exit"}],
+    )
+    ctx3 = engine.prepare_context(calendar_df, calendar_spec)
+    sig = ctx3["entry_signals"]["long"]
+    assert sig[17] and not sig[18]
+    assert calendar_df.index[17].date().isoformat() == "2024-01-18"
+    assert calendar_df.index[18].date().isoformat() == "2024-01-19"
+
+
 def test_prev_close_exit_fires_and_executes_at_next_open():
     from backtest import defaults as dflt
 

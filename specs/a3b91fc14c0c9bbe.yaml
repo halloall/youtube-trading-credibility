@@ -4,14 +4,48 @@ title: A Quantitative Look at the Gold Overnight Strategy
 source_url: https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight
 source_type: blog
 published_at: '2026-03-11T10:40:13Z'
-status: blocked
-rule_source: quoted
-asset: GOLD
-timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: GLD
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: always
+  basis: 'Cluster representative rule: To test the idea, we look at the performance of buying the close Stated rule: buy at
+    the close and sell at the next open.'
+exit:
+- block: next_open_exit
+  basis: 'Cluster representative target rule: To test the idea, we look at the performance of buying the close and selling
+    the next open in gold-related instruments. Sell at the next open after entry.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: To test the idea, we look at the performance of buying the close and selling
+    the next open in gold-related instruments. Exit is the stated next open; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- currency movements Because these events occur outside US trading hours, they can create gaps or price adjustments at the
-  next open. Testing the overnight edge in gold To test the idea, we look at the performance of buying the close and selling
-  the next open in gold-related instruments. Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX).
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- 'Source videos: 1; latest claim date: 2026-03-11.'
+- Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.

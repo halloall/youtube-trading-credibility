@@ -24,6 +24,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from claims.cluster import select_top_clusters  # noqa: E402
+from backtest import defaults as dflt  # noqa: E402
 from backtest.priority import build_queue  # noqa: E402
 from backtest.spec import validate_spec  # noqa: E402
 
@@ -288,6 +289,28 @@ WEEKDAY_WORDS = {
 }
 
 
+def _parse_calendar_open_before_rule(text: str) -> dict[str, Any] | None:
+    """Read 'short at the third-Friday open' into a prior-bar calendar signal."""
+    lower = " ".join(str(text or "").lower().split())
+    m = re.search(
+        r"\b(" + "|".join(ORDINAL_WORDS) + r")\s+(" + "|".join(WEEKDAY_WORDS) + r")\b[^.]{0,25}\bopen\b",
+        lower,
+    )
+    if not m:
+        return None
+    month: int | str = "any"
+    for name, number in MONTH_WORDS.items():
+        if re.search(rf"\b{name}\b", lower):
+            month = number
+            break
+    return {
+        "rule": "day_before_nth_weekday",
+        "month": month,
+        "nth": ORDINAL_WORDS[m.group(1)],
+        "weekday": WEEKDAY_WORDS[m.group(2)],
+    }
+
+
 def _parse_calendar_rule(text: str, mode: str = "entry") -> dict[str, Any] | None:
     """Read simple prose calendar rules into reusable calendar block fields."""
     lower = " ".join(str(text or "").lower().split())
@@ -298,9 +321,19 @@ def _parse_calendar_rule(text: str, mode: str = "entry") -> dict[str, Any] | Non
             break
     if month is None and re.search(r"\b(?:of|each|every|the)\s+(?:calendar\s+)?month\b", lower):
         month = "any"
+    if month is None and re.search(
+        r"\b(" + "|".join(ORDINAL_WORDS) + r")\s+(" + "|".join(WEEKDAY_WORDS) + r")\b",
+        lower,
+    ):
+        month = "any"
     if month is None:
         return None
-    m = re.search(r"first\s+trading\s+day\b.*?after\s+calendar\s+day\s+(\d{1,2})", lower)
+    m = re.search(
+        r"first\s+trading\s+day\b.*?after\s+(?:calendar\s+day\s+|the\s+)?(?:(?:"
+        + "|".join(MONTH_WORDS)
+        + r")\s+)?(\d{1,2})(?:st|nd|rd|th)?",
+        lower,
+    )
     if m:
         return {"rule": "first_trading_day_after", "month": month, "day": int(m.group(1))}
     if month == "any":
@@ -377,7 +410,7 @@ def _effective_asset(rep: dict[str, Any], rn: dict[str, Any]) -> Any:
 
 
 def _map_entry_blocks(
-    rn: dict[str, Any], chart_tf: str | None, side: str
+    rn: dict[str, Any], chart_tf: str | None, side: str, context: str = ""
 ) -> tuple[list[dict[str, Any]], list[str]]:
     blocks: list[dict[str, Any]] = []
     notes: list[str] = []
@@ -397,7 +430,58 @@ def _map_entry_blocks(
         op = str(raw_block.get("operator") or "").strip().lower()
         text = _one_line(raw_block.get("text"), 1200)
         lower = text.lower()
+        combined = " ".join([text, context]).lower()
         basis = f"Cluster representative rule: {text}" if text else "Cluster representative rule."
+
+        if kind in ("generic", "pullback", "price_action"):
+            cal_open = _parse_calendar_open_before_rule(text) or _parse_calendar_open_before_rule(context)
+            if cal_open is not None and ("open" in combined and any(w in combined for w in ("short", "buy", "long"))):
+                add(
+                    {
+                        "block": "calendar_entry",
+                        "basis": basis + " Calendar rule enters at the stated nth-weekday open, so the signal fires on the previous trading bar.",
+                        **cal_open,
+                    }
+                )
+                continue
+            if re.search(r"\bbuy(?:ing)?\b[^.]{0,30}\bclose\b.*?\bsell(?:ing)?\b[^.]{0,30}\bnext\s+open\b", combined):
+                add(
+                    {
+                        "block": "always",
+                        "basis": basis + " Stated rule: buy at the close and sell at the next open.",
+                    }
+                )
+                continue
+            if re.search(r"\bbuy(?:ing)?\b[^.]{0,30}\bopen\b.*?\bsell(?:ing)?\b[^.]{0,30}\bclose\b", combined):
+                add(
+                    {
+                        "block": "always",
+                        "basis": basis + " Stated rule: buy at the open and sell at the close.",
+                    }
+                )
+                continue
+            if "200-day moving average" in combined and "price above" in combined and "price below" in combined:
+                add(
+                    {
+                        "block": "price_vs_ma",
+                        "basis": basis + " Quote: price above the 200-day moving average, stay in the market (buy).",
+                        "ma_type": dflt.PLAIN_MOVING_AVERAGE_TYPE,
+                        "period": 200,
+                        "relation": "above",
+                    }
+                )
+                continue
+            if "expir" not in lower:
+                cal = _parse_calendar_rule(text, mode="entry")
+                if cal is not None:
+                    add(
+                        {
+                            "block": "calendar_entry",
+                            "basis": basis,
+                            **cal,
+                        }
+                    )
+                    continue
 
         if kind == "generic":
             lower_text = lower
@@ -757,13 +841,16 @@ def _map_stop(stop: dict[str, Any], side: str, notes: list[str]) -> dict[str, An
     raise SpecBlock("rule", f"No existing backtest stop block matches the claim stop rule ({block or 'unknown'} / {ind or 'no indicator'}).")
 
 
-def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def _map_target(
+    target: dict[str, Any], side: str, notes: list[str], context: str = ""
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     block = str(target.get("block") or "").strip().lower()
     ind = str(target.get("indicator") or "").strip().lower()
     op = str(target.get("operator") or "").strip().lower()
     text = _one_line(target.get("text"))
     lower = text.lower()
     basis = f"Cluster representative target rule: {text}" if text else "Cluster representative target rule."
+    combined = " ".join([text, context]).lower()
 
     if block == "percentage":
         if re.search(r"average\s+(?:loss|gain)|has\s+resulted|over\s+\d+\s+trades|returns?\s+on\s+the", lower):
@@ -826,6 +913,44 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
             [],
         )
     if block == "exit_condition":
+        if "sell the next open" in combined or "selling the next open" in combined:
+            return (
+                {"block": "none", "basis": basis + " Exit is the stated next open; no fixed price target."},
+                [
+                    {
+                        "block": "next_open_exit",
+                        "basis": basis + " Sell at the next open after entry.",
+                    }
+                ],
+            )
+        if "buy the open and sell the close" in combined or "covers at that session" in combined:
+            return (
+                {"block": "none", "basis": basis + " Exit is the stated session close; no fixed price target."},
+                [
+                    {
+                        "block": "same_bar_close_exit",
+                        "basis": basis + " Sell at the close of the entry session.",
+                    }
+                ],
+            )
+        if "200-day moving average" in combined and "price below" in combined and (
+            "get out" in combined or "sell" in combined
+        ):
+            return (
+                {
+                    "block": "none",
+                    "basis": basis + " Exit is the stated 200-day moving average rule; no fixed price target.",
+                },
+                [
+                    {
+                        "block": "ema_exit",
+                        "basis": basis + " Quote: price below the 200-day moving average, get out (sell).",
+                        "ma_type": dflt.PLAIN_MOVING_AVERAGE_TYPE,
+                        "period": 200,
+                        "relation": "below",
+                    }
+                ],
+            )
         if "inclusion" in lower:
             raise SpecBlock(
                 "rule",
@@ -851,13 +976,28 @@ def _map_target(target: dict[str, Any], side: str, notes: list[str]) -> tuple[di
                 ],
             )
         cal = _parse_calendar_rule(text, mode="exit")
+        cal_basis = basis
+        if cal is None:
+            m = re.search(
+                r"sell(?:s|ing)?\s+at\s+the\s+close\s+of\s+the\s+(first|second|third|fourth|fifth)\s+trading\s+day\s+in\s+("
+                + "|".join(MONTH_WORDS)
+                + r")",
+                combined,
+            )
+            if m:
+                cal = {
+                    "rule": "nth_trading_day",
+                    "month": MONTH_WORDS[m.group(2)],
+                    "nth": ORDINAL_WORDS[m.group(1)],
+                }
+                cal_basis = basis + " Stated exit: " + _one_line(m.group(0), 200) + "."
         if cal is not None:
             return (
-                {"block": "none", "basis": basis + " Calendar exit is modeled as an exit block; no price target."},
+                {"block": "none", "basis": cal_basis + " Calendar exit is modeled as an exit block; no price target."},
                 [
                     {
                         "block": "calendar_exit",
-                        "basis": basis + " Exit at the close when the bar matches the stated calendar date.",
+                        "basis": cal_basis + " Exit at the close when the bar matches the stated calendar date.",
                         **cal,
                     }
                 ],
@@ -1018,9 +1158,9 @@ def _entry_timing(claim: dict[str, Any]) -> str:
             " ".join(str(b.get("text") or "") for b in (claim.get("rules_normalised") or {}).get("entry_blocks") or []),
         ]
     ).lower()
-    if re.search(r"buy at the open|at the opening price|opening price|开盘", text):
+    if re.search(r"buy at the open|at the opening price|buy the open|buying at the open|opening price|开盘", text):
         return "next_open"
-    if re.search(r"close of bar|at the close|on the close|收盘|收在", text):
+    if re.search(r"close of bar|at the close|buying the close|buy the close|on the close|收盘|收在", text):
         return "close_of_bar"
     return "next_open"
 
@@ -1114,7 +1254,11 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
     notes: list[str] = []
     if str(asset_raw or "").strip().upper() in ("GOLD", "XAU", "GC"):
         notes.append("Claim says GOLD; Yahoo GLD ETF daily bars are used as the stored gold daily series.")
-    entry_blocks, entry_notes = _map_entry_blocks(rn, chart_tf, side)
+    context = " ".join(
+        str(rep.get(k) or "")
+        for k in ("title", "quoted_text", "entry_rule", "exit_rule", "stop_rule", "target_rule")
+    )
+    entry_blocks, entry_notes = _map_entry_blocks(rn, chart_tf, side, context=context)
     notes.extend(entry_notes)
     stop_rule_norm = rn.get("stop_rule") or {}
     if not stop_rule_norm and is_blog:
@@ -1129,7 +1273,7 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
             "text": "Plain default signal-bar extreme stop because the claim states no explicit stop.",
         }
     stop_block = _map_stop(stop_rule_norm, side, notes)
-    target_block, exit_blocks = _map_target(rn.get("target_rule") or {}, side, notes)
+    target_block, exit_blocks = _map_target(rn.get("target_rule") or {}, side, notes, context=context)
 
     spec = _base_meta(rep)
     spec.update(

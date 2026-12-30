@@ -103,3 +103,17 @@ KELTNER_ATR_METHOD = "sma"
 
 PREV_CLOSE_LOOKBACK = 1
 """A stated preceding-close exit compares today's close with the close one bar earlier."""
+
+# Scheduled open/close exit mechanics (2026-12-30). These are timing offsets,
+# not claim thresholds: the claim supplies the entry and exit schedule.
+NEXT_OPEN_EXIT_DELAY_BARS = 1
+"""A stated 'sell at the next open' exit fills at the open of the bar after entry."""
+
+SAME_BAR_EXIT_OFFSET_BARS = 0
+"""A stated 'sell at the close' exit fills at the close of the entry bar (offset 0)."""
+
+CALENDAR_SIGNAL_ONE_BAR_BEFORE = 1
+"""A stated 'at the third-Friday open' entry signals on the prior trading bar so the next open is that day."""
+
+PLAIN_MOVING_AVERAGE_TYPE = "sma"
+"""A plain 'moving average' without a named type uses SMA; the period comes from the claim."""

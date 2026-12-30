@@ -4,15 +4,53 @@ title: This Simple Trading Rule Can Make You Money
 source_url: https://quantifiedstrategies.substack.com/p/this-simple-trading-rule-can-make
 source_type: blog
 published_at: '2026-05-08T08:50:17Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (price).
+status: ready
+rule_source: mixed
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  basis: 'Cluster representative rule: Price above: Stay in the market (buy). Quote: price above the 200-day moving average,
+    stay in the market (buy).'
+  ma_type: sma
+  period: 200
+  relation: above
+exit:
+- block: ema_exit
+  basis: 'Cluster representative target rule: Price above: Stay in the market (buy). Price below: Get out (sell). Quote: price
+    below the 200-day moving average, get out (sell).'
+  ma_type: sma
+  period: 200
+  relation: below
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: none
+  basis: 'Cluster representative target rule: Price above: Stay in the market (buy). Price below: Get out (sell). Exit is
+    the stated 200-day moving average rule; no fixed price target.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- 'That’s exactly what Paul Tudor Jones did during the 1987 crash. But here’s the real secret: His strategy was simple. He
-  followed the 200-day moving average. Price above: Stay in the market (buy). Price below: Get out (sell). That one rule helped
-  him avoid massive crashes and protect capital. In fact, this filter kept traders out of the dot-com crash and the 2008 financial
-  crisis.'
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- 'Source videos: 1; latest claim date: 2026-05-08.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
