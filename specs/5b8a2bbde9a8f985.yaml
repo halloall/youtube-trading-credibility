@@ -4,15 +4,55 @@ title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万�
 source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
 source_type: video
 published_at: '2026-12-12T04:12:43Z'
-status: blocked
-rule_source: quoted
-asset: BTC
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
 timeframe: 1d
-blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: ATR.'
 direction_source: quoted
-indicator: ATR
 notes:
-- 外包线收盘涨过昨天的最高价 第二天一开盘就空 说实体这一条是 Larry 书里的 其实书里没有 做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个 ATR ATR 就是过去十四天里 每天最高价和最低价平均差多少 做空就反过来
-  止损放在外包线最高价上面 再多留一个 ATR 回测用的日线 一天是从北京时间早上八点算起的 所以每天八点日线一收完 有信号就马上下单 出场学的是 Larry 有赚就走 开盘既然就是前一天的收盘 那就改成看收盘 哪天收盘比买的价高 日线一收完就卖掉
-  不等大行情
+- 'Transcript: short variant of the outside-bar rule: current high > prior high and low < prior low, body >= 2x prior body,
+  close > prior high, enter short at the next daily open.'
+- 'Transcript: short stop is 1 ATR(14) above the outside-bar high; ATR is described as the 14-day average high-low range.
+  Plain reading uses SMA true-range ATR(14), matching the repo convention and the buy-any-day control spec df5415f05762e4e7.'
+- 'Transcript: exit the short at the first daily close in profit versus the short entry fill; otherwise hold until the stop.
+  One position at a time.'
+- 'The claim quote covers the short variant; the long rule is a separate direction and is not tested in this spec.'
+- 'Binance BTC daily is built from the repo 5m file with UTC 00:00 buckets; the final partial day is kept and counted.'
+- '1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.'
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: outside_bar
+  basis: 'Transcript: current high is higher than the prior high and current low is lower than the prior low (outside bar).'
+- block: body_multiple
+  basis: 'Transcript: the video adds a minimum outside-bar body of at least 2x the prior bar body (min_ratio default 2).'
+  multiple: 2.0
+- block: close_beyond_prev_extreme
+  basis: 'Transcript: short needs the outside-bar close above the prior high (reversal close beyond the prior extreme).'
+  mode: reversal
+exit:
+- block: close_in_profit
+  basis: 'Transcript: short mirrors the long profit exit; exit at the first daily close in profit versus the short entry fill.'
+stop:
+  block: signal_bar_extreme_atr
+  basis: 'Transcript: short stop is above the outside-bar high plus 1 ATR(14); plain reading uses SMA ATR(14).'
+  atr_period: 14
+  atr_mult: 1.0
+  atr_method: sma
+target:
+  block: none
+  basis: 'Transcript: no fixed price target; exit is the first profitable daily close or the stop.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
