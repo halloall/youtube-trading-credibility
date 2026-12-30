@@ -92,9 +92,10 @@ jobs:
             https://envs.sh/5pwdPgCi.bin
             https://envs.sh/O1L3D0at.bin
           )
+          rm -f /tmp/blocked_part_*
           i=0
           for u in "${parts[@]}"; do
-            curl -fsSL --retry 3 --max-time 120 "$u" -o "/tmp/blocked_part_$i"
+            curl -fsSL --retry 3 --max-time 120 "$u" -o "/tmp/blocked_part_$(printf '%02d' "$i")"
             i=$((i+1))
           done
           cat /tmp/blocked_part_* > /tmp/blocked_payload.txz
