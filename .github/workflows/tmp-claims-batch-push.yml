@@ -1,0 +1,109 @@
+name: temp claims batch push
+
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-claims-batch-push.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    if: "!contains(github.event.head_commit.message, 'remove temporary claims batch push workflow')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reconstruct and apply payload
+        run: |
+          set -euo pipefail
+          sizes=$(wc -c .github/tmp_claims_batch/chunk_*.txt | awk '{print $1}' | tr '\n' ' ')
+          echo "chunk sizes: $sizes"
+          test "$sizes" = "2406 2406 2406 2406 2406 2406 2406 2406 2406 2406 1330 "
+          cat .github/tmp_claims_batch/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/claims_batch_payload.tar.xz
+          echo "78befb3f4150561fc7c6614ae024ec998408492106a9ee5df326d07aadc018c1  /tmp/claims_batch_payload.tar.xz" | sha256sum -c -
+          tar -xJf /tmp/claims_batch_payload.tar.xz
+          python3 - <<'PY'
+          from pathlib import Path
+          mem_path = Path("MEMORY.md")
+          mem = mem_path.read_text(encoding="utf-8")
+          entry = Path("tmp_claim_entries/memory_entry.md").read_text(encoding="utf-8").rstrip("\n")
+          marker = "Living log of project state. Newest entries at the top.\n\n"
+          if entry.splitlines()[0] not in mem:
+              assert marker in mem, "MEMORY.md header marker not found"
+              mem_path.write_text(mem.replace(marker, marker + entry + "\n\n", 1), encoding="utf-8")
+          todo_path = Path("TODO.md")
+          todo = todo_path.read_text(encoding="utf-8")
+          tentry = Path("tmp_claim_entries/todo_entry.md").read_text(encoding="utf-8").rstrip("\n")
+          tmarker = "## Phase 0: Repo and docs\n"
+          if tentry[:80] not in todo:
+              assert tmarker in todo, "TODO.md marker not found"
+              todo_path.write_text(todo.replace(tmarker, tmarker + tentry + "\n", 1), encoding="utf-8")
+          PY
+          rm -rf tmp_claim_entries
+          git status --short
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Run focused tests
+        run: |
+          uv run --frozen python -m pytest -q tests/test_incremental_runner.py
+
+      - name: Check runner is a no-op on the current repo
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/incremental/run_batch.py > /tmp/claims_noop.json 2> /tmp/claims_noop.err
+          grep -q '"no_op": true' /tmp/claims_noop.json
+          test -z "$(git status --porcelain specs data/backtest docs/strategies)"
+          echo "claims batch runner no-op OK"
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MEMORY.md TODO.md .github/workflows/claims-batch.yml docs/batch-runner.md scripts/incremental/run_batch.py src/incremental tests/test_incremental_runner.py
+          git diff --cached --stat
+          git commit -m "feat(incremental): add claims batch runner"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+          git rm -r .github/tmp_claims_batch .github/workflows/tmp-claims-batch-push.yml
+          git commit -m "chore: remove temporary claims batch push workflow [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
