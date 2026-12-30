@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-30T12:52:38Z
-Total needs_human claims: 12782
+Generated: 2026-12-30T17:35:06Z
+Total needs_human claims: 12804
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -6693,12 +6693,30 @@ decision:
 
 decision: 
 
+## Data Trader - 7c9e9f1710315bb9
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: GOLD SIGNAL JUST WENT LIVE. 🔗 CLICK HERE TO ENTER PRESTIGE
+
+decision: 
+
 ## Data Trader - 9e8b2bd735a28704
 - confidence: 0.25
 - testability: partly_testable
 - assets: COIN
 - timeframe: -
 - quote: But before that, I want to quickly mention that every single day I share daily market analysis and trade setups inside my free Telegram community. For example, I shared a buy setup on a coin called Sui, and just 1 week later, it was up 22%. Members who took that setup were able to capitalize on that move.
+
+decision: 
+
+## Data Trader - aa0fcf885dae6648
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The New York Session was a CLEAN one. Prestige members cashed in on our Gold BUY today. 💰
 
 decision: 
 
@@ -7089,6 +7107,24 @@ decision:
 
 decision: 
 
+## Data Trader - a2ad89f6aa7c2941
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: BANGG. Our New York BUY is CLOSED and the profits are BANKED inside Prestige.
+
+decision: 
+
+## Data Trader - d6a27be2f590ee96
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ‼️Join Members making $50~$100 a DAY copying our trades inside Prestige. Only takes 10 minutes from registering to joining us and making money. 🔗 CLICK HERE TO ENTER PRESTIGE FOR FREE
+
+decision: 
+
 ## Data Trader - e3964d7da37f1360
 - confidence: 0.1
 - testability: not_testable
@@ -7305,12 +7341,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - ffc8e2ee8ae5e7f2
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: So what I'm expecting the price to do is once the movement is happening, we are seeing maybe break of talk to the downside on the 15 minutes on the 5 minutes time frame I'm gonna expect the price to keep breaking short in downside so it can get to this buy zone and once it gets to this buy zone I'll give a good change of character that's a good sign that it's gonna
+
+decision: 
+
 ## Day Trading Geek - 2cc4de5ffa4dd2bf
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: I started selling from this zone. Notice my the sale I had, but there was this four hour time frame buy key level, which is a major support level that the price got to. So price got there and started buying, but I was still looking to sell, right? And if you even check your daily, it was also there. Notice a daily time frame key level as well.
+
+decision: 
+
+## Day Trading Geek - 3c7473341625a8a1
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: We remove this last number right here again I get about 43 pips. So in this very single tune I'm risking 43 pips stop loss and if you pay attention to the next trade on history remove it at 8000 for the decimal remove it at 8000 I'm risking 64 pips on this very trade now knowing that I'm risking for three pips
 
 decision: 
 
@@ -7356,6 +7410,24 @@ decision:
 - assets: BTC
 - timeframe: 15m
 - quote: I'm using a 15 minutes time frame order block right here. Close your BTC to the then set this new limit. Then wait for this All right guys, set sell limits, manage risk wisely and let's see how it goes. So finally we got a setup on BTC. So what I'm going to do next is to check out the other BTC chart.
+
+decision: 
+
+## Day Trading Geek - a1354253d0582106
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: I have them for you the major structure and what I do on those I have an friend is to see the major structure and then mark out major key levels it can be the major key level for buy which are major support resistance to buy that I'm a supposed to get to from before I from a daily from weekly whichever one then on my two different as we are not going to pick my treats
+
+decision: 
+
+## Day Trading Geek - a898903c4e281b94
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 5m
+- quote: This is a new low and price went up and then went up to break that way now What am I focus on and focus on my 15 minutes time frame break of structure same way if I was any five minutes I'm going to focus on my 5 minutes time frame breakout structure and I don't just focus blindly on the 5 minutes time frame breakup structure or the 50 minutes time frame breakup structure
 
 decision: 
 
@@ -7611,6 +7683,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 3319068b4e7d79f3
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 5m
+- quote: to this buy zone and once it gets to this buy zone I'll give a good change of character that's a good sign that it's gonna buy then I'll start looking for buys why because at that zone it has given the change of character on the same 5 minutes and 15 minutes then I'm looking for buys because we're not seeing break of structure to the upside it's simple as this now
+
+decision: 
+
 ## Day Trading Geek - 3849e25c97309935
 - confidence: 0.4
 - testability: partly_testable
@@ -7680,6 +7761,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: So, this is still a valid order block if it comes back. Still a valid buy order block. Then, if you give us a turn of character, we'll sell from there. So, for now, no clear setup on gold. Let's Anyways, let's check out another gold chart.
+
+decision: 
+
+## Day Trading Geek - 497f71801c9440e4
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: not focused on that break of structure I'm not taking three pieces of that break of structure but rather taking three pieces of the break of structure that's gonna happen on my entry time frame which are the five minutes and the 15 minutes time frame break of structure and this is This is always very easy, right?
 
 decision: 
 
@@ -8268,6 +8358,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 2453cd7c830145fa
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: So over here, if you watch closely, this is a good sell trade I caught last week. And if you pay attention, this was when I had this very good trade sell. This was when I took the entry. This was when I took the trade. And this very trade gave me about 8 RRO, meaning I got times 8 of what I was risking.
+
+decision: 
+
 ## Day Trading Geek - 26ed03f72a4bb13d
 - confidence: 0.3
 - testability: partly_testable
@@ -8340,6 +8439,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 8ecc66361f364776
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: And like I said, these ads actually help me to secure payout. And if you watch the analysis is very simple. All you need is your breakout structure and this shows you the direction who is dominating. But if it's a bullet or a bearish, then your order block is the last opponent can do. Very easy to know.
+
+decision: 
+
 ## Day Trading Geek - 9aca0478c980feb3
 - confidence: 0.3
 - testability: partly_testable
@@ -8382,6 +8490,24 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: Was I the only one? How many of you had the same trade on the same trade on good and good went crazy yesterday? Now from a weekly, I still going to use the same zone as a breakout. So if I mark it out with my box, I'm using my long week to just mark it out like this. But if I'm going to use my box, it will be me marking out this actual black candle like this.
+
+decision: 
+
+## Day Trading Geek - c87205379dca2683
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: If you're not risking $50, $10,000, $20,000, you can do the same thing. $1000 divided by the four three pips, which is going to give me about 23.7, then divide by 10 is going to give the exact lot size to So on this very trade I can make this 2.3, 2 lot size on this very trade and that's gonna make me lose between the red of 900 to 1000 dollars on this very single trade.
+
+decision: 
+
+## Day Trading Geek - c8dbfe403b724616
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Get a liquidity and then you think you're trading from your order block. We are stop loss Protected and they are think profit. You can target any risk to road ratio on average I love to go for one is to forest the road ratio You can go for one is to two one is to one one is to ten depend on what works for you consistently Or if you are new I will advise once or three Boopa
 
 decision: 
 
@@ -8490,6 +8616,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: And if you pay attention to this um message I posted earlier today, um I'm not looking bullish on BTC because if you pay attention, I um dropped this and I said BTC, you thinking what I'm thinking. So I was I marked out possible buy possible buy view on BTC. So might see some buys on BTC which we are going to analyze together so we can have a bias for the new week.
+
+decision: 
+
+## Day Trading Geek - 12e436de135ecb68
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: I trade the internal moves, the internal moves that are going to happen. And these are internal moves now from lower time frame. Like I said, the day to that, I mean day to that, from lower time frame and this time frame are my entry time frame. Now on this time frame, which are mostly my 15 minutes, 5 minutes, 30 minutes, 1 hour, that's my highest. My highest, my highest is always 1 hour, right?
 
 decision: 
 
@@ -8718,6 +8853,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 439c0ff381281f59
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Now let's say everybody wants to buy from or everybody like this one sell. Everybody wants to sell from this same zone, like my sale, I did sell from here. Now everybody wants to sell, you want to say I want to sell or that's what I want to sell. Now if everybody wants to sell from here, it's not just interest is also selling from here.
+
+decision: 
+
 ## Day Trading Geek - 440a40abb5c6c76d
 - confidence: 0.25
 - testability: partly_testable
@@ -8742,6 +8886,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: Price sold from this other order block. Remember like I told you guys that if the order block is not clear you can always switch to a different time frame. So this was the order block price sold from. This 15 minutes time frame order block directly from this key level from directly from this level. Right?
+
+decision: 
+
+## Day Trading Geek - 4d4fbe2abc434461
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Now, because the previous video I did that I talked on liquidity, liquidity is important because once you take a trade and then there's no liquidity, because the actions are going to be stopped out and you're going to call it manipulation. Now let's say everybody wants to buy from or everybody like this one sell. Everybody wants to sell from this same zone, like my sale, I did sell from here.
 
 decision: 
 
@@ -9213,6 +9366,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - bfd5ec6bb2c3e47f
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: It's a long week on a 15% price, but on a 5% price, and if you check, again, it's that this we have our last opposite end of the loop. So this blue can do right here. The last opposite end before price started going down, that was where the order block was at and that was where the price came back to and then started selling from there. Remember, with the brick of structure.
+
+decision: 
+
 ## Day Trading Geek - c053d744d90bfc9b
 - confidence: 0.25
 - testability: partly_testable
@@ -9303,6 +9465,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - d1c15b30ca6d151b
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Immediately this telepathy happened. I knew that the price was gonna start selling right and pay attention That was where I started looking for my first sale and this was where I got my trade and like I said I'm gonna talk on the PY everything I use What I love to make use of is the last opposite candle before the price start moving.
+
+decision: 
+
 ## Day Trading Geek - d4ca6653d1407f1d
 - confidence: 0.25
 - testability: partly_testable
@@ -9336,6 +9507,24 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: Though you might still sell or and then get stopped out, which can happen, where you get stopped out before the sell will happen. But buys was not ideal. Though on the 5 minutes time frame, there was a buy opportunity that presented itself. I'm going to show you guys, but you can notice what actually led to price more doing more sales because the buy was just um for retracement.
+
+decision: 
+
+## Day Trading Geek - d8dcc75204ee7c7c
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: So if they feel the people to figure out that there's a high chance that you will be stopped out. Meaning if I'm taking the sale from here as well, I'll be stopped out. Meaning I will, the private hit my stop loss before it will start going down. But if there's liquidity in the market, price will start moving without stopping me out. So that's why I need to have the zone protecting my zone.
+
+decision: 
+
+## Day Trading Geek - dab3dec671fdf441
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: very zone so immediately we enter a sale from this very zone now what you get stopped out I get stopped out boy they're not sell from there I didn't join you to sell from there because I understand that price will likely pay down this zone many people will be stopped out if they sell from here and then this is a more better zone to sell from. So this is a 15% order block as well.
 
 decision: 
 
@@ -12549,6 +12738,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: However, each are marred by emotional pitfalls, and no trader can succeed unless these emotions are addressed, ensuring they do not interfere with trading judgments. One of the ways we can address these emotions is to create rules. These rules will help us identify opportunities, execute our entry, or exit trades, and manage position size and risk. Evidence Check
+
+decision: 
+
+## Financial Wisdom - a8d76c3e79728759
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The name of the game is perseverance. Once you have committed to a style, try to know everything that is to be known about the style. That includes the entries, exits, risk management, position-sizing, best environments to trade your style, and the setbacks that the style faces. This should help you prepare for every eventuality and keep you executing one style with laser “focus”. Good luck!
 
 decision: 
 

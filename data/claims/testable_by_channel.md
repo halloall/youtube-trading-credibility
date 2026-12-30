@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T12:52:38Z
+Generated: 2026-12-30T17:35:06Z
 Total testable claims: 821
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
@@ -76,7 +76,7 @@ No testable claims.
 | 73e9d41f62ddd389 | NQ | - | entry: That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. / stop: And that's that's the reason why I should have had my stop loss at that price level or just above it because if it's going to go there, it... |
 | 775eef2485eeb021 | QQQ | - | entry: [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? / stop: And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at least 10% of you are contemplating doing something similar to th... |
 
-## 老冯交易 | Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
+## Laofeng Trading (laofeng-trading, UC6WClMPoj6kuZCG556SWnBg) - 0 testable
 
 No testable claims.
 
