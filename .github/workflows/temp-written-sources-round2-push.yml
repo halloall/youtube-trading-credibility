@@ -1,0 +1,45 @@
+name: temp-written-sources-round2-push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Overlay written-sources round 2 files and push
+        env:
+          TARBALL_URL: https://tmpfiles.org/dl/1798623904.7e618d836265c02f/wVejwqA38u7H/blog_round2.tgz
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/blog_round2.tgz "$TARBALL_URL"
+          mkdir -p /tmp/blog_round2
+          tar -xzf /tmp/blog_round2.tgz -C /tmp/blog_round2
+          cp -a /tmp/blog_round2/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Add round 2 free written sources: 5 channels, 112 posts" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo pushed
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 5
+          done
+          echo "push failed after retries" >&2
+          exit 1
