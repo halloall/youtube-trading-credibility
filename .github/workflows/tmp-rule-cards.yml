@@ -22,8 +22,8 @@ jobs:
         run: |
           cat .github/tmp_rule_cards/u0 .github/tmp_rule_cards/u1 .github/tmp_rule_cards/u2 .github/tmp_rule_cards/u3 .github/tmp_rule_cards/u4 .github/tmp_rule_cards/u5 | sed 's/^DATA://' | base64 -d > /tmp/rule_cards_payload.tar.gz
           tar -xzf /tmp/rule_cards_payload.tar.gz
-          git apply site.patch
-          rm site.patch
+          git apply tmp/site.patch
+          rm -rf tmp
       - name: Install uv
         uses: astral-sh/setup-uv@v6
         with:
