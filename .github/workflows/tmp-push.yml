@@ -40,15 +40,7 @@ jobs:
           cat .github/workflows/tmp-code-00.b64 .github/workflows/tmp-code-01.b64 .github/workflows/tmp-code-02.b64 .github/workflows/tmp-code-03.b64 | tr -d '\n' > /tmp/code.b64
           echo "4d1ed0e2eb22a498c895b7c7380a8a1c8d33804d825a28f3769dda109a63328e  /tmp/code.b64" | sha256sum -c -
           base64 -d /tmp/code.b64 | xz -d > /tmp/code.patch
-          git apply --3way /tmp/code.patch
-          git add .github/workflows/youtube-backfill.yml docs/youtube-extraction.md src/youtube tests/youtube
+          git apply --3way --exclude=.github/workflows/youtube-backfill.yml /tmp/code.patch
+          git add docs/youtube-extraction.md src/youtube tests/youtube
           git commit -m "feat(youtube): wall-window whisper batch cap, per-proxy audio retry, push path [skip ci]"
-          push_retry
-      - name: remove temp push files
-        shell: bash
-        run: |
-          set -euo pipefail
-          source /tmp/push_retry.sh
-          git rm -q .github/workflows/tmp-push.yml .github/workflows/tmp-code-00.b64 .github/workflows/tmp-code-01.b64 .github/workflows/tmp-code-02.b64 .github/workflows/tmp-code-03.b64
-          git commit -m "chore: remove temporary push workflow and payload [skip ci]"
           push_retry
