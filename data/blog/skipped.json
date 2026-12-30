@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:42:07Z",
+  "updated_at": "2026-12-30T07:10:47Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -162,19 +162,9 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "web-quantifiedstrategies",
-      "channel_name": "Quantified Strategies",
-      "channel_slug": "quantified-strategies",
-      "type": "html_index",
-      "base_url": "https://www.quantifiedstrategies.com/",
-      "free": "free",
-      "match": "different_content",
-      "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
-    },
-    {
-      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "channel_name": "Financial Wisdom",
-      "channel_slug": "financial-wisdom",
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "channel_name": "Swing Trading and Coffee",
+      "channel_slug": "swing-trading-and-coffee",
       "type": "none",
       "base_url": "",
       "free": "none",
@@ -182,9 +172,9 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "channel_name": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "channel_name": "Simple Swing Trading",
+      "channel_slug": "simple-swing-trading",
       "type": "none",
       "base_url": "",
       "free": "none",
@@ -202,16 +192,6 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
-      "channel_name": "Data Trader",
-      "channel_slug": "data-trader",
-      "type": "none",
-      "base_url": "",
-      "free": "none",
-      "match": "none",
-      "reason": "no written source"
-    },
-    {
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
       "channel_name": "美股大数据",
       "channel_slug": "stockwe",
@@ -222,6 +202,86 @@
       "reason": "no written source"
     },
     {
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "channel_name": "罗尼的图表",
+      "channel_slug": "luoni-charts",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCQ_ur3qOQhzPLpX5zNk9lWQ",
+      "channel_name": "AI賦能:量化交易策略Lab(原財富自由大師的頻道)",
+      "channel_slug": "quantrich-lab",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCph2WI_i_AVpsxsDfSZ3w6w",
+      "channel_name": "布欧的量化日记",
+      "channel_slug": "quant-buou",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "web-quantifiedstrategies",
+      "channel_name": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "type": "rss",
+      "base_url": "https://quantifiedstrategies.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://quantifiedstrategies.substack.com/feed"
+    },
+    {
+      "channel_id": "web-quantifiedstrategies",
+      "channel_name": "Quantified Strategies",
+      "channel_slug": "quantified-strategies",
+      "type": "html_index",
+      "base_url": "https://www.quantifiedstrategies.com/",
+      "free": "free",
+      "match": "different_content",
+      "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
+    },
+    {
+      "channel_id": "web-algomatictrading",
+      "channel_name": "Algomatic Trading Database",
+      "channel_slug": "algomatic-trading-database",
+      "type": "rss",
+      "base_url": "https://algomatictrading.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algomatictrading.substack.com/feed"
+    },
+    {
+      "channel_id": "web-algoadvantage",
+      "channel_name": "The Algorithmic Advantage",
+      "channel_slug": "algorithmic-advantage",
+      "type": "rss",
+      "base_url": "https://algoadvantage.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://algoadvantage.substack.com/feed"
+    },
+    {
+      "channel_id": "web-hangukquant",
+      "channel_name": "HangukQuant Research",
+      "channel_slug": "hangukquant-research",
+      "type": "rss",
+      "base_url": "https://hangukquant.substack.com/feed",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: robots.txt disallows https://hangukquant.substack.com/feed"
+    },
+    {
       "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
       "channel_name": "Trade with Pat",
       "channel_slug": "trade-with-pat",
@@ -230,6 +290,66 @@
       "free": "paid",
       "match": "none",
       "reason": "paid source"
+    },
+    {
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "channel_name": "美投讲美股",
+      "channel_slug": "meitou",
+      "type": "html_index",
+      "base_url": "https://www.jdbinvesting.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
+    },
+    {
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "channel_name": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "channel_name": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "channel_name": "Data Trader",
+      "channel_slug": "data-trader",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+      "channel_name": "交易倫 - AT",
+      "channel_slug": "luntrading",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "channel_name": "已泰",
+      "channel_slug": "yitalks",
+      "type": "x",
+      "base_url": "https://x.com/YiTalksx",
+      "free": "login",
+      "match": "none",
+      "reason": "login wall (X requires login)"
     }
   ]
 }
