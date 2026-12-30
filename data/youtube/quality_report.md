@@ -1,7 +1,7 @@
 # Transcript quality report
 
-Generated: 2026-12-30T03:43:58Z
-Stored transcripts: 792 | Flagged: 8
+Generated: 2026-12-30T04:37:47Z
+Stored transcripts: 795 | Flagged: 8
 Thresholds: CJK 40.0 chars/min, Latin 120.0 chars/60s, empty < 50 chars, truncated gap > 60.0 s, repetitive >= 5 repeats and >= 0.2 char share
 
 ## Totals by channel and reason
@@ -17,11 +17,13 @@ Swing Trading and Coffee          1       0      0         0         0          
 The Inner Circle Trader         107       4      0         0         4          0
 The Rumers                       82       0      0         0         0          0
 XTrader猫姐美股                      15       2      0         2         0          0
+交易倫 - AT                          1       0      0         0         0          0
 布欧的量化日记                           2       2      2         1         0          0
 投机实验室                            81       0      0         0         0          0
 牛顿师兄                              5       0      0         0         0          0
 罗尼交易指南                           48       0      0         0         0          0
 美股投资网                           123       0      0         0         0          0
+老冯交易 | Laofeng Trading            2       0      0         0         0          0
 
 ## Totals by reason
 

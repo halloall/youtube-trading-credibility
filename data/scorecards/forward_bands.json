@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:13:41+00:00",
+  "generated_at": "2026-12-30T04:35:14+00:00",
   "computed_on": "2026-12-30",
   "source": "data/forward/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -31,7 +31,7 @@
     "min_mean_excess_return": 0.0
   },
   "separate_from_backtest_bands": true,
-  "channel_count": 10,
+  "channel_count": 11,
   "channels": [
     {
       "name": "Algomatic Trading Database",
@@ -373,6 +373,41 @@
           "mean_excess_return": -0.02710431364434205,
           "band": "black",
           "reason": "Black: mean excess return -2.71% is not above 0 or hit rate 14.5% is below 50% across 69 scored calls."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "老冯交易 | Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "calls": 1,
+      "horizons": {
+        "1w": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1y": {
           "n": 0,

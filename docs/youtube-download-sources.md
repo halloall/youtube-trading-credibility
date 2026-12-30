@@ -180,6 +180,11 @@ Every run below is one 90-minute audio batch from `youtube-backfill.yml` (shorte
 
 Totals after four runs: 57 videos, 353.1 audio min, 75.9 wall min, average realtime 0.215x, 104,844 chars, queue 438 -> 381, ledger 79/500 (421 requests left this month). Faster decode gives ~0.16-0.29x realtime (about 2-3x faster than the old ~0.5x), so 90 min audio takes 14-26 min wall on a 4-thread Actions runner.
 
+### Discovery five promotion batch (2026-12-30)
+
+- Five owner-approved discovery picks were added to `channels.yaml`: 已泰, Laofeng Trading, Financial Wisdom, Data Trader, 交易倫 - AT. All 64 RSS rows dated in the last 12 months (15/15/15/4/15) were queued as `route: whisper`; `/videos` showed 73/294/171/56/74 uploads. Data Trader's 11 older RSS rows stayed out of the queue.
+- Pool refresh `--probe-limit 1000 --probe-workers 80` found 43 usable proxies. The whisper batch made 12 queued-video proxy attempts (3 ok, 9 failed = 25.0%) and stored 3 transcripts (17.2 audio min, about 0.8 audio min per wall min); 2 rows were unavailable after 3 tries. The batch was stopped after 3 transcripts (below the 60-video / 240-audio-minute cap); 59 rows for these channels remain queued, 582 rows in the queue overall.
+
 ### Workspace first batch notes (2026-12-30)
 
 - `_whisper_video` keeps downloaded audio under `data/youtube/audio_cache/<video_id>/` if whisper fails or is interrupted; later drains reuse it and delete it after a successful transcript. `--whisper-max-videos` caps one batch (default 0 = no cap). `source == whisper` rows become `unavailable` with `transcript_reason: audio_unavailable` and `route: null` only after the proxy pool exhausts the configured attempts (3 for this batch).

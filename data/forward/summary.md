@@ -1,6 +1,6 @@
 # Forward-return scoring
 
-Generated: 2026-12-30T04:04:21+00:00
+Generated: 2026-12-30T04:35:11+00:00
 Price data through: 2026-12-29
 
 **Fees:** No fees or slippage are applied to forward returns.
@@ -21,18 +21,18 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 ## Input counts
 
-- `claims_total`: 9128
-- `directional_claims`: 3439
-- `directional_with_stored_asset`: 1453
-- `directional_without_stored_asset`: 1986
+- `claims_total`: 9154
+- `directional_claims`: 3451
+- `directional_with_stored_asset`: 1454
+- `directional_without_stored_asset`: 1997
 - `directional_missing_source_date`: 134
-- `eligible_claims`: 1319
-- `eligible_calls`: 1397
-- `calls_before_dedup`: 1533
+- `eligible_claims`: 1320
+- `eligible_calls`: 1398
+- `calls_before_dedup`: 1534
 - `multi_asset_claims`: 193
 - `scored_calls_by_horizon`: 1w=1349, 1m=1245, 1q=956, 1y=196
-- `date_source_split`: claim=658, video=739, post=0, none=134 (none = excluded claims with a stored asset but no date source)
-- `excluded_by_reason` (directional claims): no_asset=1983, no_date=134, unknown_ticker=3, no_price_on_date=0
+- `date_source_split`: claim=659, video=739, post=0, none=134 (none = excluded claims with a stored asset but no date source)
+- `excluded_by_reason` (directional claims): no_asset=1994, no_date=134, unknown_ticker=3, no_price_on_date=0
 - `ambiguous_claims`: 220 (asset left empty with reason)
 - Directional claims with a stored asset but no source date, by channel:
   - The Inner Circle Trader: 22
@@ -44,15 +44,15 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 
 | Horizon | Scored | Out total | No asset | No date | Unknown ticker | No price on that date |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 week (5 trading days) | 1349 | 2168 | 1983 | 134 | 3 | 48 |
-| 1 month (21 trading days) | 1245 | 2272 | 1983 | 134 | 3 | 152 |
-| 1 quarter (63 trading days) | 956 | 2561 | 1983 | 134 | 3 | 441 |
-| 1 year (252 trading days) | 196 | 3321 | 1983 | 134 | 3 | 1201 |
+| 1 week (5 trading days) | 1349 | 2180 | 1994 | 134 | 3 | 49 |
+| 1 month (21 trading days) | 1245 | 2284 | 1994 | 134 | 3 | 153 |
+| 1 quarter (63 trading days) | 956 | 2573 | 1994 | 134 | 3 | 442 |
+| 1 year (252 trading days) | 196 | 3333 | 1994 | 134 | 3 | 1202 |
 
 ## Deduplication
 
 - Rule: One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.
-- Calls before dedup: 1533; removed: 136; remaining: 1397
+- Calls before dedup: 1534; removed: 136; remaining: 1398
 - By channel (removed / remaining):
   - Algomatic Trading Database: 2 removed, 37 remaining
   - HangukQuant Research: 0 removed, 4 remaining
@@ -64,6 +64,7 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
   - The Rumers: 13 removed, 128 remaining
   - 投机实验室: 23 removed, 242 remaining
   - 罗尼交易指南: 45 removed, 214 remaining
+  - 老冯交易 | Laofeng Trading: 0 removed, 1 remaining
 
 ## Per channel
 
@@ -156,3 +157,12 @@ Assets are mapped through `config/asset_aliases.yaml` to stored daily tickers. A
 | 1 month (21 trading days) | 151 | 27.8% | -1.58% | -2.72% | 53 open, 10 no next bar | Approximate t-like statistic = -3.62 from 151 scored calls; this is a rough signal, not proof. |
 | 1 quarter (63 trading days) | 69 | 14.5% | -2.71% | +0.00% | 135 open, 10 no next bar | Approximate t-like statistic = -4.87 from 69 scored calls; this is a rough signal, not proof. |
 | 1 year (252 trading days) | 0 | — | — | — | 204 open, 10 no next bar | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+
+### 老冯交易 | Laofeng Trading (1 calls)
+
+| Horizon | Sample size (n) | Hit rate | Avg excess return | Median excess return | Open / no next bar | Confidence note |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 1 week (5 trading days) | 0 | — | — | — | 1 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 month (21 trading days) | 0 | — | — | — | 1 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 quarter (63 trading days) | 0 | — | — | — | 1 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |
+| 1 year (252 trading days) | 0 | — | — | — | 1 open | **TOO SMALL** — Too small to mean anything: 0 scored calls at this horizon (minimum 30). |

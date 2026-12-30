@@ -1,0 +1,74 @@
+{
+  "claim_id": "9570b903aac1675d",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "pxBhtnLOtm0",
+  "source_url": "https://www.youtube.com/watch?v=pxBhtnLOtm0",
+  "published_at": "2026-12-21T20:04:43Z",
+  "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+  "language": "zh-Hans",
+  "quoted_text": "继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了",
+  "exit_rule": "继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十",
+  "stop_rule": null,
+  "target_rule": "继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "百分之五十"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

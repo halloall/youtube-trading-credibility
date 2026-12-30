@@ -1,0 +1,70 @@
+{
+  "claim_id": "740305711ba7301d",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "aSZzhnfOVkE",
+  "source_url": "https://www.youtube.com/watch?v=aSZzhnfOVkE",
+  "published_at": "2026-08-15T12:15:15Z",
+  "title": "大訂單都在哪裡出手？",
+  "language": "zh-Hant",
+  "quoted_text": "你就會發現到 其實流動性在哪裡 外面也可以有流動性 所以這其實就是我們要找的地方 昨日的高地位 就是我們判斷高流動性的地方 當然它不只是可以 只是昨日高地位罷了 它也可以是上週日高地位 上個月的高地位都可以 所以我們來看一下這一張圖 然後你會發現到 價格這邊發生了突破 照理來說大家都會想要去做多的 因為趨勢都很正常 然後搶動能有釋放 然後你用趨勢線 趨勢線破位 可以做 然後普通的破位交易 可以做 圖形交易 頭肩型破壞 也可以做 很多人都會想要去做多 但是為什麼會虧錢呢 有用性在哪裡",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "所以我们來看一下这一張图 然后你會發現到 价格这边發生了突破 照理來說大家都會想要去做多的 可以做 图形交易 頭肩型破壞 也可以做 很多人都會想要去做多 但是为什麼會亏钱呢 有用性在哪裡",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    430,
+    2673
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "所以我们來看一下这一張图 然后你會發現到 价格这边發生了突破 照理來說大家都會想要去做多的"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

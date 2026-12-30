@@ -720,3 +720,8 @@ Outputs: `data/claims/blog_video_matches.json` and
 `data/claims/blog_video_matches.md`. Re-run with
 `python3 scripts/claims/match_blogs.py`, then
 `python3 scripts/claims/build_clusters.py --idea-window-days 14`.
+
+## Discovery five promotion pass (2026-12-30)
+
+- Five new channels were promoted and scanned: 已泰, Laofeng Trading, Financial Wisdom, Data Trader, 交易倫 - AT. Free whisper audio produced 3 transcripts (Laofeng 2, 交易倫 - AT 1); the other three channels have no stored text yet.
+- New claims: 26 total, 0 testable. Laofeng 13 (10 partly_testable, 3 not_testable); 交易倫 - AT 13 (9 partly_testable, 4 not_testable). Totals 9,154 claims across 13 channels; testable 816 unchanged, partly_testable 3,827, not_testable 4,511. Clusters stay 395; there are 0 complete clusters from these five channels, so no new specs were built or run.

@@ -1,0 +1,80 @@
+{
+  "claim_id": "4925265ac5591302",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "pxBhtnLOtm0",
+  "source_url": "https://www.youtube.com/watch?v=pxBhtnLOtm0",
+  "published_at": "2026-12-21T20:04:43Z",
+  "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+  "language": "zh-Hans",
+  "quoted_text": "今天是21号 星期一 我们先来看一下盘钱的走距 今天在盘钱的价格已经拿掉了上周五的高点 2815.75已经拿掉了 那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱 在这个O盘拿到压盘高点以后 在每盘向下形成一个回调 那么这里目前形成一个看空的CSD 15分钟头呢 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些 直损已经很小了 也就是20个点 现在我把它拉到B的位置 我们第一个目标位是这里 这个低点 一几部分也就是28190",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1208
+  ],
+  "context_fill_parts": [
+    "target",
+    "target_or_exit"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "open",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

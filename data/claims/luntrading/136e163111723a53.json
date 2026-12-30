@@ -1,0 +1,68 @@
+{
+  "claim_id": "136e163111723a53",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "aSZzhnfOVkE",
+  "source_url": "https://www.youtube.com/watch?v=aSZzhnfOVkE",
+  "published_at": "2026-08-15T12:15:15Z",
+  "title": "大訂單都在哪裡出手？",
+  "language": "zh-Hant",
+  "quoted_text": "在我们了解 就是流动性位置在哪里之前你就要了解流动性到底是什么 流动性就是买家跟卖家之间的博弈 当一个市场买家大过卖家的时候 他就會撕狠價格就只會往一個方向前進 但是當價格加速離開 非常激烈的離開時候 這個時候兩件事情會發生 在這邊買入的人 因為價格急速離開 他們都會提早離開 他們會提早出場 因為價格不斷的被推得更高了之後 誰會很不開心 賣家會很不開心 所以他們會做什麼事呢 越來越高之後 你就會看到賣家其實越來越激烈的 想要把價格給打下來 打到一個他們覺得合理的位置之後 他們也會離開",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "这个时候两件事情會發生 在这边买入的人 因为价格急速离开 他们都會提早离开 他们會提早出场",
+  "exit_rule": "这个时候两件事情會發生 在这边买入的人 因为价格急速离开 他们都會提早离开 他们會提早出场",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    1899
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这个时候两件事情會發生 在这边买入的人 因为价格急速离开 他们都會提早离开 他们會提早出场"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

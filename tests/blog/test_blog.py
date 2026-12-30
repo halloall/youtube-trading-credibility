@@ -263,10 +263,10 @@ def test_parse_sitemap():
 
 def test_sources_yaml_is_valid():
     channels = load_sources("data/youtube/sources.yaml")
-    assert len(channels) == 39
+    assert len(channels) == 43
     tracked = [c for c in channels if c.tracked]
-    assert len(tracked) == 25
-    assert len(channels) - len(tracked) == 14
+    assert len(tracked) == 30
+    assert len(channels) - len(tracked) == 13
     written = {c.name: c for c in channels if c.channel_id.startswith("web-")}
     assert set(written) == {
         "Quantified Strategies",

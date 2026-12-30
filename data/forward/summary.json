@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:04:21+00:00",
+  "generated_at": "2026-12-30T04:35:11+00:00",
   "price_data_through": "2026-12-29",
   "horizons": [
     {
@@ -32,7 +32,7 @@
     "crypto": "BTC-USD"
   },
   "date_source_split": {
-    "claim": 658,
+    "claim": 659,
     "video": 739,
     "post": 0,
     "none": 134
@@ -41,8 +41,8 @@
   "dedup": {
     "rule": "One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.",
     "removed": 136,
-    "remaining": 1397,
-    "calls_before": 1533,
+    "remaining": 1398,
+    "calls_before": 1534,
     "removed_by_channel": {
       "Algomatic Trading Database": 2,
       "PyQuant News": 1,
@@ -64,7 +64,8 @@
       "The Inner Circle Trader": 338,
       "The Rumers": 128,
       "投机实验室": 242,
-      "罗尼交易指南": 214
+      "罗尼交易指南": 214,
+      "老冯交易 | Laofeng Trading": 1
     }
   },
   "horizon_outcomes": {
@@ -72,60 +73,60 @@
       "label": "1 week",
       "trading_days": 5,
       "scored": 1349,
-      "out_total": 2168,
+      "out_total": 2180,
       "out_by_reason": {
-        "no_asset": 1983,
+        "no_asset": 1994,
         "no_date": 134,
         "unknown_ticker": 3,
-        "no_price_on_date": 48
+        "no_price_on_date": 49
       }
     },
     "1m": {
       "label": "1 month",
       "trading_days": 21,
       "scored": 1245,
-      "out_total": 2272,
+      "out_total": 2284,
       "out_by_reason": {
-        "no_asset": 1983,
+        "no_asset": 1994,
         "no_date": 134,
         "unknown_ticker": 3,
-        "no_price_on_date": 152
+        "no_price_on_date": 153
       }
     },
     "1q": {
       "label": "1 quarter",
       "trading_days": 63,
       "scored": 956,
-      "out_total": 2561,
+      "out_total": 2573,
       "out_by_reason": {
-        "no_asset": 1983,
+        "no_asset": 1994,
         "no_date": 134,
         "unknown_ticker": 3,
-        "no_price_on_date": 441
+        "no_price_on_date": 442
       }
     },
     "1y": {
       "label": "1 year",
       "trading_days": 252,
       "scored": 196,
-      "out_total": 3321,
+      "out_total": 3333,
       "out_by_reason": {
-        "no_asset": 1983,
+        "no_asset": 1994,
         "no_date": 134,
         "unknown_ticker": 3,
-        "no_price_on_date": 1201
+        "no_price_on_date": 1202
       }
     }
   },
   "input_counts": {
-    "claims_total": 9128,
-    "directional_claims": 3439,
-    "directional_with_stored_asset": 1453,
-    "directional_without_stored_asset": 1986,
+    "claims_total": 9154,
+    "directional_claims": 3451,
+    "directional_with_stored_asset": 1454,
+    "directional_without_stored_asset": 1997,
     "directional_missing_source_date": 134,
-    "eligible_claims": 1319,
-    "eligible_calls": 1397,
-    "calls_before_dedup": 1533,
+    "eligible_claims": 1320,
+    "eligible_calls": 1398,
+    "calls_before_dedup": 1534,
     "multi_asset_claims": 193,
     "scored_calls_by_horizon": {
       "1w": 1349,
@@ -136,7 +137,7 @@
   },
   "excluded": {
     "by_reason": {
-      "no_asset": 1983,
+      "no_asset": 1994,
       "no_date": 134,
       "unknown_ticker": 3,
       "no_price_on_date": 0
@@ -170,6 +171,9 @@
         "no_asset": 636,
         "no_date": 19
       },
+      "交易倫 - AT": {
+        "no_asset": 6
+      },
       "投机实验室": {
         "no_asset": 214,
         "no_date": 26
@@ -177,6 +181,9 @@
       "罗尼交易指南": {
         "no_asset": 1,
         "no_date": 67
+      },
+      "老冯交易 | Laofeng Trading": {
+        "no_asset": 5
       }
     },
     "missing_source_date_by_channel": {
@@ -2032,6 +2039,18 @@
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "ambiguous: '美金' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
+      },
+      {
+        "claim_id": "136e163111723a53",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
       },
       {
         "claim_id": "13cfa719cec1eba2",
@@ -4686,6 +4705,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "2cbef4b7de99db8e",
+        "channel": "老冯交易 | Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "video",
+        "source_id": "pxBhtnLOtm0",
+        "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "2d00ba985759fc5d",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -5021,6 +5052,18 @@
         "source_id": "479b05a4e719d1b1",
         "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "310054c0f8f81fd1",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -7465,6 +7508,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "4a83fa4781d31146",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "4af0f7fb52da1846",
         "channel": "The Algorithmic Advantage",
         "channel_id": "web-algoadvantage",
@@ -8856,6 +8911,18 @@
         "detail": "no claim date, source video upload date, or blog/Telegram post date"
       },
       {
+        "claim_id": "580ecd6829ca9e6b",
+        "channel": "老冯交易 | Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "video",
+        "source_id": "pxBhtnLOtm0",
+        "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "584ed934151b6f15",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -9344,6 +9411,18 @@
         "source_type": "video",
         "source_id": "mpvo887tPzg",
         "title": "I Always Wait For THIS Before Entering Trades (Pitchfork Candles)",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "5cae514dcbb94174",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
         "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -11504,6 +11583,18 @@
         "source_type": "blog",
         "source_id": "46b117c6ede5932f",
         "title": "PyQuant News: Gamma Exposure Effects in Options Trading",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "740305711ba7301d",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -14738,6 +14829,18 @@
         "source_type": "video",
         "source_id": "POUT0pVs4U0",
         "title": "Trading Friday Sellside Under 1st Presented FVG",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "9570b903aac1675d",
+        "channel": "老冯交易 | Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "video",
+        "source_id": "pxBhtnLOtm0",
+        "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
         "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -20201,6 +20304,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "c87ad8ef487d9291",
+        "channel": "老冯交易 | Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "video",
+        "source_id": "pxBhtnLOtm0",
+        "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "c8867b7a1f910193",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -22624,6 +22739,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "dffae07a676f7b4a",
+        "channel": "交易倫 - AT",
+        "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+        "source_type": "video",
+        "source_id": "aSZzhnfOVkE",
+        "title": "大訂單都在哪裡出手？",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "e003af2508073ae9",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -22886,6 +23013,18 @@
         "source_id": "D92Jy1D75gY",
         "title": "How To Make Money Day Trading With Basic Math",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "e22ae718f8c72ebd",
+        "channel": "老冯交易 | Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "video",
+        "source_id": "pxBhtnLOtm0",
+        "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -26756,6 +26895,89 @@
           "scored_calls": 0,
           "open_calls": 204,
           "no_next_bar_calls": 10,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "老冯交易 | Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "calls": 1,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 1,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 1,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 1,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 1,
+          "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
           "hit_rate": null,

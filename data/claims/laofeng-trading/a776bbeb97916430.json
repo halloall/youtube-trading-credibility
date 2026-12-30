@@ -1,0 +1,65 @@
+{
+  "claim_id": "a776bbeb97916430",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "3lF2cnPCBoc",
+  "source_url": "https://www.youtube.com/watch?v=3lF2cnPCBoc",
+  "published_at": "2026-12-23T20:36:36Z",
+  "title": "节前纳指怎么做？12 月 23 日 MNQ 实盘复盘｜开盘计划、空单管理与止盈",
+  "language": "zh-Hans",
+  "quoted_text": "如果看流动性的话 我们看小师图 刚刚把这里流动性位置拿掉 并且这个位置也是在周分钟看空的FG 看看结构破坏以后能不能再去做一个空单 ES也同步向下了 这个时候可能有做短空的机会 我们看这里 这里在一价区总是想要去寻找做空的机会 像在这种一价区 算是去做多 但是这价格在一价区的时候就很难 好 我空进去了一个 ES再次拿掉地点 还是潜在的SMT 如果ES反身向上的话 这单又什么 ES已经到了15分钟看涨的FG的位置 这个不是很理想 我想只损往下一动 再给两根拉住 不下来我就关掉了 再次回彩FG 已经没有信心了",
+  "asset_class": "futures",
+  "assets": [
+    "ES"
+  ],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "这里在一价区总是想要去寻找做空的机会 像在这种一价区 算是去做多 但是这价格在一价区的时候就很难",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": "ES",
+    "timeframe": "15m",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "这里在一价区总是想要去寻找做空的机会 像在这种一价区 算是去做多 但是这价格在一价区的时候就很难"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

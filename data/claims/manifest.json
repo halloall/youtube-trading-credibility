@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T03:57:53Z",
+  "updated_at": "2026-12-30T04:34:19Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 9128,
-    "channels": 11,
-    "sources_processed": 1173,
-    "sources_with_claims": 813,
+    "claims": 9154,
+    "channels": 13,
+    "sources_processed": 1176,
+    "sources_with_claims": 816,
     "testable": 816,
-    "partly_testable": 3808,
-    "not_testable": 4504,
+    "partly_testable": 3827,
+    "not_testable": 4511,
     "pending": 816,
-    "needs_human": 8312
+    "needs_human": 8338
   },
   "by_channel": {
     "algomatic-trading-database": {
@@ -53,6 +53,26 @@
       "not_testable": 1248,
       "pending": 3,
       "needs_human": 2278
+    },
+    "laofeng-trading": {
+      "channel": "老冯交易 | Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "total": 13,
+      "testable": 0,
+      "partly_testable": 10,
+      "not_testable": 3,
+      "pending": 0,
+      "needs_human": 13
+    },
+    "luntrading": {
+      "channel": "交易倫 - AT",
+      "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+      "total": 13,
+      "testable": 0,
+      "partly_testable": 9,
+      "not_testable": 4,
+      "pending": 0,
+      "needs_human": 13
     },
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
@@ -127,61 +147,61 @@
   },
   "by_testability": {
     "testable": 816,
-    "partly_testable": 3808,
-    "not_testable": 4504
+    "partly_testable": 3827,
+    "not_testable": 4511
   },
   "by_source_type": {
     "blog": 3030,
     "telegram": 3,
-    "video": 6095
+    "video": 6121
   },
   "by_asset_class": {
     "crypto": 797,
     "equity": 457,
-    "etf": 1085,
-    "futures": 1270,
+    "etf": 1086,
+    "futures": 1272,
     "fx": 83,
-    "unknown": 5436
+    "unknown": 5459
   },
   "by_timeframe": {
-    "15m": 210,
+    "15m": 216,
     "1h": 273,
     "1m": 115,
     "4h": 208,
-    "5m": 156,
-    "daily": 1836,
-    "unknown": 6151,
+    "5m": 158,
+    "daily": 1846,
+    "unknown": 6159,
     "weekly": 179
   },
   "by_review": {
     "pending": 816,
     "accepted": 0,
     "rejected": 0,
-    "needs_human": 8312
+    "needs_human": 8338
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-30T03:57:53Z",
+    "at": "2026-12-30T04:34:19Z",
     "source": "all",
     "channel": "all",
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 1682,
+    "sources_seen": 1685,
     "sources_excluded": 507,
     "sources_skipped": 1173,
     "sources_quality_skipped": 2,
-    "sources_processed": 0,
-    "sources_with_claims": 0,
-    "claims_created": 0,
+    "sources_processed": 3,
+    "sources_with_claims": 3,
+    "claims_created": 26,
     "claims_duplicates": 0,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 8312
+    "count": 8338
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",

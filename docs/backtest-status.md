@@ -44,6 +44,10 @@
 
 Scorecards and site rebuilt (116 pages, 25 channels, 71 tested claims, 56,886 trades, 85 tested-rule rows, 89 rule cards); forward bands rebuilt byte-identical (unchanged). The 3 newly ready specs are below 20 trades, so counted-claim totals change only via `59e8a56be6858dfd` entering and `3ace55e26575b86a` leaving; multiple-testing N rises 82 -> 85. The two newly done duplicate extras (`36b0616e442cdbe1`, `a705487a122f33fb`) put 投机实验室 at the 20-point duplicate penalty cap. Deep validation: 0 hard failures, 628 warnings; full pytest and `scripts/validate.py --samples` passed.
 
+## Discovery five promotion pass (2026-12-30): five channels promoted, 0 complete clusters, 0 new specs
+
+Five discovery picks were added to tracking: 已泰, Laofeng Trading, Financial Wisdom, Data Trader and 交易倫 - AT. The free first pass stored 3 whisper transcripts and produced 26 claims (0 testable), so these five channels have **0 complete clusters and 0 new specs**; existing spec results were not rerun. Queue stays **217 specs = 82 done, 5 no signal, 130 blocked, 0 not run** and 395 clusters. Forward scoring rebuilt 1,398 calls across 11 channels (Laofeng 1 call); site rebuilt 30 channels / 121 pages / 72 tested claims / 58,229 trades; all five new channels show as gray with no tested rule yet.
+
 ## Credible queue finish and blocked-spec pass (2026-12-30): 4 blocked specs unblocked, 2 QS waiting clusters built; 188 specs = 82 done, 5 no signal, 101 blocked
 
 `data/backtest/summary.json`: **188 specs** = **82 done**, **5 no signal**, **101 blocked**, **0 not run**. Multiple-testing attempts N = **82** (scorecards compute N from done specs with a random-control percentile; `68d47ced40806c08` is a duplicate of `02ed90d7d29b6c2f` and is **not counted** in QS tested claims). Blocked totals: **89 rule**, **8 indicator**, **3 both**, **1 data-only**. No scoring threshold, band rule, 8-rule black-channel cap, cost assumption or dedup window changed; no claim schema change, so no re-extract or re-cluster was needed (clusters remain **394** on **811 testable claims**). No paid/API spend; `data/youtube`, `data/blog`, `src/youtube`, `src/blog` untouched.

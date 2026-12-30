@@ -1,0 +1,68 @@
+{
+  "claim_id": "c39b21192b9c551a",
+  "channel": "交易倫 - AT",
+  "channel_id": "UCGTDHRerNo4eIyaliexDxtA",
+  "source_type": "video",
+  "source_id": "aSZzhnfOVkE",
+  "source_url": "https://www.youtube.com/watch?v=aSZzhnfOVkE",
+  "published_at": "2026-08-15T12:15:15Z",
+  "title": "大訂單都在哪裡出手？",
+  "language": "zh-Hant",
+  "quoted_text": "我们需要的入场机会的话 那是有非常大的优势 我们再往回看 你会发现到 一样的东西 价格突然间加速下跌 第二天价格回到同样的地方 代表什么 这边的流动性还没有被清除了 所以价格又被推下来了 这边价格跌破了 看起来好像可以做空对吧 但是发生了什么事 跌破了之后价格只是在徘徊 甚至新的一天来了 价格也没有常识区的更低 然后价格就被推上来了 所以你在这一个时候去找做多机会 反而会更有优势 在一个时候可能你有顺序式交易 或者是用order block交易 那是不是会更好 我们再看一个例子 这边上个月的高地位 這個是上個月的高位",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "我们需要的入场机会的话 那是有非常大的优势 我们再往回看 你会发现到 一样的东西 价格突然间加速下跌 看起来好像可以做空对吧 但是发生了什么事 跌破了之后价格只是在徘徊 甚至新的一天来了 价格也没有常识区的更低",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    825,
+    2714
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": null,
+  "field_source_sentence": null,
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "看起来好像可以做空对吧 但是发生了什么事 跌破了之后价格只是在徘徊 甚至新的一天来了 价格也没有常识区的更低"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human"
+}

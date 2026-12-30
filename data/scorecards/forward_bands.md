@@ -48,3 +48,7 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | 罗尼交易指南 | 1m | 151 | 27.8% | -1.58% | black |
 | 罗尼交易指南 | 1q | 69 | 14.5% | -2.71% | black |
 | 罗尼交易指南 | 1y | 0 | — | — | gray |
+| 老冯交易 | Laofeng Trading | 1w | 0 | — | — | gray |
+| 老冯交易 | Laofeng Trading | 1m | 0 | — | — | gray |
+| 老冯交易 | Laofeng Trading | 1q | 0 | — | — | gray |
+| 老冯交易 | Laofeng Trading | 1y | 0 | — | — | gray |

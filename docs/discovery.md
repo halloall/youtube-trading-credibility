@@ -53,6 +53,12 @@ Estimated cost for these 5: 132 to 231 videos → about **$0.36 to $0.64** in Ap
 
 Do **not** promote now: Theta Profits and EllyDTrades (options data missing), Louis Trading (high volume cost, discretionary SMC, no exit evidence), mio来了 (beginner pattern lessons, weak timeframe). Re-check them after captions or with a data decision.
 
+## Promotion result (2026-12-30)
+
+- Promoted exactly these 5 picks into tracking: **已泰** (`UCLIFrck8EUhjRySvJAALa9Q`, `@Yitalks`, rule_score 4), **Laofeng Trading** (`UC6WClMPoj6kuZCG556SWnBg`, `@laofengtrading`, 4), **Financial Wisdom** (`UC3z9dDPBBClk-9IJJlXuMQg`, `@FinancialWisdom`, 3), **Data Trader** (`UCwIsRM8qBXobpAnzVJ0c4IQ`, `@DataTraders`, 3), **交易倫 - AT** (`UCGTDHRerNo4eIyaliexDxtA`, `@LunTrading`, 3). Each entry in `channels.yaml` keeps the channel URL and rule score/evidence; all start gray (`band: gray`) with `scan: true` until a tested rule exists. `sources.yaml` and `config/claims_sources.yaml` have matching tracked/scanned entries.
+- `candidates.yaml` now has 44 entries: only the 5 promoted entries were removed. The held channels (EllyDTrades, Theta Profits, Louis Trading, mio来了) are untouched, and Raghee Horner was not promoted or added.
+- Free listing and whisper pass: `/videos` showed 73 / 294 / 171 / 56 / 74 uploads; RSS gave 15 / 15 / 15 / 4 / 15 rows in the last 12 months (64 rows queued, `route: whisper`). 3 transcripts stored (Laofeng 2, 交易倫 - AT 1), 2 rows unavailable after 3 proxy tries, 59 rows remain for these channels (582 in the queue overall). Claims: 26 (0 testable), so 0 complete clusters and 0 new specs. Site shows all 5 as gray; Laofeng has 1 forward call/row, the other four have no calls yet.
+
 ## Issues and limits
 
 - YouTube global search and RSS are robots-disallowed, so discovery now uses related channels from watch recommendations and per-channel search. Fewer random new channels are found than with global `/results`, but every request is allowed and the fetcher refuses disallowed paths.

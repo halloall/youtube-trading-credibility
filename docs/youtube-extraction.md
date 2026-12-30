@@ -14,8 +14,8 @@ Transcript row (`data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl`, month =
 
 Other files under `data/youtube/`:
 
-- `channels.yaml`: tracked channel registry (20 channels after the 2026-12-29 first promotion batch).
-- `candidates.yaml`: candidate channels for later review (24 left after 9 were promoted on 2026-12-29; not fetched by the pipeline).
+- `channels.yaml`: tracked channel registry (25 channels after the 2026-12-30 discovery promotion batch; 20 after the 2026-12-29 first batch).
+- `candidates.yaml`: candidate channels for later review (44 left after 5 were promoted on 2026-12-30, 24 left after 9 were promoted on 2026-12-29; not fetched by the pipeline).
 - `uploads/<channel_id>.json`: cached flat-playlist listing of the channel's `/videos` tab (newest first: `video_id`, `title`, `duration`, `url`). Used as the backfill queue; upload dates are resolved from the catalog or yt-dlp metadata. 罗尼的图表 has one regular video on `/videos`; its 15 recent short clips come from the RSS seed row only.
 - `manifest.json`: totals and per-channel counts (catalog rows, dated rows, transcripts by source, pending/unavailable/failed, uploads listed, date ranges) plus the last run summary (`last_run`).
 - `apify_usage.json`: Apify run ledger (1 run = 1 successful transcript = $0.00276; runs, transcripts, no_captions, errors, requests, batch_calls, invocations per UTC month; last run). Keeps repeated runs under the monthly cap (default 1,800 runs).
