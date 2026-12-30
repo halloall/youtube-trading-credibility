@@ -1,4 +1,8 @@
-# Backtest status and blocked-spec reports (2026-12-30; surrounding-sentence context pass update)
+# Backtest status and blocked-spec reports (2026-12-30; incremental batch runner update)
+
+## Incremental batch runner (2026-12-30): 245 specs = 105 done, 2 no signal, 138 blocked; index 245 rows
+
+Nightly workflow `.github/workflows/backtest-incremental.yml` (11:30 UTC, 25 min wall cap, shared `backtest-pipeline` lock) ran its first batch in Actions run `52790279791` (data commit `08ca2aae`): **8 clusters / 24 claims** picked from 175 waiting clusters, **8 specs created** (7 blocked rule, 1 ready), **1 spec run** (`03f9535c9f3f7d33`, QQQ 1d long, 776 trades, PF 0.9445 at 5 bp / 1.0281 at 2 bp). `data/backtest/summary.json`: **245 specs = 105 done, 2 no_signal, 138 blocked, 0 not_run**. State: 245 claims / 232 clusters; **167 waiting clusters remain** (all `投机实验室`). Results index `data/backtest/results_index.parquet`: **245 rows / 24,745 bytes**, zstd level 17, 21 columns (claim id, cluster id, spec path, run status, trades, PF and 5 bp / 2 bp metrics). Scorecard bands unchanged at both cost levels (6 black, 6 gray, 0 red before and after); `投机实验室` stayed black 0.00 / 0.00 with 22 -> 23 tested claims and 26,513 -> 27,289 trades; PyQuant News stayed black with 21.65 -> 21.62 at 5 bp / 26.11 -> 26.08 at 2 bp (N 104 -> 105). Details and limits are in `docs/backtest-incremental.md`; the sections below are historical.
 
 ## Surrounding-sentence context pass (2026-12-30): 217 specs = 102 done, 2 no signal, 113 blocked; site 138 pages
 
