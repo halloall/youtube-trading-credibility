@@ -41,21 +41,11 @@ jobs:
           payload = {'youtube_url': ['https://www.youtube.com/watch?v=XBxhhHaP-sk'], 'languages': ['zh-Hans','zh-Hant','zh','en'], 'list_only': True}
           st, hdr, body = call('https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token=' + token, 'POST', payload)
           print('list_only_status', st, 'len', len(body), 'ctype', hdr.get('Content-Type'))
-          print('list_only_body', body[:2000].decode('utf-8', errors='replace'))
-          payload2 = {'youtube_url': ['https://www.youtube.com/watch?v=XBxhhHaP-sk'], 'languages': ['zh-Hans','zh-Hant','zh','en']}
-          st, hdr, body = call('https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts/run-sync-get-dataset-items?token=' + token, 'POST', payload2)
-          print('transcript_status', st, 'len', len(body), 'ctype', hdr.get('Content-Type'))
+          print('list_only_body', body[:2500].decode('utf-8', errors='replace'))
           try:
-              items = json.loads(body)
-              print('transcript_items', len(items) if isinstance(items, list) else type(items).__name__)
-              if isinstance(items, list) and items:
-                  it = items[0]
-                  print('transcript_keys', sorted(it.keys())[:60])
-                  print('transcript_safe', {k: it.get(k) for k in ('video_id','url','error','error_type','error_message','success','language_code','title') if k in it})
-              else:
-                  print('transcript_body', body[:500].decode('utf-8', errors='replace'))
-          except Exception as e:
-              print('transcript_parse_error', str(e), body[:500].decode('utf-8', errors='replace'))
+              resp = urllib.request.urlopen('https://api.apify.com/v2/acts/johnvc~YoutubeTranscripts?token=' + token, timeout=30)
+          except Exception:
+              pass
           PY
       - name: Upload debug log
         if: always()
