@@ -8,21 +8,37 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 
 | Channel | Horizon | n | Hit rate | Mean excess | Band |
 | --- | --- | ---: | ---: | ---: | --- |
-| Algomatic Trading Database | 1w | 37 | 70.3% | -0.20% | black |
-| Algomatic Trading Database | 1m | 36 | 66.7% | -1.20% | black |
-| Algomatic Trading Database | 1q | 30 | 70.0% | -4.00% | black |
-| Algomatic Trading Database | 1y | 16 | 75.0% | +10.98% | gray |
+| Algomatic Trading Database | 1w | 37 | 73.0% | -0.20% | black |
+| Algomatic Trading Database | 1m | 36 | 69.4% | -1.20% | black |
+| Algomatic Trading Database | 1q | 30 | 73.3% | -4.00% | black |
+| Algomatic Trading Database | 1y | 16 | 81.2% | +10.98% | gray |
+| Data Trader | 1w | 0 | — | — | gray |
+| Data Trader | 1m | 0 | — | — | gray |
+| Data Trader | 1q | 0 | — | — | gray |
+| Data Trader | 1y | 0 | — | — | gray |
+| Day Trading Geek | 1w | 0 | — | — | gray |
+| Day Trading Geek | 1m | 0 | — | — | gray |
+| Day Trading Geek | 1q | 0 | — | — | gray |
+| Day Trading Geek | 1y | 0 | — | — | gray |
+| Financial Wisdom | 1w | 3 | 33.3% | -1.81% | gray |
+| Financial Wisdom | 1m | 3 | 100.0% | +1.59% | gray |
+| Financial Wisdom | 1q | 1 | 100.0% | 0.00% | gray |
+| Financial Wisdom | 1y | 0 | — | — | gray |
 | HangukQuant Research | 1w | 4 | 0.0% | -1.82% | gray |
 | HangukQuant Research | 1m | 4 | 50.0% | -2.20% | gray |
 | HangukQuant Research | 1q | 4 | 25.0% | -0.96% | gray |
 | HangukQuant Research | 1y | 3 | 0.0% | -5.50% | gray |
-| PyQuant News | 1w | 82 | 59.8% | +0.32% | red |
-| PyQuant News | 1m | 82 | 61.0% | +2.20% | red |
-| PyQuant News | 1q | 82 | 53.7% | +3.39% | red |
-| PyQuant News | 1y | 20 | 55.0% | +5.00% | gray |
-| Quantified Strategies | 1w | 298 | 53.0% | +0.03% | red |
-| Quantified Strategies | 1m | 272 | 54.8% | -0.56% | black |
-| Quantified Strategies | 1q | 232 | 49.1% | -0.57% | black |
+| Laofeng Trading | 1w | 6 | 66.7% | -0.43% | gray |
+| Laofeng Trading | 1m | 6 | 83.3% | -0.54% | gray |
+| Laofeng Trading | 1q | 6 | 50.0% | -2.46% | gray |
+| Laofeng Trading | 1y | 0 | — | — | gray |
+| PyQuant News | 1w | 85 | 61.2% | +0.28% | red |
+| PyQuant News | 1m | 85 | 62.4% | +2.14% | red |
+| PyQuant News | 1q | 85 | 54.1% | +3.48% | red |
+| PyQuant News | 1y | 21 | 52.4% | +4.77% | gray |
+| Quantified Strategies | 1w | 299 | 53.2% | +0.03% | red |
+| Quantified Strategies | 1m | 273 | 54.6% | -0.55% | black |
+| Quantified Strategies | 1q | 233 | 49.4% | -0.56% | black |
 | Quantified Strategies | 1y | 59 | 52.5% | -4.01% | black |
 | Swing Trading and Coffee | 1w | 2 | 0.0% | 0.00% | gray |
 | Swing Trading and Coffee | 1m | 0 | — | — | gray |
@@ -36,18 +52,22 @@ Thresholds: gray when n < 30 scored calls; otherwise red when mean excess return
 | The Inner Circle Trader | 1m | 333 | 51.7% | +0.47% | red |
 | The Inner Circle Trader | 1q | 298 | 47.7% | -0.95% | black |
 | The Inner Circle Trader | 1y | 5 | 40.0% | -2.11% | gray |
-| The Rumers | 1w | 128 | 46.1% | -0.15% | black |
-| The Rumers | 1m | 128 | 46.1% | +2.69% | black |
-| The Rumers | 1q | 120 | 54.2% | +3.95% | red |
-| The Rumers | 1y | 63 | 42.9% | +43.01% | black |
-| 投机实验室 | 1w | 236 | 51.3% | -0.31% | black |
-| 投机实验室 | 1m | 207 | 50.2% | -0.84% | black |
-| 投机实验室 | 1q | 97 | 44.3% | +1.72% | black |
+| The Rumers | 1w | 131 | 45.8% | -0.17% | black |
+| The Rumers | 1m | 131 | 46.6% | +2.58% | black |
+| The Rumers | 1q | 123 | 55.3% | +3.73% | red |
+| The Rumers | 1y | 65 | 41.5% | +41.94% | black |
+| 投机实验室 | 1w | 240 | 50.8% | -0.31% | black |
+| 投机实验室 | 1m | 211 | 49.8% | -0.84% | black |
+| 投机实验室 | 1q | 100 | 43.0% | +1.68% | black |
 | 投机实验室 | 1y | 8 | 12.5% | 0.00% | gray |
 | 罗尼交易指南 | 1w | 177 | 58.2% | -0.22% | black |
 | 罗尼交易指南 | 1m | 151 | 27.8% | -1.58% | black |
 | 罗尼交易指南 | 1q | 69 | 14.5% | -2.71% | black |
 | 罗尼交易指南 | 1y | 0 | — | — | gray |
+| 美股大数据 | 1w | 0 | — | — | gray |
+| 美股大数据 | 1m | 0 | — | — | gray |
+| 美股大数据 | 1q | 0 | — | — | gray |
+| 美股大数据 | 1y | 0 | — | — | gray |
 | 老冯交易 | Laofeng Trading | 1w | 0 | — | — | gray |
 | 老冯交易 | Laofeng Trading | 1m | 0 | — | — | gray |
 | 老冯交易 | Laofeng Trading | 1q | 0 | — | — | gray |

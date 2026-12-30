@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:50:37+00:00",
+  "generated_at": "2026-12-30T11:12:31+00:00",
   "price_data_through": "2026-12-29",
   "price_files": {
     "AAPL": {
@@ -25,6 +25,12 @@
       "exists": true,
       "rows": 7451,
       "sha256": "bfdaa114d6a60198a83f706ff36cab5ec9cf28333abd23ea6b339c7da272e9d2"
+    },
+    "ANET": {
+      "path": "data/daily/ticker=ANET/part.parquet",
+      "exists": true,
+      "rows": 3159,
+      "sha256": "ff017cd4e1543f80703fa195673ca6b47c8da345c27dd2455dae9c4c442e8c2e"
     },
     "BALL": {
       "path": "data/daily/ticker=BALL/part.parquet",
@@ -104,6 +110,12 @@
       "rows": 5625,
       "sha256": "b7fbc9dd79fa80218471a6a6181d6a3b8cfd5b1ec4f75ff8d2a5d4e70411745b"
     },
+    "GS": {
+      "path": "data/daily/ticker=GS/part.parquet",
+      "exists": true,
+      "rows": 6956,
+      "sha256": "3c8e720caa06d576c780a3724ad05f1552abdfe79f20d98d86a834575e79bcb0"
+    },
     "INTC": {
       "path": "data/daily/ticker=INTC/part.parquet",
       "exists": true,
@@ -145,6 +157,12 @@
       "exists": true,
       "rows": 8269,
       "sha256": "0c86515219a19d90a234574d0136025726dd2f778132d4f797694ba23d209968"
+    },
+    "MS": {
+      "path": "data/daily/ticker=MS/part.parquet",
+      "exists": true,
+      "rows": 8520,
+      "sha256": "dd39dd7187f4f60b65ccbe69178fc322f183e4a9ac5e57d10da9c22f3f86b92e"
     },
     "MSFT": {
       "path": "data/daily/ticker=MSFT/part.parquet",
@@ -286,21 +304,20 @@
     "crypto": "BTC-USD"
   },
   "date_source_split": {
-    "claim": 659,
-    "video": 739,
+    "claim": 690,
+    "video": 745,
     "post": 0,
-    "none": 134
+    "none": 135
   },
   "asset_alias_config": "config/asset_aliases.yaml",
   "dedup": {
     "rule": "One call per channel, source video or post, asset, direction and normalised rule text (entry, exit, stop, target, risk). repeat_count keeps how many repeats were merged.",
     "removed": 136,
-    "remaining": 1398,
-    "calls_before": 1534,
+    "remaining": 1435,
+    "calls_before": 1571,
     "removed_by_channel": {
       "Algomatic Trading Database": 2,
-      "PyQuant News": 1,
-      "Quantified Strategies": 39,
+      "Quantified Strategies": 40,
       "Swing Trading and Coffee": 1,
       "The Algorithmic Advantage": 2,
       "The Inner Circle Trader": 10,
@@ -310,15 +327,20 @@
     },
     "remaining_by_channel": {
       "Algomatic Trading Database": 37,
+      "Data Trader": 1,
+      "Day Trading Geek": 3,
+      "Financial Wisdom": 3,
       "HangukQuant Research": 4,
-      "PyQuant News": 82,
-      "Quantified Strategies": 302,
+      "Laofeng Trading": 6,
+      "PyQuant News": 85,
+      "Quantified Strategies": 303,
       "Swing Trading and Coffee": 3,
       "The Algorithmic Advantage": 47,
       "The Inner Circle Trader": 338,
-      "The Rumers": 128,
-      "投机实验室": 242,
+      "The Rumers": 131,
+      "投机实验室": 246,
       "罗尼交易指南": 214,
+      "美股大数据": 13,
       "老冯交易 | Laofeng Trading": 1
     }
   },
@@ -326,74 +348,74 @@
     "1w": {
       "label": "1 week",
       "trading_days": 5,
-      "scored": 1349,
-      "out_total": 2180,
+      "scored": 1369,
+      "out_total": 2260,
       "out_by_reason": {
-        "no_asset": 1994,
-        "no_date": 134,
-        "unknown_ticker": 3,
-        "no_price_on_date": 49
+        "no_asset": 2055,
+        "no_date": 135,
+        "unknown_ticker": 4,
+        "no_price_on_date": 66
       }
     },
     "1m": {
       "label": "1 month",
       "trading_days": 21,
-      "scored": 1260,
-      "out_total": 2269,
+      "scored": 1280,
+      "out_total": 2349,
       "out_by_reason": {
-        "no_asset": 1994,
-        "no_date": 134,
-        "unknown_ticker": 3,
-        "no_price_on_date": 138
+        "no_asset": 2055,
+        "no_date": 135,
+        "unknown_ticker": 4,
+        "no_price_on_date": 155
       }
     },
     "1q": {
       "label": "1 quarter",
       "trading_days": 63,
-      "scored": 956,
-      "out_total": 2573,
+      "scored": 973,
+      "out_total": 2656,
       "out_by_reason": {
-        "no_asset": 1994,
-        "no_date": 134,
-        "unknown_ticker": 3,
-        "no_price_on_date": 442
+        "no_asset": 2055,
+        "no_date": 135,
+        "unknown_ticker": 4,
+        "no_price_on_date": 462
       }
     },
     "1y": {
       "label": "1 year",
       "trading_days": 252,
-      "scored": 196,
-      "out_total": 3333,
+      "scored": 199,
+      "out_total": 3430,
       "out_by_reason": {
-        "no_asset": 1994,
-        "no_date": 134,
-        "unknown_ticker": 3,
-        "no_price_on_date": 1202
+        "no_asset": 2055,
+        "no_date": 135,
+        "unknown_ticker": 4,
+        "no_price_on_date": 1236
       }
     }
   },
   "input_counts": {
-    "claims_total": 9154,
-    "directional_claims": 3451,
-    "directional_with_stored_asset": 1454,
-    "directional_without_stored_asset": 1997,
-    "directional_missing_source_date": 134,
-    "eligible_claims": 1320,
-    "eligible_calls": 1398,
-    "calls_before_dedup": 1534,
-    "multi_asset_claims": 193,
+    "claims_total": 9476,
+    "directional_claims": 3548,
+    "directional_with_stored_asset": 1489,
+    "directional_without_stored_asset": 2059,
+    "directional_missing_source_date": 135,
+    "eligible_claims": 1354,
+    "eligible_calls": 1435,
+    "calls_before_dedup": 1571,
+    "multi_asset_claims": 196,
     "scored_calls_by_horizon": {
-      "1w": 1349,
-      "1m": 1260,
-      "1q": 956,
-      "1y": 196
+      "1w": 1369,
+      "1m": 1280,
+      "1q": 973,
+      "1y": 199
     }
   },
   "excluded": {
     "by_reason": {
-      "no_asset": 1994,
-      "no_date": 134,
-      "unknown_ticker": 3,
+      "no_asset": 2055,
+      "no_date": 135,
+      "unknown_ticker": 4,
       "no_price_on_date": 0
     },
     "ambiguous_claims": 220,
@@ -402,8 +424,17 @@
         "no_asset": 49,
         "unknown_ticker": 3
       },
+      "Day Trading Geek": {
+        "no_asset": 2
+      },
+      "Financial Wisdom": {
+        "no_asset": 43
+      },
       "HangukQuant Research": {
         "no_asset": 13
+      },
+      "Laofeng Trading": {
+        "no_asset": 16
       },
       "PyQuant News": {
         "no_asset": 151
@@ -422,19 +453,26 @@
         "no_date": 22
       },
       "The Rumers": {
-        "no_asset": 636,
-        "no_date": 19
+        "no_asset": 633,
+        "no_date": 19,
+        "unknown_ticker": 1
+      },
+      "Trade with Pat": {
+        "no_asset": 3
       },
       "交易倫 - AT": {
         "no_asset": 6
       },
       "投机实验室": {
-        "no_asset": 214,
-        "no_date": 26
+        "no_asset": 213,
+        "no_date": 27
       },
       "罗尼交易指南": {
         "no_asset": 1,
         "no_date": 67
+      },
+      "美股大数据": {
+        "no_asset": 1
       },
       "老冯交易 | Laofeng Trading": {
         "no_asset": 5
@@ -443,7 +481,7 @@
     "missing_source_date_by_channel": {
       "The Inner Circle Trader": 22,
       "The Rumers": 19,
-      "投机实验室": 26,
+      "投机实验室": 27,
       "罗尼交易指南": 67
     },
     "missing_source_date_note": "Directional claims with a stored asset and no claim date, no source video upload date, and no blog/Telegram post date are not scored. The none count in date_source_split is the number of these excluded claims.",
@@ -1020,6 +1058,18 @@
         "detail": "no claim date, source video upload date, or blog/Telegram post date"
       },
       {
+        "claim_id": "05ea2aba642b411a",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "363716ee16a76141",
+        "title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "05f6b0bb6fa34eec",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -1571,6 +1621,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "0a0cd7d23b4f524f",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "0a377faa9070f323",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -1947,6 +2009,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "0ea0cfb0c0e85184",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "2f09dee035403d78",
+        "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "0ea464f52cde9609",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -2013,6 +2087,18 @@
         "source_type": "blog",
         "source_id": "73ae895da2b584f6",
         "title": "13 Essential Exits for Mean-Reversion Strategies",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "0f1e998bba53214c",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -4771,9 +4857,11 @@
         "source_id": "LdxTmGDplm4",
         "title": "排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！",
         "direction": "short",
-        "claimed_assets": [],
-        "reason": "no_asset",
-        "detail": "ambiguous: '美元' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
+        "claimed_assets": [
+          "NQ"
+        ],
+        "reason": "no_date",
+        "detail": "no claim date, source video upload date, or blog/Telegram post date"
       },
       {
         "claim_id": "2b8e8a9b319132a0",
@@ -4929,6 +5017,18 @@
         "source_type": "blog",
         "source_id": "aecc18a234a757ff",
         "title": "# The Part Time Trader · Part 10: Building the Book",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "2c8db940260f8db5",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "a93d0dab12f959cc",
+        "title": "Top One Futures Elite Access限时活动：$39买一送一，20账户复制交易",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -5639,6 +5739,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "34106a2cece8054c",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "66650f399bb5c334",
+        "title": "High Tight Flag Pattern: Rules, Examples and Trading Guide | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "3413977e6a0838f8",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -6214,6 +6326,20 @@
         "source_id": "zspMXJVbfAY",
         "title": "How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)",
         "direction": "long",
+        "claimed_assets": [
+          "YM"
+        ],
+        "reason": "unknown_ticker",
+        "detail": "asset 'YM' has no stored daily series and no alias"
+      },
+      {
+        "claim_id": "39f523e234ccecf6",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "43be566d09136b15",
+        "title": "Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -6277,6 +6403,18 @@
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "ambiguous: '美元' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
+      },
+      {
+        "claim_id": "3ad0e6b02d32ee35",
+        "channel": "Day Trading Geek",
+        "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+        "source_type": "telegram",
+        "source_id": "GeekTradeSignals_6532",
+        "title": "Understand something everyone !!!...",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
       },
       {
         "claim_id": "3ad7055765ca8fed",
@@ -6576,18 +6714,6 @@
         "source_id": "D92Jy1D75gY",
         "title": "How To Make Money Day Trading With Basic Math",
         "direction": "long",
-        "claimed_assets": [],
-        "reason": "no_asset",
-        "detail": "no stored asset named in claim assets or text"
-      },
-      {
-        "claim_id": "3dac300833062768",
-        "channel": "The Rumers",
-        "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
-        "source_type": "video",
-        "source_id": "S9TOMd5h7uY",
-        "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
-        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -7614,6 +7740,18 @@
         "detail": "ambiguous: '美元' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
       },
       {
+        "claim_id": "490a29277acbf188",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "ac5695de85a7b8dd",
+        "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "490f387bfb5bbff1",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -7846,6 +7984,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "4b6ae06bd26564fd",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "fea27955f4d8b1a7",
+        "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "4b6e169477f70785",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -7986,6 +8136,18 @@
         "source_type": "video",
         "source_id": "kozesVBKkg4",
         "title": "2 Stupid Simple VWAP Trading Strategies",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "4c3a5d6f008f19d3",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "c9dda35f4b9a72c9",
+        "title": "Consolidation Breakout Strategy: Rules Without Emotion",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -8523,6 +8685,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "51f0e45f1d87449f",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "aa3b0b1fc8e3e1d2",
+        "title": "Martin Luk Trading Strategy: Championship Lessons",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "522e38c35706852f",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -8554,6 +8728,18 @@
         "source_id": "dmHSwlmS9iY",
         "title": "The Week In The Life Cycle Of Price",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "5279d7b44133b653",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -8613,6 +8799,30 @@
         "source_type": "video",
         "source_id": "pQH097AFVaM",
         "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "52ea2ff9399002ed",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "28dc533970627b4e",
+        "title": "ICT ATM模型实战讲解：我如何等破位、回踩与确认",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "5317ef62d67c3738",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "04830df5b03220d4",
+        "title": "Cup and Handle Pattern Case Study: What the Top 100 Winning Stocks Reveal About This Legendary Breakout Setup",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -8790,6 +9000,18 @@
         "source_id": "LM2AEAKrfDQ",
         "title": "Once You Master Liquidity, You’ll Stop Making Dumb Trades",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "551db4bf1ca9a8c9",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "f19678c23faa4c7c",
+        "title": "Stockopedia StockRank Strategy | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -9127,6 +9349,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "57bacd8edb7c9bf0",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "31221f74f52a5d5c",
+        "title": "Martin Luk’s Pullback Trading Strategy | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "57ecb20fe4e042cb",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -9267,6 +9501,18 @@
         "source_type": "video",
         "source_id": "xnbtp_j81lI",
         "title": "How New Students Should Start Part 5 \\ Back Testing Properly",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "59171df10b824cd8",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "66650f399bb5c334",
+        "title": "High Tight Flag Pattern: Rules, Examples and Trading Guide | Financial Wisdom",
         "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -9477,6 +9723,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "5a67e91762864317",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "66650f399bb5c334",
+        "title": "High Tight Flag Pattern: Rules, Examples and Trading Guide | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "5a89c634e55b230b",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -9511,6 +9769,18 @@
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "ambiguous: '美元' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
+      },
+      {
+        "claim_id": "5ac4d1ced3ee55b4",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "ac5695de85a7b8dd",
+        "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
       },
       {
         "claim_id": "5afb5b719aa84df0",
@@ -9594,6 +9864,18 @@
         "source_id": "tByaPnk3fc4",
         "title": "ICT Price Action Chronicles - The Science Of Anticipation In Price Action",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "5baf8a048634a287",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -9938,6 +10220,18 @@
         ],
         "reason": "no_date",
         "detail": "no claim date, source video upload date, or blog/Telegram post date"
+      },
+      {
+        "claim_id": "5ee50082efc19107",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "73e32aa0eb6f650e",
+        "title": "Tradeify迈阿密计划2.0：固定止损，不是EOD或日内追踪回撤",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
       },
       {
         "claim_id": "5ef1bd2dc5c5a37e",
@@ -10398,6 +10692,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "657227343cb10264",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "telegram",
+        "source_id": "tradewithpatfree_2035",
+        "title": "EUR/AUD | Potential Upward Movement",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "65a6bebac70997f8",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -10554,6 +10860,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "672758e36bc118e7",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "672d821c5d26d117",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -10632,6 +10950,18 @@
         "source_type": "video",
         "source_id": "BWEPtHZ1Y2Y",
         "title": "How New Students Should Start Part 1",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "6790614fa00f320c",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "363716ee16a76141",
+        "title": "Episodic Pivot Strategy: Qullamaggie Setup Explained",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -10928,6 +11258,18 @@
         "detail": "no claim date, source video upload date, or blog/Telegram post date"
       },
       {
+        "claim_id": "6ae582d695d97555",
+        "channel": "Day Trading Geek",
+        "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+        "source_type": "telegram",
+        "source_id": "GeekTradeSignals_6532",
+        "title": "Understand something everyone !!!...",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "6b0853c4e2eb7068",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -10995,6 +11337,18 @@
         "source_id": "rbNhlJSXDaA",
         "title": "Enigma FVG Projections & Protractions & Review \\ June 27, 2026",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "6c19f8b98c2c245e",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "43be566d09136b15",
+        "title": "Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -11356,6 +11710,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "6ede6ead0aa0e013",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "f19678c23faa4c7c",
+        "title": "Stockopedia StockRank Strategy | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "6f1bcbe0c5627a00",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
@@ -11363,6 +11729,18 @@
         "source_id": "e914e13cb2034a5f",
         "title": "5 Swing Trading Strategies for Beginners",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "6f290a8f8853ec9d",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -12071,6 +12449,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "761491f176970a5b",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "763315ddda0660e9",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -12487,6 +12877,30 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "7aa965df2e90087b",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "7aebd2e8bdffc30d",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "b783b48b1ad60250",
+        "title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "7afd0fe49743a701",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -12619,6 +13033,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "7bbefc42fdf04140",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "31221f74f52a5d5c",
+        "title": "Martin Luk’s Pullback Trading Strategy | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "7c3478a0d90debe6",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
@@ -12637,6 +13063,18 @@
         "source_type": "video",
         "source_id": "tByaPnk3fc4",
         "title": "ICT Price Action Chronicles - The Science Of Anticipation In Price Action",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "7c5af856a1abfea1",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "fea27955f4d8b1a7",
+        "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
         "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -12832,6 +13270,18 @@
         "source_id": "7f9fbdbcb6ca450f",
         "title": "10 Pairs Trading Strategies for Stocks, ETFs and Futures",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "7ee3aa1a569c8579",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "fea27955f4d8b1a7",
+        "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -13358,6 +13808,18 @@
         "detail": "ambiguous: '美金' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
       },
       {
+        "claim_id": "8404ac8a478f33d0",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "ac5695de85a7b8dd",
+        "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "84239a0fc95cc8bf",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -13377,6 +13839,18 @@
         "source_id": "lANSXWlbINE",
         "title": "The Day Trading Strategy I Use for SNIPER ENTRIES",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "849db3999bf6157e",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -13854,6 +14328,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "8892e94b85d378db",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "aa3b0b1fc8e3e1d2",
+        "title": "Martin Luk Trading Strategy: Championship Lessons",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "88a2d0f9296b6ac3",
         "channel": "投机实验室",
         "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
@@ -14090,6 +14576,18 @@
         "source_type": "video",
         "source_id": "qUsl3aj7yes",
         "title": "5 DAYS. 5 WINS. 1 Trading Strategy (Simple & Proven)",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "8ac931eb52b79ce2",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "telegram",
+        "source_id": "tradewithpatfree_2035",
+        "title": "EUR/AUD | Potential Upward Movement",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -14659,6 +15157,18 @@
         "source_id": "EA_9rnoqVIE",
         "title": "Why Liquidity Is The Walmart Of Trading Strategies",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "90aef766173e329a",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -15535,6 +16045,18 @@
         "detail": "no claim date, source video upload date, or blog/Telegram post date"
       },
       {
+        "claim_id": "9a963a87594d147d",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "28dc533970627b4e",
+        "title": "ICT ATM模型实战讲解：我如何等破位、回踩与确认",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "9ab8b1b762177808",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -15869,6 +16391,18 @@
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "ambiguous: 'Index' could not be tied to one ticker (index or market text does not name one stored ticker)"
+      },
+      {
+        "claim_id": "9e6df06fe547e331",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "c9dda35f4b9a72c9",
+        "title": "Consolidation Breakout Strategy: Rules Without Emotion",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
       },
       {
         "claim_id": "9e73c775880f2d3f",
@@ -16679,6 +17213,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "a6045df926dd5974",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "a60b06608fddd9d0",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
@@ -17091,6 +17637,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "a9bbdfc7a3a1bbc8",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "fea27955f4d8b1a7",
+        "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "a9c5ff0b7730894e",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -17281,6 +17839,18 @@
         "source_type": "blog",
         "source_id": "825c246b1cec4d91",
         "title": "8 Simple Entry Signals for Trend-Following Strategies",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "ab550aae4499c319",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "28dc533970627b4e",
+        "title": "ICT ATM模型实战讲解：我如何等破位、回踩与确认",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -17687,6 +18257,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "af46a9c2d5e306ed",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "af48e53032f2b0b5",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -17766,6 +18348,18 @@
         "source_id": "b2b9ad56c2879d5e",
         "title": "PyQuant News: Pros and Cons of Trading Weekly Options",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "afc5c886f4049f75",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "f19678c23faa4c7c",
+        "title": "Stockopedia StockRank Strategy | Financial Wisdom",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -18238,6 +18832,18 @@
         "source_type": "video",
         "source_id": "R7XkHW9i65g",
         "title": "I Use This One Trading Strategy Every Day (And It’s Stupid Simple)",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "b367693e0a0e627e",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
         "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -18766,6 +19372,18 @@
         "detail": "ambiguous: '美金' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
       },
       {
+        "claim_id": "b704f9f9f5094e2e",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "b7073f03d065c03b",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -18929,6 +19547,18 @@
         "source_id": "djabvhihIM8",
         "title": "How New Students Should Start Part 2",
         "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "b8d53781329b22db",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "short",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -19712,6 +20342,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "c0c77c10370304c4",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "fea27955f4d8b1a7",
+        "title": "Mark Minervini Trading Psychology: 6 Rules for Traders | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "c0e7190aa044a456",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -20376,6 +21018,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "c7160bc398bd56ce",
+        "channel": "美股大数据",
+        "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+        "source_type": "blog",
+        "source_id": "827e4ffb641ab686",
+        "title": "美股 华尔街神秘资金押注1月22日前有黑天鹅事件，127倍暴利引爆金融危机？",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "ambiguous: '美股' could not be tied to one ticker (index or market text does not name one stored ticker)"
+      },
+      {
         "claim_id": "c747a803e0da0625",
         "channel": "Quantified Strategies",
         "channel_id": "web-quantifiedstrategies",
@@ -20674,6 +21328,18 @@
         "source_type": "video",
         "source_id": "dmHSwlmS9iY",
         "title": "The Week In The Life Cycle Of Price",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "c940086dbefafed7",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "f19678c23faa4c7c",
+        "title": "Stockopedia StockRank Strategy | Financial Wisdom",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -21294,6 +21960,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "cf2bce3c5e63a99d",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "cf36b1afcec9ff87",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -21706,6 +22384,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "d34dadf8d90eed95",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "d358fb11feb3da34",
         "channel": "The Algorithmic Advantage",
         "channel_id": "web-algoadvantage",
@@ -22000,6 +22690,18 @@
         "source_type": "video",
         "source_id": "lANSXWlbINE",
         "title": "The Day Trading Strategy I Use for SNIPER ENTRIES",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "d61f0c3643376d56",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "aa3b0b1fc8e3e1d2",
+        "title": "Martin Luk Trading Strategy: Championship Lessons",
         "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
@@ -22407,6 +23109,18 @@
         "detail": "ambiguous: '美金' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
       },
       {
+        "claim_id": "da86bee7ff62c235",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "ac5695de85a7b8dd",
+        "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "dac0ffe4dcc7054b",
         "channel": "The Rumers",
         "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
@@ -22438,6 +23152,18 @@
         "source_id": "37f4bd344c852f4a",
         "title": "Introduce, the QuantTerminal",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "dae35525bb136ed3",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "43be566d09136b15",
+        "title": "Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -22869,6 +23595,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "decca7ed49277768",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "66650f399bb5c334",
+        "title": "High Tight Flag Pattern: Rules, Examples and Trading Guide | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "def7500f68f14d76",
         "channel": "The Algorithmic Advantage",
         "channel_id": "web-algoadvantage",
@@ -23279,6 +24017,18 @@
         "source_id": "pxBhtnLOtm0",
         "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "e22e6d42f3935021",
+        "channel": "Trade with Pat",
+        "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+        "source_type": "telegram",
+        "source_id": "tradewithpatfree_2035",
+        "title": "EUR/AUD | Potential Upward Movement",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -24986,18 +25736,6 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
-        "claim_id": "f2eb96cd35bb62a1",
-        "channel": "The Rumers",
-        "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
-        "source_type": "video",
-        "source_id": "6WfTIyJ-YzQ",
-        "title": "If I Could Only Trade ONE Strategy… This Would Be It",
-        "direction": "short",
-        "claimed_assets": [],
-        "reason": "no_asset",
-        "detail": "no stored asset named in claim assets or text"
-      },
-      {
         "claim_id": "f2fad33487df3aea",
         "channel": "PyQuant News",
         "channel_id": "web-pyquantnews",
@@ -25005,6 +25743,18 @@
         "source_id": "3388844b1610b339",
         "title": "PyQuant News: Macaulay Duration: The Real Tool Every Retail Bond Investor Needs",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "f31adc5ae52a21a0",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "28db1603a8cde619",
+        "title": "Martin Luk's Swing Trading Strategy: Entries, Risk and Watchlists | Financial Wisdom",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -25178,6 +25928,18 @@
         "detail": "no stored asset named in claim assets or text"
       },
       {
+        "claim_id": "f4ea1d340a5f10d0",
+        "channel": "Laofeng Trading",
+        "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+        "source_type": "blog",
+        "source_id": "cff7942bd92c7e37",
+        "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "f4f69fca6b7c9632",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -25185,6 +25947,18 @@
         "source_id": "MB7clEZvF7s",
         "title": "How New Students Should Start Part 3",
         "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "f4fb7c94cb9901bb",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "04830df5b03220d4",
+        "title": "Cup and Handle Pattern Case Study: What the Top 100 Winning Stocks Reveal About This Legendary Breakout Setup",
+        "direction": "long",
         "claimed_assets": [],
         "reason": "no_asset",
         "detail": "no stored asset named in claim assets or text"
@@ -26244,6 +27018,30 @@
         "detail": "ambiguous: '美元' could not be tied to one ticker (dollar can mean USD cash, a currency pair, or the dollar index)"
       },
       {
+        "claim_id": "ff025dcafe3ee50d",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "da2463f7a70eaefa",
+        "title": "How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom",
+        "direction": "short",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
+        "claim_id": "ff2f4b823533f7c1",
+        "channel": "Financial Wisdom",
+        "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+        "source_type": "blog",
+        "source_id": "2f09dee035403d78",
+        "title": "Breakout vs Pullback Trading: Qullamaggie & Martin Luk",
+        "direction": "long",
+        "claimed_assets": [],
+        "reason": "no_asset",
+        "detail": "no stored asset named in claim assets or text"
+      },
+      {
         "claim_id": "ff506df84c7f48d1",
         "channel": "The Inner Circle Trader",
         "channel_id": "UCtjxa77NqamhVC8atV85Rog",
@@ -26347,7 +27145,7 @@
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.7027027027027027,
+          "hit_rate": 0.7297297297297297,
           "average_excess_return": -0.0020107632809955086,
           "median_excess_return": -0.00020342046308785555,
           "average_raw_return": 0.005800853887672003,
@@ -26366,7 +27164,7 @@
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.6666666666666666,
+          "hit_rate": 0.6944444444444444,
           "average_excess_return": -0.011958111600144301,
           "median_excess_return": 0.004500126739033661,
           "average_raw_return": 0.01006269786464605,
@@ -26385,7 +27183,7 @@
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.7,
+          "hit_rate": 0.7333333333333333,
           "average_excess_return": -0.040020980020779126,
           "median_excess_return": -0.009677046460112027,
           "average_raw_return": 0.030789830352232424,
@@ -26404,7 +27202,7 @@
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.75,
+          "hit_rate": 0.8125,
           "average_excess_return": 0.1097547421271918,
           "median_excess_return": 0.1271971963600378,
           "average_raw_return": 0.36908942225148533,
@@ -26413,6 +27211,255 @@
           "small_sample": true,
           "thin": true,
           "confidence_note": "Too small to mean anything: only 16 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "Data Trader",
+      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "calls": 1,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 1,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 1,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 1,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 1,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "Day Trading Geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "calls": 3,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "calls": 3,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 3,
+          "scored_calls": 3,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.3333333333333333,
+          "average_excess_return": -0.01814797315592857,
+          "median_excess_return": -0.027221959733892853,
+          "average_raw_return": -0.03043353813948661,
+          "median_raw_return": -0.0553726514962658,
+          "t_like": -2.0,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 3 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 3,
+          "scored_calls": 3,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 1.0,
+          "average_excess_return": 0.01586843572403292,
+          "median_excess_return": 0.023802653586049383,
+          "average_raw_return": 0.10010930761532529,
+          "median_raw_return": 0.010147666164111335,
+          "t_like": 1.9999999999999996,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 3 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 1,
+          "scored_calls": 1,
+          "open_calls": 2,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 1.0,
+          "average_excess_return": 0.0,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.29539795176817574,
+          "median_raw_return": 0.29539795176817574,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 1 scored call at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 3,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
         }
       }
     },
@@ -26500,156 +27547,239 @@
       }
     },
     {
-      "name": "PyQuant News",
-      "channel_id": "web-pyquantnews",
-      "calls": 82,
+      "name": "Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "calls": 6,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 82,
-          "scored_calls": 82,
+          "n": 6,
+          "scored_calls": 6,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5975609756097561,
-          "average_excess_return": 0.003235986457289968,
-          "median_excess_return": -0.0017700275561454148,
-          "average_raw_return": 0.02706674368874024,
-          "median_raw_return": 0.028687230408421804,
-          "t_like": 0.9638262223518127,
-          "small_sample": false,
-          "thin": false,
-          "confidence_note": "Approximate t-like statistic = 0.96 from 82 scored calls; this is a rough signal, not proof."
+          "hit_rate": 0.6666666666666666,
+          "average_excess_return": -0.004310797645779962,
+          "median_excess_return": -0.003110404558512969,
+          "average_raw_return": 0.0008750446091722967,
+          "median_raw_return": -0.0013962035971536446,
+          "t_like": -0.4647084236608094,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 6 scored calls at this horizon (minimum 30)."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 82,
-          "scored_calls": 82,
+          "n": 6,
+          "scored_calls": 6,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.6097560975609756,
-          "average_excess_return": 0.022014551995687623,
-          "median_excess_return": 0.0,
-          "average_raw_return": 0.09913649762423757,
-          "median_raw_return": 0.08979068789803435,
-          "t_like": 2.5893397321018634,
-          "small_sample": false,
-          "thin": false,
-          "confidence_note": "Approximate t-like statistic = 2.59 from 82 scored calls; this is a rough signal, not proof."
+          "hit_rate": 0.8333333333333334,
+          "average_excess_return": -0.005418044287158789,
+          "median_excess_return": -0.007629610529630071,
+          "average_raw_return": -0.003985483342004177,
+          "median_raw_return": -0.013092677609374714,
+          "t_like": -1.502748751127841,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 6 scored calls at this horizon (minimum 30)."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 82,
-          "scored_calls": 82,
+          "n": 6,
+          "scored_calls": 6,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5365853658536586,
-          "average_excess_return": 0.03385605658767775,
-          "median_excess_return": 0.0,
-          "average_raw_return": 0.1426160795577922,
-          "median_raw_return": 0.16719769705601584,
-          "t_like": 2.9834953891322264,
-          "small_sample": false,
-          "thin": false,
-          "confidence_note": "Approximate t-like statistic = 2.98 from 82 scored calls; this is a rough signal, not proof."
+          "hit_rate": 0.5,
+          "average_excess_return": -0.02457099312759653,
+          "median_excess_return": -0.02163573212499803,
+          "average_raw_return": -0.05416455243833237,
+          "median_raw_return": -0.06560141769654404,
+          "t_like": -2.457997880478239,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 6 scored calls at this horizon (minimum 30)."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
-          "n": 20,
-          "scored_calls": 20,
-          "open_calls": 62,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 6,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.55,
-          "average_excess_return": 0.05004593051680902,
-          "median_excess_return": 0.0,
-          "average_raw_return": 0.18248410377065227,
-          "median_raw_return": 0.19190107183243543,
-          "t_like": 1.5078817236029238,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
           "small_sample": true,
           "thin": true,
-          "confidence_note": "Too small to mean anything: only 20 scored calls at this horizon (minimum 30)."
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "PyQuant News",
+      "channel_id": "web-pyquantnews",
+      "calls": 85,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 85,
+          "scored_calls": 85,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.611764705882353,
+          "average_excess_return": 0.0027804446340051825,
+          "median_excess_return": -0.0017700275561454148,
+          "average_raw_return": 0.027210531872787946,
+          "median_raw_return": 0.028687230408421804,
+          "t_like": 0.8546754455428659,
+          "small_sample": false,
+          "thin": false,
+          "confidence_note": "Approximate t-like statistic = 0.85 from 85 scored calls; this is a rough signal, not proof."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 85,
+          "scored_calls": 85,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.6235294117647059,
+          "average_excess_return": 0.021357376779244493,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.09920173264167519,
+          "median_raw_return": 0.08979068789803435,
+          "t_like": 2.5994505741370677,
+          "small_sample": false,
+          "thin": false,
+          "confidence_note": "Approximate t-like statistic = 2.60 from 85 scored calls; this is a rough signal, not proof."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 85,
+          "scored_calls": 85,
+          "open_calls": 0,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.5411764705882353,
+          "average_excess_return": 0.03478383758523597,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.14108482476506579,
+          "median_raw_return": 0.16719769705601584,
+          "t_like": 3.1633479098933375,
+          "small_sample": false,
+          "thin": false,
+          "confidence_note": "Approximate t-like statistic = 3.16 from 85 scored calls; this is a rough signal, not proof."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 21,
+          "scored_calls": 21,
+          "open_calls": 64,
+          "no_next_bar_calls": 0,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": 0.5238095238095238,
+          "average_excess_return": 0.047662790968389546,
+          "median_excess_return": 0.0,
+          "average_raw_return": 0.15797363220410454,
+          "median_raw_return": 0.19190107183243543,
+          "t_like": 1.505486691970662,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: only 21 scored calls at this horizon (minimum 30)."
         }
       }
     },
     {
       "name": "Quantified Strategies",
       "channel_id": "web-quantifiedstrategies",
-      "calls": 302,
+      "calls": 303,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 298,
-          "scored_calls": 298,
+          "n": 299,
+          "scored_calls": 299,
           "open_calls": 4,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5302013422818792,
-          "average_excess_return": 0.0002689444738303827,
+          "hit_rate": 0.5317725752508361,
+          "average_excess_return": 0.0002848496943116211,
           "median_excess_return": 0.0,
-          "average_raw_return": 0.001050360504996934,
-          "median_raw_return": -0.0010111526789117198,
-          "t_like": 0.20862682812933714,
+          "average_raw_return": 0.0012902159683985661,
+          "median_raw_return": -0.0006397908805093611,
+          "t_like": 0.22172870985798485,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 0.21 from 298 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 0.22 from 299 scored calls; this is a rough signal, not proof."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 272,
-          "scored_calls": 272,
+          "n": 273,
+          "scored_calls": 273,
           "open_calls": 30,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5477941176470589,
-          "average_excess_return": -0.005562294222600621,
+          "hit_rate": 0.5457875457875457,
+          "average_excess_return": -0.005541946042451674,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.0025313039090292928,
+          "average_raw_return": -0.0025612059156610995,
           "median_raw_return": 0.0028985342070244613,
-          "t_like": -3.045091823352555,
+          "t_like": -3.0449366631129355,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -3.05 from 272 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -3.04 from 273 scored calls; this is a rough signal, not proof."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 232,
-          "scored_calls": 232,
+          "n": 233,
+          "scored_calls": 233,
           "open_calls": 70,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.49137931034482757,
-          "average_excess_return": -0.005671374093118791,
+          "hit_rate": 0.49356223175965663,
+          "average_excess_return": -0.0056470334317749345,
           "median_excess_return": 0.0,
-          "average_raw_return": 0.03377453048253097,
-          "median_raw_return": 0.029691522146899074,
-          "t_like": -0.6672061836258116,
+          "average_raw_return": 0.0340002496170237,
+          "median_raw_return": 0.031834260851351104,
+          "t_like": -0.6672096225453563,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -0.67 from 232 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -0.67 from 233 scored calls; this is a rough signal, not proof."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
           "n": 59,
           "scored_calls": 59,
-          "open_calls": 243,
+          "open_calls": 244,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
@@ -26917,154 +28047,154 @@
     {
       "name": "The Rumers",
       "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
-      "calls": 128,
+      "calls": 131,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 128,
-          "scored_calls": 128,
+          "n": 131,
+          "scored_calls": 131,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.4609375,
-          "average_excess_return": -0.0015100468804810597,
+          "hit_rate": 0.4580152671755725,
+          "average_excess_return": -0.001694888782390701,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.0020851653578926373,
+          "average_raw_return": -0.0022931265373886374,
           "median_raw_return": 0.0013968354635001123,
-          "t_like": -0.5442635930214823,
+          "t_like": -0.6244493367978686,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -0.54 from 128 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -0.62 from 131 scored calls; this is a rough signal, not proof."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 128,
-          "scored_calls": 128,
+          "n": 131,
+          "scored_calls": 131,
           "open_calls": 0,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.4609375,
-          "average_excess_return": 0.02685991729808033,
+          "hit_rate": 0.46564885496183206,
+          "average_excess_return": 0.025835248495382906,
           "median_excess_return": 0.0,
-          "average_raw_return": 0.027941063114509206,
+          "average_raw_return": 0.026935043338871877,
           "median_raw_return": 0.008238899421023849,
-          "t_like": 2.357239097097088,
+          "t_like": 2.310857322097469,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 2.36 from 128 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 2.31 from 131 scored calls; this is a rough signal, not proof."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 120,
-          "scored_calls": 120,
+          "n": 123,
+          "scored_calls": 123,
           "open_calls": 8,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5416666666666666,
-          "average_excess_return": 0.03947484939445054,
-          "median_excess_return": 0.015039734172390906,
-          "average_raw_return": 0.08069143029650673,
-          "median_raw_return": 0.06942082888950774,
-          "t_like": 2.5663396174182114,
+          "hit_rate": 0.5528455284552846,
+          "average_excess_return": 0.03731467883012194,
+          "median_excess_return": 0.009123429323868892,
+          "average_raw_return": 0.07687913777686099,
+          "median_raw_return": 0.0625804573140254,
+          "t_like": 2.47788997146529,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 2.57 from 120 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 2.48 from 123 scored calls; this is a rough signal, not proof."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
-          "n": 63,
-          "scored_calls": 63,
-          "open_calls": 65,
+          "n": 65,
+          "scored_calls": 65,
+          "open_calls": 66,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.42857142857142855,
-          "average_excess_return": 0.43010070174740406,
+          "hit_rate": 0.4153846153846154,
+          "average_excess_return": 0.41940667068988935,
           "median_excess_return": 0.06113507692687459,
-          "average_raw_return": 0.5910124405785881,
+          "average_raw_return": 0.5779151121015336,
           "median_raw_return": 0.247276725823663,
-          "t_like": 3.667564980227663,
+          "t_like": 3.682073719402672,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 3.67 from 63 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 3.68 from 65 scored calls; this is a rough signal, not proof."
         }
       }
     },
     {
       "name": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "calls": 242,
+      "calls": 246,
       "horizons": {
         "1w": {
           "label": "1 week",
           "trading_days": 5,
-          "n": 236,
-          "scored_calls": 236,
+          "n": 240,
+          "scored_calls": 240,
           "open_calls": 6,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5127118644067796,
-          "average_excess_return": -0.003118124067042193,
+          "hit_rate": 0.5083333333333333,
+          "average_excess_return": -0.0031477784827417528,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.006483557956743095,
+          "average_raw_return": -0.006754999960837771,
           "median_raw_return": 0.001418863263945802,
-          "t_like": -2.8326448163931617,
+          "t_like": -2.901679611424845,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -2.83 from 236 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -2.90 from 240 scored calls; this is a rough signal, not proof."
         },
         "1m": {
           "label": "1 month",
           "trading_days": 21,
-          "n": 207,
-          "scored_calls": 207,
+          "n": 211,
+          "scored_calls": 211,
           "open_calls": 35,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.5024154589371981,
-          "average_excess_return": -0.008369458238644097,
+          "hit_rate": 0.4976303317535545,
+          "average_excess_return": -0.00839344003103473,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.02369676744181227,
-          "median_raw_return": -0.03342662806719132,
-          "t_like": -2.7523904774025825,
+          "average_raw_return": -0.024275127465920917,
+          "median_raw_return": -0.03659207627211991,
+          "t_like": -2.8097569012730483,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = -2.75 from 207 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = -2.81 from 211 scored calls; this is a rough signal, not proof."
         },
         "1q": {
           "label": "1 quarter",
           "trading_days": 63,
-          "n": 97,
-          "scored_calls": 97,
-          "open_calls": 145,
+          "n": 100,
+          "scored_calls": 100,
+          "open_calls": 146,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
-          "hit_rate": 0.44329896907216493,
-          "average_excess_return": 0.0172477768667012,
+          "hit_rate": 0.43,
+          "average_excess_return": 0.01684582651589292,
           "median_excess_return": 0.0,
-          "average_raw_return": -0.012476841837397995,
-          "median_raw_return": -0.006631170930694208,
-          "t_like": 3.486787845760663,
+          "average_raw_return": -0.024940579770075223,
+          "median_raw_return": -0.007268585521153725,
+          "t_like": 3.5067034720975068,
           "small_sample": false,
           "thin": false,
-          "confidence_note": "Approximate t-like statistic = 3.49 from 97 scored calls; this is a rough signal, not proof."
+          "confidence_note": "Approximate t-like statistic = 3.51 from 100 scored calls; this is a rough signal, not proof."
         },
         "1y": {
           "label": "1 year",
           "trading_days": 252,
           "n": 8,
           "scored_calls": 8,
-          "open_calls": 234,
+          "open_calls": 238,
           "no_next_bar_calls": 0,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
@@ -27149,6 +28279,89 @@
           "scored_calls": 0,
           "open_calls": 206,
           "no_next_bar_calls": 8,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        }
+      }
+    },
+    {
+      "name": "美股大数据",
+      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+      "calls": 13,
+      "horizons": {
+        "1w": {
+          "label": "1 week",
+          "trading_days": 5,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 13,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1m": {
+          "label": "1 month",
+          "trading_days": 21,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 13,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1q": {
+          "label": "1 quarter",
+          "trading_days": 63,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 13,
+          "missing_price_calls": 0,
+          "missing_benchmark_calls": 0,
+          "hit_rate": null,
+          "average_excess_return": null,
+          "median_excess_return": null,
+          "average_raw_return": null,
+          "median_raw_return": null,
+          "t_like": null,
+          "small_sample": true,
+          "thin": true,
+          "confidence_note": "Too small to mean anything: 0 scored calls at this horizon (minimum 30)."
+        },
+        "1y": {
+          "label": "1 year",
+          "trading_days": 252,
+          "n": 0,
+          "scored_calls": 0,
+          "open_calls": 0,
+          "no_next_bar_calls": 13,
           "missing_price_calls": 0,
           "missing_benchmark_calls": 0,
           "hit_rate": null,

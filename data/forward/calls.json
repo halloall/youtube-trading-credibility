@@ -4232,7 +4232,7 @@
     "source_type": "blog",
     "source_id": "8cd2d77446ebc0bc",
     "source_url": "https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy",
-    "direction": "short",
+    "direction": "long",
     "asset": "QQQ",
     "claimed_assets": [
       "QQQ"
@@ -4254,8 +4254,8 @@
         "raw_return": 0.004635879319399905,
         "benchmark_return": 0.00483929978248776,
         "excess_return": -0.00020342046308785555,
-        "directional_return": -0.004635879319399905,
-        "right": false
+        "directional_return": 0.004635879319399905,
+        "right": true
       },
       "1m": {
         "trading_days": 21,
@@ -4267,8 +4267,8 @@
         "raw_return": 0.041342900953928785,
         "benchmark_return": 0.036842774214895124,
         "excess_return": 0.004500126739033661,
-        "directional_return": -0.041342900953928785,
-        "right": false
+        "directional_return": 0.041342900953928785,
+        "right": true
       },
       "1q": {
         "trading_days": 63,
@@ -4280,8 +4280,8 @@
         "raw_return": 0.0896015268239605,
         "benchmark_return": 0.09032814141022238,
         "excess_return": -0.0007266145862618867,
-        "directional_return": -0.0896015268239605,
-        "right": false
+        "directional_return": 0.0896015268239605,
+        "right": true
       },
       "1y": {
         "trading_days": 252,
@@ -4293,8 +4293,8 @@
         "raw_return": 0.40275107553397493,
         "benchmark_return": 0.27555387917393714,
         "excess_return": 0.1271971963600378,
-        "directional_return": -0.40275107553397493,
-        "right": false
+        "directional_return": 0.40275107553397493,
+        "right": true
       }
     },
     "asset_from": "claim_assets",
@@ -10674,6 +10674,87 @@
     ]
   },
   {
+    "call_id": "3dac300833062768:QQQ",
+    "claim_id": "3dac300833062768",
+    "channel": "The Rumers",
+    "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+    "title": "The ONLY 2 TIME FRAMES That Work in Any Market",
+    "source_type": "video",
+    "source_id": "S9TOMd5h7uY",
+    "source_url": "https://www.youtube.com/watch?v=S9TOMd5h7uY",
+    "direction": "short",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2025-11-01",
+    "date_source": "video",
+    "entry_date": "2025-11-03",
+    "entry_price": 635.1099853515625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2025-11-07",
+        "exit_price": 609.739990234375,
+        "benchmark_entry_price": 685.6699829101562,
+        "benchmark_exit_price": 670.969970703125,
+        "raw_return": -0.0399458293875572,
+        "benchmark_return": -0.021438902932050086,
+        "excess_return": -0.01850692645550711,
+        "directional_return": 0.0399458293875572,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2025-12-02",
+        "exit_price": 622.0,
+        "benchmark_entry_price": 685.6699829101562,
+        "benchmark_exit_price": 681.530029296875,
+        "raw_return": -0.020642070907301968,
+        "benchmark_return": -0.006037822445880248,
+        "excess_return": -0.01460424846142172,
+        "directional_return": 0.020642070907301968,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-02-03",
+        "exit_price": 616.52001953125,
+        "benchmark_entry_price": 685.6699829101562,
+        "benchmark_exit_price": 689.530029296875,
+        "raw_return": -0.02927046692553903,
+        "benchmark_return": 0.005629598032475869,
+        "excess_return": -0.0349000649580149,
+        "directional_return": 0.02927046692553903,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2026-11-03",
+        "exit_price": 685.280029296875,
+        "benchmark_entry_price": 685.6699829101562,
+        "benchmark_exit_price": 754.3499755859375,
+        "raw_return": 0.07899426099802387,
+        "benchmark_return": 0.10016479412484425,
+        "excess_return": -0.02117053312682038,
+        "directional_return": -0.07899426099802387,
+        "right": false
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NQ' -> QQQ",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "3dac300833062768"
+    ]
+  },
+  {
     "call_id": "0d3edabf3921d6f1:SPY",
     "claim_id": "0d3edabf3921d6f1",
     "channel": "Quantified Strategies",
@@ -14485,6 +14566,87 @@
     ]
   },
   {
+    "call_id": "f2eb96cd35bb62a1:AAPL",
+    "claim_id": "f2eb96cd35bb62a1",
+    "channel": "The Rumers",
+    "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+    "title": "If I Could Only Trade ONE Strategy… This Would Be It",
+    "source_type": "video",
+    "source_id": "6WfTIyJ-YzQ",
+    "source_url": "https://www.youtube.com/watch?v=6WfTIyJ-YzQ",
+    "direction": "short",
+    "asset": "AAPL",
+    "claimed_assets": [
+      "AAPL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2025-12-20",
+    "date_source": "video",
+    "entry_date": "2025-12-22",
+    "entry_price": 272.8599853515625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2025-12-29",
+        "exit_price": 273.760009765625,
+        "benchmark_entry_price": 683.9400024414062,
+        "benchmark_exit_price": 687.8499755859375,
+        "raw_return": 0.0032984844329697616,
+        "benchmark_return": 0.005716836463102171,
+        "excess_return": -0.002418352030132409,
+        "directional_return": -0.0032984844329697616,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-01-22",
+        "exit_price": 248.35000610351562,
+        "benchmark_entry_price": 683.9400024414062,
+        "benchmark_exit_price": 688.97998046875,
+        "raw_return": -0.08982621331034435,
+        "benchmark_return": 0.007369035309168881,
+        "excess_return": -0.09719524861951323,
+        "directional_return": 0.08982621331034435,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-03-24",
+        "exit_price": 251.63999938964844,
+        "benchmark_entry_price": 683.9400024414062,
+        "benchmark_exit_price": 653.1799926757812,
+        "raw_return": -0.07776877190172637,
+        "benchmark_return": -0.04497471950145249,
+        "excess_return": -0.03279405240027389,
+        "directional_return": 0.07776877190172637,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2026-12-22",
+        "exit_price": 341.5400085449219,
+        "benchmark_entry_price": 683.9400024414062,
+        "benchmark_exit_price": 728.7000122070312,
+        "raw_return": 0.2517042691506033,
+        "benchmark_return": 0.06544435126743386,
+        "excess_return": 0.18625991788316942,
+        "directional_return": -0.2517042691506033,
+        "right": false
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'AAPL' -> AAPL",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "f2eb96cd35bb62a1"
+    ]
+  },
+  {
     "call_id": "f7b2d7db13ae8827:META",
     "claim_id": "f7b2d7db13ae8827",
     "channel": "The Rumers",
@@ -16417,6 +16579,78 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "406fc9f935f90d09"
+    ]
+  },
+  {
+    "call_id": "6d2d37c2099ab0f1:META",
+    "claim_id": "6d2d37c2099ab0f1",
+    "channel": "The Rumers",
+    "channel_id": "UCehQbRD_hqaurXYn0rFyNYA",
+    "title": "The Only Trading Indicator I’ve Used For 20 Years",
+    "source_type": "video",
+    "source_id": "1yrYWtxD6EA",
+    "source_url": "https://www.youtube.com/watch?v=1yrYWtxD6EA",
+    "direction": "short",
+    "asset": "META",
+    "claimed_assets": [
+      "META"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-01-03",
+    "date_source": "video",
+    "entry_date": "2026-01-05",
+    "entry_price": 651.010009765625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-01-09",
+        "exit_price": 653.0599975585938,
+        "benchmark_entry_price": 686.5399780273438,
+        "benchmark_exit_price": 694.0700073242188,
+        "raw_return": 0.0031489343669335312,
+        "benchmark_return": 0.010968085672900196,
+        "excess_return": -0.007819151305966665,
+        "directional_return": -0.0031489343669335312,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-02-03",
+        "exit_price": 691.7000122070312,
+        "benchmark_entry_price": 686.5399780273438,
+        "benchmark_exit_price": 689.530029296875,
+        "raw_return": 0.06250288295268347,
+        "benchmark_return": 0.004355247130870099,
+        "excess_return": 0.05814763582181337,
+        "directional_return": -0.06250288295268347,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-04-06",
+        "exit_price": 573.02001953125,
+        "benchmark_entry_price": 686.5399780273438,
+        "benchmark_exit_price": 658.9299926757812,
+        "raw_return": -0.11979845019964097,
+        "benchmark_return": -0.04021613632886334,
+        "excess_return": -0.07958231387077763,
+        "directional_return": 0.11979845019964097,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'META' -> META",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "6d2d37c2099ab0f1"
     ]
   },
   {
@@ -22931,6 +23165,78 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "bc70096a4b6f2493"
+    ]
+  },
+  {
+    "call_id": "e64e69f71fef67a9:SPY",
+    "claim_id": "e64e69f71fef67a9",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "Five Algorithmic Trading Strategies for the Stock Market",
+    "source_type": "blog",
+    "source_id": "9850c2a32cf60885",
+    "source_url": "https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-02-19",
+    "date_source": "claim",
+    "entry_date": "2026-02-20",
+    "entry_price": 682.3200073242188,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-02-26",
+        "exit_price": 689.2999877929688,
+        "benchmark_entry_price": 682.3200073242188,
+        "benchmark_exit_price": 689.2999877929688,
+        "raw_return": 0.010229775462869073,
+        "benchmark_return": 0.010229775462869073,
+        "excess_return": 0.0,
+        "directional_return": 0.010229775462869073,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-03-20",
+        "exit_price": 648.5700073242188,
+        "benchmark_entry_price": 682.3200073242188,
+        "benchmark_exit_price": 648.5700073242188,
+        "raw_return": -0.04946359426327507,
+        "benchmark_return": -0.04946359426327507,
+        "excess_return": 0.0,
+        "directional_return": -0.04946359426327507,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-05-20",
+        "exit_price": 741.25,
+        "benchmark_entry_price": 682.3200073242188,
+        "benchmark_exit_price": 741.25,
+        "raw_return": 0.08636708881933663,
+        "benchmark_return": 0.08636708881933663,
+        "excess_return": 0.0,
+        "directional_return": 0.08636708881933663,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'SPY' -> SPY",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "e64e69f71fef67a9"
     ]
   },
   {
@@ -30960,6 +31266,78 @@
     ]
   },
   {
+    "call_id": "99f40652e5f09068:AAPL",
+    "claim_id": "99f40652e5f09068",
+    "channel": "PyQuant News",
+    "channel_id": "web-pyquantnews",
+    "title": "PyQuant News: Mastering Trading with Backtrader: A Guide",
+    "source_type": "blog",
+    "source_id": "56e0a5f0022f6cb3",
+    "source_url": "https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide",
+    "direction": "long",
+    "asset": "AAPL",
+    "claimed_assets": [
+      "AAPL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-04-04",
+    "date_source": "claim",
+    "entry_date": "2026-04-06",
+    "entry_price": 256.510009765625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-04-10",
+        "exit_price": 260.4800109863281,
+        "benchmark_entry_price": 655.8599853515625,
+        "benchmark_exit_price": 679.4600219726562,
+        "raw_return": 0.01547698362465666,
+        "benchmark_return": 0.035983345757011564,
+        "excess_return": -0.020506362132354905,
+        "directional_return": 0.01547698362465666,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-05-04",
+        "exit_price": 276.8299865722656,
+        "benchmark_entry_price": 655.8599853515625,
+        "benchmark_exit_price": 718.010009765625,
+        "raw_return": 0.07921709108041108,
+        "benchmark_return": 0.09476111640009277,
+        "excess_return": -0.015544025319681687,
+        "directional_return": 0.07921709108041108,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-07-06",
+        "exit_price": 312.6600036621094,
+        "benchmark_entry_price": 655.8599853515625,
+        "benchmark_exit_price": 751.280029296875,
+        "raw_return": 0.2188998158309261,
+        "benchmark_return": 0.14548843667320877,
+        "excess_return": 0.07341137915771734,
+        "directional_return": 0.2188998158309261,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'AAPL' -> AAPL",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "99f40652e5f09068"
+    ]
+  },
+  {
     "call_id": "ff82096cfece3850:TSLA",
     "claim_id": "ff82096cfece3850",
     "channel": "PyQuant News",
@@ -31098,10 +31476,9 @@
     },
     "asset_from": "claim_assets",
     "asset_detail": "alias 'AAPL' -> AAPL",
-    "repeat_count": 2,
+    "repeat_count": 1,
     "repeat_claim_ids": [
-      "24609e4bda9b4edc",
-      "55bcb5a8210b6a6d"
+      "24609e4bda9b4edc"
     ]
   },
   {
@@ -31248,6 +31625,78 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "3ca17870f58d8d4b"
+    ]
+  },
+  {
+    "call_id": "55bcb5a8210b6a6d:AAPL",
+    "claim_id": "55bcb5a8210b6a6d",
+    "channel": "PyQuant News",
+    "channel_id": "web-pyquantnews",
+    "title": "PyQuant News: How to build Python trading algorithms with QuantConnect backtesting",
+    "source_type": "blog",
+    "source_id": "093d1034ccd746eb",
+    "source_url": "https://www.pyquantnews.com/free-python-resources/build-python-trading-algorithms-quantconnect-backtesting",
+    "direction": "long",
+    "asset": "AAPL",
+    "claimed_assets": [
+      "AAPL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-04-08",
+    "date_source": "claim",
+    "entry_date": "2026-04-09",
+    "entry_price": 259.0,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-04-15",
+        "exit_price": 266.42999267578125,
+        "benchmark_entry_price": 674.8400268554688,
+        "benchmark_exit_price": 699.9400024414062,
+        "raw_return": 0.028687230408421804,
+        "benchmark_return": 0.03719396388340379,
+        "excess_return": -0.008506733474981987,
+        "directional_return": 0.028687230408421804,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-05-07",
+        "exit_price": 287.44000244140625,
+        "benchmark_entry_price": 674.8400268554688,
+        "benchmark_exit_price": 731.5800170898438,
+        "raw_return": 0.1098069592332287,
+        "benchmark_return": 0.08407917132414999,
+        "excess_return": 0.025727787909078703,
+        "directional_return": 0.1098069592332287,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-07-09",
+        "exit_price": 316.2200012207031,
+        "benchmark_entry_price": 674.8400268554688,
+        "benchmark_exit_price": 751.7100219726562,
+        "raw_return": 0.22092664563978048,
+        "benchmark_return": 0.11390847024201611,
+        "excess_return": 0.10701817539776437,
+        "directional_return": 0.22092664563978048,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'AAPL' -> AAPL",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "55bcb5a8210b6a6d"
     ]
   },
   {
@@ -32628,6 +33077,87 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "14e373908ac1caae"
+    ]
+  },
+  {
+    "call_id": "2d7fd8dac1e3bcf9:BTC-USD",
+    "claim_id": "2d7fd8dac1e3bcf9",
+    "channel": "PyQuant News",
+    "channel_id": "web-pyquantnews",
+    "title": "PyQuant News: Python for Cryptocurrency Trading Algorithms",
+    "source_type": "blog",
+    "source_id": "e0d1214a40baa636",
+    "source_url": "https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms",
+    "direction": "long",
+    "asset": "BTC-USD",
+    "claimed_assets": [
+      "BTC"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-04-19",
+    "date_source": "claim",
+    "entry_date": "2026-04-20",
+    "entry_price": 73801.8,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-04-24",
+        "exit_price": 77437.13,
+        "benchmark_entry_price": 73801.8,
+        "benchmark_exit_price": 77437.13,
+        "raw_return": 0.04925801267719754,
+        "benchmark_return": 0.04925801267719754,
+        "excess_return": 0.0,
+        "directional_return": 0.04925801267719754,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-05-10",
+        "exit_price": 82210.07,
+        "benchmark_entry_price": 73801.8,
+        "benchmark_exit_price": 82210.07,
+        "raw_return": 0.11393041904126999,
+        "benchmark_return": 0.11393041904126999,
+        "excess_return": 0.0,
+        "directional_return": 0.11393041904126999,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-06-21",
+        "exit_price": 63311.99,
+        "benchmark_entry_price": 73801.8,
+        "benchmark_exit_price": 63311.99,
+        "raw_return": -0.14213488017907427,
+        "benchmark_return": -0.14213488017907427,
+        "excess_return": 0.0,
+        "directional_return": -0.14213488017907427,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "scored",
+        "exit_date": "2026-12-27",
+        "exit_price": 49282.2,
+        "benchmark_entry_price": 73801.8,
+        "benchmark_exit_price": 49282.2,
+        "raw_return": -0.33223579912685064,
+        "benchmark_return": -0.33223579912685064,
+        "excess_return": 0.0,
+        "directional_return": -0.33223579912685064,
+        "right": false
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "2d7fd8dac1e3bcf9"
     ]
   },
   {
@@ -34584,6 +35114,146 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "d0c796de10f026cb"
+    ]
+  },
+  {
+    "call_id": "563856c4991bc994:EURUSD",
+    "claim_id": "563856c4991bc994",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+    "source_type": "blog",
+    "source_id": "cff7942bd92c7e37",
+    "source_url": "https://www.laofengtrading.com/archives/2557",
+    "direction": "short",
+    "asset": "EURUSD",
+    "claimed_assets": [],
+    "benchmark": "SPY",
+    "call_date": "2026-05-13",
+    "date_source": "claim",
+    "entry_date": "2026-05-14",
+    "entry_price": 1.171783447265625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-05-20",
+        "exit_price": 1.1607122421264648,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 741.25,
+        "raw_return": -0.009448166523426282,
+        "benchmark_return": -0.003227357406400344,
+        "excess_return": -0.006220809117025938,
+        "directional_return": 0.009448166523426282,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-06-11",
+        "exit_price": 1.1535621881484985,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 737.760009765625,
+        "raw_return": -0.015550022625465565,
+        "benchmark_return": -0.007920412095835494,
+        "excess_return": -0.007629610529630071,
+        "directional_return": 0.015550022625465565,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-08-10",
+        "exit_price": 1.155641794204712,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 773.030029296875,
+        "raw_return": -0.013775286806260945,
+        "benchmark_return": 0.03950783825491255,
+        "excess_return": -0.0532831250611735,
+        "directional_return": 0.013775286806260945,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_text",
+    "asset_detail": "text alias 'EUR/USD' -> EURUSD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "563856c4991bc994"
+    ]
+  },
+  {
+    "call_id": "aa657f954bcbb8a0:EURUSD",
+    "claim_id": "aa657f954bcbb8a0",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易",
+    "source_type": "blog",
+    "source_id": "cff7942bd92c7e37",
+    "source_url": "https://www.laofengtrading.com/archives/2557",
+    "direction": "short",
+    "asset": "EURUSD",
+    "claimed_assets": [],
+    "benchmark": "SPY",
+    "call_date": "2026-05-13",
+    "date_source": "claim",
+    "entry_date": "2026-05-14",
+    "entry_price": 1.171783447265625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-05-20",
+        "exit_price": 1.1607122421264648,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 741.25,
+        "raw_return": -0.009448166523426282,
+        "benchmark_return": -0.003227357406400344,
+        "excess_return": -0.006220809117025938,
+        "directional_return": 0.009448166523426282,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-06-11",
+        "exit_price": 1.1535621881484985,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 737.760009765625,
+        "raw_return": -0.015550022625465565,
+        "benchmark_return": -0.007920412095835494,
+        "excess_return": -0.007629610529630071,
+        "directional_return": 0.015550022625465565,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-08-10",
+        "exit_price": 1.155641794204712,
+        "benchmark_entry_price": 743.6500244140625,
+        "benchmark_exit_price": 773.030029296875,
+        "raw_return": -0.013775286806260945,
+        "benchmark_return": 0.03950783825491255,
+        "excess_return": -0.0532831250611735,
+        "directional_return": 0.013775286806260945,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_text",
+    "asset_detail": "text alias 'EUR/USD' -> EURUSD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "aa657f954bcbb8a0"
     ]
   },
   {
@@ -53304,6 +53974,78 @@
     ]
   },
   {
+    "call_id": "39bf76c5ced4908e:BTC-USD",
+    "claim_id": "39bf76c5ced4908e",
+    "channel": "Financial Wisdom",
+    "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+    "title": "Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom",
+    "source_type": "blog",
+    "source_id": "43be566d09136b15",
+    "source_url": "https://www.financialwisdomtv.com/post/jeffrey-neumann-s-four-corners-trading-strategy-how-he-turned-2-500-into-more-than-50-million",
+    "direction": "long",
+    "asset": "BTC-USD",
+    "claimed_assets": [
+      "BTC"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-08-13",
+    "date_source": "claim",
+    "entry_date": "2026-08-14",
+    "entry_price": 63490.86,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-08-18",
+        "exit_price": 64725.42,
+        "benchmark_entry_price": 63490.86,
+        "benchmark_exit_price": 64725.42,
+        "raw_return": 0.019444688574071778,
+        "benchmark_return": 0.019444688574071778,
+        "excess_return": 0.0,
+        "directional_return": 0.019444688574071778,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-09-03",
+        "exit_price": 81270.37,
+        "benchmark_entry_price": 63490.86,
+        "benchmark_exit_price": 81270.37,
+        "raw_return": 0.2800325905177532,
+        "benchmark_return": 0.2800325905177532,
+        "excess_return": 0.0,
+        "directional_return": 0.2800325905177532,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-10-15",
+        "exit_price": 82245.93,
+        "benchmark_entry_price": 63490.86,
+        "benchmark_exit_price": 82245.93,
+        "raw_return": 0.29539795176817574,
+        "benchmark_return": 0.29539795176817574,
+        "excess_return": 0.0,
+        "directional_return": 0.29539795176817574,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "39bf76c5ced4908e"
+    ]
+  },
+  {
     "call_id": "02ed90d7d29b6c2f:IWM",
     "claim_id": "02ed90d7d29b6c2f",
     "channel": "Quantified Strategies",
@@ -65435,6 +66177,78 @@
     ]
   },
   {
+    "call_id": "49293c014f71e594:PM",
+    "claim_id": "49293c014f71e594",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT Market On Close（MOC）宏观模型：收盘前10分钟交易框架",
+    "source_type": "blog",
+    "source_id": "b783b48b1ad60250",
+    "source_url": "https://www.laofengtrading.com/archives/3041",
+    "direction": "long",
+    "asset": "PM",
+    "claimed_assets": [
+      "PM"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-09-14",
+    "date_source": "claim",
+    "entry_date": "2026-09-15",
+    "entry_price": 192.91000366210938,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-09-21",
+        "exit_price": 187.47999572753906,
+        "benchmark_entry_price": 760.1199951171875,
+        "benchmark_exit_price": 773.5,
+        "raw_return": -0.028147881558704513,
+        "benchmark_return": 0.017602490355157263,
+        "excess_return": -0.045750371913861776,
+        "directional_return": -0.028147881558704513,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-10-13",
+        "exit_price": 199.2899932861328,
+        "benchmark_entry_price": 760.1199951171875,
+        "benchmark_exit_price": 778.010009765625,
+        "raw_return": 0.033072362774914765,
+        "benchmark_return": 0.023535776934376473,
+        "excess_return": 0.009536585840538292,
+        "directional_return": 0.033072362774914765,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-11",
+        "exit_price": 179.4600067138672,
+        "benchmark_entry_price": 760.1199951171875,
+        "benchmark_exit_price": 705.2899780273438,
+        "raw_return": -0.069721614705894,
+        "benchmark_return": -0.07213337031265787,
+        "excess_return": 0.002411755606763877,
+        "directional_return": -0.069721614705894,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'PM'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "49293c014f71e594"
+    ]
+  },
+  {
     "call_id": "1221c66e8b632e9d:GLD",
     "claim_id": "1221c66e8b632e9d",
     "channel": "罗尼交易指南",
@@ -66228,6 +67042,222 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "b142ba52a21971c6"
+    ]
+  },
+  {
+    "call_id": "3bf7c2126fee4061:SPY",
+    "claim_id": "3bf7c2126fee4061",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+    "source_type": "blog",
+    "source_id": "ac5695de85a7b8dd",
+    "source_url": "https://www.laofengtrading.com/archives/3057",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "ES"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-09-19",
+    "date_source": "claim",
+    "entry_date": "2026-09-21",
+    "entry_price": 766.25,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-09-25",
+        "exit_price": 771.3499755859375,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 771.3499755859375,
+        "raw_return": 0.006655759329118993,
+        "benchmark_return": 0.006655759329118993,
+        "excess_return": 0.0,
+        "directional_return": 0.006655759329118993,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-10-19",
+        "exit_price": 766.47998046875,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 766.47998046875,
+        "raw_return": 0.00030013764274072763,
+        "benchmark_return": 0.00030013764274072763,
+        "excess_return": 0.0,
+        "directional_return": 0.00030013764274072763,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-17",
+        "exit_price": 719.1400146484375,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 719.1400146484375,
+        "raw_return": -0.06148122068719408,
+        "benchmark_return": -0.06148122068719408,
+        "excess_return": 0.0,
+        "directional_return": -0.06148122068719408,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'ES' -> SPY",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "3bf7c2126fee4061"
+    ]
+  },
+  {
+    "call_id": "73dc8e784392856a:QQQ",
+    "claim_id": "73dc8e784392856a",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+    "source_type": "blog",
+    "source_id": "ac5695de85a7b8dd",
+    "source_url": "https://www.laofengtrading.com/archives/3057",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-09-19",
+    "date_source": "claim",
+    "entry_date": "2026-09-21",
+    "entry_price": 727.8900146484375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-09-25",
+        "exit_price": 744.5,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 771.3499755859375,
+        "raw_return": 0.022819361465735932,
+        "benchmark_return": 0.006655759329118993,
+        "excess_return": 0.01616360213661694,
+        "directional_return": 0.022819361465735932,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-10-19",
+        "exit_price": 718.3599853515625,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 766.47998046875,
+        "raw_return": -0.013092677609374714,
+        "benchmark_return": 0.00030013764274072763,
+        "excess_return": -0.013392815252115442,
+        "directional_return": -0.013092677609374714,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-17",
+        "exit_price": 667.3900146484375,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 719.1400146484375,
+        "raw_return": -0.08311695281219211,
+        "benchmark_return": -0.06148122068719408,
+        "excess_return": -0.02163573212499803,
+        "directional_return": -0.08311695281219211,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NQ' -> QQQ",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "73dc8e784392856a"
+    ]
+  },
+  {
+    "call_id": "fffcf41a0e9c392d:QQQ",
+    "claim_id": "fffcf41a0e9c392d",
+    "channel": "Laofeng Trading",
+    "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+    "title": "ICT Sick Sister策略详解：如何交易相关市场滞后者",
+    "source_type": "blog",
+    "source_id": "ac5695de85a7b8dd",
+    "source_url": "https://www.laofengtrading.com/archives/3057",
+    "direction": "short",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "NQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-09-19",
+    "date_source": "claim",
+    "entry_date": "2026-09-21",
+    "entry_price": 727.8900146484375,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-09-25",
+        "exit_price": 744.5,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 771.3499755859375,
+        "raw_return": 0.022819361465735932,
+        "benchmark_return": 0.006655759329118993,
+        "excess_return": 0.01616360213661694,
+        "directional_return": -0.022819361465735932,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-10-19",
+        "exit_price": 718.3599853515625,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 766.47998046875,
+        "raw_return": -0.013092677609374714,
+        "benchmark_return": 0.00030013764274072763,
+        "excess_return": -0.013392815252115442,
+        "directional_return": 0.013092677609374714,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-17",
+        "exit_price": 667.3900146484375,
+        "benchmark_entry_price": 766.25,
+        "benchmark_exit_price": 719.1400146484375,
+        "raw_return": -0.08311695281219211,
+        "benchmark_return": -0.06148122068719408,
+        "excess_return": -0.02163573212499803,
+        "directional_return": 0.08311695281219211,
+        "right": true
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NQ' -> QQQ",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "fffcf41a0e9c392d"
     ]
   },
   {
@@ -72611,6 +73641,78 @@
     ]
   },
   {
+    "call_id": "6a22e371a10acab1:BTC-USD",
+    "claim_id": "6a22e371a10acab1",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+    "source_type": "video",
+    "source_id": "0HmddXBIZU0",
+    "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+    "direction": "long",
+    "asset": "BTC-USD",
+    "claimed_assets": [
+      "BTC"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-10-11",
+    "date_source": "video",
+    "entry_date": "2026-10-12",
+    "entry_price": 83773.12,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-16",
+        "exit_price": 81615.64,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 81615.64,
+        "raw_return": -0.025753845624945093,
+        "benchmark_return": -0.025753845624945093,
+        "excess_return": 0.0,
+        "directional_return": -0.025753845624945093,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-01",
+        "exit_price": 78354.0,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 78354.0,
+        "raw_return": -0.06468805268324729,
+        "benchmark_return": -0.06468805268324729,
+        "excess_return": 0.0,
+        "directional_return": -0.06468805268324729,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-13",
+        "exit_price": 47601.21,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 47601.21,
+        "raw_return": -0.43178420476639756,
+        "benchmark_return": -0.43178420476639756,
+        "excess_return": 0.0,
+        "directional_return": -0.43178420476639756,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "6a22e371a10acab1"
+    ]
+  },
+  {
     "call_id": "7dd6fd12073be52e:BTC-USD",
     "claim_id": "7dd6fd12073be52e",
     "channel": "投机实验室",
@@ -72900,6 +74002,152 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "a29770d44ac4c32a"
+    ]
+  },
+  {
+    "call_id": "b6303b2784f99fa5:BTC-USD",
+    "claim_id": "b6303b2784f99fa5",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+    "source_type": "video",
+    "source_id": "0HmddXBIZU0",
+    "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+    "direction": "long",
+    "asset": "BTC-USD",
+    "claimed_assets": [
+      "BTC",
+      "ETH"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-10-11",
+    "date_source": "video",
+    "entry_date": "2026-10-12",
+    "entry_price": 83773.12,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-16",
+        "exit_price": 81615.64,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 81615.64,
+        "raw_return": -0.025753845624945093,
+        "benchmark_return": -0.025753845624945093,
+        "excess_return": 0.0,
+        "directional_return": -0.025753845624945093,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-01",
+        "exit_price": 78354.0,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 78354.0,
+        "raw_return": -0.06468805268324729,
+        "benchmark_return": -0.06468805268324729,
+        "excess_return": 0.0,
+        "directional_return": -0.06468805268324729,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-13",
+        "exit_price": 47601.21,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 47601.21,
+        "raw_return": -0.43178420476639756,
+        "benchmark_return": -0.43178420476639756,
+        "excess_return": 0.0,
+        "directional_return": -0.43178420476639756,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD; alias 'ETH' -> ETH-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "b6303b2784f99fa5"
+    ]
+  },
+  {
+    "call_id": "b6303b2784f99fa5:ETH-USD",
+    "claim_id": "b6303b2784f99fa5",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！",
+    "source_type": "video",
+    "source_id": "0HmddXBIZU0",
+    "source_url": "https://www.youtube.com/watch?v=0HmddXBIZU0",
+    "direction": "long",
+    "asset": "ETH-USD",
+    "claimed_assets": [
+      "BTC",
+      "ETH"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-10-11",
+    "date_source": "video",
+    "entry_date": "2026-10-12",
+    "entry_price": 2534.69921875,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-16",
+        "exit_price": 2419.767333984375,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 81615.64,
+        "raw_return": -0.045343401661008254,
+        "benchmark_return": -0.025753845624945093,
+        "excess_return": -0.01958955603606316,
+        "directional_return": -0.045343401661008254,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-01",
+        "exit_price": 2273.05224609375,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 78354.0,
+        "raw_return": -0.1032260438322471,
+        "benchmark_return": -0.06468805268324729,
+        "excess_return": -0.038537991148999806,
+        "directional_return": -0.1032260438322471,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "scored",
+        "exit_date": "2026-12-13",
+        "exit_price": 1469.527587890625,
+        "benchmark_entry_price": 83773.12,
+        "benchmark_exit_price": 47601.21,
+        "raw_return": -0.4202359092471216,
+        "benchmark_return": -0.43178420476639756,
+        "excess_return": 0.011548295519275942,
+        "directional_return": -0.4202359092471216,
+        "right": false
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD; alias 'ETH' -> ETH-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "b6303b2784f99fa5"
     ]
   },
   {
@@ -76480,6 +77728,69 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "c74890b48642c3b9"
+    ]
+  },
+  {
+    "call_id": "070a4f933a35ffed:SPY",
+    "claim_id": "070a4f933a35ffed",
+    "channel": "Quantified Strategies",
+    "channel_id": "web-quantifiedstrategies",
+    "title": "What Is the Best RSI Oversold Level? We Tested 1 Through 50",
+    "source_type": "blog",
+    "source_id": "479b05a4e719d1b1",
+    "source_url": "https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level",
+    "direction": "long",
+    "asset": "SPY",
+    "claimed_assets": [
+      "SPY"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-10-19",
+    "date_source": "claim",
+    "entry_date": "2026-10-20",
+    "entry_price": 765.8599853515625,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-10-26",
+        "exit_price": 765.3699951171875,
+        "benchmark_entry_price": 765.8599853515625,
+        "benchmark_exit_price": 765.3699951171875,
+        "raw_return": -0.0006397908805093611,
+        "benchmark_return": -0.0006397908805093611,
+        "excess_return": 0.0,
+        "directional_return": -0.0006397908805093611,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-11-17",
+        "exit_price": 732.4400024414062,
+        "benchmark_entry_price": 765.8599853515625,
+        "benchmark_exit_price": 732.4400024414062,
+        "raw_return": -0.04363719681060896,
+        "benchmark_return": -0.04363719681060896,
+        "excess_return": 0.0,
+        "directional_return": -0.04363719681060896,
+        "right": false
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'SPY' -> SPY",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "070a4f933a35ffed"
     ]
   },
   {
@@ -85055,9 +86366,10 @@
     },
     "asset_from": "claim_assets",
     "asset_detail": "alias 'QQQ' -> QQQ",
-    "repeat_count": 1,
+    "repeat_count": 2,
     "repeat_claim_ids": [
-      "12dbe5d5ce9a591c"
+      "12dbe5d5ce9a591c",
+      "9fd477726b3fa164"
     ]
   },
   {
@@ -85436,69 +86748,6 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "9f0f91ea1eff81ac"
-    ]
-  },
-  {
-    "call_id": "9fd477726b3fa164:QQQ",
-    "claim_id": "9fd477726b3fa164",
-    "channel": "Quantified Strategies",
-    "channel_id": "web-quantifiedstrategies",
-    "title": "4 QQQ trading strategies (Backtested with Settings)",
-    "source_type": "blog",
-    "source_id": "a9f1acac795c2e87",
-    "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
-    "direction": "long",
-    "asset": "QQQ",
-    "claimed_assets": [
-      "QQQ"
-    ],
-    "benchmark": "SPY",
-    "call_date": "2026-11-12",
-    "date_source": "claim",
-    "entry_date": "2026-11-13",
-    "entry_price": 688.5399780273438,
-    "status": "scored",
-    "horizons": {
-      "1w": {
-        "trading_days": 5,
-        "status": "scored",
-        "exit_date": "2026-11-19",
-        "exit_price": 645.0399780273438,
-        "benchmark_entry_price": 760.0700073242188,
-        "benchmark_exit_price": 715.8699951171875,
-        "raw_return": -0.06317715947972524,
-        "benchmark_return": -0.05815255408200459,
-        "excess_return": -0.0050246053977206495,
-        "directional_return": -0.06317715947972524,
-        "right": false
-      },
-      "1m": {
-        "trading_days": 21,
-        "status": "scored",
-        "exit_date": "2026-12-14",
-        "exit_price": 631.7999877929688,
-        "benchmark_entry_price": 760.0700073242188,
-        "benchmark_exit_price": 697.4299926757812,
-        "raw_return": -0.08240623935437152,
-        "benchmark_return": -0.08241348039630969,
-        "excess_return": 7.241041938166326e-06,
-        "directional_return": -0.08240623935437152,
-        "right": false
-      },
-      "1q": {
-        "trading_days": 63,
-        "status": "open"
-      },
-      "1y": {
-        "trading_days": 252,
-        "status": "open"
-      }
-    },
-    "asset_from": "claim_assets",
-    "asset_detail": "alias 'QQQ' -> QQQ",
-    "repeat_count": 1,
-    "repeat_claim_ids": [
-      "9fd477726b3fa164"
     ]
   },
   {
@@ -85941,6 +87190,132 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "fa986267c0a693e4"
+    ]
+  },
+  {
+    "call_id": "451af3ee532ddf97:QQQ",
+    "claim_id": "451af3ee532ddf97",
+    "channel": "Financial Wisdom",
+    "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+    "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
+    "source_type": "blog",
+    "source_id": "3e8df8bed23931a8",
+    "source_url": "https://www.financialwisdomtv.com/post/nasdaq-trend-following-strategy-less-exposure-lower-drawdown",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-18",
+    "date_source": "claim",
+    "entry_date": "2026-11-19",
+    "entry_price": 671.0900268554688,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 633.9299926757812,
+        "benchmark_entry_price": 737.4600219726562,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": -0.0553726514962658,
+        "benchmark_return": -0.028150691762372948,
+        "excess_return": -0.027221959733892853,
+        "directional_return": -0.0553726514962658,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-18",
+        "exit_price": 677.9000244140625,
+        "benchmark_entry_price": 737.4600219726562,
+        "benchmark_exit_price": 727.3900146484375,
+        "raw_return": 0.010147666164111335,
+        "benchmark_return": -0.013654987421938047,
+        "excess_return": 0.023802653586049383,
+        "directional_return": 0.010147666164111335,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'QQQ' -> QQQ",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "451af3ee532ddf97"
+    ]
+  },
+  {
+    "call_id": "6567abfa67e01569:QQQ",
+    "claim_id": "6567abfa67e01569",
+    "channel": "Financial Wisdom",
+    "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+    "title": "NASDAQ Trend-Following Strategy: Less Exposure, Lower Drawdown",
+    "source_type": "blog",
+    "source_id": "3e8df8bed23931a8",
+    "source_url": "https://www.financialwisdomtv.com/post/nasdaq-trend-following-strategy-less-exposure-lower-drawdown",
+    "direction": "long",
+    "asset": "QQQ",
+    "claimed_assets": [
+      "QQQ"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-11-18",
+    "date_source": "claim",
+    "entry_date": "2026-11-19",
+    "entry_price": 671.0900268554688,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-11-25",
+        "exit_price": 633.9299926757812,
+        "benchmark_entry_price": 737.4600219726562,
+        "benchmark_exit_price": 716.7000122070312,
+        "raw_return": -0.0553726514962658,
+        "benchmark_return": -0.028150691762372948,
+        "excess_return": -0.027221959733892853,
+        "directional_return": -0.0553726514962658,
+        "right": false
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-18",
+        "exit_price": 677.9000244140625,
+        "benchmark_entry_price": 737.4600219726562,
+        "benchmark_exit_price": 727.3900146484375,
+        "raw_return": 0.010147666164111335,
+        "benchmark_return": -0.013654987421938047,
+        "excess_return": 0.023802653586049383,
+        "directional_return": 0.010147666164111335,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'QQQ' -> QQQ",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "6567abfa67e01569"
     ]
   },
   {
@@ -91940,6 +93315,69 @@
     ]
   },
   {
+    "call_id": "c46f294ab4230d8a:BTC-USD",
+    "claim_id": "c46f294ab4230d8a",
+    "channel": "投机实验室",
+    "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+    "title": "真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！",
+    "source_type": "video",
+    "source_id": "XGprSA41GNA",
+    "source_url": "https://www.youtube.com/watch?v=XGprSA41GNA",
+    "direction": "long",
+    "asset": "BTC-USD",
+    "claimed_assets": [
+      "BTC"
+    ],
+    "benchmark": "BTC-USD",
+    "call_date": "2026-12-08",
+    "date_source": "claim",
+    "entry_date": "2026-12-09",
+    "entry_price": 47328.09,
+    "status": "scored",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "scored",
+        "exit_date": "2026-12-13",
+        "exit_price": 47601.21,
+        "benchmark_entry_price": 47328.09,
+        "benchmark_exit_price": 47601.21,
+        "raw_return": 0.0057707801012041315,
+        "benchmark_return": 0.0057707801012041315,
+        "excess_return": 0.0,
+        "directional_return": 0.0057707801012041315,
+        "right": true
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "scored",
+        "exit_date": "2026-12-29",
+        "exit_price": 48074.98,
+        "benchmark_entry_price": 47328.09,
+        "benchmark_exit_price": 48074.98,
+        "raw_return": 0.01578111434456808,
+        "benchmark_return": 0.01578111434456808,
+        "excess_return": 0.0,
+        "directional_return": 0.01578111434456808,
+        "right": true
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'BTC' -> BTC-USD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "c46f294ab4230d8a"
+    ]
+  },
+  {
     "call_id": "d6a796b18b317e37:BTC-USD",
     "claim_id": "d6a796b18b317e37",
     "channel": "投机实验室",
@@ -94848,6 +96286,96 @@
     ]
   },
   {
+    "call_id": "c1353b5dd4f1f0dc:GLD",
+    "claim_id": "c1353b5dd4f1f0dc",
+    "channel": "Day Trading Geek",
+    "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+    "title": "Gold Sell limit 132 pips SL 6R Trade….. Manage Risk (Reduced Risk like I said in the voice note)….",
+    "source_type": "telegram",
+    "source_id": "GeekTradeSignals_6521",
+    "source_url": "https://t.me/GeekTradeSignals/6521",
+    "direction": "short",
+    "asset": "GLD",
+    "claimed_assets": [
+      "GOLD"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-22",
+    "date_source": "claim",
+    "entry_date": "2026-12-23",
+    "entry_price": 327.510009765625,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'GOLD' -> GLD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "c1353b5dd4f1f0dc"
+    ]
+  },
+  {
+    "call_id": "cc0a05f4f09aaf79:GLD",
+    "claim_id": "cc0a05f4f09aaf79",
+    "channel": "Day Trading Geek",
+    "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+    "title": "Gold Sell limit",
+    "source_type": "telegram",
+    "source_id": "GeekTradeSignals_6520",
+    "source_url": "https://t.me/GeekTradeSignals/6520",
+    "direction": "short",
+    "asset": "GLD",
+    "claimed_assets": [
+      "GOLD"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-22",
+    "date_source": "claim",
+    "entry_date": "2026-12-23",
+    "entry_price": 327.510009765625,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'GOLD' -> GLD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "cc0a05f4f09aaf79"
+    ]
+  },
+  {
     "call_id": "5480611e380b8a47:QQQ",
     "claim_id": "5480611e380b8a47",
     "channel": "Quantified Strategies",
@@ -95182,6 +96710,51 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "81e4d2ab85b33c72"
+    ]
+  },
+  {
+    "call_id": "954db1b814a75e6d:GLD",
+    "claim_id": "954db1b814a75e6d",
+    "channel": "Day Trading Geek",
+    "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+    "title": "How Gold Higher timeframe Bias is looking....",
+    "source_type": "telegram",
+    "source_id": "GeekTradeSignals_6522",
+    "source_url": "https://t.me/GeekTradeSignals/6522",
+    "direction": "short",
+    "asset": "GLD",
+    "claimed_assets": [
+      "GOLD"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-23",
+    "date_source": "claim",
+    "entry_date": "2026-12-24",
+    "entry_price": 333.0,
+    "status": "open",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "open"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "open"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "open"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "open"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'GOLD' -> GLD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "954db1b814a75e6d"
     ]
   },
   {
@@ -97128,6 +98701,278 @@
     ]
   },
   {
+    "call_id": "170be9aa749c5bec:GS",
+    "claim_id": "170be9aa749c5bec",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+    "source_type": "blog",
+    "source_id": "341d9ac50460a92b",
+    "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+    "direction": "long",
+    "asset": "GS",
+    "claimed_assets": [
+      "GS"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-28",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'GS'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "170be9aa749c5bec"
+    ]
+  },
+  {
+    "call_id": "7afe145bb1a83d06:GS",
+    "claim_id": "7afe145bb1a83d06",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+    "source_type": "blog",
+    "source_id": "341d9ac50460a92b",
+    "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+    "direction": "long",
+    "asset": "GS",
+    "claimed_assets": [
+      "GS",
+      "MS"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-28",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'GS'; stored ticker 'MS'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "7afe145bb1a83d06"
+    ]
+  },
+  {
+    "call_id": "7afe145bb1a83d06:MS",
+    "claim_id": "7afe145bb1a83d06",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+    "source_type": "blog",
+    "source_id": "341d9ac50460a92b",
+    "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+    "direction": "long",
+    "asset": "MS",
+    "claimed_assets": [
+      "GS",
+      "MS"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-28",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'GS'; stored ticker 'MS'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "7afe145bb1a83d06"
+    ]
+  },
+  {
+    "call_id": "d18f395423b0a848:ANET",
+    "claim_id": "d18f395423b0a848",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "华尔街罕见一致唱多！AI行业不确定性加剧下，Arista(ANET)凭什么被看好",
+    "source_type": "blog",
+    "source_id": "6b573681f953943e",
+    "source_url": "https://www.stockwe.com/doc/dciodbb8e67b",
+    "direction": "long",
+    "asset": "ANET",
+    "claimed_assets": [
+      "ANET"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-28",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'ANET'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "d18f395423b0a848"
+    ]
+  },
+  {
+    "call_id": "d5b8a3641af0be07:GS",
+    "claim_id": "d5b8a3641af0be07",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "信骅收入估增-72%：大摩持平，高盛(GS)喊买进",
+    "source_type": "blog",
+    "source_id": "341d9ac50460a92b",
+    "source_url": "https://www.stockwe.com/doc/dcioa8efd1d1",
+    "direction": "long",
+    "asset": "GS",
+    "claimed_assets": [
+      "GS"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-28",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'GS'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "d5b8a3641af0be07"
+    ]
+  },
+  {
+    "call_id": "231140f9089d1aad:GLD",
+    "claim_id": "231140f9089d1aad",
+    "channel": "Data Trader",
+    "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+    "title": "We went a PERFECT 4/4 on Gold inside Prestige today 🔥",
+    "source_type": "telegram",
+    "source_id": "datatraderyoutube_2404",
+    "source_url": "https://t.me/datatraderyoutube/2404",
+    "direction": "long",
+    "asset": "GLD",
+    "claimed_assets": [
+      "GOLD"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'GOLD' -> GLD",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "231140f9089d1aad"
+    ]
+  },
+  {
     "call_id": "2ede46080a481b34:BTC-USD",
     "claim_id": "2ede46080a481b34",
     "channel": "罗尼交易指南",
@@ -97340,6 +99185,368 @@
     "repeat_count": 1,
     "repeat_claim_ids": [
       "cf635a624e6b6e3b"
+    ]
+  },
+  {
+    "call_id": "08a53bfca96ed4c7:NVDA",
+    "claim_id": "08a53bfca96ed4c7",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+    "source_type": "blog",
+    "source_id": "d30332cfe56d567e",
+    "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+    "direction": "short",
+    "asset": "NVDA",
+    "claimed_assets": [
+      "NVDA"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NVDA' -> NVDA",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "08a53bfca96ed4c7"
+    ]
+  },
+  {
+    "call_id": "5763506639a6c7f6:RKLB",
+    "claim_id": "5763506639a6c7f6",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "Space-Capital创始人：SpaceX(SPCX)星舰换代挤占运力，德银看好火箭实验室(RKLB)与Firefly(FLY)接单",
+    "source_type": "blog",
+    "source_id": "e616e005207ba736",
+    "source_url": "https://www.stockwe.com/doc/dcio92c3721f",
+    "direction": "short",
+    "asset": "RKLB",
+    "claimed_assets": [
+      "SPCX",
+      "RKLB"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'SPCX'; stored ticker 'RKLB'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "5763506639a6c7f6"
+    ]
+  },
+  {
+    "call_id": "5763506639a6c7f6:SPCX",
+    "claim_id": "5763506639a6c7f6",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "Space-Capital创始人：SpaceX(SPCX)星舰换代挤占运力，德银看好火箭实验室(RKLB)与Firefly(FLY)接单",
+    "source_type": "blog",
+    "source_id": "e616e005207ba736",
+    "source_url": "https://www.stockwe.com/doc/dcio92c3721f",
+    "direction": "short",
+    "asset": "SPCX",
+    "claimed_assets": [
+      "SPCX",
+      "RKLB"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'SPCX'; stored ticker 'RKLB'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "5763506639a6c7f6"
+    ]
+  },
+  {
+    "call_id": "7ade9941a3768758:NVDA",
+    "claim_id": "7ade9941a3768758",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+    "source_type": "blog",
+    "source_id": "d30332cfe56d567e",
+    "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+    "direction": "short",
+    "asset": "NVDA",
+    "claimed_assets": [
+      "NVDA"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NVDA' -> NVDA",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "7ade9941a3768758"
+    ]
+  },
+  {
+    "call_id": "d29e53dd717baca3:GOOGL",
+    "claim_id": "d29e53dd717baca3",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%",
+    "source_type": "blog",
+    "source_id": "da1ca5be1c473458",
+    "source_url": "https://www.stockwe.com/doc/dciodfc05a02",
+    "direction": "long",
+    "asset": "GOOGL",
+    "claimed_assets": [
+      "GOOGL"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'GOOGL' -> GOOGL",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "d29e53dd717baca3"
+    ]
+  },
+  {
+    "call_id": "da8413d4f922f233:NVDA",
+    "claim_id": "da8413d4f922f233",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+    "source_type": "blog",
+    "source_id": "d30332cfe56d567e",
+    "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+    "direction": "short",
+    "asset": "NVDA",
+    "claimed_assets": [
+      "NVDA"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NVDA' -> NVDA",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "da8413d4f922f233"
+    ]
+  },
+  {
+    "call_id": "e6d3c920f7f0f3c9:SPCX",
+    "claim_id": "e6d3c920f7f0f3c9",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "马斯克：星舰未来3至4年单日入轨载荷或超全球全年总和！高盛看好SpaceX(SPCX)再涨60%",
+    "source_type": "blog",
+    "source_id": "8687b516802222a4",
+    "source_url": "https://www.stockwe.com/doc/dciob883a2be",
+    "direction": "long",
+    "asset": "SPCX",
+    "claimed_assets": [
+      "SPCX"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "stored ticker 'SPCX'",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "e6d3c920f7f0f3c9"
+    ]
+  },
+  {
+    "call_id": "ee4c3f764a93a85f:NVDA",
+    "claim_id": "ee4c3f764a93a85f",
+    "channel": "美股大数据",
+    "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+    "title": "“大空头“称AI资本开支一年内见顶，却暂不做空英伟达(NVDA)：泡沫已破，时机未到",
+    "source_type": "blog",
+    "source_id": "d30332cfe56d567e",
+    "source_url": "https://www.stockwe.com/doc/dcio3075e92a",
+    "direction": "long",
+    "asset": "NVDA",
+    "claimed_assets": [
+      "NVDA"
+    ],
+    "benchmark": "SPY",
+    "call_date": "2026-12-29",
+    "date_source": "claim",
+    "entry_date": null,
+    "entry_price": null,
+    "status": "no_next_bar",
+    "horizons": {
+      "1w": {
+        "trading_days": 5,
+        "status": "no_next_bar"
+      },
+      "1m": {
+        "trading_days": 21,
+        "status": "no_next_bar"
+      },
+      "1q": {
+        "trading_days": 63,
+        "status": "no_next_bar"
+      },
+      "1y": {
+        "trading_days": 252,
+        "status": "no_next_bar"
+      }
+    },
+    "asset_from": "claim_assets",
+    "asset_detail": "alias 'NVDA' -> NVDA",
+    "repeat_count": 1,
+    "repeat_claim_ids": [
+      "ee4c3f764a93a85f"
     ]
   }
 ]
