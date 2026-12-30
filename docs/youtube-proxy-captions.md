@@ -118,6 +118,31 @@ terminal `unavailable/no_transcript_found` with `route: null` like the other
 caption-less rows. They left the queue, so no audio + whisper download was
 needed for them.
 
+### Remaining-queue run at 3 workers on the cached pool (2026-12-30, GitHub Actions run 52725955866)
+
+After the code push (`bb3fbf4e`, temp workflow removed in `3869e8b4`) and a
+fresh Actions check (nothing running or queued), the remaining queue was run
+with inputs `limit=0`, `workers=3`, `refresh_pool=false`, `first_wave=3`,
+`probe_limit=0`, `probe_workers=100`, `max_proxies_per_video=8`, `timeout=8`.
+The run used the new push helper and committed the pool sample separately
+(`14f1f95a`) from catalog/queue/status changes (`34d65900`).
+
+| Step | Result |
+| --- | --- |
+| Queue before / after | **83 -> 18** (65 rows cleared) |
+| Rows tried | **83** |
+| Captions found (`route: proxy_captions`) | **7** |
+| `NoTranscriptFound` / `TranscriptsDisabled` (terminal) | **58** |
+| Blocked / all proxies failed (still pending for audio) | **18** |
+| Proxy attempts | **351** (205 first-wave + 146 wider) |
+| Dead-only pool re-test | **1756 tested, 479 alive** (0 live skipped; kept 1613, dropped 143 dead) |
+| Pool usable | **479** before the batch, **193** after |
+| Wall time / average | pool **108.49 s**; row loop **948.58 s**; total **1057.12 s**; **11.43 s/row** |
+| Workers | 3 requested / 3 active |
+
+Queue left after the run: **18** rows (15 pending `route: whisper` + 3
+`unavailable/no_captions`).
+
 ## How the route works
 
 1. **Proxy pool refresher** (`refresh_captions_pool`):
@@ -287,7 +312,10 @@ moved. On every attempt the helper:
 The default retry budget is 8 attempts with delays 6, 12, 24, 48, 96, 192,
 240 s x a random 0.5-1.5 jitter (about 10.3 minutes at the midpoint, at most
 15.5 minutes). Every attempt fetches and rebases before committing and pushing
-again, so a moving `main` cannot exhaust the loop while it stays stale.
+again, so a moving `main` cannot exhaust the loop while it stays stale. The
+3-worker run 52725955866 used this helper live: it created the separate pool
+commit `14f1f95a` and catalog/queue commit `34d65900` and pushed successfully
+on its first attempt.
 
 ## Dependencies and tests
 
