@@ -69,6 +69,11 @@ ALLOWED_ENTRY_BLOCKS = (
     "macd_hist_hook",
     "rsi_divergence",
     "sequential_legs",
+    "fair_value_gap",
+    "range_band_ibs",
+    "opex_week_entry",
+    "opex_day_entry",
+    "month_flow_schedule",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -97,6 +102,8 @@ ALLOWED_EXIT_BLOCKS = (
     "sequential_legs_exit",
     "next_open_exit",
     "same_bar_close_exit",
+    "opex_day_exit",
+    "month_flow_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
@@ -394,6 +401,23 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_number(block.get("atr_mult")) and float(block.get("atr_mult")) > 0, f"{prefix}.atr_mult must be a positive number")
             _require(block.get("relation", "auto") in ("above_upper", "below_lower", "auto"), f"{prefix}.relation is invalid")
             _require(block.get("atr_method", "sma") in ALLOWED_ATR_METHODS, f"{prefix}.atr_method must be sma or wilder")
+        elif kind == "fair_value_gap":
+            wait_bars = block.get("wait_bars")
+            _require(_is_int(wait_bars) and 1 <= wait_bars <= 250, f"{prefix}.wait_bars must be an integer 1..250")
+        elif kind == "range_band_ibs":
+            _require(_is_int(block.get("high_lookback")) and block.get("high_lookback") >= 2, f"{prefix}.high_lookback must be an integer >= 2")
+            _require(_is_int(block.get("range_lookback")) and block.get("range_lookback") >= 2, f"{prefix}.range_lookback must be an integer >= 2")
+            _require(_is_number(block.get("range_mult")) and float(block.get("range_mult")) > 0, f"{prefix}.range_mult must be a positive number")
+            ibs_max = block.get("ibs_max")
+            _require(_is_number(ibs_max) and 0 < float(ibs_max) < 1, f"{prefix}.ibs_max must be between 0 and 1")
+        elif kind in ("opex_week_entry", "opex_day_entry"):
+            pass
+        elif kind == "month_flow_schedule":
+            for pname in ("long_entry_nth_last", "short_entry_nth", "long_exit_nth_last"):
+                val = block.get(pname)
+                _require(_is_int(val) and 1 <= val <= dflt.MONTH_TRADING_DAY_MAX, f"{prefix}.{pname} must be an integer 1..{dflt.MONTH_TRADING_DAY_MAX}")
+            hold = block.get("short_hold_bars")
+            _require(_is_int(hold) and 1 <= hold <= 250, f"{prefix}.short_hold_bars must be an integer 1..250")
         elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout", "linreg_hook", "pair_flip", "vix_term_entry", "fomc_entry"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
@@ -681,6 +705,11 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         if block.get("block") == "rsi_divergence_exit":
             _validate_rsi_divergence_block(block, f"exit[{idx}]")
 
+    if any(b.get("block") == "month_flow_exit" for b in exit_blocks):
+        _require(
+            any(b.get("block") == "month_flow_schedule" for b in entry),
+            "exit month_flow_exit requires entry month_flow_schedule",
+        )
     if any(b.get("block") == "sequential_legs" for b in entry):
         _require(len(entry) == 1, "sequential_legs must be the only entry block")
     if any(b.get("block") == "sequential_legs_exit" for b in exit_blocks):

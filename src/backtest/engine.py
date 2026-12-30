@@ -73,6 +73,8 @@ OHLC_ENTRY_BLOCKS = frozenset(
         "opening_range_breakout",
         "linreg_hook",
         "rsi_divergence",
+        "fair_value_gap",
+        "range_band_ibs",
     }
 )
 OHLC_EXIT_BLOCKS = frozenset(
@@ -676,6 +678,158 @@ def _calendar_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
     return out
 
 
+def _opex_masks(ctx: dict[str, Any]) -> dict[str, np.ndarray]:
+    """Monthly OPEX week and expiration-day masks from the stored trading dates."""
+    cached = ctx.get("_opex_cache")
+    if cached is not None:
+        return cached
+    dates = _session_dates(pd.DatetimeIndex(ctx["index"]), "1d")
+    n = len(dates)
+    out = {
+        "week_signal": np.zeros(n, dtype=bool),
+        "day_signal": np.zeros(n, dtype=bool),
+        "expiration_exit": np.zeros(n, dtype=bool),
+    }
+    if n == 0:
+        ctx["_opex_cache"] = out
+        return out
+    keys = dates.year.to_numpy() * 100 + dates.month.to_numpy()
+    for key in np.unique(keys):
+        positions = np.flatnonzero(keys == key)
+        if len(positions) == 0:
+            continue
+        first_date = dates[positions[0]]
+        year, month = int(first_date.year), int(first_date.month)
+        first = pd.Timestamp(year=year, month=month, day=1)
+        first_friday = first + pd.Timedelta(days=(4 - int(first.weekday())) % 7)
+        third_friday = first_friday + pd.Timedelta(days=14)
+        exp_rel: int | None = None
+        for rel, pos in enumerate(positions):
+            if dates[pos] <= third_friday:
+                exp_rel = rel
+            else:
+                break
+        if exp_rel is None:
+            continue
+        exp_pos = int(positions[exp_rel])
+        out["expiration_exit"][exp_pos] = True
+        if exp_rel >= 1:
+            out["day_signal"][int(positions[exp_rel - 1])] = True
+        monday = third_friday - pd.Timedelta(days=4)
+        week_pos: int | None = None
+        for pos in positions:
+            if monday <= dates[pos] <= third_friday:
+                week_pos = int(pos)
+                break
+        if week_pos is not None and week_pos > 0:
+            out["week_signal"][week_pos - 1] = True
+    ctx["_opex_cache"] = out
+    return out
+
+
+def _month_flow_masks(ctx: dict[str, Any]) -> dict[str, np.ndarray]:
+    """Per-side month-start and month-end schedule masks from the spec block."""
+    cached = ctx.get("_month_flow_cache")
+    if cached is not None:
+        return cached
+    block = next(
+        (b for b in ctx["spec"].get("entry") or [] if b.get("block") == "month_flow_schedule"),
+        None,
+    )
+    if block is None:
+        raise ValueError("month_flow_exit requires entry month_flow_schedule")
+    dates = _session_dates(pd.DatetimeIndex(ctx["index"]), "1d")
+    n = len(dates)
+    out = {
+        "long_entry": np.zeros(n, dtype=bool),
+        "short_entry": np.zeros(n, dtype=bool),
+        "long_exit": np.zeros(n, dtype=bool),
+        "short_exit": np.zeros(n, dtype=bool),
+    }
+    if n == 0:
+        ctx["_month_flow_cache"] = out
+        return out
+    long_entry_n = int(block["long_entry_nth_last"])
+    short_entry_n = int(block["short_entry_nth"])
+    long_exit_n = int(block["long_exit_nth_last"])
+    short_hold = int(block["short_hold_bars"])
+    keys = dates.year.to_numpy() * 100 + dates.month.to_numpy()
+    for key in np.unique(keys):
+        positions = np.flatnonzero(keys == key)
+        count = len(positions)
+        if count == 0:
+            continue
+        if count >= long_entry_n:
+            out["long_entry"][int(positions[-long_entry_n])] = True
+        if count >= long_exit_n:
+            out["long_exit"][int(positions[-long_exit_n])] = True
+        if count >= short_entry_n:
+            entry_rel = short_entry_n - 1
+            out["short_entry"][int(positions[entry_rel])] = True
+            exit_rel = entry_rel + short_hold
+            if exit_rel < count:
+                out["short_exit"][int(positions[exit_rel])] = True
+    ctx["_month_flow_cache"] = out
+    return out
+
+
+def _fair_value_gap_masks(block: dict[str, Any], ctx: dict[str, Any]) -> dict[str, np.ndarray]:
+    """Three-candle fair-value-gap midpoint retest signals for each side."""
+    h, l = ctx["high"], ctx["low"]
+    n = ctx["n"]
+    wait = int(block["wait_bars"])
+    out = {"long": np.zeros(n, dtype=bool), "short": np.zeros(n, dtype=bool)}
+    pending: dict[str, Any] | None = None
+    ignore_through = -1
+    for i in range(n):
+        if pending is not None:
+            side = str(pending["side"])
+            level = float(pending["level"])
+            if side == "long":
+                touched = bool(np.isfinite(l[i]) and float(l[i]) <= level)
+            else:
+                touched = bool(np.isfinite(h[i]) and float(h[i]) >= level)
+            if touched:
+                out[side][i] = True
+                # Entry is the next bar; the sixth bar counting entry as one closes at i + 6.
+                ignore_through = i + 6
+                pending = None
+            elif i >= int(pending["expiry"]):
+                ignore_through = i
+                pending = None
+        if pending is None and i > ignore_through and i >= 2:
+            if np.isfinite(l[i]) and np.isfinite(h[i - 2]) and float(l[i]) > float(h[i - 2]):
+                pending = {
+                    "side": "long",
+                    "level": float(h[i - 2] + l[i]) / 2.0,
+                    "expiry": i + wait,
+                }
+            elif np.isfinite(h[i]) and np.isfinite(l[i - 2]) and float(h[i]) < float(l[i - 2]):
+                pending = {
+                    "side": "short",
+                    "level": float(l[i - 2] + h[i]) / 2.0,
+                    "expiry": i + wait,
+                }
+    return out
+
+
+def _range_band_ibs_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Close below a rolling high minus a range multiple when IBS is below a threshold."""
+    h, l, c = ctx["high"], ctx["low"], ctx["close"]
+    high_lookback = int(block["high_lookback"])
+    range_lookback = int(block["range_lookback"])
+    range_mult = float(block["range_mult"])
+    ibs_max = float(block["ibs_max"])
+    avg_range = pd.Series(h - l).rolling(range_lookback, min_periods=range_lookback).mean().to_numpy(dtype=np.float64)
+    recent_high = pd.Series(h).rolling(high_lookback, min_periods=high_lookback).max().to_numpy(dtype=np.float64)
+    band = recent_high - range_mult * avg_range
+    denom = h - l
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ibs = np.where(denom > 0, (c - l) / denom, np.nan)
+    finite = np.isfinite(band) & np.isfinite(ibs) & np.isfinite(c)
+    return finite & (c < band) & (ibs < ibs_max)
+
+
 def _wti_expiration_dates(start: pd.Timestamp, end: pd.Timestamp) -> list[pd.Timestamp]:
     """CME WTI expiration dates: 3 CME business days before the 25th of the month before delivery."""
     import exchange_calendars as xc
@@ -1254,6 +1408,23 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return _event_mask(block, ctx)
     if kind == "pair_flip":
         return _pair_flip_entry_mask(block, ctx, side)
+    if kind == "fair_value_gap":
+        cache = ctx.setdefault("_fvg_cache", {})
+        wait = int(block["wait_bars"])
+        if wait not in cache:
+            cache[wait] = _fair_value_gap_masks(block, ctx)
+        return cache[wait][side]
+    if kind == "range_band_ibs":
+        if side != "long":
+            return np.zeros(n, dtype=bool)
+        return _range_band_ibs_mask(block, ctx)
+    if kind == "opex_week_entry":
+        return _opex_masks(ctx)["week_signal"]
+    if kind == "opex_day_entry":
+        return _opex_masks(ctx)["day_signal"]
+    if kind == "month_flow_schedule":
+        masks = _month_flow_masks(ctx)
+        return masks["long_entry"] if side == "long" else masks["short_entry"]
     if kind == "sequential_legs":
         return np.zeros(n, dtype=bool)
     if kind == "hma_trend":
@@ -1699,6 +1870,10 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         return np.asarray(ctx["session_last"], dtype=bool).copy()
     if kind == "pair_flip_exit":
         return _pair_flip_exit_mask(ctx)
+    if kind == "opex_day_exit":
+        return _opex_masks(ctx)["expiration_exit"]
+    if kind == "month_flow_exit":
+        return np.zeros(n, dtype=bool)
     if kind == "vix_term_exit":
         return _vix_term_exit_mask(block, ctx)
     if kind == "time_of_day_exit":
@@ -1829,6 +2004,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "zscore_exit",
             "session_end_exit",
             "pair_flip_exit",
+            "opex_day_exit",
             "vix_term_exit",
             "time_of_day_exit",
             "hma_exit",
@@ -1843,6 +2019,12 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         for b in spec["exit"]
         if b.get("block") in ("prev_close_exit", "next_open_exit")
     ]
+    ctx["exit_side_masks"] = []
+    if any(b.get("block") == "month_flow_exit" for b in spec["exit"]):
+        mf = _month_flow_masks(ctx)
+        ctx["exit_side_masks"].append(
+            ("month_flow_exit", {"long": mf["long_exit"], "short": mf["short_exit"]})
+        )
     seq_block = _sequential_block(spec)
     ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
     stop = spec["stop"]
@@ -2862,6 +3044,13 @@ def simulate_context(
                             exit_leg(pos, i, pos["remaining_size"], float(c[i]), "ema_exit")
                             close_position(pos, i)
                             position = None
+                    if position is not None:
+                        for event_name, by_side in ctx.get("exit_side_masks") or []:
+                            if bool(by_side[pos["side"]][i]):
+                                exit_leg(pos, i, pos["remaining_size"], float(c[i]), event_name)
+                                close_position(pos, i)
+                                position = None
+                                break
                     if position is not None:
                         for event_name, event_mask in ctx.get("exit_event_masks") or []:
                             if (

@@ -1,4 +1,73 @@
-# Backtest status and blocked-spec reports (2026-12-30; blocked-context review update)
+# Backtest status and blocked-spec reports (2026-12-30; entry-block pass update)
+
+## Entry-block and indicator pass (2026-12-30): 217 specs = 100 done, 2 no signal, 115 blocked; site 136 pages
+
+`data/backtest/summary.json`: **217 specs** = **100 done**, **2 no signal**, **115 blocked** (83 rule, 13 data, 10 indicator, 9 both), **0 not run**. Multiple-testing attempts N = **100**. The prior review grouped **71 specs that needed an entry block** and **9 that needed an indicator** (the 71-row table covers all 130 specs blocked at the start of that review, so 7 of those 71 were already unblocked in that review; the current pass starts from 95 done / 120 blocked). **5 specs moved from blocked to ready and ran**; **0 indicator specs were unblocked**. No threshold, cap, band rule, dedup rule or cost constant changed; no new price data was added and no paid spend was used. `src/youtube`, `data/youtube`, `src/forward`, `data/forward`, `src/marketdb`, `data/daily`, `data/intraday` and `data/manifest` were not touched.
+
+### Blocks and indicators requested by the 71 + 9 specs (ordered by count, then implementability)
+
+The 71 entry-block rows and 9 indicator rows are each assigned once, so the counts sum to 71 + 9 = 80. `Specs` is how many specs in those tables ask for the block or fail for that reason; `Unblocked now` is how many moved to ready and ran in this pass.
+
+| Group | Requested block or indicator / reason | Specs | Unblocked now | Outcome and remaining blocker |
+| --- | --- | ---: | ---: | --- |
+| Entry (71) | No implementable block named: missing numeric trigger/stop/target, discretionary support/resistance, trendline or Fibonacci commentary, or retrospective text | 22 | 0 | Stays blocked; the stored quote gives no reproducible entry condition. Includes `0e1ebac63e564586`, `50d350904572417b`, `7c1be617e41ab824`, `f0d296ec90d2c781`, `f3a68dbb70375802`, `55bcb5a8210b6a6d`, `48ea91169b62dd9a`, `4aead28691501412`, `e94db514f94d59e6`, `580589a7dfcb1b44`, `775eef2485eeb021`, `0665fe0baeeda459`, `15a0e1be6d4ee4e7`, `71a036839ceda9d3`, `7fbcd28d7060e30e`, `828481f65ad47b1b`, `8cc20ee4a5e2223e`, `8e845fcbc489dd7e`, `b6c033757dba3b7f`, `d81a435260975a9d`, `29701cf3e07336d8`, `daf9ffa034ac3465`. |
+| Entry (71) | Missing price data (NQ 1h, ES 1h/15m, AAPL 15m/5m, TSM intraday, TSLA 5m) | 9 | 0 | Stays blocked on data; stored repo has only NQ 1m, ES daily, AAPL daily, no TSM intraday and TSLA daily. Also `12347f0f41fb8cd8` lacks an RSI period. |
+| Entry (71) | No asset, ticker or scan universe named | 8 | 0 | Stays blocked; no market series can be selected without guessing (`7265874122edaca4`, `e8c8f701091ab197`, `1ba34fb5609c1898`, `1d95ad66bb2012ee`, `1f79f64c794c7db5`, `62fabcf407558fbb`, `b998bd3bfdc8412c`, `eabf8a3475c19c76`). |
+| Entry (71) | Already unblocked in the prior quote review (existing engine blocks) | 7 | 0 | `12dbe5d5ce9a591c`, `4285d4e62ac719ae`, `992699b95352972a`, `9fd477726b3fa164`, `e64e69f71fef67a9`, `2d7fd8dac1e3bcf9`, `c46f294ab4230d8a` were already ready before this pass. |
+| Indicator (9) | ProRealCode RSI Divergence (settings [3, 40, 70, 20]; plot/pivot lookback and code absent) | 5 | 0 | Stays blocked; the stored post gives settings, MA filters, ±1 exit and 5%/2.5% stops but not the ProRealCode indicator’s plot/pivot definition or code. Two of the five are FTSE specs: no FTSE daily data is stored and the specs are mapped to QQQ. |
+| Entry (71) | IFVG / ICT FVG / liquidity-sweep entry | 3 | 0 | Stays blocked; exact trigger, level or Forex pair is not fixed, and one spec (`2b30fb9c7de0d80a`) also needs 2026 NQ 1m bars (stored NQ 1m ends 2025-07-25). |
+| Entry (71) | Order-flow footprint / delta absorption entry | 2 | 0 | Stays blocked; order-flow footprint/delta data and an engine block are not stored (also needs value-area signals). |
+| Entry (71) | Paired TLT/SPY month-end swap (flat two-leg, open end of month and unwind start of new month) | 2 | 0 | Stays blocked; the existing `pair_flip` block holds a leg at all times and cannot model flat between unwind and the next month-end, and the stored article says “seven days before the end of each month” without saying whether that offset is calendar days or trading days; no offset was guessed. |
+| Entry (71) | Level-2 order-book / news / float screening data | 2 | 0 | Stays blocked; `9cf3bd72ebe969ea` and `cc1846b029c1f5b3` need screening/Level-2 data and name no single tradeable ticker. |
+| Entry (71) | Fair-value gap entry block (three-candle midpoint, 12-bar wait, next-open entry) | 1 | 1 | **Implemented and run** (`5964ba0d8dcba120`, SPY 5m). `fair_value_gap` uses wicks, midpoint at candle-three close, first midpoint touch within 12 bars, next-open entry, ignore new formations through exit/expiry; `time_exit bars: 5` gives close of sixth bar (`bars_held = 6`). |
+| Entry (71) | Range band + IBS (10-day high − 2.5 × 25-day average High−Low range; IBS < 0.3) | 1 | 1 | **Implemented and run** (`a007832cdf55d720`, SPY daily). `range_band_ibs` enters long at the close; `prev_high_exit` exits when close is above yesterday’s high. |
+| Entry (71) | OPEX week / expiration-day calendar (Monday open to third-Friday close, holiday Thursday rule) | 1 | 2 | **Implemented and run**: `41af7ed9e8b73882` from this entry-block table, plus `d2d9bf1272112636` from the stop/target table (same OPEX calendar block; single OPEX-day close-to-close variant with 50-day SMA filter). `opex_week_entry` signals the prior close for next-open entry; `opex_day_entry` signals the prior close for close entry; `opex_day_exit` exits at the expiration close, moved to preceding Thursday when the third Friday is a holiday. |
+| Entry (71) | Month-start / month-end calendar schedule (short day 1, cover after five days; long seven days before month end, exit last day) | 1 | 1 | **Implemented and run** (`3bd74b2975beb647`, TLT daily). `month_flow_schedule` + `month_flow_exit` use side-specific masks; short enters trading day 1 close and covers at close five bars later, long enters seventh-to-last trading day close and exits last trading day close. |
+| Entry (71) | Sneaky-pivot sequence (three bars holding pivot, close above prior high) | 1 | 0 | Stays blocked; YM 5m bars are stored, but the quote does not fix the daily-range/swing level, buyer-strength definition, stop under the “big buyer” or target range high/seller. |
+| Entry (71) | Trade-box entry and midpoint/opposite-side target (QQQ 5m) | 1 | 0 | Stays blocked; QQQ 5m bars are stored, but entry is “as prices get towards top/bottom”, stop “slightly above high of day” and target “middle or lower part / 2:1 to 3:1” have no exact threshold. |
+| Entry (71) | Pitchfork / Andrews entry trigger and stop | 1 | 0 | Stays blocked; the quote does not fix pitchfork anchors, the stored context describes hourly horizontal liquidity zones, and the spec is QQQ 1h while context names ENQ futures 5m. |
+| Entry (71) | Power-of-tower / John Wick 5m entry and numeric target | 1 | 0 | Stays blocked; no stored META 5m bars (only 15m), ATR period is unstated, the entry setup is not mechanical, and the target is 50–100% of range rather than one number. |
+| Entry (71) | Prior-candle break short with VWAP / 2:1 alternatives (META 5m) | 1 | 0 | Stays blocked; no stored META 5m bars (only 15m), ATR period is unstated, and stop/target mix VWAP and 2:1 alternatives. |
+| Entry (71) | Linear-regression hook summary | 1 | 0 | Stays blocked; the summary post gives no numeric period, exit level or stop; the detailed rule is already tested by `72f7f1619a73a26d`. |
+| Entry (71) | RSI-divergence summary (FTSE) | 1 | 0 | Stays blocked; the summary gives no numeric entry, exit or stop rules and no FTSE daily data is stored. |
+| Entry (71) | Order-flow / low-volume-node confirmation (New York session) | 1 | 0 | Stays blocked; no chart timeframe is stated and live order-flow / low-volume-node data is not stored. |
+| Entry (71) | Value-area / POC volume-profile box (PBD) | 1 | 0 | Stays blocked; no single asset is named and volume-profile/value-area data and block are absent. |
+| Entry (71) | OTE / Fibonacci entry with swing anchors, displacement confirmation and Fib stop/target | 1 | 0 | Stays blocked; needs a new OTE/Fib block and stored EURUSD 15m/30m bars (not stored). |
+| Entry (71) | Leader-pivot long momentum entry | 1 | 0 | Stays blocked; the general long-only leader-pivot rule is not mechanical in the stored text and the spec currently uses a single SOL example on BTC. |
+| Entry (71) | 5m pivot hold entry (low, three bars hold, bullish close above prior high) | 1 | 0 | Stays blocked; the entry sequence is described, but stop below pivot with 0.5–1% novice buffer and multi-target higher-timeframe resistance/partial exit are discretionary, so no exact engine exit/target exists. |
+| Indicator (9) | EMA separator entry (9 EMA period stated; no numeric extension threshold or timeframe) | 1 | 0 | Stays blocked; the transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or chart timeframe. |
+| Indicator (9) | Vegas tunnel (EMA144/169 tunnel, EMA576/676 direction, EMA12 filter) | 1 | 0 | Stays blocked; near-tunnel entry distance, the volume-average period for ≥3× average, the 24-hour wait timeframe and the dynamic EMA676 close-stop/partial 1R exit are not fully stated; no parameters guessed. |
+| Indicator (9) | Bull/bear flag + four-index SMT divergence + supported key-level block | 1 | 0 | Stays blocked; the transcript does not turn this into a clean single-asset numeric trigger, and four-index 5m data is not stored. |
+| Indicator (9) | Intraday VWAP + 10/20-day MA parabolic short | 1 | 0 | Stays blocked; no engine VWAP block and the spec is mapped to daily QQQ while the quote is intraday US stocks. |
+| **Total** | **71 entry-block + 9 indicator specs** | **80** | **5** | **4 from the 71 entry-block table + `d2d9bf1272112636` from stop/target; 0 of the 9 indicators.** |
+
+Implementation: `src/backtest/spec.py` allowlists/validates the new blocks; `src/backtest/engine.py` adds the masks, calendar helpers and side-specific exit masks; `tests/test_backtest_entry_blocks.py` has 7 focused tests. Every implemented spec records quoted parameters in `basis:` plus a `Context review 2026-12-30: field_source quote — ...` note; claim JSON/index metadata for all 5 has `field_source: quote` and exact stored sentence, with `missing_field`/`short_reason` cleared. No new named default constant was added; the only default used is the documented `signal_bar_extreme` stop where the quote gives no stop, marked `interpretation: default`.
+
+### Newly run specs (5 bp / 2 bp per side; all 5 counted, none duplicate)
+
+| Spec | Channel | Asset / timeframe | Trades | Win rate 5 bp / 2 bp | PF 5 bp / 2 bp | Return 5 bp / 2 bp | Max DD 5 bp / 2 bp | Random pctl | IS / OOS 5 bp |
+| --- | --- | --- | ---: | --- | --- | --- | --- | ---: | --- |
+| `3bd74b2975beb647` | PyQuant News | TLT / 1d | 578 | 28.37% / 28.72% | 1.087 / 1.237 | +24.80% / +74.98% | 21.30% / 18.05% | 100.0% | +14.81% / +8.70% |
+| `a007832cdf55d720` | Quantified Strategies | SPY / 1d | 723 | 22.54% / 22.54% | 1.075 / 1.267 | +22.46% / +88.84% | 35.57% / 25.94% | 99.0% | -0.80% / +23.45% |
+| `41af7ed9e8b73882` | Quantified Strategies | SPY / 1d | 351 | 32.48% / 33.62% | 0.910 / 1.024 | -14.02% / +3.76% | 25.06% / 17.79% | 42.0% | +1.12% / -14.98% |
+| `d2d9bf1272112636` | Quantified Strategies | SPY / 1d | 279 | 29.39% / 31.54% | 0.335 / 0.424 | -51.27% / -42.75% | 51.27% / 42.75% | 0.0% | -37.08% / -22.55% |
+| `5964ba0d8dcba120` | Quantified Strategies | SPY / 5m | 9,997 | 10.45% / 15.03% | 0.120 / 0.311 | -99.998% / -99.13% | 99.998% / 99.13% | 14.0% | -99.95% / -95.59% |
+
+### Scorecards at both cost levels (rules, caps and thresholds unchanged)
+
+| Channel | Tested claims before -> after | Trades before -> after | Score 5 bp before -> after | Band 5 bp | Score 2 bp before -> after | Band 2 bp |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Algorithmic Advantage | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray | 60.56 -> 60.56 | gray |
+| PyQuant News | 6 -> 7 | 2,639 -> 3,217 | 22.26 -> 29.05 | black | 25.83 -> 33.72 | black |
+| Algomatic Trading Database | 4 -> 4 | 1,288 -> 1,288 | 12.39 -> 12.39 | black | 20.44 -> 20.44 | black |
+| The Rumers | 5 -> 5 | 1,486 -> 1,486 | 11.39 -> 11.39 | black | 20.00 -> 20.00 | black |
+| 罗尼交易指南 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black | 9.17 -> 9.17 | black |
+| Quantified Strategies | 33 -> 37 | 23,492 -> 34,842 | 0.00 -> 0.00 | black | 5.14 -> 0.00 | black |
+| 投机实验室 | 21 -> 21 | 25,867 -> 25,867 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+
+No channel changed band. Forward bands were rebuilt with no band or score change (only `generated_at` changed). Site rebuilt: **136 pages, 30 channels, 78 tested claims, 69,249 trades, 100 tested-rule rows, 104 rule cards** (was 131 pages, 30 channels, 73 tested claims, 57,321 trades, 95 rows, 99 cards).
 
 ## Blocked-spec context review (2026-12-30): 217 specs = 95 done, 2 no signal, 120 blocked; site 131 pages
 
@@ -211,12 +280,12 @@ Group counts: **needs exact period or threshold 23**, **needs stop or target 11*
 | `c81acb0abd8f34c9` | 投机实验室 | MNQ 5m volume and order-flow/options GEX data | Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data. |
 | `daa6bc9c8d34da4d` | 投机实验室 | order-flow footprint/delta, volume-profile and options GEX data | Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable. |
 
-### What is still blocked and what the owner can unblock
+### What is still blocked and what the owner can unblock (after this pass: 115 blocked)
 
-- **Stored data needed (13 data + parts of 9 both):** NQ 1h bars; ES 1h and 15m bars; AAPL 15m/5m bars; TSLA 5m bars; META 5m bars; TSM intraday bars; EURUSD 15m/30m bars; NQ 1m bars covering the creator’s current test period after 2025-07-25; and SPY support/resistance levels from the MenthorQ Gamma chart (not OHLCV).
-- **Engine blocks needed:** fair-value-gap midpoint entry; options-expiration-week calendar; 10-day-high minus 2.5×25-day average-range with IBS filter; TLT/SPY paired month-end calendar; trade-box entry and midpoint/opposite-side target; pitchfork candle-sequence; sneaky-pivot sequence; OTE/Fibonacci entry; IFVG/liquidity-sweep; dynamic EMA676 close-stop with partial 1R exit; partial swing-level exit with bull-flag/SMT entry.
-- **Rule detail still unstated:** ATR period for the 20%-of-daily-ATR VWAP extension; RSI period for ES (“standard settings” only); TSM timeframe; YM stop/target choice between examples; “back to the high” target lookback; seven-day-before-month-end offset in the TLT/SPY rule; ADX community-indicator and stop-line definitions; and the discretionary 罗尼/Inner Circle posts with no executable entry, stop or target.
-- **Owner review:** confirm the documented plain MACD 12/26/9 default for the 半神 MACD test `c46f294ab4230d8a` (marked `interpretation: default`), and decide whether the repo should fund or skip the missing intraday datasets above. Duplicate specs are run as separate result rows and excluded from counted means by the unchanged scorecard dedup rule.
+- **Stored data needed (13 data + parts of 9 both):** NQ 1h bars; ES 1h and 15m bars; AAPL 15m/5m bars; TSLA 5m bars; META 5m bars; TSM intraday bars; EURUSD 15m/30m bars; NQ 1m bars covering the creator’s current test period after 2025-07-25; FTSE daily bars for the two Algomatic FTSE specs; and SPY support/resistance levels from the MenthorQ Gamma chart (not OHLCV). Order-flow footprint/delta, volume-profile/value-area/POC, Level-2/order-book and options GEX data are not stored.
+- **Engine blocks still needed:** flat two-leg TLT/SPY month-end swap (with an exact calendar-vs-trading-day offset); trade-box entry and midpoint/opposite-side target; pitchfork/Andrews with fixed anchors; sneaky-pivot sequence; OTE/Fibonacci entry; IFVG/liquidity-sweep; leader-pivot long momentum; 5m pivot hold entry; power-of-tower/John Wick 5m; prior-candle break short; order-flow value-area/POC blocks; dynamic EMA676 close-stop with partial 1R exit; partial swing-level exit with bull-flag/SMT entry; intraday VWAP block. Implemented new blocks: `fair_value_gap`, `range_band_ibs`, `opex_week_entry`, `opex_day_entry`, `month_flow_schedule`, exits `opex_day_exit`, `month_flow_exit`.
+- **Rule detail still unstated:** ProRealCode RSI Divergence plot/pivot lookback and code (5 specs); EMA separator extension threshold/timeframe; Vegas-tunnel near-entry threshold, volume-average period, 24-hour wait timeframe and dynamic EMA676 stop/partial 1R exit; bull/bear flag + four-index SMT divergence key-level rule; pitchfork anchors; sneaky-pivot level/stop/target; trade-box entry/stop/target thresholds; power-of-tower ATR period and 50–100% range target; prior-candle-break ATR period and VWAP/2:1 stop/target choice; seven-day-before-month-end calendar-vs-trading-day offset in the TLT/SPY rule; ATR period for the 20%-of-daily-ATR VWAP extension; RSI period for ES (“standard settings” only); TSM timeframe; YM stop/target choice between examples; “back to the high” target lookback; ADX community-indicator and stop-line definitions; and the discretionary 罗尼/Inner Circle posts with no executable entry, stop or target.
+- **Owner review:** confirm the documented plain MACD 12/26/9 default for the 半神 MACD test `c46f294ab4230d8a`, the documented `signal_bar_extreme` default stop used by the 5 new specs where the quote gives no stop (all marked `interpretation: default`), and decide whether the repo should fund or skip the missing intraday datasets above. Duplicate specs are run as separate result rows and excluded from counted means by the unchanged scorecard dedup rule.
 
 
 ## Owner decisions and rerun pass (2026-12-30): 217 specs = 85 done, 2 no signal, 130 blocked; site 116 pages

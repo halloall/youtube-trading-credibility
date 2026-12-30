@@ -4,20 +4,49 @@ title: 'PyQuant News: How to exploit the month-end flow effect for a 502% return
 source_url: https://www.pyquantnews.com/the-pyquant-newsletter/exploit-the-month-end-flow-effect-for-a-502-return
 source_type: blog
 published_at: '2024-02-10T00:00:00Z'
-status: blocked
-rule_source: quoted
-asset: TLT
-timeframe: 1d
-blocker: rule
-blocked_reason: The month-start short/cover-after-five-days and seven-days-before-month-end long calendar
-  schedule is not expressible with the existing calendar blocks, and the exact trading-day offsets are
-  required.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: close_of_bar
 direction_source: quoted
+asset: TLT
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: month_flow_schedule
+  long_entry_nth_last: 7
+  short_entry_nth: 1
+  long_exit_nth_last: 1
+  short_hold_bars: 5
+  basis: 'Get short the first trading day of every month and buy back the position after five trading days. Then get long seven days before the end of the month and exit the position on the last trading day of the month. Trades are at closing prices.'
+exit:
+- block: month_flow_exit
+  basis: 'Side-specific scheduled exits: cover the short at the close five trading days after the first-trading-day short entry (close of the sixth trading day); sell the long at the close of the last trading day of the month.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim gives no stop-loss; the signal-bar extreme is the documented default stop needed by fixed-risk sizing.'
+target:
+  block: none
+  basis: Exit is set by the stated calendar schedule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- VectorBT makes it simple to run sophisticated backtests. Here we assume trades at the closing prices.
-  Once we run the backtest, we get a nice summary of the results. We pass in the closing prices, long
-  entries and exits, short entries and short exits. The results are promising. Over 5,060 trading days,
-  the strategy trades 483 times.
-- 'Context review 2026-12-30: field_source quote — Here, we get short the first trading day of every month
-  and buy back the position after five trading days. We then get long seven days before the end of the
-  month and exit the position on the last trading day of the month.'
+- 'Context review 2026-12-30: field_source quote — Here, we get short the first trading day of every month and buy back the position after five trading days. We then get long seven days before the end of the month and exit the position on the last trading day of the month.'
+- 'Transcript also states: Over 5,060 trading days, the strategy trades 483 times; Here we assume trades at the closing prices; TLT is the asset.'
+- 'Schedule mapping: first trading day short entry at the close; short cover five trading days later at the close (5 bars after entry, sixth trading day); long entry on the seventh-to-last trading day of the month at the close (seven trading days before month end on the trading calendar); long exit on the last trading day at the close. Separate side-specific masks are used so the short and long trades do not cancel each other.'
+- 'Default interpretation: the claim gives no stop-loss, so signal_bar_extreme is used only to run fixed-risk sizing; all calendar offsets, direction and closing-price trading are quoted.'

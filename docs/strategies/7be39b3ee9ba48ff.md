@@ -4,7 +4,7 @@ Source claim: PyQuant News (`7be39b3ee9ba48ff`), video/source: https://www.pyqua
 Claim quote (truncated): "This can range from simple moving average crossovers to more complex machine learning-based models. A classic strategy uses moving averages to determine buy and sell signals. When a short-term moving average crosses above a long-term moving average, it's a buy signal. Conversely, when it crosses below, it's a sell signal. def moving_average_crossover(df):"
 
 Spec: [specs/7be39b3ee9ba48ff.yaml](../../specs/7be39b3ee9ba48ff.yaml). Machine-readable results: [data/backtest/7be39b3ee9ba48ff.json](../../data/backtest/7be39b3ee9ba48ff.json).
-Generated: 2026-12-30T05:49:12+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T07:01:31+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

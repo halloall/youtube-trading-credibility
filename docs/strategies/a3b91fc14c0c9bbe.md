@@ -4,7 +4,7 @@ Source claim: Quantified Strategies (`a3b91fc14c0c9bbe`), video/source: https://
 Claim quote (truncated): "currency movements Because these events occur outside US trading hours, they can create gaps or price adjustments at the next open. Testing the overnight edge in gold To test the idea, we look at the performance of buying the close and selling the next open in gold-related instruments. Gold miners ETF First, consider the gold miners ETF VanEck Gold Miners ETF (GDX)."
 
 Spec: [specs/a3b91fc14c0c9bbe.yaml](../../specs/a3b91fc14c0c9bbe.yaml). Machine-readable results: [data/backtest/a3b91fc14c0c9bbe.json](../../data/backtest/a3b91fc14c0c9bbe.json).
-Generated: 2026-12-30T05:50:20+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T07:02:46+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

@@ -4,19 +4,44 @@ title: 'The Options Expiration Week Effect: Backtested Evidence and Trading Stra
 source_url: https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2
 source_type: blog
 published_at: '2026-03-20T10:26:16Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: weekly
-blocker: rule
-blocked_reason: The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit
-  Friday/third-Friday holiday rule), and no matching engine block exists.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: opex_week_entry
+  basis: 'Buy S&P 500 stocks at the open of the options expiration week. OPEX week is the week of the monthly expiration; standard monthly options expire on the third Friday of every month (the Friday before the third Saturday), or the preceding Thursday if that Friday is a public holiday. Signal at the prior trading day close and enter at the next open (first session of OPEX week).'
+exit:
+- block: opex_day_exit
+  basis: 'Sell at the close of the expiration day: the third Friday of the month, or the preceding Thursday if the scheduled Friday is a public holiday.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim gives no stop-loss; the signal-bar low is the documented default stop needed by fixed-risk sizing.'
+target:
+  block: none
+  basis: Exit is set by the stated close of expiration day; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'Historical data shows that the S&P 500 tends to exhibit above-average returns during the week leading
-  up to expiration, often called OPEX week. A simple quantified strategy involves buying S&P 500 stocks
-  at the open of the options expiration week and selling them at the close of the expiration day. Backtesting
-  this strategy has revealed several key insights:'
-- 'Context review 2026-12-30: field_source quote — In the United States, and in most EU countries, standard
-  monthly stock options expire on the third Friday of every month, which is more precisely defined as
-  the Friday before the third Saturday.'
+- 'Context review 2026-12-30: field_source quote — In the United States, and in most EU countries, standard monthly stock options expire on the third Friday of every month, which is more precisely defined as the Friday before the third Saturday.'
+- 'Rule: long SPY at the open of OPEX week and sell at the close of the expiration day. Stored article also states: If the scheduled Friday is a public holiday, the expiration date is moved to the preceding Thursday.'
+- 'Default interpretation: stop-loss is not stated, so signal_bar_extreme is used only to run fixed-risk sizing; entry, exit, OPEX definition and holiday rule are quoted. Timeframe is the daily bars needed to trade the weekly event (the weekly spec was not executable).'

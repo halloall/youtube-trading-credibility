@@ -4,18 +4,49 @@ title: 'The Options Expiration Week Effect: Backtested Evidence and Trading Stra
 source_url: https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2
 source_type: blog
 published_at: '2026-03-20T10:26:16Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: The rule needs an options-expiration-week calendar block (open Monday of OPEX week, exit
-  Friday/third-Friday holiday rule), and no matching engine block exists.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: close_of_bar
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: opex_day_entry
+  basis: 'The specific OPEX day is measured from the close of the day before to the close of the expiration Friday. Enter long at the close of the trading day before the monthly expiration day (the third Friday, or the preceding Thursday if that Friday is a public holiday).'
+- block: price_vs_ma
+  ma_type: sma
+  period: 50
+  relation: above
+  basis: 'Even when adding a technical filter, such as only buying if the SPY is above its 50-day moving average, the returns for the single expiration day remain negative.'
+exit:
+- block: opex_day_exit
+  basis: 'Exit at the close of the expiration Friday (third Friday of the month, or the preceding Thursday if the scheduled Friday is a public holiday).'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim gives no stop-loss; the signal-bar low is the documented default stop needed by fixed-risk sizing.'
+target:
+  block: none
+  basis: Exit is set by the stated close of expiration day; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 'Win Rate: A low 51.4%. Average Loss: The average loss on these days is -0.77%, while the average win
-  is only 0.60%. Even when adding a technical filter, such as only buying if the SPY is above its 50-day
-  moving average, the returns for the single expiration day remain negative. Trading Strategy Ideas: The
-  May 2022 Monthly Edge'
-- 'Context review 2026-12-30: field_source quote — A simple quantified strategy involves buying S&P 500
-  stocks at the open of the options expiration week and selling them at the close of the expiration day.'
+- 'Context review 2026-12-30: field_source quote — A simple quantified strategy involves buying S&P 500 stocks at the open of the options expiration week and selling them at the close of the expiration day.'
+- 'Rule: this spec tests the article’s separate single OPEX-day section, not the OPEX-week section: performance on the specific OPEX day, measured from the close of the day before to the close of the expiration Friday; long SPY when above its 50-day moving average, entered at the close of the day before expiration and exited at the close of expiration day.'
+- 'Default interpretation: stop-loss is not stated, so signal_bar_extreme is used only to run fixed-risk sizing; entry/exit timing, direction and 50-day SMA filter are quoted. Stored article defines expiration as the third Friday, moved to the preceding Thursday if that Friday is a holiday.'

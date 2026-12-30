@@ -4,20 +4,46 @@ title: 'Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?'
 source_url: https://quantifiedstrategies.substack.com/p/fair-value-trading-strategies
 source_type: blog
 published_at: '2026-11-21T10:27:56Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 5m
-blocker: rule
-blocked_reason: The entry needs a fair-value-gap block that marks the three-candle midpoint, waits up
-  to 12 bars and enters on the next open, and no matching engine block exists.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: nasdaq_intraday
+timeframe: 5m
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: fair_value_gap
+  wait_bars: 12
+  basis: 'Take three consecutive five-minute candles. A bullish fair value gap forms when the third candle’s low exceeds the first candle’s high. A bearish fair value gap forms when the third candle’s high is below the first candle’s low. Use the wicks and wait for the third candle to close. The middle candle may have traded through the zone. Mark its midpoint at the close of candle three, wait up to 12 bars for the first midpoint touch or crossing, and go long for a bullish gap or short for a bearish gap at the next five-minute open.'
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Exit at the close of the sixth bar, counting the entry bar as bar one; time exit only, no stop or target (5 bars after the entry bar gives bars_held = 6).'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: the claim states a time exit with no stop or target; the signal-bar extreme is the documented default stop needed by fixed-risk sizing.'
+target:
+  block: none
+  basis: Exit is set by the stated time exit; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- Mark its midpoint at the close of candle three. Wait up to 12 bars for the first midpoint touch or crossing.
-  Cancel the setup if it expires. After a touch, go long for a bullish gap or short for a bearish gap
-  at the next five-minute open. Exit at the close of the sixth bar, counting the entry bar as bar one.
-  Use a time exit with no stop or target.
-- 'Context review 2026-12-30: field_source quote — Take three consecutive five-minute candles. A bullish
-  fair value gap forms when the third candle’s low exceeds the first candle’s high. A bearish fair value
-  gap forms when the third candle’s high is below the first candle’s low. Use the wicks and wait for the
-  third candle to close. The middle candle may have traded through the zone.'
+- 'Context review 2026-12-30: field_source quote — Take three consecutive five-minute candles. A bullish fair value gap forms when the third candle’s low exceeds the first candle’s high. A bearish fair value gap forms when the third candle’s high is below the first candle’s low. Use the wicks and wait for the third candle to close. The middle candle may have traded through the zone.'
+- 'Rule: when flat and without a pending setup, accept the first eligible bullish or bearish three-candle gap; mark the midpoint at the close of candle three; wait up to 12 bars after candle three for the first touch or crossing of the midpoint; cancel if it expires; enter next open in the gap direction. Ignore new formations through the exit or expiry bar. Exit at the close of the sixth bar counting the entry bar as one.'
+- 'Default interpretation: the quote states no stop or target, so signal_bar_extreme is used only to run fixed-risk sizing; entry timing, wait, midpoint, direction and exit are quoted. The article’s research cost assumptions ($0.03/share plus 0.025% per side) are not used; repo standard 5 bp / 2 bp per side plus 1 tick applies and no cost constant changed.'
