@@ -25,7 +25,7 @@ on:
         required: false
         type: string
       refresh_pool:
-        description: "Download the three free proxy lists, de-duplicate and alive-test before the batch"
+        description: "Download the four free proxy lists (monosans, roosterkid, proxifly, iplocate), de-duplicate and alive-test before the batch"
         default: true
         required: true
         type: boolean
@@ -150,19 +150,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/youtube
-          if git diff --cached --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "data(youtube): proxy captions $(date -u +%F) [skip ci]"
-          for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Pushed data commit."
-              exit 0
-            fi
-            echo "Push attempt $attempt failed; retrying..."
-            sleep $((attempt * 5))
-          done
-          echo "::error::Failed to push data commit after 5 attempts"
-          exit 1
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --data-dir data/youtube \
+            --pool-file data/youtube/captions_proxy_pool.json \
+            --message "data(youtube): proxy captions $(date -u +%F) [skip ci]" \
+            --pool-message "data(youtube): proxy pool sample $(date -u +%F) [skip ci]" \
+            --remote origin --branch main --max-attempts 8
