@@ -1,16 +1,28 @@
 name: YouTube proxy captions (free)
 
 # Free captions-through-proxy route: youtube-transcript-api 1.2.6 through the free
-# HTTP proxy pool.  Runs BEFORE the audio + whisper route; blocked rows stay in the
-# whisper queue for that route.  No secrets and no paid services.
+# HTTP proxy pool.  Parallel row workers with disjoint pool slices; first wave of 3
+# proxies then widen to at most 8 only when those fail.  Runs BEFORE the audio +
+# whisper route; blocked rows stay in the whisper queue for that route.  No secrets
+# and no paid services.
 
 on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Queue rows to try, shortest first (0 = whole queue)"
-        default: "50"
+        description: "Queue rows to try, shortest first (default 536; 0 = whole queue)"
+        default: "536"
         required: true
+        type: string
+      workers:
+        description: "Concurrent row workers (each with its own pool slice; default 6, max 16)"
+        default: "6"
+        required: false
+        type: string
+      first_wave:
+        description: "Proxies in the first short wave before widening (default 3)"
+        default: "3"
+        required: false
         type: string
       refresh_pool:
         description: "Download the three free proxy lists, de-duplicate and alive-test before the batch"
@@ -78,12 +90,22 @@ jobs:
           uv python install "$PYTHON_VERSION"
           uv sync --frozen --python "$PYTHON_VERSION"
 
+      - name: Restore saved full proxy pool
+        uses: actions/cache@v4
+        with:
+          path: data/youtube/captions_proxy_pool.full.json
+          key: captions-proxy-pool-${{ github.run_id }}
+          restore-keys: |
+            captions-proxy-pool-
+
       - name: Run free proxy captions route
         id: run
         shell: bash
         run: |
           set +e
           args=(--limit "${{ inputs.limit }}"
+                --workers "${{ inputs.workers }}"
+                --first-wave "${{ inputs.first_wave }}"
                 --probe-limit "${{ inputs.probe_limit }}"
                 --probe-workers "${{ inputs.probe_workers }}"
                 --max-proxies-per-video "${{ inputs.max_proxies_per_video }}"
@@ -108,6 +130,18 @@ jobs:
           path: run.log
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Write small pool sample for git
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          uv run --frozen python scripts/youtube/captions_proxy.py --sample-only --sample-size 25
+          code=$?
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::pool sample step failed with exit code $code"
+          fi
+          exit 0
 
       - name: Commit data changes
         if: always()
