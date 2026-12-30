@@ -86,6 +86,11 @@ on:
         default: "90"
         required: false
         type: string
+      whisper_max_wall_minutes:
+        description: "Whisper batch wall-clock window in minutes; audio minutes are derived from the measured realtime factor (default 30; 0 = audio cap only)"
+        default: "30"
+        required: false
+        type: string
       resume:
         description: "Resume whisper batches from catalog state (skip rows already transcribed)"
         default: true
@@ -184,12 +189,13 @@ jobs:
                 --apify-max-runs "${{ (github.event_name == 'schedule' && '0') || inputs.apify_max_runs || '1800' }}"
                 --supadata-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.supadata_max_credits || '50' }}"
                 --tubealfred-max-credits "${{ (github.event_name == 'schedule' && '0') || inputs.tubealfred_max_credits || '0' }}"
-                --webdl-max-requests "${{ (github.event_name == 'schedule' && '439') || inputs.webdl_max_requests || '0' }}"
+                --webdl-max-requests "${{ (github.event_name == 'schedule' && '0') || inputs.webdl_max_requests || '0' }}"
                 --webdl-monthly-cap "${{ (github.event_name == 'schedule' && '500') || inputs.webdl_monthly_cap || '500' }}"
                 --proxy-max-tries "${{ (github.event_name == 'schedule' && '8') || inputs.proxy_max_tries || '8' }}"
                 --proxy-pool-size "${{ (github.event_name == 'schedule' && '120') || inputs.proxy_pool_size || '120' }}"
                 --whisper-max "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max || '0' }}"
                 --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '90') || inputs.whisper_max_audio_minutes || '90' }}"
+                --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '30') || inputs.whisper_max_wall_minutes || '30' }}"
                 ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
@@ -224,19 +230,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/youtube
-          if git diff --cached --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "data(youtube): backfill $(date -u +%F) [skip ci]"
-          for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              echo "Pushed data commit."
-              exit 0
-            fi
-            echo "Push attempt $attempt failed; retrying..."
-            sleep $((attempt * 5))
-          done
-          echo "::error::Failed to push data commit after 5 attempts"
-          exit 1
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --pool-file data/youtube/proxy_pool.json \
+            --pool-message "data(youtube): proxy pool [skip ci]" \
+            --message "data(youtube): backfill $(date -u +%F) [skip ci]"
