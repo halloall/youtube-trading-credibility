@@ -1,0 +1,68 @@
+name: temp-proxy-captions-notes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Record 50-row run result in notes and docs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          old_mem = "- Next: run 50 queue rows from `.github/workflows/youtube-proxy-captions.yml` and record the real success rate below."
+          new_mem = "- 50-row workflow run 52702244275 (data commit 4187f6fc; inputs limit 50, refresh_pool true, probe all 7853 proxies at 100 workers, max 8 proxies/video, 8 s timeout): 50 rows tried; 9 captions found (18% of rows tried; 8 auto en + 1 manual zh-Hans) stored with route `proxy_captions`; 37 `no_transcript` marked terminal `unavailable/no_transcript_found`; 4 rows blocked and left pending for audio; 46 of 50 rows cleared from the queue (92%); queue 582 -> 536; `remaining_effective_minutes` 9929.6 -> 9499.8; 7853 proxies tested alive 1135 (14.5%), pool usable 496; 125 proxy attempts; elapsed 1062.19 s, avg 21.24 s/row. Temporary push workflow removed in a second commit; no paid spend, paid route still off."
+          p = Path("MEMORY.md")
+          text = p.read_text(encoding="utf-8")
+          assert text.count(old_mem) == 1, "MEMORY anchor missing"
+          p.write_text(text.replace(old_mem, new_mem), encoding="utf-8")
+
+          old_todo = " 50-row workflow run pending."
+          new_todo = " 50-row workflow run 52702244275: 50 tried, 9 captions found (18%; 8 auto en, 1 manual zh-Hans), 37 terminal no-transcript, 4 blocked pending, 46 rows cleared (92%), queue 582 -> 536, 7853 proxies tested / 1135 alive, pool usable 496, avg 21.24 s/row."
+          p = Path("TODO.md")
+          text = p.read_text(encoding="utf-8")
+          assert text.count(old_todo) == 1, "TODO anchor missing"
+          p.write_text(text.replace(old_todo, new_todo), encoding="utf-8")
+
+          p = Path("docs/youtube-proxy-captions.md")
+          text = p.read_text(encoding="utf-8")
+          anchor = "Key point: the tested video was one of the 582 rows marked as needing whisper,\nand it did have captions. Many queue rows are blocked by YouTube on data-centre\naddresses, not captions-less.\n\n## How the route works"
+          addition = "Key point: the tested video was one of the 582 rows marked as needing whisper,\nand it did have captions. Many queue rows are blocked by YouTube on data-centre\naddresses, not captions-less.\n\n### 50-row workflow run (2026-12-30, GitHub Actions run 52702244275)\n\nInputs: `limit=50`, `refresh_pool=true`, `probe_limit=0`, `probe_workers=100`,\n`max_proxies_per_video=8`, `timeout=8`. Data commit `4187f6fc`.\n\n| Step | Result |\n| --- | --- |\n| Queue before / after | **582 -> 536** (46 rows cleared) |\n| Rows tried | **50** |\n| Captions found (`route: proxy_captions`) | **9** (18% of rows tried; 8 auto `en`, 1 manual `zh-Hans`) |\n| `NoTranscriptFound` / `TranscriptsDisabled` (terminal `unavailable/no_transcript_found`) | **37** (74%) |\n| Blocked / all proxies failed (still pending for audio) | **4** (8%) |\n| Proxy attempts | **125** |\n| Proxies alive-tested on refresh | **7853 tested, 1135 alive** (14.5%); pool usable **496** (cap 500) |\n| Wall time / average | **1062.19 s total, 21.24 s per row** |\n\nRows cleared = 9 + 37 = **46 of 50** (92%). The 4 blocked rows remain in the\nwhisper queue for the audio route. `remaining_effective_minutes` went from\n9929.6 to 9499.8.\n\n## How the route works"
+          assert text.count(anchor) == 1, "docs section anchor missing"
+          text = text.replace(anchor, addition)
+          old_batch = "batch (for example 800 tested / 53 alive). `avg_seconds_per_row` is the row"
+          new_batch = "batch (for example 800 tested / 53 alive in the cloud probe; 7853 tested /\n1135 alive in the 50-row workflow run). `avg_seconds_per_row` is the row"
+          assert text.count(old_batch) == 1, "docs batch anchor missing"
+          text = text.replace(old_batch, new_batch)
+          old_cmd = "# Whole queue (582 rows on 2026-12-30; --limit 0 = all remaining rows)"
+          new_cmd = "# Whole queue (536 rows after the 50-row run on 2026-12-30; --limit 0 = all remaining rows)"
+          assert text.count(old_cmd) == 1, "docs command anchor missing"
+          text = text.replace(old_cmd, new_cmd)
+          p.write_text(text, encoding="utf-8")
+          print("notes patched")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MEMORY.md TODO.md docs/youtube-proxy-captions.md
+          git diff --cached --stat
+          git commit -m "docs(youtube): record 50-row proxy captions run result in MEMORY, TODO and docs"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo pushed
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 5
+          done
+          echo "push failed after retries" >&2
+          exit 1
