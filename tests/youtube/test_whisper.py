@@ -97,6 +97,9 @@ def _run(tmp_path, channels_file, **kwargs):
         source="whisper",
         whisper=True,
         whisper_max=0,
+        whisper_max_audio_minutes=90.0,
+        whisper_max_wall_minutes=0.0,
+        whisper_realtime_factor=0.0,
         webdl_max_requests=0,
         proxy_max_tries=0,
         apify_max_runs=0,
@@ -285,6 +288,93 @@ def test_whisper_batch_by_audio_time_and_resume(tmp_path, monkeypatch):
     queue2 = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
     assert queue2["items"] == []
     assert build_whisper_queue(load_catalog(catalog_path(tmp_path)))["totals"]["videos"] == 0
+
+
+def test_wall_window_cap_sizes_batch_from_measured_rtf_and_resumes(tmp_path, monkeypatch):
+    from youtube.report import whisper_plan_realtime_factor
+
+    assert whisper_plan_realtime_factor({"realtime_factor": 0.5}) == 0.5
+    assert whisper_plan_realtime_factor({}, override=0.25) == 0.25
+    rows = [_row(f"vid{i}", duration=120) for i in range(5)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    calls: list[str] = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        stem = Path(audio_path).stem
+        calls.append(stem)
+        return _fake_result(f"text {stem}", transcribed_seconds=120.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+
+    # 3 min wall window / 0.5 realtime factor = 6 audio min = three 2-min rows.
+    summary, exit_code = _run(
+        tmp_path, channels_file, whisper_max_wall_minutes=3.0, whisper_max_audio_minutes=90.0, resume=True
+    )
+    assert exit_code == 0
+    assert calls == ["vid0", "vid1", "vid2"]
+    batch = summary["whisper_batch"]
+    assert batch["max_wall_minutes"] == 3.0
+    assert batch["realtime_factor_used"] == 0.5
+    assert batch["planned_audio_minutes"] == 6.0
+    assert batch["predicted_wall_minutes"] == 3.0
+    assert batch["videos_done"] == 3
+    assert batch["remaining"] == 2
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["max_wall_minutes"] == 3.0
+    assert status["realtime_factor_used"] == 0.5
+    assert status["planned_audio_minutes"] == 6.0
+
+    # Resume: the next batch picks up the two remaining rows.
+    calls.clear()
+    summary2, exit_code2 = _run(tmp_path, channels_file, whisper_max_wall_minutes=3.0, resume=True)
+    assert exit_code2 == 0
+    assert calls == ["vid3", "vid4"]
+    assert summary2["whisper_batch"]["remaining"] == 0
+
+
+def test_wall_window_too_small_skips_batch_without_starting(tmp_path, monkeypatch):
+    rows = [_row("vid1", duration=120)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    calls: list[str] = []
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: calls.append(Path(audio_path).stem) or _fake_result(),
+    )
+    summary, exit_code = _run(tmp_path, channels_file, whisper_max_wall_minutes=0.5, resume=True)
+    assert exit_code == 0
+    assert summary["status"] == "skipped"
+    assert summary["skip_reason"] == "wall_window_too_small"
+    assert summary["whisper_batch"]["videos_done"] == 0
+    assert summary["whisper_batch"]["remaining"] == 1
+    assert calls == []
+    assert client.downloads == []
+
+
+def test_wall_guard_stops_before_next_row_when_window_is_used(tmp_path, monkeypatch):
+    rows = [_row(f"vid{i}", duration=120) for i in range(3)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
+    calls: list[str] = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        stem = Path(audio_path).stem
+        calls.append(stem)
+        clock["now"] += 170.0
+        return _fake_result(f"text {stem}", transcribed_seconds=120.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+    summary, exit_code = _run(tmp_path, channels_file, whisper_max_wall_minutes=3.0, resume=True)
+    assert exit_code == 0
+    assert calls == ["vid0"]
+    batch = summary["whisper_batch"]
+    assert batch["videos_done"] == 1
+    assert batch["wall_cap_stopped"] is True
+    assert batch["remaining"] == 2
 
 
 def test_saved_audio_cache_batch_reports_cache_route(tmp_path, monkeypatch):
@@ -504,7 +594,14 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     run_step = next(step for step in steps if step.get("id") == "run")
     script = run_step["run"]
     assert "--whisper-max-audio-minutes" in script
+    assert "--whisper-max-wall-minutes" in script
     assert "github.event_name == 'schedule'" in script
     assert "schedule' && '90'" in script
-    assert "--webdl-max-requests" in script and "'439'" in script
+    assert "schedule' && '30'" in script
+    assert "--webdl-max-requests" in script and "'439'" not in script
     assert "--webdl-monthly-cap" in script and "'500'" in script
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert "whisper_max_wall_minutes" in inputs
+    commit_step = next(step for step in steps if step.get("name") == "Commit data changes")
+    assert "scripts/youtube/push_data_changes.py" in commit_step["run"]
+    assert "--pool-file data/youtube/proxy_pool.json" in commit_step["run"]

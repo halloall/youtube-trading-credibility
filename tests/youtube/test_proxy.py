@@ -313,11 +313,14 @@ def test_download_drops_failed_proxy_and_uses_next(tmp_path):
     pool = _cached_pool(tmp_path, proxies, max_tries=3, attempt_fn=attempt_fn, duration_probe=lambda p: 34.0)
     path = pool.download_audio("vid1", tmp_path / "work", expected_duration=34)
     assert path is not None and path.exists()
-    assert attempted == ["http://p1:1", "http://p2:2"]
+    assert attempted == ["http://p1:1", "http://p1:1", "http://p2:2"]
     cache = json.loads(proxy_pool_path(tmp_path).read_text())
     assert cache["proxies"]["http://p1:1"]["last_failed"] == "2026-12-29T12:00:00Z"
     assert cache["proxies"]["http://p1:1"]["failures"] == 1
+    assert cache["proxies"]["http://p1:1"]["consecutive_failures"] == 1
     assert cache["proxies"]["http://p2:2"]["last_ok"] == "2026-12-29T12:00:00Z"
+    assert pool.failures == 1
+    assert pool.tried == 3
     # p1 is no longer fresh for the next video; p2 is first.
     assert pool.fresh_proxies()[0] == "http://p2:2"
     assert "http://p1:1" not in pool.fresh_proxies()
@@ -336,7 +339,7 @@ def test_download_rejects_bad_file_and_tries_next(tmp_path):
     pool = _cached_pool(tmp_path, proxies, max_tries=2, attempt_fn=attempt_fn, duration_probe=lambda p: 34.0)
     path = pool.download_audio("vid1", tmp_path / "work", expected_duration=34)
     assert path is not None
-    assert attempted == ["http://p1:1", "http://p2:2"]
+    assert attempted == ["http://p1:1", "http://p1:1", "http://p2:2"]
     assert pool.downloads == 1
     assert pool.failures == 1
 
@@ -351,8 +354,39 @@ def test_download_respects_max_tries(tmp_path):
 
     pool = _cached_pool(tmp_path, proxies, max_tries=8, attempt_fn=attempt_fn)
     assert pool.download_audio("vid1", tmp_path / "work", max_tries=2) is None
-    assert len(attempted) == 2
+    # 2 proxies x 2 tries each (initial try + one retry per proxy).
+    assert len(attempted) == 4
     assert pool.failures == 2
+    assert pool.last_attempts == 2
+    assert pool.last_error == "timed out"
+    cache = json.loads(proxy_pool_path(tmp_path).read_text())
+    assert cache["proxies"]["http://p1:1"]["failures"] == 1
+    assert cache["proxies"]["http://p1:1"]["consecutive_failures"] == 1
+
+
+def test_download_retries_same_proxy_once_and_recovers(tmp_path):
+    proxies = ["http://p1:1", "http://p2:2"]
+    attempted: list[str] = []
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        if proxy == "http://p1:1" and attempted.count(proxy) == 1:
+            raise WebdlError("timeout", "first try timed out")
+        if proxy == "http://p1:1":
+            return make_audio(workdir / f"{video_id}.m4a")
+        raise AssertionError("p2 must not be tried when the retry succeeds")
+
+    pool = _cached_pool(tmp_path, proxies, max_tries=2, attempt_fn=attempt_fn, duration_probe=lambda p: 34.0)
+    path = pool.download_audio("vid1", tmp_path / "work", expected_duration=34)
+    assert path is not None and path.exists()
+    assert attempted == ["http://p1:1", "http://p1:1"]
+    assert pool.tried == 2
+    assert pool.downloads == 1
+    assert pool.failures == 0
+    assert pool.last_error == ""
+    cache = json.loads(proxy_pool_path(tmp_path).read_text())
+    assert cache["proxies"]["http://p1:1"]["failures"] == 0
+    assert cache["proxies"]["http://p1:1"]["consecutive_failures"] == 0
 
 
 def test_download_no_working_proxies_returns_none(tmp_path):
@@ -570,6 +604,9 @@ def test_fallback_order_both_audio_sources_fail_leaves_no_row(tmp_path, monkeypa
     assert not (data_dir / "transcripts").exists()
     assert fetcher.catalog["4a_80du_GCg"]["transcript_status"] == "unavailable"
     assert fetcher.catalog["4a_80du_GCg"]["transcript_reason"] == "audio_unavailable"
+    error_text = fetcher.catalog["4a_80du_GCg"]["transcript_error"]
+    assert "TLS error" in error_text
+    assert "2 tries" in error_text
     assert fetcher.stats["webdl_errors"] == 1
     assert budget.run_requests == 1
     from youtube.webdl import load_usage

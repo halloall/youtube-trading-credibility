@@ -45,6 +45,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .constants import (
+    PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
     PROXY_AUDIO_MAX_AGE_SECONDS,
     PROXY_BENCH_SECONDS,
     PROXY_DROP_CONSECUTIVE_FAILURES,
@@ -728,6 +729,7 @@ class ProxyPool:
         probe_fn: Callable[[str, str], bool] | None = None,
         attempt_fn: Callable[[str, str, Path], Path] | None = None,
         duration_probe: Callable[[str | Path], float | None] | None = None,
+        attempts_per_proxy: int = PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
         now: Callable[[], datetime] | None = None,
         log: Logger | None = None,
     ):
@@ -753,6 +755,8 @@ class ProxyPool:
         self.probe_fn = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=self.probe_timeout))
         self.attempt_fn = attempt_fn or _run_ytdlp_proxy
         self.duration_probe = duration_probe
+        # Initial attempt + one retry per proxy before it is benched.
+        self.attempts_per_proxy = max(1, int(attempts_per_proxy))
         self.now = now or utcnow
         self.log: Logger = log or (lambda msg: None)
         self.tried = 0
@@ -760,6 +764,7 @@ class ProxyPool:
         self.failures = 0
         self.exhausted = False
         self.last_attempts = 0
+        self.last_error = ""
         self.last_refresh: dict = {}
         self._pool: dict = load_pool(self.data_dir)
 
@@ -853,8 +858,9 @@ class ProxyPool:
         expected_duration: float | None = None,
         max_tries: int | None = None,
     ) -> Path | None:
-        """Try up to max_tries pooled proxies one by one; return a verified file or None."""
+        """Try up to max_tries pooled proxies; each proxy gets one retry before failing."""
         self.last_attempts = 0
+        self.last_error = ""
         if self.max_tries <= 0:
             return None
         tries = max(1, self.max_tries if max_tries is None else int(max_tries))
@@ -864,45 +870,66 @@ class ProxyPool:
         directory = Path(dest)
         directory.mkdir(parents=True, exist_ok=True)
         attempted = 0
+        last_proxy_error = ""
         for proxy in candidates:
             if attempted >= tries:
                 break
             attempted += 1
-            self.tried += 1
-            workdir = Path(tempfile.mkdtemp(prefix="yt-proxy-", dir=str(directory)))
-            try:
-                path = self.attempt_fn(proxy, video_id, workdir)
-                ok, reason = verify_audio_file(
-                    path,
-                    expected_duration=expected_duration,
-                    duration_probe=self.duration_probe,
-                )
-                if not ok:
-                    self.mark_failed(proxy, reason)
-                    self.failures += 1
-                    self.log(f"[proxy] {proxy} download rejected: {reason}")
-                    continue
-                self.mark_ok(proxy)
-                self.downloads += 1
-                self.last_attempts = attempted
-                self.log(f"[proxy] ok {video_id} via {proxy} ({Path(path).stat().st_size} bytes)")
-                return Path(path)
-            except ProxyPoolError as exc:
-                self.mark_failed(proxy, exc.message)
-                self.failures += 1
-                self.log(f"[proxy:{exc.kind}] {proxy} failed for {video_id}: {exc.message[:160]}")
-            except Exception as exc:  # noqa: BLE001
-                self.mark_failed(proxy, str(exc))
-                self.failures += 1
-                self.log(f"[proxy] {proxy} failed for {video_id}: {exc}")
+            proxy_error = ""
+            for attempt_index in range(1, self.attempts_per_proxy + 1):
+                self.tried += 1
+                workdir = Path(tempfile.mkdtemp(prefix="yt-proxy-", dir=str(directory)))
+                try:
+                    path = self.attempt_fn(proxy, video_id, workdir)
+                    ok, reason = verify_audio_file(
+                        path,
+                        expected_duration=expected_duration,
+                        duration_probe=self.duration_probe,
+                    )
+                    if not ok:
+                        proxy_error = reason
+                        self.log(
+                            f"[proxy] {proxy} download rejected for {video_id} "
+                            f"(try {attempt_index}/{self.attempts_per_proxy}): {reason}"
+                        )
+                        shutil.rmtree(workdir, ignore_errors=True)
+                        continue
+                    self.mark_ok(proxy)
+                    self.downloads += 1
+                    self.last_attempts = attempted
+                    self.last_error = ""
+                    self.log(f"[proxy] ok {video_id} via {proxy} ({Path(path).stat().st_size} bytes)")
+                    return Path(path)
+                except ProxyPoolError as exc:
+                    proxy_error = exc.message
+                    self.log(
+                        f"[proxy:{exc.kind}] {proxy} failed for {video_id} "
+                        f"(try {attempt_index}/{self.attempts_per_proxy}): {exc.message[:160]}"
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    proxy_error = str(exc)
+                    self.log(
+                        f"[proxy] {proxy} failed for {video_id} "
+                        f"(try {attempt_index}/{self.attempts_per_proxy}): {str(exc)[:160]}"
+                    )
+                shutil.rmtree(workdir, ignore_errors=True)
+            last_proxy_error = proxy_error or "download failed"
+            self.mark_failed(proxy, last_proxy_error)
+            self.failures += 1
         self.last_attempts = attempted
-        self.log(f"[proxy] no working proxy after {attempted} tries for {video_id}")
+        self.last_error = last_proxy_error
+        self.log(
+            f"[proxy] no working proxy after {attempted} proxies "
+            f"x {self.attempts_per_proxy} tries for {video_id}"
+            + (f": {last_proxy_error[:160]}" if last_proxy_error else "")
+        )
         return None
 
     def summary(self) -> dict:
         return {
             "enabled": self.max_tries > 0,
             "max_tries": self.max_tries,
+            "attempts_per_proxy": self.attempts_per_proxy,
             "pool_size": self.pool_size,
             "max_entries": self.max_entries,
             "pool_entries": len(self._pool.get("proxies") or {}),

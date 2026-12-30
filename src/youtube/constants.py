@@ -63,6 +63,11 @@ WHISPER_NO_SPEECH_THRESHOLD = 0.5
 WHISPER_LONG_VIDEO_SECONDS = 90 * 60
 WHISPER_MAX_CLIP_SECONDS = 45 * 60
 WHISPER_MAX_AUDIO_MINUTES_DEFAULT = 90.0
+# Wall-clock window for one whisper batch (local/sync commands default 5 min).
+# The planner turns it into an audio-minute cap with the measured realtime factor
+# from whisper_status.json (fallback below) so the batch stops before the window ends.
+WHISPER_MAX_WALL_MINUTES_DEFAULT = 5.0
+WHISPER_REALTIME_FACTOR_DEFAULT = 0.3
 WHISPER_STATUS_FILENAME = "whisper_status.json"
 WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES = 3
 # Keep this many requests of the monthly savenow cap unused as a safety margin.
@@ -172,6 +177,9 @@ PROXY_PROBE_URL = "https://www.youtube.com/watch?v={video_id}"
 PROXY_PROBE_TIMEOUT_SECONDS = 7.0
 PROXY_PROBE_WORKERS = 30
 PROXY_MAX_TRIES_DEFAULT = 8
+# Each proxy gets the download attempt plus one retry before it is benched and the
+# next proxy is tried; a row becomes audio_unavailable only after all tries fail.
+PROXY_ATTEMPTS_PER_PROXY_DEFAULT = 2
 PROXY_POOL_SIZE_DEFAULT = 120
 PROXY_MIN_AUDIO_BYTES = 100 * 1024
 PROXY_AUDIO_MAX_AGE_SECONDS = 3600.0

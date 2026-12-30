@@ -15,6 +15,7 @@ from .catalog import catalog_path, catalog_sort_key, load_catalog
 from .constants import (
     WHISPER_LONG_VIDEO_SECONDS,
     WHISPER_MAX_CLIP_SECONDS,
+    WHISPER_REALTIME_FACTOR_DEFAULT,
     WEBDL_MONTHLY_SAFETY_MARGIN,
     WHISPER_STATUS_FILENAME,
     default_data_dir,
@@ -192,22 +193,51 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
     }
 
 
-def plan_whisper_batch(
+def whisper_plan_realtime_factor(status: dict | None, override: float = 0.0) -> float:
+    """Measured realtime factor for batch sizing: explicit override, then last status, then fallback."""
+    if override is not None:
+        try:
+            value = float(override)
+        except (TypeError, ValueError):
+            value = 0.0
+        if value > 0:
+            return value
+    if isinstance(status, dict):
+        try:
+            value = float(status.get("realtime_factor"))
+        except (TypeError, ValueError):
+            value = 0.0
+        if value > 0:
+            return value
+    return float(WHISPER_REALTIME_FACTOR_DEFAULT)
+
+
+def whisper_audio_budget_seconds(
+    budget_seconds: float = 0.0,
+    *,
+    wall_budget_seconds: float = 0.0,
+    realtime_factor: float = 0.0,
+) -> float:
+    """Audio seconds allowed in one batch: min(audio cap, wall window / realtime factor)."""
+    audio_budget = max(0.0, float(budget_seconds or 0.0))
+    if wall_budget_seconds and wall_budget_seconds > 0 and realtime_factor and realtime_factor > 0:
+        wall_audio = float(wall_budget_seconds) / float(realtime_factor)
+        audio_budget = min(audio_budget, wall_audio) if audio_budget > 0 else wall_audio
+    return audio_budget
+
+
+def whisper_wall_window_too_small(
     queue_rows: list[dict],
     *,
     transcript_ids: set[str] | None = None,
     channel_ids: set[str] | None = None,
-    budget_seconds: float = 0.0,
-) -> tuple[list[dict], float]:
-    """Select the next whisper batch from shortest-first queue rows.
-
-    Skips rows already in the transcript index or outside the selected channels.
-    Adds videos until the next one would push effective audio past ``budget_seconds``.
-    Returns (rows, effective_seconds).
-    """
+    wall_budget_seconds: float = 0.0,
+    realtime_factor: float = 0.0,
+) -> bool:
+    """True when the shortest eligible row alone cannot fit the wall window."""
+    if wall_budget_seconds <= 0 or realtime_factor <= 0:
+        return False
     skip_ids = transcript_ids or set()
-    planned: list[dict] = []
-    total = 0.0
     for row in queue_rows:
         video_id = str(row.get("video_id") or "")
         if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
@@ -215,7 +245,49 @@ def plan_whisper_batch(
         if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
             continue
         effective = float(whisper_effective_seconds(row) or 0)
-        if budget_seconds > 0 and planned and total + effective > budget_seconds:
+        return effective * float(realtime_factor) > float(wall_budget_seconds)
+    return False
+
+
+def plan_whisper_batch(
+    queue_rows: list[dict],
+    *,
+    transcript_ids: set[str] | None = None,
+    channel_ids: set[str] | None = None,
+    budget_seconds: float = 0.0,
+    wall_budget_seconds: float = 0.0,
+    realtime_factor: float = 0.0,
+) -> tuple[list[dict], float]:
+    """Select the next whisper batch from shortest-first queue rows.
+
+    Skips rows already in the transcript index or outside the selected channels.
+    Adds videos until the next one would push effective audio past the audio cap
+    (``budget_seconds``) or the wall window (``wall_budget_seconds`` divided by the
+    measured ``realtime_factor``).  A row that alone cannot fit the wall window is
+    never started; returns ([], 0.0) so the caller can report wall_window_too_small.
+    Returns (rows, effective_seconds).
+    """
+    skip_ids = transcript_ids or set()
+    planned: list[dict] = []
+    total = 0.0
+    audio_budget = whisper_audio_budget_seconds(
+        budget_seconds,
+        wall_budget_seconds=wall_budget_seconds,
+        realtime_factor=realtime_factor,
+    )
+    wall_enabled = bool(wall_budget_seconds and wall_budget_seconds > 0 and realtime_factor and realtime_factor > 0)
+    for row in queue_rows:
+        video_id = str(row.get("video_id") or "")
+        if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
+            continue
+        if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
+            continue
+        effective = float(whisper_effective_seconds(row) or 0)
+        if wall_enabled and (total + effective) * float(realtime_factor) > float(wall_budget_seconds):
+            if not planned:
+                return [], 0.0
+            break
+        if audio_budget > 0 and planned and total + effective > audio_budget:
             break
         planned.append(row)
         total += effective
@@ -263,6 +335,10 @@ def whisper_status_payload(
         "partial_transcripts": int(batch.get("partial_transcripts") or 0),
         "route_used": batch.get("route_used") or "none",
         "max_audio_minutes": batch.get("max_audio_minutes"),
+        "max_wall_minutes": batch.get("max_wall_minutes"),
+        "realtime_factor_used": batch.get("realtime_factor_used"),
+        "planned_audio_minutes": batch.get("planned_audio_minutes"),
+        "predicted_wall_minutes": batch.get("predicted_wall_minutes"),
         "remaining_effective_minutes": batch.get("remaining_effective_minutes"),
     }
 

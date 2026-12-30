@@ -301,7 +301,8 @@ def test_download_records_verified_download_and_drops_failed_proxy(tmp_path):
     )
     path = pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34)
     assert path is not None
-    assert attempted == ["http://p1:1", "http://p2:2"]
+    # Each proxy gets one retry before it is benched and the next proxy is tried.
+    assert attempted == ["http://p1:1", "http://p1:1", "http://p2:2"]
     saved = load_pool(tmp_path)["proxies"]
     assert saved["http://p1:1"]["failures"] == 1
     assert saved["http://p1:1"]["last_failed"] == STAMP

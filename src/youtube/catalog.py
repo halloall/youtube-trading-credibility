@@ -25,6 +25,7 @@ CATALOG_FIELDS = (
     "transcript_source",
     "transcript_status",
     "transcript_reason",
+    "transcript_error",
     "route",
     "fetched_at",
     "updated_at",
@@ -66,11 +67,13 @@ def normalize_catalog_row(row: dict) -> dict:
         out[field] = row.get(field)
 
     out["video_id"] = str(out.get("video_id") or "").strip()
-    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "route", "fetched_at", "updated_at"):
+    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "transcript_error", "route", "fetched_at", "updated_at"):
         if out.get(field) is not None:
             out[field] = str(out[field]).strip()
         if out.get(field) == "":
-            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "route", "fetched_at", "updated_at") else ""
+            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "transcript_error", "route", "fetched_at", "updated_at") else ""
+    if out.get("transcript_error"):
+        out["transcript_error"] = out["transcript_error"][:500]
 
     out["published_at"] = to_utc_iso(out.get("published_at")) if out.get("published_at") else None
     out["fetched_at"] = to_utc_iso(out.get("fetched_at")) if out.get("fetched_at") else None
@@ -210,11 +213,13 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
             elif incoming_status == "pending" and old_status in ("ok", "unavailable", "failed") and row.get("transcript_reason") != "no_captions":
                 pass
             else:
-                for field in ("transcript_status", "transcript_source", "language", "fetched_at"):
+                for field in ("transcript_status", "transcript_source", "language", "fetched_at", "transcript_error"):
                     value = row.get(field)
                     if value not in (None, ""):
                         cur[field] = value
                     elif field == "transcript_source" and incoming_status in ("ok", "pending"):
+                        cur[field] = None
+                    elif field == "transcript_error":
                         cur[field] = None
                 # transcript_reason and route are replaced together with the transcript fields
                 # (for example route whisper on pending/no_captions, cleared again on ok).
