@@ -4,7 +4,7 @@ Source claim: PyQuant News (`2d7fd8dac1e3bcf9`), video/source: https://www.pyqua
 Claim quote (truncated): "df['Signal'] = np.where(df['SMA_50'] > df['SMA_200'], 1, 0) df['Position'] = df['Signal'].diff() Strategy Development Strategy development involves creating rules for when to enter and exit trades. This can range from simple moving average crossovers to more complex machine learning-based models. A classic strategy uses moving averages to determine buy and sell signals."
 
 Spec: [specs/2d7fd8dac1e3bcf9.yaml](../../specs/2d7fd8dac1e3bcf9.yaml). Machine-readable results: [data/backtest/2d7fd8dac1e3bcf9.json](../../data/backtest/2d7fd8dac1e3bcf9.json).
-Generated: 2026-12-30T06:58:52+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T07:50:35+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

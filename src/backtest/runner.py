@@ -19,7 +19,7 @@ from .costs import (
     cost_scenario_key,
 )
 from .defaults import CURRENT_COST_BPS_SIDE, LOW_COST_BPS_SIDE
-from .engine import load_market_data, run_analysis, window_indices
+from .engine import load_market_data, load_scan_data, run_analysis, run_scan_analysis, window_indices
 from .spec import SpecError, load_spec, validate_spec
 
 
@@ -820,14 +820,21 @@ def build_result(
     if spec.get("status") == "blocked":
         raise BlockedSpecError(spec["claim_id"], spec.get("blocked_reason", "missing blocked_reason"))
     claim = load_claim(root, spec["claim_id"])
-    df, data_meta = load_market_data(spec, root)
+    scan_frames: dict[str, pd.DataFrame] | None = None
+    if spec.get("scan_universe"):
+        scan_frames, data_meta = load_scan_data(spec, root)
+    else:
+        df, data_meta = load_market_data(spec, root)
     headline_bps = (
         float(cost_bps_side)
         if cost_bps_side is not None
         else float(spec.get("costs", {}).get("cost_bps_side") or cost_bps_side_from_fee_rate(spec["costs"]["fee_rate"]))
     )
     headline_spec = apply_cost_bps_side(spec, headline_bps)
-    analysis = run_analysis(df, headline_spec, data_meta, random_runs=random_runs, seed=seed)
+    if scan_frames is not None:
+        analysis = run_scan_analysis(scan_frames, headline_spec, data_meta, random_runs=random_runs, seed=seed)
+    else:
+        analysis = run_analysis(df, headline_spec, data_meta, random_runs=random_runs, seed=seed)
     scenario_payloads: dict[str, dict[str, Any]] = {
         cost_scenario_key(headline_bps): {
             "cost_bps_side": headline_bps,
@@ -840,7 +847,10 @@ def build_result(
     low_bps = float(LOW_COST_BPS_SIDE)
     if abs(low_bps - headline_bps) > 1e-12:
         low_spec = apply_cost_bps_side(spec, low_bps)
-        low_analysis = run_analysis(df, low_spec, data_meta, random_runs=random_runs, seed=seed)
+        if scan_frames is not None:
+            low_analysis = run_scan_analysis(scan_frames, low_spec, data_meta, random_runs=random_runs, seed=seed)
+        else:
+            low_analysis = run_analysis(df, low_spec, data_meta, random_runs=random_runs, seed=seed)
         low_payload = {
             "cost_bps_side": low_bps,
             "headline": False,

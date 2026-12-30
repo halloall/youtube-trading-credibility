@@ -39,7 +39,7 @@
     "stop"
   ],
   "field_source": "quote",
-  "field_source_sentence": "If the price is at the bottom of the box, I'm only looking to buy and my target is the top of the box. On the other hand, if the price is at the top of the box, I'm only looking to sell and my target is at the bottom of the box.",
+  "field_source_sentence": "most days you will walk into the market knowing which direction the futures market is going to go.",
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -76,8 +76,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Scan-universe fields missing: the quote only refers generically to the futures market and names no ticker, watchlist/universe or rank, with no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.",
+  "short_reason": "Scan-universe fields missing: the quote only refers generically to the futures market and names no ticker, watchlist/universe or rank, with no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

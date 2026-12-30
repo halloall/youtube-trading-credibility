@@ -111,6 +111,9 @@ ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
+ALLOWED_SCAN_WATCHLISTS = ("sp500", "nasdaq100", "stored_daily", "stored_crypto_daily")
+ALLOWED_SCAN_RANKS = ("none", "daily_return", "return", "momentum")
+ALLOWED_SCAN_REBALANCE = ("daily", "weekly", "monthly", "every_n_bars")
 CLAIM_ID_RE = re.compile(r"^[a-f0-9]{16}$")
 
 
@@ -516,7 +519,25 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                     opening in ("long_TLT_short_SPY", "long_SPY_short_TLT"),
                     f"{prefix}.opening_leg must state the opening leg (long_TLT_short_SPY or long_SPY_short_TLT)",
                 )
-                _require(block.get("opening_day", "second_to_last_trading_day") == "second_to_last_trading_day", f"{prefix}.opening_day must be second_to_last_trading_day")
+                flat_between = block.get("flat_between_legs", False)
+                _require(isinstance(flat_between, bool), f"{prefix}.flat_between_legs must be a boolean")
+                opening_day = block.get("opening_day", "second_to_last_trading_day")
+                _require(
+                    opening_day in ("second_to_last_trading_day", "nth_last_trading_day"),
+                    f"{prefix}.opening_day must be second_to_last_trading_day or nth_last_trading_day",
+                )
+                if opening_day == "nth_last_trading_day":
+                    nth_last = block.get("opening_nth_last")
+                    _require(
+                        _is_int(nth_last) and 1 <= nth_last <= dflt.MONTH_TRADING_DAY_MAX,
+                        f"{prefix}.opening_nth_last must be an integer 1..{dflt.MONTH_TRADING_DAY_MAX} when opening_day is nth_last_trading_day",
+                    )
+                elif "opening_nth_last" in block:
+                    nth_last = block.get("opening_nth_last")
+                    _require(
+                        _is_int(nth_last) and 1 <= nth_last <= dflt.MONTH_TRADING_DAY_MAX,
+                        f"{prefix}.opening_nth_last must be an integer 1..{dflt.MONTH_TRADING_DAY_MAX}",
+                    )
                 _require(block.get("flip_day", "first_trading_day") == "first_trading_day", f"{prefix}.flip_day must be first_trading_day")
             elif kind == "vix_term_entry":
                 _require(_is_int(block.get("rsi_period", 3)) and block.get("rsi_period", 3) >= 2, f"{prefix}.rsi_period must be >= 2")
@@ -710,6 +731,11 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             any(b.get("block") == "month_flow_schedule" for b in entry),
             "exit month_flow_exit requires entry month_flow_schedule",
         )
+    if any(b.get("block") == "pair_flip_exit" for b in exit_blocks):
+        _require(
+            any(b.get("block") == "pair_flip" for b in entry),
+            "exit pair_flip_exit requires entry pair_flip",
+        )
     if any(b.get("block") == "sequential_legs" for b in entry):
         _require(len(entry) == 1, "sequential_legs must be the only entry block")
     if any(b.get("block") == "sequential_legs_exit" for b in exit_blocks):
@@ -809,6 +835,79 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     notes = spec.get("notes", [])
     _require(isinstance(notes, list) and all(isinstance(n, str) for n in notes), "notes must be a list of strings")
 
+    scan_out: dict[str, Any] | None = None
+    if spec.get("scan_universe") is not None:
+        scan = spec.get("scan_universe")
+        _require(isinstance(scan, dict), "scan_universe must be a mapping")
+        assert isinstance(scan, dict)
+        _require(venue == "yahoo", "scan_universe requires venue yahoo")
+        _require(side in ("long", "short"), "scan_universe requires side long or short")
+        _require(entry_timing == "close_of_bar", "scan_universe requires entry_timing close_of_bar")
+        watchlist = scan.get("watchlist")
+        if isinstance(watchlist, str):
+            _require(
+                watchlist in ALLOWED_SCAN_WATCHLISTS,
+                f"scan_universe.watchlist must be one of {ALLOWED_SCAN_WATCHLISTS} or a non-empty list of stored daily tickers",
+            )
+        else:
+            _require(
+                isinstance(watchlist, list) and len(watchlist) > 0
+                and all(isinstance(t, str) and bool(t.strip()) for t in watchlist),
+                "scan_universe.watchlist must be a stored watchlist name or a non-empty list of tickers",
+            )
+        rank_by = scan.get("rank_by", "none")
+        _require(rank_by in ALLOWED_SCAN_RANKS, f"scan_universe.rank_by must be one of {ALLOWED_SCAN_RANKS}")
+        rank_order = scan.get("rank_order", "desc")
+        _require(rank_order in ("desc", "asc"), "scan_universe.rank_order must be desc or asc")
+        rank_lookback = scan.get("rank_lookback")
+        if rank_by in ("return", "momentum"):
+            _require(
+                _is_int(rank_lookback) and rank_lookback >= 1,
+                "scan_universe.rank_lookback must be a positive integer when rank_by is return or momentum",
+            )
+        elif rank_lookback is not None:
+            _require(_is_int(rank_lookback) and rank_lookback >= 1, "scan_universe.rank_lookback must be a positive integer")
+        filters = scan.get("filter", [])
+        _require(isinstance(filters, list), "scan_universe.filter must be a list of entry blocks")
+        for idx, block in enumerate(filters):
+            _require(isinstance(block, dict), f"scan_universe.filter[{idx}] must be a mapping")
+        if filters:
+            temp = dict(spec)
+            temp.pop("scan_universe", None)
+            temp["entry"] = [dict(b) for b in filters]
+            try:
+                validate_spec(temp)
+            except SpecError as exc:
+                raise SpecError(f"scan_universe.filter invalid: {exc}") from exc
+        _require(
+            rank_by != "none" or len(filters) > 0,
+            "scan_universe requires a stated filter or rank",
+        )
+        max_holdings = scan.get("max_holdings")
+        _require(
+            _is_int(max_holdings) and max_holdings >= 1,
+            "scan_universe.max_holdings must be a positive integer",
+        )
+        rebalance = scan.get("rebalance", "daily")
+        _require(rebalance in ALLOWED_SCAN_REBALANCE, f"scan_universe.rebalance must be one of {ALLOWED_SCAN_REBALANCE}")
+        rebalance_bars = scan.get("rebalance_bars")
+        if rebalance == "every_n_bars":
+            _require(
+                _is_int(rebalance_bars) and rebalance_bars >= 1,
+                "scan_universe.rebalance_bars must be a positive integer when rebalance is every_n_bars",
+            )
+        elif rebalance_bars is not None:
+            _require(_is_int(rebalance_bars) and rebalance_bars >= 1, "scan_universe.rebalance_bars must be a positive integer")
+        scan_out = dict(scan)
+        scan_out["watchlist"] = watchlist
+        scan_out["rank_by"] = rank_by
+        scan_out["rank_order"] = rank_order
+        scan_out["filter"] = [dict(b) for b in filters]
+        scan_out["max_holdings"] = int(max_holdings)
+        scan_out["rebalance"] = rebalance
+        if rebalance_bars is not None:
+            scan_out["rebalance_bars"] = int(rebalance_bars)
+
     out = dict(spec)
     out["status"] = status
     out["entry_timing"] = entry_timing
@@ -828,6 +927,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["target"] = dict(target)
     out["entry"] = [dict(b) for b in entry]
     out["exit"] = [dict(b) for b in exit_blocks]
+    if scan_out is not None:
+        out["scan_universe"] = scan_out
     return out
 
 

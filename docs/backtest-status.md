@@ -1,4 +1,54 @@
-# Backtest status and blocked-spec reports (2026-12-30; entry-block pass update)
+# Backtest status and blocked-spec reports (2026-12-30; scan-universe and flat-pair pass update)
+
+## Scan-universe and flat-pair pass (2026-12-30): 217 specs = 102 done, 2 no signal, 113 blocked; site 138 pages
+
+`data/backtest/summary.json`: **217 specs** = **102 done**, **2 no signal**, **113 blocked** (81 rule, 13 data, 10 indicator, 9 both), **0 not run**. Multiple-testing attempts N = **102**. **2 specs moved from blocked to ready and ran** (`60ed419f58f29bf4`, `e7c0dd3354c26112`); **0 of the 8 scan-universe entry specs became ready**. No threshold, cap, band rule, dedup rule or cost constant changed; no new price data was added and no paid spend was used. `src/youtube`, `data/youtube`, `src/forward`, `data/forward`, `src/marketdb`, `data/daily`, `data/intraday` and `data/manifest` were not touched.
+
+### Schema and engine additions
+
+- `scan_universe` top-level spec option (`src/backtest/spec.py`, `src/backtest/engine.py`, `src/backtest/runner.py`): stored-data watchlist (`sp500`, `nasdaq100`, `stored_daily`, `stored_crypto_daily`, or explicit stored daily tickers), quoted filter or rank (`daily_return`, or `return`/`momentum` with explicit `rank_lookback`; `rank_order` desc/asc; optional `filter` list of existing entry blocks), fixed `max_holdings`, and fixed `rebalance` (`daily`, `weekly`, `monthly`, or `every_n_bars` with `rebalance_bars`). The engine aligns watchlist tickers on their common stored dates, ranks/filters causally, equal-weights selected names in slots of equity / `max_holdings`, keeps retained names, closes dropouts at the rebalance close, holds cash in empty slots, closes all at the final bar, and computes the equal-weight watchlist buy-and-hold benchmark, matched random-entry control, 70/30 split and yearly slices. Validation rejects a missing watchlist, missing rank/filter, missing `max_holdings` or missing rebalance schedule. Tests: `tests/test_backtest_scan_universe.py` (5 tests).
+- `flat_between_legs` on `pair_flip` (`src/backtest/spec.py`, `src/backtest/engine.py`): `opening_day: nth_last_trading_day` + `opening_nth_last` with `flip_day: first_trading_day`; state is `-1` (cash, no exposure) between the first-trading-day close and the next month's opening close, exposure counts active bars only, and the continuous pair behavior for `3036b5f78d82e0a8` / `c0db376fafd2b387` is unchanged. Tests: `tests/test_backtest_resample_pair_fomc.py` (flat schedule, flat validation, existing pair tests).
+- **Owner decision applied where the quote was silent:** the TLT/SPY article says “seven days before the end of each month” and “unwinding at the start of the new month”. The seven days are counted in **trading days**: open equal-dollar long TLT / short SPY at the close of the seventh-to-last trading day of each month, close both legs at the close of the first trading day of the new month, and **hold cash between the monthly legs with no exposure while flat**. Both `60ed419f58f29bf4` and `e7c0dd3354c26112` use this rule; recorded in `docs/backtest-methods.md`.
+
+### Specs moved to ready and run (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe | Trades | Win rate 5 bp / 2 bp | PF 5 bp / 2 bp | Return 5 bp / 2 bp | Max DD 5 bp / 2 bp | Random pctl | IS / OOS 5 bp | Counted? |
+| --- | --- | --- | ---: | --- | --- | --- | --- | ---: | --- | --- |
+| `60ed419f58f29bf4` | PyQuant News | TLT/SPY / 1d | 293 | 40.96% / 41.30% | 0.676 / 0.737 | -54.27% / -45.48% | 58.10% / 50.32% | 53.0% | -36.13% / -28.60% | yes, one counted claim |
+| `e7c0dd3354c26112` | PyQuant News | TLT/SPY / 1d | 293 | 40.96% / 41.30% | 0.676 / 0.737 | -54.27% / -45.48% | 58.10% / 50.32% | 53.0% | -36.13% / -28.60% | no, duplicate of `60ed419f58f29bf4` (same article and executable rule) |
+
+Both specs use the same source article and the same executable rule, so the scorecard's unchanged duplicate policy counts one and marks the other duplicate; exposure is 38.14% of bars (cash between legs). The result is negative at both cost levels and is not evidence for the strategy.
+
+### Scan-universe specs reviewed (0 unblocked; 8 stay blocked)
+
+Each of the 8 specs received `field_source: quote` and an exact stored sentence in the spec, claim JSON and claim index metadata; none was given values the quote does not state.
+
+| Spec | Channel | What the quote states | Missing that keeps it blocked |
+| --- | --- | --- | --- |
+| `7265874122edaca4` | The Rumers | 15-minute flag entry confirmation sentence; no market named | Asset, fixed stored watchlist/universe, rank, `max_holdings`, rebalance |
+| `e8c8f701091ab197` | The Rumers | Box rule on the daily chart; only “futures market” generically | Asset, fixed stored watchlist/universe, rank, `max_holdings`, rebalance |
+| `1ba34fb5609c1898` | 投机实验室 | Crypto daily gainers and stock no-news 30-50% short watchlist; 3+ big-up-day first bearish-day short | Fixed `max_holdings`, rebalance, numeric threshold for “big rise”, exact “holds above” stop |
+| `1d95ad66bb2012ee` | 投机实验室 | Stock filter of 30-100% gain over 1-3 months then 2 weeks-2 months consolidation; extracted quote is exit/risk prose | Fixed stored watchlist/universe, rank, `max_holdings`, rebalance, complete entry/asset |
+| `1f79f64c794c7db5` | 投机实验室 | PEOPLE example in a ten-trader crypto compilation | Fixed stored watchlist/universe, rank, `max_holdings`, rebalance, single asset |
+| `62fabcf407558fbb` | 投机实验室 | Crypto daily gainers and stock no-news 30-50% short watchlist; 3+ big-up-day first bearish-day short | Fixed `max_holdings`, rebalance, numeric threshold for “big rise”, exact “holds above” stop |
+| `b998bd3bfdc8412c` | 投机实验室 | Discretionary “hottest liquid sectors” (quantum computing/AI examples) and a volume-spike + consolidation watchlist | Fixed stored watchlist/universe, rank, `max_holdings`, rebalance |
+| `eabf8a3475c19c76` | 投机实验室 | Daily outside-bar long/short rule with three stop/target options | Asset, fixed stored watchlist/universe, rank, `max_holdings`, rebalance |
+
+### Scorecards at both cost levels (rules, caps and thresholds unchanged)
+
+| Channel | Tested claims before -> after | Trades before -> after | Score 5 bp before -> after | Band 5 bp | Score 2 bp before -> after | Band 2 bp |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Algorithmic Advantage | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray | 60.56 -> 60.56 | gray |
+| PyQuant News | 7 -> 8 | 3,217 -> 3,510 | 29.05 -> 21.71 | black | 33.72 -> 26.17 | black |
+| Algomatic Trading Database | 4 -> 4 | 1,288 -> 1,288 | 12.39 -> 12.39 | black | 20.44 -> 20.44 | black |
+| The Rumers | 5 -> 5 | 1,486 -> 1,486 | 11.39 -> 11.39 | black | 20.00 -> 20.00 | black |
+| 罗尼交易指南 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black | 9.17 -> 9.17 | black |
+| Quantified Strategies | 37 -> 37 | 34,842 -> 34,842 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| 投机实验室 | 21 -> 21 | 25,867 -> 25,867 | 0.00 -> 0.00 | black | 0.00 -> 0.00 | black |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | — | gray | — | gray |
+
+No channel changed band. PyQuant's score fell because the new counted pair claim lost money and the duplicate penalty rose from 10 to 15; all other channel rows are unchanged. Forward bands were rebuilt with no band or row-value change (only timestamps). Site rebuilt: **138 pages, 30 channels, 79 tested claims, 69,542 trades, 102 tested-rule rows, 106 rule cards** (was 136 pages, 30 channels, 78 tested claims, 69,249 trades, 100 rows, 104 cards).
 
 ## Entry-block and indicator pass (2026-12-30): 217 specs = 100 done, 2 no signal, 115 blocked; site 136 pages
 

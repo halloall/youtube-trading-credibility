@@ -216,6 +216,80 @@ def test_pair_validation_requires_stated_opening_leg_and_schedules():
         validate_spec(bad2)
 
 
+def test_pair_flat_between_legs_uses_nth_last_trading_day_and_cash():
+    df = _daily_frame("2024-01-02", "2024-04-30")
+    n = len(df)
+    df["pair_long_close"] = np.linspace(100.0, 105.0, n)
+    df["pair_short_close"] = np.linspace(100.0, 98.0, n)
+    spec = validate_spec(
+        _base_spec(
+            asset="SPY/TLT",
+            side="both",
+            entry=[{
+                "block": "pair_flip",
+                "basis": "test",
+                "long_asset": "TLT",
+                "short_asset": "SPY",
+                "opening_leg": "long_TLT_short_SPY",
+                "opening_day": "nth_last_trading_day",
+                "opening_nth_last": 7,
+                "flip_day": "first_trading_day",
+                "flat_between_legs": True,
+            }],
+            exit=[{"block": "pair_flip_exit", "basis": "test"}],
+            stop={"block": "pair_none", "basis": "test"},
+        )
+    )
+    ctx = engine.prepare_context(df, spec)
+    events = ctx["pair"]["events"]
+    open_dates = [d.strftime("%Y-%m-%d") for d in df.index[events["open_mask"]]]
+    close_dates = [d.strftime("%Y-%m-%d") for d in df.index[events["close_mask"]]]
+    assert open_dates == ["2024-01-23", "2024-02-21", "2024-03-21", "2024-04-22"]
+    assert close_dates == ["2024-01-02", "2024-02-01", "2024-03-01", "2024-04-01"]
+    # Flat after the first-trading-day close and before the next opening close.
+    assert int(events["state_after"][list(df.index.strftime("%Y-%m-%d")).index("2024-02-05")]) == -1
+    assert int(events["state_after"][list(df.index.strftime("%Y-%m-%d")).index("2024-01-23")]) == 0
+    res = engine.run_analysis(df, spec, random_runs=3, seed=1)
+    trades = res["trades"]
+    assert len(trades) == 4
+    assert all(t["pair_leg"] == "A" for t in trades)
+    assert trades[0]["entry_ts"].startswith("2024-01-23")
+    assert trades[0]["exit_ts"].startswith("2024-02-01")
+    assert trades[0]["exit_reason"] == "pair_flat_exit"
+    assert trades[1]["entry_ts"].startswith("2024-02-21")
+    assert trades[1]["exit_ts"].startswith("2024-03-01")
+    assert res["metrics"]["exposure"] < 1.0
+    assert res["random_control"]["trade_count"] == 4
+
+
+def test_pair_flat_validation_requires_valid_opening_nth_last():
+    base = _base_spec(
+        asset="SPY/TLT",
+        side="both",
+        entry=[{
+            "block": "pair_flip",
+            "basis": "test",
+            "long_asset": "TLT",
+            "short_asset": "SPY",
+            "opening_leg": "long_TLT_short_SPY",
+            "opening_day": "nth_last_trading_day",
+            "opening_nth_last": 7,
+            "flat_between_legs": True,
+        }],
+        exit=[{"block": "pair_flip_exit", "basis": "test"}],
+        stop={"block": "pair_none", "basis": "test"},
+    )
+    assert validate_spec(base)["status"] == "ready"
+    bad = dict(base)
+    bad["entry"] = [dict(base["entry"][0], opening_nth_last=None)]
+    with pytest.raises(SpecError, match="opening_nth_last"):
+        validate_spec(bad)
+    bad_flat = dict(base)
+    bad_flat["entry"] = [dict(base["entry"][0], flat_between_legs="yes")]
+    with pytest.raises(SpecError, match="flat_between_legs"):
+        validate_spec(bad_flat)
+
+
 def test_vix_term_entry_and_exit_masks_use_aux_series():
     n = 20
     idx = pd.date_range("2024-01-02", periods=n, freq="B", tz="UTC")

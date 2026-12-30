@@ -8,9 +8,12 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: No tradeable asset ticker is named for the otherwise explicit daily outside-bar rules.
+blocked_reason: 'Scan-universe fields missing: the quote states the daily outside-bar rule but names no tradeable asset, watchlist/universe or rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
 direction_source: quoted
+field_source: quote
+field_source_sentence: '当前k线的最高点 需要高于前一根k线的最高点 最低点也要跌破 前一根k线的最低点 这样形成一种外包形态'
 notes:
 - 满足做空条件的k线 上方是红色三角形 并在下一根k线的开盘架入场进入 空投的规则相反 要求是在日线图表中 当前k线的最高点要高于 前一根k线的最高点 最低点 也要低于前一根k线的最低点 这样形成一种外包形态
   同时外包k线的收盘价 要高于前一根k线的最高价 满足这些条件 我们就可以在下一日k线 开盘的时候入场做空 关于止损指营我写了三种方式 各位可以自由组合 第一种止损方式 是最贴近来瑞的想法 就是设置在前高前低附近
   也就是多单的止损 设置在前一根k线的最低价 空单止损设在前一根k线的最高价 为了避免价格出现假突破
+- 'Scan-universe review 2026-12-30: field_source quote — "当前k线的最高点 需要高于前一根k线的最高点 最低点也要跌破 前一根k线的最低点 这样形成一种外包形态". The quote gives no tradeable ticker, fixed stored watchlist/universe or rank, and no max_holdings or rebalance rule. No values were guessed; spec remains blocked.'

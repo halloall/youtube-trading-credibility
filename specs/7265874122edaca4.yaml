@@ -9,10 +9,12 @@ rule_source: quoted
 asset: null
 timeframe: 15m
 blocker: rule
-blocked_reason: No asset or ticker is named anywhere in the stored video transcript, so no market data
-  can be selected.
+blocked_reason: 'Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
 direction_source: quoted
+field_source: quote
+field_source_sentence: 'So for our entry confirmation, we want to switch to the 15 minute chart.'
 notes:
 - Why? Because big institutional traders are putting their buy orders exactly there. So for our entry
   confirmation, we want to switch to the 15 minute chart. Now, we want to wait for one green candlestick
   first. This is going to show us that buyers are stepping in ready to flip the price.
+- 'Scan-universe review 2026-12-30: field_source quote — "So for our entry confirmation, we want to switch to the 15 minute chart." The quote gives no ticker, stored watchlist/universe or ranking rule, and no max_holdings or rebalance rule. No values were guessed; spec remains blocked.'

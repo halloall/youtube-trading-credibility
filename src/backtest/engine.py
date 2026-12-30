@@ -308,6 +308,37 @@ def _load_pair_data(spec: dict[str, Any], root: Path) -> tuple[pd.DataFrame, dic
     df = base.copy()
     df["pair_long_close"] = long_df["close"].to_numpy(dtype=float)
     df["pair_short_close"] = short_df["close"].to_numpy(dtype=float)
+    opening_day = block.get("opening_day", "second_to_last_trading_day")
+    opening_nth = block.get("opening_nth_last")
+    flat = bool(block.get("flat_between_legs", False))
+    if flat:
+        opening_label = (
+            f"{int(opening_nth)}th-to-last trading day"
+            if opening_day == "nth_last_trading_day" and opening_nth is not None
+            else "second-to-last trading day"
+        )
+        note = (
+            f"At the close of the {opening_label} each month: long {long_asset} / short {short_asset} in equal dollar amounts. "
+            "At the close of the first trading day of the new month: close both legs and hold cash (no exposure) until the next "
+            "month's opening day; repeat each month."
+        )
+    else:
+        note = (
+            "At the close of the second-to-last trading day each month: long TLT / short SPY in equal dollar amounts. "
+            "At the close of the first trading day of the new month: close both and flip to long SPY / short TLT. Repeat each month."
+        )
+    pair_meta: dict[str, Any] = {
+        "long_asset": long_asset,
+        "short_asset": short_asset,
+        "opening_leg": block.get("opening_leg"),
+        "opening_day": opening_day,
+        "flip_day": block.get("flip_day", "first_trading_day"),
+        "equal_dollar": True,
+        "note": note,
+    }
+    if flat:
+        pair_meta["flat_between_legs"] = True
+        pair_meta["opening_nth_last"] = int(opening_nth) if opening_nth is not None else None
     meta = {
         "venue": spec["venue"],
         "asset": spec["asset"],
@@ -319,15 +350,7 @@ def _load_pair_data(spec: dict[str, Any], root: Path) -> tuple[pd.DataFrame, dic
         "first_bar": df.index[0].isoformat() if len(df) else None,
         "last_bar": df.index[-1].isoformat() if len(df) else None,
         "price_adjustment": "stored OHLC (unadjusted), common daily dates of both pair legs",
-        "pair": {
-            "long_asset": long_asset,
-            "short_asset": short_asset,
-            "opening_leg": block.get("opening_leg"),
-            "opening_day": block.get("opening_day", "second_to_last_trading_day"),
-            "flip_day": block.get("flip_day", "first_trading_day"),
-            "equal_dollar": True,
-            "note": "At the close of the second-to-last trading day each month: long TLT / short SPY in equal dollar amounts. At the close of the first trading day of the new month: close both and flip to long SPY / short TLT. Repeat each month.",
-        },
+        "pair": pair_meta,
     }
     return df, meta
 
@@ -914,13 +937,19 @@ def _session_dates(idx: pd.DatetimeIndex, timeframe: str) -> pd.DatetimeIndex:
     return pd.DatetimeIndex(et.tz_localize(None).normalize())
 
 
-def _daily_event_arrays(idx: pd.DatetimeIndex) -> dict[str, np.ndarray]:
-    """First trading day and second-to-last trading day of each calendar month."""
+def _daily_event_arrays(idx: pd.DatetimeIndex, nth_last: int | None = None) -> dict[str, np.ndarray]:
+    """First trading day, second-to-last and optional nth-to-last trading day of each month."""
     n = len(idx)
     ftd = np.zeros(n, dtype=bool)
     stl = np.zeros(n, dtype=bool)
+    nthl = np.zeros(n, dtype=bool)
     if n == 0:
-        return {"first_trading_day": ftd, "second_to_last_trading_day": stl, "state_after": np.zeros(0, dtype=np.int8)}
+        return {
+            "first_trading_day": ftd,
+            "second_to_last_trading_day": stl,
+            "nth_last_trading_day": nthl,
+            "state_after": np.zeros(0, dtype=np.int8),
+        }
     dates = _session_dates(idx, "1d")
     keys = dates.year.to_numpy() * 100 + dates.month.to_numpy()
     for key in np.unique(keys):
@@ -929,6 +958,8 @@ def _daily_event_arrays(idx: pd.DatetimeIndex) -> dict[str, np.ndarray]:
             ftd[pos[0]] = True
         if len(pos) >= 2:
             stl[pos[-2]] = True
+        if nth_last is not None and nth_last >= 1 and len(pos) >= nth_last:
+            nthl[pos[-int(nth_last)]] = True
     state = np.zeros(n, dtype=np.int8)
     cur = 0  # 0 = opening leg (long_asset / short_asset), 1 = flipped leg
     for i in range(n):
@@ -937,15 +968,48 @@ def _daily_event_arrays(idx: pd.DatetimeIndex) -> dict[str, np.ndarray]:
         if ftd[i]:
             cur = 1
         state[i] = cur
-    return {"first_trading_day": ftd, "second_to_last_trading_day": stl, "state_after": state}
+    return {
+        "first_trading_day": ftd,
+        "second_to_last_trading_day": stl,
+        "nth_last_trading_day": nthl,
+        "state_after": state,
+    }
 
 
 def _pair_event_arrays(ctx: dict[str, Any]) -> dict[str, np.ndarray]:
-    return _daily_event_arrays(pd.DatetimeIndex(ctx["index"]))
+    idx = pd.DatetimeIndex(ctx["index"])
+    block = _pair_block(ctx.get("spec") or {}) or {}
+    if not bool(block.get("flat_between_legs", False)):
+        return _daily_event_arrays(idx)
+    opening_day = str(block.get("opening_day", "second_to_last_trading_day"))
+    nth = int(block.get("opening_nth_last", 0)) if opening_day == "nth_last_trading_day" else None
+    events = _daily_event_arrays(idx, nth_last=nth)
+    open_mask = (
+        events["nth_last_trading_day"]
+        if opening_day == "nth_last_trading_day"
+        else events["second_to_last_trading_day"]
+    )
+    close_mask = events["first_trading_day"]
+    n = len(idx)
+    state = np.full(n, -1, dtype=np.int8)
+    cur = -1
+    for i in range(n):
+        if open_mask[i]:
+            cur = 0  # opening leg only when flat-mode pair holds cash between legs
+        if close_mask[i]:
+            cur = -1
+        state[i] = cur
+    events["open_mask"] = open_mask
+    events["close_mask"] = close_mask
+    events["state_after"] = state
+    return events
 
 
 def _pair_flip_entry_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     events = _pair_event_arrays(ctx)
+    pair_block = _pair_block(ctx.get("spec") or {}) or {}
+    if bool(pair_block.get("flat_between_legs", False)):
+        return events["open_mask"]
     # Pair simulation consumes the schedule directly; this mask exposes the
     # opening-leg (long/short pair) and flip-leg bars for tests and rule cards.
     return events["second_to_last_trading_day"] if side == "long" else events["first_trading_day"]
@@ -953,6 +1017,9 @@ def _pair_flip_entry_mask(block: dict[str, Any], ctx: dict[str, Any], side: str)
 
 def _pair_flip_exit_mask(ctx: dict[str, Any]) -> np.ndarray:
     events = _pair_event_arrays(ctx)
+    pair_block = _pair_block(ctx.get("spec") or {}) or {}
+    if bool(pair_block.get("flat_between_legs", False)):
+        return events["close_mask"]
     return events["first_trading_day"] | events["second_to_last_trading_day"]
 
 
@@ -1984,6 +2051,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             "opening_leg": (_pair_block(spec) or {}).get("opening_leg", "long_TLT_short_SPY"),
             "long_asset": (_pair_block(spec) or {}).get("long_asset", "TLT"),
             "short_asset": (_pair_block(spec) or {}).get("short_asset", "SPY"),
+            "flat_between_legs": bool((_pair_block(spec) or {}).get("flat_between_legs", False)),
         }
     ctx["exit_event_masks"] = [
         (str(b.get("block")), _mask_close_only(_event_mask(b, ctx), b, ctx))
@@ -2375,6 +2443,12 @@ def _simulate_pair_context(
         pnl = after_close - equity_before
         bars_held = max(1, int(exit_bar - entry_bar))
         side_label = f"long {long_asset}/short {short_asset}" if leg == 0 else f"long {short_asset}/short {long_asset}"
+        scheduled_exit = bool(pair.get("flat_between_legs", False))
+        exit_reason = (
+            "end_of_data"
+            if exit_bar >= end_idx - 1
+            else ("pair_flat_exit" if scheduled_exit else "pair_flip")
+        )
         record = {
             "side": side_label,
             "pair_leg": "A" if leg == 0 else "B",
@@ -2391,7 +2465,7 @@ def _simulate_pair_context(
             "exit_bar": int(exit_bar),
             "exit_raw": float(lc[exit_bar]),
             "exit": float(lc[exit_bar]),
-            "exit_reason": "pair_flip" if exit_bar < end_idx - 1 else "end_of_data",
+            "exit_reason": exit_reason,
             "exits": [
                 {
                     "timestamp": idx[exit_bar].isoformat(),
@@ -2401,7 +2475,7 @@ def _simulate_pair_context(
                     "size": float(capital),
                     "fraction": 1.0,
                     "fee": float(close_cost),
-                    "reason": "pair_flip" if exit_bar < end_idx - 1 else "end_of_data",
+                    "reason": exit_reason,
                 }
             ],
             "bars_held": int(bars_held),
@@ -2422,63 +2496,78 @@ def _simulate_pair_context(
         }
         return record
 
-    # State at the close of the first bar in the window. The opening leg is the
-    # stated long_asset/short_asset leg; the first-trading-day event flips it.
+    # State at the close of each bar. Continuous mode always holds leg A or B.
+    # Flat mode holds leg A only from the scheduled opening close through the
+    # first-trading-day exit close, then stays in cash (state -1) until the next
+    # scheduled opening close.
+    flat_mode = bool(pair.get("flat_between_legs", False))
+
+    def open_position(leg: int, bar: int, equity_before: float) -> dict[str, Any]:
+        open_cost, _ = _pair_costs(equity_before, lc[bar], sc[bar], fee_rate, slip)
+        return {
+            "leg": int(leg),
+            "entry_bar": int(bar),
+            "equity_before": float(equity_before),
+            "capital": float(equity_before - open_cost),
+            "entry_cost": float(open_cost),
+        }
+
+    def close_position(pos: dict[str, Any], bar: int) -> dict[str, Any]:
+        pos_leg = int(pos["leg"])
+        _, close_cost = _pair_costs(
+            float(pos["capital"]) * (1.0 + _pair_leg_return(pos_leg, lc, sc, int(pos["entry_bar"]), bar)),
+            lc[bar], sc[bar], fee_rate, slip,
+        )
+        record = make_trade(
+            pos_leg,
+            int(pos["entry_bar"]),
+            bar,
+            float(pos["equity_before"]),
+            float(pos["capital"]),
+            float(pos["entry_cost"]),
+            close_cost,
+        )
+        trades.append(record)
+        return record
+
     leg = int(state_after[start_idx])
     equity = equity0
-    open_cost, _ = _pair_costs(equity, lc[start_idx], sc[start_idx], fee_rate, slip)
-    position: dict[str, Any] | None = {
-        "leg": leg,
-        "entry_bar": start_idx,
-        "equity_before": equity,
-        "capital": equity - open_cost,
-        "entry_cost": open_cost,
-    }
-    equity_curve[0] = float(position["capital"])
+    position: dict[str, Any] | None = (open_position(leg, start_idx, equity) if leg >= 0 else None)
+    equity_curve[0] = float(position["capital"]) if position is not None else float(equity)
+    exposure_bars = 1 if position is not None else 0
     for j in range(start_idx + 1, end_idx):
-        assert position is not None
-        pos_leg = int(position["leg"])
+        active_bar = position is not None
         target_leg = int(state_after[j])
-        is_flip = target_leg != pos_leg
         is_end = j == end_idx - 1
-        if is_flip or is_end:
-            _, close_cost = _pair_costs(
-                float(position["capital"]) * (1.0 + _pair_leg_return(pos_leg, lc, sc, int(position["entry_bar"]), j)),
-                lc[j], sc[j], fee_rate, slip,
-            )
-            record = make_trade(
-                pos_leg,
-                int(position["entry_bar"]),
-                j,
-                float(position["equity_before"]),
-                float(position["capital"]),
-                float(position["entry_cost"]),
-                close_cost,
-            )
-            trades.append(record)
-            equity = float(record["equity_after"])
-            if is_flip and not is_end:
-                open_cost, _ = _pair_costs(equity, lc[j], sc[j], fee_rate, slip)
-                position = {
-                    "leg": target_leg,
-                    "entry_bar": j,
-                    "equity_before": equity,
-                    "capital": equity - open_cost,
-                    "entry_cost": open_cost,
-                }
+        if position is not None:
+            pos_leg = int(position["leg"])
+            if target_leg != pos_leg or is_end:
+                record = close_position(position, j)
+                equity = float(record["equity_after"])
+                position = None
+                if target_leg >= 0 and not is_end:
+                    position = open_position(target_leg, j, equity)
+                    active_bar = True
+                    equity_curve[j - start_idx] = float(position["capital"])
+                else:
+                    equity_curve[j - start_idx] = float(equity)
+            else:
+                equity_curve[j - start_idx] = float(position["capital"]) * (
+                    1.0 + _pair_leg_return(pos_leg, lc, sc, int(position["entry_bar"]), j)
+                )
+        else:
+            if target_leg >= 0 and not is_end:
+                position = open_position(target_leg, j, equity)
+                active_bar = True
                 equity_curve[j - start_idx] = float(position["capital"])
             else:
-                position = None
-                equity_curve[j - start_idx] = equity
-        else:
-            equity_curve[j - start_idx] = float(position["capital"]) * (
-                1.0 + _pair_leg_return(pos_leg, lc, sc, int(position["entry_bar"]), j)
-            )
+                equity_curve[j - start_idx] = float(equity)
+        if active_bar:
+            exposure_bars += 1
     counts["signals_total"] = len(trades)
     counts["signals_long"] = sum(1 for t in trades if t.get("pair_leg") == "A")
     counts["signals_short"] = sum(1 for t in trades if t.get("pair_leg") == "B")
-    exposure_bars = nb if trades else 0
-    close_exposure = nb if trades else 0
+    close_exposure = exposure_bars
     metrics = _window_metrics(
         equity_curve,
         equity0,
@@ -3700,3 +3789,662 @@ def run_analysis(
     if ctx.get("sequential") is not None:
         out["sequential_legs"] = _sequential_leg_summary(trades)
     return out
+
+
+# ---------------------------------------------------------------------------
+# Scan universe (cross-sectional watchlist rotation)
+# ---------------------------------------------------------------------------
+
+def _scan_universe_block(spec: dict[str, Any]) -> dict[str, Any] | None:
+    block = spec.get("scan_universe")
+    return block if isinstance(block, dict) else None
+
+
+def _stored_daily_tickers(root: Path) -> list[str]:
+    daily_dir = root / "data" / "daily"
+    if not daily_dir.exists():
+        return []
+    out: list[str] = []
+    for path in sorted(daily_dir.glob("ticker=*")):
+        if path.is_dir() and (path / "part.parquet").exists():
+            out.append(path.name.split("=", 1)[1])
+    return out
+
+
+def _resolve_scan_watchlist(block: dict[str, Any], root: Path) -> list[str]:
+    raw = block.get("watchlist")
+    if isinstance(raw, str):
+        if raw in ("sp500", "nasdaq100"):
+            universe_path = root / "data" / "universe.json"
+            if not universe_path.exists():
+                raise FileNotFoundError(f"universe file not found: {universe_path}")
+            doc = json.loads(universe_path.read_text(encoding="utf-8"))
+            names = doc.get(raw) or []
+        elif raw == "stored_daily":
+            names = _stored_daily_tickers(root)
+        elif raw == "stored_crypto_daily":
+            names = [t for t in _stored_daily_tickers(root) if t.upper().endswith("-USD")]
+        else:
+            raise ValueError(f"unknown scan_universe.watchlist: {raw!r}")
+    elif isinstance(raw, list):
+        names = raw
+    else:
+        raise ValueError("scan_universe.watchlist must be a watchlist name or list of tickers")
+    clean: list[str] = []
+    seen: set[str] = set()
+    for name in names:
+        ticker = str(name).strip().upper()
+        if not ticker or ticker in seen:
+            continue
+        clean.append(ticker)
+        seen.add(ticker)
+    if not clean:
+        raise ValueError("scan_universe.watchlist resolved to no tickers")
+    missing = [
+        t for t in clean if not (root / "data" / "daily" / f"ticker={t}" / "part.parquet").exists()
+    ]
+    if missing:
+        raise FileNotFoundError(
+            "scan_universe.watchlist tickers missing stored daily data: " + ", ".join(missing)
+        )
+    return clean
+
+
+def load_scan_data(
+    spec: dict[str, Any], root: str | Path = "."
+) -> tuple[dict[str, pd.DataFrame], dict[str, Any]]:
+    """Load stored daily bars for a scan-universe watchlist on their common dates."""
+    root = Path(root)
+    spec = validate_spec(spec)
+    block = _scan_universe_block(spec)
+    if block is None:
+        raise ValueError("spec has no scan_universe block")
+    tickers = _resolve_scan_watchlist(block, root)
+    timeframe = spec["timeframe"]
+    raw_frames: dict[str, pd.DataFrame] = {}
+    for ticker in tickers:
+        bars = _read_daily_bars(root, ticker)
+        if timeframe in ("weekly", "monthly"):
+            bars, _ = _resample_daily(bars, timeframe)
+        raw_frames[ticker] = bars
+    common = raw_frames[tickers[0]].index
+    for ticker in tickers[1:]:
+        common = common.intersection(raw_frames[ticker].index)
+    common = common.sort_values()
+    if len(common) == 0:
+        raise ValueError(
+            f"scan_universe watchlist {tickers} has no common {timeframe} dates in stored data"
+        )
+    frames = {ticker: raw_frames[ticker].loc[common].copy() for ticker in tickers}
+    meta = {
+        "venue": spec["venue"],
+        "asset": spec["asset"],
+        "timeframe": timeframe,
+        "source_path": f"data/daily/ticker={{{','.join(tickers)}}}/part.parquet",
+        "watchlist": tickers,
+        "symbols": len(tickers),
+        "source_rows": int(sum(len(raw_frames[t]) for t in tickers)),
+        "bars": int(len(common)),
+        "partial_buckets": 0,
+        "first_bar": common[0].isoformat() if len(common) else None,
+        "last_bar": common[-1].isoformat() if len(common) else None,
+        "price_adjustment": "stored OHLC (unadjusted), common dates across all watchlist tickers",
+        "scan_universe": {
+            "watchlist": tickers,
+            "rank_by": block.get("rank_by", "none"),
+            "rank_order": block.get("rank_order", "desc"),
+            "rank_lookback": block.get("rank_lookback"),
+            "max_holdings": int(block["max_holdings"]),
+            "rebalance": block.get("rebalance", "daily"),
+            "rebalance_bars": block.get("rebalance_bars"),
+            "filter_blocks": [str(b.get("block")) for b in block.get("filter") or []],
+        },
+    }
+    return frames, meta
+
+
+def _scan_filter_masks(spec: dict[str, Any], frames: dict[str, pd.DataFrame]) -> dict[str, np.ndarray]:
+    block = _scan_universe_block(spec) or {}
+    filters = block.get("filter") or []
+    if not filters:
+        return {}
+    side = spec["side"]
+    masks: dict[str, np.ndarray] = {}
+    for ticker, df in frames.items():
+        temp = dict(spec)
+        temp.pop("scan_universe", None)
+        temp["entry"] = [dict(b) for b in filters]
+        ctx = prepare_context(df, temp)
+        masks[ticker] = ctx["entry_signals"][side].astype(bool)
+    return masks
+
+
+def prepare_scan_context(frames: dict[str, pd.DataFrame], spec: dict[str, Any]) -> dict[str, Any]:
+    """Validate a scan-universe spec and precompute causal watchlist filters."""
+    spec = validate_spec(spec)
+    block = _scan_universe_block(spec)
+    if block is None:
+        raise ValueError("spec has no scan_universe block")
+    tickers = list(frames.keys())
+    if not tickers:
+        raise ValueError("scan_universe has no loaded frames")
+    idx = frames[tickers[0]].index
+    for ticker in tickers[1:]:
+        if not frames[ticker].index.equals(idx):
+            raise ValueError("scan_universe frames must share one aligned index")
+    timeframe = spec["timeframe"]
+    bar_delta = TIMEFRAME_DELTA[timeframe]
+    return {
+        "spec": spec,
+        "frames": frames,
+        "tickers": tickers,
+        "index": idx,
+        "n": len(idx),
+        "block": block,
+        "filter_masks": _scan_filter_masks(spec, frames),
+        "max_holdings": int(block["max_holdings"]),
+        "rank_by": str(block.get("rank_by", "none")),
+        "rank_order": str(block.get("rank_order", "desc")),
+        "rank_lookback": int(block.get("rank_lookback") or 1),
+        "rebalance": str(block.get("rebalance", "daily")),
+        "rebalance_bars": block.get("rebalance_bars"),
+        "bar_delta": bar_delta,
+        "bar_hours": float(bar_delta.total_seconds() / 3600.0),
+        "fee_rate": float(spec["costs"]["fee_rate"]),
+        "slip": float(spec["costs"]["slippage_ticks"]) * float(spec["costs"]["tick_size"]),
+        "side": str(spec["side"]),
+        "initial_equity": float(spec["sizing"].get("initial_equity", 10000.0)),
+    }
+
+
+def _scan_rank_value(
+    close: np.ndarray, j: int, rank_by: str, lookback: int
+) -> float | None:
+    if rank_by == "none":
+        return 0.0
+    lb = 1 if rank_by == "daily_return" else int(lookback)
+    if j - lb < 0:
+        return None
+    p0 = float(close[j - lb])
+    p1 = float(close[j])
+    if not (np.isfinite(p0) and np.isfinite(p1)) or p0 <= 0 or p1 <= 0:
+        return None
+    return float(p1 / p0 - 1.0)
+
+
+def _scan_rebalance_mask(
+    idx: pd.DatetimeIndex, start_idx: int, end_idx: int, mode: str, rebalance_bars: Any
+) -> np.ndarray:
+    nb = end_idx - start_idx
+    mask = np.zeros(nb, dtype=bool)
+    for j in range(start_idx, end_idx):
+        off = j - start_idx
+        if off == 0:
+            mask[off] = True
+            continue
+        if mode == "daily":
+            mask[off] = True
+        elif mode == "weekly":
+            prev_iso = idx[j - 1].date().isocalendar()
+            cur_iso = idx[j].date().isocalendar()
+            mask[off] = (prev_iso[0], prev_iso[1]) != (cur_iso[0], cur_iso[1])
+        elif mode == "monthly":
+            mask[off] = (idx[j - 1].year, idx[j - 1].month) != (idx[j].year, idx[j].month)
+        else:
+            mask[off] = off % max(1, int(rebalance_bars or 1)) == 0
+    return mask
+
+
+def _simulate_scan_context(
+    ctx: dict[str, Any],
+    start_idx: int,
+    end_idx: int,
+    initial_equity: float | None = None,
+) -> dict[str, Any]:
+    """Simulate equal-weight rotation across the scan universe at each rebalance close."""
+    spec = ctx["spec"]
+    idx = ctx["index"]
+    n = ctx["n"]
+    frames = ctx["frames"]
+    tickers = ctx["tickers"]
+    bar_delta = ctx["bar_delta"]
+    bar_hours = ctx["bar_hours"]
+    fee_rate = ctx["fee_rate"]
+    slip = ctx["slip"]
+    side = ctx["side"]
+    sign = 1.0 if side == "long" else -1.0
+    equity0 = float(initial_equity if initial_equity is not None else ctx["initial_equity"])
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    equity_curve = np.empty(nb, dtype=np.float64)
+    trades: list[dict[str, Any]] = []
+    counts = {
+        "signals_total": 0,
+        "signals_long": 0,
+        "signals_short": 0,
+        "skipped_position_open": 0,
+        "skipped_invalid_stop": 0,
+        "skipped_stop_too_wide": 0,
+        "skipped_no_equity": 0,
+        "skipped_no_next_bar": 0,
+        "skipped_invalid_target": 0,
+        "skipped_close_only": 0,
+    }
+    if nb <= 0:
+        metrics = _window_metrics(
+            np.array([], dtype=float), equity0, trades, 0, 0, 0.0, counts,
+            idx[start_idx].isoformat() if start_idx < n else None, None, 0,
+        )
+        return {"metrics": metrics, "trades": trades}
+    closes = {t: frames[t]["close"].to_numpy(dtype=np.float64) for t in tickers}
+    rebalance_mask = _scan_rebalance_mask(
+        idx, start_idx, end_idx, ctx["rebalance"], ctx["rebalance_bars"]
+    )
+    cash = equity0
+    positions: dict[str, dict[str, Any]] = {}
+    exposure_bars = 0
+
+    def position_value(ticker: str, pos: dict[str, Any], bar: int) -> float:
+        raw = float(closes[ticker][bar])
+        if not np.isfinite(raw):
+            return float(pos["notional"])
+        return float(pos["notional"] + sign * pos["units"] * (raw - pos["entry_fill"]))
+
+    def mark_equity(bar: int) -> float:
+        return float(cash + sum(position_value(t, p, bar) for t, p in positions.items()))
+
+    def close_position(ticker: str, bar: int, reason: str) -> None:
+        nonlocal cash
+        pos = positions.pop(ticker)
+        raw = float(closes[ticker][bar])
+        exit_fill = raw - sign * slip
+        exit_value = float(pos["notional"] + sign * pos["units"] * (exit_fill - pos["entry_fill"]))
+        exit_fee = float(fee_rate * pos["units"] * exit_fill)
+        cash += exit_value - exit_fee
+        bars_held = max(1, int(bar - pos["entry_bar"]))
+        pnl = float(exit_value - exit_fee - pos["notional"] - pos["entry_fee"])
+        trades.append(
+            {
+                "side": side,
+                "scan_ticker": ticker,
+                "symbol": ticker,
+                "signal_ts": idx[pos["entry_bar"]].isoformat(),
+                "signal_bar": int(pos["entry_bar"]),
+                "entry_ts": idx[pos["entry_bar"]].isoformat(),
+                "entry_bar": int(pos["entry_bar"]),
+                "entry_ref": float(pos["entry_raw"]),
+                "entry": float(pos["entry_fill"]),
+                "stop": None,
+                "stop_initial": None,
+                "targets": [],
+                "exit_ts": idx[bar].isoformat(),
+                "exit_bar": int(bar),
+                "exit_raw": float(raw),
+                "exit": float(exit_fill),
+                "exit_reason": reason,
+                "bars_held": int(bars_held),
+                "hold_hours": float(bars_held * bar_hours),
+                "size": float(pos["units"]),
+                "notional_entry": float(pos["notional"]),
+                "fees": float(pos["entry_fee"] + exit_fee),
+                "pnl": pnl,
+                "pnl_pct": float(100.0 * pnl / pos["equity_before"]) if pos["equity_before"] > 0 else None,
+                "r_multiple": None,
+                "won": bool(pnl > 0.0),
+                "equity_before": float(pos["equity_before"]),
+                "equity_after": float(pos["equity_before"] + pnl),
+            }
+        )
+
+    def select_targets(bar: int) -> list[str]:
+        ranked: list[tuple[float, int, str]] = []
+        for order, ticker in enumerate(tickers):
+            raw = float(closes[ticker][bar])
+            if not np.isfinite(raw) or raw <= 0:
+                continue
+            mask = ctx["filter_masks"].get(ticker)
+            if mask is not None and not bool(mask[bar]):
+                continue
+            score = _scan_rank_value(closes[ticker], bar, ctx["rank_by"], ctx["rank_lookback"])
+            if score is None:
+                continue
+            ranked.append((score, order, ticker))
+        if ctx["rank_by"] != "none":
+            if ctx["rank_order"] == "asc":
+                ranked.sort(key=lambda x: (x[0], x[2]))
+            else:
+                ranked.sort(key=lambda x: (-x[0], x[2]))
+        else:
+            ranked.sort(key=lambda x: x[1])
+        return [ticker for _, _, ticker in ranked[: ctx["max_holdings"]]]
+
+    def open_position(ticker: str, bar: int, notional: float) -> None:
+        nonlocal cash
+        raw = float(closes[ticker][bar])
+        entry_fill = raw + sign * slip
+        entry_fee = float(fee_rate * notional)
+        units = float(notional / entry_fill)
+        pos = {
+            "entry_bar": int(bar),
+            "entry_raw": float(raw),
+            "entry_fill": float(entry_fill),
+            "notional": float(notional),
+            "entry_fee": float(entry_fee),
+            "units": float(units),
+            "equity_before": float(mark_equity(bar)),
+        }
+        cash -= notional + entry_fee
+        positions[ticker] = pos
+
+    for j in range(start_idx, end_idx):
+        active_bar = bool(positions)
+        is_final = j == end_idx - 1
+        if is_final:
+            for ticker in sorted(list(positions)):
+                close_position(ticker, j, "end_of_data")
+            equity_curve[j - start_idx] = float(cash)
+        else:
+            if bool(rebalance_mask[j - start_idx]):
+                targets = select_targets(j)
+                target_set = set(targets)
+                for ticker in sorted(list(positions)):
+                    if ticker not in target_set:
+                        close_position(ticker, j, "scan_rebalance")
+                equity_now = mark_equity(j)
+                target_notional = equity_now / float(ctx["max_holdings"])
+                for ticker in targets:
+                    if ticker in positions:
+                        continue
+                    affordable = cash / (1.0 + fee_rate) if cash > 0 else 0.0
+                    notional = min(target_notional, affordable)
+                    if notional <= 1e-12:
+                        continue
+                    open_position(ticker, j, notional)
+            equity_curve[j - start_idx] = mark_equity(j)
+        if positions or active_bar:
+            exposure_bars += 1
+    counts["signals_total"] = len(trades)
+    counts["signals_long"] = sum(1 for t in trades if t["side"] == "long")
+    counts["signals_short"] = sum(1 for t in trades if t["side"] == "short")
+    metrics = _window_metrics(
+        equity_curve,
+        equity0,
+        trades,
+        exposure_bars,
+        exposure_bars,
+        years,
+        counts,
+        idx[start_idx].isoformat(),
+        (idx[end_idx - 1] + bar_delta).isoformat(),
+        nb,
+    )
+    return {"metrics": metrics, "trades": trades}
+
+
+def _scan_buy_hold(ctx: dict[str, Any], start_idx: int, end_idx: int) -> dict[str, Any]:
+    """Equal-weight buy-and-hold benchmark of the scan watchlist with same costs/window."""
+    idx = ctx["index"]
+    frames = ctx["frames"]
+    tickers = ctx["tickers"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    bar_delta = ctx["bar_delta"]
+    nb = end_idx - start_idx
+    years = max(0.0, ((idx[end_idx - 1] + bar_delta) - idx[start_idx]).total_seconds() / (365.25 * 86400.0))
+    initial = 1.0
+    weight = initial / len(tickers)
+    units: dict[str, float] = {}
+    entry_fills: dict[str, float] = {}
+    entry_fees: dict[str, float] = {}
+    for ticker in tickers:
+        entry_raw = float(frames[ticker]["close"].iloc[start_idx])
+        entry_fill = entry_raw + slip
+        units[ticker] = weight / entry_fill
+        entry_fills[ticker] = entry_fill
+        entry_fees[ticker] = fee_rate * weight
+    curve = np.empty(nb, dtype=np.float64)
+    for j in range(start_idx, end_idx):
+        total = 0.0
+        for ticker in tickers:
+            raw = float(frames[ticker]["close"].iloc[j])
+            total += weight - entry_fees[ticker] + units[ticker] * (raw - entry_fills[ticker])
+        curve[j - start_idx] = total
+    final = 0.0
+    exit_fees_total = 0.0
+    for ticker in tickers:
+        raw = float(frames[ticker]["close"].iloc[end_idx - 1])
+        exit_fill = raw - slip
+        exit_fee = fee_rate * units[ticker] * exit_fill
+        exit_fees_total += exit_fee
+        final += weight - entry_fees[ticker] + units[ticker] * (exit_fill - entry_fills[ticker]) - exit_fee
+    curve[-1] = final
+    full = np.concatenate(([initial], curve))
+    peaks = np.maximum.accumulate(full)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dd = np.where(peaks > 0, (peaks - full) / peaks, 0.0)
+    max_dd = float(np.max(dd)) if len(dd) else 0.0
+    annualized = None
+    if final > 0 and years > 0:
+        try:
+            annualized = float((final / initial) ** (1.0 / years) - 1.0)
+        except OverflowError:
+            annualized = None
+    return {
+        "label": "equal_weight_watchlist_buy_and_hold",
+        "entry_ts": idx[start_idx].isoformat(),
+        "exit_ts": (idx[end_idx - 1] + bar_delta).isoformat(),
+        "entry_ref": 1.0,
+        "entry": 1.0,
+        "exit_ref": float(final / initial),
+        "exit": float(final / initial),
+        "size": 1.0,
+        "fees": float(sum(entry_fees.values()) + exit_fees_total),
+        "total_return": float(final / initial - 1.0),
+        "annualized_return": annualized,
+        "max_drawdown": max_dd,
+        "exposure": 1.0,
+        "bars": int(nb),
+        "years": float(years),
+    }
+
+
+def _scan_random_control(
+    ctx: dict[str, Any],
+    trades: list[dict[str, Any]],
+    start_idx: int,
+    end_idx: int,
+    actual_metrics: dict[str, Any],
+    n_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Random-entry control matching scan trade count, ticker/side mix and hold bars."""
+    frames = ctx["frames"]
+    fee_rate = ctx["fee_rate"]
+    slip = ctx["slip"]
+    initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
+    n_trades = len(trades)
+    description = (
+        "Random entry bars drawn uniformly in the same window with the actual scan-ticker side mix "
+        "and hold-bar multiset; close entry/exit after matched hold, same fees/slippage, 1x notional, "
+        "compounded in entry-date order."
+    )
+    if n_trades == 0:
+        return {
+            "runs": int(n_runs),
+            "seed": int(seed),
+            "trade_count": 0,
+            "method": description,
+            "note": "no actual trades to match",
+            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
+            "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
+            "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
+            "max_drawdown": _dist_stats([], actual_metrics.get("max_drawdown")),
+        }
+    tickers = [str(t.get("scan_ticker") or ctx["tickers"][0]) for t in trades]
+    sides = [t["side"] for t in trades]
+    holds = [max(1, int(t["bars_held"])) for t in trades]
+    rng = np.random.default_rng(int(seed))
+    total_returns: list[float] = []
+    win_rates: list[float] = []
+    profit_factors: list[float | None] = []
+    expectancies: list[float] = []
+    drawdowns: list[float] = []
+    positive_runs = 0
+    for _ in range(int(n_runs)):
+        perm = rng.permutation(n_trades)
+        candidates: list[dict[str, Any]] = []
+        for j in range(n_trades):
+            k = int(perm[j])
+            hold = holds[k]
+            if end_idx - 1 - hold < start_idx:
+                continue
+            entry_bar = int(rng.integers(start_idx, end_idx - hold))
+            exit_bar = entry_bar + hold
+            candidates.append(
+                {
+                    "ticker": tickers[k],
+                    "side": sides[k],
+                    "entry_bar": entry_bar,
+                    "exit_bar": exit_bar,
+                }
+            )
+        candidates.sort(key=lambda x: x["entry_bar"])
+        equity = initial_equity
+        peak = equity
+        max_dd = 0.0
+        pnls: list[float] = []
+        rs: list[float] = []
+        for tr in candidates:
+            ticker = tr["ticker"] if tr["ticker"] in frames else ctx["tickers"][0]
+            close = frames[ticker]["close"].to_numpy(dtype=np.float64)
+            sign = 1.0 if tr["side"] == "long" else -1.0
+            e = int(tr["entry_bar"])
+            x = min(len(close) - 1, int(tr["exit_bar"]))
+            entry_fill = float(close[e]) + sign * slip
+            exit_fill = float(close[x]) - sign * slip
+            if equity <= 0 or entry_fill <= 0 or exit_fill <= 0:
+                pnls.append(0.0)
+                rs.append(0.0)
+                continue
+            size = equity / entry_fill
+            fees = fee_rate * size * (entry_fill + exit_fill)
+            pnl = sign * size * (exit_fill - entry_fill) - fees
+            pnls.append(float(pnl))
+            rs.append(float(pnl / equity) if equity > 0 else 0.0)
+            equity += pnl
+            peak = max(peak, equity)
+            if peak > 0:
+                max_dd = max(max_dd, (peak - equity) / peak)
+        total_returns.append(float(equity / initial_equity - 1.0))
+        if equity > initial_equity:
+            positive_runs += 1
+        win_rates.append(float(sum(1 for p in pnls if p > 0) / len(pnls)) if pnls else 0.0)
+        profit_factors.append(_profit_factor(pnls))
+        finite_rs = [r for r in rs if r is not None and np.isfinite(r)]
+        expectancies.append(float(np.mean(finite_rs)) if finite_rs else 0.0)
+        drawdowns.append(float(max_dd))
+    pf_values = [p for p in profit_factors if p is not None]
+    return {
+        "runs": int(n_runs),
+        "seed": int(seed),
+        "trade_count": int(n_trades),
+        "method": description,
+        "positive_runs": int(positive_runs),
+        "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
+        "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
+        "profit_factor": _dist_stats(pf_values, actual_metrics.get("profit_factor")),
+        "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
+        "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
+    }
+
+
+def run_scan_analysis(
+    frames: dict[str, pd.DataFrame],
+    spec: dict[str, Any],
+    data_meta: dict[str, Any] | None = None,
+    random_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Run scan-universe rotation backtest, benchmark, random control and splits."""
+    ctx = prepare_scan_context(frames, spec)
+    idx = ctx["index"]
+    first_frame = frames[ctx["tickers"][0]]
+    start_idx, end_idx = window_indices(first_frame, ctx["spec"])
+    primary = _simulate_scan_context(ctx, start_idx, end_idx)
+    metrics = primary["metrics"]
+    trades = primary["trades"]
+    benchmark = _scan_buy_hold(ctx, start_idx, end_idx)
+    random_control = _scan_random_control(
+        ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+    )
+    window_start = idx[start_idx]
+    window_end = idx[end_idx - 1] + ctx["bar_delta"]
+    split_time = window_start + 0.7 * (window_end - window_start)
+    split_time = split_time.floor(getattr(idx, "unit", "ns") or "ns")
+    split_idx = int(idx.searchsorted(split_time, side="left"))
+    split_idx = max(start_idx + 1, min(end_idx - 1, split_idx))
+    is_res = _simulate_scan_context(ctx, start_idx, split_idx)
+    oos_res = _simulate_scan_context(ctx, split_idx, end_idx)
+    walk_forward = {
+        "split_fraction": 0.7,
+        "split_time": idx[split_idx].isoformat(),
+        "in_sample": {
+            "start": idx[start_idx].isoformat(),
+            "end": idx[split_idx].isoformat(),
+            "bars": int(split_idx - start_idx),
+            "metrics": is_res["metrics"],
+            "benchmark": _scan_buy_hold(ctx, start_idx, split_idx),
+            "trades": is_res["trades"],
+        },
+        "out_of_sample": {
+            "start": idx[split_idx].isoformat(),
+            "end": (idx[end_idx - 1] + ctx["bar_delta"]).isoformat(),
+            "bars": int(end_idx - split_idx),
+            "metrics": oos_res["metrics"],
+            "benchmark": _scan_buy_hold(ctx, split_idx, end_idx),
+            "trades": oos_res["trades"],
+        },
+    }
+    yearly: list[dict[str, Any]] = []
+    first_year = int(idx[start_idx].year)
+    last_year = int(idx[end_idx - 1].year)
+    for year in range(first_year, last_year + 1):
+        y_start_ts = pd.Timestamp(year=year, month=1, day=1, tz="UTC")
+        y_end_ts = pd.Timestamp(year=year + 1, month=1, day=1, tz="UTC")
+        ys = max(start_idx, int(idx.searchsorted(y_start_ts, side="left")))
+        ye = min(end_idx, int(idx.searchsorted(y_end_ts, side="left")))
+        if ye <= ys:
+            continue
+        y_res = _simulate_scan_context(ctx, ys, ye)
+        yearly.append(
+            {
+                "year": year,
+                "start": idx[ys].isoformat(),
+                "end": (idx[ye - 1] + ctx["bar_delta"]).isoformat(),
+                "bars": int(ye - ys),
+                "metrics": y_res["metrics"],
+                "benchmark": _scan_buy_hold(ctx, ys, ye),
+            }
+        )
+    return {
+        "context": {
+            "start_idx": int(start_idx),
+            "end_idx": int(end_idx),
+            "bars": int(end_idx - start_idx),
+            "timeframe": ctx["spec"]["timeframe"],
+            "bar_hours": ctx["bar_hours"],
+            "entry_timing": ctx["spec"]["entry_timing"],
+            "side": ctx["side"],
+            "watchlist": ctx["tickers"],
+            "scan_universe": spec.get("scan_universe"),
+        },
+        "metrics": metrics,
+        "trades": trades,
+        "benchmark": benchmark,
+        "random_control": random_control,
+        "walk_forward": walk_forward,
+        "yearly": yearly,
+    }

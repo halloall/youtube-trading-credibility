@@ -4,19 +4,49 @@ title: 'PyQuant News: Fund flows: A powerful strategy that (actually) profits'
 source_url: https://www.pyquantnews.com/the-pyquant-newsletter/fund-flows-a-powerful-strategy-that-actually-profits
 source_type: blog
 published_at: '2025-08-23T00:00:00Z'
-status: blocked
+status: ready
 rule_source: quoted
-asset: TLT
+asset: TLT/SPY
+venue: yahoo
 timeframe: 1d
-blocker: rule
-blocked_reason: The TLT/SPY month-end swap needs a paired two-asset calendar block, and the exact offset
-  for the seven-days-before-month-end leg is not stated.
 direction_source: quoted
 notes:
-- This cell fills in our templates for when we will close out long and short trades. This cell organizes
-  all trading signals into a clear table, making further analysis more straightforward. All our trading
-  signals are now collected into a well-labeled DataFrame, with separate columns for entries and exits
-  on both tickers and both long and short directions. This is the input that vectorbt expects.
-- 'Context review 2026-12-30: field_source quote — It’s built around going long TLT, short SPY at the
-  end of each month and unwinding at the start of the new month to capture mean reversion from institutional
-  “window dressing.”'
+- 'Exact quote sentences: "It’s built around going long TLT, short SPY at the end of each month and unwinding at the start of the new month to capture mean reversion from institutional “window dressing.”" and "This cell calculates special dates like seven days before the end of each month, the first trading day of each new month, and one week after that."'
+- 'Decision applied where the quote was silent (owner decision 2026-12-30): count the seven days in trading days, open at the close of the seventh-to-last trading day of each month, and hold cash between the monthly legs with no exposure while flat.'
+- At the close of the seventh-to-last trading day each month, go long TLT and short SPY in equal dollar amounts; at the close of the first trading day of the new month, close both legs and stay in cash until the next month's opening close.
+- Common daily dates of stored Yahoo TLT and SPY are used; fees 0.05%/side and 1 tick adverse slippage are applied on both legs at each open and close.
+- This spec and its sibling are two excerpts of the same article and rule; they are duplicate tests, not independent ones (duplicate policy handles the second).
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+side: both
+entry_timing: close_of_bar
+entry:
+- block: pair_flip
+  basis: 'At the close of the seventh-to-last trading day each month, go long TLT and short SPY in equal dollar amounts; close both at the close of the first trading day of the new month and hold cash until the next monthly entry.'
+  long_asset: TLT
+  short_asset: SPY
+  opening_leg: long_TLT_short_SPY
+  opening_day: nth_last_trading_day
+  opening_nth_last: 7
+  flip_day: first_trading_day
+  flat_between_legs: true
+exit:
+- block: pair_flip_exit
+  basis: 'Close both legs at the close of the first trading day of the new month, then hold cash (no exposure) until the next month''s seventh-to-last trading day close; each leg also closes at the end of the data window.'
+stop:
+  block: pair_none
+  basis: The stated calendar pair rule gives no stop-loss; both legs are closed on the first trading day of the new month.
+target:
+  block: none
+  basis: The stated calendar exit is the only exit; no fixed price target.

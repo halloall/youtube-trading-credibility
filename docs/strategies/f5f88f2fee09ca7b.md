@@ -4,7 +4,7 @@ Source claim: The Rumers (`f5f88f2fee09ca7b`), video/source: https://www.youtube
 Claim quote (truncated): "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick."
 
 Spec: [specs/f5f88f2fee09ca7b.yaml](../../specs/f5f88f2fee09ca7b.yaml). Machine-readable results: [data/backtest/f5f88f2fee09ca7b.json](../../data/backtest/f5f88f2fee09ca7b.json).
-Generated: 2026-12-30T07:03:33+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+Generated: 2026-12-30T07:56:12+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
 
 ## Verdict
 

@@ -42,8 +42,8 @@
     "target_or_exit",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "他喜欢在最热流动性最好的板块筛选交易品种 比如去年最火的是量子计算 人工智能这些 他会重点关注里面那些放量大涨后开始横盘整理的品种 然后把它们添加到观察清单",
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -88,8 +88,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Scan-universe fields missing: the quote names discretionary \"hottest liquid sectors\" (with quantum computing and AI as examples) and a watchlist of stocks that volume-spiked then consolidated, but gives no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule. Missing: fixed universe, rank, max_holdings, rebalance.",
+  "short_reason": "Scan-universe fields missing: the quote names discretionary \"hottest liquid sectors\" (with quantum computing and AI as examples) and a watchlist of stocks that volume-spiked then consolidated, but gives no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule. Missing: fixed universe, rank, max_holdings, rebalance.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

@@ -39,7 +39,7 @@
     "stop"
   ],
   "field_source": "quote",
-  "field_source_sentence": "The target goes at the upper part of the range.",
+  "field_source_sentence": "So for our entry confirmation, we want to switch to the 15 minute chart.",
   "rules_normalised": {
     "asset": null,
     "timeframe": "15m",
@@ -76,8 +76,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.",
+  "short_reason": "Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.",
   "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",

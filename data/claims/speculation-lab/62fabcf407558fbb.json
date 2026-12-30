@@ -41,8 +41,8 @@
     "stop",
     "timeframe"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "quote",
+  "field_source_sentence": "比如做加密货币市场 可以在每日的涨幅榜寻找目标 并且胜率极高",
   "rules_normalised": {
     "asset": null,
     "timeframe": "daily",
@@ -79,8 +79,8 @@
   },
   "testability": "testable",
   "testability_reason": "Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "Scan-universe fields partially stated: crypto daily gainers and a stock short watchlist (no-news 30-50% rises) are named, but no max-holdings count and no rebalance schedule are stated; the 3+ \"big rise\" entry threshold and the \"holds above prior close\" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.",
+  "short_reason": "Scan-universe fields partially stated: crypto daily gainers and a stock short watchlist (no-news 30-50% rises) are named, but no max-holdings count and no rebalance schedule are stated; the 3+ \"big rise\" entry threshold and the \"holds above prior close\" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.",
   "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
