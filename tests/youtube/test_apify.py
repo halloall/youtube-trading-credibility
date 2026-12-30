@@ -290,6 +290,24 @@ def test_client_request_shape_and_auth_header():
     }
 
 
+def test_client_free_tier_notice_raises_credits_stop():
+    notice = [
+        {
+            "free_tier_notice": True,
+            "notice": "free_tier_limit_reached",
+            "message": "Free monthly allowance reached for this Actor.",
+            "free_allowance_usd": 2,
+            "used_this_month_usd": 2.002,
+        }
+    ]
+    transport = FakeApifyTransport(handler=lambda payload: _json_response(201, notice))
+    client = ApifyClient(API_KEY, transport=transport, sleep=lambda s: None)
+    with pytest.raises(ApifyError) as excinfo:
+        client.fetch_items([VIDEO_ID])
+    assert excinfo.value.kind == "credits"
+    assert "allowance" in excinfo.value.message.lower()
+
+
 def test_fetch_batch_splits_more_than_100_ids():
     ids = [f"vid{i:08d}" for i in range(150)]
     calls = []

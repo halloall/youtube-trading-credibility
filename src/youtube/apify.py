@@ -513,6 +513,18 @@ class ApifyClient:
                             f"Apify did not return dataset rows: {_error_message(response_body, int(status))}",
                             status=int(status),
                         )
+                    if isinstance(data, list) and data and isinstance(data[0], dict):
+                        first = data[0]
+                        notice = str(first.get("notice") or "")
+                        message = str(first.get("message") or "")
+                        if notice in ("free_tier_limit_reached", "usage_limit_reached") or (
+                            first.get("free_tier_notice") and "allowance" in message.lower()
+                        ):
+                            raise ApifyError(
+                                "credits",
+                                message or "Apify actor free monthly allowance reached",
+                                status=int(status),
+                            )
                     return data if isinstance(data, list) else []
                 kind = classify_http_status(int(status))
                 error = ApifyError(
