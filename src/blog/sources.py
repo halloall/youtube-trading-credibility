@@ -98,42 +98,48 @@ def load_sources(path: str | Path | None = None) -> list[BlogChannel]:
 
 
 EXTRA_SOURCES_FILE = Path("config/blog_extra_sources.yaml")
+BLOG_SOURCES_FILE = Path("config/blog_sources.yaml")
+EXTRA_SOURCES_FILES = (EXTRA_SOURCES_FILE, BLOG_SOURCES_FILE)
 
 
 def load_extra_sources(
     channels: list[BlogChannel],
-    path: str | Path | None = EXTRA_SOURCES_FILE,
+    path: str | Path | None = None,
 ) -> list[BlogChannel]:
-    """Merge extra free source entries from config/blog_extra_sources.yaml."""
-    file_path = Path(path) if path else None
-    if file_path is None or not file_path.is_file():
-        return channels
-    try:
-        raw = yaml.safe_load(file_path.read_text(encoding="utf-8")) or {}
-    except (OSError, ValueError):
-        return channels
-    entries = raw.get("channels", []) if isinstance(raw, dict) else []
+    """Merge extra free source entries from config/blog_extra_sources.yaml and config/blog_sources.yaml."""
+    if path is not None:
+        file_paths = [Path(path)]
+    else:
+        file_paths = list(EXTRA_SOURCES_FILES)
     extras: dict[str, list[BlogSource]] = {}
-    for item in entries:
-        if not isinstance(item, dict):
+    for file_path in file_paths:
+        if not file_path.is_file():
             continue
-        channel_id = str(item.get("channel_id") or "").strip()
-        if not channel_id:
+        try:
+            raw = yaml.safe_load(file_path.read_text(encoding="utf-8")) or {}
+        except (OSError, ValueError):
             continue
-        for src in item.get("sources") or []:
-            if not isinstance(src, dict):
+        entries = raw.get("channels", []) if isinstance(raw, dict) else []
+        for item in entries:
+            if not isinstance(item, dict):
                 continue
-            extras.setdefault(channel_id, []).append(
-                BlogSource(
-                    type=str(src.get("type") or "none").strip().lower(),
-                    base_url=str(src.get("base_url") or "").strip(),
-                    free=str(src.get("free") or "none").strip().lower(),
-                    match=str(src.get("match") or "none").strip().lower(),
-                    fetchable=bool(src.get("fetchable", False)),
-                    link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
-                    note=str(src.get("note") or "").strip(),
+            channel_id = str(item.get("channel_id") or "").strip()
+            if not channel_id:
+                continue
+            for src in item.get("sources") or []:
+                if not isinstance(src, dict):
+                    continue
+                extras.setdefault(channel_id, []).append(
+                    BlogSource(
+                        type=str(src.get("type") or "none").strip().lower(),
+                        base_url=str(src.get("base_url") or "").strip(),
+                        free=str(src.get("free") or "none").strip().lower(),
+                        match=str(src.get("match") or "none").strip().lower(),
+                        fetchable=bool(src.get("fetchable", False)),
+                        link_pattern=str(src["link_pattern"]) if src.get("link_pattern") else None,
+                        note=str(src.get("note") or "").strip(),
+                    )
                 )
-            )
     if not extras:
         return channels
     merged: list[BlogChannel] = []

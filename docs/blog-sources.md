@@ -1,6 +1,6 @@
 # Written/blog sources for tracked channels
 
-Checked 2026-12-29 with live HTTP requests, one request per site. Registry: `data/youtube/sources.yaml`. Fetcher: `src/blog/`, CLI `scripts/blog/fetch_blog.py`, workflow `.github/workflows/blog-daily.yml` (daily 07:00 UTC, after the 06:00 UTC YouTube daily; one job, no secrets).
+Checked 2026-12-29 with live HTTP requests, one request per site. Additional free-source survey and ingestion on 2026-12-30 (25 tracked channels; new sources in `config/blog_sources.yaml`). Registry: `data/youtube/sources.yaml`. Fetcher: `src/blog/`, CLI `scripts/blog/fetch_blog.py`, workflow `.github/workflows/blog-daily.yml` (daily 07:00 UTC, after the 06:00 UTC YouTube daily; one job, no secrets).
 
 Owner rule: use the written text and skip the video transcript only when the blog or written post covers almost the same content as the video (`match: same_content`). Where there is no good written version, keep the current transcript path.
 
@@ -144,3 +144,39 @@ Changes:
 - `src/blog/http.py` now sends an honest bot User-Agent: `youtube-credibility-blog/1.0 (+https://github.com/halloall/youtube-trading-credibility)`.
 - `src/blog/runner.py` keeps the no-retry-loop rule. If an RSS listing fetch fails, it tries the host's `sitemap.xml` **once**, only when the fetcher's robots check allows that sitemap URL; the Substack robots files explicitly declare `/sitemap.xml`. If robots.txt is 401/403 (disallow-all), no fallback bypasses it.
 - Cloud fetch still works: `PYTHONPATH=src python3 scripts/blog/fetch_blog.py --source blog --blog-max-items 10` (or the channel-specific command in the previous section). If the GitHub runner is still blocked by a host-level 403, run the claim/substack fetch from the cloud path and let the normal `blog-daily.yml` workflow record the skipped reason.
+
+## Written-source survey for all tracked channels (2026-12-30)
+
+Checked all 25 channels in `data/youtube/channels.yaml` with plain HTTP (honest bot UA) and the existing blog fetcher; no paid API calls, no logins, no video/audio downloads. New free sources are kept in `config/blog_sources.yaml` (merged into the runner with `config/blog_extra_sources.yaml`; `data/youtube/` is not edited). The `survey:` block in that file has the same list.
+
+| Channel | Written source found / existing | Free fetch way | Posts stored (this pass) | Newest post | Note |
+| --- | --- | --- | ---: | --- | --- |
+| XTrader猫姐美股 | None | — | 0 | — | Paid club site `xtradermaojie.com`; X/Weibo login only. |
+| ARK Invest | Existing RSS (not fetchable) | — | 0 | — | `https://ark-invest.com/feed` has short teasers only; article pages return HTTP 403. |
+| Brooks Trading Course | Existing blog feed | RSS `https://www.brookstradingcourse.com/feed/` | 0 new (10 existing) | 2026-12-28 | Daily E-mini/Forex/Bitcoin written reports. |
+| 罗尼交易指南 | Existing Telegram | `https://t.me/s/LNJYZN` | 0 new (5 existing) | 2026-12-10 | `same_content`; newer posts are mostly bare links. |
+| The Rumers | None | — | 0 | — | `therumers.com` and subdomains return Cloudflare 403; X login only. |
+| StockTalkwithJay美股 | None | — | 0 | — | X `@stocktalkjay` login only; no site/newsletter/Telegram found. |
+| 投机实验室 (Speculation Lab) | None | — | 0 | — | X login only; haowenji.com mirror 403; one public Weibo article, no feed. |
+| 美股投资网 | Existing HTML index | `https://www.tradesmax.com/` | 0 new (27 existing) | — (no date meta) | Homepage links `/component/k2/item/`; `same_content`. |
+| The Inner Circle Trader | None | — | 0 | — | No official blog; `innercircletrader.net` is a third-party guide. |
+| Money or Life 美股频道 | None | — | 0 | — | Patreon paid; X login; landing page only. |
+| 牛顿师兄 | None | — | 0 | — | Paid 知识星球 / YouTube members only. |
+| Swing Trading and Coffee | None | — | 0 | — | `swingtradingandcoffee.com` sitemap has only static course/tool pages, no dated posts. |
+| Simple Swing Trading | None | — | 0 | — | Only link is `btfdbot.com` screener tool; no blog/newsletter/Telegram found. |
+| Day Trading Geek | New free Telegram | `https://t.me/s/GeekTradeSignals` | 14 | 2026-12-29T22:05:04Z | 16 visible posts; signals/short notes. |
+| 美股大数据 | New free blog sitemap | `https://www.stockwe.com/sitemap.xml` (`/doc/`) | 40 | 2026-12-30T01:16:07Z | 6,338 free `/doc/` articles in sitemap; cap 40. |
+| 罗尼的图表 | None | — | 0 | — | No external links in channel/video data; shorts only. |
+| AI賦能:量化交易策略Lab(原財富自由大師的頻道) | None | — | 0 | — | No site/newsletter/Telegram link in channel or video descriptions. |
+| Trade with Pat | Existing Telegram | `https://t.me/s/tradewithpatfree` | 11 | 2026-12-29T14:11:26Z | Fetchable source that had 0 stored posts before; mostly short signals/links. |
+| 布欧的量化日记 | None | — | 0 | — | Telegram invite is private (`t.me/+...`); X login; GitHub code only. |
+| 美投讲美股 | None | — | 0 | — | `jdbinvesting.com` 美投Pro is paid; no free blog/newsletter found. |
+| 已泰 | None | — | 0 | — | X `@YiTalksx` login only; only broker links found. |
+| Laofeng Trading | New free blog sitemap | `https://www.laofengtrading.com/post-sitemap.xml` (`/archives/`) | 34 | 2026-11-16T21:35:09Z | 160 posts, 94 dated 2026; mix of trading articles and broker promos. RSS `/feed` has only 10 newest promo posts. |
+| Financial Wisdom | New free blog sitemap | `https://www.financialwisdomtv.com/blog-posts-sitemap.xml` (`/post/`) | 14 | 2026-12-24T11:28:29Z | 209 free posts; 26 of the 40 newest were older than 12 months and skipped. |
+| Data Trader | New free Telegram | `https://t.me/s/datatraderyoutube` | 11 | 2026-12-29T19:10:26Z | 14 visible posts; signals/promos. |
+| 交易倫 - AT | None | — | 0 | — | Skool community posts need login; no blog/newsletter/Telegram found. |
+
+Ingestion run (2026-12-30, `--months 12 --blog-max-items 40 --export-parquet`): 124 new posts stored across 6 creators (cap 40 per creator, 25 creators cap not reached), 0 fetch errors, 0 paywalled pages stored. `data/blog/index.jsonl`: 1,014 rows; `data/blog/parquet/blog.parquet`: 1,014 rows, 1,558,306 bytes, zstd:17. `--months N` is a new optional CLI/runner filter (default 0 = off); old listing or article dates older than the cutoff are counted in `skipped_old`.
+
+Config note: the old `type: none` entries in `data/youtube/sources.yaml` stay untouched (that path was out of scope), so the manifest also records them as skipped for the four channels whose built-in entry was `none`; the new free source is listed next to it and is the one that fetches.

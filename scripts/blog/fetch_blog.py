@@ -31,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="source mode: blog (written sources from data/youtube/sources.yaml)",
     )
     parser.add_argument("--blog-max-items", type=int, default=10, help="max new items per source per run")
+    parser.add_argument("--months", type=int, default=0, help="only store posts newer than N months (0 = no limit)")
     parser.add_argument(
         "--include-candidates",
         action="store_true",
@@ -52,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
             channel_spec=args.channel,
             max_items=int(args.blog_max_items),
             include_candidates=bool(args.include_candidates),
+            months=int(args.months),
         )
     except (ValueError, FetchError) as exc:
         print(f"error: {exc}", file=sys.stderr)

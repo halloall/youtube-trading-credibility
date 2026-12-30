@@ -16,7 +16,7 @@ from blog.extract import (
 )
 from blog.http import FetchError, PoliteFetcher, RobotsDisallowed
 from blog.runner import run_fetch
-from blog.sources import load_sources
+from blog.sources import load_extra_sources, load_sources
 from blog.storage import load_all_items, load_index
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -288,6 +288,76 @@ def test_sources_yaml_is_valid():
             if src.fetchable:
                 assert src.free == "free" and src.type in {"rss", "sitemap", "html_index", "telegram"}
                 assert src.base_url
+
+
+def test_config_blog_sources_merges_new_sources():
+    channels = load_extra_sources(load_sources("data/youtube/sources.yaml"))
+    by_name = {c.name: c for c in channels}
+    fw = by_name["Financial Wisdom"]
+    assert any(s.type == "sitemap" and "blog-posts-sitemap.xml" in s.base_url for s in fw.sources)
+    laofeng = by_name["Laofeng Trading"]
+    assert any(s.type == "sitemap" and "post-sitemap.xml" in s.base_url for s in laofeng.sources)
+    geek = by_name["Day Trading Geek"]
+    assert any(s.type == "telegram" and s.base_url == "https://t.me/s/GeekTradeSignals" for s in geek.sources)
+    trader = by_name["Data Trader"]
+    assert any(s.type == "telegram" and s.base_url == "https://t.me/s/datatraderyoutube" for s in trader.sources)
+    stockwe = by_name["美股大数据"]
+    assert any(s.type == "sitemap" and s.base_url == "https://www.stockwe.com/sitemap.xml" for s in stockwe.sources)
+    # All config sources are free and fetchable; the registry is untouched.
+    config_sources = [s for name in ("Financial Wisdom", "Laofeng Trading", "Day Trading Geek", "Data Trader", "美股大数据") for s in by_name[name].sources]
+    fetchable = [s for s in config_sources if s.fetchable]
+    assert len(fetchable) >= 5
+    assert all(s.free == "free" and s.match in {"same_content", "different_content"} for s in fetchable)
+
+
+def test_run_fetch_months_filter_offline(tmp_path):
+    sources = tmp_path / "sources.yaml"
+    sources.write_text(
+        """
+channels:
+  - name: Feed Date Channel
+    channel_id: web-months
+    slug: months-test
+    lang: en
+    tracked: true
+    sources:
+      - type: rss
+        base_url: https://example.com/feed
+        free: free
+        match: different_content
+        fetchable: true
+""",
+        encoding="utf-8",
+    )
+    feed_xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>New post</title><link>https://example.com/p/new</link><pubDate>Mon, 01 Dec 2026 10:00:00 GMT</pubDate></item>
+<item><title>Old post</title><link>https://example.com/p/old</link><pubDate>Wed, 01 Jan 2025 10:00:00 GMT</pubDate></item>
+</channel></rss>"""
+    article_html = (
+        "<html><body><article><h1>New post</h1>"
+        "<p>This is a long enough article body about trading rules and tests so the extractor stores it.</p>"
+        "</article></body></html>"
+    )
+    fake = FakeFetcher(
+        {
+            "https://example.com/feed": feed_xml,
+            "https://example.com/p/new": article_html,
+        }
+    )
+    data_dir = tmp_path / "data"
+    summary = run_fetch(
+        sources_file=sources,
+        data_dir=data_dir,
+        channel_spec="all",
+        max_items=5,
+        fetcher=fake,
+        now="2026-12-30T07:00:00Z",
+        months=12,
+    )
+    assert summary["totals"]["stored"] == 1
+    assert summary["totals"]["skipped_old"] == 1
+    items = load_all_items(data_dir)
+    assert [i["url"] for i in items] == ["https://example.com/p/new"]
 
 
 def test_fetcher_uses_cache_without_network(tmp_path):

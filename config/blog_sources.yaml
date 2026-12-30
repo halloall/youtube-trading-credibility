@@ -1,0 +1,179 @@
+# Written-source survey and new free sources for tracked channels.
+# Checked 2026-12-30 with plain HTTP (honest bot UA) and the existing blog fetcher.
+# The blog runner merges the entries under `channels:` into
+# data/youtube/sources.yaml (same fields as data/youtube/sources.yaml), so
+# data/youtube is not edited.
+#
+# Owner rule: no paid spend, no login/paywall reads, no video/audio downloads.
+# Every fetchable source here is free, public and allowed by the host robots.txt.
+version: 1
+updated: "2026-12-30"
+
+# Survey of every channel in data/youtube/channels.yaml (25 tracked channels).
+# status: existing_feed | existing_telegram | existing_html_index | new | none
+survey:
+  - name: XTrader猫姐美股
+    channel_id: UCjuvy7VvUGPtTnbpfYY1QQ
+    status: none
+    reason: "Paid club site (xtradermaojie.com), X login and Weibo; no free public written feed."
+  - name: ARK Invest
+    channel_id: UCK-zlnUfoDHzUwXcbddtnkg
+    status: existing_feed
+    reason: "Sitewide RSS exists (https://ark-invest.com/feed) but article pages return HTTP 403 and the feed has only short teasers; not fetchable."
+  - name: Brooks Trading Course
+    channel_id: UC2-JF8X_LDFEtSa3Ohfwvpg
+    status: existing_feed
+    reason: "RSS https://www.brookstradingcourse.com/feed/ (10 stored posts, daily written analysis)."
+  - name: 罗尼交易指南
+    channel_id: UCWRAtzLosbGVt4-fDDSNPw
+    status: existing_telegram
+    reason: "Public Telegram https://t.me/s/LNJYZN (5 stored long posts; newer posts are mostly bare links)."
+  - name: The Rumers
+    channel_id: UCehQbRD_hqaurXYn0rFyNYA
+    status: none
+    reason: "therumers.com and its subdomains return Cloudflare HTTP 403 to plain fetchers; X is login-only."
+  - name: StockTalkwithJay美股
+    channel_id: UCfAcqaaxkb6LJkeOcKlbSJQ
+    status: none
+    reason: "X @stocktalkjay is login-only; no site, newsletter or Telegram found."
+  - name: 投机实验室 (Speculation Lab)
+    channel_id: UCjQfmtuNPsHXVMhK74hFpog
+    status: none
+    reason: "X is login-only and haowenji.com mirror returns 403; only one public Weibo article was found (no feed or index)."
+  - name: 美股投资网
+    channel_id: UCWyPo32TSKPr8Py7gb7NhYw
+    status: existing_html_index
+    reason: "tradesmax.com homepage HTML index (27 stored posts)."
+  - name: The Inner Circle Trader
+    channel_id: UCtjxa77NqamhVC8atV85Rog
+    status: none
+    reason: "No official blog/newsletter; innercircletrader.net is a third-party guide and the free PDF is one-off."
+  - name: Money or Life 美股频道
+    channel_id: UC9cfcOuTT9rYkyUimMjLxuw
+    status: none
+    reason: "Patreon notes are paid/member-only; X is login-only; ace-moneyorlife.com is a landing page."
+  - name: 牛顿师兄
+    channel_id: UCveCI6CK6oPtuy24YH9ii9g
+    status: none
+    reason: "Paid 知识星球 group and YouTube members only; no free public written feed."
+  - name: Swing Trading and Coffee
+    channel_id: UC8RPLwZ7_EgF4kR0KlBQEOQ
+    status: none
+    reason: "swingtradingandcoffee.com sitemap lists only static pages (learn, patterns, course, charts); no dated written posts."
+  - name: Simple Swing Trading
+    channel_id: UCE07m5dviDYgkJsnvXJNvBg
+    status: none
+    reason: "Only link is btfdbot.com, a stock screener tool; no creator blog, newsletter or Telegram found."
+  - name: Day Trading Geek
+    channel_id: UC0kZJEdb71gpMuJ9q04WyYg
+    status: new
+    reason: "Free public Telegram https://t.me/s/GeekTradeSignals (16 posts visible, Dec 2026)."
+  - name: 美股大数据
+    channel_id: UCZrzu9pvaTEvxITTATBq2fQ
+    status: new
+    reason: "Official StockWe.com sitemap has 6,338 free /doc/ articles (lastmod up to 2026-12-30)."
+  - name: 罗尼的图表
+    channel_id: UCxrzgR-F4jG2ISilVvAZZkA
+    status: none
+    reason: "No external links in channel or video descriptions; shorts only, no written source found."
+  - name: "AI賦能:量化交易策略Lab(原財富自由大師的頻道)"
+    channel_id: UCQ_ur3qOQhzPLpX5zNk9lWQ
+    status: none
+    reason: "No website, newsletter or Telegram link found in channel or video descriptions."
+  - name: Trade with Pat
+    channel_id: UC04-HvUvHG4hpMnQx07ObYQ
+    status: existing_telegram
+    reason: "Public Telegram https://t.me/s/tradewithpatfree (source already in sources.yaml; fetched now)."
+  - name: 布欧的量化日记
+    channel_id: UCph2WI_i_AVpsxsDfSZ3w6w
+    status: none
+    reason: "Telegram invite link is private (t.me/+...) and needs joining; X is login-only; GitHub only hosts code."
+  - name: 美投讲美股
+    channel_id: UCBUH38E0ngqvmTqdchWunwQ
+    status: none
+    reason: "jdbinvesting.com 美投Pro is a paid subscription platform; no free blog or newsletter found."
+  - name: 已泰
+    channel_id: UCLIFrck8EUhjRySvJAALa9Q
+    status: none
+    reason: "X @YiTalksx is login-only; only broker affiliate links were found."
+  - name: Laofeng Trading
+    channel_id: UC6WClMPoj6kuZCG556SWnBg
+    status: new
+    reason: "Own site WordPress post sitemap https://www.laofengtrading.com/post-sitemap.xml (94 posts dated 2026, including trading articles and broker promos)."
+  - name: Financial Wisdom
+    channel_id: UC3z9dDPBBClk-9IJJlXuMQg
+    status: new
+    reason: "Own site blog sitemap https://www.financialwisdomtv.com/blog-posts-sitemap.xml (209 free posts, Oct-Dec 2026)."
+  - name: Data Trader
+    channel_id: UCwIsRM8qBXobpAnzVJ0c4IQ
+    status: new
+    reason: "Free public Telegram https://t.me/s/datatraderyoutube (14 posts visible, Dec 2026)."
+  - name: 交易倫 - AT
+    channel_id: UCGTDHRerNo4eIyaliexDxtA
+    status: none
+    reason: "Skool community about page is public but posts need login; no blog, newsletter or Telegram found."
+
+channels:
+  - name: 美股大数据
+    channel_id: UCZrzu9pvaTEvxITTATBq2fQ
+    slug: stockwe
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: sitemap
+        base_url: https://www.stockwe.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/doc/[^/]+$'
+        note: "StockWe official site free article docs (6,338 URLs in sitemap; public pages, no paywall found)."
+  - name: Day Trading Geek
+    channel_id: UC0kZJEdb71gpMuJ9q04WyYg
+    slug: day-trading-geek
+    lang: en
+    tracked: true
+    sources:
+      - type: telegram
+        base_url: https://t.me/s/GeekTradeSignals
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Free public Telegram signals channel linked from the YouTube description."
+  - name: Laofeng Trading
+    channel_id: UC6WClMPoj6kuZCG556SWnBg
+    slug: laofeng-trading
+    lang: zh-Hans
+    tracked: true
+    sources:
+      - type: sitemap
+        base_url: https://www.laofengtrading.com/post-sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/archives/[^/]+$'
+        note: "Creator's own WordPress post sitemap (160 posts, 94 dated 2026; free public pages, mix of trading articles and broker promos). RSS /feed has only the 10 newest promo posts."
+  - name: Financial Wisdom
+    channel_id: UC3z9dDPBBClk-9IJJlXuMQg
+    slug: financial-wisdom
+    lang: en
+    tracked: true
+    sources:
+      - type: sitemap
+        base_url: https://www.financialwisdomtv.com/blog-posts-sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/post/[^/]+$'
+        note: "Creator's own Wix blog sitemap (209 free posts, 2026-10-28..2026-12-24); public pages, no paywall metadata."
+  - name: Data Trader
+    channel_id: UCwIsRM8qBXobpAnzVJ0c4IQ
+    slug: data-trader
+    lang: en
+    tracked: true
+    sources:
+      - type: telegram
+        base_url: https://t.me/s/datatraderyoutube
+        free: free
+        match: different_content
+        fetchable: true
+        note: "Free public Telegram channel linked from the YouTube description (short link tinyurl.com/TGVolumeProfile)."

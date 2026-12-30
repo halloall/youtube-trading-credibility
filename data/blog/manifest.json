@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-29T19:48:13Z",
+  "updated_at": "2026-12-30T06:42:07Z",
   "totals": {
-    "stored": 66,
+    "stored": 190,
     "existing": 807,
     "errors": 0,
     "skipped_paid": 743,
-    "sources_fetched": 10,
-    "sources_skipped": 17
+    "skipped_old": 32,
+    "sources_fetched": 16,
+    "sources_skipped": 23
   },
   "channels": {
     "xtrader-maojie": {
@@ -315,6 +316,150 @@
           "skipped_paid": 159
         }
       ]
+    },
+    "financial-wisdom": {
+      "name": "Financial Wisdom",
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "slug": "financial-wisdom",
+      "sources": [
+        {
+          "type": "none",
+          "base_url": "",
+          "skipped": "no written source"
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://www.financialwisdomtv.com/blog-posts-sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 14,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 26
+        }
+      ]
+    },
+    "laofeng-trading": {
+      "name": "Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "slug": "laofeng-trading",
+      "sources": [
+        {
+          "type": "none",
+          "base_url": "",
+          "skipped": "no written source"
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://www.laofengtrading.com/post-sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 34,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 6
+        }
+      ]
+    },
+    "day-trading-geek": {
+      "name": "Day Trading Geek",
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "slug": "day-trading-geek",
+      "sources": [
+        {
+          "type": "none",
+          "base_url": "",
+          "skipped": "no written source"
+        },
+        {
+          "type": "telegram",
+          "base_url": "https://t.me/s/GeekTradeSignals",
+          "listing_sources": [
+            "telegram"
+          ],
+          "stored": 14,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        }
+      ]
+    },
+    "data-trader": {
+      "name": "Data Trader",
+      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "slug": "data-trader",
+      "sources": [
+        {
+          "type": "none",
+          "base_url": "",
+          "skipped": "no written source"
+        },
+        {
+          "type": "telegram",
+          "base_url": "https://t.me/s/datatraderyoutube",
+          "listing_sources": [
+            "telegram"
+          ],
+          "stored": 11,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        }
+      ]
+    },
+    "stockwe": {
+      "name": "美股大数据",
+      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+      "slug": "stockwe",
+      "sources": [
+        {
+          "type": "none",
+          "base_url": "",
+          "skipped": "no written source"
+        },
+        {
+          "type": "sitemap",
+          "base_url": "https://www.stockwe.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 40,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        }
+      ]
+    },
+    "trade-with-pat": {
+      "name": "Trade with Pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "slug": "trade-with-pat",
+      "sources": [
+        {
+          "type": "telegram",
+          "base_url": "https://t.me/s/tradewithpatfree",
+          "listing_sources": [
+            "telegram"
+          ],
+          "stored": 11,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        },
+        {
+          "type": "html_index",
+          "base_url": "https://tradewithpat.com/",
+          "skipped": "paid source"
+        }
+      ]
     }
   },
   "skipped": [
@@ -487,12 +632,73 @@
       "free": "free",
       "match": "different_content",
       "reason": "Main site returns HTTP 403 to cloud fetchers (blocked); use the Substack feed instead."
+    },
+    {
+      "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+      "channel_name": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "channel_name": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+      "channel_name": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "channel_name": "Data Trader",
+      "channel_slug": "data-trader",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+      "channel_name": "美股大数据",
+      "channel_slug": "stockwe",
+      "type": "none",
+      "base_url": "",
+      "free": "none",
+      "match": "none",
+      "reason": "no written source"
+    },
+    {
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "channel_name": "Trade with Pat",
+      "channel_slug": "trade-with-pat",
+      "type": "html_index",
+      "base_url": "https://tradewithpat.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
     }
   ],
   "last_run": {
-    "at": "2026-12-29T19:48:13Z",
-    "channel": "quantified-strategies,algomatic-trading-database,algorithmic-advantage,hangukquant-research,pyquant-news",
-    "max_items": 10000,
-    "include_candidates": false
+    "at": "2026-12-30T06:42:07Z",
+    "channel": "Financial Wisdom,Laofeng Trading,Day Trading Geek,Data Trader,美股大数据,Trade with Pat",
+    "max_items": 40,
+    "include_candidates": false,
+    "months": 12
   }
 }

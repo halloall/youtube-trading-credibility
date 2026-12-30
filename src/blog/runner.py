@@ -17,7 +17,7 @@ from .extract import (
 from .http import FetchError, PoliteFetcher
 from .sources import BlogChannel, BlogSource, load_sources, load_extra_sources, select_channels
 from .storage import BLOG_FIELDS, index_ids, item_id_for_url, save_item
-from youtube.util import atomic_write_json, utcnow_iso
+from youtube.util import atomic_write_json, months_ago, parse_utc, to_utc_iso, utcnow_iso
 
 FETCH_TYPES = {"rss", "sitemap", "html_index", "telegram"}
 
@@ -211,6 +211,7 @@ def fetch_source(
     data_dir: Path,
     known_ids: set[str],
     fetched_at: str,
+    cutoff: str | None = None,
 ) -> dict:
     """Fetch one source; returns stats {stored, existing, errors, items}."""
     items, listing_sources = _listing(source, fetcher, channel)
@@ -222,6 +223,7 @@ def fetch_source(
         "existing": 0,
         "errors": 0,
         "skipped_paid": 0,
+        "skipped_old": 0,
     }
     items = _sort_items(items)
     processed = 0
@@ -240,6 +242,11 @@ def fetch_source(
             # Archive metadata marks members-only posts; skip before fetching
             # and record them with the existing skipped_paid counter.
             stats["skipped_paid"] += 1
+            processed += 1
+            continue
+        listing_date = item.get("published_at")
+        if cutoff and listing_date and listing_date < cutoff:
+            stats["skipped_old"] += 1
             processed += 1
             continue
         try:
@@ -264,6 +271,10 @@ def fetch_source(
             continue
         if not text or len(text) < 40:
             stats["errors"] += 1
+            processed += 1
+            continue
+        if cutoff and published_at and published_at < cutoff:
+            stats["skipped_old"] += 1
             processed += 1
             continue
         row = _row(
@@ -292,10 +303,16 @@ def run_fetch(
     include_candidates: bool = False,
     fetcher=None,
     now: str | None = None,
+    months: int = 0,
 ) -> dict:
     """Fetch all free public sources; record paid/login/blocked sources as skipped."""
     data_dir = Path(data_dir)
     fetched_at = now or utcnow_iso()
+    cutoff: str | None = None
+    if months and int(months) > 0:
+        moment = parse_utc(fetched_at)
+        if moment is not None:
+            cutoff = to_utc_iso(months_ago(moment, int(months)))
     if fetcher is None:
         fetcher = PoliteFetcher(data_dir / "blog" / "_cache")
     channels = select_channels(
@@ -306,7 +323,7 @@ def run_fetch(
     known_ids = index_ids(data_dir)
     skipped: list[dict] = []
     per_channel: dict[str, dict] = {}
-    totals = {"stored": 0, "existing": 0, "errors": 0, "skipped_paid": 0, "sources_fetched": 0, "sources_skipped": 0}
+    totals = {"stored": 0, "existing": 0, "errors": 0, "skipped_paid": 0, "skipped_old": 0, "sources_fetched": 0, "sources_skipped": 0}
 
     for channel in channels:
         entry = {
@@ -341,6 +358,7 @@ def run_fetch(
                     data_dir=data_dir,
                     known_ids=known_ids,
                     fetched_at=fetched_at,
+                    cutoff=cutoff,
                 )
             except FetchError as exc:
                 reason = f"fetch failed: {exc}"
@@ -363,6 +381,7 @@ def run_fetch(
             totals["existing"] += stats["existing"]
             totals["errors"] += stats["errors"]
             totals["skipped_paid"] += stats.get("skipped_paid", 0)
+            totals["skipped_old"] += stats.get("skipped_old", 0)
             totals["sources_fetched"] += 1
         per_channel[channel.slug] = entry
 
@@ -394,6 +413,7 @@ def run_fetch(
                 "existing": 0,
                 "errors": 0,
                 "skipped_paid": 0,
+                "skipped_old": 0,
                 "sources_fetched": 0,
                 "sources_skipped": 0,
             }
@@ -407,6 +427,7 @@ def run_fetch(
                     totals["existing"] += int(source_entry.get("existing", 0))
                     totals["errors"] += int(source_entry.get("errors", 0))
                     totals["skipped_paid"] += int(source_entry.get("skipped_paid", 0))
+                    totals["skipped_old"] += int(source_entry.get("skipped_old", 0))
 
     summary = {
         "updated_at": fetched_at,
@@ -418,6 +439,7 @@ def run_fetch(
             "channel": channel_spec,
             "max_items": max_items,
             "include_candidates": include_candidates,
+            "months": months,
         },
     }
     atomic_write_json(data_dir / "blog" / "skipped.json", {"updated_at": fetched_at, "skipped": skipped})
