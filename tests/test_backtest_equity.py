@@ -212,11 +212,21 @@ def test_equity_borrow_rate_configurable_in_spec_and_validated():
 
 def test_equity_one_hour_real_data_and_missing_symbols():
     coverage = equity_1h_coverage(ROOT)
-    assert coverage["available"] == ["IWM"]
+    assert coverage["available"] == ["IWM", "QQQ", "SPY"]
     assert "CL" in coverage["excluded_non_equity"]
     assert "AAPL" in coverage["missing"]
     assert "IWM" not in coverage["missing"]
-    assert coverage["missing_count"] == coverage["daily_equity_count"] - 1
+    assert "QQQ" not in coverage["missing"] and "SPY" not in coverage["missing"]
+    assert coverage["missing_count"] == coverage["daily_equity_count"] - 3
+
+    # QQQ and SPY 1-hour files were built from stored 5m/1m files by
+    # marketdb.resample_intraday; they load with the same schema as IWM.
+    for sym, n_bars in (("QQQ", 1746), ("SPY", 16498)):
+        built_bars, built_meta = load_equity_bars(sym, "1h", ROOT)
+        assert len(built_bars) == n_bars
+        assert str(built_bars.index.tz) == "UTC"
+        assert list(built_bars.columns) == ["open", "high", "low", "close", "volume"]
+        assert built_meta["source_path"] == f"data/intraday/interval=1h/symbol={sym}/part.parquet"
 
     bars, meta = load_equity_bars("IWM", "1h", ROOT)
     assert len(bars) == 5084

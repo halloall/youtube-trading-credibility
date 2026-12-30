@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T03:56:36+00:00",
+  "generated_at": "2026-12-30T23:09:38+00:00",
   "constituents": {
     "file": "data/universe.json",
     "retrieved_at": "2026-12-28T22:57:01+00:00",
@@ -1599,6 +1599,356 @@
         "remaining_bars": 3,
         "reason": "No free source in the repo can fill these bars; raw 1m copies from HF syncster-data/historical-market-data (license other) must not be copied to this public repo; no paid feed for now."
       }
+    },
+    "intraday_1h_QQQ": {
+      "path": "data/intraday/interval=1h/symbol=QQQ/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "QQQ",
+      "sources": [
+        {
+          "name": "stored intraday 5m QQQ file resampled to whole-hour 1h bars",
+          "path": "data/intraday/interval=5m/symbol=QQQ/part.parquet",
+          "interval": "5m",
+          "rows": 22710,
+          "range": [
+            "2025-10-28T13:30:00+00:00",
+            "2026-12-28T20:55:00+00:00"
+          ],
+          "whole_hour_bars": 1746,
+          "rows_after_priority_merge": 1746
+        },
+        {
+          "name": "stored intraday 1m QQQ file resampled to whole-hour 1h bars",
+          "path": "data/intraday/interval=1m/symbol=QQQ/part.parquet",
+          "interval": "1m",
+          "rows": 93219,
+          "range": [
+            "2026-01-12T14:30:00+00:00",
+            "2026-12-28T20:59:00+00:00"
+          ],
+          "whole_hour_bars": 1422,
+          "rows_after_priority_merge": 0
+        }
+      ],
+      "pull_time": "2026-12-30T23:09:38+00:00",
+      "rows": 1746,
+      "date_range": [
+        "2025-10-28T14:00:00+00:00",
+        "2026-12-28T20:00:00+00:00"
+      ],
+      "symbols": [
+        "QQQ"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Derived from stored 5m/1m files in data/intraday by marketdb.resample_intraday; no download and no paid data. Whole clock-hour bars only in the source timezone (UTC): timestamps are floored to the hour, session dates and timezone match the source, and only complete hours are kept (12 source rows for 5m, 60 for 1m). Partial first/last hour buckets dropped: 533/2; all incomplete hour buckets dropped: 545. 5m bars are primary; 1m bars fill only whole-hour timestamps absent from 5m. No bars are filled or invented.",
+        "Source files with duplicate timestamps or out-of-order rows fail the build (ResampleError); all source frames passed those guards."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 6 bars per full day",
+        "trading_days": 293,
+        "short_days": 4,
+        "short_day_examples": {
+          "2025-11-28": 3,
+          "2025-12-24": 3,
+          "2026-11-27": 3,
+          "2026-12-24": 3
+        },
+        "missing_bars_vs_full_days": 12,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "resampling": {
+        "method": "whole clock-hour resample in source timezone; complete hours only",
+        "builder": "src/marketdb/resample_intraday.py",
+        "source_intervals": [
+          "5m",
+          "1m"
+        ],
+        "primary_interval": "5m",
+        "fill_interval": "1m",
+        "bars_from_source": {
+          "5m": 1746,
+          "1m": 1422
+        },
+        "bars_after_merge": {
+          "5m": 1746,
+          "1m": 0
+        },
+        "output_rows": 1746,
+        "dropped_partial_buckets": 545,
+        "dropped_partial_first": 533,
+        "dropped_partial_last": 2,
+        "timezone": "UTC",
+        "first_bar": "2025-10-28T14:00:00+00:00",
+        "last_bar": "2026-12-28T20:00:00+00:00",
+        "source_interval_details": {
+          "5m": {
+            "source_interval": "5m",
+            "source_rows": 22710,
+            "output_rows": 1746,
+            "expected_per_hour": 12,
+            "timezone": "UTC",
+            "sessions": 293,
+            "dropped_partial_buckets": 293,
+            "dropped_partial_first": 293,
+            "dropped_partial_last": 0,
+            "dropped_examples": [
+              {
+                "timestamp": "2025-10-28T13:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2025-10-29T13:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2025-10-30T13:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2025-10-31T13:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2025-11-03T14:00:00+00:00",
+                "bars": 6
+              }
+            ],
+            "first_bar": "2025-10-28T14:00:00+00:00",
+            "last_bar": "2026-12-28T20:00:00+00:00"
+          },
+          "1m": {
+            "source_interval": "1m",
+            "source_rows": 93219,
+            "output_rows": 1422,
+            "expected_per_hour": 60,
+            "timezone": "UTC",
+            "sessions": 240,
+            "dropped_partial_buckets": 252,
+            "dropped_partial_first": 240,
+            "dropped_partial_last": 2,
+            "dropped_examples": [
+              {
+                "timestamp": "2026-01-12T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-01-13T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-01-14T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-01-15T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-01-16T14:00:00+00:00",
+                "bars": 30
+              }
+            ],
+            "first_bar": "2026-01-12T15:00:00+00:00",
+            "last_bar": "2026-12-28T20:00:00+00:00"
+          }
+        }
+      },
+      "updated_at": "2026-12-30T23:09:38+00:00"
+    },
+    "intraday_1h_SPY": {
+      "path": "data/intraday/interval=1h/symbol=SPY/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "SPY",
+      "sources": [
+        {
+          "name": "stored intraday 5m SPY file resampled to whole-hour 1h bars",
+          "path": "data/intraday/interval=5m/symbol=SPY/part.parquet",
+          "interval": "5m",
+          "rows": 214590,
+          "range": [
+            "2016-01-04T14:30:00+00:00",
+            "2026-12-28T20:55:00+00:00"
+          ],
+          "whole_hour_bars": 16498,
+          "rows_after_priority_merge": 16498
+        },
+        {
+          "name": "stored intraday 1m SPY file resampled to whole-hour 1h bars",
+          "path": "data/intraday/interval=1m/symbol=SPY/part.parquet",
+          "interval": "1m",
+          "rows": 2536,
+          "range": [
+            "2026-12-17T14:30:00+00:00",
+            "2026-12-28T20:59:00+00:00"
+          ],
+          "whole_hour_bars": 38,
+          "rows_after_priority_merge": 0
+        }
+      ],
+      "pull_time": "2026-12-30T23:09:38+00:00",
+      "rows": 16498,
+      "date_range": [
+        "2016-01-04T15:00:00+00:00",
+        "2026-12-28T20:00:00+00:00"
+      ],
+      "symbols": [
+        "SPY"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Derived from stored 5m/1m files in data/intraday by marketdb.resample_intraday; no download and no paid data. Whole clock-hour bars only in the source timezone (UTC): timestamps are floored to the hour, session dates and timezone match the source, and only complete hours are kept (12 source rows for 5m, 60 for 1m). Partial first/last hour buckets dropped: 2769/4; all incomplete hour buckets dropped: 2775. 5m bars are primary; 1m bars fill only whole-hour timestamps absent from 5m. No bars are filled or invented.",
+        "Source files with duplicate timestamps or out-of-order rows fail the build (ResampleError); all source frames passed those guards."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 6 bars per full day",
+        "trading_days": 2762,
+        "short_days": 26,
+        "short_day_examples": {
+          "2016-02-02": 5,
+          "2016-11-25": 3,
+          "2017-07-03": 3,
+          "2017-11-24": 3,
+          "2018-07-03": 3,
+          "2018-11-23": 3,
+          "2018-12-24": 3,
+          "2019-07-03": 3
+        },
+        "missing_bars_vs_full_days": 74,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "resampling": {
+        "method": "whole clock-hour resample in source timezone; complete hours only",
+        "builder": "src/marketdb/resample_intraday.py",
+        "source_intervals": [
+          "5m",
+          "1m"
+        ],
+        "primary_interval": "5m",
+        "fill_interval": "1m",
+        "bars_from_source": {
+          "5m": 16498,
+          "1m": 38
+        },
+        "bars_after_merge": {
+          "5m": 16498,
+          "1m": 0
+        },
+        "output_rows": 16498,
+        "dropped_partial_buckets": 2775,
+        "dropped_partial_first": 2769,
+        "dropped_partial_last": 4,
+        "timezone": "UTC",
+        "first_bar": "2016-01-04T15:00:00+00:00",
+        "last_bar": "2026-12-28T20:00:00+00:00",
+        "source_interval_details": {
+          "5m": {
+            "source_interval": "5m",
+            "source_rows": 214590,
+            "output_rows": 16498,
+            "expected_per_hour": 12,
+            "timezone": "UTC",
+            "sessions": 2762,
+            "dropped_partial_buckets": 2767,
+            "dropped_partial_first": 2762,
+            "dropped_partial_last": 3,
+            "dropped_examples": [
+              {
+                "timestamp": "2016-01-04T14:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2016-01-05T14:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2016-01-06T14:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2016-01-07T14:00:00+00:00",
+                "bars": 6
+              },
+              {
+                "timestamp": "2016-01-08T14:00:00+00:00",
+                "bars": 6
+              }
+            ],
+            "first_bar": "2016-01-04T15:00:00+00:00",
+            "last_bar": "2026-12-28T20:00:00+00:00"
+          },
+          "1m": {
+            "source_interval": "1m",
+            "source_rows": 2536,
+            "output_rows": 38,
+            "expected_per_hour": 60,
+            "timezone": "UTC",
+            "sessions": 7,
+            "dropped_partial_buckets": 8,
+            "dropped_partial_first": 7,
+            "dropped_partial_last": 1,
+            "dropped_examples": [
+              {
+                "timestamp": "2026-12-17T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-12-18T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-12-21T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-12-22T14:00:00+00:00",
+                "bars": 30
+              },
+              {
+                "timestamp": "2026-12-23T14:00:00+00:00",
+                "bars": 30
+              }
+            ],
+            "first_bar": "2026-12-17T15:00:00+00:00",
+            "last_bar": "2026-12-28T20:00:00+00:00"
+          }
+        }
+      },
+      "updated_at": "2026-12-30T23:09:38+00:00"
     }
   },
   "samples": {

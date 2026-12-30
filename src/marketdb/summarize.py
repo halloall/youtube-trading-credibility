@@ -114,6 +114,7 @@ def scan_intraday(
     failed: list[str] | None = None,
     notes: list[str] | None = None,
     compression_level: int = 17,
+    expected_bars_per_day: int | None = None,
 ) -> dict:
     path = Path(repo_root) / "data" / "intraday" / f"interval={interval}" / f"symbol={symbol}" / "part.parquet"
     entry = {
@@ -155,7 +156,11 @@ def scan_intraday(
             "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled.",
         }
     else:
-        expected_per_day = EXPECTED_EQUITY_BARS[interval]
+        expected_per_day = (
+            int(expected_bars_per_day)
+            if expected_bars_per_day is not None
+            else EXPECTED_EQUITY_BARS[interval]
+        )
         by_day = ts.dt.tz_convert("America/New_York").dt.date.value_counts().sort_index()
         short = {str(day): int(count) for day, count in by_day.items() if count < expected_per_day}
         entry["gaps_noted"] = {
