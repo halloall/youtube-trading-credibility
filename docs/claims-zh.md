@@ -24,8 +24,10 @@ yet. Their titles still show the same Chinese rule words (for example 已泰:
 “5分鐘精準進場策略…止盈策略”).
 
 Most stored Chinese transcripts are spoken commentary, news or ASR text with
-spelling noise (“直损” for 止损, “指引” for 止盈, missing punctuation). Rule
-sentences are sparse. Observed sentence shapes and real quotes:
+spelling noise (“直损” for 止损, “指营” for 止盈, missing punctuation). Rule
+sentences are sparse. A small explicit spelling-noise map corrects a few
+common homophones for matching only (see the policy pass below). Observed
+sentence shapes and real quotes:
 
 | Rule part | Observed shapes | Stored example (source id) |
 | --- | --- | --- |
@@ -82,8 +84,11 @@ normalised rule blocks as English claims.
   are not mapped to the nearest supported value.
 - `5日线`, `20日线`, `五日均线` are parsed as moving-average periods, not as
   the `daily` timeframe. `200日线` and `50周线` are moving averages too.
-- ASR errors and homophones (`直损`, `指引`, `布林带有打开`, `三比委托`) are
-  not corrected or guessed.
+- ASR errors and homophones outside the small explicit map (`布林带有打开`,
+  `三比委托`) are not corrected or guessed; other spelling noise stays
+  unmatched. The mapped pairs (`做动 -> 做多` and the ones in the policy pass
+  below) are applied only for detection, so the stored quote keeps the
+  creator's original characters.
 - Descriptive market talk, strategy explainers without an action
   (“溢价区提供卖出机会”), reported speech (“大家都说…”), disclaimers
   (“不构成投资建议”), promotions (“点赞和订阅”) and talk about another
@@ -175,22 +180,76 @@ Examples from the final sample (quotes shortened):
 
 ### Still over- or under-reads
 
-- Over-reads: trade examples and historical case studies with explicit numbers
-  (the outside-bar and ICT videos) are still stored as testable claims; personal
-  position updates, market-plan talk and “watch this level” videos from 罗尼 and
-  Money or Life still produce partly_testable claims; one video can produce many
-  overlapping claims because each Chinese clause in a ±2-clause window becomes
-  a candidate; the mixed StockTalkwithJay美股 row is parsed by the English
-  extractor and still yields English commentary claims; `突破` alone is both an
-  indicator and a trigger, so business/tech news can still slip through when it
-  has no other guarded word.
-- Under-reads: ASR spelling noise (`指营` for 止盈, `直损` for 止损, `做动` for
-  做多) and rare Traditional characters stay unmatched; legitimate rules that
-  mention 财报, 市场 or 政策 may be filtered when they lack a technical cue;
-  rules using bare `目标前高` without one of the accepted target forms now stay
+- Historical trade examples and personal position updates/plans no longer
+  become testable: they get `policy_reason` and stay `partly_testable` (see the
+  next section). Vague market-plan/watch talk and English/Chinese reported
+  speech are rejected by the extended guards.
+- One video still produced many overlapping candidates before this pass; the
+  same-source merge now collapses those that share assets, timeframe, direction
+  and rule action into one claim with `merged_count`.
+- Remaining over-reads: the mixed StockTalkwithJay美股 row is parsed by the
+  English extractor and still yields English commentary claims; `突破` alone is
+  both an indicator and a trigger, so business/tech news can still slip through
+  when it has no other guarded word. Some historical or personal quotes may be
+  marked by policy but still contain partial rule wording; the policy reason
+  keeps them out of testable claims.
+- Remaining under-reads: rare Traditional characters and ASR spelling noise
+  outside the small explicit map stay unmatched; legitimate rules that mention
+  财报, 市场 or 政策 may be filtered when they lack a technical cue; rules
+  using bare `目标前高` without one of the accepted target forms now stay
   unparsed; timeframes outside 1m/5m/15m/1h/4h/daily/weekly stay null. The
   current fixture set has no complete, clean stored Chinese rule with all four
   fields, so precision is measured on fragments, case studies and plans.
+
+## Policy, merge and spelling-noise pass (2026-12-30)
+
+Owner decision: historical trade examples and personal position updates or
+plans are **not rules**. They keep their parsed data and stay visible, but they
+can never be `testable` and cannot produce a spec.
+
+- **`policy_reason` field.** Optional schema field, `trade_case_study`,
+  `own_position` or `null`. `src/claims/policy.py` detects English and Chinese
+  historical example markers (`Back in 2024 I bought…`, `案例`, `当时`, …) and
+  personal position/plan markers (`my position`, `I am long…`, `我目前持有…`,
+  `我计划在…买入`, …). A policy claim is forced to `partly_testable` with a
+  written `testability_reason` starting `Policy <reason>:`, no `missing_field`
+  or `short_reason`, and `review: needs_human`.
+- **`merged_count` field and merge rule.** Optional schema field, integer
+  >= 1, default 1. `src/claims/merge.py` merges claims from the same source
+  (channel, source type, source id) that share the exact asset set, timeframe,
+  rule direction, rule action (entry long/short/both, entry, exit, stop,
+  target) and policy state. The strongest claim in a group wins (testability
+  rank, confidence, field count, then quote length), keeps its quote and rule
+  text, and gets `merged_count` equal to the sum of the pieces. Claims with
+  different assets, timeframes, directions or policy states never merge.
+- **Spelling-noise map.** `ZH_SPELLING_NOISE` in `src/claims/chinese.py` maps
+  `指营 -> 止盈`, `直损 -> 止损`, `止赢 -> 止盈`, `做动 -> 做多`. `normalize_zh()`
+  applies it before matching, together with NFKC and the Traditional-to-
+  Simplified map. The stored creator quote is unchanged.
+- **Extended guards.** `ZH_TALK_RE` covers more Chinese reported speech;
+  `REPORTED_SPEECH_RE` rejects English reported speech; `ZH_PLAN_TALK_RE`,
+  `ZH_PLAN_ACTION_RE` and `TRADE_PLAN_TALK_RE` reject vague watch/plan talk.
+  Explicit first-person own-position plans are kept as `policy_reason` claims
+  instead of being rejected.
+- **Tests.** New `tests/claims/test_policy_merge.py` has 5 offline tests:
+  policy in English and Chinese (case study, own position, stated plan), merge
+  constraints and strongest-text choice, extraction-level Chinese merge,
+  spelling noise, and the reported-speech/plan guards. Existing
+  `tests/claims/test_zh_patterns.py` keeps its 13 tests.
+
+Read-only scratch extraction over the same **287 transcript rows** (286
+Chinese-language plus 1 mixed StockTalkwithJay美股 row), written only to `/tmp`:
+
+| Stage | Total claims | testable | partly_testable | not_testable | policy claims |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before merge (this pass) | 2,597 | 549 | 1,641 | 407 | 197 (158 `trade_case_study`, 39 `own_position`) |
+| After merge | **1,736** | **295** | **1,215** | **226** | 148 (125 `trade_case_study`, 23 `own_position`) |
+
+The merge collapses **861 claims** (2,597 -> 1,736); **498** final claims carry
+`merged_count > 1`. The earlier 2,659-claim count was before the added guards
+and spelling map. After merge by channel: 投机实验室 784, 罗尼交易指南 380,
+美股投资网 393, XTrader猫姐美股 84, Money or Life 美股频道 51,
+StockTalkwithJay美股 28, 牛顿师兄 16.
 
 ## Tests
 

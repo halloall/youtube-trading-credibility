@@ -38,6 +38,8 @@ from .chinese import (
 )
 from .complete_rules import analyze_rule_sentences
 from .context_fill import CREDIBLE_CHANNELS, get_reviewed_fill, one_field_missing, reviewed_exit_normalised
+from .merge import merge_overlapping_claims
+from .policy import apply_policy
 from .schema import validate_claim
 
 EXTRACTOR = "rule_based"
@@ -166,6 +168,26 @@ BIO_NEWS_RE = re.compile(
 PROMO_RE = re.compile(
     r"\b(?:subscribe|like and subscribe|course link|affiliate|membership|patreon|sponsor)\b|"
     r"课程|订阅|会员|打赏|小铃铛|点赞收藏",
+    re.IGNORECASE,
+)
+
+REPORTED_SPEECH_RE = re.compile(
+    r"\b(?:he|she|they|someone|somebody|a viewer|a subscriber|a commenter|a friend|"
+    r"an? (?:analyst|expert|trader|guru|strategist|portfolio manager|fund manager))\s+"
+    r"(?:said|says|told|writes|wrote|claims|claimed|thinks|believes|expects|"
+    r"warns|warned|recommends|recommended|suggests|suggested)\b|"
+    r"\b(?:according to (?:him|her|them|an? analyst|an? expert|a trader|a friend)|"
+    r"someone asked|a viewer asked|in the comments?|reported(?:ly)?|rumou?r(?:s|ed)?)\b",
+    re.IGNORECASE,
+)
+
+TRADE_PLAN_TALK_RE = re.compile(
+    r"\b(?:just\s+watching|only\s+watching|still\s+watching|watch(?:ing)?\s+"
+    r"(?:this|that|the|these|those)\s+(?:level|levels|zone|zones|area|areas|"
+    r"price|prices|chart|charts|support|resistance)\b|(?:on|to)\s+(?:my\s+|our\s+)?watchlist\b|"
+    r"wait(?:ing)?\s+(?:and\s+see|to\s+see|for\s+(?:a\s+|the\s+)?"
+    r"(?:signal|reaction|confirmation|pullback))\b|no\s+trade\s+(?:yet|today|for now)\b|"
+    r"(?:market|daily)\s+(?:update|recap|wrap)\b|stay\s+tuned\b|next\s+video\b)",
     re.IGNORECASE,
 )
 
@@ -758,6 +780,8 @@ def _is_candidate_sentence(sentence: str, prose: bool = False) -> bool:
     if NOISE_RE.search(sentence) or PROMO_RE.search(sentence):
         return False
     if ZH_DISCLAIMER_RE.search(sentence) or ZH_TALK_RE.search(sentence):
+        return False
+    if REPORTED_SPEECH_RE.search(sentence) or TRADE_PLAN_TALK_RE.search(sentence):
         return False
     if contains_zh(sentence) and is_zh_commentary(sentence):
         return False
@@ -1372,6 +1396,8 @@ def _claim_from_window(
         "testability_reason": "",
         "missing_field": None,
         "short_reason": None,
+        "policy_reason": None,
+        "merged_count": 1,
         "confidence": 0.0,
         "extractor": EXTRACTOR,
         "extractor_version": EXTRACTOR_VERSION,
@@ -1381,7 +1407,8 @@ def _claim_from_window(
     claim["confidence"] = confidence
     claim["testability"] = testability
     claim["testability_reason"] = reason
-    if testability == "partly_testable" and (
+    apply_policy(claim)
+    if testability == "partly_testable" and not claim.get("policy_reason") and (
         claim["channel"] in CREDIBLE_CHANNELS
         or contains_zh(str(claim.get("quoted_text") or ""))
         or str(claim.get("language") or "").lower().startswith("zh")
@@ -1446,4 +1473,9 @@ def extract_claims(
             raise ValueError(f"extracted claim failed schema validation: {errors[:3]}")
         seen_ids.add(claim["claim_id"])
         claims.append(claim)
-    return claims
+    merged = merge_overlapping_claims(claims)
+    for claim in merged:
+        errors = validate_claim(claim)
+        if errors:
+            raise ValueError(f"merged claim failed schema validation: {errors[:3]}")
+    return merged

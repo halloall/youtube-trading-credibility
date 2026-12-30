@@ -104,6 +104,8 @@ def export_claims_parquet(
             ("testability", pa.string()),
             ("testability_rank", pa.int64()),
             ("testability_reason", pa.string()),
+            ("policy_reason", pa.string()),
+            ("merged_count", pa.int64()),
             ("confidence", pa.float64()),
             ("extractor", pa.string()),
             ("extractor_version", pa.string()),
@@ -158,6 +160,8 @@ def export_claims_parquet(
                 for r in rows
             ],
             "testability_reason": [r.get("testability_reason") for r in rows],
+            "policy_reason": [r.get("policy_reason") for r in rows],
+            "merged_count": [as_int(r.get("merged_count") or 1) for r in rows],
             "confidence": [as_float(r.get("confidence")) for r in rows],
             "extractor": [r.get("extractor") for r in rows],
             "extractor_version": [r.get("extractor_version") for r in rows],

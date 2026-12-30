@@ -140,6 +140,16 @@ _TRAD_TO_SIMP = str.maketrans(
     }
 )
 
+# Small, explicit ASR homophone map. Each replacement has the same length as
+# its key so positions stay aligned, and it is applied only to the detection
+# copy, never to the stored creator quote.
+ZH_SPELLING_NOISE: dict[str, str] = {
+    "指营": "止盈",
+    "直损": "止损",
+    "止赢": "止盈",
+    "做动": "做多",
+}
+
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 FULLWIDTH_RE = re.compile(r"[\u3000-\u303f\uff00-\uffef]")
 
@@ -151,12 +161,16 @@ def contains_zh(text: str) -> bool:
 
 
 def normalize_zh(text: str) -> str:
-    """Normalise Chinese text for matching: NFKC plus Traditional -> Simplified.
+    """Normalise Chinese text for matching: NFKC, Traditional -> Simplified and
+    the explicit spelling-noise map.
 
     The function is used for detection only. The exact creator quote in a claim
     stays as stored in the source text.
     """
-    return unicodedata.normalize("NFKC", str(text or "")).translate(_TRAD_TO_SIMP)
+    value = unicodedata.normalize("NFKC", str(text or "")).translate(_TRAD_TO_SIMP)
+    for noisy, clean in ZH_SPELLING_NOISE.items():
+        value = value.replace(noisy, clean)
+    return value
 
 
 def normalize_for_detection(text: str) -> str:
@@ -432,7 +446,22 @@ ZH_DISCLAIMER_RE = re.compile(
 )
 ZH_TALK_RE = re.compile(
     r"大家都说|有人说|很多人说|别人说|俗话说|常言道|所谓|听说|据说|传言|"
-    r"他在采访|采访中|留言区|评论区|没有用|没用|不靠谱"
+    r"他在采访|采访中|留言区|评论区|没有用|没用|不靠谱|"
+    r"(?:他|她|他们|她们|朋友|网友|粉丝|学员|观众|有人|某人|分析师|专家|"
+    r"交易员|博主)(?:说|说过|表示|指出|提到|认为|建议|推荐|警告|提醒|"
+    r"问|私信|留言)"
+)
+ZH_PLAN_TALK_RE = re.compile(
+    r"(?:接下来|今天|明天|本周|盘中|目前)[^。！？]{0,12}(?:关注|观察|留意|看看|等待)|"
+    r"(?:关注|观察|留意|盯紧|等待)[^。！？]{0,16}(?:位置|点位|走势|信号|反应|机会|能否|是否)|"
+    r"(?:先看|再看|继续看|看看)[^。！？]{0,12}(?:位置|点位|走势|能否|会不会|是否|反应)|"
+    r"边走边看|看情况(?:再|决定)|再观察看看"
+)
+# A plan fragment without a first-person position marker is trade-plan talk, not
+# a stated own-position plan (which becomes a policy claim instead).
+ZH_PLAN_ACTION_RE = re.compile(
+    r"(?:准备|打算|计划|考虑|想要)[^。！？]{0,12}(?:买入|买进|卖出|卖空|做多|做空|"
+    r"进场|建仓|加仓|减仓|平仓|止损|止盈)"
 )
 ZH_NEGATED_RISK_RE = re.compile(
     r"不止损|不设止损|不设置止损|无需止损|不用止损|不设止盈|不设目标|不设止损位"
@@ -496,7 +525,9 @@ def is_zh_commentary(sentence: str) -> bool:
     they carry a technical rule cue or an explicit trading action.
     """
     sentence = normalize_zh(sentence)
-    if ZH_COMMENTARY_RE.search(sentence):
+    if ZH_COMMENTARY_RE.search(sentence) or ZH_PLAN_TALK_RE.search(sentence):
+        return True
+    if ZH_PLAN_ACTION_RE.search(sentence) and "我" not in sentence:
         return True
     if ZH_NEWS_RE.search(sentence) and not _ZH_RULE_CUE_RE.search(sentence):
         return True

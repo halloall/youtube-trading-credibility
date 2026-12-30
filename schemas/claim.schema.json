@@ -310,6 +310,23 @@
       ],
       "description": "Written reason the claim stays short after the 4000-character context check."
     },
+    "policy_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "trade_case_study",
+        "own_position",
+        null
+      ],
+      "description": "Owner policy reason when the claim is a historical trade case study or a personal position update/plan; such claims stay partly_testable and cannot produce a spec."
+    },
+    "merged_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of overlapping same-source candidates merged into this claim; 1 when not merged."
+    },
     "rules_normalised": {
       "type": "object",
       "additionalProperties": false,

@@ -51,6 +51,8 @@ CLAIM_FIELDS = (
     "testability_reason",
     "missing_field",
     "short_reason",
+    "policy_reason",
+    "merged_count",
     "confidence",
     "extractor",
     "extractor_version",
