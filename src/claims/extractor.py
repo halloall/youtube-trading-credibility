@@ -14,6 +14,27 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from .chinese import (
+    ZH_ASSET_ALIASES,
+    ZH_CORE_ACTION,
+    ZH_DISCLAIMER_RE,
+    ZH_ENTRY_ACTION,
+    ZH_EXIT_ACTION,
+    ZH_FILTER_FRAGMENTS,
+    ZH_INDICATOR,
+    ZH_LONG,
+    ZH_NEGATED_RISK_RE,
+    ZH_REGIME,
+    ZH_RISK,
+    ZH_SHORT,
+    ZH_STOP_KEYWORD,
+    ZH_TALK_RE,
+    ZH_TARGET_KEYWORD,
+    ZH_TIMEFRAME_PATTERNS,
+    ZH_TRIGGER,
+    contains_zh,
+    normalize_for_detection,
+)
 from .complete_rules import analyze_rule_sentences
 from .context_fill import CREDIBLE_CHANNELS, get_reviewed_fill, one_field_missing, reviewed_exit_normalised
 from .schema import validate_claim
@@ -31,7 +52,7 @@ CORE_ACTION_RE = re.compile(
     r"initiat(?:e|es|ed)|cover(?:s|ed|ing)?|"
     r"go long|go short|stop[\s-]?loss|stop out|take[\s-]?profit|target)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
-    r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
+    + ZH_CORE_ACTION,
     re.IGNORECASE,
 )
 PROSE_CORE_ACTION_RE = re.compile(
@@ -40,21 +61,21 @@ PROSE_CORE_ACTION_RE = re.compile(
     r"initiat(?:e|es|ed)|cover(?:s|ed|ing)?|"
     r"go long|go short|stop[\s-]?loss|stop out|take[\s-]?profit|target)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
-    r"买入|买进|卖出|卖空|进场|入场|出场|离场|开仓|平仓|做多|做空|止损|止盈|目标位|目标价|目标",
+    + ZH_CORE_ACTION,
     re.IGNORECASE,
 )
 
 POSITION_RISK_RE = re.compile(
     r"\b(?:position\s*siz\w*|lot\s*size|risk\s+per\s+trade|position|leverage)\b|"
-    r"仓位|手数|加仓|减仓|建仓|杠杆|亏账户|风险控制|控制.{0,4}风险|每笔.{0,8}(?:风险|亏)|单笔.{0,8}风险|"
-    r"\d+\s*%\s*(?:的)?(?:账户|本金|仓位|风险)|\d+\s*%\s*(?:of\s+(?:the\s+)?)?(?:account|equity|capital)",
+    + ZH_RISK +
+    r"|\d+\s*%\s*(?:of\s+(?:the\s+)?)?(?:account|equity|capital)",
     re.IGNORECASE,
 )
 
 INDICATOR_RE = re.compile(
     r"\b(?:MACD|RSI|ATR|KDJ|EMA|SMA|VWAP|bollinger(?:\s+bands?)?|moving\s+average|"
     r"divergence|breakout|breakdown|pullback|golden\s+cross|death\s+cross|gap\s*fill|gap|fibonacci)\b|"
-    r"均线|背离|突破|回调|金叉|死叉|布林|缺口回补|缺口|斐波那契|订单流",
+    + ZH_INDICATOR,
     re.IGNORECASE,
 )
 
@@ -68,15 +89,14 @@ TRIGGER_RE = re.compile(
     r"\b(?:when|if|after|before|once|above|below|cross|crosses|break|breaks|"
     r"form|forms|confirm|close|closes|test|tests|bounce|retest|dip|pullback|"
     r"divergence|breakout|trend)\b|"
-    r"当|如果|一旦|跌破|突破|站上|站下|上穿|下穿|形成|出现|回到|接近|高于|低于|收在|超过|确认|"
-    r"回调|反弹|背离|金叉|死叉|缺口|顶背离|底背离|回踩|支撑|阻力|放量|缩量",
+    + ZH_TRIGGER,
     re.IGNORECASE,
 )
 
 ENTRY_RE = re.compile(
     r"\b(?:buy|buying|enter|entering|entry|go long|go short|open(?:s|ed)? (?:a )?(?:long|short|position)|"
     r"long entry|short entry|buy signal|sell signal)\b|"
-    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
+    + ZH_ENTRY_ACTION,
     re.IGNORECASE,
 )
 PROSE_ENTRY_RE = re.compile(
@@ -84,40 +104,40 @@ PROSE_ENTRY_RE = re.compile(
     r"signals? (?:a )?purchase|"
     r"open(?:s|ed)? (?:a )?(?:long|short|position)|"
     r"long entry|short entry|buy signal|sell signal)\b|"
-    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|进场做多|进场做空|买入点",
+    + ZH_ENTRY_ACTION,
     re.IGNORECASE,
 )
 
 EXIT_RE = re.compile(
     r"\b(?:sell|selling|exit|exiting|close(?:s|d)? (?:the )?(?:position|trade)|take[\s-]?profit|"
     r"profit target|target|trail(?:ing)? stop)\b|"
-    r"卖出|出场|离场|平仓|止盈|清仓|减仓|获利了结|目标",
+    + ZH_EXIT_ACTION + r"|" + ZH_TARGET_KEYWORD,
     re.IGNORECASE,
 )
 PROSE_EXIT_RE = re.compile(
     r"\b(?:sell|sells|selling|exit|exits|exiting|close(?:s|d)? (?:the )?(?:both |all )?(?:position|trade|trades|positions)|"
     r"sell signal|take[\s-]?profit|"
     r"profit target|target|trail(?:ing)? stop)\b|"
-    r"卖出|出场|离场|平仓|止盈|清仓|减仓|获利了结|目标",
+    + ZH_EXIT_ACTION + r"|" + ZH_TARGET_KEYWORD,
     re.IGNORECASE,
 )
 
 STOP_RE = re.compile(
     r"\b(?:stop[\s-]?loss|stop[\s-]?out|stop\s+at|initial stop|stops?\s+(?:at|below|above))\b|"
-    r"止损|止损位|保护止损|移动止损|保本",
+    + ZH_STOP_KEYWORD,
     re.IGNORECASE,
 )
 
 TARGET_RE = re.compile(
     r"\b(?:take[\s-]?profit|profit\s+target|target|targets|price target)\b|"
-    r"止盈|目标位|目标价|目标价|目标",
+    + ZH_TARGET_KEYWORD,
     re.IGNORECASE,
 )
 
 RISK_RE = re.compile(
     r"\b(?:risk(?:ing)?|position\s*siz\w*|lot\s*size|risk\s+per\s+trade|"
     r"percent of (?:the )?account|% of (?:the )?account)\b|"
-    r"仓位|风险|手数|亏账户|亏损上限|每笔.{0,6}%|百分之一|1%|\d+\s*%\s*(?:的)?(?:账户|本金|仓位|风险)",
+    + ZH_RISK + r"|风险|亏账户|亏损上限|每笔.{0,6}%|百分之一|1%|\d+\s*%\s*(?:的)?(?:账户|本金|仓位|风险)",
     re.IGNORECASE,
 )
 
@@ -160,42 +180,41 @@ PAID_WINDOW_RE = re.compile(
 )
 
 LONG_RE = re.compile(
-    r"做多|买入|买进|看涨|看多|低吸|抄底|底背离|\bbuy\b|\blong\b|go long|bullish|"
-    r"golden\s+cross|金叉",
+    ZH_LONG + r"|\bbuy\b|\blong\b|go long|bullish|golden\s+cross",
     re.IGNORECASE,
 )
 SHORT_RE = re.compile(
-    r"做空|卖出|卖空|看跌|看空|顶背离|\bsell\b|\bshort\b|go short|bearish|"
-    r"death\s+cross|死叉",
+    ZH_SHORT + r"|\bsell\b|\bshort\b|go short|bearish|death\s+cross",
     re.IGNORECASE,
 )
 
 REGIME_RE = re.compile(
-    r"震荡|横盘|趋势|牛市|熊市|区间|单边|range|sideways|trending|bull market|bear market|chop",
+    ZH_REGIME + r"|range|sideways|trending|bull market|bear market|chop",
     re.IGNORECASE,
 )
 
-# (timeframe, regex). First match position wins.
+# (timeframe, regex). First match position wins. Chinese forms live in
+# chinese.py so Traditional text, Chinese numerals and no-space text share one table.
 TIMEFRAME_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("1m", re.compile(r"(?<![\dA-Za-z])(?:1|一)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
-    ("5m", re.compile(r"(?<![\dA-Za-z])(?:5|五)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
-    ("15m", re.compile(r"(?<![\dA-Za-z])(?:15|十五)\s*(?:分钟|m(?![\w])|min(?:ute)?s?)", re.I)),
+    ("1m", re.compile(r"(?<![\dA-Za-z])1\s*(?:m(?![A-Za-z])|min(?:ute)?s?)", re.I)),
+    ("5m", re.compile(r"(?<![\dA-Za-z])5\s*(?:m(?![A-Za-z])|min(?:ute)?s?)", re.I)),
+    ("15m", re.compile(r"(?<![\dA-Za-z])15\s*(?:m(?![A-Za-z])|min(?:ute)?s?)", re.I)),
     ("1h", re.compile(
-        r"(?<![\dA-Za-z])(?:1|一)\s*(?:小时|h(?![\w])|hour(?:s)?)|小时图|hourly",
+        r"(?<![\dA-Za-z])1\s*(?:h(?![A-Za-z])|hours?)|hourly",
         re.I,
     )),
     ("4h", re.compile(
-        r"(?<![\dA-Za-z])(?:4|四)\s*(?:小时|h(?![\w])|hour(?:s)?)",
+        r"(?<![\dA-Za-z])4\s*(?:h(?![A-Za-z])|hours?)",
         re.I,
     )),
     ("daily", re.compile(
-        r"日线|日图|daily(?:\s+chart)?|day\s+chart|每天|日k|"
+        r"daily(?:\s+chart)?|day\s+chart|"
         r"trading\s+days?|today'?s\s+close|yesterday'?s\s+close|day'?s\s+range|"
         r"\b(?:\d+|N)[- ](?:trading\s+)?days?\b|\b\d+[- ]day\b",
         re.I,
     )),
-    ("weekly", re.compile(r"周线|周图|weekly|每周|周k", re.I)),
-]
+    ("weekly", re.compile(r"weekly", re.I)),
+] + ZH_TIMEFRAME_PATTERNS
 
 # Ordered alias patterns. Longer/more specific patterns come first.
 ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
@@ -235,7 +254,7 @@ ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"shopify|\bSHOP\b", re.I), "SHOP", "equity"),
     (re.compile(r"(?<![A-Za-z])meta(?![A-Za-z])", re.I), "META", "equity"),
     (re.compile(r"ralph|rocket\s*lab|\bRKLB\b", re.I), "RKLB", "equity"),
-]
+] + ZH_ASSET_ALIASES
 
 TICKER_RE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,5}(?:-[A-Z]{1,3})?)(?![A-Za-z0-9])")
 
@@ -276,28 +295,28 @@ def _load_universe_tickers() -> set[str] | None:
 UNIVERSE_TICKERS = _load_universe_tickers()
 
 FILTER_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("macd", re.compile(r"\bMACD\b", re.I)),
-    ("rsi", re.compile(r"\bRSI\b", re.I)),
-    ("atr", re.compile(r"\bATR\b", re.I)),
-    ("kdj", re.compile(r"\bKDJ\b", re.I)),
-    ("ema", re.compile(r"\bEMA\b", re.I)),
-    ("sma", re.compile(r"\bSMA\b", re.I)),
-    ("vwap", re.compile(r"\bVWAP\b", re.I)),
-    ("moving_average", re.compile(r"均线|moving\s+average", re.I)),
-    ("divergence", re.compile(r"背离|divergence", re.I)),
-    ("breakout", re.compile(r"突破|breakout", re.I)),
-    ("pullback", re.compile(r"回调|回踩|pullback", re.I)),
-    ("golden_cross", re.compile(r"金叉|golden\s+cross", re.I)),
-    ("death_cross", re.compile(r"死叉|death\s+cross", re.I)),
-    ("bollinger", re.compile(r"布林|bollinger", re.I)),
-    ("gap_fill", re.compile(r"缺口回补|gap\s*fill", re.I)),
-    ("gap", re.compile(r"缺口|\bgap\b", re.I)),
-    ("volume", re.compile(r"成交量|\bvolume\b", re.I)),
-    ("support", re.compile(r"支撑|\bsupport\b", re.I)),
-    ("resistance", re.compile(r"阻力|\bresistance\b", re.I)),
-    ("fibonacci", re.compile(r"斐波那契|fibonacci", re.I)),
-    ("trend", re.compile(r"趋势|\btrend(?:ing)?\b", re.I)),
-    ("order_flow", re.compile(r"订单流|order\s*flow", re.I)),
+    ("macd", re.compile(r"\bMACD\b|" + ZH_FILTER_FRAGMENTS["macd"], re.I)),
+    ("rsi", re.compile(r"\bRSI\b|" + ZH_FILTER_FRAGMENTS["rsi"], re.I)),
+    ("atr", re.compile(r"\bATR\b|" + ZH_FILTER_FRAGMENTS["atr"], re.I)),
+    ("kdj", re.compile(r"\bKDJ\b|" + ZH_FILTER_FRAGMENTS["kdj"], re.I)),
+    ("ema", re.compile(r"\bEMA\b|" + ZH_FILTER_FRAGMENTS["ema"], re.I)),
+    ("sma", re.compile(r"\bSMA\b|" + ZH_FILTER_FRAGMENTS["sma"], re.I)),
+    ("vwap", re.compile(r"\bVWAP\b|" + ZH_FILTER_FRAGMENTS["vwap"], re.I)),
+    ("moving_average", re.compile(r"moving\s+average|" + ZH_FILTER_FRAGMENTS["moving_average"], re.I)),
+    ("divergence", re.compile(r"divergence|" + ZH_FILTER_FRAGMENTS["divergence"], re.I)),
+    ("breakout", re.compile(r"breakout|" + ZH_FILTER_FRAGMENTS["breakout"], re.I)),
+    ("pullback", re.compile(r"pullback|" + ZH_FILTER_FRAGMENTS["pullback"], re.I)),
+    ("golden_cross", re.compile(r"golden\s+cross|" + ZH_FILTER_FRAGMENTS["golden_cross"], re.I)),
+    ("death_cross", re.compile(r"death\s+cross|" + ZH_FILTER_FRAGMENTS["death_cross"], re.I)),
+    ("bollinger", re.compile(r"bollinger|" + ZH_FILTER_FRAGMENTS["bollinger"], re.I)),
+    ("gap_fill", re.compile(r"gap\s*fill|" + ZH_FILTER_FRAGMENTS["gap_fill"], re.I)),
+    ("gap", re.compile(r"\bgap\b|" + ZH_FILTER_FRAGMENTS["gap"], re.I)),
+    ("volume", re.compile(r"\bvolume\b|" + ZH_FILTER_FRAGMENTS["volume"], re.I)),
+    ("support", re.compile(r"\bsupport\b|" + ZH_FILTER_FRAGMENTS["support"], re.I)),
+    ("resistance", re.compile(r"\bresistance\b|" + ZH_FILTER_FRAGMENTS["resistance"], re.I)),
+    ("fibonacci", re.compile(r"fibonacci|" + ZH_FILTER_FRAGMENTS["fibonacci"], re.I)),
+    ("trend", re.compile(r"\btrend(?:ing)?\b|" + ZH_FILTER_FRAGMENTS["trend"], re.I)),
+    ("order_flow", re.compile(r"order\s*flow|" + ZH_FILTER_FRAGMENTS["order_flow"], re.I)),
 ]
 
 WIN_RATE_RE = re.compile(
@@ -413,7 +432,11 @@ def split_sentences(text: str) -> list[str]:
         part = " ".join(part.split())
         if not part:
             continue
-        if cjk_ratio(part) > 0.15 and len(part) > 60 and ("，" in part or "," in part):
+        # Chinese clauses often separate entry, stop and exit with a full-width
+        # comma; split them so each rule part stays a separate sentence. Short
+        # action-only pieces stay available through the quote window. English
+        # commas are not split.
+        if cjk_ratio(part) > 0.15 and ("，" in part or "," in part):
             for sub in re.split(r"[，,]", part):
                 append_unit(sub)
         else:
@@ -469,7 +492,7 @@ def parse_number_token(token: str) -> float | int | None:
     """
     if token is None:
         return None
-    raw = str(token).strip().replace(",", "").replace("，", "")
+    raw = unicodedata.normalize("NFKC", str(token)).strip().replace(",", "").replace("，", "")
     if not raw:
         return None
     raw = raw.replace(" ", "")
@@ -535,6 +558,7 @@ def parse_chinese_number(token: str) -> float | int | None:
 # ---------------------------------------------------------------------------
 
 def detect_timeframe(text: str) -> str | None:
+    text = normalize_for_detection(text)
     hits: list[tuple[int, str]] = []
     for tf, pattern in TIMEFRAME_PATTERNS:
         m = pattern.search(text)
@@ -548,6 +572,7 @@ def detect_timeframe(text: str) -> str | None:
 
 def detect_assets(text: str) -> tuple[list[str], str | None]:
     """Return (canonical assets in text order, asset_class)."""
+    text = normalize_for_detection(text)
     found: list[tuple[int, str, str]] = []
     occupied: list[tuple[int, int]] = []
 
@@ -596,6 +621,7 @@ def detect_assets(text: str) -> tuple[list[str], str | None]:
 
 
 def detect_direction(text: str) -> str | None:
+    text = normalize_for_detection(text)
     long_hit = bool(LONG_RE.search(text))
     short_hit = bool(SHORT_RE.search(text))
     if long_hit and short_hit:
@@ -610,15 +636,18 @@ def detect_direction(text: str) -> str | None:
 
 
 def detect_regime(text: str) -> str | None:
+    text = normalize_for_detection(text)
     m = REGIME_RE.search(text)
     return m.group(0) if m else None
 
 
 def detect_filters(text: str) -> list[str]:
+    text = normalize_for_detection(text)
     return [name for name, pattern in FILTER_PATTERNS if pattern.search(text)]
 
 
 def extract_claimed_numbers(text: str) -> dict[str, Any]:
+    text = normalize_for_detection(text)
     numbers: dict[str, Any] = {
         "win_rate_pct": None,
         "return_pct": None,
@@ -722,9 +751,16 @@ def _first_matching(sentences: list[str], pattern: re.Pattern[str]) -> str | Non
 
 
 def _is_candidate_sentence(sentence: str, prose: bool = False) -> bool:
+    sentence = normalize_for_detection(sentence)
     if len(sentence.strip()) < 8:
         return False
     if NOISE_RE.search(sentence) or PROMO_RE.search(sentence):
+        return False
+    if ZH_DISCLAIMER_RE.search(sentence) or ZH_TALK_RE.search(sentence):
+        return False
+    if ZH_NEGATED_RISK_RE.search(sentence) and not re.search(
+        rf"(?:{ZH_ENTRY_ACTION})|(?:{ZH_EXIT_ACTION})", sentence, re.I
+    ):
         return False
     if BIO_NEWS_RE.search(sentence):
         has_hard_rule = bool(
@@ -750,7 +786,7 @@ def _is_candidate_sentence(sentence: str, prose: bool = False) -> bool:
 _NEGATED_RISK_SENTENCE_RE = re.compile(
     r"\b(?:no|without|not|never|none|zero)\b[^.!?]{0,40}"
     r"\b(?:stop[\s-]?loss(?:es)?|stop(?:s)?|trailing\s+stop|profit\s+target(?:s)?|target(?:s)?)\b|"
-    r"(?:没有|无|不设|不设置|不用)[^。！？]{0,20}(?:止损|止盈|目标)",
+    r"(?:没有|无|不设|不设置|不用|不止)[^。！？]{0,20}(?:止损|止盈|目标)",
     re.I,
 )
 
@@ -769,6 +805,7 @@ def _classify_rule_fields(
     # Keep the original loose rule fields so candidate identity and counts stay
     # stable; the stricter complete-rule detector drives testability and
     # rules_normalised.
+    sentences = [normalize_for_detection(s) for s in sentences]
     entry = _first_matching(sentences, PROSE_ENTRY_RE if prose else ENTRY_RE)
     stop = _clear_negated(_first_matching(sentences, STOP_RE))
     target = _clear_negated(_first_matching(sentences, TARGET_RE))
@@ -1341,7 +1378,11 @@ def _claim_from_window(
     claim["confidence"] = confidence
     claim["testability"] = testability
     claim["testability_reason"] = reason
-    if testability == "partly_testable" and claim["channel"] in CREDIBLE_CHANNELS:
+    if testability == "partly_testable" and (
+        claim["channel"] in CREDIBLE_CHANNELS
+        or contains_zh(str(claim.get("quoted_text") or ""))
+        or str(claim.get("language") or "").lower().startswith("zh")
+    ):
         missing = one_field_missing(reason)
         if missing:
             claim["missing_field"] = missing

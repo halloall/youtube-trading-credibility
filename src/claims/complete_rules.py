@@ -17,8 +17,19 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .chinese import (
+    CN_NUM,
+    ZH_COMPARISON_ABOVE,
+    ZH_ENTRY_ACTION,
+    ZH_EXIT_ACTION,
+    ZH_MA_SHORTHAND,
+    ZH_STOP_KEYWORD,
+    ZH_TARGET_KEYWORD,
+    normalize_for_detection,
+)
+
 _NUM = r"(?:\d+(?:\.\d+)?|[零〇一二三四五六七八九十百千万两]+)"
-NUMBER_RE = re.compile(rf"(?<![\w])(?:\d+(?:\.\d+)?|百分之\s*{_NUM}|{_NUM}\s*(?:倍|成|个点|点|美元|块|元))")
+NUMBER_RE = re.compile(rf"(?<![A-Za-z0-9])(?:\d+(?:\.\d+)?|百分之\s*{_NUM}|{_NUM}\s*(?:倍|成|个点|点|美元|块|元))")
 
 # ---------------------------------------------------------------------------
 # Vocabulary (English + Chinese)
@@ -41,7 +52,7 @@ INDICATOR_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("ATR", re.compile(rf"{_EN}ATR{_EN_END}", re.I)),
     ("EMA", re.compile(rf"{_EN}EMA{_EN_END}|exponential\s+moving\s+average(?:s)?|指数移动平均线", re.I)),
     ("SMA", re.compile(rf"{_EN}SMA{_EN_END}|simple\s+moving\s+average(?:s)?|简单移动平均线", re.I)),
-    ("MA", re.compile(rf"{_EN}MA{_EN_END}|moving\s+average(?:s)?|均线|移动平均线", re.I)),
+    ("MA", re.compile(rf"{_EN}MA{_EN_END}|moving\s+average(?:s)?|均线|移动平均线|" + ZH_MA_SHORTHAND, re.I)),
     ("KDJ", re.compile(rf"{_EN}KDJ{_EN_END}", re.I)),
     ("VWAP", re.compile(rf"{_EN}VWAP{_EN_END}|成交量加权均价|均价线", re.I)),
     ("BOLLINGER", re.compile(rf"{_EN}bollinger(?:\s+bands?)?{_EN_END}|布林", re.I)),
@@ -83,7 +94,8 @@ PRICE_TERM_RE = re.compile("|".join(f"(?:{p.pattern})" for _, p in PRICE_TERM_PA
 
 COMPARISON_ABOVE_RE = re.compile(
     r"\b(?:above|over|greater\s+than|higher\s+than|breaks?\s+above|closes?\s+above|"
-    r"cross(?:es)?\s+(?:above|over)|>)\b|高于|超过|站上|上穿|上破|上方|上面|之上|突破|越过",
+    r"cross(?:es)?\s+(?:above|over)|>)\b|高于|超过|站上|上穿|上破|上方|上面|之上|突破|越过|"
+    + ZH_COMPARISON_ABOVE,
     re.I,
 )
 COMPARISON_BELOW_RE = re.compile(
@@ -96,7 +108,7 @@ TRIGGER_RE = re.compile(
     r"\b(?:when|if|before|after|once|whenever|on|upon|"
     r"confirm(?:s|ed|ation)?|pullback|pull\s+back|"
     r"retest|bounce|test(?:s|ed)?|touch(?:es|ed)?|reach(?:es|ed)?|approach(?:es|ed)?)\b|"
-    r"当|如果|一旦|在|回踩|回抽|回调|反弹|确认|收在|收盘|形成|出现|接近|触及|达到|涨到|跌到|守住|失守|等到",
+    r"当|如果|一旦|在|回踩|回抽|回调|反弹|确认|收在|收盘|形成|出现|接近|触及|达到|涨到|跌到|守住|失守|等到|站稳",
     re.I,
 )
 
@@ -107,7 +119,7 @@ ENTRY_ACTION_RE = re.compile(
     r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
     r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
-    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|买入点|进场做多|进场做空|做多头|做空头",
+    + ZH_ENTRY_ACTION,
     re.I,
 )
 PROSE_ENTRY_ACTION_RE = re.compile(
@@ -120,20 +132,20 @@ PROSE_ENTRY_ACTION_RE = re.compile(
     r"initiat(?:e|es|ed)\s+(?:a\s+)?(?:long|short)(?:\s+position)?|"
     r"long\s+entry|short\s+entry|buy\s+signal|sell\s+signal)\b|"
     r"(?<![\w-])(?:short|shorts|shorted)(?![\w-])(?!\s+term\b)|"
-    r"买入|买进|进场|入场|开仓|做多|做空|建仓|加仓|买入点|进场做多|进场做空|做多头|做空头",
+    + ZH_ENTRY_ACTION,
     re.I,
 )
 
 STOP_KEYWORD_RE = re.compile(
     r"\b(?:stop[\s-]?loss|stop[\s-]?out|stop\s+(?:at|below|above|is|placed|goes)|initial\s+stop|"
     r"protective\s+stop|trailing\s+stop|invalidat(?:ed|ion|es)|invalid)\b|"
-    r"止损|止损位|保护止损|移动止损|保本|作废|失效",
+    + ZH_STOP_KEYWORD + r"|作废|失效",
     re.I,
 )
 
 TARGET_KEYWORD_RE = re.compile(
     r"\b(?:take[\s-]?profit|profit\s+target|price\s+target|target(?:s|ed)?)\b|"
-    r"止盈|目标位|目标价|目标",
+    + ZH_TARGET_KEYWORD,
     re.I,
 )
 
@@ -144,7 +156,7 @@ EXIT_ACTION_RE = re.compile(
     r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
     r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
     r"trail(?:ing)?\s+stop\s+(?:to|up|below|above)|move\s+(?:the\s+)?stop)\b|"
-    r"卖出|出场|离场|平仓|减仓|清仓|获利了结|卖掉|卖掉|先卖|减掉|平掉|了结|就走|就卖|便走|就离场",
+    + ZH_EXIT_ACTION + r"|就走|就卖|便走|就离场",
     re.I,
 )
 PROSE_EXIT_ACTION_RE = re.compile(
@@ -155,7 +167,7 @@ PROSE_EXIT_ACTION_RE = re.compile(
     r"at\s+(?:the\s+)?(?:close|open|target|resistance|support|high|low|price|\d)|\d+\s*%|"
     r"when|if|once|after)|hold(?:ing)?\s+(?:until|for|through)|"
     r"trail(?:ing)?\s+stop\s+(?:to|up|below|above)|move\s+(?:the\s+)?stop)\b|"
-    r"卖出|出场|离场|平仓|减仓|清仓|获利了结|卖掉|卖掉|先卖|减掉|平掉|了结|就走|就卖|便走|就离场",
+    + ZH_EXIT_ACTION + r"|就走|就卖|便走|就离场",
     re.I,
 )
 STOP_LEVEL_RE = re.compile(
@@ -222,7 +234,7 @@ def _nearby_operator(sentence: str, start: int, end: int) -> str | None:
         (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:cross(?:es)?\s+(?:the\s+)?)", "cross_above"),
         (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:above|over|greater\s+than|higher\s+than)\b", "above"),
         (r"^\s*(?:is\s+|stays?\s+|remains?\s+)?(?:below|under|less\s+than|lower\s+than)\b", "below"),
-        (r"^\s*(?:高于|超过|站上|上方|上穿|上破)", "above"),
+        (r"^\s*(?:高于|超过|站上|站稳|上方|上穿|上破)", "above"),
         (r"^\s*(?:低于|跌破|下方|下穿|下破)", "below"),
     ]
     for pat, label in suffix_checks:
@@ -234,7 +246,7 @@ def _nearby_operator(sentence: str, start: int, end: int) -> str | None:
         (r"\bcross(?:es)?\s+below\b|下穿|死叉", "cross_below"),
         (r"\bbreaks?\s+above\b|突破", "breaks_above"),
         (r"\bbreaks?\s+below\b|跌破", "breaks_below"),
-        (r"\b(?:above|over|greater\s+than|higher\s+than)\b|高于|超过|站上|上方", "above"),
+        (r"\b(?:above|over|greater\s+than|higher\s+than)\b|高于|超过|站上|站稳|上方", "above"),
         (r"\b(?:below|under|less\s+than|lower\s+than)\b|低于|下方", "below"),
     ]
     best: tuple[int, str] | None = None
@@ -248,10 +260,16 @@ def _nearby_operator(sentence: str, start: int, end: int) -> str | None:
 def _nearby_period(sentence: str, start: int, end: int, name: str) -> float | None:
     # Only accept a period attached to this indicator occurrence, not another
     # indicator in the same sentence (e.g. "200均线并且ADX" must not give ADX
-    # period 200).
+    # period 200). Chinese shorthand "20日线" carries the period inside the
+    # match; Arabic and Chinese numerals are both accepted.
+    match_text = sentence[start:end]
+    m_self = re.search(rf"({CN_NUM})\s*(?:日|天|周|周期)?\s*[线線]", match_text)
+    if m_self:
+        return _parse_num(m_self.group(1))
     prefix = sentence[max(0, start - 32):start]
     m = re.search(
-        r"(?:^|[^\d])(\d+)\s*(?:(?:-|\s)*(?:period|day|bar|日|天|周期|根))?(?:\s*[,and&]\s*\d+\s*)*(?:-|\s)*$",
+        rf"(?:^|[^\d])({CN_NUM})\s*(?:(?:-|\s)*(?:period|day|bar|日|天|周期|根))?"
+        r"(?:\s*[,and&]\s*\d+\s*)*(?:-|\s)*$",
         prefix,
         re.I,
     )
@@ -259,11 +277,11 @@ def _nearby_period(sentence: str, start: int, end: int, name: str) -> float | No
         return _parse_num(m.group(1))
     # Lists such as "20, 50 and 100-period moving averages": use the nearest
     # (last) number in the prefix.
-    nums = re.findall(r"\d+", prefix)
+    nums = re.findall(rf"{CN_NUM}", prefix)
     if nums and re.search(r"[,and&\s-]+$", prefix, re.I):
         return _parse_num(nums[-1])
     suffix = sentence[end:min(len(sentence), end + 12)]
-    m = re.search(r"^\s*\(?\s*(\d+)", suffix)
+    m = re.search(rf"^\s*\(?\s*({CN_NUM})", suffix)
     if m:
         return _parse_num(m.group(1))
     return None
@@ -449,7 +467,7 @@ def _entry_condition_sentences(sentences: list[str]) -> list[str]:
 _NEGATED_RISK_RE = re.compile(
     r"\b(?:no|without|not|never|none|zero)\b[^.!?]{0,40}"
     r"\b(?:stop[\s-]?loss(?:es)?|stop(?:s)?|trailing\s+stop|profit\s+target(?:s)?|target(?:s)?)\b|"
-    r"(?:没有|无|不设|不设置|不用)[^。！？]{0,20}(?:止损|止盈|目标)",
+    r"(?:没有|无|不设|不设置|不用|不止)[^。！？]{0,20}(?:止损|止盈|目标)",
     re.I,
 )
 
@@ -806,6 +824,21 @@ def _normalise_target(
             "fraction": fraction,
             "text": sentence[:500],
         }
+    # Explicit price / dollar target, e.g. "target 20 dollars" or "目标价20元".
+    pm = re.search(rf"({_NUM})\s*(点|个点|美元|块钱|元|points?|usd|dollars?)", sentence, re.I)
+    if pm:
+        unit_raw = pm.group(2).lower()
+        unit = "points" if ("点" in unit_raw or "point" in unit_raw) else "price"
+        return {
+            "block": "price_level",
+            "indicator": _nearest_price_term(sentence),
+            "operator": op,
+            "period": None,
+            "value": _parse_num(pm.group(1)),
+            "unit": unit,
+            "fraction": fraction,
+            "text": sentence[:500],
+        }
     # Price level / indicator target.
     ind_name, period = _nearest_indicator(sentence)
     term = _nearest_price_term(sentence)
@@ -859,6 +892,7 @@ def _normalise_target(
 
 def analyze_rule_sentences(sentences: list[str], prose: bool = False) -> dict[str, Any]:
     """Detect the three rule parts and normalise them; no guessing."""
+    sentences = [normalize_for_detection(s) for s in sentences]
     entry_sentences = [s for s in sentences if _entry_action_present(s, prose)]
     def condition_at(index: int, sentence: str) -> bool:
         if _has_condition_content(sentence, prose):

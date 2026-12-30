@@ -2,6 +2,14 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-30 (Chinese and mixed-language rule patterns)
+
+- Added `src/claims/chinese.py` and wired it into `src/claims/extractor.py` and `src/claims/complete_rules.py`. The module normalises Chinese text for matching only (NFKC plus a Traditional-to-Simplified trading character map; stored quotes keep original characters), matches no-space Chinese, full-width punctuation/digits, mixed English indicator names next to Chinese (lookarounds instead of `\b`), and Chinese numerals (`百分之五`, `三成仓`, `二十日`, `两倍止损幅度`). Chinese full-width commas split rule clauses; `5日线`/`20日线`/`五日线` are moving-average periods, not the daily timeframe.
+- Patterns: 7 Chinese timeframe patterns, 57 asset alias patterns (merged with the existing alias table), 22 filter patterns, 12 rule-part groups with 266 top-level alternatives, 7 Chinese number regexes (`百分之…`, `…%`, `三成`, fraction, period), 3 non-rule guards (disclaimer, reported speech/commentary, negated stop). Same claim output fields as English; `field_source` stays `null` unless the existing `post_header`/reviewed `quote` fill applies. Chinese/mixed partly_testable claims with one missing field now carry `missing_field` and the existing `short_reason` instead of a guessed field.
+- Sample read only: 286 stored Chinese transcripts (投机实验室 81, 美股投资网 122, 罗尼交易指南 48, Money or Life 18, XTrader猫姐美股 12, 牛顿师兄 5) and 32 Chinese blog posts (罗尼 Telegram 5, 美股投资网 27); new channels (已泰, 交易倫 - AT, 布欧的量化日记, 罗尼的图表, 美投讲美股) have no stored transcripts yet, only titles. Most stored Chinese text is spoken commentary/news/ASR noise; rule sentences are sparse.
+- Added `tests/claims/test_zh_patterns.py` (10 offline tests: 6 positive fixture rules, partial/negated cases with `short_reason`, 6 negatives) and `docs/claims-zh.md` (observed patterns, counts, deliberately not parsed). No claim pipeline run, no `data/`, `specs/`, `src/site/` or workflow data change. Full pytest passed.
+- Open: new Chinese channels need transcripts (Apify captions or whisper) before their Chinese rules can become claims; rare Traditional characters and ASR homophones stay unmatched by design.
+
 ## 2026-12-30 (Nine zero-transcript channels: Apify actor free-tier allowance stopped backfill at 0 runs)
 
 - Tracked channels with 0 transcripts: the 9 channels promoted 2026-12-29 (`Swing Trading and Coffee`, `Simple Swing Trading`, `Day Trading Geek`, `美股大数据`, `罗尼的图表`, `AI賦能:量化交易策略Lab(原財富自由大師的頻道)`, `Trade with Pat`, `布欧的量化日记`, `美投讲美股`). All 9 stayed at 0 transcripts (`ok`). The 53 RSS-only catalog ids that are not in the upload listings returned no dataset row and tripped the 5-failure streak; fixed in `src/youtube/runner.py` so missing Apify rows become terminal `unavailable/no_transcript_found` without a failure streak (commit `4e61b623`). The next backfill run then sent 600 requests in 7 batch calls and got 0 transcripts, 0 no-captions, 600 missing rows, 0 Apify runs.
