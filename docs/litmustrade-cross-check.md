@@ -1,0 +1,257 @@
+# litmustrade.live snapshot and cross-check
+
+Snapshot date: 2026-12-31. Source: public free pages of https://litmustrade.live/c/ and https://litmustrade.live/c/<slug>/ (plain curl/requests, no login, no paid access). Raw HTML is cached outside git in `data/_cache/litmustrade/`. Facts come from the page text only; a missing value stays blank.
+
+## Counts in the snapshot
+
+- Channels: **665** — Proof 30, Weak edge 100, Breakeven 171, Didn't hold up 359, Too few trades 5.
+- Test rows (from the 'Every test we ran' table on each channel page): **1712**.
+- Channels with a parsed channel page: **665**.
+
+## Cross-check against our lists
+
+Match rule: litmustrade handle (case-insensitive) or channel name against `data/youtube/channels.yaml` (tracked) and `data/youtube/candidates.yaml` (candidate). Litmus Trade names can differ from ours; ICT on litmustrade is `@InnerCircleTrader`, our The Inner Circle Trader.
+
+| Group | Channels on litmustrade |
+| --- | --- |
+| tracked (`data/youtube/channels.yaml`) | 7 |
+| candidate (`data/youtube/candidates.yaml` candidates) | 5 |
+| skipped (`data/youtube/candidates.yaml` skipped list) | 1 |
+| not tracked | 652 |
+| total | 665 |
+
+The Trading Channel is your candidate, but in `data/youtube/candidates.yaml` it sits in the `skipped:` list (reason: inactive since 2024), not in the `candidates:` list. It is counted under skipped.
+
+### Our channels on litmustrade
+
+| Our channel | Slug | Litmus name | Verdict | Strategy label | Main test | Trades | Measured win | Versions profitable | Shared-test note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| The Trading Channel | `thetradingchannel` | The Trading Channel | Weak edge | Shallow pullback | BTC (2021-26) | 283 | 48% | 8 / 8 |  |
+| Data Trader | `datatraders` | Data Trader | Weak edge | MACD cross | Gold 4h (2021-2026) | 169 | 44% | 10 / 12 |  |
+| Financial Wisdom | `financialwisdom` | Financial Wisdom | Weak edge | 10-month moving average timing | Nasdaq 100 (QQQ, 1999-2026) | 26 | 46% | 0 / 3 |  |
+| Swing Trading and Coffee | `swingtradingandcoffee` | Swing Trading and Coffee | Weak edge | 21 EMA | Nasdaq 100 (QQQ daily, 1999-2026) | 97 | 42% | 8 / 8 |  |
+| Booming Bulls | `boomingbulls` | Booming Bulls | Breakeven | Gold value-area trap | Gold (12 months) | 363 | 34% | 33 / 72 |  |
+| Raghee Horner | `ragheehorner` | Raghee Horner | Breakeven | 30-min opening range | Nasdaq 100 (34 months) | 341 | 52% | 8 / 12 |  |
+| Simple Swing Trading | `simpleswingtrading` | Simple Swing Trading | Breakeven | Buy ETF at 50-day low | Nasdaq (QQQ, 1999-2026) | 57 | 93% | 9 / 9 |  |
+| The Inner Circle Trader | `innercircletrader` | ICT | Didn't hold up | OTE in London killzone | Gold (12 months) | 184 | 33% | 2 / 36 |  |
+| TradingLab | `tradinglabofficial` | TradingLab | Didn't hold up | Bollinger | Gold (2021-26) | 402 | 56% | 0 / 12 |  |
+| SMB Capital | `smbcapital` | SMB Capital | Didn't hold up | Raschke 'Anti' 3/10/16 oscillator | BTC (2021-26) | 2248 | 49% | 0 / 18 |  |
+| The Rumers | `the.rumers` | The Rumers | Didn't hold up | Box Theory | Gold (11 years, 2015-2026) | 1533 | 32% | 0 / 8 |  |
+| Trade with Pat | `tradewithpat` | Trade with Pat | Didn't hold up | Displacement opening-range breakout | S&P 500 (15 months) | 176 | 38% | 2 / 27 |  |
+| EllyDTrades | `makemoneytradingoptions` | EllyDTrades | Didn't hold up | First close beyond yesterday's high/low | S&P 500 5-min (16 years, 2010-2026) | 3527 | 46% | 0 / 5 |  |
+
+### Hand-check verification
+
+Your quick hand check, checked against the parsed snapshot:
+
+| Our channel | Our list | Hand-check verdict | Litmus name | Slug | Result |
+| --- | --- | --- | --- | --- | --- |
+| The Rumers | tracked | Didn't hold up | The Rumers | the.rumers | match (Didn't hold up) |
+| The Inner Circle Trader | tracked | Didn't hold up | ICT | innercircletrader | match (Didn't hold up) |
+| Trade with Pat | tracked | Didn't hold up | Trade with Pat | tradewithpat | match (Didn't hold up) |
+| Swing Trading and Coffee | tracked | Weak edge | Swing Trading and Coffee | swingtradingandcoffee | match (Weak edge) |
+| Financial Wisdom | tracked | Weak edge | Financial Wisdom | financialwisdom | match (Weak edge) |
+| Data Trader | tracked | Weak edge | Data Trader | datatraders | match (Weak edge) |
+| Simple Swing Trading | tracked | Breakeven | Simple Swing Trading | simpleswingtrading | match (Breakeven) |
+| The Trading Channel | candidate (skipped list) | Weak edge | The Trading Channel | thetradingchannel | match (Weak edge) |
+
+**None of our tracked channels or candidates is Proof on litmustrade.**
+
+Note: Quantified Strategies is Proof on litmustrade. It is not in `channels.yaml` or `candidates.yaml`; we cover it as a written source in `data/youtube/sources.yaml` and `config/claims_sources.yaml`.
+
+## Proof channels we do not track (30)
+
+| Channel | Slug | Handle | Subscribers | Strategy label | Main test | Trades | Claimed win | Measured win | Versions profitable | Shared-test note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rayner Teo | `tradingwithrayner` | tradingwithrayner | 2.2M | RSI pullback | S&P 500 (SPY, 1993-2026) | 49 | 89% | 80% | 72 / 72 |  |
+| Adam Khoo | `adamkhoo` | AdamKhoo | 1.1M | Swing pullback to 50 MA | S&P 500 (SPY, 1993-2026) | 102 |  | 47% | 36 / 36 |  |
+| Trading Psychology Stick | `tradingpsychologystick` | TradingPsychologyStick | 65K | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 |  | 44% | 5 / 5 | same test shared with 3 other channels |
+| Critical Trading | `criticaltrading` | CriticalTrading | 44K | Williams %R | S&P 500 (SPY daily, 1993-2026) | 237 |  | 81% | 8 / 8 |  |
+| Quantified Strategies | `quantifiedstrategies` | QuantifiedStrategies | 35K | Turn of the month | S&P 500 (SPY, 1993-2026) | 405 |  | 63% | 12 / 12 |  |
+| Ali Casey \| StatOasis | `statoasis` | StatOasis | 24K | Double 7s | S&P 500 (SPY daily, 1993-2026) | 418 | 75% | 74% | 12 / 12 |  |
+| Learn To Trade Group | `learntotradeofficial` | Learntotradeofficial | 20K | Ichimoku | Bitcoin 4-hour (2017-2026) | 282 |  | 32% | 5 / 5 | same test shared with 1 other channel |
+| ThinkMarkets | `thinkmarketsglobal` | ThinkMarketsglobal | 15K | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 |  | 44% | 5 / 5 | same test shared with 3 other channels |
+| Kevin Cortese | `kevincortese7751` | kevincortese7751 | 11K | Ichimoku | Bitcoin 4-hour (2017-2026) | 282 |  | 32% | 5 / 5 | same test shared with 1 other channel |
+| Trading with FYERS | `tradingwithfyers` | TradingwithFyers | 11K | Range breakout | Nifty 50 1-min (11 years, 2015-2026) | 2646 |  | 53% | 41 / 54 |  |
+| Shaun Overton | `shaunoverton` | ShaunOverton | 11K | Double 7s | S&P 500 (SPY daily, 1993-2026) | 418 | 60% | 74% | 12 / 12 |  |
+| Dillon Trades | `dillontrades` | DillonTrades | 9K | Close under the 20-day Donchian low | S&P 500 (SPY daily, 1993-2026) | 89 | 60% | 48% | 9 / 9 |  |
+| Mastering TQQQ Trading | `masteringtqqqtrading` | MasteringTQQQTrading | 4K | Buy RSI | Nasdaq 100 (QQQ daily, 1999-2026) | 202 |  | 70% | 18 / 18 |  |
+| Rayna Insights | `tradingwithrayna` | tradingwithrayna | 4K | Connors RSI | S&P 500 (SPY, 1993-2026) | 263 |  | 75% | 12 / 12 |  |
+| MarketClub | `marketclub` | marketclub | 4K | Donchian channel | Bitcoin daily (2017-2026) | 86 |  | 38% | 4 / 4 |  |
+| TRADE AKR | `tradeakr` | tradeakr | 3K | Close beyond the 20-bar Donchian channel | Bitcoin daily (2017-2026) | 88 |  | 44% | 5 / 5 |  |
+| Tradingade | `tradingadeofficial` | TradingadeOfficial | 3K | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 |  | 44% | 5 / 5 | same test shared with 3 other channels |
+| Project Trade | `projecttrade365` | projecttrade365 | 2K | RSI | S&P 500 (SPY daily, 1993-2026) | 168 |  | 76% | 16 / 16 |  |
+| Algorithmic Trading With Jeff Swanson | `algotradingwithjeff` | AlgoTradingWithJeff | 2K | Connors RSI | S&P 500 (SPY, 1993-2026) | 423 |  | 75% | 12 / 12 |  |
+| TheJourneymanInvestor | `thejourneymaninvestor6087` | thejourneymaninvestor6087 | 2K | Close back | S&P 500 (SPY daily, 1993-2026) | 85 | 93% | 85% | 18 / 18 |  |
+| Financial Strategist | `financialstrategist04` | FinancialStrategist04 | 2K | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 |  | 44% | 5 / 5 | same test shared with 3 other channels |
+| TradingMarkets | `tradingmarkets7835` | tradingmarkets7835 | 1K | 3 lower highs | S&P 500 (SPY daily, 1993-2026) | 160 | 88% | 75% | 12 / 12 |  |
+| Relaxed Trader | `relaxedtrader` | relaxedtrader | 948 | Williams VixFix spike | S&P 500 (SPY daily, 1993-2026) | 187 | 80% | 77% | 12 / 12 |  |
+| Jonee de Leon | `1minutemarketmastery` | 1minutemarketmastery | 449 | Close under EMA10 | S&P 500 (SPY daily, 1993-2026) | 307 |  | 45% | 24 / 24 |  |
+| Curtis Daniel Jr | `curtis_daniel_jr` | curtis_daniel_jr | 388 | RSI | S&P 500 (SPY daily, 1993-2026) | 161 | 73% | 75% | 16 / 16 |  |
+| Nhuga | `nhugaofficial` | NhugaOfficial | 204 | Turtle breakout | Bitcoin 4-hour (2017-2026) | 166 |  | 39% | 6 / 6 |  |
+| Pursuit of Edge | `pursuitofedge` | pursuitofedge | 153 | Buy the open 2% under the close 2 days ago | TQQQ (3x Nasdaq) daily, 2010-2026 | 521 |  | 60% | 36 / 36 |  |
+| Backtested Strategies | `backtestedstrategieslab` | BacktestedStrategiesLab | 20 | RSI | S&P 500 (SPY daily, 1993-2026) | 263 | 74% | 76% | 16 / 16 |  |
+| Trading to Freedom | `tradingtofreedom7717` | tradingtofreedom7717 | 17 | Price above the 200 EMA + Parabolic SAR… | Bitcoin 4-hour (2017-2026) | 455 |  | 56% | 5 / 5 |  |
+| Marvin | `marvin3209` | marvin3209 | 2 | RSI… | S&P 500 (SPY daily, 1993-2026) | 530 |  | 75% | 18 / 18 |  |
+
+## Weak edge channels we do not track (96)
+
+| Channel | Slug | Handle | Subscribers | Strategy label | Main test | Trades | Claimed win | Measured win | Versions profitable | Shared-test note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Craig Percoco | `craig_percoco` | craig_percoco | 1.4M | NY-open fair value gap | Nasdaq 100 1-min (16 years, 2010-2026) | 3807 |  | 33% | 10 / 12 |  |
+| Patrick Boyle | `pboyle` | PBoyle | 1.4M | Sell in May | S&P 500 (SPY daily, 1993-2026) | 33 |  |  | 0 / 4 |  |
+| 5paisa | `5paisa` | 5paisa | 1.1M | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2858 |  | 47% | 6 / 6 | same test shared with 3 other channels |
+| Tori Trades | `toritrades` | ToriTrades | 739K | Trend line break | Gold (2021-26) | 176 |  | 44% | 14 / 18 |  |
+| Jeffrey Benson Forex | `jeffreybenson` | JeffreyBenson | 616K | 4-hour | EURUSD 4-hour (2015-2026) | 619 |  | 31% | 4 / 4 |  |
+| TradingView | `tradingview` | TradingView | 416K | Parabolic SAR flip on the side of the 50 EMA | Bitcoin 4-hour (2017-2026) | 850 |  | 40% | 5 / 5 |  |
+| Pravin Khetan | `pravinkhetan` | PravinKhetan | 384K | First 30-minute candle high/low | S&P 500 1-min (16 years, 2010-2026) | 4008 |  | 42% | 0 / 8 | same test shared with 1 other channel |
+| Bitcoin University | `bitcoin_university` | Bitcoin_University | 276K | Long Bitcoin while the 50-day MA… | Bitcoin daily (2021-26) | 5 |  | 60% | 2 / 7 |  |
+| FYERS Platforms | `fyers-platforms` | FYERS-Platforms | 275K | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2980 |  | 45% | 6 / 6 |  |
+| SMART TRADER | `smarttrader` | smarttrader | 228K | First 1-hour candle | Nifty 50 1-min (11 years, 2015-2026) | 2787 |  | 52% | 5 / 5 |  |
+| Gomathi Shankar (CPR BY KGS) | `cprbykgs` | cprbykgs | 178K | Narrow CPR day | Nifty 50 5-min (11 years, 2015-2026) | 1630 |  | 50% | 4 / 4 |  |
+| Transparent Fx Academy | `transparent_fx_academy` | transparent_fx_academy | 171K | Gold 5-min | Gold 5-min (2021-26) | 118 |  | 58% | 7 / 8 |  |
+| Technical Analysis Institute | `technicalanalysisinstitute` | TechnicalAnalysisInstitute | 115K | Ichimoku lagging line crosses Span B | S&P 500 (SPY daily, 1993-2026) | 266 |  | 18% | 2 / 2 |  |
+| TradeOS | `tradeos_ai` | TradeOS_AI | 106K | ATR | Bitcoin 4-hour (2017-2026) | 194 |  | 46% | 6 / 6 |  |
+| SAHI | `sahi_hq` | Sahi_HQ | 88K | 15-min opening range | Nifty 50 1-min (11 years, 2015-2026) | 2876 |  | 45% | 12 / 12 |  |
+| Philakone | `philakonecrypto` | philakonecrypto | 86K | Chandelier Exit | Bitcoin daily (2017-2026) | 47 |  |  | 4 / 5 |  |
+| Analyse with Rajesh | `analyse_with_rajesh` | analyse_with_rajesh | 70K | Supertrend | Nifty 50 1-hour (11 years, 2015-2026) | 452 |  |  | 6 / 6 |  |
+| LosingLoonies | `losingloonies` | LosingLoonies | 66K | MACD cross | S&P 500 (SPY daily, 1993-2026) | 55 | 86% | 53% | 18 / 18 |  |
+| TrendSpider | `trendspider` | TrendSpider | 60K | Turtle System 2 | S&P 500 (SPY, 1993-2026) | 178 |  | 35% | 4 / 4 |  |
+| Nathan Winklepleck, CFA | `nathanwinklepleckcfa` | NathanWinklepleckCFA | 60K | Dual momentum | SPY/EFA/AGG monthly (2004-2026) | 37 |  | 70% | 0 / 9 | same test shared with 2 other channels |
+| Live Options Trading with JR | `liveoptionswithjr` | LiveOptionsWithJR | 59K | VIX… | S&P 500 (SPY daily, 2006-2026) | 86 | 100% | 83% | 18 / 18 |  |
+| Treyding Stocks | `treydingstocks` | TreydingStocks | 59K | Long when the MACD histogram turns green | S&P 500 (SPY daily, 1993-2026) | 360 | 38% | 44% | 4 / 4 |  |
+| Jay Awtani | `jayawtani` | JayAwtani | 50K | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2858 |  | 47% | 6 / 6 | same test shared with 3 other channels |
+| Moocharoo | `moocharoo` | Moocharoo | 50K | Moving-average cross | Bitcoin 4-hour (2017-2026) | 118 |  |  | 4 / 6 |  |
+| ChaosTrader63 | `chaostrader63` | ChaosTrader63 | 47K | Kumo (cloud) breakout, Kijun stop and exit | Gold 1h (2021-2026) | 953 |  | 30% | 9 / 12 |  |
+| Ahead of the Trade | `aheadofthetrade` | AheadoftheTrade | 44K | Bollinger re-entry | Nasdaq 100 (QQQ daily, 1999-2026) | 110 | 51% | 29% | 7 / 8 |  |
+| Quantopian | `quantopianvideos` | Quantopianvideos | 41K | Dual momentum | SPY/EFA/AGG monthly (2004-2026) | 37 |  | 70% | 0 / 9 | same test shared with 2 other channels |
+| Himanshu Arora | `himanshuaroratrader` | HimanshuAroraTrader | 38K | EMA 50… | S&P 500 (SPY daily, 1993-2026) | 16 |  | 62% | 8 / 8 |  |
+| Funded Trading Plus | `fundedtradingplus` | fundedtradingplus | 38K | 20-bar breakout in the direction of the 4-hour | Bitcoin 1-hour (2017-2026) | 832 |  | 39% | 5 / 5 |  |
+| TraderPOV | `traderpov` | traderpov | 37K | Inside bar | Gold 4-hour (2015-2026) | 1045 |  | 36% | 4 / 5 |  |
+| Jacob Amaral | `jacobamaral` | jacobamaral | 34K | Z-score | S&P 500 (SPY daily, 1993-2026) | 298 |  | 70% | 9 / 9 |  |
+| On-Chain Mind | `onchainmind` | OnChainMind | 32K | Bitcoin weekly | Bitcoin weekly (2017-2026) | 272 |  |  | 3 / 3 | same test shared with 1 other channel |
+| NeoTrader | `neotrader` | NeoTrader | 29K | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2858 |  | 47% | 6 / 6 | same test shared with 3 other channels |
+| WealthLab | `wealthlab` | WealthLab | 25K | Monthly rotation | ETFs EEM/EWJ/QQQ/TLT monthly (2003-2026) | 113 |  | 62% | 3 / 8 |  |
+| Peak Trading Research | `peaktradingresearch` | PeakTradingResearch | 24K | Bollinger | Bitcoin 1-hour (2017-2026) | 764 |  | 32% | 4 / 4 | same test shared with 3 other channels |
+| ATJ Research | `atjtraders618` | ATJTraders618 | 22K | Long Bitcoin while price… | Bitcoin daily (2021-26) | 24 |  | 21% | 2 / 7 |  |
+| Profitunity | `profitunity` | Profitunity | 22K | Bill Williams | Bitcoin 4-hour (2017-2026) | 687 |  | 30% | 4 / 4 |  |
+| Sacco Financial | `saccofinancial` | saccofinancial | 22K | Buy at the close | Nasdaq 100 (QQQ daily, 1999-2026) | 6959 |  | 55% | 4 / 5 | same test shared with 1 other channel |
+| Janardhan Dhiman Official | `janardhandhimanofficial` | JanardhanDhimanOfficial | 22K | Close… | S&P 500 (SPY daily, 1993-2026) | 61 | 100% | 41% | 27 / 27 |  |
+| Forex Strategies Resources | `forexstrategiesresources7796` | forexstrategiesresources7796 | 17K | Double Supertrend | Bitcoin 15-min (2017-2026) | 5744 |  | 31% | 0 / 3 |  |
+| Trading Learner | `trading_learner` | trading_Learner | 16K | First 30-minute candle high/low | S&P 500 1-min (16 years, 2010-2026) | 4008 |  | 42% | 0 / 8 | same test shared with 1 other channel |
+| Wealthspace | `wealthspace` | wealthspace | 15K | Turtle System 1 | S&P 500 (SPY daily, 1993-2026) | 359 |  | 38% | 4 / 4 |  |
+| Sanket Thakar, CMT | `sanketthakar` | sanketthakar | 14K | Buy Bank Nifty at the close in an uptrend | Bank Nifty daily (2015-2026) | 2921 |  | 54% | 7 / 7 |  |
+| Quant Tactics | `quanttactics` | QuantTactics | 12K | 50/200 SMA golden cross | Bitcoin 4h (2021-26) | 38 |  | 34% | 12 / 12 |  |
+| StrategyQuant | `strategyquant` | StrategyQuant | 12K | Buy an open 2% under yesterday's low | Nasdaq 100 (QQQ daily, 1999-2026) | 46 |  | 61% | 10 / 12 |  |
+| Crypto Goos | `cryptogooss` | CryptoGooss | 11K | Buy Bitcoin 500 days before each halving | Bitcoin daily (2017-2026) | 6 |  |  | 3 / 3 |  |
+| Wealth Z Trader | `wealthztrader` | WealthZTrader | 10K | SMA14 on 15-min | Nifty 50 15-min (2015-2026) | 2933 |  | 44% | 8 / 8 |  |
+| DaveASXWatch | `daveasxwatch` | DaveASXWatch | 7K | Sell in May | S&P 500 (SPY daily, 1993-2026) | 33 |  |  | 0 / 4 | same test shared with 1 other channel |
+| The Forex Geek | `forexgeek` | forexgeek | 6K | Bollinger | Bitcoin 1-hour (2017-2026) | 764 |  | 32% | 4 / 4 | same test shared with 3 other channels |
+| Trading Edge by PhonePe Invest | `tradingedgebyphonepeinvest` | TradingEdgebyPhonePeInvest | 5K | 15-min | Bank Nifty 15-min (11 years, 2015-2026) | 548 |  | 50% | 8 / 8 |  |
+| Steady Money | `steadymoneyinvesting` | SteadyMoneyInvesting | 5K | VIX… | S&P 500 (SPY daily, 1993-2026) | 28 |  | 93% | 12 / 12 |  |
+| The Crypto Funda | `thecryptofunda` | TheCryptoFunda | 5K | 50/200 golden cross on Bitcoin | Bitcoin 1-hour (2021-2026) | 160 |  | 28% | 7 / 8 |  |
+| Power Cycle Trading | `powercycletrading` | PowerCycleTrading | 4K | Gold seasonality | Gold daily (2015-2026) | 12 |  |  | 0 / 3 | same test shared with 2 other channels |
+| Bonsai Trading | `iamgrxxt` | IamGrxxt | 4K | Moving-average cross | Bitcoin 4-hour (2017-2026) | 890 |  |  | 4 / 6 |  |
+| LiberatedStockTrader | `liberatedstocktrader` | LiberatedStockTrader | 4K | Hold above the 200-day average, cash… | S&P 500 (SPY, 1993-2026) | 111 | 29% | 23% | 0 / 10 |  |
+| factorlab | `factorlab_in` | factorlab_in | 4K | Hold the index… | S&P 500 (SPY daily, 1993-2026) | 128 |  |  | 5 / 5 |  |
+| Trading Nerd | `tradingnerd` | tradingnerd | 4K | 30-min Supertrend in the 4-hour Supertrend | Nasdaq 100 30-min (16 years, 2010-2026) | 2240 | 40% | 38% | 5 / 6 |  |
+| Quantpedia | `quantpedia` | Quantpedia | 4K | Dual momentum gold vs Bitcoin | Gold vs Bitcoin weekly rotation (2017-2026) | 69 |  |  | 4 / 4 |  |
+| Eddy Pips Trading | `eddypipstrading` | EddyPipsTrading | 4K | Justin Chuk ORB | Nasdaq / MNQ 1-minute (May 2019-Sep 2026) | 805 | 56% | 54% | 12 / 12 |  |
+| Just The Data | `justthedata` | justthedata | 3K | Sell in May | S&P 500 (SPY daily, 1993-2026) | 33 |  |  | 0 / 4 | same test shared with 1 other channel |
+| The Pivot Trade | `thepivottrade` | ThePivotTrade | 3K | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2858 |  | 47% | 6 / 6 | same test shared with 3 other channels |
+| CoinEx Global | `coinexofficial` | CoinExOfficial | 3K | Turtle-style | Bitcoin daily (2017-2026) | 43 |  | 40% | 5 / 5 |  |
+| Jitendra Analysis | `jitendraanalysis` | JitendraAnalysis | 3K | 9.45 candle break | Bank Nifty 5-min (11 years, 2015-2026) | 2668 |  | 39% | 4 / 6 |  |
+| Colm Murphy | `colm_utm` | Colm_UTM | 2K | Stochastic trend cross | Bitcoin 4-hour (2017-2026) | 366 | 89% | 30% | 12 / 12 |  |
+| Work. Save. Bitcoin | `worksavebitcoin` | WorkSaveBitcoin | 2K | Bitcoin weekly | Bitcoin weekly (2017-2026) | 272 |  |  | 3 / 3 | same test shared with 1 other channel |
+| Modestreturns | `modestreturns-bf4jg` | Modestreturns-bf4jg | 1K | Bitcoin weekly | Bitcoin weekly (2017-2026) | 84 |  |  | 1 / 3 |  |
+| Trading Logic | `tradinglogicforex` | TradingLogicForex | 1K | EMA 105/140 cross taken only | Bitcoin 4-hour (2017-2026) | 62 |  | 19% | 5 / 5 |  |
+| Art Collins Trading | `artcollinstrading` | artcollinstrading | 1K | 30-min RSI | S&P 500 30-min (16 years, 2010-2026) | 2145 | 46% | 45% | 26 / 27 |  |
+| Eligible Economist | `eligibleeconomist` | eligibleeconomist | 1K | Bollinger | Bitcoin 1-hour (2017-2026) | 764 |  | 32% | 4 / 4 | same test shared with 3 other channels |
+| Algotrader Martin | `algotradermartin-yg8sb` | algotradermartin-yg8sb | 682 | EMA 14… | Bitcoin daily (2017-2026) | 31 |  | 48% | 4 / 4 |  |
+| MetaDuro | `metaduro` | metaduro | 670 | RSI momentum | Bitcoin daily (2017-2026) | 190 |  |  | 2 / 4 |  |
+| GeneZ Finance | `genez.finance` | GeneZ.finance | 666 | 1-year ROC two days | Nasdaq 100 (QQQ daily, 1999-2026) | 75 |  | 32% | 16 / 16 |  |
+| AlgoCloud | `algocloud` | AlgoCloud | 561 | Santa Claus rally | S&P 500 (SPY daily, 1993-2026) | 33 | 76% | 61% | 6 / 6 |  |
+| Delta Gains | `deltagains` | Deltagains | 531 | Green day | Bank Nifty 1-min (11 years, 2015-2026) | 1388 | 70% | 59% | 2 / 3 |  |
+| Traders Life | `traderslife5030` | traderslife5030 | 433 | Candle strategy | Nifty 50 1-min (11 years, 2015-2026) | 2904 |  | 35% | 5 / 8 |  |
+| Dr.Trader | `drtrader` | DrTrader | 287 | Ichimoku | Bitcoin daily (2017-2026) | 35 |  | 37% | 5 / 5 |  |
+| TradeCraft | `tradingcraft98` | Tradingcraft98 | 146 | Stochastic K/D cross out of 20/80 | Gold 1-hour (2015-2026) | 62 |  | 42% | 4 / 4 |  |
+| Trading Master | `trading_mastering` | trading_mastering | 133 | Price outside a same-colour Ichimoku cloud | Bitcoin 4-hour (2017-2026) | 424 |  | 37% | 3 / 3 |  |
+| Flipside Finance | `flipside-finance` | flipside-finance | 124 | Moving-average cross | Bitcoin daily (2017-2026) | 146 |  |  | 4 / 6 |  |
+| Kestutis Balciunas | `kestutisdigital` | KestutisDigital | 115 | Bollinger | Bitcoin 1-hour (2017-2026) | 764 |  | 32% | 4 / 4 | same test shared with 3 other channels |
+| Moon The Train \| MT4 MT5 Indicators | `moonthetrain` | moonthetrain | 101 | Supertrend | Gold 4-hour (2015-2026) | 473 |  | 41% | 9 / 9 |  |
+| SoloQuantTrader | `soloquanttrader` | SoloQuantTrader | 85 | NR7 + close above yesterday's high, 3x ATR | S&P 500 (SPY daily, 1993-2026) | 249 |  | 61% | 16 / 18 |  |
+| Trade Technical | `tradetechnical007` | tradetechnical007 | 48 | Hull MA turns up | Bitcoin daily (2017-2026) | 76 |  |  | 2 / 4 |  |
+| Trade With Sidh | `tradewithsidh` | TradeWithSidh | 36 | Supertrend | Nifty 50 5-min (11 years, 2015-2026) | 2970 |  | 45% | 4 / 4 |  |
+| The Honest Backtest | `thehonestbacktest` | thehonestbacktest | 33 | Dual momentum | SPY/EFA/AGG monthly (2004-2026) | 37 |  | 70% | 0 / 9 | same test shared with 2 other channels |
+| Roman - AlgoTrading Strategies | `algotradingstrategies` | AlgoTradingStrategies | 27 | Bitcoin daily | Bitcoin daily (2017-2026) | 79 |  |  | 12 / 12 |  |
+| DanioX Academy | `danioxofficial` | danioxofficial | 22 | Daily close | Bitcoin daily (2017-2026) | 42 |  | 55% | 3 / 3 |  |
+| Sort Finance | `sort_finance` | sort_finance | 21 | Turtle breakout | Ethereum daily (2018-2026) | 46 |  |  | 5 / 5 |  |
+| Alpha Unpacked | `alphaunpacked` | AlphaUnpacked | 12 | EMA 17 crosses EMA 65 | Bitcoin 1-hour (2017-2026) | 1370 |  | 26% | 4 / 4 |  |
+| Sigma Finance | `sigmafinace-c2d` | SigmaFinace-c2d | 11 | Buy the close | S&P 500 (SPY daily, 1993-2026) | 8501 |  | 55% | 2 / 3 | same test shared with 1 other channel |
+| The Honest Quant | `honestquant` | HonestQuant | 10 | RSI14… | S&P 500 (SPY daily, 1993-2026) | 476 |  | 28% | 9 / 9 |  |
+| Algo Trading Bots Lab | `algotradingbotslab` | algotradingbotslab | 10 | MACD line crosses zero | Bitcoin 4-hour (2017-2026) | 650 |  | 30% | 9 / 9 |  |
+| Strategy Court | `strategycourt` | StrategyCourt | 7 | SMA 20… | Nasdaq 100 (QQQ daily, 2000-2026) | 66 |  | 53% | 6 / 6 |  |
+| The Den Of Traders | `thedenoftraders8893` | thedenoftraders8893 | 4 | Supertrend flip | Nifty 50 5-min (11 years, 2015-2026) | 5751 |  | 44% | 4 / 4 |  |
+| AvalonQuant | `avalonquant` | avalonquant | 3 | Every Sunday hold | 6 coins (BTC, ETH, SOL, XRP, BNB, DOGE) daily 2018-2026 | 353 |  |  | 3 / 3 |  |
+| Trading Vox | `tradingvox` | TradingVox | 2 | 20 EMA pullback | S&P 500 (SPY daily, 1993-2026) | 565 |  | 38% | 16 / 18 |  |
+
+## Next-channel priority list (starting point, Proof first then Weak edge)
+
+Order: Proof before Weak edge; inside each verdict, channels whose test is not shared with other channels first, then more trades on the main test, then higher share of profitable versions, then higher measured win rate. This is a reading order, not a verdict of ours. The table shows the first 45 untracked rows: all 30 Proof rows and the first 15 Weak edge rows.
+
+| # | Channel | Slug | Verdict | Strategy label | Main test | Trades | Measured win | Versions profitable | Shared-test note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Trading with FYERS | `tradingwithfyers` | Proof | Range breakout | Nifty 50 1-min (11 years, 2015-2026) | 2646 | 53% | 41 / 54 | unique test |
+| 2 | Marvin | `marvin3209` | Proof | RSI… | S&P 500 (SPY daily, 1993-2026) | 530 | 75% | 18 / 18 | unique test |
+| 3 | Pursuit of Edge | `pursuitofedge` | Proof | Buy the open 2% under the close 2 days ago | TQQQ (3x Nasdaq) daily, 2010-2026 | 521 | 60% | 36 / 36 | unique test |
+| 4 | Trading to Freedom | `tradingtofreedom7717` | Proof | Price above the 200 EMA + Parabolic SAR… | Bitcoin 4-hour (2017-2026) | 455 | 56% | 5 / 5 | unique test |
+| 5 | Algorithmic Trading With Jeff Swanson | `algotradingwithjeff` | Proof | Connors RSI | S&P 500 (SPY, 1993-2026) | 423 | 75% | 12 / 12 | unique test |
+| 6 | Ali Casey \| StatOasis | `statoasis` | Proof | Double 7s | S&P 500 (SPY daily, 1993-2026) | 418 | 74% | 12 / 12 | unique test |
+| 7 | Shaun Overton | `shaunoverton` | Proof | Double 7s | S&P 500 (SPY daily, 1993-2026) | 418 | 74% | 12 / 12 | unique test |
+| 8 | Quantified Strategies | `quantifiedstrategies` | Proof | Turn of the month | S&P 500 (SPY, 1993-2026) | 405 | 63% | 12 / 12 | unique test |
+| 9 | Jonee de Leon | `1minutemarketmastery` | Proof | Close under EMA10 | S&P 500 (SPY daily, 1993-2026) | 307 | 45% | 24 / 24 | unique test |
+| 10 | Backtested Strategies | `backtestedstrategieslab` | Proof | RSI | S&P 500 (SPY daily, 1993-2026) | 263 | 76% | 16 / 16 | unique test |
+| 11 | Rayna Insights | `tradingwithrayna` | Proof | Connors RSI | S&P 500 (SPY, 1993-2026) | 263 | 75% | 12 / 12 | unique test |
+| 12 | Critical Trading | `criticaltrading` | Proof | Williams %R | S&P 500 (SPY daily, 1993-2026) | 237 | 81% | 8 / 8 | unique test |
+| 13 | Mastering TQQQ Trading | `masteringtqqqtrading` | Proof | Buy RSI | Nasdaq 100 (QQQ daily, 1999-2026) | 202 | 70% | 18 / 18 | unique test |
+| 14 | Relaxed Trader | `relaxedtrader` | Proof | Williams VixFix spike | S&P 500 (SPY daily, 1993-2026) | 187 | 77% | 12 / 12 | unique test |
+| 15 | Project Trade | `projecttrade365` | Proof | RSI | S&P 500 (SPY daily, 1993-2026) | 168 | 76% | 16 / 16 | unique test |
+| 16 | Nhuga | `nhugaofficial` | Proof | Turtle breakout | Bitcoin 4-hour (2017-2026) | 166 | 39% | 6 / 6 | unique test |
+| 17 | Curtis Daniel Jr | `curtis_daniel_jr` | Proof | RSI | S&P 500 (SPY daily, 1993-2026) | 161 | 75% | 16 / 16 | unique test |
+| 18 | TradingMarkets | `tradingmarkets7835` | Proof | 3 lower highs | S&P 500 (SPY daily, 1993-2026) | 160 | 75% | 12 / 12 | unique test |
+| 19 | Adam Khoo | `adamkhoo` | Proof | Swing pullback to 50 MA | S&P 500 (SPY, 1993-2026) | 102 | 47% | 36 / 36 | unique test |
+| 20 | Dillon Trades | `dillontrades` | Proof | Close under the 20-day Donchian low | S&P 500 (SPY daily, 1993-2026) | 89 | 48% | 9 / 9 | unique test |
+| 21 | TRADE AKR | `tradeakr` | Proof | Close beyond the 20-bar Donchian channel | Bitcoin daily (2017-2026) | 88 | 44% | 5 / 5 | unique test |
+| 22 | MarketClub | `marketclub` | Proof | Donchian channel | Bitcoin daily (2017-2026) | 86 | 38% | 4 / 4 | unique test |
+| 23 | TheJourneymanInvestor | `thejourneymaninvestor6087` | Proof | Close back | S&P 500 (SPY daily, 1993-2026) | 85 | 85% | 18 / 18 | unique test |
+| 24 | Rayner Teo | `tradingwithrayner` | Proof | RSI pullback | S&P 500 (SPY, 1993-2026) | 49 | 80% | 72 / 72 | unique test |
+| 25 | Learn To Trade Group | `learntotradeofficial` | Proof | Ichimoku | Bitcoin 4-hour (2017-2026) | 282 | 32% | 5 / 5 | same test shared with 1 other channel |
+| 26 | Kevin Cortese | `kevincortese7751` | Proof | Ichimoku | Bitcoin 4-hour (2017-2026) | 282 | 32% | 5 / 5 | same test shared with 1 other channel |
+| 27 | Trading Psychology Stick | `tradingpsychologystick` | Proof | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 | 44% | 5 / 5 | same test shared with 3 other channels |
+| 28 | ThinkMarkets | `thinkmarketsglobal` | Proof | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 | 44% | 5 / 5 | same test shared with 3 other channels |
+| 29 | Tradingade | `tradingadeofficial` | Proof | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 | 44% | 5 / 5 | same test shared with 3 other channels |
+| 30 | Financial Strategist | `financialstrategist04` | Proof | Turtle / Donchian | Bitcoin daily (2017-2026) | 88 | 44% | 5 / 5 | same test shared with 3 other channels |
+| 31 | The Den Of Traders | `thedenoftraders8893` | Weak edge | Supertrend flip | Nifty 50 5-min (11 years, 2015-2026) | 5751 | 44% | 4 / 4 | unique test |
+| 32 | Forex Strategies Resources | `forexstrategiesresources7796` | Weak edge | Double Supertrend | Bitcoin 15-min (2017-2026) | 5744 | 31% | 0 / 3 | unique test |
+| 33 | Craig Percoco | `craig_percoco` | Weak edge | NY-open fair value gap | Nasdaq 100 1-min (16 years, 2010-2026) | 3807 | 33% | 10 / 12 | unique test |
+| 34 | FYERS Platforms | `fyers-platforms` | Weak edge | Camarilla | Nasdaq 100 5-min (16 years, 2010-2026) | 2980 | 45% | 6 / 6 | unique test |
+| 35 | Trade With Sidh | `tradewithsidh` | Weak edge | Supertrend | Nifty 50 5-min (11 years, 2015-2026) | 2970 | 45% | 4 / 4 | unique test |
+| 36 | Wealth Z Trader | `wealthztrader` | Weak edge | SMA14 on 15-min | Nifty 50 15-min (2015-2026) | 2933 | 44% | 8 / 8 | unique test |
+| 37 | Sanket Thakar, CMT | `sanketthakar` | Weak edge | Buy Bank Nifty at the close in an uptrend | Bank Nifty daily (2015-2026) | 2921 | 54% | 7 / 7 | unique test |
+| 38 | Traders Life | `traderslife5030` | Weak edge | Candle strategy | Nifty 50 1-min (11 years, 2015-2026) | 2904 | 35% | 5 / 8 | unique test |
+| 39 | SAHI | `sahi_hq` | Weak edge | 15-min opening range | Nifty 50 1-min (11 years, 2015-2026) | 2876 | 45% | 12 / 12 | unique test |
+| 40 | SMART TRADER | `smarttrader` | Weak edge | First 1-hour candle | Nifty 50 1-min (11 years, 2015-2026) | 2787 | 52% | 5 / 5 | unique test |
+| 41 | Jitendra Analysis | `jitendraanalysis` | Weak edge | 9.45 candle break | Bank Nifty 5-min (11 years, 2015-2026) | 2668 | 39% | 4 / 6 | unique test |
+| 42 | Trading Nerd | `tradingnerd` | Weak edge | 30-min Supertrend in the 4-hour Supertrend | Nasdaq 100 30-min (16 years, 2010-2026) | 2240 | 38% | 5 / 6 | unique test |
+| 43 | Art Collins Trading | `artcollinstrading` | Weak edge | 30-min RSI | S&P 500 30-min (16 years, 2010-2026) | 2145 | 45% | 26 / 27 | unique test |
+| 44 | Gomathi Shankar (CPR BY KGS) | `cprbykgs` | Weak edge | Narrow CPR day | Nifty 50 5-min (11 years, 2015-2026) | 1630 | 50% | 4 / 4 | unique test |
+| 45 | Delta Gains | `deltagains` | Weak edge | Green day | Bank Nifty 1-min (11 years, 2015-2026) | 1388 | 59% | 2 / 3 | unique test |
+
+## Honest limits
+
+- **Verdicts are theirs, not ours.** We copy their labels (Proof, Weak edge, Breakeven, Didn't hold up, Too few trades) from the public pages. They are a starting point for which channels to test next, not a score for our site.
+- **Their rules are locked.** The free pages show the claim quote, markets, trades, win rates, after-cost result, versions profitable and verdict. The exact entry, exit, stop and filter settings are behind their paid Pro plan. We did not buy or touch any paid plan, so we cannot check how they coded a rule.
+- **Their markets:** the test rows in our snapshot cover US indexes (506 rows), Gold (405 rows), Bitcoin/crypto (379 rows), Forex (183 rows), India indexes (174 rows), Stock baskets (47 rows), Other mixes/indexes (for example DAX, ETF mixes) (18 rows). Their markets are forex, gold, bitcoin and US indexes; the pages also test India indexes (Nifty 50, Bank Nifty) and stock baskets, and many channels are tested on gold, BTC or short windows (for example 6 or 12 months), not only on US stock indexes.
+- **Their costs and method:** their pages state a flat cost per trade (for example 0.04% round trip on SPY/QQQ), nearby-version checks and a random-entry control. We did not change any of our thresholds, caps, costs or scoring, and their cost model differs from ours.
+- **Coverage is one rule per channel in most cases.** Their pages say how many videos they read (for example '10 of 786 videos read'); the verdict is for the tested rule, not for the whole channel. Some tests are shared with other channels (100 channels carry a shared-test note); a shared test is not an independent check of that channel.
+- **Snapshot, not live.** Numbers are as fetched on 2026-12-31 and can change on their site. Missing numbers are left blank wherever a page did not state them.
