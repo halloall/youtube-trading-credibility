@@ -430,14 +430,20 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "Strategies tested because of this creator" in creators
     assert 'href="creators/ranking.html"' in creators
 
-    # Part 1 evidence ranking page: title, method, weights, caveat, every channel.
+    # Part 1 evidence ranking page: title, method, weights, gate, tables, every channel.
     ranking = (out / "creators/ranking.html").read_text(encoding="utf-8")
     assert "<h1>Creators: ranked by evidence</h1>" in ranking
     assert "<h2>Method</h2>" in ranking
     assert "<h2>Weights</h2>" in ranking
-    assert "<h2>Sample-size caveat</h2>" in ranking
+    assert "<h2>Evidence gate and sample-size caveat</h2>" in ranking
     assert "<h2>Agreement with current labels</h2>" in ranking
-    assert "50%" in ranking and "25%" in ranking and "15%" in ranking and "10%" in ranking
+    assert "60%" in ranking and "20%" in ranking and "10%" in ranking
+    assert "Main ranked list (at least 3 counted tested rules)" in ranking
+    assert "Too little evidence (fewer than 3 counted tested rules)" in ranking
+    assert "Evidence only" in ranking and "Backtest shrink" in ranking
+    assert "quadratic ramp" in ranking
+    assert "Numbers behind the top 10 (Evidence only)" in ranking
+    assert "Where the Evidence-only order disagrees with the labels, named plainly:" in ranking
     assert "few rules (0&lt;5)" in ranking
     assert "Good Channel" in ranking and "Black Channel" in ranking and "Gray Channel" in ranking
     assert "../channels/UCgood.html" in ranking

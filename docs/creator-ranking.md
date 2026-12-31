@@ -4,14 +4,15 @@ Part 1 has two views of the same 30 tracked channels:
 
 - `site/creators.html` keeps the current **red / gray / black** label. The
   labels, thresholds, scores and reasons are not changed.
-- `site/creators/ranking.html` ("Creators: ranked by evidence") puts every
-  channel in one order by a separate, transparent evidence score. The current
-  label is shown next to every rank.
+- `site/creators/ranking.html` ("Creators: ranked by evidence") measures
+  skill, not activity. It has a **main ranked list** for channels with enough
+  tested evidence and a separate **Too little evidence** table for the rest.
+  Every channel stays visible, and the current label stays beside it.
 
 The generated CSV is `data/scorecards/creator_rank.csv` (one row per channel:
-every raw component, the component scores, the one evidence score and the
-rank). Never edit it by hand. `site/creators/ranking.html` is rendered by the
-normal site build.
+both ranks, the evidence gate, every raw component, the component scores and
+the one evidence score). Never edit it by hand. `site/creators/ranking.html`
+is rendered by the normal site build.
 
 ```sh
 .venv/bin/python scripts/scoring/build_creator_ranking.py
@@ -38,6 +39,22 @@ A channel's claims are matched by `channel_id` or exact channel name (deduped by
 `channel_id`. The universe is exactly the Part 1 universe: scorecard channels
 plus extra tracked, forward and claims channels.
 
+## Evidence gate and the two ranks
+
+- **Main ranked list (`rank`)**: only channels with at least **3 counted tested
+  rules** enter this list. They get main ranks 1, 2, 3, ...
+- **Too little evidence**: channels with 0, 1 or 2 counted tested rules stay in
+  the separate table and have no main rank (`rank` is blank in the CSV). They
+  keep every raw number and their Evidence-only rank.
+- **Evidence only (`evidence_only_rank`)**: the rank among all 30 channels by
+  the evidence score alone, if the current labels and the evidence gate are
+  ignored. It is the separate column that shows where the score disagrees with
+  the black / red list. The current label is never used in the score.
+
+The **main rank** is the gated list position. The **Evidence only** rank can
+put a too-little-evidence channel above a main-list channel; that is the
+disagreement the page names plainly.
+
 ## Metrics
 
 For every channel:
@@ -47,9 +64,10 @@ For every channel:
 - **Median PF at 5 bp and 2 bp**: median `profit_factor` and
   `profit_factor_2bp` over the channel's counted claim rows (blank when there
   are no counted rules).
-- **Share of rules with PF above 1.0 at both levels**: counted rules with both
-  `profit_factor > 1.0` and `profit_factor_2bp > 1.0`, divided by counted
-  tested rules. The separate 5 bp and 2 bp shares are also in the CSV.
+- **Consistency: share of rules with PF above 1.0 at BOTH 5 bp and 2 bp**:
+  counted rules with both `profit_factor > 1.0` and `profit_factor_2bp > 1.0`,
+  divided by counted tested rules. This is the heaviest backtest part. The
+  separate 5 bp and 2 bp shares are also in the CSV.
 - **Forward calls and hit rates**: total forward calls and the stored `hit_rate`
   with `n` for each horizon (`1w`, `1m`, `1q`, `1y`). The forward component uses
   the equal average of the horizons that have scored calls (`n > 0`).
@@ -68,59 +86,110 @@ Four component scores are combined with fixed weights:
 
 | Component | Weight | Inside the component |
 | --- | ---: | --- |
-| Backtest quality | 50% | Median PF 5 bp 20%; median PF 2 bp 10%; share PF > 1 at both 20% |
-| Forward record | 25% | Average horizon hit rate, scored above the 50% coin flip |
-| Claim volume | 15% | Extracted claims 5%; testable claims 5%; share tested 5% |
+| Backtest quality | 60% | **Consistency: share PF > 1 at both 5 bp and 2 bp 50% (30% of final score)**; median PF 5 bp 30% (18%); median PF 2 bp 20% (12%) |
+| Forward record | 20% | Average horizon hit rate, scored above the 50% coin flip |
+| Claim volume | 10% | Extracted claims 3.33%; testable claims 3.33%; share tested 3.33% |
 | Data coverage | 10% | Stored-series coverage share |
 
 Sub-scores are on 0 to 100:
 
 - **Median PF** (5 bp and 2 bp separately): `100 * clip((PF - 1.0) / 1.0, 0, 1)`.
   PF at or below 1.0 gives 0; PF at or above 2.0 gives 100.
-- **Share PF > 1 at both**: `100 * share`.
+- **Consistency (share PF > 1 at both)**: `100 * share`.
 - **Forward record**: `100 * clip((average hit rate - 0.50) / 0.50, 0, 1)`.
   A 50% hit rate gives 0; 100% gives 100.
 - **Claim volume**: extracted `100 * min(1, extracted / 100)`; testable
   `100 * min(1, testable / 20)`; share tested `100 * share`; the component is
-  their equal average.
+  their equal average. Claim volume is **set to 0.0** unless the channel passes
+  the 3-rule gate and at least half its counted rules have PF > 1.0 at 5 bp.
+  Claim volume therefore cannot lift a channel whose rules mostly fail at 5 bp.
 - **Data coverage**: `100 * (claims with stored data / testable claims)`.
 
 The final score is
-`0.50 * backtest quality + 0.25 * forward record + 0.15 * claim volume + 0.10 * data coverage`,
-rounded to two decimals for display. Ties break on more counted rules, more
-counted trades, more forward calls, smaller channel id, then channel name.
+`0.60 * backtest quality + 0.20 * forward record + 0.10 * claim volume + 0.10 * data coverage`,
+rounded to two decimals for display. Ties break on skill first: higher share
+PF > 1 at both 5 bp and 2 bp, higher 5 bp share, higher median PF 5 bp, higher
+forward hit rate, then smaller channel id and channel name. Rule count, trade
+count and claim count are not tie-breakers.
 
-## Small samples
+## Sample-size shrink
 
-Sample size is shown next to every score in the table. Small samples are
-shrunk and marked:
+The shrink factor is shown on the page in the **Backtest shrink** column and
+in the CSV as `backtest_shrink`.
 
-- Backtest quality is multiplied by `min(1, counted rules / 5)`. A channel is
-  marked for **few rules** when it has fewer than **5** counted tested rules.
+- Backtest quality is multiplied by
+  `min(1, counted rules / 5) ** 2`. This quadratic ramp reaches full weight at
+  about **5 counted rules**: 1 rule = 0.04, 3 rules = 0.36, 4 rules = 0.64,
+  5 or more rules = 1.00. One lucky rule cannot carry a channel. A channel is
+  marked for **few rules** when it has fewer than 5 counted tested rules.
 - Forward record is multiplied by `min(1, total forward calls / 30)`. A channel
-  is marked for **few calls** when it has fewer than **30** total forward calls.
+  is marked for **few calls** when it has fewer than 30 total forward calls.
 - Data coverage is multiplied by `min(1, testable claims / 5)`.
 
-No channel is dropped: all 30 channels are ranked. These ranking safeguards are
-new and do not change any existing scorecard threshold, band rule, fee, cost,
-cap or multiple-testing N.
+These ranking safeguards are new and do not change any existing scorecard
+threshold, band rule, fee, cost, cap or multiple-testing N.
 
 ## Agreement with the current labels (2026-12-31 build)
 
-- Current labels: **0 red / 24 gray / 6 black** at both 5 bp and 2 bp.
-- Top 10 by rank: 6 black, 4 gray, 0 red. All 8 channels with a counted tested
-  rule occupy ranks 1 to 8 (6 black + 2 gray); all 22 gray channels without a
-  counted rule rank 9 to 30.
-- Only 3 of 144 gray-black pairs have the gray channel ranked above the black
-  channel (2.1%): the two small-sample gray channels with tested rules sit in
-  the middle of the tested-rule group.
-- Spearman rank correlation between the evidence score and the label verdict
-  (red +1, gray 0, black -1) is **-0.67**. The negative sign means the evidence
-  rank does **not** reproduce the black = not-recommended ordering: black
-  channels have tested rules and outrank the gray channels with no tested rule.
-  The rank is evidence strength, not the recommendation label.
+- Current labels unchanged: **0 red / 24 gray / 6 black** at both 5 bp and
+  2 bp.
+- Main ranked list: **6 channels**, all **black** (0 red, 0 gray, 6 black).
+  Too little evidence: **24 channels**, all gray (0 red, 24 gray, 0 black).
+- Channels with counted tested rules: 8 total; 6 are in the main list and 2
+  are in Too little evidence. The two single-rule gray channels are
+  The Algorithmic Advantage (1 rule) and 已泰 (1 rule). They stay visible in
+  the Too little evidence table with shrink 0.04 and their Evidence-only rank.
+- Evidence-only top 10 (labels and gate ignored): **6 black, 4 gray, 0 red**.
+- In Evidence-only order, a gray channel ranks above a black channel in
+  **3 of 144 gray-black pairs (2.1%)**: The Algorithmic Advantage (#6),
+  已泰 (#7) and Laofeng Trading (#8) sit above 罗尼交易指南 (#9).
+- Spearman rank correlation between the evidence score and label verdict
+  (red +1, gray 0, black -1) is **-0.82**. A negative value means the score
+  order does not reproduce the black = not-recommended ordering.
+- **Disagreement named plainly:** the score disagrees with the labels because
+  the only channels with at least 3 counted tested rules are black channels,
+  so the main list is all black; Evidence only also puts six black channels in
+  the top 10 and puts three low-sample / forward-only gray channels above
+  black 罗尼交易指南. The gate keeps The Algorithmic Advantage and 已泰 out of
+  the main list, but black channels remain in the main list on tested skill,
+  not on claim volume. The black label stays "not recommended" and no label
+  is changed.
 
-The ranking combines evidence breadth (forward calls, claims, coverage) with
-backtest quality; it does not replace the red / gray / black list. Every
-backtest number is reported at both 5 bp and 2 bp, and no result is investment
-advice.
+### Top 10 by Evidence only
+
+The main list has 6 channels because of the 3-rule gate. The page shows one
+short numbers line for each channel in the Evidence-only top 10:
+
+1. PyQuant News (black, 40.74) — main #1: 9 rules, 55.56% PF >1 at both
+   5 bp and 2 bp, median PF 1.09 / 1.24, shrink 1.00.
+2. Quantified Strategies (black, 15.33) — main #2: 44 rules, 31.82% PF >1 at
+   both, median PF 0.86 / 0.97, shrink 1.00.
+3. 投机实验室 (black, 13.62) — main #3: 28 rules, 42.86% PF >1 at both,
+   median PF 0.90 / 1.01, shrink 1.00.
+4. Algomatic Trading Database (black, 11.46) — main #4: 5 rules, 0.00% PF >1
+   at both, median PF 0.80 / 0.92, forward component 48.5.
+5. The Rumers (black, 5.97) — main #5: 8 rules, 12.50% PF >1 at both,
+   median PF 0.81 / 0.92, shrink 1.00.
+6. The Algorithmic Advantage (gray, 5.69) — Too little evidence: 1 rule,
+   100.00% PF >1 at both, median PF 1.39 / 1.45, shrink 0.04, coverage 40.0.
+7. 已泰 (gray, 3.45) — Too little evidence: 1 rule, 100.00% PF >1 at both,
+   median PF 1.15 / 1.30, shrink 0.04, coverage 20.0.
+8. Laofeng Trading (gray, 1.56) — Too little evidence: 0 rules, 3 forward
+   calls at 100.00% 1w / 66.67% 1q, forward component 7.8, shrink 0.00.
+9. 罗尼交易指南 (black, 1.43) — main #6: 3 rules, 0.00% PF >1 at both,
+   median PF 0.37 / 0.40, shrink 0.36, coverage 14.3.
+10. Financial Wisdom (gray, 0.00) — Too little evidence: 0 rules, forward
+    component 0.0, claims component 0.0, coverage 0.0.
+
+### Counted backtest totals at both costs
+
+The labels and stored results are unchanged. Across the 99 counted tested
+rules (79,302 counted trades):
+
+- At **5 bp**: 34 of 99 rules have PF > 1, median PF 0.85, median total return
+  -13.57%.
+- At **2 bp**: 45 of 99 rules have PF > 1, median PF 0.97, median total return
+  -2.14%.
+
+Every backtest number is reported at both 5 bp and 2 bp, and no result is
+investment advice.

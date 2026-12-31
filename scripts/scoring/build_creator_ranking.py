@@ -48,9 +48,16 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run:
         write_creator_ranking_csv(rows, output)
     agreement = label_agreement(rows)
-    top = ", ".join(f"{row['rank']}. {row['channel']}" for row in rows[:3])
+    main_rows = [row for row in rows if row.get("evidence_gate") == "main"]
+    top = ", ".join(
+        f"{row['rank']}. {row['channel']}" for row in main_rows[:3]
+    )
     action = "would write" if args.dry_run else f"wrote {output}"
-    print(f"creator ranking: {len(rows)} channels; top: {top}; {action}")
+    print(
+        f"creator ranking: {len(rows)} channels "
+        f"({len(main_rows)} main, {agreement['too_little_count']} too little evidence); "
+        f"top: {top}; {action}"
+    )
     print(
         "labels: "
         f"red={agreement['label_counts']['red']} "

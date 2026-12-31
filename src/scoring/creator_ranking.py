@@ -21,30 +21,36 @@ HORIZONS = ("1w", "1m", "1q", "1y")
 HORIZON_LABELS = {"1w": "1 week", "1m": "1 month", "1q": "1 quarter", "1y": "1 year"}
 
 # Fixed weights for the one evidence score. They add to 100%.
+# Backtest quality is the largest part. Inside it, consistency (rules with
+# PF > 1 at BOTH 5 bp and 2 bp) is the largest part. Claim volume is capped
+# at 10% and is switched off when the rules do not pass at 5 bp.
 RANK_WEIGHTS = {
-    "backtest_quality": 0.50,
-    "forward_record": 0.25,
-    "claim_volume": 0.15,
+    "backtest_quality": 0.60,
+    "forward_record": 0.20,
+    "claim_volume": 0.10,
     "data_coverage": 0.10,
 }
 
-# Fixed sub-weights inside backtest quality (50% of the final score):
-# median PF at 5 bp 20%, median PF at 2 bp 10%, share PF > 1 at both 20%.
+# Fixed sub-weights inside backtest quality (60% of the final score):
+# share PF > 1 at both 5 bp and 2 bp 50% (30% of final score);
+# median PF at 5 bp 30% (18% of final score);
+# median PF at 2 bp 20% (12% of final score).
 BACKTEST_WEIGHTS = {
-    "median_pf_5bp": 0.40,
+    "share_pf_above_1_both": 0.50,
+    "median_pf_5bp": 0.30,
     "median_pf_2bp": 0.20,
-    "share_pf_above_1_both": 0.40,
 }
 
-# Claim volume (15% of the final score) splits equally across its three parts.
+# Claim volume (10% of the final score) splits equally across its three parts.
 CLAIM_WEIGHTS = {
     "extracted": 1 / 3,
     "testable": 1 / 3,
     "share_tested": 1 / 3,
 }
 
-# Small-sample rules. These are new ranking safeguards only; the existing
-# scorecard thresholds and bands are untouched.
+# Small-sample and evidence-gate rules. These are new ranking safeguards only;
+# the existing scorecard thresholds and bands are untouched.
+MIN_MAIN_RULES = 3
 MIN_BACKTEST_RULES = 5
 MIN_FORWARD_CALLS = 30
 BACKTEST_SHRINK_RULES = 5
@@ -55,6 +61,8 @@ TESTABLE_CAP = 20
 
 CSV_COLUMNS = [
     "rank",
+    "evidence_only_rank",
+    "evidence_gate",
     "channel",
     "channel_id",
     "current_band",
@@ -94,6 +102,8 @@ CSV_COLUMNS = [
     "claims_rule_blocked",
     "claims_no_spec",
     "share_tested",
+    "claim_volume_allowed",
+    "claim_volume_score_raw",
     "claim_volume_score",
     "data_coverage_share",
     "data_coverage_score",
@@ -316,19 +326,48 @@ def _aggregate_forward(entries: list[dict[str, Any]]) -> tuple[int, dict[str, di
 
 
 def _rank_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Assign the gated main rank and the separate Evidence-only rank.
+
+    Ties break on skill measures first, not on rule, trade or claim volume.
+    """
     ordered = sorted(
         rows,
         key=lambda row: (
             -round(float(row["evidence_score_raw"]), 10),
-            -int(row["counted_rules"]),
-            -int(row["counted_trades"]),
-            -int(row["forward_calls_total"]),
+            -(
+                float(row["share_pf_gt1_both"])
+                if row.get("share_pf_gt1_both") is not None
+                else -1.0
+            ),
+            -(
+                float(row["share_pf_gt1_5bp"])
+                if row.get("share_pf_gt1_5bp") is not None
+                else -1.0
+            ),
+            -(
+                float(row["median_pf_5bp"])
+                if row.get("median_pf_5bp") is not None
+                else -1.0
+            ),
+            -(
+                float(row["forward_hit_rate_avg"])
+                if row.get("forward_hit_rate_avg") is not None
+                else -1.0
+            ),
             str(row.get("channel_id") or ""),
             str(row.get("channel") or ""),
         ),
     )
-    for rank, row in enumerate(ordered, start=1):
-        row["rank"] = rank
+    main_rank = 0
+    for evidence_rank, row in enumerate(ordered, start=1):
+        row["evidence_only_rank"] = evidence_rank
+        if int(row.get("counted_rules") or 0) >= MIN_MAIN_RULES:
+            main_rank += 1
+            row["rank"] = main_rank
+            row["evidence_gate"] = "main"
+        else:
+            row["rank"] = None
+            row["evidence_gate"] = "too_little"
     return ordered
 
 
@@ -478,7 +517,8 @@ def build_creator_ranking(root: str | Path | None = None) -> list[dict[str, Any]
             (claims_with_stored_data / claims_testable) if claims_testable > 0 else 0.0
         )
 
-        # Backtest quality: PF <= 1.0 scores 0, PF >= 2.0 scores 100.
+        # Backtest quality: consistency (PF > 1 at BOTH levels) is the largest
+        # part. PF <= 1.0 scores 0, PF >= 2.0 scores 100.
         pf5_component = (
             100.0 * _clip((median_pf_5bp - 1.0) / 1.0)
             if median_pf_5bp is not None
@@ -495,7 +535,9 @@ def build_creator_ranking(root: str | Path | None = None) -> list[dict[str, Any]
             + BACKTEST_WEIGHTS["median_pf_2bp"] * pf2_component
             + BACKTEST_WEIGHTS["share_pf_above_1_both"] * both_component
         )
-        backtest_shrink = min(1.0, counted_rules / float(BACKTEST_SHRINK_RULES))
+        # Stronger-than-linear shrink, full weight at 5 counted rules:
+        # 1 rule = 0.04, 3 rules = 0.36, 4 rules = 0.64, 5+ rules = 1.00.
+        backtest_shrink = min(1.0, counted_rules / float(BACKTEST_SHRINK_RULES)) ** 2
         backtest_quality_score = backtest_raw * backtest_shrink
 
         # Forward: equal average of available horizon hit rates, above 50% coin flip.
@@ -510,11 +552,19 @@ def build_creator_ranking(root: str | Path | None = None) -> list[dict[str, Any]
         extracted_component = 100.0 * min(1.0, claims_extracted / float(EXTRACTED_CAP))
         testable_component = 100.0 * min(1.0, claims_testable / float(TESTABLE_CAP))
         share_tested_component = 100.0 * share_tested_frac
-        claim_volume_score = (
+        claim_volume_score_raw = (
             CLAIM_WEIGHTS["extracted"] * extracted_component
             + CLAIM_WEIGHTS["testable"] * testable_component
             + CLAIM_WEIGHTS["share_tested"] * share_tested_component
         )
+        # Claim volume cannot lift a channel that lacks a real, passing sample:
+        # it needs the 3-rule gate and at least half its rules with PF > 1 at 5 bp.
+        claim_volume_allowed = bool(
+            counted_rules >= MIN_MAIN_RULES
+            and share_above_5bp is not None
+            and share_above_5bp >= 0.5
+        )
+        claim_volume_score = claim_volume_score_raw if claim_volume_allowed else 0.0
 
         coverage_confidence = min(1.0, claims_testable / float(COVERAGE_SAMPLE_MIN))
         data_coverage_score = 100.0 * coverage_frac * coverage_confidence
@@ -533,7 +583,11 @@ def build_creator_ranking(root: str | Path | None = None) -> list[dict[str, Any]
             sample_issues.append(f"few calls ({forward_calls}<{MIN_FORWARD_CALLS})")
 
         row: dict[str, Any] = {
-            "rank": 0,
+            "rank": None,
+            "evidence_only_rank": 0,
+            "evidence_gate": (
+                "main" if counted_rules >= MIN_MAIN_RULES else "too_little"
+            ),
             "channel": name,
             "channel_id": channel_id,
             "current_band": band,
@@ -566,6 +620,8 @@ def build_creator_ranking(root: str | Path | None = None) -> list[dict[str, Any]
             "claims_rule_blocked": claims_rule_blocked,
             "claims_no_spec": claims_no_spec,
             "share_tested": share_tested_frac,
+            "claim_volume_allowed": claim_volume_allowed,
+            "claim_volume_score_raw": claim_volume_score_raw,
             "claim_volume_score": claim_volume_score,
             "data_coverage_share": coverage_frac,
             "data_coverage_score": data_coverage_score,
@@ -647,17 +703,36 @@ def label_agreement(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if band not in counts:
             band = "gray"
         counts[band] += 1
-    top10 = rows[:10]
+    by_evidence = sorted(rows, key=lambda r: int(r.get("evidence_only_rank") or 0))
+    top10 = by_evidence[:10]
     top10_counts = {"red": 0, "gray": 0, "black": 0}
     for row in top10:
         band = str(row.get("current_band") or "gray")
         if band not in top10_counts:
             band = "gray"
         top10_counts[band] += 1
+    main_rows = [r for r in rows if r.get("evidence_gate") == "main"]
+    too_little_rows = [r for r in rows if r.get("evidence_gate") == "too_little"]
+    main_counts = {"red": 0, "gray": 0, "black": 0}
+    for row in main_rows:
+        band = str(row.get("current_band") or "gray")
+        if band not in main_counts:
+            band = "gray"
+        main_counts[band] += 1
+    too_little_counts = {"red": 0, "gray": 0, "black": 0}
+    for row in too_little_rows:
+        band = str(row.get("current_band") or "gray")
+        if band not in too_little_counts:
+            band = "gray"
+        too_little_counts[band] += 1
     black = [r for r in rows if r.get("current_band") == "black"]
     gray = [r for r in rows if r.get("current_band") == "gray"]
     gray_above_black = sum(
-        1 for g in gray for b in black if int(g["rank"]) < int(b["rank"])
+        1
+        for g in gray
+        for b in black
+        if int(g.get("evidence_only_rank") or 0)
+        < int(b.get("evidence_only_rank") or 0)
     )
     pair_total = len(gray) * len(black)
     verdict = {"red": 1.0, "gray": 0.0, "black": -1.0}
@@ -665,12 +740,13 @@ def label_agreement(rows: list[dict[str, Any]]) -> dict[str, Any]:
         [verdict.get(str(r.get("current_band") or "gray"), 0.0) for r in rows],
         [float(r.get("evidence_score") or 0.0) for r in rows],
     )
-    top_n = sum(1 for r in rows if int(r.get("counted_rules") or 0) > 0)
-    counted_in_top = sum(
-        1 for r in rows[:top_n] if int(r.get("counted_rules") or 0) > 0
-    )
+    rule_channels = [r for r in rows if int(r.get("counted_rules") or 0) > 0]
     return {
         "label_counts": counts,
+        "main_count": len(main_rows),
+        "too_little_count": len(too_little_rows),
+        "main_label_counts": main_counts,
+        "too_little_label_counts": too_little_counts,
         "top10_label_counts": top10_counts,
         "gray_above_black_pairs": gray_above_black,
         "gray_black_pairs": pair_total,
@@ -678,6 +754,7 @@ def label_agreement(rows: list[dict[str, Any]]) -> dict[str, Any]:
             gray_above_black / pair_total if pair_total else None
         ),
         "label_verdict_spearman": verdict_spearman,
-        "counted_rule_channels": top_n,
-        "counted_rule_channels_in_top": counted_in_top,
+        "counted_rule_channels": len(rule_channels),
+        "counted_rule_channels_in_main": len(main_rows),
+        "too_little_rule_channels": len(rule_channels) - len(main_rows),
     }

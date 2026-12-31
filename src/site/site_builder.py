@@ -1400,150 +1400,294 @@ def _ranking_hit_cell(rate: Any, n: Any) -> str:
     return f"{esc(fmt_pct(rate))} (n={esc(count)})"
 
 
+def _ranking_row_html(row: dict[str, Any], show_main_rank: bool) -> str:
+    channel_name = str(row.get("channel") or row.get("channel_id") or "Unknown channel")
+    try:
+        filename = channel_filename(row)
+        creator_html = f'<a href="../channels/{esc(filename)}">{esc(channel_name)}</a>'
+    except SiteBuildError:
+        creator_html = esc(channel_name)
+    band = str(row.get("current_band") or "gray")
+    band_2bp = str(row.get("current_band_2bp") or band)
+    label_html = band_badge(band)
+    if band_2bp != band:
+        label_html += f'<br><span class="muted">2 bp: {esc(band_2bp)}</span>'
+    sample_flag = str(row.get("sample_flag") or "ok")
+    if sample_flag == "ok":
+        sample_html = "<span class=\"muted\">ok</span>"
+    else:
+        sample_html = f'<span class="muted small-sample">small: {esc(sample_flag)}</span>'
+    testable = int(row.get("claims_testable") or 0)
+    stored = int(row.get("claims_with_stored_data") or 0)
+    share_tested_html = (
+        esc(fmt_pct(row.get("share_tested"))) if testable > 0 else "—"
+    )
+    coverage_html = (
+        f"{esc(fmt_int(stored))} / {esc(fmt_int(testable))} "
+        f"({esc(fmt_pct(row.get('data_coverage_share'))) if testable > 0 else '—'})"
+    )
+    main_rank = row.get("rank")
+    rank_html = esc(fmt_int(main_rank)) if show_main_rank and main_rank is not None else "—"
+    rule_word = "rule" if int(row.get("counted_rules") or 0) == 1 else "rules"
+    shrink = float(row.get("backtest_shrink") or 0.0)
+    components = (
+        f"{float(row.get('backtest_quality_score') or 0):.1f} / "
+        f"{float(row.get('forward_record_score') or 0):.1f} / "
+        f"{float(row.get('claim_volume_score') or 0):.1f} / "
+        f"{float(row.get('data_coverage_score') or 0):.1f}"
+    )
+    return (
+        "<tr>"
+        f'<td class="num">{rank_html}</td>'
+        f'<td class="num">{esc(fmt_int(row.get("evidence_only_rank")))}</td>'
+        f"<td>{creator_html}</td>"
+        f"<td>{label_html}</td>"
+        f'<td class="num"><strong>{esc(fmt_score(row.get("evidence_score")))}</strong><br>'
+        f'<span class="muted">n: {esc(fmt_int(row.get("counted_rules")))} {rule_word} · '
+        f'{esc(fmt_int(row.get("counted_trades")))} trades · '
+        f'{esc(fmt_int(row.get("forward_calls_total")))} calls</span></td>'
+        f'<td class="num">{shrink:.2f}</td>'
+        f"<td>{sample_html}</td>"
+        f'<td class="num">{esc(fmt_int(row.get("counted_rules")))}</td>'
+        f'<td class="num"><strong>{esc(fmt_pct(row.get("share_pf_gt1_both")))}</strong></td>'
+        f'<td class="num">{esc(fmt_pf(row.get("median_pf_5bp")))}</td>'
+        f'<td class="num">{esc(fmt_pf(row.get("median_pf_2bp")))}</td>'
+        f'<td class="num">{esc(fmt_pct(row.get("share_pf_gt1_5bp")))} / '
+        f'{esc(fmt_pct(row.get("share_pf_gt1_2bp")))}</td>'
+        f'<td class="num">{esc(fmt_int(row.get("counted_trades")))}</td>'
+        f'<td class="num">{esc(fmt_int(row.get("forward_calls_total")))}</td>'
+        f'<td class="num">{_ranking_hit_cell(row.get("forward_1w_hit_rate"), row.get("forward_1w_n"))}</td>'
+        f'<td class="num">{_ranking_hit_cell(row.get("forward_1m_hit_rate"), row.get("forward_1m_n"))}</td>'
+        f'<td class="num">{_ranking_hit_cell(row.get("forward_1q_hit_rate"), row.get("forward_1q_n"))}</td>'
+        f'<td class="num">{_ranking_hit_cell(row.get("forward_1y_hit_rate"), row.get("forward_1y_n"))}</td>'
+        f'<td class="num">{esc(fmt_int(row.get("claims_extracted")))}</td>'
+        f'<td class="num">{esc(fmt_int(row.get("claims_testable")))}</td>'
+        f'<td class="num">{share_tested_html}</td>'
+        f'<td class="num">{coverage_html}</td>'
+        f"<td>{esc(components)}</td>"
+        "</tr>"
+    )
+
+
+def _ranking_table_header(rank_heading: str) -> str:
+    return (
+        '<div class="table-wrap"><table class="ranking-table"><thead><tr>'
+        f'<th>{esc(rank_heading)}</th><th class="num">Evidence only</th><th>Creator</th>'
+        '<th>Current label</th><th>Evidence score</th><th class="num">Backtest shrink</th>'
+        '<th>Sample</th><th class="num">Counted rules</th>'
+        '<th class="num">PF &gt;1 at both 5 &amp; 2 bp</th>'
+        '<th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th>'
+        '<th class="num">PF &gt;1 (5 bp / 2 bp)</th>'
+        '<th class="num">Counted trades</th><th class="num">Forward calls</th>'
+        '<th class="num">1w hit (n)</th><th class="num">1m hit (n)</th>'
+        '<th class="num">1q hit (n)</th><th class="num">1y hit (n)</th>'
+        '<th class="num">Claims extracted</th><th class="num">Testable claims</th>'
+        '<th class="num">Share tested</th><th class="num">Could run on stored series</th>'
+        '<th>Components (BT / Fwd / Claims / Coverage)</th>'
+        "</tr></thead><tbody>"
+    )
+
+
 def render_ranking_page(
     rows: list[dict[str, Any]],
     agreement: dict[str, Any],
 ) -> str:
     top_counts = agreement.get("top10_label_counts") or {}
     label_counts = agreement.get("label_counts") or {}
+    main_counts = agreement.get("main_label_counts") or {}
+    too_counts = agreement.get("too_little_label_counts") or {}
     pairs = agreement.get("gray_black_pairs") or 0
     gray_above = agreement.get("gray_above_black_pairs") or 0
     rate = agreement.get("gray_above_black_rate")
     rate_text = fmt_pct(rate, 1) if rate is not None else "—"
     verdict_rho = agreement.get("label_verdict_spearman")
     counted_n = agreement.get("counted_rule_channels") or 0
-    counted_top = agreement.get("counted_rule_channels_in_top") or 0
+    main_counted = agreement.get("counted_rule_channels_in_main") or 0
+    too_count = agreement.get("too_little_count") or 0
+    main_count = agreement.get("main_count") or 0
+    by_evidence = sorted(rows, key=lambda r: int(r.get("evidence_only_rank") or 0))
+    main_rows = sorted(
+        [r for r in rows if r.get("evidence_gate") == "main"],
+        key=lambda r: int(r.get("rank") or 0),
+    )
+    too_rows = [r for r in by_evidence if r.get("evidence_gate") == "too_little"]
+    top10 = by_evidence[:10]
+    top10_gray = [
+        f"{r.get('channel')} (#{r.get('evidence_only_rank')})"
+        for r in top10
+        if r.get("current_band") == "gray"
+    ]
+    top10_black = [
+        f"{r.get('channel')} (#{r.get('evidence_only_rank')})"
+        for r in top10
+        if r.get("current_band") == "black"
+    ]
+    main_black = [
+        f"{r.get('channel')} (#{r.get('rank')})"
+        for r in main_rows
+        if r.get("current_band") == "black"
+    ]
+    too_rule_rows = [
+        r for r in rows
+        if r.get("evidence_gate") == "too_little" and int(r.get("counted_rules") or 0) > 0
+    ]
+    too_rule_names = [
+        f"{r.get('channel')} ({r.get('counted_rules')} rule)"
+        for r in too_rule_rows
+    ]
+    gray_above_notes: list[str] = []
+    black_rows = [r for r in rows if r.get("current_band") == "black"]
+    gray_rows = [r for r in rows if r.get("current_band") == "gray"]
+    for black_row in sorted(black_rows, key=lambda r: int(r.get("evidence_only_rank") or 0)):
+        b_rank = int(black_row.get("evidence_only_rank") or 0)
+        grays_above = [
+            f"{g.get('channel')} (#{g.get('evidence_only_rank')})"
+            for g in sorted(gray_rows, key=lambda r: int(r.get("evidence_only_rank") or 0))
+            if int(g.get("evidence_only_rank") or 0) < b_rank
+        ]
+        if grays_above:
+            gray_above_notes.append(
+                f"{black_row.get('channel')} (black, evidence #{b_rank}) is below "
+                f"{', '.join(grays_above)}"
+            )
     parts = [
         '<p class="back"><a href="../creators.html">← Creators: who to follow</a></p>',
         f"<h1>{esc(RANKING_TITLE)}</h1>",
-        "<p>Every channel in Part 1, ordered by one transparent evidence score built from stored data only. "
-        "The current red / gray / black label stays beside the rank and is unchanged. The score combines "
-        "backtest quality, forward calls, claim volume and stored-data coverage; sample sizes are shown "
-        "next to every score.</p>",
+        "<p>Every Part 1 channel is shown, split by an evidence gate. A channel enters the main ranked "
+        "list only when it has at least 3 counted tested rules. Channels with fewer than 3 stay visible "
+        "in the separate <strong>Too little evidence</strong> table and do not get a main rank. The current "
+        "red / gray / black label stays beside every channel and is unchanged. The score combines backtest "
+        "skill, forward calls, claim volume and stored-data coverage; consistency is the heaviest part.</p>",
         '<h2>Method</h2>',
         "<p>Inputs are read-only: <code>data/scorecards/index.json</code>, "
         "<code>data/backtest/summary.json</code>, <code>data/forward/summary.json</code>, "
         "<code>data/claims/index.jsonl</code> and the tracked channel lists. Counted rules and counted trades "
-        "come from the scorecard. Median profit factor and the share of rules with profit factor above 1.0 "
-        "use the counted rules only, at both 5 bp (headline) and 2 bp (optimistic). Forward hit rates come "
-        "from the stored forward summary for 1 week, 1 month, 1 quarter and 1 year. Claims are matched by "
-        "channel id or channel name; testable means <code>testability: testable</code>; share tested is "
-        "counted tested rules divided by testable claims. Data coverage counts the testable claims that "
-        "actually ran on a stored series (backtest status done or no signal); claims blocked for missing "
-        "data are shown separately.</p>",
+        "come from the scorecard. Consistency is the share of counted rules with profit factor above 1.0 "
+        "at BOTH 5 bp and 2 bp. Median profit factor is also reported at both 5 bp (headline) and 2 bp "
+        "(optimistic). Forward hit rates come from the stored forward summary for 1 week, 1 month, 1 quarter "
+        "and 1 year. Claims are matched by channel id or channel name; testable means "
+        "<code>testability: testable</code>; share tested is counted tested rules divided by testable claims. "
+        "Data coverage counts the testable claims that actually ran on a stored series (backtest status "
+        "done or no signal); claims blocked for missing data are shown separately.</p>",
         '<h2>Weights</h2>',
         '<div class="table-wrap"><table><thead><tr><th>Component</th><th class="num">Weight</th>'
         "<th>Inside the component</th></tr></thead><tbody>",
-        '<tr><td>Backtest quality</td><td class="num">50%</td><td>Median PF at 5 bp 20%; median PF at 2 bp 10%; '
-        "share of counted rules with PF &gt; 1.0 at both 5 bp and 2 bp 20%. PF at or below 1.0 scores 0; "
-        "PF at or above 2.0 scores 100.</td></tr>",
-        '<tr><td>Forward record</td><td class="num">25%</td><td>Equal average of the horizon hit rates with '
+        '<tr><td>Backtest quality</td><td class="num">60%</td><td><strong>Consistency: share of counted '
+        "rules with PF &gt; 1.0 at BOTH 5 bp and 2 bp 50% (30% of final score)</strong>; median PF at "
+        "5 bp 30% (18% of final score); median PF at 2 bp 20% (12% of final score). PF at or below 1.0 "
+        "scores 0; PF at or above 2.0 scores 100.</td></tr>",
+        '<tr><td>Forward record</td><td class="num">20%</td><td>Equal average of the horizon hit rates with '
         "scored calls (1w, 1m, 1q, 1y), scored above the 50% coin flip: 50% scores 0, 100% scores 100.</td></tr>",
-        '<tr><td>Claim volume</td><td class="num">15%</td><td>Extracted claims (5%; 100+ claims fills the part), '
-        "testable claims (5%; 20+ testable fills the part), share tested (5%).</td></tr>",
+        '<tr><td>Claim volume</td><td class="num">10%</td><td>Extracted claims (3.33%; 100+ claims fills '
+        "the part), testable claims (3.33%; 20+ testable fills the part), share tested (3.33%). Set to "
+        "0.0 unless the channel passes the 3-rule gate and at least half its counted rules have PF &gt; 1.0 "
+        "at 5 bp; claim volume cannot lift a channel whose rules mostly fail at 5 bp.</td></tr>",
         '<tr><td>Data coverage</td><td class="num">10%</td><td>Testable claims that could run on stored series '
         "(done or no signal) divided by testable claims, with the small-sample factor below.</td></tr>",
         "</tbody></table></div>",
-        "<p class=\"muted\">Weights add to 100%. Ties break on more counted rules, more counted trades, more "
-        "forward calls, smaller channel id, then channel name.</p>",
-        '<h2>Sample-size caveat</h2>',
-        "<p><strong>Small samples are shrunk and marked.</strong> Backtest quality is multiplied by "
-        "<code>min(1, counted rules / 5)</code>; forward record is multiplied by "
-        "<code>min(1, total forward calls / 30)</code>; data coverage is multiplied by "
+        "<p class=\"muted\">Weights add to 100%. Ties break on skill first: higher share PF &gt; 1 at both "
+        "5 and 2 bp, higher 5 bp share, higher median PF 5 bp, higher forward hit rate, then smaller channel "
+        "id and channel name.</p>",
+        '<h2>Evidence gate and sample-size caveat</h2>',
+        "<p><strong>The evidence gate needs 3 counted tested rules.</strong> A channel with 0, 1 or 2 "
+        "counted tested rules stays out of the main ranked list and appears in the Too little evidence table "
+        "below. No channel is dropped: all "
+        f"{len(rows)} channels are shown.</p>",
+        "<p><strong>Small samples are shrunk and marked, and the shrink factor is shown.</strong> "
+        "Backtest quality is multiplied by <code>min(1, counted rules / 5) ** 2</code> (quadratic ramp: "
+        "1 rule = 0.04, 3 rules = 0.36, 4 rules = 0.64, 5 or more rules = 1.00). Forward record is "
+        "multiplied by <code>min(1, total forward calls / 30)</code>; data coverage is multiplied by "
         "<code>min(1, testable claims / 5)</code>. A channel with fewer than 5 counted tested rules or fewer "
-        "than 30 total forward calls is marked as a small sample in the table. No channel is dropped: all "
-        f"{len(rows)} channels are ordered.</p>",
+        "than 30 total forward calls is marked as a small sample in the tables.</p>",
         "<p>These are ranking safeguards only. The red / gray / black labels, the existing scorecard "
         "thresholds, fees, costs, caps and the multiple-testing N are not changed. The rank is not a label "
         "and not investment advice.</p>",
         '<h2>Agreement with current labels</h2>',
         "<ul>",
-        f"<li>Current labels: red {esc(label_counts.get('red', 0))}, gray {esc(label_counts.get('gray', 0))}, "
-        f"black {esc(label_counts.get('black', 0))}.</li>",
-        f"<li>Top 10 by rank: black {esc(top_counts.get('black', 0))}, gray {esc(top_counts.get('gray', 0))}, "
-        f"red {esc(top_counts.get('red', 0))}.</li>",
-        f"<li>Channels with counted tested rules in the top {esc(counted_n)}: {esc(counted_top)} of {esc(counted_n)}.</li>",
-        f"<li>A gray channel ranks above a black channel in {esc(gray_above)} of {esc(pairs)} gray-black pairs "
-        f"({esc(rate_text)}).</li>",
-        f"<li>Spearman rank correlation between the evidence score and label verdict (red +1, gray 0, black -1): "
-        f"{esc(fmt_score(verdict_rho))}. A negative value means the evidence ranking does not reproduce "
-        "the black / not-recommended ordering: the six black channels have tested rules and outrank the gray "
-        "channels with no counted rule.</li>",
+        f"<li>Current labels unchanged: red {esc(label_counts.get('red', 0))}, gray "
+        f"{esc(label_counts.get('gray', 0))}, black {esc(label_counts.get('black', 0))}.</li>",
+        f"<li>Main ranked list: {esc(main_count)} channels (red {esc(main_counts.get('red', 0))}, gray "
+        f"{esc(main_counts.get('gray', 0))}, black {esc(main_counts.get('black', 0))}). Too little evidence: "
+        f"{esc(too_count)} channels (red {esc(too_counts.get('red', 0))}, gray {esc(too_counts.get('gray', 0))}, "
+        f"black {esc(too_counts.get('black', 0))}).</li>",
+        f"<li>Evidence-only top 10 (labels ignored): black {esc(top_counts.get('black', 0))}, gray "
+        f"{esc(top_counts.get('gray', 0))}, red {esc(top_counts.get('red', 0))}.</li>",
+        f"<li>Channels with counted tested rules: {esc(counted_n)} total; {esc(main_counted)} in the main "
+        f"list and {esc(agreement.get('too_little_rule_channels') or 0)} of them in Too little evidence.</li>",
+        f"<li>In Evidence-only order, a gray channel ranks above a black channel in {esc(gray_above)} of "
+        f"{esc(pairs)} gray-black pairs ({esc(rate_text)}).</li>",
+        f"<li>Spearman rank correlation between the evidence score and label verdict (red +1, gray 0, "
+        f"black -1): {esc(fmt_score(verdict_rho))}. A negative value means the score order does not reproduce "
+        "the black / not-recommended ordering.</li>",
         "</ul>",
-        '<h2>All channels</h2>',
-        '<div class="table-wrap"><table class="ranking-table"><thead><tr>'
-        '<th>Rank</th><th>Creator</th><th>Current label</th><th>Evidence score</th><th>Sample</th>'
-        '<th class="num">Counted rules</th><th class="num">Counted trades</th>'
-        '<th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th>'
-        '<th class="num">Rules PF &gt;1 (5 bp / 2 bp / both)</th><th class="num">Forward calls</th>'
-        '<th class="num">1w hit (n)</th><th class="num">1m hit (n)</th>'
-        '<th class="num">1q hit (n)</th><th class="num">1y hit (n)</th>'
-        '<th class="num">Claims extracted</th><th class="num">Testable claims</th>'
-        '<th class="num">Share tested</th><th class="num">Could run on stored series</th>'
-        '<th>Components (BT / Fwd / Claims / Coverage)</th>'
-        "</tr></thead><tbody>",
+        "<p><strong>Where the Evidence-only order disagrees with the labels, named plainly:</strong> "
+        f"black channels in the Evidence-only top 10: {esc(', '.join(top10_black) or 'none')}; gray channels "
+        f"in that top 10: {esc(', '.join(top10_gray) or 'none')}. "
+        f"In the main list, black channels are: {esc(', '.join(main_black) or 'none')}; "
+        f"the gate keeps {esc(', '.join(too_rule_names) or 'no rule channels')} out of the main list. "
+        + (
+            "In Evidence-only order, " + "; ".join(gray_above_notes) + ". "
+            if gray_above_notes
+            else "No gray channel ranks above a black channel in Evidence-only order. "
+        )
+        + "The black label stays not recommended; the main list still contains black channels because "
+        "they are the only channels with at least 3 counted tested rules in this data. "
+        "Labels are not changed.</p>",
+        '<h2>Main ranked list (at least 3 counted tested rules)</h2>',
+        '<p class="muted">Rank is the main list position. <strong>Evidence only</strong> is the position '
+        "among all channels by the evidence score alone if labels and the evidence gate are ignored. "
+        "The current label is shown beside every row and is unchanged.</p>",
+        _ranking_table_header("Rank"),
     ]
-    for row in rows:
-        channel_name = str(row.get("channel") or row.get("channel_id") or "Unknown channel")
-        try:
-            filename = channel_filename(row)
-            creator_html = f'<a href="../channels/{esc(filename)}">{esc(channel_name)}</a>'
-        except SiteBuildError:
-            creator_html = esc(channel_name)
+    for row in main_rows:
+        parts.append(_ranking_row_html(row, True))
+    parts.append("</tbody></table></div>")
+    parts.append('<h2>Numbers behind the top 10 (Evidence only)</h2>')
+    parts.append(
+        '<p class="muted">One short line per channel in the top 10 by Evidence only. The main list '
+        f"has {esc(main_count)} channels because of the 3-rule gate; rows marked too little evidence come "
+        "from the separate table below.</p>"
+    )
+    parts.append('<ul class="ranking-lines">')
+    for row in top10:
+        gate = "main" if row.get("evidence_gate") == "main" else "too little evidence"
+        gate_text = (
+            f"main #{row.get('rank')}" if gate == "main" else "too little evidence"
+        )
         band = str(row.get("current_band") or "gray")
-        band_2bp = str(row.get("current_band_2bp") or band)
-        label_html = band_badge(band)
-        if band_2bp != band:
-            label_html += f'<br><span class="muted">2 bp: {esc(band_2bp)}</span>'
-        sample_flag = str(row.get("sample_flag") or "ok")
-        if sample_flag == "ok":
-            sample_html = "<span class=\"muted\">ok</span>"
+        rules = int(row.get("counted_rules") or 0)
+        if rules > 0:
+            top_rule_word = "rule" if rules == 1 else "rules"
+            detail = (
+                f"{esc(fmt_int(rules))} {top_rule_word}; {esc(fmt_pct(row.get('share_pf_gt1_both')))} PF &gt;1 at both "
+                f"5 &amp; 2 bp; median PF {esc(fmt_pf(row.get('median_pf_5bp')))} at 5 bp and "
+                f"{esc(fmt_pf(row.get('median_pf_2bp')))} at 2 bp; shrink "
+                f"{float(row.get('backtest_shrink') or 0):.2f}; forward "
+                f"{float(row.get('forward_record_score') or 0):.1f}; claims "
+                f"{float(row.get('claim_volume_score') or 0):.1f}; coverage "
+                f"{float(row.get('data_coverage_score') or 0):.1f}"
+            )
         else:
-            sample_html = f'<span class="muted small-sample">small: {esc(sample_flag)}</span>'
-        testable = int(row.get("claims_testable") or 0)
-        stored = int(row.get("claims_with_stored_data") or 0)
-        share_tested_html = (
-            esc(fmt_pct(row.get("share_tested"))) if testable > 0 else "—"
-        )
-        coverage_html = (
-            f"{esc(fmt_int(stored))} / {esc(fmt_int(testable))} "
-            f"({esc(fmt_pct(row.get('data_coverage_share'))) if testable > 0 else '—'})"
-        )
-        components = (
-            f"{float(row.get('backtest_quality_score') or 0):.1f} / "
-            f"{float(row.get('forward_record_score') or 0):.1f} / "
-            f"{float(row.get('claim_volume_score') or 0):.1f} / "
-            f"{float(row.get('data_coverage_score') or 0):.1f}"
-        )
+            detail = (
+                "0 rules; forward "
+                f"{float(row.get('forward_record_score') or 0):.1f}; claims "
+                f"{float(row.get('claim_volume_score') or 0):.1f}; coverage "
+                f"{float(row.get('data_coverage_score') or 0):.1f}; no tested skill evidence"
+            )
         parts.append(
-            "<tr>"
-            f'<td class="num">{esc(fmt_int(row.get("rank")))}</td>'
-            f"<td>{creator_html}</td>"
-            f"<td>{label_html}</td>"
-            f'<td class="num"><strong>{esc(fmt_score(row.get("evidence_score")))}</strong><br>'
-            f'<span class="muted">n: {esc(fmt_int(row.get("counted_rules")))} rules · '
-            f'{esc(fmt_int(row.get("counted_trades")))} trades · '
-            f'{esc(fmt_int(row.get("forward_calls_total")))} calls</span></td>'
-            f"<td>{sample_html}</td>"
-            f'<td class="num">{esc(fmt_int(row.get("counted_rules")))}</td>'
-            f'<td class="num">{esc(fmt_int(row.get("counted_trades")))}</td>'
-            f'<td class="num">{esc(fmt_pf(row.get("median_pf_5bp")))}</td>'
-            f'<td class="num">{esc(fmt_pf(row.get("median_pf_2bp")))}</td>'
-            f'<td class="num">{esc(fmt_pct(row.get("share_pf_gt1_5bp")))} / '
-            f'{esc(fmt_pct(row.get("share_pf_gt1_2bp")))} / '
-            f'{esc(fmt_pct(row.get("share_pf_gt1_both")))}</td>'
-            f'<td class="num">{esc(fmt_int(row.get("forward_calls_total")))}</td>'
-            f'<td class="num">{_ranking_hit_cell(row.get("forward_1w_hit_rate"), row.get("forward_1w_n"))}</td>'
-            f'<td class="num">{_ranking_hit_cell(row.get("forward_1m_hit_rate"), row.get("forward_1m_n"))}</td>'
-            f'<td class="num">{_ranking_hit_cell(row.get("forward_1q_hit_rate"), row.get("forward_1q_n"))}</td>'
-            f'<td class="num">{_ranking_hit_cell(row.get("forward_1y_hit_rate"), row.get("forward_1y_n"))}</td>'
-            f'<td class="num">{esc(fmt_int(row.get("claims_extracted")))}</td>'
-            f'<td class="num">{esc(fmt_int(row.get("claims_testable")))}</td>'
-            f'<td class="num">{share_tested_html}</td>'
-            f'<td class="num">{coverage_html}</td>'
-            f"<td>{esc(components)}</td>"
-            "</tr>"
+            f"<li><strong>Ev. #{esc(fmt_int(row.get('evidence_only_rank')))} "
+            f"({esc(gate_text)}), {esc(row.get('channel'))} ({esc(band)}, score "
+            f"{esc(fmt_score(row.get('evidence_score')))}):</strong> {detail}.</li>"
         )
+    parts.append("</ul>")
+    parts.append('<h2>Too little evidence (fewer than 3 counted tested rules)</h2>')
+    parts.append(
+        '<p class="muted">These channels stay visible here. They have no main rank because they have '
+        "fewer than 3 counted tested rules. Evidence only and every raw component are still shown.</p>"
+    )
+    parts.append(_ranking_table_header("Rank"))
+    for row in too_rows:
+        parts.append(_ranking_row_html(row, False))
     parts.append("</tbody></table></div>")
     parts.append(
         '<p class="muted">Ranking built from stored data only. No result is investment advice.</p>'
