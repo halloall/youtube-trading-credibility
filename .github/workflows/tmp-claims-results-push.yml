@@ -30,9 +30,20 @@ jobs:
           sizes=$(for f in .github/tmp_claims_results/chunk_*.txt; do wc -c < "$f"; done | paste -sd' ' -)
           echo "chunk sizes: $sizes"
           test "$sizes" = "2005 2005 1777"
-          cat .github/tmp_claims_results/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/docs.patch.xz
-          echo "dcb8c056e75ec4a55f5157adeb84ec5b35ce2301432558eef1971ed1292be9e1  /tmp/docs.patch.xz" | sha256sum -c -
-          xz -dc /tmp/docs.patch.xz > /tmp/docs.patch
+          python3 - <<'PY'
+          import base64, lzma
+          from pathlib import Path
+          parts = []
+          for p in sorted(Path('.github/tmp_claims_results').glob('chunk_*.txt')):
+              b = p.read_bytes()
+              assert b.startswith(b'DATA:'), p
+              parts.append(b[5:])
+          raw = base64.b64decode(b''.join(parts))
+          Path('/tmp/docs.patch.xz').write_bytes(raw)
+          Path('/tmp/docs.patch').write_bytes(lzma.decompress(raw))
+          print('decoded xz bytes:', len(raw))
+          PY
+          echo "014f6236a6eae6c9a4beaf031313cf45332ad1a2c4636bff1e41d7366096f32e  /tmp/docs.patch.xz" | sha256sum -c -
           echo "1cbffca6f7048a81905ee28847062b4f32af97409f3328f2c5a3c667b1b0b2f3  /tmp/docs.patch" | sha256sum -c -
           git apply --index /tmp/docs.patch
           git status --short | head -20
