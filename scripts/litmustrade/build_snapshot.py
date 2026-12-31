@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 
 from litmustrade_parse import VERDICTS, index_slugs, parse_channel, parse_index  # noqa: E402
 from next_to_test import load_ours, match_ours, norm_handle, norm_name, select_next  # noqa: E402
+from proof_audit import build_proof_sections  # noqa: E402
 
 DEFAULT_CACHE = REPO_ROOT / "data" / "_cache" / "litmustrade"
 SNAPSHOT_DIR = REPO_ROOT / "data" / "litmustrade"
@@ -288,6 +289,7 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
         ])
     lines.append(markdown_table(next_rows, ["#", "Verdict", "Strategy", "Main test market", "Trades", "Measured win", "Versions profitable", "Channel(s) on litmustrade", "Tests on page", "Test scope", "Our status"]))
     lines.append("")
+    lines.append(build_proof_sections(ch_df, te_df))
 
     def channel_table(df: pd.DataFrame) -> str:
         rows = []

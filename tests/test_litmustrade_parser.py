@@ -160,3 +160,57 @@ def test_apply_candidate_rows_is_idempotent_and_keeps_skipped():
     assert updated.endswith("- name: The Trading Channel\n  reason: inactive since 2024\n")
     again, added_again = ac.apply_rows(updated, [row])
     assert again == updated and added_again == []
+
+
+def test_proof_rule_audit_covers_all_25_unique_proof_tests():
+    import proof_audit as pa
+
+    ch = pd.read_parquet(ROOT / "data" / "litmustrade" / "channels.parquet")
+    te = pd.read_parquet(ROOT / "data" / "litmustrade" / "tests.parquet")
+    assert pa.validate_statements(ch, te) == []
+    assert pa.quote_problems() == []
+    audit = pa.build_audit(ch, te)
+    assert audit["total"] == 25
+    assert audit["runnable"] == 0
+    assert audit["compared"] == 0
+    assert audit["agree"] == 0 and audit["disagree"] == 0 and audit["different_data"] == 0
+    assert audit["not_runnable"] == 25
+    assert audit["our_data_missing"] == 5
+    assert audit["our_data_missing_labels"] == ["BTC-USD 4-hour", "Nifty 50 1-min", "TQQQ daily"]
+    assert audit["top3_5bp"] == [] and audit["top3_2bp"] == []
+    assert [t["lead_slug"] for t in audit["tests"]][:3] == ["tradingwithfyers", "marvin3209", "pursuitofedge"]
+    assert all(t["status"] == "not runnable as stated" for t in audit["tests"])
+    assert all(t["our"] is None for t in audit["tests"])
+    assert all(t["comparison"] == "not runnable" for t in audit["tests"])
+    shared = {t["lead_slug"]: [c["slug"] for c in t["channels"]] for t in audit["tests"] if t["shared"]}
+    assert shared == {
+        "statoasis": ["statoasis", "shaunoverton"],
+        "learntotradeofficial": ["learntotradeofficial", "kevincortese7751"],
+        "tradingpsychologystick": [
+            "tradingpsychologystick",
+            "thinkmarketsglobal",
+            "tradingadeofficial",
+            "financialstrategist04",
+        ],
+    }
+    by_lead = {t["lead_slug"]: t for t in audit["tests"]}
+    assert by_lead["marvin3209"]["their"]["after_costs"] == "+1,636% compounded"
+    assert by_lead["criticaltrading"]["their"]["after_costs"] == "+178% sum of trades"
+    assert by_lead["pursuitofedge"]["missing"] == "the exact exit and stop-loss rules (paid report)"
+
+
+def test_proof_rule_audit_renders_not_runnable_comparison():
+    import proof_audit as pa
+
+    ch = pd.read_parquet(ROOT / "data" / "litmustrade" / "channels.parquet")
+    te = pd.read_parquet(ROOT / "data" / "litmustrade" / "tests.parquet")
+    section = pa.build_proof_sections(ch, te)
+    assert "## Proof tests: rules as litmustrade states them" in section
+    assert "## Proof tests: our result against litmustrade" in section
+    assert "**Runnable as stated: 0 of 25.**" in section
+    assert "**Compared: 0 of 25 — agree 0, disagree 0, different data 0, not runnable 25.**" in section
+    assert "| 25 | Turtle / Donchian |" in section
+    assert "Buy the open 2% under the close 2 days ago" in section
+    assert "not runnable as stated" in section
+    doc = (ROOT / "docs" / "litmustrade-cross-check.md").read_text(encoding="utf-8")
+    assert section.strip() in doc

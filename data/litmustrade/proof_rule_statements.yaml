@@ -1,0 +1,387 @@
+# Public rule statements for the 25 unique Proof tests in the litmustrade.live snapshot.
+# Facts come from the free channel pages only: snapshot 2026-12-31 (data/litmustrade/*.parquet)
+# and the raw HTML cache data/_cache/litmustrade/<slug>.html (outside git).
+# The exact entry, exit and stop settings are in litmustrade's paid report; no paid access was used.
+# A missing value says "not stated"; no number is guessed.
+snapshot_date: '2026-12-31'
+tests:
+- lead_slug: tradingwithfyers
+  strategy: range breakout
+  members:
+  - tradingwithfyers
+  asset: Nifty 50
+  market: Nifty 50
+  timeframe: 1-min
+  period: 11 years, 2015-2026
+  entry: 'Test name "range breakout"; claim "Automated 11:15 breakout"; member heading "range breakout". The range, trigger and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report); the page says costs include "slippage on the breakout order and on the stop", so a stop is used but its level is not stated'
+  numbers: '11:15 (claim quote)'
+  quote: 'Automated 11:15 breakout'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: marvin3209
+  strategy: RSI crosses
+  members:
+  - marvin3209
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "RSI crosses"; member heading "RSI 2 cross". The cross direction and level are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI 2 (claim quote "RSI 2 strategy"; member heading "RSI 2 cross")'
+  quote: 'RSI 2 cross'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: pursuitofedge
+  strategy: Buy the open 2% under the close 2 days ago
+  members:
+  - pursuitofedge
+  asset: TQQQ
+  market: TQQQ (3x Nasdaq)
+  timeframe: daily
+  period: 2010-2026
+  entry: 'Test name "Buy the open 2% under the close 2 days ago"; member heading "Buy-the-dip open". This is the full public entry statement (long only).'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '2% under the close 2 days ago (buy the open)'
+  quote: 'Buy the open 2% under the close 2 days ago'
+  missing: 'the exact exit and stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradingtofreedom7717
+  strategy: Price above the 200 EMA + Parabolic SAR below…
+  members:
+  - tradingtofreedom7717
+  asset: BTC
+  market: Bitcoin
+  timeframe: 4-hour
+  period: 2017-2026
+  entry: 'Test name "Price above the 200 EMA + Parabolic SAR below…" (cut off with an ellipsis on the page); claim title adds "MACD + Parabolic SAR + 200 EMA". The complete trigger is not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '200 EMA (test name); 1:1 ("56% win at 1:1"); MACD, Parabolic SAR and 200 EMA (claim title)'
+  quote: '56% win at 1:1'
+  missing: 'the exact complete entry trigger, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: algotradingwithjeff
+  strategy: Connors RSI
+  members:
+  - algotradingwithjeff
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Connors RSI"; claim "Improving Connors RSI-2"; member heading "Connors RSI". The modified trigger is not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI-2 (20/70) (public note "What we found")'
+  quote: 'RSI-2 (20/70)'
+  missing: 'the exact modified entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: quantifiedstrategies
+  strategy: Turn of the month
+  members:
+  - quantifiedstrategies
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Turn of the month"; member heading "Turn of the month". The exact entry days are not stated.'
+  exit: 'not stated (paid report); the page says the rule is invested about a third of the time'
+  stop: 'not stated (paid report)'
+  numbers: 'about a third of the time in the market; 12 timing versions (the exact days are not stated)'
+  quote: 'invested a third of the time'
+  missing: 'the exact entry and exit days and the stop-loss rule (paid report)'
+  status: not runnable as stated
+- lead_slug: 1minutemarketmastery
+  strategy: Close under EMA10
+  members:
+  - 1minutemarketmastery
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Close under EMA10"; claim "RSI2 mean reversion strategy"; member heading "RSI2 + EMA10 pullback". The RSI trigger and the pullback rule are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'EMA10; RSI2 (claim and member heading)'
+  quote: 'RSI2 + EMA10 pullback'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: backtestedstrategieslab
+  strategy: RSI
+  members:
+  - backtestedstrategieslab
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "RSI"; claim "Connors RSI(2): 73.8% win rate on SPY"; member heading "Connors RSI". No entry level or trigger is stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI(2) (claim quote)'
+  quote: 'Connors RSI(2): 73.8% win rate on SPY'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradingwithrayna
+  strategy: Connors RSI
+  members:
+  - tradingwithrayna
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Connors RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI". No entry level or trigger is stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI-2 (claim quote); "invested only a few days at a time" (public note)'
+  quote: 'Larry Connors RSI-2 strategy'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: criticaltrading
+  strategy: Williams %R
+  members:
+  - criticaltrading
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Williams %R"; claim "Williams %R + 200-day: beat the index with less risk"; member headings "Williams %R dip buying" and "Bollinger 100 breakout". The Williams %R period, threshold and use of the 200-day filter are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '200-day (claim quote); "Bollinger 100 breakout" (second member heading on the page)'
+  quote: 'Williams %R + 200-day: beat the index with less risk'
+  missing: 'the Williams %R period and threshold, the exit and the stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: masteringtqqqtrading
+  strategy: Buy RSI
+  members:
+  - masteringtqqqtrading
+  asset: QQQ
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  entry: 'Test name "Buy RSI"; claim "RSI(2): my #1 short-term TQQQ indicator"; member heading "RSI 10/90". The page does not say whether 10 is the buy level and 90 the exit level.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI(2) (claim quote); 10/90 (member heading)'
+  quote: 'RSI 10/90'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: relaxedtrader
+  strategy: Williams VixFix spike
+  members:
+  - relaxedtrader
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Williams VixFix spike"; member heading "VixFix fear buy". The VixFix formula, period and spike threshold are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated'
+  quote: 'VixFix fear buy'
+  missing: 'the VixFix period and threshold, the exit and the stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: projecttrade365
+  strategy: RSI
+  members:
+  - projecttrade365
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "RSI"; claim "Larry Connors RSI-2 daily strategy"; member heading "Connors RSI-2". No entry level or trigger is stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI-2 (claim quote)'
+  quote: 'Larry Connors RSI-2 daily strategy'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: nhugaofficial
+  strategy: Turtle breakout
+  members:
+  - nhugaofficial
+  asset: BTC
+  market: Bitcoin
+  timeframe: 4-hour
+  period: 2017-2026
+  entry: 'Test name "Turtle breakout". The breakout lookback, filter and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated in the test name or table'
+  quote: 'Turtle breakout'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: curtis_daniel_jr
+  strategy: RSI
+  members:
+  - curtis_daniel_jr
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI-2". No entry level or trigger is stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'RSI-2 (claim quote)'
+  quote: 'Larry Connors RSI-2 strategy'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradingmarkets7835
+  strategy: 3 lower highs
+  members:
+  - tradingmarkets7835
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "3 lower highs"; claim "3-day high/low: 87.5% winners on SPY"; member heading "3-day high/low pullback". The exact setup is not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '3 lower highs (test name); 3-day high/low (claim quote and member heading)'
+  quote: '3-day high/low pullback'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: adamkhoo
+  strategy: Swing pullback to 50 MA
+  members:
+  - adamkhoo
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Swing pullback to 50 MA"; member heading "Swing pullback to the 50-day average". The pullback depth and trigger are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '50 MA / 50-day average (test name and member heading)'
+  quote: 'Swing pullback to the 50-day average'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: dillontrades
+  strategy: Close under the 20-day Donchian low
+  members:
+  - dillontrades
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Close under the 20-day Donchian low"; member heading "Donchian pullback". Long/short and the exact channel settings are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '20-day Donchian low (test name)'
+  quote: 'Close under the 20-day Donchian low'
+  missing: 'the exact exit and stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradeakr
+  strategy: Close beyond the 20-bar Donchian channel
+  members:
+  - tradeakr
+  asset: BTC
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  entry: 'Test name "Close beyond the 20-bar Donchian channel"; public note calls it "a trend-following breakout, not a dip-buy". The direction and exact channel settings are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '20-bar Donchian channel (test name)'
+  quote: 'Close beyond the 20-bar Donchian channel'
+  missing: 'the exact exit and stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: marketclub
+  strategy: Donchian channel
+  members:
+  - marketclub
+  asset: BTC
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  entry: 'Test name "Donchian channel"; member heading "Top Technical Indicators". The period, trigger and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated'
+  quote: 'Donchian channel'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: thejourneymaninvestor6087
+  strategy: Close back
+  members:
+  - thejourneymaninvestor6087
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Close back"; claim "Basic Bollinger: 93% win rate on SPY"; member heading "Basic Bollinger". The band period, deviations, trigger and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated'
+  quote: 'Basic Bollinger'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradingwithrayner
+  strategy: RSI pullback
+  members:
+  - tradingwithrayner
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "RSI pullback"; member heading "RSI pullback". Public note: "the entry waits for a dip that RSI marks as stretched, and trades the bounce." The RSI period and threshold are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated'
+  quote: 'The exact entry, exit and filter settings are in the paid report'
+  missing: 'the RSI period and threshold, the exit and the stop-loss rules (paid report)'
+  status: not runnable as stated
+- lead_slug: statoasis
+  strategy: Double 7s
+  members:
+  - statoasis
+  - shaunoverton
+  asset: SPY
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  entry: 'Test name "Double 7s"; public note "buy short dips in an uptrend". The exact 7-day rule, long/short and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: '7 (test name "Double 7s")'
+  quote: 'Double 7s'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: learntotradeofficial
+  strategy: Ichimoku
+  members:
+  - learntotradeofficial
+  - kevincortese7751
+  asset: BTC
+  market: Bitcoin
+  timeframe: 4-hour
+  period: 2017-2026
+  entry: 'Test name "Ichimoku". The cloud, Tenkan, Kijun and span settings, trigger and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report)'
+  numbers: 'none stated'
+  quote: 'Ichimoku'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
+- lead_slug: tradingpsychologystick
+  strategy: Turtle / Donchian
+  members:
+  - tradingpsychologystick
+  - thinkmarketsglobal
+  - tradingadeofficial
+  - financialstrategist04
+  asset: BTC
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  entry: 'Test name "Turtle / Donchian"; public note "Turtle 20/10 breakout on Bitcoin daily since 2017". The page also mentions "system 1" and "system 2, 55/20" made +51R. The exact breakout and direction are not stated.'
+  exit: 'not stated (paid report)'
+  stop: 'not stated (paid report); the page says "Pyramiding was not tested"'
+  numbers: '20/10 (public note); 55/20 and system 1/system 2 (public note on the ThinkMarkets page)'
+  quote: 'Turtle 20/10 breakout'
+  missing: 'the exact entry, exit and stop rules (paid report)'
+  status: not runnable as stated
