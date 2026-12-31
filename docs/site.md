@@ -43,6 +43,17 @@ The site has two clear parts so a reader never mixes them.
    at 1 week) with channel links and chart-less numbers, and one short findings
    section. Definition and commands are in `docs/forward-audit.md`; no label,
    band, threshold, fee, cost, cap or multiple-testing N is changed.
+   The evidence-gap page (`creators/evidence-gaps.html`, title "What would change
+   the list") is linked from `creators.html` and `creators/ranking.html`. It is a
+   read-only report built from stored files: counts for every tracked channel
+   (extracted claims, testable claims, rule cards, counted tested results,
+   blocked rule cards and blocked specs), blocked specs/cards grouped by the
+   existing reason headings in `docs/backtest-status.md`, distance to 3 counted
+   rules with the cheapest creator-statement step for each Too little evidence
+   channel, owner decisions, and the 10-step ranked work list with channels and
+   files/data. Tables only, no charts. Source document: `docs/evidence-gaps.md`;
+   builder: `scripts/scoring/build_evidence_gaps.py`. No label, threshold, fee,
+   cost, cap or N is changed.
 2. **Part 2 — Strategies and ideas: what tested well** (`site/strategies.html`).
    One row per tested strategy, ordered by evidence strength, best first.
    Evidence strength is the claim score from 0 to 100 (higher is better):
@@ -71,9 +82,12 @@ switch part from any page.
 - Home -> Part 1 and Part 2, plus the Part 1 evidence ranking page.
 - Header on every page -> Part 1 and Part 2.
 - Part 1 page (`creators.html`) -> evidence ranking page
-  (`creators/ranking.html`) and forward-call audit page
-  (`creators/forward-audit.html`); ranking page -> Part 1 page
-  (`../creators.html`) and forward-call audit page (`forward-audit.html`).
+  (`creators/ranking.html`), forward-call audit page
+  (`creators/forward-audit.html`) and evidence-gap page
+  (`creators/evidence-gaps.html`); ranking page -> Part 1 page
+  (`../creators.html`), forward-call audit page (`forward-audit.html`) and
+  evidence-gap page (`evidence-gaps.html`).
+- Evidence-gap page -> Part 1 page (`../creators.html`) as its back link.
 - Forward-call audit page -> Part 1 page (`../creators.html`) and each example
   call's channel page (`../channels/<file>.html`).
 - Creator card (Part 1) and creator page -> each strategy page for that creator.
@@ -139,14 +153,15 @@ stay visible together.
 
 ## Page counts (2026-12-31 build)
 
-- Part 1: **33 pages** = `creators.html` + `creators/ranking.html` +
-  `creators/forward-audit.html` + 30 creator pages (`channels/*.html`).
-- Part 2: **359 pages** = `strategies.html` + 268 rule-card pages
+- Part 1: **42 pages** = `creators.html` + `creators/ranking.html` +
+  `creators/forward-audit.html` + `creators/evidence-gaps.html` + 38 creator
+  pages (`channels/*.html`).
+- Part 2: **375 pages** = `strategies.html` + 276 rule-card pages
   (`strategies/<id>.html`, including the 155 tested done strategies) +
-  `strategies/index.html` (rule card list) + 89 family pages
+  `strategies/index.html` (rule card list) + 97 family pages
   (`strategies/families/<family_id>.html`).
-- Whole site: **1,126 HTML pages**, including `index.html`, `methods.html`,
-  366 claim pages and 366 spec pages.
+- Whole site: **1,167 HTML pages**, including `index.html`, `methods.html`,
+  374 claim pages and 374 spec pages.
 
 ## Checks
 
@@ -156,8 +171,11 @@ stay visible together.
   forward record on the Part 1 page and the evidence ranking page
   (`creators/ranking.html`) with its links and method, and the forward-call
   audit page (`creators/forward-audit.html`) with its definition, tables and
-  links from `creators.html` and the ranking page. `tests/test_forward_audit.py`
-  covers the audit module, CSV, findings and page rendering.
+  links from `creators.html` and the ranking page, and the evidence-gap page
+  (`creators/evidence-gaps.html`) with its title, tables and links from both
+  pages. `tests/test_forward_audit.py` covers the audit module, CSV, findings
+  and page rendering; `tests/test_evidence_gaps.py` covers the read-only gap
+  counts, reason grouping, cheapest steps, work list and page rendering.
 - The build prints `family_pages`, `part1_pages` and `part2_pages` in its
   counts. `family_pages` and the family pages are part of Part 2.
 - No rule, spec, fee, cost, threshold, cap or backtest result changes for a

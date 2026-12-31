@@ -363,14 +363,16 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "tested_rule_rows": 4,
         "rule_cards": 5,
         "family_pages": 0,
-        "part1_pages": 6,
+        "part1_pages": 7,
         "part2_pages": 7,
-        "pages": 27,
+        "pages": 28,
     }
     for name in (
         "index.html",
         "creators.html",
         "creators/ranking.html",
+        "creators/forward-audit.html",
+        "creators/evidence-gaps.html",
         "strategies.html",
         "methods.html",
         "style.css",
@@ -431,6 +433,8 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert 'href="creators/ranking.html"' in creators
     assert 'href="creators/forward-audit.html"' in creators
     assert "Forward calls: did they come true" in creators
+    assert 'href="creators/evidence-gaps.html"' in creators
+    assert "What would change the list" in creators
 
     # Part 1 evidence ranking page: title, method, weights, gate, tables, every channel.
     ranking = (out / "creators/ranking.html").read_text(encoding="utf-8")
@@ -452,6 +456,8 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert 'href="../creators.html"' in ranking and 'href="../style.css"' in ranking
     assert 'href="forward-audit.html"' in ranking
     assert "Forward calls: did they come true" in ranking
+    assert 'href="evidence-gaps.html"' in ranking
+    assert "What would change the list" in ranking
 
     # Part 1 forward-call audit page: built and linked, with the definition and empty state.
     audit_page = (out / "creators/forward-audit.html").read_text(encoding="utf-8")
@@ -462,6 +468,19 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "No stored forward calls found." in audit_page
     assert "No fees or slippage are applied" in audit_page
     assert 'href="../creators.html"' in audit_page
+
+    # Part 1 evidence-gap page: built and linked, tables only, empty state on the fixture.
+    gaps_page = (out / "creators/evidence-gaps.html").read_text(encoding="utf-8")
+    assert "<h1>What would change the list</h1>" in gaps_page
+    assert "Every tracked channel" in gaps_page
+    assert "Blocked rule cards by reason" in gaps_page
+    assert "Too little evidence: distance to 3 counted rules and cheapest step" in gaps_page
+    assert "Ranked work list" in gaps_page
+    assert "What is needed from Just" in gaps_page
+    assert "No tracked channel ranking data found." in gaps_page
+    assert "No Too little evidence rows found." in gaps_page
+    assert 'href="../creators.html"' in gaps_page
+    assert "<svg" not in gaps_page.lower() and "<canvas" not in gaps_page.lower()
 
     # Part 2 page: tested strategies ordered by evidence score, with family, numbers, costs and creators.
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
@@ -572,9 +591,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
     printed = capsys.readouterr().out
     assert "published channels=3 tested_claims=7 total_trades=620" in printed
-    assert "part1_pages=6" in printed and "part2_pages=7" in printed
-    assert "rule_cards=5" in printed and "pages=27" in printed
-    assert "Part 1: 6 pages; Part 2: 7 pages" in printed
+    assert "part1_pages=7" in printed and "part2_pages=7" in printed
+    assert "rule_cards=5" in printed and "pages=28" in printed
+    assert "Part 1: 7 pages; Part 2: 7 pages" in printed
     assert (other_out / "index.html").is_file()
 
 
@@ -773,7 +792,7 @@ def test_family_config_names_are_used_when_present(tmp_path: Path):
     out = root / "site"
     assert counts["family_pages"] == 1
     assert counts["part2_pages"] == 8
-    assert counts["pages"] == 28
+    assert counts["pages"] == 29
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
     assert "Test family name" in part2
     assert "The site tests 4 different rules grouped into 1 family." in part2

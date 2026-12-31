@@ -20,6 +20,11 @@ import yaml
 
 from forward.audit import build_forward_audit
 from scoring.creator_ranking import build_creator_ranking, label_agreement
+from scoring.evidence_gaps import (
+    EVIDENCE_GAPS_TITLE,
+    TARGET_COUNTED_RULES,
+    build_evidence_gaps,
+)
 from scoring.forward_bands import (
     FORWARD_MIN_HIT_RATE,
     FORWARD_MIN_MEAN_EXCESS_RETURN,
@@ -37,6 +42,7 @@ PART1_FILE = "creators.html"
 PART2_FILE = "strategies.html"
 RANKING_FILE = "creators/ranking.html"
 FORWARD_AUDIT_FILE = "creators/forward-audit.html"
+EVIDENCE_GAPS_FILE = "creators/evidence-gaps.html"
 # Fallback family names from the engine entry block when config/strategy_families.yaml is absent.
 FAMILY_LABELS = {
     "ma_cross": "Moving-average cross",
@@ -1383,6 +1389,8 @@ def render_creators_page(
         "<span class=\"muted\">Every channel ordered by one evidence score, with its sample sizes, the method and the fixed weights.</span></p>",
         f'<p><a class="row-link" href="{FORWARD_AUDIT_FILE}">{esc(FORWARD_AUDIT_TITLE)} →</a> '
         "<span class=\"muted\">Call-by-call audit of stored forward calls against stored daily prices, with per-channel hit rates, median returns and 20 example calls.</span></p>",
+        f'<p><a class="row-link" href="{EVIDENCE_GAPS_FILE}">{esc(EVIDENCE_GAPS_TITLE)} →</a> '
+        "<span class=\"muted\">Read-only evidence-gap report: counts for every tracked channel, blocked reasons, distance to 3 counted rules and the ranked work list.</span></p>",
         f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} A forward band is gray when there are fewer than '
         f"{FORWARD_MIN_SCORED_CALLS} scored calls at that horizon.</p>",
     ]
@@ -1569,6 +1577,8 @@ def render_ranking_page(
         f"<h1>{esc(RANKING_TITLE)}</h1>",
         '<p><a class="row-link" href="forward-audit.html">Forward calls: did they come true →</a> '
         '<span class="muted">Call-by-call audit of stored forward calls against stored daily prices.</span></p>',
+        '<p><a class="row-link" href="evidence-gaps.html">What would change the list →</a> '
+        '<span class="muted">Read-only evidence-gap report: counts for every tracked channel, blocked reasons, distance to 3 counted rules and the ranked work list.</span></p>',
         "<p>Every Part 1 channel is shown, split by an evidence gate. A channel enters the main ranked "
         "list only when it has at least 3 counted tested rules. Channels with fewer than 3 stay visible "
         "in the separate <strong>Too little evidence</strong> table and do not get a main rank. The current "
@@ -2882,6 +2892,228 @@ def verify_channel_pages(
         raise SiteBuildError("missing channel page for: " + "; ".join(missing))
 
 
+def render_evidence_gaps_page(report: dict[str, Any]) -> str:
+    """Render the read-only evidence-gap page from stored files (tables only)."""
+    summary = report.get("summary") or {}
+    channels = report.get("channels") or []
+    groups = report.get("blocked_reasons") or []
+    work_list = report.get("work_list") or []
+    one_short = summary.get("one_rule_short_channels") or []
+    two_short = summary.get("two_rules_short_channels") or []
+    parts = [
+        '<p class="back"><a href="../creators.html">← Creators: who to follow</a></p>',
+        f"<h1>{esc(EVIDENCE_GAPS_TITLE)}</h1>",
+        "<p>Read-only evidence-gap report for Part 1. It shows where the next counted tested "
+        "rules can come from. Every number is read from stored files: claims, specs, backtest "
+        "summary, rule cards, scorecards, source manifests and claims config. No pipeline edit, "
+        "no new backtest, no new data fetch and no label, threshold, fee, cost, cap or N change.</p>",
+        '<p class="muted">Source document: <code>docs/evidence-gaps.md</code>. Built from '
+        '<code>data/claims/index.jsonl</code>, <code>specs/</code> + <code>data/backtest/summary.json</code>, '
+        '<code>docs/strategies/*.md</code>, <code>data/scorecards/</code>, <code>data/youtube/</code> and '
+        '<code>config/claims_sources.yaml</code>.</p>',
+        "<h2>Summary</h2>",
+        '<div class="table-wrap"><table><thead><tr><th>Measure</th><th class="num">Value</th></tr></thead><tbody>',
+        f"<tr><td>Tracked channels (canonical, merged aliases)</td><td class=\"num\">{esc(summary.get('tracked_channels', 0))}</td></tr>",
+        f"<tr><td>Main list channels (all black)</td><td class=\"num\">{esc(summary.get('main_channels', 0))}</td></tr>",
+        f"<tr><td>Too little evidence channels</td><td class=\"num\">{esc(summary.get('too_little_channels', 0))}</td></tr>",
+        f"<tr><td>Extracted claims (tracked channels)</td><td class=\"num\">{esc(summary.get('extracted_claims', 0))}</td></tr>",
+        f"<tr><td>Testable claims extracted</td><td class=\"num\">{esc(summary.get('testable_claims', 0))}</td></tr>",
+        f"<tr><td>Claims with a rule card</td><td class=\"num\">{esc(summary.get('rule_cards', 0))}</td></tr>",
+        f"<tr><td>Rule cards that produced a counted tested result</td><td class=\"num\">{esc(summary.get('counted_rules', 0))}</td></tr>",
+        f"<tr><td>Blocked rule cards (markdown cards)</td><td class=\"num\">{esc(summary.get('blocked_rule_cards', 0))}</td></tr>",
+        f"<tr><td>Blocked specs (all blocked rule units)</td><td class=\"num\">{esc(summary.get('blocked_specs', 0))}</td></tr>",
+        f"<tr><td>Blocked specs without a markdown card page</td><td class=\"num\">{esc(summary.get('blocked_specs_without_card', 0))}</td></tr>",
+        f"<tr><td>Channels with 2 counted rules (1 rule short of 3)</td><td class=\"num\">{len(one_short)}</td></tr>",
+        f"<tr><td>Channels with 1 counted rule (2 rules short)</td><td class=\"num\">{len(two_short)}</td></tr>",
+        f"<tr><td>Channels with 0 counted rules (3 rules short)</td><td class=\"num\">{esc(len(summary.get('three_rules_short_channels') or []))}</td></tr>",
+        "</tbody></table></div>",
+        '<div class="table-wrap"><table><thead><tr><th>Question</th><th>Answer from the files</th></tr></thead><tbody>',
+        f"<tr><td>How many channels are 1 step from 3 counted rules?</td><td><strong>{len(one_short)}</strong>"
+        + (
+            ": " + esc(", ".join(one_short))
+            if one_short
+            else ". Closest are "
+            + esc(str(len(two_short)))
+            + " channels with 1 counted rule: "
+            + esc(", ".join(two_short))
+            + "."
+        )
+        + "</td></tr>",
+        f"<tr><td>Can any Too little evidence channel reach 3 from an existing engine exit or stored series alone?</td><td><strong>No.</strong> Every Too little evidence channel needs at least one new creator statement; existing engine blocks and stored series only lower the work after that.</td></tr>",
+        "<tr><td>What changes no rule?</td><td>No label, threshold, fee, cost, cap or multiple-testing N is changed. Read-only report and page.</td></tr>",
+        "</tbody></table></div>",
+        "<h2>Every tracked channel</h2>",
+        '<p class="muted">A rule card is a markdown page in <code>docs/strategies/</code> with a matching spec. '
+        "Counted tested results are the scorecard counted rules. Blocked rule cards count markdown cards whose spec "
+        "is blocked; blocked specs also include blocked specs with no card page yet. Distance is max(0, 3 - counted). "
+        f"The source list has {esc(summary.get('source_tracked_channels', 0))} tracked rows and the ranking has "
+        f"{esc(summary.get('tracked_channels', 0))} rows; the {esc(summary.get('source_or_rank_name_labels', 0))} name labels "
+        "include an alias (<code>投机实验室 (Speculation Lab)</code> = <code>投机实验室</code>, same channel id; "
+        "<code>老冯交易 | Laofeng Trading</code> = <code>Laofeng Trading</code>; <code>罗尼交易指南</code> has two id strings). "
+        "Aliases are merged; no channel is dropped.</p>",
+        '<div class="table-wrap"><table><thead><tr><th>Channel</th><th>Gate</th><th>Label</th>'
+        '<th class="num">Extracted claims</th><th class="num">Testable claims</th><th class="num">Claims with rule card</th>'
+        '<th class="num">Counted tested results</th><th class="num">Blocked rule cards</th><th class="num">Blocked specs</th>'
+        '<th class="num">One field short</th></tr></thead><tbody>',
+    ]
+    if not channels:
+        parts.append('<tr><td colspan="10">No tracked channel ranking data found.</td></tr>')
+    for row in channels:
+        parts.append(
+            "<tr>"
+            f"<td>{esc(row['channel'])}</td>"
+            f"<td>{esc('Main' if row['gate'] == 'main' else 'Too little evidence')}</td>"
+            f"<td>{esc(row['band'])}</td>"
+            f'<td class="num">{esc(row["extracted_claims"])}</td>'
+            f'<td class="num">{esc(row["testable_claims"])}</td>'
+            f'<td class="num">{esc(row["claims_with_card"])}</td>'
+            f'<td class="num">{esc(row["counted_rules"])}</td>'
+            f'<td class="num">{esc(row["cards_blocked"])}</td>'
+            f'<td class="num">{esc(row["blocked_specs"])}</td>'
+            f'<td class="num">{esc(row["one_field_short_claims"])}</td>'
+            "</tr>"
+        )
+    if channels:
+        parts.append(
+            "<tr><td><strong>Total</strong></td><td></td><td></td>"
+            f'<td class="num"><strong>{esc(summary.get("extracted_claims", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(summary.get("testable_claims", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(summary.get("rule_cards", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(summary.get("counted_rules", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(summary.get("blocked_rule_cards", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(summary.get("blocked_specs", 0))}</strong></td>'
+            f'<td class="num"><strong>{esc(sum(int(row["one_field_short_claims"]) for row in channels))}</strong></td></tr>'
+        )
+    parts.append("</tbody></table></div>")
+    parts.append(
+        f'<p class="muted">Tracked specs: {esc(summary.get("specs_total", 0))} total = '
+        f'{esc(summary.get("done_specs", 0))} done ({esc(summary.get("counted_rules", 0))} counted tested results), '
+        f'{esc(summary.get("no_signal_specs", 0))} no signal and {esc(summary.get("blocked_specs", 0))} blocked. '
+        f'Blocked rule cards: {esc(summary.get("blocked_rule_cards", 0))}; blocked specs without a card page: '
+        f'{esc(summary.get("blocked_specs_without_card", 0))}.</p>'
+    )
+
+    parts.extend(
+        [
+            "<h2>Blocked rule cards by reason</h2>",
+            '<p class="muted">Reason groups use the headings and review wording already in '
+            '<code>docs/backtest-status.md</code>. The count includes every blocked spec on a tracked channel; '
+            "the card column is the subset with a markdown rule card page.</p>",
+            '<div class="table-wrap"><table><thead><tr><th>Reason group</th>'
+            '<th class="num">Blocked specs</th><th class="num">Blocked rule cards</th><th>Channels</th>'
+            "</tr></thead><tbody>",
+        ]
+    )
+    for entry in groups:
+        channel_counts = entry.get("channel_counts") or {}
+        channels_text = "; ".join(
+            f"{name} ({count})"
+            for name, count in sorted(channel_counts.items(), key=lambda item: (-item[1], item[0]))
+        )
+        parts.append(
+            "<tr>"
+            f"<td>{esc(entry['reason'])}</td>"
+            f'<td class="num">{esc(entry["specs"])}</td>'
+            f'<td class="num">{esc(entry["cards"])}</td>'
+            f"<td>{esc(channels_text)}</td>"
+            "</tr>"
+        )
+    parts.append(
+        "<tr><td><strong>Total</strong></td>"
+        f'<td class="num"><strong>{esc(summary.get("blocked_specs", 0))}</strong></td>'
+        f'<td class="num"><strong>{esc(summary.get("blocked_rule_cards", 0))}</strong></td><td></td></tr>'
+        "</tbody></table></div>"
+    )
+
+    parts.extend(
+        [
+            "<h2>Too little evidence: distance to 3 counted rules and cheapest step</h2>",
+            '<p class="muted">Every Too little evidence channel needs at least one new creator statement. '
+            "Existing engine exits and stored series lower the work after that statement. "
+            "Owner decision is marked only where the channel has paid/login-only sources and scan:false.</p>",
+            '<div class="table-wrap"><table><thead><tr><th>Channel</th>'
+            '<th class="num">Counted</th><th class="num">Distance</th><th class="num">Testable claims</th>'
+            '<th class="num">Blocked specs</th><th>Cheapest step</th><th>Detail</th><th>Owner decision</th>'
+            "</tr></thead><tbody>",
+        ]
+    )
+    for row in channels:
+        if row["gate"] != "too_little":
+            continue
+        parts.append(
+            "<tr>"
+            f"<td>{esc(row['channel'])}</td>"
+            f'<td class="num">{esc(row["counted_rules"])}</td>'
+            f'<td class="num">{esc(row["distance"])}</td>'
+            f'<td class="num">{esc(row["testable_claims"])}</td>'
+            f'<td class="num">{esc(row["blocked_specs"])}</td>'
+            f"<td>{esc(row['cheapest_step'])}</td>"
+            f"<td>{esc(row['step_detail'])}</td>"
+            f"<td>{'Yes: paid/login source' if row['owner_decision'] else 'No'}</td>"
+            "</tr>"
+        )
+    if not any(row["gate"] == "too_little" for row in channels):
+        parts.append('<tr><td colspan="8">No Too little evidence rows found.</td></tr>')
+    parts.append("</tbody></table></div>")
+
+    parts.extend(
+        [
+            "<h2>Ranked work list</h2>",
+            '<p class="muted">Ten steps ordered by number of channels moved, then by smaller work. '
+            "Each row names the channels it would move closer, the files or data it needs and the detail.</p>",
+            '<div class="table-wrap"><table><thead><tr><th class="num">Rank</th><th>Step</th>'
+            '<th>Channels moved</th><th class="num">Count</th><th>Files / data needed</th><th>Detail</th>'
+            "</tr></thead><tbody>",
+        ]
+    )
+    if not work_list:
+        parts.append('<tr><td colspan="6">No work list found.</td></tr>')
+    for item in work_list:
+        parts.append(
+            "<tr>"
+            f'<td class="num">{esc(item["rank"])}</td>'
+            f"<td>{esc(item['step'])}</td>"
+            f"<td>{esc(', '.join(item['channels']))}</td>"
+            f'<td class="num">{esc(item["channel_count"])}</td>'
+            f"<td>{esc('; '.join(item['files_data']))}</td>"
+            f"<td>{esc(item['detail'])}</td>"
+            "</tr>"
+        )
+    parts.append("</tbody></table></div>")
+
+    owner_names = ", ".join(item["channel"] for item in (report.get("owner_decisions") or []))
+    parts.extend(
+        [
+            "<h2>What is needed from Just</h2>",
+            '<div class="table-wrap"><table><thead><tr><th>Decision</th><th>Detail</th></tr></thead><tbody>',
+            f"<tr><td>Enable claim scan?</td><td>Decide whether the {esc(summary.get('scan_false_channels', 0))} stored-text channels with "
+            f"<code>scan: false</code> should have claim scanning enabled ({esc(summary.get('owner_decision_channels', 0))} are paid/login-only; "
+            f"{esc(summary.get('free_text_scan_false_channels', 0))} have free stored text).</td></tr>",
+            "<tr><td>Use paid/login-only sources?</td><td>Decide whether to use paid/login-only sources for "
+            f"{esc(owner_names or 'none')}, or keep them unranked.</td></tr>",
+            "<tr><td>Approve future free series?</td><td>If creator statements name 5m MRVL, NQ 15m or EUR/AUD daily, "
+            "approve the future free data fetch for those series. None was fetched in this read-only piece.</td></tr>",
+            "<tr><td>Change any rule setting?</td><td>No. No label, score threshold, fee, cost, cap or multiple-testing N change is requested.</td></tr>",
+            "</tbody></table></div>",
+            "<h2>Method and limits</h2>",
+            '<div class="table-wrap"><table><thead><tr><th>Topic</th><th>Note</th></tr></thead><tbody>',
+            "<tr><td>Read-only pipeline</td><td>No edit to <code>src/backtest/</code>, <code>specs/</code>, "
+            "<code>docs/strategies/</code>, <code>docs/claims/</code>, <code>data/litmustrade/</code>, "
+            "<code>config/strategy_families.yaml</code>, <code>src/families/</code>, <code>src/marketdb/</code>, "
+            "<code>data/daily/</code> or <code>data/intraday/</code>.</td></tr>",
+            "<tr><td>No new test or fetch</td><td>No new rule tested, no paid spend, no login and no new data fetch.</td></tr>",
+            "<tr><td>Claim matching</td><td>Same channel match as the creator ranking: channel id or exact channel name, "
+            "deduped by <code>claim_id</code>.</td></tr>",
+            "<tr><td>Rule cards and blocked specs</td><td>Cards are <code>docs/strategies/*.md</code> excluding "
+            "<code>index.md</code> and legacy pages without a spec; blocked specs come from "
+            "<code>data/backtest/summary.json</code>.</td></tr>",
+            f"<tr><td>Unchanged gate</td><td>The {esc(TARGET_COUNTED_RULES)} counted tested rule gate, labels, costs, caps and N are unchanged.</td></tr>",
+            "</tbody></table></div>",
+        ]
+    )
+    return "\n".join(parts)
+
+
 def build_site(root: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, int]:
     root_path = Path(root).resolve() if root is not None else Path(__file__).resolve().parents[2]
     out_dir = Path(output_dir).resolve() if output_dir is not None else root_path / "site"
@@ -2894,6 +3126,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     channels = index.get("channels") or []
     forward_summary = docs.get("forward_summary")
     audit_dataset = build_forward_audit(root_path)
+    evidence_report = build_evidence_gaps(root_path)
     audit_summary = audit_dataset.get("summary") or {}
     audit_channels = [
         {"name": channel.get("channel"), "channel_id": channel.get("channel_id")}
@@ -2930,7 +3163,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
         "rule_cards": len(cards),
         "family_pages": len(family_plugins.get("families") or []),
-        "part1_pages": 3 + len(channels) + len(extra_channels),
+        "part1_pages": 4 + len(channels) + len(extra_channels),
         "part2_pages": 2 + len(cards) + len(family_plugins.get("families") or []),
         "pages": 0,
     }
@@ -2975,6 +3208,15 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         prefix="../",
     )
     (out_dir / FORWARD_AUDIT_FILE).write_text(audit_html, encoding="utf-8")
+    pages += 1
+
+    evidence_html = render_page(
+        title=f"{EVIDENCE_GAPS_TITLE} — Red and black list",
+        body=render_evidence_gaps_page(evidence_report),
+        index=index,
+        prefix="../",
+    )
+    (out_dir / EVIDENCE_GAPS_FILE).write_text(evidence_html, encoding="utf-8")
     pages += 1
 
     strategies_html = render_page(
