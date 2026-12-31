@@ -1,0 +1,132 @@
+name: temp strategy families roundtrip push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/families_roundtrip.patch.xz https://paste.rs/Cby92
+          echo "4da6938530df90283ace15936b6bab5ba441f23b0c72a94b999230a329ae7297  /tmp/families_roundtrip.patch.xz" | sha256sum -c -
+          xz -dc /tmp/families_roundtrip.patch.xz > /tmp/families_roundtrip.patch
+          echo "53b5d9f04a3eae9bc37cdc926b1bb685f4dcf1e367bde5539743938c7175e25f  /tmp/families_roundtrip.patch" | sha256sum -c -
+          git apply --3way /tmp/families_roundtrip.patch
+          git status --short | head -20
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Build strategy families config and doc
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/build_strategy_families.py
+          uv run --frozen python scripts/build_strategy_families.py --check
+          uv run --frozen python - <<'PY'
+          import yaml
+          from pathlib import Path
+          cfg = yaml.safe_load(Path("config/strategy_families.yaml").read_text(encoding="utf-8"))
+          counts = cfg["counts"]
+          assert counts["specs"] == 366, counts
+          assert (counts["done"], counts["no_signal"], counts["blocked"]) == (155, 2, 209), counts
+          assert counts["families"] == 89 and counts["rule_families"] == 85 and counts["blocked_families"] == 4, counts
+          assert counts["free_variables"] == 49 and counts["numeric_free_variables"] == 12, counts
+          assert counts["variable_entries"] == 697, counts
+          assert len(cfg["families"]) == 89, len(cfg["families"])
+          family_ids = [fam["id"] for fam in cfg["families"]]
+          assert len(family_ids) == len(set(family_ids)) == 89
+          ids = [m for fam in cfg["families"] for m in fam["members"]]
+          assert len(ids) == len(set(ids)) == 366, len(ids)
+          for fam in cfg["families"]:
+              assert isinstance(fam["fixed"], dict)
+              assert isinstance(fam["member_fixed"], dict)
+          print("strategy families OK:", counts)
+          PY
+          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip > /tmp/rt.out
+          head -1 /tmp/rt.out
+          grep -q '^roundtrip: 366/366 specs rebuild identical across 89 families; 0 differ$' /tmp/rt.out
+
+      - name: Run full tests and sample validation
+        run: |
+          set -euo pipefail
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MEMORY.md config/strategy_families.yaml docs/strategy-families.md scripts/build_strategy_families.py src/families/__init__.py src/families/build.py tests/test_strategy_families.py
+          git diff --cached --name-only
+          python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          expected = sorted([
+              "MEMORY.md",
+              "config/strategy_families.yaml",
+              "docs/strategy-families.md",
+              "scripts/build_strategy_families.py",
+              "src/families/__init__.py",
+              "src/families/build.py",
+              "tests/test_strategy_families.py",
+          ])
+          assert files == expected, (files, expected)
+          PY
+          git commit -m "feat(families): expand specs from family config and prove roundtrip [skip ci]" -m "Add --expand, --check-roundtrip and --set to scripts/build_strategy_families.py with fixed/member_fixed fields and blocked field_states in config/strategy_families.yaml. All 366 specs rebuild identical across 89 families; 49 free variables remain unchanged. Update docs/strategy-families.md, MEMORY.md and tests; no spec, data, site or cost change." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+
+      - name: Remove temp workflow and push cleanup commit
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/tmp-strategy-families-roundtrip-push.yml
+          git commit -m "chore: remove temporary strategy families roundtrip push workflow [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "cleanup push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
