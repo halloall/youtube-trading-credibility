@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 72aa7f42e88b0d5f — Rayner Teo — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec 72aa7f42e88b0d5f — Mean Reversion Trading Strategy That Works (86.84% Winning Rate)</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>72aa7f42e88b0d5f</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/web-tradingwithrayner.html">Rayner Teo</a></dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/72aa7f42e88b0d5f.html">72aa7f42e88b0d5f claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/72aa7f42e88b0d5f.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 72aa7f42e88b0d5f
+channel: Rayner Teo
+title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate)
+source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
+source_type: blog
+published_at: &#x27;2022-04-20T00:00:00Z&#x27;
+status: ready
+rule_source: mixed
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: the market is above the 200-day moving average.
+- block: rsi_threshold
+  period: 10
+  op: &lt;
+  value: 30
+  basis: 10-period RSI is below 30.
+exit:
+- block: rsi_exit
+  period: 10
+  op: &#x27;&gt;&#x27;
+  value: 40
+  execution: next_open
+  basis: exit when the 10-period RSI crosses above 40; the article&#x27;s examples exit
+    at the opening of the next day.
+- block: time_exit
+  bars: 10
+  execution: next_open
+  basis: if the RSI doesn&#x27;t cross above 40 after 10 trading days, exit on the open
+    of the 11th trading day.
+stop:
+  block: none
+  basis: we use a time-based stop loss instead of a price-based stop loss; exit on
+    the open of the 11th trading day.
+target:
+  block: none
+  basis: no price target stated; the exit is RSI(10) above 40 or the 10-bar time stop.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/72aa7f42e88b0d5f.md.
+interpretation: default
+defaults:
+  ma_type: sma
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price vs moving average + 1 extra condition with the RSI exit level (1d, long) — family — Red and black list</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../creators.html">Creators</a><a href="../../strategies.html">Strategies and ideas</a><a href="../../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Price vs moving average + 1 extra condition with the RSI exit level (1d, long)</h1>
+<p class="family-rule">Go long on 1d bars when price vs moving average fires with filters: RSI threshold; exit on the RSI exit level; stop at no fixed target; no fixed target.</p>
+<dl class="stats family-stats">
+<div><dt>Family id</dt><dd><code>price-vs-ma-plus-rsi-threshold-rsi-exit-none-none-1d-long-4fa6bc75</code></dd></div>
+<div><dt>Kind</dt><dd>Rule family</dd></div>
+<div><dt>Members</dt><dd>1</dd></div>
+<div><dt>Done</dt><dd>1</dd></div>
+<div><dt>No signal</dt><dd>0</dd></div>
+<div><dt>Blocked</dt><dd>0</dd></div>
+</dl>
+<h2>Numbers that can be changed</h2>
+<p class="muted">One row per number that can be changed. “Value used” is the value most members use (the default). The other columns show the other values seen in this family and the member specs that use each value. Each member spec links to its strategy page, or to its spec page when it has no rule card.</p>
+<div class="table-wrap"><table class="family-vars"><thead><tr><th>Number that can be changed</th><th>Value used</th><th>Other values seen in the family</th><th>Member specs that use each value</th></tr></thead><tbody><tr><td><code>asset</code></td><td><code>SPY</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>SPY</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.price_vs_ma.ma_type</code></td><td><code>sma</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>sma</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.price_vs_ma.period</code></td><td><code>200</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>200</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.price_vs_ma.relation</code></td><td><code>above</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>above</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.rsi_threshold.op</code></td><td><code>&lt;</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>&lt;</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.rsi_threshold.period</code></td><td><code>2</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>2</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry.rsi_threshold.value</code></td><td><code>20</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>20</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>entry_timing</code></td><td><code>next_open</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>next_open</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>exit.rsi_exit.execution</code></td><td><code>close</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>close</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>exit.rsi_exit.op</code></td><td><code>&gt;</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>&gt;</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>exit.rsi_exit.period</code></td><td><code>2</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>2</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr><tr><td><code>exit.rsi_exit.value</code></td><td><code>70</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>70</code>: <a href="../d54d6563f0a2d75c.html">d54d6563f0a2d75c</a></div></td></tr></tbody></table></div>
+<h2>Member specs and results</h2>
+<p class="muted">Members with a result come first, best evidence score first. Results are shown at 5 bp and 2 bp per side as profit factor / total return. Blocked and no-signal members have no result.</p>
+<div class="table-wrap"><table class="family-members"><thead><tr><th>Member strategy</th><th>Status</th><th class="num">Trades</th><th class="num">5 bp result (PF / return)</th><th class="num">2 bp result (PF / return)</th><th class="num">Evidence score</th><th>Creator</th></tr></thead><tbody>
+<tr><td><a href="../d54d6563f0a2d75c.html">Improving Larry Connors 2-Period RSI Strategy Without Coding!</a><br><span class="muted">d54d6563f0a2d75c · SPY 1d</span></td><td>Done</td><td class="num">424</td><td class="num">1.71 / +254.02%</td><td class="num">1.89 / +356.43%</td><td class="num">—</td><td><a href="../../channels/youtube-algotradingwithjeff.html">Algorithmic Trading With Jeff Swanson</a></td></tr>
+</tbody></table></div>
+<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

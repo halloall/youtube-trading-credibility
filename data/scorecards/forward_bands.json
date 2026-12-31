@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T17:28:42+00:00",
-  "computed_on": "2026-12-30",
+  "generated_at": "2026-12-31T11:11:47+00:00",
+  "computed_on": "2026-12-31",
   "source": "data/forward/summary.json",
   "rules_doc": "docs/scoring.md",
   "horizons": [
@@ -31,7 +31,7 @@
     "min_mean_excess_return": 0.0
   },
   "separate_from_backtest_bands": true,
-  "channel_count": 16,
+  "channel_count": 26,
   "channels": [
     {
       "name": "Algomatic Trading Database",
@@ -69,58 +69,128 @@
       }
     },
     {
-      "name": "Data Trader",
-      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "name": "Ali Casey | StatOasis",
+      "channel_id": "web-statoasis",
       "calls": 1,
       "horizons": {
         "1w": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1y": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Critical Trading",
+      "channel_id": "youtube-criticaltrading",
+      "calls": 1,
+      "horizons": {
+        "1w": {
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Data Trader",
+      "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+      "calls": 5,
+      "horizons": {
+        "1w": {
+          "n": 3,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": 0.05994083862130317,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 3,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.013750667272313591,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 3,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": 0.012599662895592001,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         }
       }
     },
     {
       "name": "Day Trading Geek",
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
-      "calls": 2,
+      "calls": 86,
       "horizons": {
         "1w": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
-          "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "n": 83,
+          "hit_rate": 0.6626506024096386,
+          "mean_excess_return": -0.014636067305128304,
+          "band": "black",
+          "reason": "Black: mean excess return -1.46% is not above 0 or hit rate 66.3% is below 50% across 83 scored calls."
         },
         "1m": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
-          "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "n": 58,
+          "hit_rate": 0.7068965517241379,
+          "mean_excess_return": -0.006548002510800962,
+          "band": "black",
+          "reason": "Black: mean excess return -0.65% is not above 0 or hit rate 70.7% is below 50% across 58 scored calls."
         },
         "1q": {
           "n": 0,
@@ -141,14 +211,14 @@
     {
       "name": "Financial Wisdom",
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "calls": 2,
+      "calls": 4,
       "horizons": {
         "1w": {
-          "n": 2,
-          "hit_rate": 0.0,
-          "mean_excess_return": -0.027221959733892853,
+          "n": 3,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": -0.02096055086251214,
           "band": "gray",
-          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
           "n": 2,
@@ -209,30 +279,65 @@
       }
     },
     {
-      "name": "Laofeng Trading",
-      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "calls": 3,
+      "name": "Jonee de Leon",
+      "channel_id": "youtube-1minutemarketmastery",
+      "calls": 1,
       "horizons": {
         "1w": {
-          "n": 3,
+          "n": 1,
           "hit_rate": 1.0,
-          "mean_excess_return": -0.004147206078017292,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
-          "n": 3,
+          "n": 1,
           "hit_rate": 1.0,
-          "mean_excess_return": -0.005086407019753381,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
-          "n": 3,
-          "hit_rate": 0.6666666666666666,
-          "mean_excess_return": -0.035522083374115665,
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 1,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "calls": 5,
+      "horizons": {
+        "1w": {
+          "n": 5,
+          "hit_rate": 0.8,
+          "mean_excess_return": -0.008405677602259343,
+          "band": "gray",
+          "reason": "Gray: 5 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 5,
+          "hit_rate": 0.8,
+          "mean_excess_return": -0.0038230900941674585,
+          "band": "gray",
+          "reason": "Gray: 5 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 5,
+          "hit_rate": 0.4,
+          "mean_excess_return": -0.02515804532811623,
+          "band": "gray",
+          "reason": "Gray: 5 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1y": {
           "n": 0,
@@ -314,23 +419,93 @@
       }
     },
     {
-      "name": "Swing Trading and Coffee",
-      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "calls": 3,
+      "name": "Rayner Teo",
+      "channel_id": "web-tradingwithrayner",
+      "calls": 1,
       "horizons": {
         "1w": {
-          "n": 2,
+          "n": 1,
           "hit_rate": 0.0,
           "mean_excess_return": 0.0,
           "band": "gray",
-          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 1,
+          "hit_rate": 0.0,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 1 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Simple Swing Trading",
+      "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+      "calls": 7,
+      "horizons": {
+        "1w": {
+          "n": 7,
+          "hit_rate": 0.5714285714285714,
+          "mean_excess_return": -0.007148817911515305,
+          "band": "gray",
+          "reason": "Gray: 7 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 5,
+          "hit_rate": 0.2,
+          "mean_excess_return": 0.009096655314989066,
+          "band": "gray",
+          "reason": "Gray: 5 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
           "n": 0,
           "hit_rate": null,
           "mean_excess_return": null,
           "band": "gray",
           "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "Swing Trading and Coffee",
+      "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+      "calls": 30,
+      "horizons": {
+        "1w": {
+          "n": 21,
+          "hit_rate": 0.38095238095238093,
+          "mean_excess_return": -0.004369898206881585,
+          "band": "gray",
+          "reason": "Gray: 21 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 3,
+          "hit_rate": 1.0,
+          "mean_excess_return": -0.004054236828668974,
+          "band": "gray",
+          "reason": "Gray: 3 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
           "n": 0,
@@ -454,6 +629,111 @@
       }
     },
     {
+      "name": "Trade with Pat",
+      "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+      "calls": 121,
+      "horizons": {
+        "1w": {
+          "n": 37,
+          "hit_rate": 0.5135135135135135,
+          "mean_excess_return": -0.01755753779850963,
+          "band": "black",
+          "reason": "Black: mean excess return -1.76% is not above 0 or hit rate 51.4% is below 50% across 37 scored calls."
+        },
+        "1m": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "已泰",
+      "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
+      "calls": 133,
+      "horizons": {
+        "1w": {
+          "n": 130,
+          "hit_rate": 0.5153846153846153,
+          "mean_excess_return": -0.004249862087558495,
+          "band": "black",
+          "reason": "Black: mean excess return -0.42% is not above 0 or hit rate 51.5% is below 50% across 130 scored calls."
+        },
+        "1m": {
+          "n": 125,
+          "hit_rate": 0.504,
+          "mean_excess_return": -0.011781340466546218,
+          "band": "black",
+          "reason": "Black: mean excess return -1.18% is not above 0 or hit rate 50.4% is below 50% across 125 scored calls."
+        },
+        "1q": {
+          "n": 100,
+          "hit_rate": 0.49,
+          "mean_excess_return": -0.01259155276136665,
+          "band": "black",
+          "reason": "Black: mean excess return -1.26% is not above 0 or hit rate 49.0% is below 50% across 100 scored calls."
+        },
+        "1y": {
+          "n": 8,
+          "hit_rate": 0.375,
+          "mean_excess_return": -0.009018081436519443,
+          "band": "gray",
+          "reason": "Gray: 8 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "布欧的量化日记",
+      "channel_id": "UCph2WI_i_AVpsxsDfSZ3w6w",
+      "calls": 2,
+      "horizons": {
+        "1w": {
+          "n": 2,
+          "hit_rate": 0.5,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 2,
+          "hit_rate": 0.5,
+          "mean_excess_return": 0.0,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
       "name": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
       "calls": 246,
@@ -485,6 +765,41 @@
           "mean_excess_return": 0.0,
           "band": "gray",
           "reason": "Gray: 8 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "投机实验室 (Speculation Lab)",
+      "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+      "calls": 21,
+      "horizons": {
+        "1w": {
+          "n": 21,
+          "hit_rate": 0.38095238095238093,
+          "mean_excess_return": -0.014815219447667853,
+          "band": "gray",
+          "reason": "Gray: 21 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 18,
+          "hit_rate": 0.5,
+          "mean_excess_return": -0.03913636595404488,
+          "band": "gray",
+          "reason": "Gray: 18 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 2,
+          "hit_rate": 0.5,
+          "mean_excess_return": 0.029888743024547026,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 0,
+          "hit_rate": null,
+          "mean_excess_return": null,
+          "band": "gray",
+          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
         }
       }
     },
@@ -524,23 +839,58 @@
       }
     },
     {
-      "name": "美股大数据",
-      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
-      "calls": 11,
+      "name": "罗尼的图表",
+      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
+      "calls": 6,
       "horizons": {
         "1w": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 6,
+          "hit_rate": 0.5,
+          "mean_excess_return": -0.004665045164803798,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1m": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
+          "n": 6,
+          "hit_rate": 0.3333333333333333,
+          "mean_excess_return": -0.04452005778553656,
           "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1q": {
+          "n": 6,
+          "hit_rate": 0.16666666666666666,
+          "mean_excess_return": -0.08563789372715834,
+          "band": "gray",
+          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1y": {
+          "n": 6,
+          "hit_rate": 0.16666666666666666,
+          "mean_excess_return": 0.1946874394806032,
+          "band": "gray",
+          "reason": "Gray: 6 scored calls at this horizon (minimum 30); too little data for a forward band."
+        }
+      }
+    },
+    {
+      "name": "美股大数据",
+      "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+      "calls": 15,
+      "horizons": {
+        "1w": {
+          "n": 2,
+          "hit_rate": 1.0,
+          "mean_excess_return": -0.004275546594719515,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
+        },
+        "1m": {
+          "n": 2,
+          "hit_rate": 1.0,
+          "mean_excess_return": 0.007052344189048432,
+          "band": "gray",
+          "reason": "Gray: 2 scored calls at this horizon (minimum 30); too little data for a forward band."
         },
         "1q": {
           "n": 0,
@@ -561,14 +911,14 @@
     {
       "name": "老冯交易 | Laofeng Trading",
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
-      "calls": 1,
+      "calls": 73,
       "horizons": {
         "1w": {
-          "n": 0,
-          "hit_rate": null,
-          "mean_excess_return": null,
-          "band": "gray",
-          "reason": "Gray: 0 scored calls at this horizon (minimum 30); too little data for a forward band."
+          "n": 56,
+          "hit_rate": 0.4642857142857143,
+          "mean_excess_return": 0.014554470591291968,
+          "band": "black",
+          "reason": "Black: mean excess return +1.46% is not above 0 or hit rate 46.4% is below 50% across 56 scored calls."
         },
         "1m": {
           "n": 0,
