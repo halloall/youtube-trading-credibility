@@ -155,4 +155,4 @@ jobs:
             --pool-file data/youtube/captions_proxy_pool.json \
             --message "data(youtube): proxy captions $(date -u +%F) [skip ci]" \
             --pool-message "data(youtube): proxy pool sample $(date -u +%F) [skip ci]" \
-            --remote origin --branch main --max-attempts 8
+            --remote origin --branch main

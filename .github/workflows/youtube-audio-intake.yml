@@ -1,0 +1,169 @@
+name: YouTube audio intake (manual)
+
+# Manual workflow: transcribe one local MP3/M4A (downloaded by hand from a web
+# download site) for one catalog video, store the transcript in the normal
+# path, update the queue count and commit the data.  The audio file is fetched
+# from a temporary GitHub Release asset, used once, and deleted; it never
+# enters the repository.  No proxies, no paid keys.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Video id from data/youtube/whisper_queue.json (e.g. edoxODS5ykc)"
+        required: true
+        type: string
+      audio_url:
+        description: "Release asset URL (.mp3 or .m4a); comma-separated URLs for parts in order"
+        required: true
+        type: string
+      language:
+        description: "Language: auto (channel language), en, zh-Hans or zh-Hant"
+        default: "auto"
+        required: true
+        type: string
+      model:
+        description: "Whisper model size (default small = the workflow model)"
+        default: "small"
+        required: true
+        type: string
+      allow_partial:
+        description: "Accept audio shorter than the catalog video (marks the transcript partial)"
+        default: false
+        required: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Cache whisper model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ inputs.model || 'small' }}-${{ runner.os }}-v1
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Download audio and transcribe
+        shell: bash
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          AUDIO_URLS: ${{ inputs.audio_url }}
+          LANGUAGE: ${{ inputs.language || 'auto' }}
+          MODEL: ${{ inputs.model || 'small' }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/audio-intake"
+          rm -rf "$dir"
+          mkdir -p "$dir"
+          audio_args=()
+          index=0
+          IFS=',' read -ra parts <<< "$AUDIO_URLS"
+          for raw in "${parts[@]}"; do
+            url="$(printf '%s' "$raw" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            [ -z "$url" ] && continue
+            index=$((index + 1))
+            name="${url%%\?*}"
+            name="${name##*/}"
+            lower="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
+            case "$lower" in
+              *.mp3|*.m4a) ;;
+              *) echo "::error::audio_url must end in .mp3 or .m4a: $url"; exit 1 ;;
+            esac
+            out="$dir/part_$(printf '%02d' "$index")_$name"
+            curl -fsSL --retry 3 --max-filesize 104857600 -o "$out" "$url"
+            echo "downloaded part $index: $out ($(stat -c%s "$out") bytes)"
+            audio_args+=(--audio "$out")
+          done
+          if [ "${#audio_args[@]}" -eq 0 ]; then
+            echo "::error::no audio_url given"
+            exit 1
+          fi
+          extra=()
+          if [ "$ALLOW_PARTIAL" = "true" ]; then extra+=(--allow-partial); fi
+          set +e
+          uv run --frozen python scripts/transcribe_audio.py \
+            --video-id "$VIDEO_ID" \
+            --model "$MODEL" \
+            --language "$LANGUAGE" \
+            "${extra[@]}" \
+            "${audio_args[@]}" 2>&1 | tee transcribe.log
+          code=${PIPESTATUS[0]}
+          {
+            echo "### YouTube audio intake"
+            echo '```'
+            tail -n 60 transcribe.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-audio-intake-log-${{ github.run_id }}
+          path: transcribe.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit data changes
+        if: always()
+        shell: bash
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --frozen python scripts/youtube/push_data_changes.py \
+            --pool-file data/youtube/proxy_pool.json \
+            --message "data(youtube): audio intake ${VIDEO_ID} [skip ci]"
+
+      - name: Delete temporary audio
+        if: always()
+        shell: bash
+        run: |
+          rm -rf "$RUNNER_TEMP/audio-intake"
+          echo "removed temporary audio directory"
