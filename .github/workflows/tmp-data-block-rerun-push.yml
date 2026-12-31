@@ -1,0 +1,83 @@
+name: temp data-block rerun push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download payload and extract
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 600 -X POST -o /tmp/payload.tgz https://temp.sh/dlNnw/db_rerun_payload_3b55.tgz
+          echo "cff2af266ca6672b5ddc4797491e9b2fceeeff953727926beabbcc43a9c355a7  /tmp/payload.tgz" | sha256sum -c -
+          tar -xzf /tmp/payload.tgz
+          git status --short
+
+      - name: Verify and commit task changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --check
+          python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          expected = [
+              "MEMORY.md",
+              "TODO.md",
+              "data/backtest/data_block_rerun.json",
+              "docs/backtest-methods.md",
+              "docs/evidence-gaps.md",
+              "scripts/backtest/report_data_block_rerun.py",
+              "site/channels/UC8RPLwZ7_EgF4kR0KlBQEOQ.html",
+              "site/channels/UCwIsRM8qBXobpAnzVJ0c4IQ.html",
+              "site/creators/evidence-gaps.html",
+              "site/creators/ranking.html",
+              "tests/test_data_block_rerun.py",
+          ]
+          assert files == expected, files
+          assert not any(p.startswith(".github/workflows/") for p in files)
+          assert not any(p.startswith("data/releases/") for p in files)
+          assert "src/marketdb/fetch_equity_1h.py" not in files
+          assert "src/marketdb/releases.py" not in files
+          print("ok: 11 task files")
+          PY
+          cat > /tmp/commitmsg.txt <<'EOF'
+          feat(backtest): rerun data-block pass after full 1h data
+
+          Re-ran the same 40-claim data-block pass with the same script and inputs: old 0 of 40 runnable, new 0 of 40 runnable (the old zero was rule completeness, not thin data). The scratch script run matched all 17 stored series byte for byte. Checked all 100 blocked or no-signal rule cards; 10 blocked cards named a missing price series and all 10 stay blocked, so 0 cards changed state, 0 new counted rules, no new 5 bp or 2 bp results, N stays 188. Regenerated evidence gaps and the 4 drifted site pages from stored claims so a full site rebuild matches. No threshold, fee, cost, cap or N change.
+
+          🤖 Generated with Freebuff
+
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          EOF
+          git commit -F /tmp/commitmsg.txt
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit $(git rev-parse HEAD)"
+              exit 0
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; exit 1; fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+          done
+          echo "push failed after retries"
+          exit 1
