@@ -215,3 +215,56 @@ Tests with fake HTTP responses are in
 `tests/youtube/test_free_caption_apis.py`: normal transcript, part-split
 Powerfetch answer, 429 with `retryAfter`, `EXTRACTION_FAILED` plus retry,
 exhausted daily counter/clean stop, and state surviving a restart.
+
+## Real whisper-queue drain (2026-12-31, 3 runs x 30 videos)
+
+Three real runs of 30 selected videos each (90 attempts; failed/no-transcript
+rows stay in the queue and can be selected again in a later run):
+
+| Run | Selected | Transcribed | transcribeyoutube | SocialTap | Powerfetch | Queue after | Effective min after |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| before | - | - | - | - | - | 89 | 1955.0 |
+| 1 (commit `44ed5e183`) | 30 | 11 | 3 | 7 | 1 | 78 | 1781.4 |
+| 2 (commit `c3413662b`) | 30 | 3 | 0 | 0 | 3 | 75 | 1722.2 |
+| 3 (commit `571664800`) | 30 | 1 | 0 | 0 | 1 | 74 | 1700.4 |
+| **total** | **90** | **15** | **3** | **7** | **5** | **74** | **1700.4** |
+
+Videos transcribed by source (all stored with `route` = source and the normal
+`TRANSCRIPT_FIELDS` row):
+
+- **transcribeyoutube (3):** `sS30bCyMwvI`, `jANuH6L9Zdg` (manual captions,
+  `zh-Hans` from `selectedLang`), `MlPfGAKIy_k`.
+- **SocialTap (7):** `2dzu_NQFYQw`, `U3pguHYk9gY`, `MwEodmf1WFs`,
+  `cReaqWRtd_I`, `O5eC5lY7ZXY`, `nnrs06knDEo`, `bq96s64K2YM`.
+- **Powerfetch (5):** `VDmg21qmdwI`, `08d62cZDXUk`, `CxT_b32UsB0`,
+  `pn1OgwxlK4U`, `F1mu3D_hjRE`.
+
+Totals: **15 transcripts / 222,120 chars** (transcribeyoutube 31,228,
+SocialTap 105,873, Powerfetch 85,019); queue **89 -> 74**; remaining
+effective minutes **1955.0 -> 1700.4**. All 15 stored rows have
+`transcript_status: ok`, `transcript_reason: null`, `transcript_source` from
+the API (`auto`, except the one manual `zh-Hans` row), and no change to any
+claim, spec, backtest, scorecard, rule, trade count or site page.
+
+Observed source behavior on the real runs:
+
+- transcribeyoutube returned a few successful transcripts, then HTTP 429 with
+  `retryAfter` 61 s, 36 s and 125 s; each cooldown was saved in the state file
+  and the router immediately moved to the next source without hammering it.
+  Other calls returned `NO_CAPTIONS`. Final day counter: **8/100** (92 left),
+  hour 8/30 (22 left), with a stale `blocked_until` that clears on the next
+  read after expiry.
+- SocialTap served **7** transcripts before its 24 remaining daily calls were
+  used (25/25 with the initial probe); the rest returned its
+  `no_transcript: There are no captions to return...` message or failed. It is
+  **out for the day** (0 left).
+- Powerfetch worked through `use_tool`/`youtube.transcript` and joined all
+  parts; it produced **5** transcripts, while many calls returned the tool
+  message `No answer right now. Try again in a minute, or look somewhere else.`
+  (recorded as `last_error` and not retried in the same run). Final day
+  counter: **85/100** (15 left), minute 5/90.
+- Remaining rows (74, 1700.4 effective minutes) stay on `route: whisper` for
+  the existing routes; no failed/no-transcript row was marked terminal.
+- No source was dead or behind a challenge: all three returned real
+  transcripts. Remaining day budget after the 3 runs: 92 transcribeyoutube
+  (22 this hour), 0 SocialTap, 15 Powerfetch.
