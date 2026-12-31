@@ -1,13 +1,13 @@
 # Rule card: 4f30b1fca4af0e6b — PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data
 
-- **Rule (one line):** Long BTC 1d: Entry: Buy when the short-term moving average crosses above the long-term moving average; the claim gives 50-day and 200-day as the example periods.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).; Target: none; Exit: Sell when the short-term moving average crosses below the long-term moving average (50-day and 200-day example).
+- **Rule (one line):** Long BTC-USD 1d: Entry: Buy when the short-term moving average crosses above the long-term moving average; the claim gives 50-day and 200-day as the example periods.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).; Target: none; Exit: Sell when the short-term moving average crosses below the long-term moving average (50-day and 200-day example).
 - **Channel:** PyQuant News
 - **Source:** [PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data](https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data) (blog), published 2026-03-30T03:37:34Z
 - **Claim quote (stored):** "Real-World Applications and Case Studies Case Study 1: Moving Average Crossover Strategy In this strategy, traders use two moving averages (e.g., 50-day and 200-day) to generate buy and sell signals. A buy signal is generated when the short-term moving average crosses above the long-term moving average, and a sell signal is generated when it crosses below."
 
 ## Rule detail
 
-- **Asset:** BTC
+- **Asset:** BTC-USD
 - **Timeframe:** 1d
 - **Side:** long
 - **Venue:** binance_btc
@@ -16,24 +16,39 @@
 
 - **Entry:** `ma_cross` (direction=bullish, fast_period=50, ma_type=sma, slow_period=200) — basis: Buy when the short-term moving average crosses above the long-term moving average; the claim gives 50-day and 200-day as the example periods.
 - **Stop:** `signal_bar_extreme` — basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
-- **Target:** none — basis: Exit is set by the moving-average cross; no fixed price target.
+- **Target:** `none` — basis: basis: Exit is set by the moving-average cross; no fixed price target.
 - **Exit:** `ma_cross_exit` (direction=bearish, fast_period=50, ma_type=sma, slow_period=200) — basis: Sell when the short-term moving average crosses below the long-term moving average (50-day and 200-day example).
 
 ## Costs and results
 
-- **Status:** Pending backtest. No result is written yet; the next claims batch run tests this ready spec with the existing costs, sizing and caps.
+- **Costs at 5 bp per side (headline):** 5 bp commission/fee per side + 1.0 tick(s) of 0.01 adverse slippage per fill.
+- **Costs at 2 bp per side (optimistic):** 2 bp commission/fee per side + the same 1.0 tick(s) of 0.01 adverse slippage per fill.
+- **Sizing:** fixed_risk, 1.0% equity risk per trade, notional cap 1.0.
+
+| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp (headline) | 9 | 0.00 | -104.97% | -9.06% | 9.06% | 9.5% |
+| 2 bp (optimistic) | 9 | 0.00 | -101.99% | -8.81% | 8.81% | 9.0% |
+
+- **Trade count:** 9 trades; profit factor 0.00 at 5 bp per side and 0.00 at 2 bp per side.
+- **Average return:** -104.97% per trade at 5 bp per side (total return -9.06% at 5 bp, -8.81% at 2 bp).
+- **Buy-and-hold comparison (same window):** total return 1043.96%, max drawdown 83.20%, annualised 29.72%; strategy annualised -1.01% at 5 bp.
 
 ## Ambiguity
 
-The claim gives 50-day and 200-day as an example ("e.g."); the same stored article and existing card 318537e983c70a24 use those example periods. BTC uses the stored BTC-USD daily series.
+Unclear parts were settled with these documented defaults (`interpretation: default`):
 
-Defaults recorded in the spec (`interpretation: default`):
-
-- `ma_periods = 50, 200` — spec default (no named constant in `src/backtest/defaults.py`).
-- `entry_timing = next_open` — spec default (no named constant in `src/backtest/defaults.py`).
 - `default_stop = signal_bar_extreme` — spec default (no named constant in `src/backtest/defaults.py`).
+- `entry_timing = next_open` — spec default (no named constant in `src/backtest/defaults.py`).
+- `ma_periods = 50, 200` — spec default (no named constant in `src/backtest/defaults.py`).
+
+Other plain-default notes:
+
+- Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).
+
 
 ## Data and links
 
-- **Spec:** [specs/4f30b1fca4af0e6b.yaml](../../specs/4f30b1fca4af0e6b.yaml) (ready; pending backtest)
-- **Source URL:** https://www.pyquantnews.com/free-python-resources/guide-to-analyzing-and-modeling-cryptocurrency-data
+- **Window:** 2017-08-17T00:00:00+00:00 .. 2026-12-29T00:00:00+00:00; bars used 3421.
+- **Spec:** [specs/4f30b1fca4af0e6b.yaml](../../specs/4f30b1fca4af0e6b.yaml)
+- **Machine-readable result:** [data/backtest/4f30b1fca4af0e6b.json](../../data/backtest/4f30b1fca4af0e6b.json)

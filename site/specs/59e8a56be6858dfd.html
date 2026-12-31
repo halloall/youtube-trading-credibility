@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 59e8a56be6858dfd — Algomatic Trading Database — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 59e8a56be6858dfd — If I Started Algo Trading From Zero in 2027</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>59e8a56be6858dfd</dd></div>
+<div><dt>Channel</dt><dd>Algomatic Trading Database</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/59e8a56be6858dfd.html">59e8a56be6858dfd claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/59e8a56be6858dfd.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 59e8a56be6858dfd
+channel: Algomatic Trading Database
+title: If I Started Algo Trading From Zero in 2027
+source_url: https://algomatictrading.substack.com/p/if-i-started-algo-trading-from-zero
+source_type: blog
+published_at: &#x27;2026-12-13T08:02:01Z&#x27;
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: nasdaq_intraday
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback
+  basis: &#x27;Cluster representative rule: You buy after a few down days or when the close
+    is near the bottom of the day’s range, and you sell when the price bounces back.
+    Plain default nearest swing support/resistance with a 20-bar lookback.&#x27;
+  target: level
+  level: auto
+  lookback: 20
+  ma_type: sma
+  ma_period: 20
+exit:
+- block: close_in_profit
+  basis: &#x27;Cluster representative target rule: You buy after a few down days or when
+    the close is near the bottom of the day’s range, and you sell when the price bounces
+    back. Plain default close_in_profit exit because the claim states a discretionary
+    price-bounce exit without an indicator threshold.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: Plain default signal-bar extreme stop
+    because the claim states no explicit stop. Plain default: signal-bar extreme stop
+    (the claim gives no exact executable numeric price level).&#x27;
+target:
+  block: none
+  basis: &#x27;Cluster representative target rule: You buy after a few down days or when
+    the close is near the bottom of the day’s range, and you sell when the price bounces
+    back.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 1.&#x27;
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in
+  basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Exit uses a discretionary price bounce; plain default close_in_profit exit used
+  in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

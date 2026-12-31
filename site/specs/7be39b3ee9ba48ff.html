@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 7be39b3ee9ba48ff — PyQuant News — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 7be39b3ee9ba48ff — PyQuant News: Python for Cryptocurrency Trading Algorithms</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>7be39b3ee9ba48ff</dd></div>
+<div><dt>Channel</dt><dd>PyQuant News</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/7be39b3ee9ba48ff.html">7be39b3ee9ba48ff claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/7be39b3ee9ba48ff.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 7be39b3ee9ba48ff
+channel: PyQuant News
+title: &#x27;PyQuant News: Python for Cryptocurrency Trading Algorithms&#x27;
+source_url: https://www.pyquantnews.com/free-python-resources/python-for-cryptocurrency-trading-algorithms
+source_type: blog
+published_at: &#x27;2026-04-19T03:44:07Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1h
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bullish
+  basis: Buy when the short-term moving average crosses above the long-term moving
+    average (documented default 50/200 periods because the excerpt gives no numbers).
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: Sell when the short-term moving average crosses below the long-term moving
+    average (same 50/200 default periods).
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote gives a classic moving-average crossover example without numeric periods;
+  documented default 50/200 periods are used on BTC 1h bars.
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-04-19.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 458bc40e7e2b9c42 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 458bc40e7e2b9c42 — 交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>458bc40e7e2b9c42</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>no_signal</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>4h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/458bc40e7e2b9c42.html">458bc40e7e2b9c42 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/458bc40e7e2b9c42.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 458bc40e7e2b9c42
+channel: 投机实验室
+title: &#x27;交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian
+  #Mark Minervini&#x27;
+source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+source_type: video
+status: no_signal
+signal_count: 0
+rule_source: mixed
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 4h
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: &#x27;Cluster representative rule: 有三种入场方式比较好用 第一种是突破加仓 震荡行情一定不能做 要找到长时间震荡的区间
+    等放量突破后再开舱 Plain default 20-bar breakout lookback when the claim gives no number.&#x27;
+  lookback: 20
+  level: high
+- block: macd_triple_divergence
+  basis: &#x27;Cluster representative rule: 可以入场 这通常是一段新趋势的开始 第六位是半幕下的最新版的 MACD三背离策略 非常简单好用
+    Plain default MACD parameters 12/26/9 because the claim gives no numbers.&#x27;
+  fast: 12
+  slow: 26
+  signal: 9
+  confirmation_bars: 2
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: 是在第三次价格低点出现后 并且确认红柱缩短的那天 岛上的8点日 限收盘止损方面顶背离做空的时候
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric
+    price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 000美金 甚至最终目标156 Plain default target:
+    2R because the claim gives a relative price level, not an executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 3.&#x27;
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

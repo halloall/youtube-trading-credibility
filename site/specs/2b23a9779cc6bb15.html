@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 2b23a9779cc6bb15 — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 2b23a9779cc6bb15 — 5 Swing Trading Strategies for Beginners</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>2b23a9779cc6bb15</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/2b23a9779cc6bb15.html">2b23a9779cc6bb15 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/2b23a9779cc6bb15.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 2b23a9779cc6bb15
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: &#x27;2026-03-19T10:04:17Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: close_of_bar
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: range_band_ibs
+  high_lookback: 10
+  range_lookback: 25
+  range_mult: 2.5
+  ibs_max: 0.3
+  basis: &#x27;Same stored article as a007832cdf55d720: average High minus Low over the
+    last 25 days, band 2.5 times below the last 10-day high using that 25-day average
+    range; IBS = (Close - Low) / (High - Low). The quote says go long at the close
+    when SPY closes under that band and IBS is lower than 0.3.&#x27;
+exit:
+- block: prev_high_exit
+  lookback: 1
+  basis: &#x27;Quote: the exit is simple, sell when the close is higher than yesterday
+    high; selling into strength.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: the claim gives no stop-loss; the signal-bar low
+    is the documented default stop needed by fixed-risk sizing.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated close-above-yesterday-high rule; no fixed price
+    target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Context review 2026-12-30: same stored source article and executable strategy as
+  ready spec a007832cdf55d720 (Strategy 1: Mean Reversion Band and IBS, long SPY only).
+  The band formula, IBS period, threshold, direction and exit are quoted from that
+  stored source; the quote names SPY and IBS below 0.3.&#x27;
+- &#x27;Rule: long SPY at the daily close when the close is below (10-day high minus 2.5
+  times the 25-day average High-Low range) and IBS = (Close - Low) / (High - Low)
+  is below 0.3; sell at a later close when the close is above yesterday high.&#x27;
+- &#x27;Default interpretation: the claim gives no stop-loss, so signal_bar_extreme is
+  used only to run fixed-risk sizing; all band, IBS period, threshold, direction,
+  entry timing and exit are quoted.&#x27;
+- Duplicate of a007832cdf55d720 (same source article and executable rule); the unchanged
+  scorecard duplicate policy counts one row and marks the other duplicate.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

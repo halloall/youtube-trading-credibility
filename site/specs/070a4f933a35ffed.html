@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 070a4f933a35ffed — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 070a4f933a35ffed — What Is the Best RSI Oversold Level? We Tested 1 Through 50</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>070a4f933a35ffed</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/070a4f933a35ffed.html">070a4f933a35ffed claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/070a4f933a35ffed.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 070a4f933a35ffed
+channel: Quantified Strategies
+title: What Is the Best RSI Oversold Level? We Tested 1 Through 50
+source_url: https://quantifiedstrategies.substack.com/p/what-is-the-best-rsi-oversold-level
+source_type: blog
+published_at: &#x27;2026-10-19T08:18:41Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 2
+  op: &lt;
+  value: 9.0
+  basis: At the daily close, RSI(2) is below 9 (RSI below 9 produced one of the strongest
+    combinations).
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: SPY must be above its 200-day moving average.
+exit:
+- block: rsi_exit
+  period: 2
+  op: &#x27;&gt;&#x27;
+  value: 70.0
+  basis: Exit when RSI(2) rises above 70.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated RSI(2) rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Context review 2026-12-30: field_source quote — Among thresholds with a meaningful
+  sample size, RSI below 9 produced one of the strongest combinations.&#x27;
+- &#x27;Rule: long SPY daily when RSI(2) &lt; 9 and SPY is above its 200-day SMA; enter at
+  the next open; exit at the close when RSI(2) &gt; 70. The RSI(2) exit sentence is also
+  in the stored context.&#x27;
+- &#x27;Default interpretation: the claim gives no stop, so the signal-bar low is used;
+  entry timing and all thresholds are quoted.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

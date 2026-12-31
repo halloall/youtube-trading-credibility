@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 99f40652e5f09068 — PyQuant News — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 99f40652e5f09068 — PyQuant News: Mastering Trading with Backtrader: A Guide</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>99f40652e5f09068</dd></div>
+<div><dt>Channel</dt><dd>PyQuant News</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>AAPL</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/99f40652e5f09068.html">99f40652e5f09068 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/99f40652e5f09068.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 99f40652e5f09068
+channel: PyQuant News
+title: &#x27;PyQuant News: Mastering Trading with Backtrader: A Guide&#x27;
+source_url: https://www.pyquantnews.com/free-python-resources/mastering-trading-with-backtrader-a-guide
+source_type: blog
+published_at: &#x27;2026-04-04T12:12:52Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: AAPL
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bullish
+  basis: Buy when SMA(50) crosses above SMA(200); code params are short_period 50
+    and long_period 200.
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: Close long when SMA(50) crosses below SMA(200); code sells the long position
+    on the opposite cross.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Context review 2026-12-30: field_source quote — params = ( (&#x27;&#x27;short_period&#x27;&#x27;, 50),
+  (&#x27;&#x27;long_period&#x27;&#x27;, 200), )&#x27;
+- Stored code sets short_period 50 and long_period 200; long-only as coded (buy when
+  short SMA is above long SMA and flat; sell to close when below).
+- &#x27;Default interpretation: the example states no stop-loss; the documented signal-bar
+  extreme stop is used.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

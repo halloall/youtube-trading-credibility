@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec f96f6f1403e3a74a — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec f96f6f1403e3a74a — A 24-Hour Trading Strategy in USO (#CL - WTI)</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>f96f6f1403e3a74a</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/f96f6f1403e3a74a.html">f96f6f1403e3a74a claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/f96f6f1403e3a74a.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: f96f6f1403e3a74a
+channel: Quantified Strategies
+title: A 24-Hour Trading Strategy in USO (#CL - WTI)
+source_url: https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso
+source_type: blog
+published_at: &#x27;2026-12-17T10:34:34Z&#x27;
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: futures_expiration_entry
+  basis: &#x27;Cluster representative rule: Buying SPY at the close before crude oil futures
+    expiration and selling at the close on expiration day has resulted in an average
+    loss of 0.15% over 248 trades. WTI expiration date from CME rule: 3 CME business
+    days before the 25th of the month before delivery.&#x27;
+  exchange: WTI
+  offset: -1
+exit:
+- block: futures_expiration_exit
+  basis: &#x27;Cluster representative target rule: Buying SPY at the close before crude
+    oil futures expiration and selling at the close on expiration day has resulted
+    in an average loss of 0.15% over 248 trades. WTI expiration date from CME rule:
+    3 CME business days before the 25th of the month before delivery.&#x27;
+  exchange: WTI
+  offset: 0
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: Plain default signal-bar extreme stop
+    because the claim states no explicit stop. Plain default: signal-bar extreme stop
+    (the claim gives no exact executable numeric price level).&#x27;
+target:
+  block: none
+  basis: &#x27;Cluster representative target rule: Buying SPY at the close before crude
+    oil futures expiration and selling at the close on expiration day has resulted
+    in an average loss of 0.15% over 248 trades. Reported result percentage is not
+    a target; event exit is modeled as an exit block.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 1.&#x27;
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in
+  basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Claimed result percentage was not used as a target; target left none.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

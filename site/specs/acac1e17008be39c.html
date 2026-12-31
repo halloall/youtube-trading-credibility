@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec acac1e17008be39c — Algomatic Trading Database — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec acac1e17008be39c — Strategy #4: A Mean-Reversion Strategy Using Linear Regression</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>acac1e17008be39c</dd></div>
+<div><dt>Channel</dt><dd>Algomatic Trading Database</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>ES</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/acac1e17008be39c.html">acac1e17008be39c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/acac1e17008be39c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: acac1e17008be39c
+channel: Algomatic Trading Database
+title: &#x27;Strategy #4: A Mean-Reversion Strategy Using Linear Regression&#x27;
+source_url: https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy
+source_type: blog
+published_at: &#x27;2025-05-28T10:30:53Z&#x27;
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: ES
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: linreg_hook
+  basis: &#x27;Cluster representative rule: Entry: Look for a specific pattern in the 3-period
+    linear regression slope.&#x27;
+  period: 3
+  require_red: true
+exit:
+- block: ema_exit
+  basis: &#x27;Cluster representative target rule: Exit the trade when the price closes
+    above 5-period moving average. Exit when price closes above 5-period SMA.&#x27;
+  ma_type: sma
+  period: 5
+  relation: above
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: Plain default signal-bar extreme stop
+    because the claim states no explicit stop. Plain default: signal-bar extreme stop
+    (the claim gives no exact executable numeric price level).&#x27;
+target:
+  block: none
+  basis: &#x27;Cluster representative target rule: Exit the trade when the price closes
+    above 5-period moving average.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 1.&#x27;
+- &#x27;Source videos: 1; latest claim date: 2025-05-28.&#x27;
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in
+  basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

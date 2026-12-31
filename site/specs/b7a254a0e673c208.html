@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec b7a254a0e673c208 — The Algorithmic Advantage — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec b7a254a0e673c208 — 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>b7a254a0e673c208</dd></div>
+<div><dt>Channel</dt><dd>The Algorithmic Advantage</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>5m</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/b7a254a0e673c208.html">b7a254a0e673c208 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/b7a254a0e673c208.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: b7a254a0e673c208
+channel: The Algorithmic Advantage
+title: 045 - Rob Hanna - Trading the VIX in a Diversified Portfolio
+source_url: https://algoadvantage.substack.com/p/045-rob-hanna-trading-the-vix-in
+source_type: blog
+published_at: &#x27;2025-12-03T02:50:14Z&#x27;
+status: ready
+rule_source: mixed
+asset: SPY
+timeframe: 5m
+direction_source: quoted
+notes:
+- &#x27;Rule 4.4: When SPX closes at a multi-day low before a scheduled Fed meeting, buy
+  SPY at close and hold until next day’s early afternoon (pre-announcement). Avoid
+  when SPX closes at 10- or 20-day highs into the meeting.&#x27;
+- FOMC decision dates come from the checked-in config/fomc_decision_dates.json (Federal
+  Reserve FOMC calendars, 2021–2026); SPY 5m data stores only the last ~60 days, covering
+  the 2026-10-28 and 2026-12-09 decisions.
+- “Multi-day low” is not numeric; a 5-trading-day closing low is the documented default.
+  “Early afternoon” is 13:00 New York time by default.
+- The claim states no stop-loss; a 5m signal-bar low stop is the documented default
+  for fixed-risk sizing.
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-03.&#x27;
+venue: nasdaq_intraday
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  low_lookback: 5
+  exit_time_et: &#x27;13:00&#x27;
+  default_stop: signal_bar_extreme
+side: long
+entry_timing: close_of_bar
+entry:
+- block: fomc_entry
+  basis: When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY
+    at the close; avoid when SPX closes at a 10- or 20-day high into the meeting.
+  offset: -1
+  low_lookback: 5
+  avoid_high_lookbacks:
+  - 10
+  - 20
+  calendar_file: config/fomc_decision_dates.json
+exit:
+- block: time_of_day_exit
+  basis: Hold until next day’s early afternoon (pre-announcement); exit at 13:00 New
+    York time (documented default).
+  time_et: &#x27;13:00&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: the claim states no stop-loss; use the 5m signal
+    bar low as the documented default.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated next-day early-afternoon time rule; no fixed price
+    target.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

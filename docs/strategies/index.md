@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 0 card only).
+Total cards: 208 (147 done, 0 ready/pending backtest, 59 blocked, 2 no signal, 0 card only).
 
 ## Algomatic Trading Database (5)
 
@@ -15,19 +15,19 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 ## PyQuant News (24)
 
 - [PyQuant News: Building and Backtesting Trading Strategies with Python](3ace55e26575b86a.md) — `3ace55e26575b86a` — AAPL 1d — 13 trades, profit factor 16.39 (5 bp) / 17.28 (2 bp)
-- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](00ceae5d241dc51e.md) — `00ceae5d241dc51e` — AAPL 1d — pending backtest (ready spec)
+- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](00ceae5d241dc51e.md) — `00ceae5d241dc51e` — AAPL 1d — 242 trades, profit factor 1.41 (5 bp) / 1.48 (2 bp)
 - [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](35f79339ad39c787.md) — `35f79339ad39c787` — AAPL 1d — 242 trades, profit factor 1.41 (5 bp) / 1.48 (2 bp)
-- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](7cc8f766341d095d.md) — `7cc8f766341d095d` — AAPL 1d — pending backtest (ready spec)
-- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](dd86fa11422fb209.md) — `dd86fa11422fb209` — AAPL 1d — pending backtest (ready spec)
-- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](f830ecc7dd9af48c.md) — `f830ecc7dd9af48c` — AAPL 1d — pending backtest (ready spec)
+- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](7cc8f766341d095d.md) — `7cc8f766341d095d` — AAPL 1d — 242 trades, profit factor 1.41 (5 bp) / 1.48 (2 bp)
+- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](dd86fa11422fb209.md) — `dd86fa11422fb209` — AAPL 1d — 242 trades, profit factor 1.41 (5 bp) / 1.48 (2 bp)
+- [PyQuant News: Creating and Backtesting Trading Strategies with Backtrader](f830ecc7dd9af48c.md) — `f830ecc7dd9af48c` — AAPL 1d — 242 trades, profit factor 1.41 (5 bp) / 1.48 (2 bp)
 - [PyQuant News: Fund flows: A powerful strategy that (actually) profits](60ed419f58f29bf4.md) — `60ed419f58f29bf4` — TLT/SPY 1d — 293 trades, profit factor 0.68 (5 bp) / 0.74 (2 bp)
 - [PyQuant News: Fund flows: A powerful strategy that (actually) profits](87b1d8fd9b58ec79.md) — `87b1d8fd9b58ec79` — TLT/SPY 1d — 293 trades, profit factor 0.68 (5 bp) / 0.74 (2 bp)
 - [PyQuant News: Fund flows: A powerful strategy that (actually) profits](e7c0dd3354c26112.md) — `e7c0dd3354c26112` — TLT/SPY 1d — 293 trades, profit factor 0.68 (5 bp) / 0.74 (2 bp)
 - [PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data](318537e983c70a24.md) — `318537e983c70a24` — BTC-USD 1d — 9 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
-- [PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data](4f30b1fca4af0e6b.md) — `4f30b1fca4af0e6b` — BTC-USD 1d — pending backtest (ready spec)
-- [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](1258b86e0c657bf6.md) — `1258b86e0c657bf6` — AAPL 1d — pending backtest (ready spec)
+- [PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data](4f30b1fca4af0e6b.md) — `4f30b1fca4af0e6b` — BTC-USD 1d — 9 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
+- [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](1258b86e0c657bf6.md) — `1258b86e0c657bf6` — AAPL 1d — 819 trades, profit factor 0.25 (5 bp) / 0.28 (2 bp)
 - [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](1f8dcaf0f4b7d1c0.md) — `1f8dcaf0f4b7d1c0` — AAPL 1d — 819 trades, profit factor 0.25 (5 bp) / 0.28 (2 bp)
-- [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](c41f24d6be0f8d32.md) — `c41f24d6be0f8d32` — AAPL 1d — pending backtest (ready spec)
+- [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](c41f24d6be0f8d32.md) — `c41f24d6be0f8d32` — AAPL 1d — 819 trades, profit factor 0.25 (5 bp) / 0.28 (2 bp)
 - [PyQuant News: How to exploit the month-end flow effect for a 502% return](3bd74b2975beb647.md) — `3bd74b2975beb647` — TLT 1d — 578 trades, profit factor 1.09 (5 bp) / 1.24 (2 bp)
 - [PyQuant News: Mastering Trading with Backtrader: A Guide](99f40652e5f09068.md) — `99f40652e5f09068` — AAPL 1d — 13 trades, profit factor 16.39 (5 bp) / 17.28 (2 bp)
 - [PyQuant News: Mastering Trading with Backtrader: A Guide](da08cc56fd3b8ff1.md) — `da08cc56fd3b8ff1` — AAPL 1d — 13 trades, profit factor 16.39 (5 bp) / 17.28 (2 bp)
@@ -37,13 +37,13 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners](2e947d69150d8010.md) — `2e947d69150d8010` — SPY 1d — 89 trades, profit factor 1.44 (5 bp) / 1.56 (2 bp)
 - [PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained](3036b5f78d82e0a8.md) — `3036b5f78d82e0a8` — SPY/TLT 1d — 586 trades, profit factor 0.86 (5 bp) / 0.95 (2 bp)
 - [PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained](c0db376fafd2b387.md) — `c0db376fafd2b387` — SPY/TLT 1d — 586 trades, profit factor 0.86 (5 bp) / 0.95 (2 bp)
-- [PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained](e6e8d17e140af61c.md) — `e6e8d17e140af61c` — SPY/TLT 1d — pending backtest (ready spec)
+- [PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained](e6e8d17e140af61c.md) — `e6e8d17e140af61c` — SPY/TLT 1d — 586 trades, profit factor 0.86 (5 bp) / 0.95 (2 bp)
 
 ## Quantified Strategies (107)
 
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](5bef7ae008d5b9c5.md) — `5bef7ae008d5b9c5` — BTC 1d — blocked: The post only says the lower-band short sells after a downside break and buys back as price recovers; it gives no band period or width and no recovery exit threshold.
 - [146 ETF Trading Strategies (Settings And Rules)](3e5764b3d4ffed5d.md) — `3e5764b3d4ffed5d` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
-- [146 ETF Trading Strategies (Settings And Rules)](8e081a0c5922ecc6.md) — `8e081a0c5922ecc6` — QQQ 1d — pending backtest (ready spec)
+- [146 ETF Trading Strategies (Settings And Rules)](8e081a0c5922ecc6.md) — `8e081a0c5922ecc6` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
 - [146 ETF Trading Strategies (Settings And Rules)](992699b95352972a.md) — `992699b95352972a` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
 - [146 ETF Trading Strategies (Settings And Rules)](d0fecb79ec7e47f5.md) — `d0fecb79ec7e47f5` — QQQ 1d — 251 trades, profit factor 1.30 (5 bp) / 1.55 (2 bp)
 - [3 IWM Trading Strategies for the Russell 2000 ETF](02ed90d7d29b6c2f.md) — `02ed90d7d29b6c2f` — IWM 1d — 27 trades, profit factor 0.69 (5 bp) / 0.75 (2 bp)
@@ -51,20 +51,20 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [4 QQQ trading strategies (Backtested with Settings)](12dbe5d5ce9a591c.md) — `12dbe5d5ce9a591c` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
 - [4 QQQ trading strategies (Backtested with Settings)](1d4909dc59397bb2.md) — `1d4909dc59397bb2` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
 - [4 QQQ trading strategies (Backtested with Settings)](24079844098813ae.md) — `24079844098813ae` — QQQ 1d — blocked: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.
-- [4 QQQ trading strategies (Backtested with Settings)](24375b97a8c7b7d7.md) — `24375b97a8c7b7d7` — QQQ 1d — pending backtest (ready spec)
-- [4 QQQ trading strategies (Backtested with Settings)](4160014c91f78678.md) — `4160014c91f78678` — QQQ 1d — pending backtest (ready spec)
-- [4 QQQ trading strategies (Backtested with Settings)](42afae44046413c2.md) — `42afae44046413c2` — QQQ 1d — pending backtest (ready spec)
-- [4 QQQ trading strategies (Backtested with Settings)](8bbbfa544d11d34a.md) — `8bbbfa544d11d34a` — QQQ 1d — pending backtest (ready spec)
+- [4 QQQ trading strategies (Backtested with Settings)](24375b97a8c7b7d7.md) — `24375b97a8c7b7d7` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
+- [4 QQQ trading strategies (Backtested with Settings)](4160014c91f78678.md) — `4160014c91f78678` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
+- [4 QQQ trading strategies (Backtested with Settings)](42afae44046413c2.md) — `42afae44046413c2` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
+- [4 QQQ trading strategies (Backtested with Settings)](8bbbfa544d11d34a.md) — `8bbbfa544d11d34a` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
 - [4 QQQ trading strategies (Backtested with Settings)](9f0f91ea1eff81ac.md) — `9f0f91ea1eff81ac` — QQQ 5m — blocked: The rule needs intraday session-VWAP and bar-level conditions (10:00-13:00 ET window, prior-bar high, bottom 40% of the day range so far, and every earlier five-minute close below a VWAP distance) that no existing engine block models.
 - [4 QQQ trading strategies (Backtested with Settings)](9fd477726b3fa164.md) — `9fd477726b3fa164` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
-- [4 QQQ trading strategies (Backtested with Settings)](ed1eb955eaef95ce.md) — `ed1eb955eaef95ce` — QQQ 1d — pending backtest (ready spec)
+- [4 QQQ trading strategies (Backtested with Settings)](ed1eb955eaef95ce.md) — `ed1eb955eaef95ce` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](23ab820e82e2e962.md) — `23ab820e82e2e962` — SPY 1d — blocked: The post states a three-day RSI study with a next-open entry and a close-based recovery exit, but gives neither the oversold entry threshold nor the recovery exit level.
 - [5 Swing Trading Strategies for Beginners](19a6d57dc7b6d92e.md) — `19a6d57dc7b6d92e` — SPY 1d — blocked: The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires a close below the prior low, which is a different rule.
 - [5 Swing Trading Strategies for Beginners](2b23a9779cc6bb15.md) — `2b23a9779cc6bb15` — SPY 1d — 723 trades, profit factor 1.08 (5 bp) / 1.27 (2 bp)
 - [5 Swing Trading Strategies for Beginners](3f51d77ab744a096.md) — `3f51d77ab744a096` — SPY 1d — blocked: The stored quote reports results and holding-period context only; it states no entry, exit, stop or threshold.
 - [5 Swing Trading Strategies for Beginners](46e6effcb0c24091.md) — `46e6effcb0c24091` — SPY 1d — blocked: The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires a close below the prior low, which is a different rule.
 - [5 Swing Trading Strategies for Beginners](a007832cdf55d720.md) — `a007832cdf55d720` — SPY 1d — 723 trades, profit factor 1.08 (5 bp) / 1.27 (2 bp)
-- [5 Swing Trading Strategies for Beginners](bb8e73c94fe6a31c.md) — `bb8e73c94fe6a31c` — SPY 1d — pending backtest (ready spec)
+- [5 Swing Trading Strategies for Beginners](bb8e73c94fe6a31c.md) — `bb8e73c94fe6a31c` — SPY 1d — 723 trades, profit factor 1.08 (5 bp) / 1.27 (2 bp)
 - [5 Swing Trading Strategies for Beginners](df1518b2071234d4.md) — `df1518b2071234d4` — SPY 1d — blocked: The stored quote refers back to "that happens" and does not restate the two-down-day condition; the claim rule describes two consecutive lower closes ending on Monday, and the engine has no entry block for that condition (weekday_pullback checks a close below the prior low, not two lower closes).
 - [50 Moving Average Trading Strategies for Entries and Exits](351e9054b38ecd7c.md) — `351e9054b38ecd7c` — BTC 1d — blocked: The excerpt names a lower-band short with a middle-average exit and a seven-day closing-low study, but gives no band period, band width, long-term average period or executable entry/exit thresholds.
 - [50 Moving Average Trading Strategies for Entries and Exits](5bf087cd95a9460e.md) — `5bf087cd95a9460e` — GLD 1d — blocked: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
@@ -87,14 +87,14 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [A 24-Hour Trading Strategy in USO (#CL - WTI)](943188fcdb64b070.md) — `943188fcdb64b070` — USO 1d — 247 trades, profit factor 1.11 (5 bp) / 1.21 (2 bp)
 - [A 24-Hour Trading Strategy in USO (#CL - WTI)](f96f6f1403e3a74a.md) — `f96f6f1403e3a74a` — SPY 1d — 400 trades, profit factor 0.56 (5 bp) / 0.68 (2 bp)
 - [A Crude Oil Trading Strategy: Weakness And Rebound](4285d4e62ac719ae.md) — `4285d4e62ac719ae` — USO 1d — 498 trades, profit factor 1.03 (5 bp) / 1.09 (2 bp)
-- [A Crude Oil Trading Strategy: Weakness And Rebound](b873eff3008be97c.md) — `b873eff3008be97c` — USO 1d — pending backtest (ready spec)
+- [A Crude Oil Trading Strategy: Weakness And Rebound](b873eff3008be97c.md) — `b873eff3008be97c` — USO 1d — 498 trades, profit factor 1.03 (5 bp) / 1.09 (2 bp)
 - [A Crude Oil Trading Strategy: Weakness And Rebound](ccef35102b853e9f.md) — `ccef35102b853e9f` — USO 1d — 498 trades, profit factor 1.03 (5 bp) / 1.09 (2 bp)
 - [A Quantitative Look at the Gold Overnight Strategy](930afb32a1e0d7f1.md) — `930afb32a1e0d7f1` — GLD 1d — 4350 trades, profit factor 0.66 (5 bp) / 0.82 (2 bp)
 - [A Quantitative Look at the Gold Overnight Strategy](a3b91fc14c0c9bbe.md) — `a3b91fc14c0c9bbe` — GLD 1d — 5531 trades, profit factor 0.76 (5 bp) / 0.93 (2 bp)
-- [A Quantitative Look at the Gold Overnight Strategy](d379d4356341c598.md) — `d379d4356341c598` — GLD 1d — pending backtest (ready spec)
+- [A Quantitative Look at the Gold Overnight Strategy](d379d4356341c598.md) — `d379d4356341c598` — GLD 1d — 4350 trades, profit factor 0.66 (5 bp) / 0.82 (2 bp)
 - [Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly](fd06d3e616e2bb2a.md) — `fd06d3e616e2bb2a` — SPY 1d — 439 trades, profit factor 0.82 (5 bp) / 0.92 (2 bp)
 - [Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly](fd12780896a2a9cc.md) — `fd12780896a2a9cc` — SPY weekly — 75 trades, profit factor 1.39 (5 bp) / 1.50 (2 bp)
-- [Does Short Selling Work Better in Bear Markets? A Backtest](0be711e1056ed281.md) — `0be711e1056ed281` — SPY 1d — pending backtest (ready spec)
+- [Does Short Selling Work Better in Bear Markets? A Backtest](0be711e1056ed281.md) — `0be711e1056ed281` — SPY 1d — 1126 trades, profit factor 0.75 (5 bp) / 0.84 (2 bp)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](1162491b1c5cf85a.md) — `1162491b1c5cf85a` — SPY 1d — 1126 trades, profit factor 0.75 (5 bp) / 0.84 (2 bp)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](2e1e0800c397265b.md) — `2e1e0800c397265b` — SPY 1d — blocked: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next close, but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior candle colour and a break of the prior close, which is a different entry.
 - [Does Short Selling Work Better in Bear Markets? A Backtest](76c51c27e9780e8c.md) — `76c51c27e9780e8c` — SPY 1d — blocked: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next close, but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior candle colour and a break of the prior close, which is a different entry.
@@ -107,17 +107,17 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [Five Algorithmic Trading Strategies for the Stock Market](bc70096a4b6f2493.md) — `bc70096a4b6f2493` — SPY 1d — 17 trades, profit factor 0.77 (5 bp) / 0.89 (2 bp)
 - [Five Algorithmic Trading Strategies for the Stock Market](e64e69f71fef67a9.md) — `e64e69f71fef67a9` — SPY 1d — 17 trades, profit factor 0.77 (5 bp) / 0.89 (2 bp)
 - [Gold’s December–January Rally: What the Backtest Shows](526f7564a50744c0.md) — `526f7564a50744c0` — GLD 1d — 23 trades, profit factor 2.09 (5 bp) / 2.26 (2 bp)
-- [Gold’s December–January Rally: What the Backtest Shows](9e569bad1fd53c1f.md) — `9e569bad1fd53c1f` — GLD 1d — pending backtest (ready spec)
+- [Gold’s December–January Rally: What the Backtest Shows](9e569bad1fd53c1f.md) — `9e569bad1fd53c1f` — GLD 1d — 23 trades, profit factor 2.09 (5 bp) / 2.26 (2 bp)
 - [How To Trade Stocks In Play (Strategy And Rules)](06844373f85010dc.md) — `06844373f85010dc` — SPY 5m — 1225 trades, profit factor 0.62 (5 bp) / 0.85 (2 bp)
-- [How To Trade Stocks In Play (Strategy And Rules)](0efe8ed8e231fb7e.md) — `0efe8ed8e231fb7e` — SPY 5m — pending backtest (ready spec)
-- [How To Trade Stocks In Play (Strategy And Rules)](499226753e4b4dd2.md) — `499226753e4b4dd2` — SPY 5m — pending backtest (ready spec)
+- [How To Trade Stocks In Play (Strategy And Rules)](0efe8ed8e231fb7e.md) — `0efe8ed8e231fb7e` — SPY 5m — 2360 trades, profit factor 0.58 (5 bp) / 0.80 (2 bp)
+- [How To Trade Stocks In Play (Strategy And Rules)](499226753e4b4dd2.md) — `499226753e4b4dd2` — SPY 5m — 1225 trades, profit factor 0.62 (5 bp) / 0.85 (2 bp)
 - [How To Trade Stocks In Play (Strategy And Rules)](58ab545adf0dfe81.md) — `58ab545adf0dfe81` — SPY 5m — 2360 trades, profit factor 0.58 (5 bp) / 0.80 (2 bp)
 - [How To Trade Stocks In Play (Strategy And Rules)](709048237771f867.md) — `709048237771f867` — SPY 5m — 2360 trades, profit factor 0.58 (5 bp) / 0.80 (2 bp)
 - [Keltner Channel Strategy](740e62e5d7ea3d59.md) — `740e62e5d7ea3d59` — SPY 1d — 149 trades, profit factor 0.95 (5 bp) / 1.08 (2 bp)
-- [Keltner Channel Strategy](a517953ce6d62767.md) — `a517953ce6d62767` — SPY 1d — pending backtest (ready spec)
+- [Keltner Channel Strategy](a517953ce6d62767.md) — `a517953ce6d62767` — SPY 1d — 140 trades, profit factor 0.29 (5 bp) / 0.33 (2 bp)
 - [Last Trading Day Of The Month Trading Strategy (Seasonality)](5ee894fef00f3bb8.md) — `5ee894fef00f3bb8` — SPY 1d — 397 trades, profit factor 0.60 (5 bp) / 0.74 (2 bp)
 - [RSI 30 50 Strategy for Beginners](5eefad30b483a2a2.md) — `5eefad30b483a2a2` — SPY 1d — blocked: The stored quote stops after "Once you get confirmation, enter long" and "When To Sell"; it gives neither the confirmation trigger nor the exit rule, so no executable entry or exit can be built.
-- [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1d1923f7bbd3860d.md) — `1d1923f7bbd3860d` — QQQ 1d — pending backtest (ready spec)
+- [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1d1923f7bbd3860d.md) — `1d1923f7bbd3860d` — QQQ 1d — 521 trades, profit factor 0.81 (5 bp) / 0.88 (2 bp)
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1f566cb1bc01b34c.md) — `1f566cb1bc01b34c` — GLD 1d — blocked: The rule needs a 15-day Choppiness Index below 50 filter together with RSI(2) below 20; the engine has no Choppiness Index block, and defaults.py has no default for it.
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](26d5c0d8ef27f1b8.md) — `26d5c0d8ef27f1b8` — GLD 1d — 419 trades, profit factor 0.82 (5 bp) / 0.91 (2 bp)
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](5e4f11c7bcf7390a.md) — `5e4f11c7bcf7390a` — GLD 1d — 289 trades, profit factor 0.89 (5 bp) / 1.04 (2 bp)
@@ -129,9 +129,9 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [The Ultimo Effect In Stocks](9c5f8d684510157a.md) — `9c5f8d684510157a` — SPY 1d — 403 trades, profit factor 0.85 (5 bp) / 0.96 (2 bp)
 - [This Simple Trading Rule Can Make You Money](066299cf3dc5d91d.md) — `066299cf3dc5d91d` — MLM 1d — 1232 trades, profit factor 0.69 (5 bp) / 0.77 (2 bp)
 - [This Simple Trading Rule Can Make You Money](35303c03c0d6376b.md) — `35303c03c0d6376b` — SPY 1d — 142 trades, profit factor 2.61 (5 bp) / 2.81 (2 bp)
-- [This Simple Trading Rule Can Make You Money](bc41230b71c14191.md) — `bc41230b71c14191` — SPY 1d — pending backtest (ready spec)
-- [Trading Strategies: 10 Types, How They Work, and When They Fail](55609cfcf04cb1ca.md) — `55609cfcf04cb1ca` — SPY 1d — pending backtest (ready spec)
-- [Trading Strategies: 10 Types, How They Work, and When They Fail](5e817a871edc2d92.md) — `5e817a871edc2d92` — SPY 1d — pending backtest (ready spec)
+- [This Simple Trading Rule Can Make You Money](bc41230b71c14191.md) — `bc41230b71c14191` — SPY 1d — 142 trades, profit factor 2.61 (5 bp) / 2.81 (2 bp)
+- [Trading Strategies: 10 Types, How They Work, and When They Fail](55609cfcf04cb1ca.md) — `55609cfcf04cb1ca` — SPY 1d — 447 trades, profit factor 0.99 (5 bp) / 1.15 (2 bp)
+- [Trading Strategies: 10 Types, How They Work, and When They Fail](5e817a871edc2d92.md) — `5e817a871edc2d92` — SPY 1d — 77 trades, profit factor 3.79 (5 bp) / 4.10 (2 bp)
 - [Trading Strategies: 10 Types, How They Work, and When They Fail](6402cb3dff051450.md) — `6402cb3dff051450` — SPY monthly — 24 trades, profit factor 9.16 (5 bp) / 9.33 (2 bp)
 - [Trading Strategies: 10 Types, How They Work, and When They Fail](7d2de03051f4a2d0.md) — `7d2de03051f4a2d0` — SPY 1d — 77 trades, profit factor 3.79 (5 bp) / 4.10 (2 bp)
 - [Trading Strategies: 10 Types, How They Work, and When They Fail](84c78c47223708f7.md) — `84c78c47223708f7` — GLD 1d — 51 trades, profit factor 3.80 (5 bp) / 4.09 (2 bp)
@@ -162,7 +162,7 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 
 - [Do you trade these flag patterns? #trading #daytrading #futurestrading](bf41de2ae5001ed0.md) — `bf41de2ae5001ed0` — n/a 15m — blocked: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
 - [If I Could Only Trade ONE Strategy… This Would Be It](f7b2d7db13ae8827.md) — `f7b2d7db13ae8827` — META 15m — blocked: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number.
-- [The " ONE CANDLE " Scalping Strategy I Will Use For Life](0a4464e9944d8477.md) — `0a4464e9944d8477` — QQQ 15m — pending backtest (ready spec)
+- [The " ONE CANDLE " Scalping Strategy I Will Use For Life](0a4464e9944d8477.md) — `0a4464e9944d8477` — QQQ 15m — 361 trades, profit factor 0.52 (5 bp) / 0.66 (2 bp)
 - [The " ONE CANDLE " Scalping Strategy I Will Use For Life](c00eaa4cf140ac2b.md) — `c00eaa4cf140ac2b` — QQQ 15m — 361 trades, profit factor 0.52 (5 bp) / 0.66 (2 bp)
 - [The One Line Indicator That Flat Out Delivers](d0257dfadc332837.md) — `d0257dfadc332837` — RKLB n/a — blocked: The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.
 - [The ONLY 2 TIME FRAMES That Work in Any Market](1b1af4bfa1be32fb.md) — `1b1af4bfa1be32fb` — n/a n/a — blocked: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
@@ -172,10 +172,10 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 - [The ONLY INDICATOR I Use Everyday](31bdaa43a8acdbaf.md) — `31bdaa43a8acdbaf` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](538ead36075ff718.md) — `538ead36075ff718` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](5d9cc4dbed92f7bf.md) — `5d9cc4dbed92f7bf` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
-- [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](527e1c9108ec4a42.md) — `527e1c9108ec4a42` — QQQ 1h — pending backtest (ready spec)
+- [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](527e1c9108ec4a42.md) — `527e1c9108ec4a42` — QQQ 1h — 104 trades, profit factor 0.68 (5 bp) / 0.80 (2 bp)
 - [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](f5f88f2fee09ca7b.md) — `f5f88f2fee09ca7b` — QQQ 1h — 131 trades, profit factor 0.66 (5 bp) / 0.79 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](09596bba17a1f4d2.md) — `09596bba17a1f4d2` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
-- [This One Indicator Spots Every Big Reversal (Simple & Proven)](6c1dc7bcac0e9d74.md) — `6c1dc7bcac0e9d74` — IWM 1h — pending backtest (ready spec)
+- [This One Indicator Spots Every Big Reversal (Simple & Proven)](6c1dc7bcac0e9d74.md) — `6c1dc7bcac0e9d74` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](76c09414158d2a6f.md) — `76c09414158d2a6f` — IWM 1h — 377 trades, profit factor 0.63 (5 bp) / 0.79 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](c6efdd89a6679b01.md) — `c6efdd89a6679b01` — IWM 1h — 377 trades, profit factor 0.63 (5 bp) / 0.79 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](ce2bc9c136c8978f.md) — `ce2bc9c136c8978f` — IWM 1h — 147 trades, profit factor 0.80 (5 bp) / 0.89 (2 bp)
@@ -188,17 +188,17 @@ Total cards: 208 (113 done, 34 ready/pending backtest, 59 blocked, 2 no signal, 
 ## 投机实验室 (44)
 
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](67fe9990807db390.md) — `67fe9990807db390` — SPY 1d — 450 trades, profit factor 0.97 (5 bp) / 1.05 (2 bp)
-- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](07b8469b56487fe6.md) — `07b8469b56487fe6` — BTC-USD 1d — pending backtest (ready spec)
-- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](7b79a7e9e74ee172.md) — `7b79a7e9e74ee172` — BTC-USD 1d — pending backtest (ready spec)
+- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](07b8469b56487fe6.md) — `07b8469b56487fe6` — BTC-USD 1d — 68 trades, profit factor 1.47 (5 bp) / 1.55 (2 bp)
+- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](7b79a7e9e74ee172.md) — `7b79a7e9e74ee172` — BTC-USD 1d — 68 trades, profit factor 1.47 (5 bp) / 1.55 (2 bp)
 - [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](ccf613cd5d54e205.md) — `ccf613cd5d54e205` — BTC 1d — blocked: The quote compares hit rates for an any-day entry control and says its stop and exit follow the outside-bar system; it does not state an executable entry, stop or exit rule of its own, and defaults.py has no any-day stop/exit values.
 - [11376%收益率的交易冠军！！... Larry 外包线策略](93f4fb89a10d5b58.md) — `93f4fb89a10d5b58` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）](df5415f05762e4e7.md) — `df5415f05762e4e7` — BTC-USD 1d — 1260 trades, profit factor 1.10 (5 bp) / 1.14 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](5b8a2bbde9a8f985.md) — `5b8a2bbde9a8f985` — BTC-USD 1d — 68 trades, profit factor 1.47 (5 bp) / 1.55 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f2ddea4590cc7e6.md) — `6f2ddea4590cc7e6` — BTC 1d — blocked: The quote reports a code omission in which no stop is active on the entry day (the stop is only placed after the entry-day close, and the trade exits at the next open after a gap); the engine cannot model a position left unprotected until the next daily close.
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f4f37933ef256a3.md) — `6f4f37933ef256a3` — BTC-USD 1d — pending backtest (ready spec)
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9081addfaa6f0a08.md) — `9081addfaa6f0a08` — BTC-USD 1d — pending backtest (ready spec)
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f4f37933ef256a3.md) — `6f4f37933ef256a3` — BTC-USD 1d — 70 trades, profit factor 1.70 (5 bp) / 1.78 (2 bp)
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9081addfaa6f0a08.md) — `9081addfaa6f0a08` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9d0617ff3d1b389d.md) — `9d0617ff3d1b389d` — ES 1d — blocked: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](ffafe4ed690112d8.md) — `ffafe4ed690112d8` — BTC-USD 1d — pending backtest (ready spec)
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](ffafe4ed690112d8.md) — `ffafe4ed690112d8` — BTC-USD 1d — 70 trades, profit factor 1.70 (5 bp) / 1.78 (2 bp)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](be1aea9a1e1d6fef.md) — `be1aea9a1e1d6fef` — QQQ 5m — 646 trades, profit factor 0.49 (5 bp) / 0.70 (2 bp)
 - [969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）](cab3112311184766.md) — `cab3112311184766` — QQQ 5m — 602 trades, profit factor 0.37 (5 bp) / 0.61 (2 bp)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](44180427e6edbc57.md) — `44180427e6edbc57` — BTC-USD 4h — 1 trades, profit factor n/a (5 bp) / n/a (2 bp)

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 6048d8676eb68e39 — Algomatic Trading Database — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 6048d8676eb68e39 — Strategy #3: Beat the FTSE 100 with 4 Simple Rules?</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>6048d8676eb68e39</dd></div>
+<div><dt>Channel</dt><dd>Algomatic Trading Database</dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>FTSE</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/6048d8676eb68e39.html">6048d8676eb68e39 claim</a></p>
+<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 6048d8676eb68e39
+channel: Algomatic Trading Database
+title: &#x27;Strategy #3: Beat the FTSE 100 with 4 Simple Rules?&#x27;
+source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
+source_type: blog
+published_at: &#x27;2025-05-16T12:03:04Z&#x27;
+status: blocked
+rule_source: quoted
+asset: FTSE
+timeframe: 1d
+blocker: indicator
+blocked_reason: The post gives the 10/40-day MA filters, RSI Divergence settings [3,
+  40, 70, 20] and 5%/2.5% stops, but not the ProRealCode indicator&#x27;s plot/pivot lookback
+  definition or code, so the indicator cannot be configured.
+direction_source: quoted
+indicator: RSI
+notes:
+- &#x27;This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence
+  indicator. Stop-Loss: 5% stop-loss for long positions. 2.5% stop-loss for short
+  positions. Backtesting the Strategy: What the Numbers Say Of course, any strategy
+  is just theory until it faces historical data. Here&#x27;&#x27;s a summary of my backtesting
+  setup and results:&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule card 24079844098813ae — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<p class="card-links"><a href="../claims/24079844098813ae.html">Claim page</a> · <a href="../specs/24079844098813ae.html">Spec page</a></p>
+<p class="defaults-note">Default interpretations: 30 of 43 tested claims on this channel use defaults.</p>
+<p class="cluster-note">1 rule, said in 1 video.</p>
+<h1>Rule card: 24079844098813ae — 4 QQQ trading strategies (Backtested with Settings)</h1>
+<ul><li><strong>Rule (one line):</strong> Blocked: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.</li><li><strong>Channel:</strong> Quantified Strategies</li><li><strong>Source:</strong> <a href="https://quantifiedstrategies.substack.com/p/qqq-trading-strategies">4 QQQ trading strategies (Backtested with Settings)</a> (blog), published 2026-11-12T20:56:00Z</li><li><strong>Claim quote (stored):</strong> "Buy at the next session’s open. Starting the session after entry, sell at the close when RSI(3) is above 55. Hold one position at a time. The backtest recorded 215 trades and a 3.54 profit factor before costs, compared with 2.19 for the RSI baseline. The EMA rule compares the average with its own earlier level. The closing price can therefore be below the EMA and still pass that condition."</li></ul>
+<h2>Rule detail</h2>
+<ul><li><strong>Asset:</strong> QQQ</li><li><strong>Timeframe:</strong> 1d</li><li><strong>Side:</strong> long</li><li><strong>Venue:</strong> yahoo</li><li><strong>Rule source:</strong> quoted</li></ul>
+<ul><li><strong>Blocked:</strong> The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.</li></ul>
+<h2>Costs and results</h2>
+<ul><li><strong>Status:</strong> Blocked. The runner writes a blocked spec with the reason above and does not run a backtest.</li></ul>
+<h2>Ambiguity</h2>
+<p>A value the claim does not give is needed to make this rule executable, and it is not covered by the defaults in <code>src/backtest/defaults.py</code>: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.</p>
+<h2>Data and links</h2>
+<ul><li><strong>Spec:</strong> <a href="../../specs/24079844098813ae.yaml">specs/24079844098813ae.yaml</a> (blocked; no backtest)</li><li><strong>Source URL:</strong> https://quantifiedstrategies.substack.com/p/qqq-trading-strategies</li></ul>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

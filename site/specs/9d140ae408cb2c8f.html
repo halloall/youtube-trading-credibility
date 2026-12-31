@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 9d140ae408cb2c8f — Algomatic Trading Database — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 9d140ae408cb2c8f — Your Filter Probably Isn’t Working</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>9d140ae408cb2c8f</dd></div>
+<div><dt>Channel</dt><dd>Algomatic Trading Database</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>QQQ</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/9d140ae408cb2c8f.html">9d140ae408cb2c8f claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/9d140ae408cb2c8f.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 9d140ae408cb2c8f
+channel: Algomatic Trading Database
+title: Your Filter Probably Isn’t Working
+source_url: https://algomatictrading.substack.com/p/your-filter-probably-isnt-working
+source_type: blog
+published_at: &#x27;2026-10-11T07:01:15Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  position_sizing: fixed_risk_1pct
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: momentum_cross
+  lookback: 10
+  value: 0.0
+  direction: bullish
+  basis: Buy when 10-day momentum (close minus close 10 bars earlier) crosses above
+    zero.
+exit:
+- block: prev_high_exit
+  lookback: 5
+  basis: Exit when the close rises above the high of five days earlier.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Entry, five-day-high exit and direction are quoted. The claim says ATR-based position
+  sizing, which the engine does not implement; the documented fixed-risk 1% sizing
+  default is used and shown as a default badge.
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-10-11.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

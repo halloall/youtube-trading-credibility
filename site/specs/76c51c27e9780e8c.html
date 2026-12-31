@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 76c51c27e9780e8c — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 76c51c27e9780e8c — Does Short Selling Work Better in Bear Markets? A Backtest</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>76c51c27e9780e8c</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/76c51c27e9780e8c.html">76c51c27e9780e8c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/76c51c27e9780e8c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 76c51c27e9780e8c
+channel: Quantified Strategies
+title: Does Short Selling Work Better in Bear Markets? A Backtest
+source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
+source_type: blog
+published_at: &#x27;2026-12-02T09:21:34Z&#x27;
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday
+  close and covers at the next close, but the engine has no entry block for a simple
+  higher daily close. The prev_close_break block requires a prior candle colour and
+  a break of the prior close, which is a different entry.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/76c51c27e9780e8c.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

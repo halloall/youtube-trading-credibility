@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 41af7ed9e8b73882 — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 41af7ed9e8b73882 — The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>41af7ed9e8b73882</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/41af7ed9e8b73882.html">41af7ed9e8b73882 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/41af7ed9e8b73882.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 41af7ed9e8b73882
+channel: Quantified Strategies
+title: &#x27;The Options Expiration Week Effect: Backtested Evidence and Trading Strategy
+  Ideas&#x27;
+source_url: https://quantifiedstrategies.substack.com/p/the-options-expiration-week-effect-aa2
+source_type: blog
+published_at: &#x27;2026-03-20T10:26:16Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: opex_week_entry
+  basis: Buy S&amp;P 500 stocks at the open of the options expiration week. OPEX week
+    is the week of the monthly expiration; standard monthly options expire on the
+    third Friday of every month (the Friday before the third Saturday), or the preceding
+    Thursday if that Friday is a public holiday. Signal at the prior trading day close
+    and enter at the next open (first session of OPEX week).
+exit:
+- block: opex_day_exit
+  basis: &#x27;Sell at the close of the expiration day: the third Friday of the month,
+    or the preceding Thursday if the scheduled Friday is a public holiday.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: the claim gives no stop-loss; the signal-bar low
+    is the documented default stop needed by fixed-risk sizing.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated close of expiration day; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Context review 2026-12-30: field_source quote — In the United States, and in most
+  EU countries, standard monthly stock options expire on the third Friday of every
+  month, which is more precisely defined as the Friday before the third Saturday.&#x27;
+- &#x27;Rule: long SPY at the open of OPEX week and sell at the close of the expiration
+  day. Stored article also states: If the scheduled Friday is a public holiday, the
+  expiration date is moved to the preceding Thursday.&#x27;
+- &#x27;Default interpretation: stop-loss is not stated, so signal_bar_extreme is used
+  only to run fixed-risk sizing; entry, exit, OPEX definition and holiday rule are
+  quoted. Timeframe is the daily bars needed to trade the weekly event (the weekly
+  spec was not executable).&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

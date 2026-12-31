@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 5cf193d69d7f4b2e — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 5cf193d69d7f4b2e — 极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>5cf193d69d7f4b2e</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/5cf193d69d7f4b2e.html">5cf193d69d7f4b2e claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/5cf193d69d7f4b2e.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 5cf193d69d7f4b2e
+channel: 投机实验室
+title: &#x27;极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率
+  #交易系统&#x27;
+source_url: https://www.youtube.com/watch?v=dupK4CXT7tU
+source_type: video
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+direction_source: quoted
+notes:
+- &#x27;Transcript: outside-bar long rule: high &gt; prior high and low &lt; prior low, body
+  &gt;= 2x the prior body, close &lt; prior low, enter at next daily open. Short is the
+  inverse: close &gt; prior high, enter short at next daily open.&#x27;
+- &#x27;Transcript: backtest used the prior-bar low/high stop with a buffer and the FPO
+  exit. The stated buffer parameter is set to 1 and its default is 0.2 * ATR(14);
+  modeled as prior-bar low/high minus/plus 0.2 * ATR(14). Plain reading: ATR is the
+  simple 14-bar average of true range, matching the repo convention.&#x27;
+- &#x27;Transcript: FPO exit checks the next day open; if the open is in profit, exit at
+  the open. If not stopped or in profit at the open, hold until the stop or a daily
+  close in profit (then exit at that close). Stop is checked before the close exit
+  on the same bar.&#x27;
+- Stored BTC daily history is built from the repo 5m file with UTC 00:00 buckets and
+  starts 2017-08-17. The full stored window is used; no bars were filled or guessed.
+- Same source video and executable rule as 4848ec3bd05ff6d4 on XRP; this spec tests
+  the BTC daily instrument named in the video.
+- &#x27;Cluster repeat_count: 1; source videos: 1.&#x27;
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: outside_bar
+  basis: &#x27;Transcript: current daily high is higher than the prior high and current
+    low is lower than the prior low (outside bar).&#x27;
+- block: body_multiple
+  basis: &#x27;Transcript: the outside bar body must be at least 2x the prior bar body
+    (min_ratio default 2).&#x27;
+  multiple: 2.0
+- block: close_beyond_prev_extreme
+  basis: &#x27;Transcript: long needs close below the prior low; short needs close above
+    the prior high (reversal close beyond the prior extreme).&#x27;
+  mode: reversal
+exit:
+- block: fpo_exit
+  basis: &#x27;Transcript: FPO exit takes the first profitable daily open; if not stopped
+    or profitable at the open, exit at the first daily close in profit.&#x27;
+stop:
+  block: prev_bar_extreme_atr
+  basis: &#x27;Transcript: stop at the prior bar low (long) or prior bar high (short) plus
+    a 0.2 * ATR(14) buffer (buffer parameter set to 1 in the reported backtest).&#x27;
+  atr_period: 14
+  atr_mult: 0.2
+  atr_method: sma
+target:
+  block: none
+  basis: &#x27;Transcript: no fixed profit target in the reported backtest; the exit is
+    the FPO rule or the stop.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

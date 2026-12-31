@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 095734a56b55dcf5 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 095734a56b55dcf5 — 炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>095734a56b55dcf5</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/095734a56b55dcf5.html">095734a56b55dcf5 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/095734a56b55dcf5.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 095734a56b55dcf5
+channel: 投机实验室
+title: &#x27;炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略
+  #crypto&#x27;
+source_url: https://www.youtube.com/watch?v=IC-ysmoTeYM
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  large_down_day_pct: 0.1
+  huge_volume_pct: 0.9
+  volume_lookback: 20
+  default_hold_bars: 5
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: large_down_day_volume
+  lookback: 20
+  down_pctl: 0.1
+  volume_pctl: 0.9
+  basis: &#x27;Default interpretation of the knife-catch: buy after a large down day (return
+    in the bottom 10% of the last 20 bars) with huge volume (top 10% of the last 20
+    bars).&#x27;
+exit:
+- block: time_exit
+  bars: 5
+  basis: &#x27;Default interpretation: quick bounce exits after 5 bars when the claim gives
+    no holding time.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: &#x27;Default interpretation: exit by time, no fixed target for the quick bounce.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: knife-catch key-support zones are discretionary, so the
+  rule uses a large down day and huge volume as percentiles of the last 20 bars.&#x27;
+- The RSI/volume divergence variant and the high-multiple variant are not separately
+  coded; this spec tests one documented default reading of the knife-catch.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

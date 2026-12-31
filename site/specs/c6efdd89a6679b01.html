@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec c6efdd89a6679b01 — The Rumers — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec c6efdd89a6679b01 — This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>c6efdd89a6679b01</dd></div>
+<div><dt>Channel</dt><dd>The Rumers</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>IWM</dd></div>
+<div><dt>Timeframe</dt><dd>1h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/c6efdd89a6679b01.html">c6efdd89a6679b01 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/c6efdd89a6679b01.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: c6efdd89a6679b01
+channel: The Rumers
+title: This One Indicator Spots Every Big Reversal (Simple &amp; Proven)
+source_url: https://www.youtube.com/watch?v=TksyFwpNQ1g
+status: ready
+rule_source: mixed
+asset: IWM
+timeframe: 1h
+direction_source: quoted
+notes:
+- &#x27;Quote: after a slight break above (liquidity grab), wait for one red candlestick
+  and enter short as price goes below that candlestick low; stop slightly above; target
+  the previous low support zone.&#x27;
+- Stored IWM 1h bars (Yahoo, half-hour offset grid) are used directly; no resampling.
+- The quote gives no numeric stop distance, previous-low lookback or entry timing;
+  next-bar open, signal-bar high stop and a 20-bar/2-bar-pivot swing low are documented
+  defaults.
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.&#x27;
+venue: nasdaq_intraday
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+  previous_low_lookback: 20
+  previous_low_pivot: 2
+side: short
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: After a slight break above, wait for one red candlestick and enter short
+    when price goes below the low of that red candlestick (modeled as a close below
+    the prior red candle low, next bar open).
+  pattern: close_beyond_range
+  prev_color: red
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop slightly above the entry candle; modeled as
+    the short signal bar high because slightly above is not numeric.&#x27;
+target:
+  block: swing_level
+  basis: Target the previous low that acts as previous support; modeled as the nearest
+    confirmed swing low.
+  level: low
+  lookback: 20
+  pivot: 2
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

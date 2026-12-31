@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 46fa43b22ad6b20d — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 46fa43b22ad6b20d — 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>46fa43b22ad6b20d</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/46fa43b22ad6b20d.html">46fa43b22ad6b20d claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/46fa43b22ad6b20d.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 46fa43b22ad6b20d
+channel: 投机实验室
+title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  swing_pivot_length: 3
+  volume_lookback: 20
+  huge_volume_pct: 0.9
+  support_lookback: 20
+  target_lookback: 20
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+direction_source: quoted
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1h
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: volume_support_resistance
+  lookback: 20
+  pivot_length: 3
+  volume_lookback: 20
+  volume_pctl: 0.9
+  basis: &#x27;Default interpretation: buy a bounce at the latest confirmed swing low whose
+    pivot bar had huge volume (top 10% of the last 20 bars).&#x27;
+- block: macd_cross
+  fast: 12
+  slow: 26
+  signal: 9
+  direction: bullish
+  basis: &#x27;Default interpretation: plain MACD line above signal cross with 12/26/9;
+    the custom -30 oscillator floor is not reproduced without guessing.&#x27;
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop below the signal bar low when the volume support
+    is not defined numerically.&#x27;
+target:
+  block: swing_level
+  level: high
+  lookback: 20
+  pivot: 3
+  basis: &#x27;Default interpretation: target the nearest confirmed swing high above entry
+    within 20 bars as the resistance level.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: the custom volume support/resistance indicator is read
+  as volume-confirmed swing pivots (3 bars each side, huge-volume pivot bar).&#x27;
+- Resistance target and stop are fixed by the same swing and volume defaults.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

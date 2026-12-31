@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec e6e8d17e140af61c — PyQuant News — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec e6e8d17e140af61c — PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>e6e8d17e140af61c</dd></div>
+<div><dt>Channel</dt><dd>PyQuant News</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY/TLT</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/e6e8d17e140af61c.html">e6e8d17e140af61c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/e6e8d17e140af61c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: e6e8d17e140af61c
+channel: PyQuant News
+title: &#x27;PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short
+  Swap Explained&#x27;
+source_url: https://www.pyquantnews.com/free-python-resources/trading-the-monthly-window-dressing-effect-the-tlt-spy-long-short-swap-explained
+source_type: blog
+published_at: &#x27;2026-03-30T03:37:34Z&#x27;
+status: ready
+rule_source: mixed
+asset: SPY/TLT
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: pair_flip
+  flip_day: first_trading_day
+  long_asset: TLT
+  opening_day: second_to_last_trading_day
+  opening_leg: long_TLT_short_SPY
+  short_asset: SPY
+  basis: At the close of the second-to-last trading day each month, go long TLT and
+    short SPY in equal dollar amounts; hold through the last day; at the close of
+    the first trading day of the new month, close both and flip to long SPY, short
+    TLT.
+exit:
+- block: pair_flip_exit
+  basis: Close both legs at the close of the first trading day of the new month and
+    flip; each leg also closes at the end of the data window.
+stop:
+  block: pair_none
+  basis: The stated calendar pair rule gives no stop-loss; both legs close only on
+    the scheduled flip.
+target:
+  block: none
+  basis: &#x27;basis: Exit is set by the monthly flip; no fixed price target.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/e6e8d17e140af61c.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

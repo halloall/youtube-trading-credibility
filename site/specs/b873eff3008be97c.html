@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec b873eff3008be97c — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec b873eff3008be97c — A Crude Oil Trading Strategy: Weakness And Rebound</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>b873eff3008be97c</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>USO</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/b873eff3008be97c.html">b873eff3008be97c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/b873eff3008be97c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: b873eff3008be97c
+channel: Quantified Strategies
+title: &#x27;A Crude Oil Trading Strategy: Weakness And Rebound&#x27;
+source_url: https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness
+source_type: blog
+published_at: &#x27;2026-12-18T07:32:32Z&#x27;
+status: ready
+rule_source: mixed
+asset: USO
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: sequential_legs
+  legs:
+  - side: short
+    entry:
+      block: futures_expiration_entry
+      exchange: WTI
+      offset: -1
+    exit:
+      block: futures_expiration_exit
+      exchange: WTI
+      offset: 1
+  - side: long
+    entry:
+      block: after_previous_exit
+    exit:
+      block: time_exit
+      bars: 1
+  basis: Short USO at the close before WTI futures expiration, cover at the close
+    of the first trading day after expiration, then go long immediately and sell at
+    the close of the next trading day.
+exit:
+- block: sequential_legs_exit
+  basis: Leg one exits at the close of the first trading day after WTI expiration;
+    leg two exits at the close of the day after it enters.
+stop:
+  block: sequence_none
+  basis: The claim states no stop-loss and gives explicit exit dates for both legs,
+    so each leg closes only on its stated exit.
+target:
+  block: none
+  basis: &#x27;basis: Exit is set by the stated calendar/time offsets; no fixed price target.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/b873eff3008be97c.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

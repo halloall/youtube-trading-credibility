@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 36b0616e442cdbe1 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 36b0616e442cdbe1 — 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>36b0616e442cdbe1</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>QQQ</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/36b0616e442cdbe1.html">36b0616e442cdbe1 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/36b0616e442cdbe1.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 36b0616e442cdbe1
+channel: 投机实验室
+title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
+source_url: https://www.youtube.com/watch?v=80Opy64nU8E
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: macd_triple_divergence
+  basis: &#x27;Cluster representative rule: 和 RSI组成的大背离策略 又简单 又傻 又老土 但是管用 这四样里 MACD 是主导
+    MACD Plain default MACD parameters 12/26/9 because the claim gives no numbers.&#x27;
+  fast: 12
+  slow: 26
+  signal: 9
+  confirmation_bars: 2
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric
+    price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契
+    从这一波上涨的起点拉到新高 Plain default target: 2R because the claim gives a relative price
+    level, not an executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 10.&#x27;
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- RSI divergence mention ignored because it has no numeric threshold.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- MACD parameters were implicit; plain default 12/26/9 used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

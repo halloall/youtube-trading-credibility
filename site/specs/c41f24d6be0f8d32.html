@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec c41f24d6be0f8d32 — PyQuant News — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec c41f24d6be0f8d32 — PyQuant News: Guide to Quantitative Trading Strategies and Backtesting</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>c41f24d6be0f8d32</dd></div>
+<div><dt>Channel</dt><dd>PyQuant News</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>AAPL</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/c41f24d6be0f8d32.html">c41f24d6be0f8d32 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/c41f24d6be0f8d32.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: c41f24d6be0f8d32
+channel: PyQuant News
+title: &#x27;PyQuant News: Guide to Quantitative Trading Strategies and Backtesting&#x27;
+source_url: https://www.pyquantnews.com/free-python-resources/guide-to-quantitative-trading-strategies-and-backtesting
+source_type: blog
+published_at: &#x27;2026-03-30T03:37:34Z&#x27;
+status: ready
+rule_source: mixed
+asset: AAPL
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 30
+  relation: below
+  basis: Buy when price is below its 30-day moving average.
+exit:
+- block: ema_exit
+  ma_type: sma
+  period: 30
+  relation: above
+  basis: Sell when price is above its 30-day moving average.
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit
+    stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: &#x27;basis: Exit is set by the 30-day moving average; no fixed price target.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/c41f24d6be0f8d32.md.
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

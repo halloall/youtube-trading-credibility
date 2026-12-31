@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 46e6effcb0c24091 — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 46e6effcb0c24091 — 5 Swing Trading Strategies for Beginners</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>46e6effcb0c24091</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/46e6effcb0c24091.html">46e6effcb0c24091 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/46e6effcb0c24091.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 46e6effcb0c24091
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: &#x27;2026-03-19T10:04:17Z&#x27;
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The quote gives the Monday close entry after two lower closes and
+  the previous-high exit, but the engine has no entry block for two consecutive lower
+  daily closes ending on Monday. The existing weekday_pullback block requires a close
+  below the prior low, which is a different rule.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/46e6effcb0c24091.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 6d2d37c2099ab0f1 — The Rumers — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 6d2d37c2099ab0f1 — The Only Trading Indicator I’ve Used For 20 Years</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>6d2d37c2099ab0f1</dd></div>
+<div><dt>Channel</dt><dd>The Rumers</dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>META</dd></div>
+<div><dt>Timeframe</dt><dd>5m</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/6d2d37c2099ab0f1.html">6d2d37c2099ab0f1 claim</a></p>
+<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 6d2d37c2099ab0f1
+channel: The Rumers
+title: The Only Trading Indicator I’ve Used For 20 Years
+source_url: https://www.youtube.com/watch?v=1yrYWtxD6EA
+source_type: video
+status: blocked
+rule_source: quoted
+blocker: both
+blocked_reason: No stored META 5m bars exist (only 15m), the ATR period is not stated,
+  and the stop/target include VWAP/2:1 alternatives.
+direction_source: quoted
+notes:
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.&#x27;
+- &#x27;Context review 2026-12-30: field_source quote — Now, the first example we&#x27;&#x27;re going
+  to be using for a separator trade, we&#x27;&#x27;re going to use the stock Meta. And for now,
+  I&#x27;&#x27;m going to remain here on a five-minute chart.&#x27;
+asset: META
+timeframe: 5m
+needed_data:
+- META 5m OHLCV bars
+- ATR period for the 20% daily ATR VWAP extension
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

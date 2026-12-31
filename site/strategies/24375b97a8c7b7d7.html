@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule card 24375b97a8c7b7d7 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<p class="card-links"><a href="../claims/24375b97a8c7b7d7.html">Claim page</a> · <a href="../specs/24375b97a8c7b7d7.html">Spec page</a></p>
+<p class="costs-note"><strong>Cost check:</strong> 5 bp headline: return -10.01%, profit factor 0.86, random percentile 60.5% · 2 bp optimistic: return -2.14%, profit factor 0.97, random percentile 60.5%. A rule that only works at 2 bp is not a good rule.</p>
+<p><span class="badge badge-default">default interpretation</span></p>
+<p class="defaults-note">Default interpretations: 30 of 43 tested claims on this channel use defaults.</p>
+<p class="cluster-note">1 rule, said in 1 video.</p>
+<h1>Rule card: 24375b97a8c7b7d7 — 4 QQQ trading strategies (Backtested with Settings)</h1>
+<ul><li><strong>Rule (one line):</strong> Long QQQ 1d: Entry: Calculate the three-day RSI on daily closes; when it falls below 10, buy QQQ at the next session open.; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).; Target: none; Exit: After entry, watch for the first daily close above the previous session close; sell at the following open.</li><li><strong>Channel:</strong> Quantified Strategies</li><li><strong>Source:</strong> <a href="https://quantifiedstrategies.substack.com/p/qqq-trading-strategies">4 QQQ trading strategies (Backtested with Settings)</a> (blog), published 2026-11-12T20:56:00Z</li><li><strong>Claim quote (stored):</strong> "Calculate the three-day Cutler RSI on daily closes. When it falls below 10, buy QQQ at the next session’s open. After entry, watch for the first daily close above the previous session’s close. Sell at the following open. The exit compares one session’s close with the immediately preceding session’s close."</li></ul>
+<h2>Rule detail</h2>
+<ul><li><strong>Asset:</strong> QQQ</li><li><strong>Timeframe:</strong> 1d</li><li><strong>Side:</strong> long</li><li><strong>Venue:</strong> yahoo</li><li><strong>Entry timing:</strong> next_open</li><li><strong>Rule source:</strong> mixed</li></ul>
+<ul><li><strong>Entry:</strong> <code>rsi_threshold</code> (op=&lt;, period=3, value=10.0) — basis: Calculate the three-day RSI on daily closes; when it falls below 10, buy QQQ at the next session open.</li><li><strong>Stop:</strong> <code>signal_bar_extreme</code> — basis: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).</li><li><strong>Target:</strong> <code>none</code> — basis: basis: Exit is the stated daily-close rule; no fixed price target.</li><li><strong>Exit:</strong> <code>prev_close_exit</code> (lookback=1) — basis: After entry, watch for the first daily close above the previous session close; sell at the following open.</li></ul>
+<h2>Costs and results</h2>
+<ul><li><strong>Costs at 5 bp per side (headline):</strong> 5 bp commission/fee per side + 1.0 tick(s) of 0.01 adverse slippage per fill.</li><li><strong>Costs at 2 bp per side (optimistic):</strong> 2 bp commission/fee per side + the same 1.0 tick(s) of 0.01 adverse slippage per fill.</li><li><strong>Sizing:</strong> fixed_risk, 1.0% equity risk per trade, notional cap 1.0.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Cost (fee per side)</th><th class="num">Trades</th><th class="num">Profit factor</th><th class="num">Average return per trade</th><th class="num">Total return</th><th class="num">Max drawdown</th><th class="num">Random percentile</th></tr></thead><tbody><tr><td>5 bp (headline)</td><td class="num">177</td><td class="num">0.86</td><td class="num">-5.35%</td><td class="num">-10.01%</td><td class="num">23.67%</td><td class="num">60.5%</td></tr><tr><td>2 bp (optimistic)</td><td class="num">177</td><td class="num">0.97</td><td class="num">-0.62%</td><td class="num">-2.14%</td><td class="num">18.27%</td><td class="num">60.5%</td></tr></tbody></table></div>
+<ul><li><strong>Trade count:</strong> 177 trades; profit factor 0.86 at 5 bp per side and 0.97 at 2 bp per side.</li><li><strong>Average return:</strong> -5.35% per trade at 5 bp per side (total return -10.01% at 5 bp, -2.14% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1226.48%, max drawdown 82.98%, annualised 9.74%; strategy annualised -0.38% at 5 bp.</li></ul>
+<h2>Ambiguity</h2>
+<p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
+<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<p>Other plain-default notes:</p>
+<ul><li>Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).</li></ul>
+<h2>Data and links</h2>
+<ul><li><strong>Window:</strong> 1999-03-10T00:00:00+00:00 .. 2026-12-29T00:00:00+00:00; bars used 6994.</li><li><strong>Spec:</strong> <a href="../../specs/24375b97a8c7b7d7.yaml">specs/24375b97a8c7b7d7.yaml</a></li><li><strong>Machine-readable result:</strong> <a href="../../data/backtest/24375b97a8c7b7d7.json">data/backtest/24375b97a8c7b7d7.json</a></li></ul>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

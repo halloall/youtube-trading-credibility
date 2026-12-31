@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec be1aea9a1e1d6fef — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec be1aea9a1e1d6fef — 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>be1aea9a1e1d6fef</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>QQQ</dd></div>
+<div><dt>Timeframe</dt><dd>5m</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/be1aea9a1e1d6fef.html">be1aea9a1e1d6fef claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/be1aea9a1e1d6fef.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: be1aea9a1e1d6fef
+channel: 投机实验室
+title: 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！
+source_url: https://www.youtube.com/watch?v=fklnLclljFQ
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 5m
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: &#x27;Cluster representative rule: 买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住&#x27;
+  pattern: close_beyond_range
+- block: breakout
+  basis: &#x27;Cluster representative rule: 他移动止损出场赚了七十多点 接着价格跌破亚洲盘低点 下一根k线往上反抽有大买单成交 价格还是推不上去k线再翻阴他又做空
+    Plain default 20-bar breakout lookback when the claim gives no number.&#x27;
+  lookback: 20
+  level: low
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: 买方推不上去 K线翻阴他就做空 止损放在买方失败的高点上面 价格跌到两万七千八百八十附近卡住
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric
+    price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 目标直接定在看跌期权强 开盘不到二十分钟 价格就跌到了两万七千六百五十八
+    两笔加起来赚了一百五十点左右 Plain default target: 2R because the claim gives a relative price
+    level, not an executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 3.&#x27;
+- &#x27;Source videos: 1; latest claim date: 2026-09-30.&#x27;
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

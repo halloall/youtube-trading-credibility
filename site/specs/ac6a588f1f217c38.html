@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec ac6a588f1f217c38 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec ac6a588f1f217c38 — 交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>ac6a588f1f217c38</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/ac6a588f1f217c38.html">ac6a588f1f217c38 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/ac6a588f1f217c38.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: ac6a588f1f217c38
+channel: 投机实验室
+title: &#x27;交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian
+  #Mark Minervini&#x27;
+source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  timeframe: 1d
+  breakout_lookback: 20
+  default_target_r: 2.0
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: breakout
+  lookback: 20
+  level: high
+  basis: &#x27;Default interpretation: buy a close above the prior 20-bar high as the breakout
+    of the consolidation range.&#x27;
+- block: ema_ribbon
+  periods:
+  - 10
+  - 20
+  - 50
+  direction: bullish
+  basis: Claim states EMA10/EMA20/EMA50 stacked bullish after the breakout.
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop below the signal bar low when the breakout
+    base low is not numeric.&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Default interpretation: plain 2R target when the claim names only a qualitative
+    resistance target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: the claim names no asset; SPY daily is the default market
+  and timeframe.&#x27;
+- Breakout lookback defaults to 20 bars; the stated EMA 10/20/50 ribbon is kept as
+  quoted.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

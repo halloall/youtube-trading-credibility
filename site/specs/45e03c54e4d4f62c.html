@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 45e03c54e4d4f62c — 罗尼交易指南 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 45e03c54e4d4f62c — 12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>45e03c54e4d4f62c</dd></div>
+<div><dt>Channel</dt><dd>罗尼交易指南</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>CL</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/45e03c54e4d4f62c.html">45e03c54e4d4f62c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/45e03c54e4d4f62c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 45e03c54e4d4f62c
+channel: 罗尼交易指南
+title: 12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？
+source_url: https://www.youtube.com/watch?v=pIc7mHp7kUk
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: CL
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback
+  basis: &#x27;Cluster representative rule: 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不
+    Plain default nearest swing support/resistance with a 20-bar lookback.&#x27;
+  target: level
+  level: auto
+  lookback: 20
+  ma_type: sma
+  ma_period: 20
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric
+    price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 它好吧你的目标都先看到前高一旦这儿完成突破那基本上就要奔到这个位置去了来继续再看一下原油原油没有太大
+    Plain default target: 2R because the claim gives a relative price level, not an
+    executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 2.&#x27;
+- Breakout and pullback were stated together; kept the pullback resume entry.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

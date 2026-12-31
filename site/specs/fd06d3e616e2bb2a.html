@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec fd06d3e616e2bb2a — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec fd06d3e616e2bb2a — Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>fd06d3e616e2bb2a</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/fd06d3e616e2bb2a.html">fd06d3e616e2bb2a claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/fd06d3e616e2bb2a.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: fd06d3e616e2bb2a
+channel: Quantified Strategies
+title: &#x27;Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly&#x27;
+source_url: https://quantifiedstrategies.substack.com/p/best-timeframe-for-rsi-we-backtested
+source_type: blog
+published_at: &#x27;2026-09-30T07:18:18Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_cross
+  period: 2
+  level: 10.0
+  direction: bullish
+  basis: Buy when RSI(2) crosses below 10.
+exit:
+- block: rsi_exit
+  period: 2
+  op: &#x27;&gt;&#x27;
+  value: 80.0
+  basis: Sell when RSI(2) crosses above 80.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Quote states the simple rule: buy when RSI(2) crosses below 10 and sell when it
+  crosses above 80. The article tested several timeframes; the extracted claim timeframe
+  is daily.&#x27;
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-09-30.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec f5f88f2fee09ca7b — The Rumers — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec f5f88f2fee09ca7b — The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>f5f88f2fee09ca7b</dd></div>
+<div><dt>Channel</dt><dd>The Rumers</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>QQQ</dd></div>
+<div><dt>Timeframe</dt><dd>1h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/f5f88f2fee09ca7b.html">f5f88f2fee09ca7b claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/f5f88f2fee09ca7b.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: f5f88f2fee09ca7b
+channel: The Rumers
+title: The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)
+source_url: https://www.youtube.com/watch?v=hMURCHLnZVE
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: QQQ
+  swing_pivot_length: 3
+  target_lookback: 20
+direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 1h
+data:
+  start: &#x27;2020-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  pattern: close_beyond_range
+  prev_color: green
+  basis: &#x27;Default interpretation: wait for a green candle, then buy a close above
+    that green candle high.&#x27;
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop below the signal bar low when the green candle
+    low is not the retest bar.&#x27;
+target:
+  block: swing_level
+  level: high
+  lookback: 20
+  pivot: 3
+  basis: &#x27;Default interpretation: target the previous resistance/swing high within
+    20 bars (3-bar pivots).&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: the claim names no asset; QQQ is The Rumers usual asset
+  and 1h is the spec timeframe, resampled from stored QQQ 5m bars.&#x27;
+- Previous resistance target uses a 20-bar lookback and 3-bar swing pivots.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

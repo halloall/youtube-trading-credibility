@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 6d2989961b8af214 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 6d2989961b8af214 — 传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>6d2989961b8af214</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/6d2989961b8af214.html">6d2989961b8af214 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/6d2989961b8af214.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 6d2989961b8af214
+channel: 投机实验室
+title: 传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！
+source_url: https://www.youtube.com/watch?v=yk5BM95J5YY
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  swing_pivot_length: 3
+  trendline_min_touches: 2
+  trendline_slope_tolerance_pct: 2.0
+  trendline_lookback: 20
+  target_lookback: 20
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: trendline
+  pivot_length: 3
+  min_touches: 2
+  slope_tolerance_pct: 2.0
+  lookback: 20
+  basis: &#x27;Default interpretation: long at a rising support line and short at a falling
+    resistance line, each through at least 2 confirmed swing pivots with 2% touch
+    tolerance.&#x27;
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar extreme when the rejection
+    size is not numeric.&#x27;
+target:
+  block: swing_level
+  lookback: 20
+  pivot: 3
+  basis: &#x27;Default interpretation: target the next confirmed swing level above (long)
+    or below (short) within 20 bars.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: the claim names SPY and QQQ; SPY daily is used as the single
+  default asset and timeframe.&#x27;
+- Line selection uses confirmed 3-bar swing pivots, at least 2 touches and a 2% touch
+  tolerance; the next swing level is the target.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

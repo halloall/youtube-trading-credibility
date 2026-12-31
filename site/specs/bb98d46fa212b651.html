@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec bb98d46fa212b651 — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec bb98d46fa212b651 — Trading Strategies: 10 Types, How They Work, and When They Fail</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>bb98d46fa212b651</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/bb98d46fa212b651.html">bb98d46fa212b651 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/bb98d46fa212b651.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: bb98d46fa212b651
+channel: Quantified Strategies
+title: &#x27;Trading Strategies: 10 Types, How They Work, and When They Fail&#x27;
+source_url: https://quantifiedstrategies.substack.com/p/trading-strategies
+source_type: blog
+published_at: &#x27;2026-05-18T10:00:00Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: rsi_cross
+  period: 2
+  level: 10.0
+  direction: bullish
+  basis: Buy SPY when the 2-day RSI crosses below 10 at the close.
+exit:
+- block: rsi_exit
+  period: 2
+  op: &#x27;&gt;&#x27;
+  value: 80.0
+  basis: Sell when the 2-day RSI crosses above 80 at the close.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Quote explicitly uses closing prices for both entries and exits. The extracted direction
+  says both, but the quoted rule only describes buying SPY when RSI(2) crosses below
+  10, so the spec is long-only.
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-05-18.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

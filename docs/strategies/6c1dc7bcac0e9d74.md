@@ -21,18 +21,34 @@
 
 ## Costs and results
 
-- **Status:** Pending backtest. No result is written yet; the next claims batch run tests this ready spec with the existing costs, sizing and caps.
+- **Costs at 5 bp per side (headline):** 5 bp commission/fee per side + 1.0 tick(s) of 0.01 adverse slippage per fill.
+- **Costs at 2 bp per side (optimistic):** 2 bp commission/fee per side + the same 1.0 tick(s) of 0.01 adverse slippage per fill.
+- **Sizing:** fixed_risk, 1.0% equity risk per trade, notional cap 1.0.
+
+| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp (headline) | 470 | 0.82 | -8.05% | -33.00% | 40.40% | 88.5% |
+| 2 bp (optimistic) | 470 | 0.94 | -2.29% | -12.17% | 31.32% | 88.5% |
+
+- **Trade count:** 470 trades; profit factor 0.82 at 5 bp per side and 0.94 at 2 bp per side.
+- **Average return:** -8.05% per trade at 5 bp per side (total return -33.00% at 5 bp, -12.17% at 2 bp).
+- **Buy-and-hold comparison (same window):** total return 36.92%, max drawdown 29.14%, annualised 11.41%; strategy annualised -12.86% at 5 bp.
 
 ## Ambiguity
 
-Same source video and setup as existing card d214beb0af74c2c3; the stored quote states the red candle, break of its low, stop slightly above and previous-low target. Stop uses the plain default signal-bar extreme, and the relative target uses the named default DEFAULT_TARGET_R = 2.0 because the claim gives no fixed price target.
-
-Defaults recorded in the spec (`interpretation: default`):
+Unclear parts were settled with these documented defaults (`interpretation: default`):
 
 - `default_stop = signal_bar_extreme` — spec default (no named constant in `src/backtest/defaults.py`).
 - `default_target_r = 2.0` — named default `DEFAULT_TARGET_R = 2.0` in `src/backtest/defaults.py`.
 
+Other plain-default notes:
+
+- Plain default signal-bar extreme stop because the claim places the stop slightly above without an exact executable level (no named constant in src/backtest/defaults.py).
+- The claim targets the previous low as a support zone, a relative level rather than a fixed price; plain default target uses 2R.
+
+
 ## Data and links
 
-- **Spec:** [specs/6c1dc7bcac0e9d74.yaml](../../specs/6c1dc7bcac0e9d74.yaml) (ready; pending backtest)
-- **Source URL:** https://www.youtube.com/watch?v=TksyFwpNQ1g
+- **Window:** 2024-02-01T14:30:00+00:00 .. 2026-12-29T21:30:00+00:00; bars used 5084.
+- **Spec:** [specs/6c1dc7bcac0e9d74.yaml](../../specs/6c1dc7bcac0e9d74.yaml)
+- **Machine-readable result:** [data/backtest/6c1dc7bcac0e9d74.json](../../data/backtest/6c1dc7bcac0e9d74.json)

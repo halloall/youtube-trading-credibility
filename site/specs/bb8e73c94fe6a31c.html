@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec bb8e73c94fe6a31c — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec bb8e73c94fe6a31c — 5 Swing Trading Strategies for Beginners</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>bb8e73c94fe6a31c</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/bb8e73c94fe6a31c.html">bb8e73c94fe6a31c claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/bb8e73c94fe6a31c.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: bb8e73c94fe6a31c
+channel: Quantified Strategies
+title: 5 Swing Trading Strategies for Beginners
+source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+source_type: blog
+published_at: &#x27;2026-03-19T10:04:17Z&#x27;
+status: ready
+rule_source: mixed
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: range_band_ibs
+  high_lookback: 10
+  ibs_max: 0.3
+  range_lookback: 25
+  range_mult: 2.5
+  basis: SPY closes below the 10-day high minus 2.5 times the 25-day average high-low
+    range and IBS is below 0.3; go long at the close.
+exit:
+- block: prev_high_exit
+  lookback: 1
+  basis: Sell when the close is higher than yesterday high.
+stop:
+  block: signal_bar_extreme
+  basis: Plain default signal-bar extreme stop because the claim states no explicit
+    stop (no named constant in src/backtest/defaults.py).
+target:
+  block: none
+  basis: &#x27;basis: Exit is set by the previous-high exit; no fixed price target.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/bb8e73c94fe6a31c.md.
+interpretation: default
+defaults:
+  default_stop: signal_bar_extreme
+  entry_timing: close_of_bar
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

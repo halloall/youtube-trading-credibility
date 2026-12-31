@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec df5415f05762e4e7 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec df5415f05762e4e7 — 11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>df5415f05762e4e7</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/df5415f05762e4e7.html">df5415f05762e4e7 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/df5415f05762e4e7.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: df5415f05762e4e7
+channel: 投机实验室
+title: 11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）
+source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: always
+  basis: &#x27;Transcript: buy-any-day control enters every day regardless of an outside
+    bar; plain reading enters next open.&#x27;
+exit:
+- block: close_in_profit
+  basis: &#x27;Transcript: same profit exit as the outside-bar rule, first daily close
+    in profit versus entry; stop checked first on the same bar.&#x27;
+stop:
+  block: signal_bar_extreme_atr
+  basis: &#x27;Transcript: same stop formula as the outside-bar rule; plain reading uses
+    the signal day&#x27;&#x27;s low minus 1 SMA ATR(14).&#x27;
+  atr_period: 14
+  atr_mult: 1.0
+  atr_method: sma
+target:
+  block: none
+  basis: Transcript states no price target; exit is the first profitable close or
+    the stop.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1
+  tick_size: 0.01
+notes:
+- Long-only buy-every-day control (the claim&#x27;s ~80% example); the ~75% short-any-day
+  variant is not part of this spec.
+- Every daily close is a signal; entry is at the next day&#x27;s open.
+- No outside bar exists for a buy-any-day entry, so the stop uses the signal (previous)
+  day&#x27;s low minus 1 ATR(14), the same stop formula as the outside-bar strategy.
+- Exit is the first daily close strictly in profit versus entry fill; otherwise hold
+  until stop. Stop is checked before the close exit on the same bar.
+- &#x27;One position at a time; if a position is still open, that day&#x27;&#x27;s buy signal is
+  skipped (source rule: one trade at a time).&#x27;
+- Binance BTC daily built from the repo&#x27;s 5m file with UTC 00:00 buckets; final partial
+  day kept and counted.
+- 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick
+  ($0.01) adverse slippage.
+direction_source: quoted
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

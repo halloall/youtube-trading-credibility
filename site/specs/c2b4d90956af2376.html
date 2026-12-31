@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec c2b4d90956af2376 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec c2b4d90956af2376 — 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>c2b4d90956af2376</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/c2b4d90956af2376.html">c2b4d90956af2376 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/c2b4d90956af2376.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: c2b4d90956af2376
+channel: 投机实验室
+title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
+source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+status: ready
+rule_source: mixed
+direction_source: inferred
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: breakout
+  basis: &#x27;Cluster representative rule: 剩下的一直拿到第二年五月 跌破隧道才走 中间最高涨到了六万四千多 卖是卖不到最高点 但走的时候还有进场价的四倍多
+    Plain default 20-bar breakout lookback when the claim gives no number.&#x27;
+  lookback: 20
+  level: low
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: 两半加起来 赚了止损幅度的一点一倍 八月中又回到隧道 十一万七千二进场 三天后跌破
+    这次那根量很大 Plain default: signal-bar extreme stop (the claim gives no exact executable
+    numeric price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面
+    止盈跟 Vegas Plain default target: 2R because the claim gives a relative price level,
+    not an executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 34.&#x27;
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

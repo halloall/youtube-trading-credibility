@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 4285d4e62ac719ae — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 4285d4e62ac719ae — A Crude Oil Trading Strategy: Weakness And Rebound</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>4285d4e62ac719ae</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>USO</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/4285d4e62ac719ae.html">4285d4e62ac719ae claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/4285d4e62ac719ae.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 4285d4e62ac719ae
+channel: Quantified Strategies
+title: &#x27;A Crude Oil Trading Strategy: Weakness And Rebound&#x27;
+source_url: https://quantifiedstrategies.substack.com/p/a-crude-oil-trading-strategy-weakness
+source_type: blog
+published_at: &#x27;2026-12-18T07:32:32Z&#x27;
+status: ready
+rule_source: quoted
+asset: USO
+venue: yahoo
+timeframe: 1d
+direction_source: quoted
+notes:
+- &#x27;Rule quote: Short USO at the close before futures expiration. Cover the short position
+  at the close of the first trading day after expiration and immediately go long.
+  Sell the long position at the close of the next day.&#x27;
+- &#x27;Two separate positions in one run: leg one is short USO at the close of the trading
+  day before WTI crude-oil futures expiration (offset -1) and covers at the close
+  of the first trading day after expiration (offset +1); leg two goes long at that
+  same close and exits at the close of the next trading day (one-bar time exit).&#x27;
+- WTI expiration is 3 CME business days before the 25th of the month before delivery,
+  computed with exchange_calendars CME and matched to stored USO trading bars.
+- Close fills, 1x notional per leg, 0.05% fee per side and 1 tick adverse slippage
+  are used; the claim states no stop-loss or target, so each leg closes only on its
+  stated calendar/time exit.
+- &#x27;Context review 2026-12-30: field_source quote — Short USO at the close before futures
+  expiration. Cover the short position at the close of the first trading day after
+  expiration and immediately go long. Sell the long position at the close of the next
+  day.&#x27;
+- Asset corrected from CL to USO because the stored article explicitly says USO in
+  the rule sentence.
+- &#x27;Duplicate rule test: same source_url, asset, timeframe and blocks as already-ready
+  ccef35102b853e9f; scorecard dedup treats one row as the counted test.&#x27;
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+side: both
+entry_timing: close_of_bar
+entry:
+- block: sequential_legs
+  basis: Short USO at the close before WTI expiration, cover at the close of the first
+    trading day after expiration, then go long immediately and sell at the close of
+    the next trading day.
+  legs:
+  - side: short
+    entry:
+      block: futures_expiration_entry
+      exchange: WTI
+      offset: -1
+    exit:
+      block: futures_expiration_exit
+      exchange: WTI
+      offset: 1
+  - side: long
+    entry:
+      block: after_previous_exit
+    exit:
+      block: time_exit
+      bars: 1
+exit:
+- block: sequential_legs_exit
+  basis: Leg one exits at the close of the first trading day after WTI expiration;
+    leg two exits at the close of the day after it enters.
+stop:
+  block: sequence_none
+  basis: The claim states no stop-loss and gives explicit exit dates for both legs,
+    so each leg closes only on its stated exit.
+target:
+  block: none
+  basis: Exit is set by the stated calendar/time rules; no fixed price target.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

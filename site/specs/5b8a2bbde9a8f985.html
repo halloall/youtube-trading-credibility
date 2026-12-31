@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 5b8a2bbde9a8f985 — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 5b8a2bbde9a8f985 — 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>5b8a2bbde9a8f985</dd></div>
+<div><dt>Channel</dt><dd>投机实验室</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/5b8a2bbde9a8f985.html">5b8a2bbde9a8f985 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/5b8a2bbde9a8f985.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 5b8a2bbde9a8f985
+channel: 投机实验室
+title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
+source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
+source_type: video
+published_at: &#x27;2026-12-12T04:12:43Z&#x27;
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+direction_source: quoted
+notes:
+- &#x27;Transcript: short variant of the outside-bar rule: current high &gt; prior high and
+  low &lt; prior low, body &gt;= 2x prior body, close &gt; prior high, enter short at the next
+  daily open.&#x27;
+- &#x27;Transcript: short stop is 1 ATR(14) above the outside-bar high; ATR is described
+  as the 14-day average high-low range. Plain reading uses SMA true-range ATR(14),
+  matching the repo convention and the buy-any-day control spec df5415f05762e4e7.&#x27;
+- &#x27;Transcript: exit the short at the first daily close in profit versus the short
+  entry fill; otherwise hold until the stop. One position at a time.&#x27;
+- The claim quote covers the short variant; the long rule is a separate direction
+  and is not tested in this spec.
+- Binance BTC daily is built from the repo 5m file with UTC 00:00 buckets; the final
+  partial day is kept and counted.
+- 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick
+  ($0.01) adverse slippage.
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: outside_bar
+  basis: &#x27;Transcript: current high is higher than the prior high and current low is
+    lower than the prior low (outside bar).&#x27;
+- block: body_multiple
+  basis: &#x27;Transcript: the video adds a minimum outside-bar body of at least 2x the
+    prior bar body (min_ratio default 2).&#x27;
+  multiple: 2.0
+- block: close_beyond_prev_extreme
+  basis: &#x27;Transcript: short needs the outside-bar close above the prior high (reversal
+    close beyond the prior extreme).&#x27;
+  mode: reversal
+exit:
+- block: close_in_profit
+  basis: &#x27;Transcript: short mirrors the long profit exit; exit at the first daily
+    close in profit versus the short entry fill.&#x27;
+stop:
+  block: signal_bar_extreme_atr
+  basis: &#x27;Transcript: short stop is above the outside-bar high plus 1 ATR(14); plain
+    reading uses SMA ATR(14).&#x27;
+  atr_period: 14
+  atr_mult: 1.0
+  atr_method: sma
+target:
+  block: none
+  basis: &#x27;Transcript: no fixed price target; exit is the first profitable daily close
+    or the stop.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

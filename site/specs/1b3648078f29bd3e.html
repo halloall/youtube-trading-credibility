@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 1b3648078f29bd3e — Quantified Strategies — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 1b3648078f29bd3e — The Santa Claus Rally In Stocks</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>1b3648078f29bd3e</dd></div>
+<div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/1b3648078f29bd3e.html">1b3648078f29bd3e claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/1b3648078f29bd3e.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 1b3648078f29bd3e
+channel: Quantified Strategies
+title: The Santa Claus Rally In Stocks
+source_url: https://quantifiedstrategies.substack.com/p/the-santa-claus-rally-in-stocks
+source_type: blog
+published_at: &#x27;2026-12-10T08:28:14Z&#x27;
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: calendar_entry
+  basis: &#x27;Cluster representative rule: Buy at the close on the third Friday of December.&#x27;
+  rule: nth_weekday
+  month: 12
+  nth: 3
+  weekday: 4
+exit:
+- block: calendar_exit
+  basis: &#x27;Cluster representative target rule: Sell at the close on the third trading
+    day of January. Exit at the close when the bar matches the stated calendar date.&#x27;
+  rule: nth_trading_day
+  month: 1
+  nth: 3
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: Plain default signal-bar extreme stop
+    because the claim states no explicit stop. Plain default: signal-bar extreme stop
+    (the claim gives no exact executable numeric price level).&#x27;
+target:
+  block: none
+  basis: &#x27;Cluster representative target rule: Sell at the close on the third trading
+    day of January. Calendar exit is modeled as an exit block; no price target.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 1.&#x27;
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in
+  basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

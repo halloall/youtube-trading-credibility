@@ -51,7 +51,7 @@ A second run with no new card finds nothing pending, returns `no_op: true` and w
 
 ## How to read the index
 
-`data/backtest/results_index.parquet` has one row per spec, including blocked and not-run specs (338 rows at 2026-12-30 after the cards-only pass: 113 `done`, 2 `no_signal`, 189 `blocked`, 34 `not_run` ready for the next normal run). Columns:
+`data/backtest/results_index.parquet` has one row per spec, including blocked and not-run specs (338 rows at 2026-12-30 after the normal batch run: 147 `done`, 2 `no_signal`, 189 `blocked`, 0 `not_run`). Columns:
 
 - Identity: `claim_id`, `cluster_id`, `channel`, `spec_path`, `run_status` (`done`, `no_signal`, `blocked`, `not_run`)
 - Headline cost (5 bp per side): `trades`, `win_rate_5bp`, `profit_factor_5bp`, `total_return_5bp`, `max_drawdown_5bp`, `random_control_percentile_5bp`, `in_sample_return_5bp`, `out_of_sample_return_5bp`
@@ -70,6 +70,13 @@ print({status: sum(row["run_status"] == status for row in rows) for status in ("
 ```
 
 Use `run_status` to filter; blocked rows have no metrics. `data/backtest/summary.json` and `summary.md` give the per-channel tables, and `data/backtest/claims_batch_state.json` gives the reason for each blocked, no-signal or error record the runner wrote.
+
+## Current coverage (2026-12-30)
+
+- Specs: **338** = 147 `done`, 2 `no_signal`, 189 `blocked`, 0 `not_run`. The normal run tested all 34 `spec_ready` cards: 34 done, 0 error, 0 no signal, 0 deferred.
+- Rule cards: **208** = 147 done, 59 blocked, 2 no signal, 0 ready or pending backtest.
+- Testable claims: **821**. **208** have a rule card and **493** are still missing a rule card (`missing_rule_card` in the report).
+- The next normal run is a no-op: `pending_before` is 0; it skips 34 `already_done`, 113 `already_has_result`, 187 `already_blocked`, 2 `already_no_signal` and 493 `missing_rule_card`.
 
 ## Workflow
 

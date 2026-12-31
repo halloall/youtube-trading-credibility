@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 2e947d69150d8010 — PyQuant News — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<h1>Spec 2e947d69150d8010 — PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline for beginners</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>2e947d69150d8010</dd></div>
+<div><dt>Channel</dt><dd>PyQuant News</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/2e947d69150d8010.html">2e947d69150d8010 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/2e947d69150d8010.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 2e947d69150d8010
+channel: PyQuant News
+title: &#x27;PyQuant News: The 2 tools for professional backtesting: Step-by-step Zipline
+  for beginners&#x27;
+source_url: https://www.pyquantnews.com/the-pyquant-newsletter/2-tools-professional-backtesting-step-by-stepzipline-beginners
+source_type: blog
+published_at: &#x27;2023-03-04T00:00:00Z&#x27;
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  entry_timing: next_open
+  default_stop: signal_bar_extreme
+direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 14
+  slow_period: 50
+  direction: bullish
+  basis: When the 14-day moving average crosses over the 50-day moving average, buy
+    100 shares.
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 14
+  slow_period: 50
+  direction: bearish
+  basis: When the 14-day moving average crosses under the 50-day moving average, sell.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+notes:
+- &#x27;Default interpretation: the claim gives no entry timing or stop, so entry is at
+  the next open and the stop is the signal-bar low.&#x27;
+- &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2023-03-04.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>
