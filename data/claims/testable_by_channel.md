@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2026-12-31T20:13:58Z
+Generated: 2026-12-31T22:30:00Z
 Total testable claims: 854
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
@@ -986,6 +986,10 @@ No testable claims.
 | 21707058d8bcabd0 | QQQ | daily | entry: Litmustrade's Nasdaq 100 row applies the creator's 200-day SMA rule to QQQ: buy when the close is greater than the 200-day SMA of the close. / stop: No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). / target: No price target... |
 | c6a81367529614d3 | SPY | daily | entry: Buy SPY when the close is greater than the 200-day simple moving average of the close. / stop: No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). / target: No price target stated; the exit is a close below the 200-day simple m... |
 | f63879c3060fa6dc | SPY | daily | entry: Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA and then another close below it. / stop: 5% stop-loss from the entry pri... |
+
+## XTrader猫姐美股 (xtrader-maojie, UCjuvy7VvwUGPtTnbpfYY1QQ) - 0 testable
+
+No testable claims.
 
 ## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 9 testable
 

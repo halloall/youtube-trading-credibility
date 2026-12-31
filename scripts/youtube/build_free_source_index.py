@@ -2,10 +2,12 @@
 """Build one small index of free source evidence for paid/login-only channels.
 
 The index covers the five paid/login-only target channels and the three
-scan:false channels that already have free stored text. It records four kinds
-of item so a later claim pass can find them:
+scan:false channels that already have free stored text. It records item kinds
+so a later claim pass can find them:
 
 - x_post_to_fetch_in_browser: X profile URL to open in the owner's browser
+- x_post: public X post captured in the owner's browser (first screen only)
+- x_profile_status: suspended X profile and its status (no post rows)
 - web_post_fetched: newly fetched public web post in the existing blog store
 - thumbnail: public YouTube thumbnail URL and video id (no image download)
 - transcript_line: stored transcript line with a timestamp and rule/chart cue
@@ -262,6 +264,110 @@ def _x_profiles(data_dir: Path, channels: dict[str, dict[str, Any]]) -> tuple[li
     return rows, missing
 
 
+def _x_capture_rows(
+    data_dir: Path, channels: dict[str, dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
+    """Read every public X capture file in data/youtube/x_posts/.
+
+    One row per post becomes ``x_post``. One row per suspended handle becomes
+    ``x_profile_status`` and no post rows. Missing optional fields use safe
+    defaults and never crash the build. No network is used.
+    """
+    capture_dir = data_dir / "youtube" / "x_posts"
+    post_rows: list[dict[str, Any]] = []
+    status_rows: list[dict[str, Any]] = []
+    files_read = 0
+    profiles_read = 0
+    posts_read = 0
+    if not capture_dir.is_dir():
+        return post_rows, status_rows, {
+            "capture_files": 0,
+            "profiles": 0,
+            "posts_read": 0,
+        }
+    for path in sorted(p for p in capture_dir.iterdir() if p.is_file()):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        files_read += 1
+        source_file = _rel(path)
+        collected_at = payload.get("collected_at")
+        lines = path.read_text(encoding="utf-8").splitlines()
+
+        def _line_of(marker: str) -> int | None:
+            if not marker:
+                return None
+            for line_no, line in enumerate(lines, 1):
+                if marker in line:
+                    return line_no
+            return None
+
+        profiles = payload.get("profiles") or []
+        if not isinstance(profiles, list):
+            profiles = []
+        for profile in profiles:
+            if not isinstance(profile, dict):
+                continue
+            profiles_read += 1
+            handle = str(profile.get("handle") or "").strip().lstrip("@")
+            channel_name = str(profile.get("channel") or profile.get("profile_name") or handle or "unknown")
+            channel = channels.get(channel_name, {})
+            channel_id = str(channel.get("id") or channel.get("channel_id") or "")
+            status = str(profile.get("status") or "ok").strip().lower() or "ok"
+            if status == "suspended":
+                status_rows.append(
+                    {
+                        "item_kind": "x_profile_status",
+                        "channel_name": channel_name,
+                        "channel_id": channel_id,
+                        "channel_group": _group(channel_name),
+                        "handle": handle,
+                        "profile_url": f"https://x.com/{handle}" if handle else "",
+                        "status": "suspended",
+                        "note": str(profile.get("note") or "X says account suspended. No posts readable."),
+                        "collected_at": collected_at,
+                        "capture_file": source_file,
+                        "capture_line": _line_of(f'"handle": "{handle}"') if handle else None,
+                    }
+                )
+                continue
+            posts = profile.get("posts") or []
+            if not isinstance(posts, list):
+                posts = []
+            for post in posts:
+                if not isinstance(post, dict):
+                    continue
+                post_id = str(post.get("id") or "").strip()
+                if not post_id or not handle:
+                    continue
+                post_kind = str(post.get("kind") or "post").strip() or "post"
+                post_rows.append(
+                    {
+                        "item_kind": "x_post",
+                        "channel_name": channel_name,
+                        "channel_id": channel_id,
+                        "channel_group": _group(channel_name),
+                        "handle": handle,
+                        "post_id": post_id,
+                        "status_url": f"https://x.com/{handle}/status/{post_id}",
+                        "post_kind": post_kind,
+                        "text": str(post.get("text") or ""),
+                        "collected_at": collected_at,
+                        "capture_file": source_file,
+                        "capture_line": _line_of(f'"id": "{post_id}"'),
+                    }
+                )
+                posts_read += 1
+    return post_rows, status_rows, {
+        "capture_files": files_read,
+        "profiles": profiles_read,
+        "posts_read": posts_read,
+    }
+
+
 def _web_post_rows(data_dir: Path) -> list[dict[str, Any]]:
     """Newly fetched public /whisper/ articles for 美投讲美股 in the blog store."""
     index_path = data_dir / "blog" / "index.jsonl"
@@ -412,12 +518,13 @@ def build_index(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     channels = _channel_map(data_dir)
     x_rows, x_missing = _x_profiles(data_dir, channels)
+    x_post_rows, x_status_rows, x_capture_stats = _x_capture_rows(data_dir, channels)
     web_rows = _web_post_rows(data_dir)
     by_channel, _ = _catalog_rows(data_dir)
     thumbnail_rows = _thumbnail_rows(by_channel, data_dir)
     transcript_rows, transcript_stats = _transcript_rows(data_dir, channels, max_transcript_lines_per_channel)
 
-    rows = x_rows + web_rows + thumbnail_rows + transcript_rows
+    rows = x_rows + x_post_rows + x_status_rows + web_rows + thumbnail_rows + transcript_rows
 
     per_channel: list[dict[str, Any]] = []
     for name in ALL_CHANNELS:
@@ -428,6 +535,8 @@ def build_index(
                 "channel_id": channel.get("id") or "",
                 "channel_group": _group(name),
                 "x_profiles": sum(1 for r in x_rows if r["channel_name"] == name),
+                "x_posts": sum(1 for r in x_post_rows if r["channel_name"] == name),
+                "x_profile_status": sum(1 for r in x_status_rows if r["channel_name"] == name),
                 "web_posts_fetched": sum(1 for r in web_rows if r["channel_name"] == name),
                 "thumbnails": sum(1 for r in thumbnail_rows if r["channel_name"] == name),
                 "catalog_videos": len(by_channel.get(name, [])),
@@ -438,6 +547,8 @@ def build_index(
         (kind, sum(1 for r in rows if r["item_kind"] == kind))
         for kind in [
             "x_post_to_fetch_in_browser",
+            "x_post",
+            "x_profile_status",
             "web_post_fetched",
             "thumbnail",
             "transcript_line",
@@ -448,9 +559,11 @@ def build_index(
         "rows_by_kind": by_kind,
         "total_rows": len(rows),
         "x_profiles_missing_in_repo": x_missing,
+        "x_capture": x_capture_stats,
         "max_transcript_lines_per_channel": max_transcript_lines_per_channel,
         "notes": [
             "No X scraping: x_post_to_fetch_in_browser rows are owner-browser requests only.",
+            "x_post and x_profile_status rows come from public X captures read in the owner's browser without login; only the first screen is captured.",
             "No thumbnail image was downloaded; thumbnails are public URL pointers only.",
             "transcript_line rows are verbatim stored segments with a timestamp; they are not claims.",
             "web_post_fetched rows are new public /whisper/ articles in the existing data/blog/meitou store.",

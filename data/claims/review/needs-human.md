@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-31T20:13:58Z
-Total needs_human claims: 13181
+Generated: 2026-12-31T22:30:00Z
+Total needs_human claims: 13182
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -94017,6 +94017,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: it's using zero indicators. It is an orb trading strategy. And once it sets the range, it breaks out of the range, it takes the trading position, and it smashes the take profit right there. And that trading position is done completely on autopilot once you set the robot up and select the settings you want it to trade. And here is that exact strategy from start to finish.
+
+decision: 
+
+## XTrader猫姐美股 - 23c732a5db5d1792
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 保守正股账户五年收益率从1月底987%降到目前912%。该账户为正股保守策略，不上期权，只做正股波段，过去五年的业绩包含了2022年的全年下跌，笨猫在22年初清仓的（club有同步，油管公开视频也在）后来做了几个短波段就生病了，所以那年基本没贡献。
 
 decision: 
 

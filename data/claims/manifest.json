@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T20:13:58Z",
+  "updated_at": "2026-12-31T22:30:00Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 14035,
-    "channels": 31,
+    "claims": 14036,
+    "channels": 32,
     "sources_processed": 1925,
     "sources_with_claims": 1448,
     "testable": 854,
     "partly_testable": 5894,
-    "not_testable": 7287,
+    "not_testable": 7288,
     "pending": 833,
-    "needs_human": 13181
+    "needs_human": 13182
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -314,6 +314,16 @@
       "pending": 0,
       "needs_human": 0
     },
+    "xtrader-maojie": {
+      "channel": "XTrader猫姐美股",
+      "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
+      "total": 1,
+      "testable": 0,
+      "partly_testable": 0,
+      "not_testable": 1,
+      "pending": 0,
+      "needs_human": 1
+    },
     "yitalks": {
       "channel": "已泰",
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
@@ -328,11 +338,11 @@
   "by_testability": {
     "testable": 854,
     "partly_testable": 5894,
-    "not_testable": 7287
+    "not_testable": 7288
   },
   "by_source_type": {
     "blog": 6547,
-    "post": 2,
+    "post": 3,
     "telegram": 28,
     "video": 7458
   },
@@ -342,7 +352,7 @@
     "etf": 1249,
     "futures": 1813,
     "fx": 220,
-    "unknown": 8969
+    "unknown": 8970
   },
   "by_timeframe": {
     "15m": 307,
@@ -352,14 +362,14 @@
     "5m": 257,
     "daily": 2397,
     "monthly": 2,
-    "unknown": 10056,
+    "unknown": 10057,
     "weekly": 271
   },
   "by_review": {
     "pending": 833,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 13181
+    "needs_human": 13182
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
@@ -383,11 +393,27 @@
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
-    "path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/data/claims/review/needs-human.md",
-    "count": 13181
+    "path": "data/claims/review/needs-human.md",
+    "count": 13182
   },
   "testable_by_channel": {
-    "path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/data/claims/testable_by_channel.md",
+    "path": "data/claims/testable_by_channel.md",
     "count": 854
+  },
+  "x_post_pass": {
+    "at": "2026-12-31T22:30:00Z",
+    "capture_files": [
+      "data/youtube/x_posts/2026-12-31_public_x_posts.json"
+    ],
+    "profiles": 8,
+    "posts_read": 30,
+    "claims_produced": 1,
+    "claims_added": 1,
+    "claims_existing": 0,
+    "testability": {
+      "testable": 0,
+      "partly_testable": 0,
+      "not_testable": 1
+    }
   }
 }

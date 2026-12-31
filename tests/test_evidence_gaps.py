@@ -88,7 +88,7 @@ def test_report_counts_match_files_and_rank():
     assert summary["too_little_channels"] == 32
     assert summary["main_black_channels"] == 6
     assert len(channels) == 39
-    assert summary["extracted_claims"] == 14035
+    assert summary["extracted_claims"] == 14036
     assert summary["testable_claims"] == 854
     assert summary["rule_cards"] == 290
     assert summary["counted_rules"] == 129
@@ -209,7 +209,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [15, 11, 8, 5, 4, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [15, 12, 8, 5, 4, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]

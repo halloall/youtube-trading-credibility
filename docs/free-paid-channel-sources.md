@@ -9,9 +9,10 @@ Just's instruction: extract all free content before paying. This pass covered th
 - **945 public YouTube thumbnail URLs** indexed (no image files downloaded; the repo has no media location). Every stored video row for the eight covered channels has `video_id`, `video_url`, `thumbnail_url` (`https://i.ytimg.com/vi/<video_id>/hqdefault.jpg`) and `has_transcript`.
 - **1,536 transcript cue lines** indexed with video id, timestamp, verbatim text, cue terms and exact transcript file/line. Target channels: all matching lines (XTrader 145, Money or Life 157, 美投 1, StockTalkwithJay 285, 牛顿 48). The three `scan:false` channels are capped at the newest 300 matching lines per channel (Brooks 8,430 matched, ARK 1,079, 美股投资网 331).
 - **8 X profile requests** in the index (`x_post_to_fetch_in_browser`), including 4 for target channels. **美投讲美股 has no X handle in the repo** (`x_accounts.yaml`, `channels.yaml` or stored descriptions); no URL was guessed.
+- **30 public X posts** read in the owner's browser from 6 active handles (pinned + 4 recent each), plus **2 suspended handles** with no posts (`@fredzhang23`, `@TradesMax`) and 美投讲美股 with no handle. The index now has **30 `x_post` rows + 2 `x_profile_status` rows** (see the section below).
 - **No Deepcrawl worker exists in the repo** (searched code, config and workflows). The existing free blog fetcher `scripts/blog/fetch_blog.py` was used.
 
-One machine-readable file marks every item by `item_kind`: `data/youtube/free_source_index.jsonl` (2,955 rows), with counts in `data/youtube/free_source_index_summary.json`.
+One machine-readable file marks every item by `item_kind`: `data/youtube/free_source_index.jsonl` (2,987 rows), with counts in `data/youtube/free_source_index_summary.json`.
 
 ## Paid or login-only target channels
 
@@ -31,6 +32,27 @@ One machine-readable file marks every item by `item_kind`: `data/youtube/free_so
 | ARK Invest | X `@ARKInvest` https://x.com/ARKInvest (`x_accounts.yaml:12`); RSS https://ark-invest.com/feed (`sources.yaml:45`) | 341 blog posts in `data/blog/ark-invest/`; 151 stored transcripts; 164 catalog videos -> 164 thumbnail URLs; 300 newest of 1,079 matched transcript cue lines | `scan:false` research/news; not changed. 18 ARK article URLs still error (no Wayback snapshot or transient archive failure per blog manifest). X in owner browser. |
 | 美股投资网 | X `@StockWe_Com` https://x.com/StockWe_Com (`x_accounts.yaml:32`) and `@TradesMax` https://x.com/TradesMax (`x_accounts.yaml:37`); site https://www.tradesmax.com/ (`sources.yaml:141`) | 47 blog posts in `data/blog/tradesmax/`; 127 stored transcripts; 139 catalog videos -> 139 thumbnail URLs; 300 newest of 331 matched transcript cue lines | `scan:false` news/recap (`same_content` homepage articles); not changed. X in owner browser. |
 
+## X public first screen (2026-12-31 owner-browser capture)
+
+Just opened the X profiles while logged out, with no cookies and no login. Logged-out X shows about five recent posts plus the pinned post per profile, then a join wall. This is the public first screen, not the full timeline; a full timeline needs the owner's browser or a login. The raw capture is stored unchanged at `data/youtube/x_posts/2026-12-31_public_x_posts.json`.
+
+| Handle | Channel | Result | Index rows added |
+| --- | --- | --- | --- |
+| `@maojietrading` | XTrader猫姐美股 | Worked: 5 posts (1 pinned + 4 recent) | 5 `x_post` |
+| `@Money_or_Life_X` | Money or Life 美股频道 | Worked: 5 posts (1 pinned + 4 recent) | 5 `x_post` |
+| `@stocktalkjay` | StockTalkwithJay美股 | Worked: 5 posts (1 pinned + 4 recent) | 5 `x_post` |
+| `@AlBrooksTrader` | Brooks Trading Course | Worked: 5 posts (no pinned post shown) | 5 `x_post` |
+| `@ARKInvest` | ARK Invest | Worked: 5 posts (1 pinned + 4 recent) | 5 `x_post` |
+| `@StockWe_Com` | 美股投资网 | Worked: 5 posts (1 pinned + 4 recent) | 5 `x_post` |
+| `@fredzhang23` | 牛顿师兄 | **Account suspended**: no posts; handle still not verified | 1 `x_profile_status` |
+| `@TradesMax` | 美股投资网 | **Account suspended**: no posts | 1 `x_profile_status` |
+| no handle in repo | 美投讲美股 | No X handle known; no URL guessed | 0 |
+
+- Total: **8 handles**, **30 posts read** (6 pinned + 24 regular), **2 suspended profiles**, **1 missing channel**. Suspended profiles are a real finding, not an error.
+- `scripts/youtube/build_free_source_index.py` reads every file in `data/youtube/x_posts/`: one `x_post` row per post (handle, channel title, post id, `https://x.com/<handle>/status/<id>`, post kind, text) and one `x_profile_status` row per suspended handle with its status. Every capture field is kept in `data/youtube/free_source_index.jsonl`; missing optional fields do not crash the build. Index rows: 2,955 -> **2,987** = 8 `x_post_to_fetch_in_browser` + 30 `x_post` + 2 `x_profile_status` + 466 `web_post_fetched` + 945 `thumbnail` + 1,536 `transcript_line`.
+- Claims pass: `scripts/claims/extract_x_posts.py` reads the same captures. **30 posts produce 1 trading claim** and 29 produce none (promotional text, opinions, news commentary, Brooks report pointers, museum story, AI-security talk and Tesla bot clips are not trading claims). The claim is XTrader猫姐美股 pinned post `1904554849297224060` (`23c732a5db5d1792`): a track-record and strategy description with exact quote and `https://x.com/maojietrading/status/1904554849297224060` as `source_url`; it names no ticker, timeframe, entry, stop or exit rule, so it is **not_testable**. **0 new claims ran at 5 bp or 2 bp** (no complete spec); counted rules, trades, scorecards, forward bands and page counts did not change. Full record: `data/claims/x_post_claims_report.json`.
+- No X scraping, no login or cookies, no paid API, no media download. No `scan:` switch was changed; the five target channels and the three `scan:false` channels stay `scan:false` in `config/claims_sources.yaml`.
+
 ## Method and files
 
 - Added a second public source for 美投讲美股 in `config/blog_sources.yaml`: sitemap `https://www.jdbinvesting.com/sitemap.xml`, `link_pattern: '/whisper/[^/]+/[^/]+$'`, `max_items: 0`, `match: different_content`. The 2 category pages (`/whisper/ALL_T`, `/whisper/ALL_NO_T`) are excluded. `/tofu/` stays `same_content`.
@@ -46,4 +68,4 @@ One machine-readable file marks every item by `item_kind`: `data/youtube/free_so
   PYTHONPATH=src .venv/bin/python scripts/youtube/build_free_source_index.py
   PYTHONPATH=src .venv/bin/python scripts/youtube/build_free_source_index.py --check
   ```
-- `item_kind` values in the index: `x_post_to_fetch_in_browser`, `web_post_fetched`, `thumbnail`, `transcript_line`. Transcript cue lines are verbatim stored segments that match chart/rule keywords; they are pointers only, not claims or numbers. No threshold, cost, cap or backtest rule changed; no claim extraction run; `src/marketdb/`, `data/daily/`, `data/intraday/` and `docs/data.md` untouched.
+- `item_kind` values in the index: `x_post_to_fetch_in_browser`, `x_post`, `x_profile_status`, `web_post_fetched`, `thumbnail`, `transcript_line`. Transcript cue lines are verbatim stored segments that match chart/rule keywords; they are pointers only, not claims or numbers. X claim ingestion is `scripts/claims/extract_x_posts.py` (offline; uses the existing claim schema and storage). No threshold, cost, cap or backtest rule changed; no `scan:` switch changed; `src/marketdb/`, `data/daily/`, `data/intraday/` and `docs/data.md` untouched.
