@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T22:30:27Z",
+  "updated_at": "2026-12-31T22:37:57Z",
   "order": [
     "transcribeyoutube",
     "socialtap",
@@ -11,12 +11,12 @@
     "transcribeyoutube": {
       "date": "2026-12-31",
       "counters": {
-        "minute": 0,
-        "hour": 1,
-        "day": 1
+        "minute": 5,
+        "hour": 6,
+        "day": 6
       },
       "windows": {
-        "minute_start": "2026-12-31T22:30:00Z",
+        "minute_start": "2026-12-31T22:37:00Z",
         "hour_start": "2026-12-31T22:00:00Z"
       },
       "limits": {
@@ -24,43 +24,43 @@
         "hour": 30,
         "day": 100
       },
-      "blocked_until": null,
-      "last_error": null,
-      "last_error_at": null,
-      "last_attempt_at": "2026-12-31T22:15:00Z",
-      "last_success_at": "2026-12-31T22:15:00Z",
-      "last_status": "ok"
+      "blocked_until": "2026-12-31T22:38:52Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 61s",
+      "last_error_at": "2026-12-31T22:37:51Z",
+      "last_attempt_at": "2026-12-31T22:37:50Z",
+      "last_success_at": "2026-12-31T22:37:50Z",
+      "last_status": "rate_limited"
     },
     "socialtap": {
       "date": "2026-12-31",
       "counters": {
-        "minute": 0,
-        "hour": 1,
-        "day": 1
+        "minute": 24,
+        "hour": 25,
+        "day": 25
       },
       "windows": {
-        "minute_start": "2026-12-31T22:30:00Z",
+        "minute_start": "2026-12-31T22:37:00Z",
         "hour_start": "2026-12-31T22:00:00Z"
       },
       "limits": {
         "day": 25
       },
       "blocked_until": null,
-      "last_error": null,
-      "last_error_at": null,
-      "last_attempt_at": "2026-12-31T22:15:00Z",
-      "last_success_at": "2026-12-31T22:15:00Z",
+      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (38 credits).",
+      "last_error_at": "2026-12-31T22:37:52Z",
+      "last_attempt_at": "2026-12-31T22:37:52Z",
+      "last_success_at": "2026-12-31T22:37:53Z",
       "last_status": "ok"
     },
     "powerfetch": {
       "date": "2026-12-31",
       "counters": {
-        "minute": 0,
-        "hour": 1,
-        "day": 4
+        "minute": 20,
+        "hour": 21,
+        "day": 24
       },
       "windows": {
-        "minute_start": "2026-12-31T22:30:00Z",
+        "minute_start": "2026-12-31T22:37:00Z",
         "hour_start": "2026-12-31T22:00:00Z"
       },
       "limits": {
@@ -68,10 +68,10 @@
         "day": 100
       },
       "blocked_until": null,
-      "last_error": "Tool youtube.transcript not found (direct tools/call probe; use_tool works)",
-      "last_error_at": "2026-12-31T22:15:00Z",
-      "last_attempt_at": "2026-12-31T22:15:00Z",
-      "last_success_at": "2026-12-31T22:15:00Z",
+      "last_error": "No answer right now. Try again in a minute, or look somewhere else.",
+      "last_error_at": "2026-12-31T22:37:55Z",
+      "last_attempt_at": "2026-12-31T22:37:55Z",
+      "last_success_at": "2026-12-31T22:37:57Z",
       "last_status": "ok"
     }
   }
