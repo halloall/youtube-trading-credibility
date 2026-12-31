@@ -2,6 +2,13 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-31 (litmustrade.live public snapshot + cross-check)
+
+- Fetched the public free pages of litmustrade.live on 2026-12-31 with a polite one-request-at-a-time crawler (`scripts/litmustrade/crawl.py`, plain user agent, raw HTML cached in `data/_cache/litmustrade/` outside git): `/c/` plus all 665 `/c/<slug>/` pages, 0 errors. No login, no paid access, no paid spend; no threshold, cap, cost or scoring change.
+- Snapshot `data/litmustrade/`: `channels.parquet` (665 rows: Proof 30, Weak edge 100, Breakeven 171, Didn't hold up 359, Too few trades 5) and `tests.parquet` (1,712 test rows), zstd level 17, plus README with fetch date/columns/counts. Parser `scripts/litmustrade/litmustrade_parse.py`, builder `scripts/litmustrade/build_snapshot.py`, tests `tests/test_litmustrade_parser.py`. Facts from page text only; missing numbers stay null; paid rules not accessed.
+- Cross-check `docs/litmustrade-cross-check.md`: 7 tracked channels on litmustrade (The Rumers, The Inner Circle Trader (listed as ICT), Trade with Pat: Didn't hold up; Swing Trading and Coffee, Financial Wisdom, Data Trader: Weak edge; Simple Swing Trading: Breakeven), 5 candidates (Booming Bulls, Raghee Horner: Breakeven; TradingLab, SMB Capital, EllyDTrades: Didn't hold up), 1 skipped in candidates.yaml (The Trading Channel: Weak edge), 652 not tracked. None of our tracked/candidate channels is Proof. Hand check verified: all 8 rows match. Quantified Strategies is Proof and is a written source of ours. Ranked next-channel list (Proof first, then Weak edge) tops: Trading with FYERS, Marvin, Pursuit of Edge, Trading to Freedom, Algorithmic Trading With Jeff Swanson, Ali Casey | StatOasis / Shaun Overton, Quantified Strategies.
+- Checks: `.venv/bin/python -m pytest -q` and `.venv/bin/python scripts/validate.py --samples` full, both green.
+
 ## 2026-12-31 (Blocked-row drain pass 3: residential/mobile proxy sources, freeapi.pro verdict, 7 transcripts drained)
 
 - Rebased on `main` (`a85e82fa` at start; later `7982afcff` after the runner probe). Area only: `src/youtube/`, `scripts/youtube/`, `.github/workflows/` temp files, YouTube data/docs. No spec, backtest, claim extraction, threshold, cost or scoring change; no paid spend; no keys; webdl off; no Apify or Supadata calls.
