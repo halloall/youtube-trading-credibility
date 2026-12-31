@@ -225,10 +225,10 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 交易倫 - AT | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 partly-testable claim(s) are one field short; 13 extracted claims; 0 blog posts, 1 stored transcripts | No |
 | ARK Invest | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 341 blog posts, 151 stored transcripts | No |
 | AI賦能:量化交易策略Lab(原財富自由大師的頻道) | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 1 stored transcripts | No |
-| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 47 blog posts, 124 stored transcripts | No |
+| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 47 blog posts, 125 stored transcripts | No |
 | StockTalkwithJay美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 18 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | XTrader猫姐美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 19 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
-| 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 8 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
+| 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 10 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 
 ## Ranked work list: 10 steps that unlock the most channels for the least work
 

@@ -15,6 +15,10 @@ Test videos:
 4. **Everything else** is dead in the US, requires JavaScript/Cloudflare, needs a paid plan, or needs a human with a Discord/Telegram account. No free keyless web downloader or keyless subtitle API worked from the cloud IP. Re-tested 2026-12-31: `freeapi.pro/transcribe` is also broken right now (YouTube-link route HTTP 502; audio route HTTP 401 `All backup keys were rejected.`), from both the cloud VM and a GitHub Actions runner; it is not wired in.
 5. **Implementation:** `src/youtube/webdl.py` holds the savenow API behind `--webdl-max-requests` (first audio route when > 0; default 0 = off; ledger `data/youtube/webdl_usage.json`, monthly cap `--webdl-monthly-cap`, workflow input default 500). `src/youtube/proxy_pool.py` holds the shared free proxy pool (fallback when savenow fails or is off; health record per proxy, 200-entry cap, scheduled re-probe; CLI `scripts/youtube/proxy_pool.py`) and re-exports the old proxy names for compatibility. If both are off, whisper uses direct yt-dlp. Secret `VIDEODOWNLOADAPI_KEY` (never printed). A savenow budget stop is a planned stop (exit 0).
 
+## Manual MP3 intake (browser download, no proxy, no key)
+
+A person can convert a queue video to MP3 by hand on a free web download site in a browser (about 10 videos a day, up to 60 minutes each). `scripts/transcribe_audio.py` turns that local MP3/M4A into a normal stored transcript with the same whisper model and settings as the backfill workflow, runs the usual checks, updates the catalog and queue count, and deletes the audio after the transcript is stored. `.github/workflows/youtube-audio-intake.yml` takes one temporary GitHub Release asset URL (or comma-separated part URLs) per manual run. Exact manual steps, the 25 MB size rule with real-trial numbers, and the ffmpeg split command are in [audio-intake.md](audio-intake.md).
+
 ## Web downloaders
 
 | Name | URL | What it returns | Exact request and result | Cost | Runs from GitHub Actions (US IP, no browser)? | Verdict |

@@ -1,15 +1,22 @@
 """Commit ``data/youtube`` changes and push with fetch + rebase retry.
 
-The free proxy captions workflow writes the pool sample and the catalog/queue
-files.  Another chat may push to ``main`` at the same time.  This helper:
+The free proxy captions and backfill workflows write the proxy pool sample and
+the catalog/queue files.  Another run or chat may push to ``main`` at the same
+time.  This helper:
 
 - commits the proxy pool sample in a separate commit from the catalog/queue
   changes;
-- on every push attempt it stashes local changes, runs ``git fetch origin``
-  and ``git rebase origin/main``, then re-creates the separate commits and
-  pushes again;
-- waits with jittered exponential backoff over about 10 minutes between
-  attempts (8 attempts, base 6 s, cap 240 s; average total ~10.3 minutes).
+- pushes the commits; when the push is rejected it fetches, rebases onto the
+  new ``main`` and retries up to 3 times with a short backoff;
+- prints every step (commits, push rejection, fetch, rebase, retry delay,
+  success or a clear failure message);
+- when a rebase conflict happens and this run has no new transcript files, the
+  local data files are stale copies of files that the incoming commit already
+  updated, so it drops them, resets to ``origin/main`` and reports
+  ``up_to_date`` instead of failing;
+- when a rebase conflict happens with new transcript files, it aborts the
+  rebase, keeps the changes uncommitted in the working tree and fails with a
+  clear message.
 """
 
 from __future__ import annotations
@@ -20,37 +27,46 @@ import time
 from pathlib import Path
 from typing import Callable
 
-MAX_ATTEMPTS_DEFAULT = 8
-BASE_DELAY_DEFAULT = 6.0
+MAX_RETRIES_DEFAULT = 3
+RETRY_DELAY_DEFAULT = 2.0
 BACKOFF_FACTOR_DEFAULT = 2.0
-MAX_DELAY_DEFAULT = 240.0
-JITTER_DEFAULT = 0.5
+MAX_DELAY_DEFAULT = 15.0
+JITTER_DEFAULT = 0.25
 POOL_FILE_DEFAULT = "data/youtube/captions_proxy_pool.json"
 DATA_DIR_DEFAULT = "data/youtube"
 
 
 class GitCommandError(RuntimeError):
     def __init__(self, args: list[str], result: subprocess.CompletedProcess):
-        detail = (result.stderr or result.stdout or "").strip()
-        super().__init__(f"git {' '.join(args)} failed: {detail[:300]}")
+        detail = _detail(result, "no output")
+        super().__init__(f"git {' '.join(args)} failed: {detail}")
         self.args_list = args
         self.result = result
 
 
+def _detail(result: subprocess.CompletedProcess, fallback: str) -> str:
+    """One-line error text from a git result (stderr first, then stdout)."""
+    text = (getattr(result, "stderr", "") or getattr(result, "stdout", "") or "").strip()
+    if not text:
+        return fallback
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return " | ".join(lines)[:400] or fallback
+
+
 def backoff_delays(
-    max_attempts: int = MAX_ATTEMPTS_DEFAULT,
+    max_retries: int = MAX_RETRIES_DEFAULT,
     *,
-    base_delay: float = BASE_DELAY_DEFAULT,
+    retry_delay: float = RETRY_DELAY_DEFAULT,
     factor: float = BACKOFF_FACTOR_DEFAULT,
     max_delay: float = MAX_DELAY_DEFAULT,
     jitter: float = JITTER_DEFAULT,
     rng: random.Random | None = None,
 ) -> list[float]:
-    """Return jittered exponential delays for the retries after the first attempt."""
+    """Return jittered short exponential delays for each retry after the first push."""
     generator = rng if rng is not None else random.Random()
     delays: list[float] = []
-    for retry_index in range(1, max(1, int(max_attempts))):
-        raw = min(float(max_delay), float(base_delay) * (float(factor) ** (retry_index - 1)))
+    for retry_index in range(max(0, int(max_retries))):
+        raw = min(float(max_delay), float(retry_delay) * (float(factor) ** retry_index))
         wobble = 1.0 + generator.uniform(-float(jitter), float(jitter)) if jitter else 1.0
         delays.append(round(max(0.0, raw * wobble), 3))
     return delays
@@ -112,13 +128,6 @@ def changed_data_paths(repo: Path | str, data_dir: str | Path = DATA_DIR_DEFAULT
     return sorted(paths)
 
 
-def _has_changes(repo: Path | str, data_dir: str) -> bool:
-    result = _git(repo, "status", "--porcelain", "--untracked-files=all", "--", data_dir)
-    if result.returncode != 0:
-        raise GitCommandError(["status"], result)
-    return bool(result.stdout.strip())
-
-
 def _commit_paths(
     repo: Path | str,
     paths: list[str],
@@ -137,11 +146,30 @@ def _commit_paths(
     return sha
 
 
-def _sleep_backoff(delays: list[float], retry_index: int, sleep: Callable[[float], None]) -> float:
-    delay = delays[min(retry_index, len(delays) - 1)] if delays else 0.0
-    if delay > 0:
-        sleep(delay)
-    return delay
+def _transcript_changes(repo: Path | str, commit_count: int, data_rel: str) -> list[str]:
+    """Files changed under <data_rel>/transcripts by the local commits ahead of their base."""
+    if commit_count <= 0:
+        return []
+    result = _git(
+        repo,
+        "diff",
+        "--name-only",
+        f"HEAD~{commit_count}..HEAD",
+        "--",
+        f"{data_rel}/transcripts",
+    )
+    if result.returncode != 0:
+        return []
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def _keep_uncommitted(repo: Path | str, commit_count: int, log: Callable[[str], None]) -> None:
+    """Put committed data changes back in the working tree for the next run."""
+    if commit_count <= 0:
+        return
+    result = _git(repo, "reset", "--soft", f"HEAD~{commit_count}")
+    if result.returncode != 0:
+        log(f"[push-data] warning: could not keep local changes uncommitted: {_detail(result, 'git reset --soft failed')}")
 
 
 def push_data_changes(
@@ -153,8 +181,8 @@ def push_data_changes(
     pool_message: str = "data(youtube): proxy pool sample [skip ci]",
     remote: str = "origin",
     branch: str = "main",
-    max_attempts: int = MAX_ATTEMPTS_DEFAULT,
-    base_delay: float = BASE_DELAY_DEFAULT,
+    max_retries: int = MAX_RETRIES_DEFAULT,
+    retry_delay: float = RETRY_DELAY_DEFAULT,
     factor: float = BACKOFF_FACTOR_DEFAULT,
     max_delay: float = MAX_DELAY_DEFAULT,
     jitter: float = JITTER_DEFAULT,
@@ -163,20 +191,21 @@ def push_data_changes(
     log: Callable[[str], None] = print,
     before_push: Callable[[int], None] | None = None,
 ) -> dict:
-    """Commit pool sample separately and push with fetch+rebase retry.
+    """Commit data changes, push, and on a rejected push fetch + rebase + retry.
 
-    Every attempt does: stash local data changes, ``git fetch origin``,
-    ``git rebase origin/main``, restore the changes, commit the pool sample
-    separately, commit the other data changes, then ``git push``.  A rejected
-    push is uncommitted with ``git reset --soft`` before the jittered backoff.
+    The local changes are committed once (pool sample separately from the
+    catalog/queue/other data).  Each rejected push is followed by a short
+    backoff, ``git fetch <remote>``, ``git rebase <remote>/<branch>`` and a new
+    push, up to ``max_retries`` times (default 3 retries = 4 pushes).
     """
     root = Path(repo)
     data_rel = _relative_dir(root, data_dir)
     pool_rel = _relative_dir(root, pool_file)
-    attempts_allowed = max(1, int(max_attempts))
+    retries_allowed = max(0, int(max_retries))
+    attempts_allowed = retries_allowed + 1
     delays = backoff_delays(
-        attempts_allowed,
-        base_delay=base_delay,
+        retries_allowed,
+        retry_delay=retry_delay,
         factor=factor,
         max_delay=max_delay,
         jitter=jitter,
@@ -186,7 +215,7 @@ def push_data_changes(
     paths = changed_data_paths(root, data_rel)
     if not paths:
         log("[push-data] no data changes to commit")
-        return {"status": "no_changes", "attempts": 0, "delays": [], "commits": []}
+        return {"status": "no_changes", "attempts": 0, "retries": 0, "delays": [], "commits": []}
     pool_paths = [path for path in paths if path == pool_rel]
     other_paths = [path for path in paths if path != pool_rel]
     log(
@@ -194,138 +223,152 @@ def push_data_changes(
         f"catalog/queue/other {len(other_paths)} path(s)"
     )
 
-    delays_used: list[float] = []
     commits: list[str] = []
+    try:
+        pool_sha = _commit_paths(root, pool_paths, pool_message, log)
+        if pool_sha:
+            commits.append(pool_sha)
+        other_sha = _commit_paths(root, other_paths, message, log)
+        if other_sha:
+            commits.append(other_sha)
+    except GitCommandError as exc:
+        _keep_uncommitted(root, len(commits), log)
+        log(f"[push-data] FAILED: could not commit data changes: {exc}")
+        return {
+            "status": "failed",
+            "error": str(exc),
+            "attempts": 0,
+            "retries": retries_allowed,
+            "delays": [],
+            "commits": commits,
+            "pool_paths": pool_paths,
+            "other_paths": other_paths,
+        }
+    if not commits:
+        log("[push-data] no data changes left to commit")
+        return {
+            "status": "no_changes",
+            "attempts": 0,
+            "retries": retries_allowed,
+            "delays": [],
+            "commits": [],
+            "pool_paths": pool_paths,
+            "other_paths": other_paths,
+        }
+
+    delays_used: list[float] = []
     last_error = ""
     for attempt in range(1, attempts_allowed + 1):
-        stashed = False
-        if _has_changes(root, data_rel):
-            stash = _git(
-                root,
-                "stash",
-                "push",
-                "--include-untracked",
-                "-m",
-                f"{message} (attempt {attempt})",
-                "--",
-                data_rel,
+        if attempt > 1:
+            delay = delays[min(attempt - 2, len(delays) - 1)] if delays else 0.0
+            delays_used.append(delay)
+            log(
+                f"[push-data] attempt {attempt}/{attempts_allowed}: sleeping {delay:.1f}s, "
+                f"then fetch {remote} and rebase onto {remote}/{branch}"
             )
-            if stash.returncode != 0:
-                last_error = (stash.stderr or stash.stdout or "git stash failed").strip()
-                if attempt < attempts_allowed:
-                    delays_used.append(_sleep_backoff(delays, attempt - 1, sleep))
-                    continue
+            if delay > 0:
+                sleep(delay)
+            fetch = _git(root, "fetch", remote)
+            if fetch.returncode != 0:
+                last_error = f"git fetch {remote} failed: {_detail(fetch, 'no output')}"
+                log(f"[push-data] attempt {attempt}/{attempts_allowed}: {last_error}")
+                continue
+            rebase = _git(root, "rebase", f"{remote}/{branch}")
+            if rebase.returncode != 0:
+                _git(root, "rebase", "--abort")
+                last_error = f"git rebase {remote}/{branch} failed: {_detail(rebase, 'no output')}"
+                log(f"[push-data] attempt {attempt}/{attempts_allowed}: {last_error}")
+                transcripts = _transcript_changes(root, len(commits), data_rel)
+                if not transcripts:
+                    log(
+                        "[push-data] this run has no new transcript files; "
+                        "the incoming commit already holds the newer data"
+                    )
+                    reset = _git(root, "reset", "--hard", f"{remote}/{branch}")
+                    if reset.returncode == 0:
+                        log(
+                            f"[push-data] dropped stale local data changes; "
+                            f"{remote}/{branch} is up to date (no push needed)"
+                        )
+                        return {
+                            "status": "up_to_date",
+                            "attempts": attempt,
+                            "retries": retries_allowed,
+                            "delays": delays_used,
+                            "commits": [],
+                            "dropped_commits": commits,
+                            "pool_paths": pool_paths,
+                            "other_paths": other_paths,
+                        }
+                    last_error = (
+                        f"git reset --hard {remote}/{branch} failed: "
+                        f"{_detail(reset, 'no output')}"
+                    )
+                else:
+                    log(
+                        "[push-data] this run has new transcript files: "
+                        + ", ".join(transcripts[:5])
+                        + (" ..." if len(transcripts) > 5 else "")
+                    )
+                _keep_uncommitted(root, len(commits), log)
+                log(
+                    f"[push-data] FAILED: rebase conflict on data files; "
+                    f"local changes kept uncommitted: {last_error}"
+                )
                 return {
                     "status": "failed",
                     "error": last_error,
                     "attempts": attempt,
+                    "retries": retries_allowed,
                     "delays": delays_used,
                     "commits": commits,
+                    "pool_paths": pool_paths,
+                    "other_paths": other_paths,
                 }
-            stashed = True
-
-        fetch = _git(root, "fetch", remote)
-        if fetch.returncode != 0:
-            last_error = (fetch.stderr or fetch.stdout or "git fetch failed").strip()
-            log(f"[push-data] attempt {attempt}: git fetch {remote} failed")
-            if stashed:
-                _git(root, "stash", "pop", "--quiet")
-            if attempt < attempts_allowed:
-                delays_used.append(_sleep_backoff(delays, attempt - 1, sleep))
-                continue
-            return {
-                "status": "failed",
-                "error": last_error,
-                "attempts": attempt,
-                "delays": delays_used,
-                "commits": commits,
-            }
-
-        rebase = _git(root, "rebase", f"{remote}/{branch}")
-        if rebase.returncode != 0:
-            _git(root, "rebase", "--abort")
-            last_error = (rebase.stderr or rebase.stdout or "git rebase failed").strip()
-            log(f"[push-data] attempt {attempt}: git rebase {remote}/{branch} failed")
-            if stashed:
-                _git(root, "stash", "pop", "--quiet")
-            if attempt < attempts_allowed:
-                delays_used.append(_sleep_backoff(delays, attempt - 1, sleep))
-                continue
-            return {
-                "status": "failed",
-                "error": last_error,
-                "attempts": attempt,
-                "delays": delays_used,
-                "commits": commits,
-            }
-
-        if stashed:
-            pop = _git(root, "stash", "pop", "--quiet")
-            if pop.returncode != 0:
-                last_error = (pop.stderr or pop.stdout or "git stash pop failed").strip()
-                return {
-                    "status": "failed",
-                    "error": last_error,
-                    "attempts": attempt,
-                    "delays": delays_used,
-                    "commits": commits,
-                }
-
-        commits = []
-        try:
-            pool_sha = _commit_paths(root, pool_paths, pool_message, log)
-            if pool_sha:
-                commits.append(pool_sha)
-            other_sha = _commit_paths(root, other_paths, message, log)
-            if other_sha:
-                commits.append(other_sha)
-        except GitCommandError as exc:
-            return {
-                "status": "failed",
-                "error": str(exc),
-                "attempts": attempt,
-                "delays": delays_used,
-                "commits": commits,
-            }
-        if not commits:
-            log("[push-data] no data changes left to commit after rebase")
-            return {"status": "no_changes", "attempts": attempt, "delays": delays_used, "commits": []}
+            rebased = _git(
+                root, "rev-list", "--reverse", f"HEAD~{len(commits)}..HEAD"
+            ).stdout.split()
+            if len(rebased) == len(commits):
+                commits = [sha.strip() for sha in rebased if sha.strip()]
+            new_head = _git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+            log(
+                f"[push-data] attempt {attempt}/{attempts_allowed}: "
+                f"rebased onto {remote}/{branch} at {new_head}"
+            )
 
         if before_push is not None:
             before_push(attempt)
+        log(f"[push-data] attempt {attempt}/{attempts_allowed}: push {remote} HEAD:{branch}")
         push = _git(root, "push", remote, f"HEAD:{branch}")
         if push.returncode == 0:
-            log(f"[push-data] pushed {len(commits)} commit(s) on attempt {attempt}")
+            log(
+                f"[push-data] pushed {len(commits)} commit(s) on attempt "
+                f"{attempt}/{attempts_allowed}"
+            )
             return {
                 "status": "pushed",
                 "attempts": attempt,
+                "retries": retries_allowed,
                 "delays": delays_used,
                 "commits": commits,
                 "pool_paths": pool_paths,
                 "other_paths": other_paths,
             }
+        last_error = f"git push rejected: {_detail(push, 'no output')}"
+        log(f"[push-data] attempt {attempt}/{attempts_allowed}: {last_error}")
 
-        last_error = (push.stderr or push.stdout or "git push failed").strip()
-        log(f"[push-data] attempt {attempt}: push rejected")
-        if commits:
-            reset = _git(root, "reset", "--soft", f"HEAD~{len(commits)}")
-            if reset.returncode != 0:
-                return {
-                    "status": "failed",
-                    "error": (reset.stderr or reset.stdout or "git reset --soft failed").strip(),
-                    "attempts": attempt,
-                    "delays": delays_used,
-                    "commits": commits,
-                }
-        if attempt >= attempts_allowed:
-            break
-        delays_used.append(_sleep_backoff(delays, attempt - 1, sleep))
-
-    log(f"[push-data] failed after {attempts_allowed} attempt(s): {last_error[:200]}")
+    _keep_uncommitted(root, len(commits), log)
+    log(
+        f"[push-data] FAILED after {attempts_allowed} attempt(s) "
+        f"({retries_allowed} retries): {last_error}"
+    )
     return {
         "status": "failed",
         "error": last_error,
         "attempts": attempts_allowed,
+        "retries": retries_allowed,
         "delays": delays_used,
         "commits": commits,
+        "pool_paths": pool_paths,
+        "other_paths": other_paths,
     }
