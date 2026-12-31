@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-31",
+  "testable_claims_total": 854,
+  "no_card_or_spec_before": 477,
+  "by_channel": {
+    "投机实验室": 434,
+    "Algomatic Trading Database": 20,
+    "罗尼交易指南": 13,
+    "已泰": 7,
+    "投机实验室 (Speculation Lab)": 3
+  },
+  "cluster_status_before": {
+    "already_tested_cluster": 225,
+    "waiting": 220,
+    "held_back_black_repeat": 16,
+    "unclustered": 12,
+    "incomplete": 4
+  },
+  "order": [
+    {
+      "channel": "已泰",
+      "no_card_or_spec": 7,
+      "counted_before": 1,
+      "why": "closest to the 3-counted gate among channels with no-card claims (1 counted, 2 away)"
+    },
+    {
+      "channel": "投机实验室",
+      "no_card_or_spec": 434,
+      "counted_before": 28,
+      "why": "largest no-card pool; already above the gate at 28 counted rules"
+    },
+    {
+      "channel": "Algomatic Trading Database",
+      "no_card_or_spec": 20,
+      "counted_before": 5,
+      "why": "main-list channel with 20 no-card claims; above the gate"
+    },
+    {
+      "channel": "罗尼交易指南",
+      "no_card_or_spec": 13,
+      "counted_before": 3,
+      "why": "main-list channel with 13 no-card claims; above the gate"
+    },
+    {
+      "channel": "投机实验室 (Speculation Lab)",
+      "no_card_or_spec": 3,
+      "counted_before": 0,
+      "why": "same channel id as 投机实验室; no separate gate"
+    }
+  ],
+  "complete_runnable_claims": 1,
+  "specs_built": 1,
+  "complete_rule_claim_ids": ["e5a30d4755130bf1"],
+  "screened_out_already_tested_same_source": 225,
+  "unique_untested_claims": 252,
+  "left_out_total": 476,
+  "left_out_reasons": [
+    {
+      "reason": "Already represented by an existing same-source tested rule",
+      "claims": 226,
+      "detail": "225 claims in already-tested same-source clusters plus the 1 sibling of the new e5a rule"
+    },
+    {
+      "reason": "Not a complete executable rule on second read",
+      "claims": 210,
+      "detail": "130 missing asset, timeframe or direction; 28 order-flow/order-block dependent; 16 range/alternative parameters; 15 undefined chart pattern/support-resistance; 9 example-only; 12 other vague or discretionary text"
+    },
+    {
+      "reason": "Stated asset or timeframe price series is not stored",
+      "claims": 40,
+      "detail": "mainly BTC 15m/1h, ETH 15m, BTC/ETH 5m, ES/SPY 5m, NQ daily/5m/1h, GOLD daily/15m/1m, EURUSD 15m/4h/1h"
+    }
+  ],
+  "new_specs": [
+    {
+      "claim_id": "e5a30d4755130bf1",
+      "channel": "投机实验室",
+      "asset": "BTC-USD",
+      "timeframe": "1d",
+      "side": "short",
+      "entry": "prev_close_break",
+      "exit": "prev_close_exit(lookback=1)",
+      "stop": "none",
+      "target": "none"
+    }
+  ],
+  "new_results": {
+    "5bp": {
+      "done_specs": 1,
+      "counted_rules": 1,
+      "counted_rule_trades": 412,
+      "counted_rules_pf_gt1": 0,
+      "counted_median_pf": 0.7474122096190602,
+      "all_spec_trades": 412,
+      "trades": 412,
+      "wins": 125,
+      "losses": 287,
+      "win_rate": 0.30339805825242716,
+      "profit_factor": 0.7474122096190602,
+      "total_return": -0.7728482070370237,
+      "avg_return_per_trade": -0.27372761513896243,
+      "max_drawdown": 0.854471032557539,
+      "annualized_return": -0.14635796798275258,
+      "random_control_percentile": 0.845
+    },
+    "2bp": {
+      "done_specs": 1,
+      "counted_rules": 1,
+      "counted_rule_trades": 412,
+      "counted_rules_pf_gt1": 0,
+      "counted_median_pf": 0.7789863921697417,
+      "all_spec_trades": 412,
+      "trades": 412,
+      "wins": 129,
+      "losses": 283,
+      "win_rate": 0.3131067961165049,
+      "profit_factor": 0.7789863921697417,
+      "total_return": -0.708726221144705,
+      "avg_return_per_trade": -0.21367552290053995,
+      "max_drawdown": 0.8212700128695468,
+      "annualized_return": -0.12339276253896991,
+      "random_control_percentile": 0.845
+    }
+  },
+  "channels_gained_counted_rules": [
+    {
+      "channel": "投机实验室",
+      "counted_before": 28,
+      "counted_after": 29,
+      "gained": 1
+    }
+  ],
+  "channels_reached_three_counted_rules": [],
+  "one_rule_short_channels": [
+    "Financial Wisdom",
+    "Rayner Teo",
+    "LiberatedStockTrader",
+    "Project Trade",
+    "Algorithmic Trading With Jeff Swanson",
+    "Critical Trading",
+    "Pursuit of Edge",
+    "Jonee de Leon"
+  ],
+  "two_rules_short_channels": [
+    "The Algorithmic Advantage",
+    "Trading to Freedom",
+    "已泰"
+  ]
+}

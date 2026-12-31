@@ -90,13 +90,13 @@ def test_report_counts_match_files_and_rank():
     assert len(channels) == 39
     assert summary["extracted_claims"] == 13997
     assert summary["testable_claims"] == 854
-    assert summary["rule_cards"] == 287
-    assert summary["counted_rules"] == 126
-    assert summary["counted_cards"] == 126
+    assert summary["rule_cards"] == 288
+    assert summary["counted_rules"] == 127
+    assert summary["counted_cards"] == 127
     assert summary["blocked_rule_cards"] == 98
     assert summary["blocked_specs"] == 198
-    assert summary["specs_total"] == 387
-    assert summary["done_specs"] == 187
+    assert summary["specs_total"] == 388
+    assert summary["done_specs"] == 188
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 100
     assert summary["source_tracked_channels"] == 30
@@ -239,6 +239,12 @@ def test_markdown_report_and_page_renderer_are_complete():
     report = build_evidence_gaps(ROOT)
     markdown = build_evidence_gaps_markdown(report)
     assert markdown.startswith("# What would change the list")
+    assert "## Claim-pool pass (2026-12-31)" in markdown
+    assert "| 投机实验室 | 434 |" in markdown
+    assert "| Already represented by an existing same-source tested rule | 226 |" in markdown
+    assert "| Not a complete executable rule on second read | 210 |" in markdown
+    assert "| Stated asset or timeframe price series is not stored | 40 |" in markdown
+    assert "| Profit factor | 0.7474 | 0.7790 |" in markdown
     assert "## One-field gap fill pass (2026-12-31)" in markdown
     assert "**Testable claims (all tracked channels): 847 -> 854**" in markdown
     assert "| timeframe | 298 | 52 | 3 | 295 |" in markdown
@@ -266,6 +272,8 @@ def test_markdown_report_and_page_renderer_are_complete():
 
     page = render_evidence_gaps_page(report)
     assert "<h1>What would change the list</h1>" in page
+    assert "Claim-pool pass (2026-12-31)" in page
+    assert "Already represented by an existing same-source tested rule" in page
     assert "One-field gap fill pass (2026-12-31)" in page
     assert "Testable claims (all tracked channels): 847 -&gt; 854" in page
     assert "Every tracked channel" in page

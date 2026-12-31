@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 387
-  done: 187
+  specs: 388
+  done: 188
   no_signal: 2
   blocked: 198
-  families: 103
-  rule_families: 99
+  families: 104
+  rule_families: 100
   blocked_families: 4
-  rule_cards_read: 287
-  rule_cards_matched: 287
-  variable_entries: 839
-  numeric_variables: 386
+  rule_cards_read: 288
+  rule_cards_matched: 288
+  variable_entries: 842
+  numeric_variables: 387
   free_variables: 58
   numeric_free_variables: 12
 families:
@@ -13761,6 +13761,96 @@ families:
     - 3
     members:
       609b561528766b13: 3
+- id: prev-close-break-prev-close-exit-none-none-1d-short-be71f184
+  kind: rule
+  name: Prior-close break with the prior-close rule (1d, short)
+  rule: Go short on 1d bars when prior-close break fires; exit on the prior-close rule; stop at no fixed target; no fixed
+    target.
+  shape:
+    kind: rule
+    entry_signal: prev_close_break
+    filters: []
+    entry_blocks:
+    - prev_close_break
+    exit_signal:
+    - prev_close_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: short
+  members:
+  - e5a30d4755130bf1
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: e5a30d4755130bf1
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '2017-08-17T00:00:00Z'
+      end: null
+    entry:
+    - block: prev_close_break
+      basis: 'Stored quote: wait for the bearish candle and the break of the prior day''s K-line close ("只有跌破这条线才能入场 ... 跌破前一日k线的收盘价后
+        再入场主要的仓位"); the daily close break is filled at the next open. The early small-size trial entry on a gap-up reversal
+        is not modeled.'
+    exit:
+    - block: prev_close_exit
+      basis: 'Stored quote: after a daily close back above the prior day''s close, exit immediately ("价格在当日收盘后 又占上了前一日k线的收盘价上方
+        又要立即止损离场"); filled at the next open.'
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/e5a30d4755130bf1.md.
+    published_at: null
+    rule_source: mixed
+    side: short
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: spot_1x
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+    status: ready
+    stop:
+      block: none
+      basis: 'Stored quote: the invalidation is a close back above the prior day''s close ("如果价格重新占上前一日k线的收盘价 ... 立刻止损出局"),
+        which is modeled by the exit block; no separate fixed price stop is stated.'
+    target:
+      block: none
+      basis: No fixed price target is stated; the quote says to lock in profits in batches as price falls.
+    timeframe: 1d
+    title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
+    venue: binance_btc
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    members:
+      e5a30d4755130bf1: BTC-USD
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      e5a30d4755130bf1: next_open
+  - name: exit.prev_close_exit.lookback
+    default: 1
+    values:
+    - 1
+    range:
+    - 1
+    - 1
+    members:
+      e5a30d4755130bf1: 1
 - id: prev-close-break-time-exit-signal-bar-extreme-none-1d-short-4778be20
   kind: rule
   name: Prior-close break with the fixed-bar time exit (1d, short)

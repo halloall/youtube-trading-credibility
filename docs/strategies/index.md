@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 287 (187 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0 card only).
+Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0 card only).
 
 ## Algomatic Trading Database (7)
 
@@ -267,7 +267,7 @@ Total cards: 287 (187 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0
 
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](44a07b0f0ce0f294.md) — `44a07b0f0ce0f294` — SPY 1d — 454 trades, profit factor 1.15 (5 bp) / 1.30 (2 bp)
 
-## 投机实验室 (71)
+## 投机实验室 (72)
 
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](248187a69d902636.md) — `248187a69d902636` — AMD 1d — 228 trades, profit factor 1.15 (5 bp) / 1.18 (2 bp)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](67fe9990807db390.md) — `67fe9990807db390` — SPY 1d — 450 trades, profit factor 0.97 (5 bp) / 1.05 (2 bp)
@@ -294,6 +294,7 @@ Total cards: 287 (187 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ac6a588f1f217c38.md) — `ac6a588f1f217c38` — SPY 1d — 375 trades, profit factor 0.82 (5 bp) / 0.90 (2 bp)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](c89b981149f808b9.md) — `c89b981149f808b9` — SPY 1d — 903 trades, profit factor 0.53 (5 bp) / 0.60 (2 bp)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ce1d765fa6135c04.md) — `ce1d765fa6135c04` — BTC 1d — blocked: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](e5a30d4755130bf1.md) — `e5a30d4755130bf1` — BTC-USD 1d — 412 trades, profit factor 0.75 (5 bp) / 0.78 (2 bp)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](e71501caca3dbaa5.md) — `e71501caca3dbaa5` — BTC 1d — blocked: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](b149452a848ff79c.md) — `b149452a848ff79c` — QQQ 1d — blocked: The target is "10% of the day's decline", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default.
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](1fd9812efa6fdce7.md) — `1fd9812efa6fdce7` — n/a 5m — blocked: The stored quote names no asset and gives only the short EMA-pullback (bearish rider) entry; the four stochastic indicators' parameter sets are garbled and no engine block models stochastic divergence or the EMA rider pattern, so no executable entry, stop or target is stated.

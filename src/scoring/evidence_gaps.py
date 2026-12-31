@@ -23,6 +23,7 @@ RANK_CSV = Path("data") / "scorecards" / "creator_rank.csv"
 SCORECARD_INDEX = Path("data") / "scorecards" / "index.json"
 SUMMARY_JSON = Path("data") / "backtest" / "summary.json"
 ENGINE_BLOCK_PASS = Path("data") / "backtest" / "engine_block_pass.json"
+CLAIM_POOL_PASS = Path("data") / "backtest" / "claim_pool_pass.json"
 CLAIMS_INDEX = Path("data") / "claims" / "index.jsonl"
 GAP_FILL_REPORT = Path("data") / "claims" / "gap_fill_report.json"
 STRATEGY_DIR = Path("docs") / "strategies"
@@ -797,6 +798,7 @@ def build_evidence_gaps(root: str | Path = ".") -> dict[str, Any]:
 
     report: dict[str, Any] = {
         "summary": summary_block,
+        "claim_pool_pass": _read_json(root_path / CLAIM_POOL_PASS),
         "engine_block_pass": _read_json(root_path / ENGINE_BLOCK_PASS),
         "channels": channel_rows,
         "blocked_reasons": blocked_groups,
@@ -879,6 +881,81 @@ def build_evidence_gaps_markdown(report: dict[str, Any]) -> str:
                 f"The closest are **{len(two_short)}** channels with 1 counted rule: "
                 + ", ".join(two_short)
                 + ".",
+                "",
+            ]
+        )
+
+    claim_pool = report.get("claim_pool_pass") or {}
+    if claim_pool:
+        by_channel = claim_pool.get("by_channel") or {}
+        reasons = claim_pool.get("left_out_reasons") or []
+        res5 = (claim_pool.get("new_results") or {}).get("5bp") or {}
+        res2 = (claim_pool.get("new_results") or {}).get("2bp") or {}
+        order = claim_pool.get("order") or []
+        order_text = "; ".join(
+            f"{item.get('channel')} ({item.get('no_card_or_spec', 0)} claims; {item.get('why')})"
+            for item in order
+        )
+        gained = "; ".join(
+            f"{item.get('channel')} ({item.get('counted_before')} -> {item.get('counted_after')} counted rules, +{item.get('gained')})"
+            for item in claim_pool.get("channels_gained_counted_rules") or []
+        ) or "none"
+        reached = ", ".join(claim_pool.get("channels_reached_three_counted_rules") or []) or "none"
+        one_short_pool = claim_pool.get("one_rule_short_channels") or []
+        two_short_pool = claim_pool.get("two_rules_short_channels") or []
+        lines.extend(
+            [
+                "## Claim-pool pass (2026-12-31)",
+                "",
+                f"Screened the **{claim_pool.get('no_card_or_spec_before', 0)}** testable claims with no rule card or spec "
+                f"against stored claim text only (testable total **{claim_pool.get('testable_claims_total', 0)}**). "
+                f"**{claim_pool.get('complete_runnable_claims', 0)}** stated a complete executable rule, became "
+                f"**{claim_pool.get('specs_built', 0)}** spec, and ran through the normal claims batch runner at 5 bp "
+                f"and 2 bp; **{claim_pool.get('left_out_total', 0)}** claims were left out. No parameter was guessed.",
+                "",
+                f"**Work order:** {order_text}.",
+                "",
+                "| Testable claims with no card/spec, by channel | Claims |",
+                "| --- | ---: |",
+            ]
+        )
+        for channel in sorted(by_channel, key=lambda key: (-int(by_channel[key]), str(key))):
+            lines.append(f"| {_md(channel)} | {by_channel[channel]} |")
+        lines.extend(
+            [
+                f"| **Total** | **{claim_pool.get('no_card_or_spec_before', 0)}** |",
+                "",
+                "| Left-out reason | Claims |",
+                "| --- | ---: |",
+            ]
+        )
+        for item in reasons:
+            lines.append(f"| {_md(item.get('reason'))} | {item.get('claims', 0)} |")
+        lines.extend(
+            [
+                f"| **Total left out** | **{claim_pool.get('left_out_total', 0)}** |",
+                "",
+                f"Only **{', '.join(claim_pool.get('complete_rule_claim_ids') or []) or 'none'}** "
+                "(投机实验室 BTC-USD 1d short; entry `prev_close_break`, exit `prev_close_exit(lookback=1)`, "
+                "stop and target `none`) became a spec. It produced "
+                f"**{res5.get('counted_rules', 0)} new counted rule** at both cost levels. Channel gain: "
+                f"**{gained}**. Channels that reached 3 counted rules: **{reached}**. "
+                f"Gate distance is unchanged: **{len(one_short_pool)}** channels are 1 counted rule short (2 counted) "
+                f"and **{len(two_short_pool)}** are 2 short (1 counted).",
+                "",
+                "| New results | 5 bp | 2 bp |",
+                "| --- | ---: | ---: |",
+                f"| Specs done | {res5.get('done_specs', 0)} | {res2.get('done_specs', 0)} |",
+                f"| New counted rules | {res5.get('counted_rules', 0)} | {res2.get('counted_rules', 0)} |",
+                f"| Trades | {res5.get('trades', 0)} | {res2.get('trades', 0)} |",
+                f"| Profit factor | {float(res5.get('profit_factor') or 0):.4f} | {float(res2.get('profit_factor') or 0):.4f} |",
+                f"| Total return | {float(res5.get('total_return') or 0) * 100:.2f}% | {float(res2.get('total_return') or 0) * 100:.2f}% |",
+                f"| Average return per trade | {float(res5.get('avg_return_per_trade') or 0) * 100:.2f}% | {float(res2.get('avg_return_per_trade') or 0) * 100:.2f}% |",
+                f"| Max drawdown | {float(res5.get('max_drawdown') or 0) * 100:.2f}% | {float(res2.get('max_drawdown') or 0) * 100:.2f}% |",
+                f"| New counted rules with PF > 1 | {res5.get('counted_rules_pf_gt1', 0)} of {res5.get('counted_rules', 0)} | {res2.get('counted_rules_pf_gt1', 0)} of {res2.get('counted_rules', 0)} |",
+                "",
+                "No label, verdict threshold, band definition, fee, cost, cap or multiple-testing N was changed; "
+                "`data/claims/` and `src/claims/` were not edited and no price data was re-fetched.",
                 "",
             ]
         )

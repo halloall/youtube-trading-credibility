@@ -3207,6 +3207,87 @@ def _render_engine_block_pass_section(report: dict[str, Any]) -> list[str]:
     ]
 
 
+def _render_claim_pool_pass_section(report: dict[str, Any]) -> list[str]:
+    claim_pool = report.get("claim_pool_pass") or {}
+    if not claim_pool:
+        return []
+    by_channel = claim_pool.get("by_channel") or {}
+    reasons = claim_pool.get("left_out_reasons") or []
+    res5 = (claim_pool.get("new_results") or {}).get("5bp") or {}
+    res2 = (claim_pool.get("new_results") or {}).get("2bp") or {}
+    order_text = "; ".join(
+        f"{item.get('channel')} ({item.get('no_card_or_spec', 0)} claims; {item.get('why')})"
+        for item in claim_pool.get("order") or []
+    )
+    gained = "; ".join(
+        f"{item.get('channel')} ({item.get('counted_before')} -&gt; {item.get('counted_after')} counted rules, +{item.get('gained')})"
+        for item in claim_pool.get("channels_gained_counted_rules") or []
+    ) or "none"
+    reached = ", ".join(claim_pool.get("channels_reached_three_counted_rules") or []) or "none"
+    one_short = claim_pool.get("one_rule_short_channels") or []
+    two_short = claim_pool.get("two_rules_short_channels") or []
+    parts = [
+        "<h2>Claim-pool pass (2026-12-31)</h2>",
+        f"<p>Screened the {esc(claim_pool.get('no_card_or_spec_before', 0))} testable claims with no rule card "
+        f"or spec against stored claim text only (testable total {esc(claim_pool.get('testable_claims_total', 0))}). "
+        f"{esc(claim_pool.get('complete_runnable_claims', 0))} stated a complete executable rule, became "
+        f"{esc(claim_pool.get('specs_built', 0))} spec, and ran through the normal claims batch runner at 5 bp and "
+        f"2 bp; {esc(claim_pool.get('left_out_total', 0))} claims were left out. No parameter was guessed.</p>",
+        f"<p><strong>Work order:</strong> {esc(order_text)}.</p>",
+        '<div class="table-wrap"><table><thead><tr><th>Testable claims with no card/spec, by channel</th>'
+        '<th class="num">Claims</th></tr></thead><tbody>',
+    ]
+    for channel in sorted(by_channel, key=lambda key: (-int(by_channel[key]), str(key))):
+        parts.append(
+            f"<tr><td>{esc(channel)}</td><td class=\"num\">{esc(by_channel[channel])}</td></tr>"
+        )
+    parts.append(
+        f"<tr><td><strong>Total</strong></td><td class=\"num\"><strong>{esc(claim_pool.get('no_card_or_spec_before', 0))}</strong></td></tr>"
+        "</tbody></table></div>"
+    )
+    parts.extend(
+        [
+            '<div class="table-wrap"><table><thead><tr><th>Left-out reason</th>'
+            '<th class="num">Claims</th></tr></thead><tbody>',
+        ]
+    )
+    for item in reasons:
+        parts.append(
+            f"<tr><td>{esc(item.get('reason'))}</td><td class=\"num\">{esc(item.get('claims', 0))}</td></tr>"
+        )
+    parts.append(
+        f"<tr><td><strong>Total left out</strong></td><td class=\"num\"><strong>{esc(claim_pool.get('left_out_total', 0))}</strong></td></tr>"
+        "</tbody></table></div>"
+    )
+    parts.append(
+        f"<p>Only <strong>{esc(', '.join(claim_pool.get('complete_rule_claim_ids') or []) or 'none')}</strong> "
+        "(投机实验室 BTC-USD 1d short; entry <code>prev_close_break</code>, exit "
+        "<code>prev_close_exit(lookback=1)</code>, stop and target <code>none</code>) became a spec. "
+        f"It produced <strong>{esc(res5.get('counted_rules', 0))} new counted rule</strong> at both cost "
+        f"levels. Channel gain: <strong>{gained}</strong>. Channels that reached 3 counted rules: "
+        f"<strong>{esc(reached)}</strong>. Gate distance is unchanged: <strong>{esc(len(one_short))}</strong> "
+        f"channels are 1 counted rule short and <strong>{esc(len(two_short))}</strong> are 2 short.</p>"
+    )
+    parts.extend(
+        [
+            '<div class="table-wrap"><table><thead><tr><th>New results</th><th class="num">5 bp</th>'
+            '<th class="num">2 bp</th></tr></thead><tbody>',
+            f"<tr><td>Specs done</td><td class=\"num\">{esc(res5.get('done_specs', 0))}</td><td class=\"num\">{esc(res2.get('done_specs', 0))}</td></tr>",
+            f"<tr><td>New counted rules</td><td class=\"num\">{esc(res5.get('counted_rules', 0))}</td><td class=\"num\">{esc(res2.get('counted_rules', 0))}</td></tr>",
+            f"<tr><td>Trades</td><td class=\"num\">{esc(res5.get('trades', 0))}</td><td class=\"num\">{esc(res2.get('trades', 0))}</td></tr>",
+            f"<tr><td>Profit factor</td><td class=\"num\">{float(res5.get('profit_factor') or 0):.4f}</td><td class=\"num\">{float(res2.get('profit_factor') or 0):.4f}</td></tr>",
+            f"<tr><td>Total return</td><td class=\"num\">{float(res5.get('total_return') or 0) * 100:.2f}%</td><td class=\"num\">{float(res2.get('total_return') or 0) * 100:.2f}%</td></tr>",
+            f"<tr><td>Average return per trade</td><td class=\"num\">{float(res5.get('avg_return_per_trade') or 0) * 100:.2f}%</td><td class=\"num\">{float(res2.get('avg_return_per_trade') or 0) * 100:.2f}%</td></tr>",
+            f"<tr><td>Max drawdown</td><td class=\"num\">{float(res5.get('max_drawdown') or 0) * 100:.2f}%</td><td class=\"num\">{float(res2.get('max_drawdown') or 0) * 100:.2f}%</td></tr>",
+            "</tbody></table></div>",
+            '<p class="muted">No label, verdict threshold, band definition, fee, cost, cap or multiple-testing N '
+            "was changed; <code>data/claims/</code> and <code>src/claims/</code> were not edited and no price "
+            "data was re-fetched.</p>",
+        ]
+    )
+    return parts
+
+
 def render_evidence_gaps_page(report: dict[str, Any]) -> str:
     """Render the read-only evidence-gap page from stored files (tables only)."""
     summary = report.get("summary") or {}
@@ -3258,6 +3339,7 @@ def render_evidence_gaps_page(report: dict[str, Any]) -> str:
         f"<tr><td>Can any Too little evidence channel reach 3 from an existing engine exit or stored series alone?</td><td><strong>No.</strong> Every Too little evidence channel needs at least one new creator statement; existing engine blocks and stored series only lower the work after that.</td></tr>",
         "<tr><td>What changes no rule?</td><td>No label, threshold, fee, cost, cap or multiple-testing N is changed. Read-only report and page.</td></tr>",
         "</tbody></table></div>",
+        *_render_claim_pool_pass_section(report),
         *_render_evidence_gap_fill_section(report),
         *_render_engine_block_pass_section(report),
         "<h2>Every tracked channel</h2>",

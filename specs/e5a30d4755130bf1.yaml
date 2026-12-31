@@ -1,0 +1,46 @@
+claim_id: e5a30d4755130bf1
+channel: 投机实验室
+title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
+source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+source_type: video
+published_at: null
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1d
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: prev_close_break
+  basis: 'Stored quote: wait for the bearish candle and the break of the prior day''s K-line close ("只有跌破这条线才能入场 ... 跌破前一日k线的收盘价后
+    再入场主要的仓位"); the daily close break is filled at the next open. The early small-size trial entry on a gap-up reversal is
+    not modeled.'
+exit:
+- block: prev_close_exit
+  lookback: 1
+  basis: 'Stored quote: after a daily close back above the prior day''s close, exit immediately ("价格在当日收盘后 又占上了前一日k线的收盘价上方
+    又要立即止损离场"); filled at the next open.'
+stop:
+  block: none
+  basis: 'Stored quote: the invalidation is a close back above the prior day''s close ("如果价格重新占上前一日k线的收盘价 ... 立刻止损出局"), which
+    is modeled by the exit block; no separate fixed price stop is stated.'
+target:
+  block: none
+  basis: No fixed price target is stated; the quote says to lock in profits in batches as price falls.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/e5a30d4755130bf1.md.

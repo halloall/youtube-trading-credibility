@@ -12,8 +12,8 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Too little evidence channels | 32 |
 | Extracted claims (tracked channels) | 13997 |
 | Testable claims extracted | 854 |
-| Claims with a rule card (markdown cards) | 287 |
-| Rule cards that produced a counted tested result | 126 |
+| Claims with a rule card (markdown cards) | 288 |
+| Rule cards that produced a counted tested result | 127 |
 | Blocked rule cards (markdown cards) | 98 |
 | Blocked specs (all blocked rule units) | 198 |
 | Blocked specs without a markdown card page | 100 |
@@ -24,6 +24,43 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 `data/youtube/sources.yaml` has 30 `tracked: true` channels and `data/scorecards/creator_rank.csv` has 39 rows (7 main + 32 Too little evidence). The files show 40 name labels only because `投机实验室 (Speculation Lab)` in the source list is the same channel as `投机实验室` in the ranking (same id `UCjQfmtuNPsHXVMhK74hFpog`); `老冯交易 | Laofeng Trading` in forward/claim rows is also the same id as `Laofeng Trading`. `罗尼交易指南` has two id strings in the files and is matched by name. This report merges those aliases so each real tracked channel is one row; no channel is dropped.
 
 **8 channels are 1 counted rule from 3** (2 counted rules): Financial Wisdom, Rayner Teo, LiberatedStockTrader, Project Trade, Algorithmic Trading With Jeff Swanson, Critical Trading, Pursuit of Edge, Jonee de Leon.
+
+## Claim-pool pass (2026-12-31)
+
+Screened the **477** testable claims with no rule card or spec against stored claim text only (testable total **854**). **1** stated a complete executable rule, became **1** spec, and ran through the normal claims batch runner at 5 bp and 2 bp; **476** claims were left out. No parameter was guessed.
+
+**Work order:** 已泰 (7 claims; closest to the 3-counted gate among channels with no-card claims (1 counted, 2 away)); 投机实验室 (434 claims; largest no-card pool; already above the gate at 28 counted rules); Algomatic Trading Database (20 claims; main-list channel with 20 no-card claims; above the gate); 罗尼交易指南 (13 claims; main-list channel with 13 no-card claims; above the gate); 投机实验室 (Speculation Lab) (3 claims; same channel id as 投机实验室; no separate gate).
+
+| Testable claims with no card/spec, by channel | Claims |
+| --- | ---: |
+| 投机实验室 | 434 |
+| Algomatic Trading Database | 20 |
+| 罗尼交易指南 | 13 |
+| 已泰 | 7 |
+| 投机实验室 (Speculation Lab) | 3 |
+| **Total** | **477** |
+
+| Left-out reason | Claims |
+| --- | ---: |
+| Already represented by an existing same-source tested rule | 226 |
+| Not a complete executable rule on second read | 210 |
+| Stated asset or timeframe price series is not stored | 40 |
+| **Total left out** | **476** |
+
+Only **e5a30d4755130bf1** (投机实验室 BTC-USD 1d short; entry `prev_close_break`, exit `prev_close_exit(lookback=1)`, stop and target `none`) became a spec. It produced **1 new counted rule** at both cost levels. Channel gain: **投机实验室 (28 -> 29 counted rules, +1)**. Channels that reached 3 counted rules: **none**. Gate distance is unchanged: **8** channels are 1 counted rule short (2 counted) and **3** are 2 short (1 counted).
+
+| New results | 5 bp | 2 bp |
+| --- | ---: | ---: |
+| Specs done | 1 | 1 |
+| New counted rules | 1 | 1 |
+| Trades | 412 | 412 |
+| Profit factor | 0.7474 | 0.7790 |
+| Total return | -77.28% | -70.87% |
+| Average return per trade | -27.37% | -21.37% |
+| Max drawdown | 85.45% | 82.13% |
+| New counted rules with PF > 1 | 0 of 1 | 0 of 1 |
+
+No label, verdict threshold, band definition, fee, cost, cap or multiple-testing N was changed; `data/claims/` and `src/claims/` were not edited and no price data was re-fetched.
 
 ## One-field gap fill pass (2026-12-31)
 
@@ -95,10 +132,10 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | PyQuant News | Main | black | 965 | 28 | 26 | 9 | 1 | 3 | 134 |
 | Quantified Strategies | Main | black | 1223 | 135 | 129 | 50 | 52 | 59 | 219 |
 | Financial Wisdom | Too little evidence | gray | 275 | 4 | 2 | 2 | 0 | 2 | 16 |
-| 投机实验室 | Main | black | 1664 | 544 | 71 | 28 | 31 | 72 | 125 |
 | Rayner Teo | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | LiberatedStockTrader | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Project Trade | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
+| 投机实验室 | Main | black | 1664 | 544 | 72 | 29 | 31 | 72 | 125 |
 | Algorithmic Trading With Jeff Swanson | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Critical Trading | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Algomatic Trading Database | Main | black | 409 | 34 | 7 | 5 | 1 | 8 | 25 |
@@ -130,9 +167,9 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **13997** | **854** | **287** | **126** | **98** | **198** | **1534** |
+| **Total** | | | **13997** | **854** | **288** | **127** | **98** | **198** | **1534** |
 
-Note: the repo has 387 specs on tracked channels: 187 done (of which 126 counted tested results), 2 no signal and 198 blocked. The 287 markdown rule cards split into done/blocked/no-signal; 98 blocked cards plus 100 blocked specs without a card page make the 198 blocked specs below.
+Note: the repo has 388 specs on tracked channels: 188 done (of which 127 counted tested results), 2 no signal and 198 blocked. The 288 markdown rule cards split into done/blocked/no-signal; 98 blocked cards plus 100 blocked specs without a card page make the 198 blocked specs below.
 
 ## Blocked rule cards by reason
 
@@ -167,7 +204,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | Algorithmic Trading With Jeff Swanson | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Critical Trading | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | 美股大数据 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 6 partly-testable claim(s) are one field short; 63 extracted claims; 50 blog posts, 9 stored transcripts | No |
-| Swing Trading and Coffee | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 17 partly-testable claim(s) are one field short; 240 extracted claims; 26 blog posts, 6 stored transcripts | No |
+| Swing Trading and Coffee | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 17 partly-testable claim(s) are one field short; 240 extracted claims; 26 blog posts, 9 stored transcripts | No |
 | Day Trading Geek | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 47 partly-testable claim(s) are one field short; 442 extracted claims; 14 blog posts, 14 stored transcripts | No |
 | Pursuit of Edge | 2 | 1 | 2 | 0 | Creator statement missing | no blocked spec; need 1 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | The Algorithmic Advantage | 1 | 2 | 2 | 0 | Creator statement missing | no blocked spec; need 2 new counted rule(s) from creator statements; 20 partly-testable claim(s) are one field short; 360 extracted claims; 90 blog posts, 0 stored transcripts | No |
@@ -181,7 +218,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | Simple Swing Trading | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 119 extracted claims; 3 blog posts, 12 stored transcripts | No |
 | 罗尼的图表 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 partly-testable claim(s) are one field short; 13 extracted claims; 20 blog posts, 5 stored transcripts | No |
 | HangukQuant Research | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 3 partly-testable claim(s) are one field short; 73 extracted claims; 153 blog posts, 0 stored transcripts | No |
-| Data Trader | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 92 extracted claims; 29 blog posts, 6 stored transcripts | No |
+| Data Trader | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 92 extracted claims; 29 blog posts, 7 stored transcripts | No |
 | Brooks Trading Course | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 12 blog posts, 143 stored transcripts | No |
 | Money or Life 美股频道 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 22 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | 美投讲美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 1213 blog posts, 1 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
@@ -191,7 +228,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 47 blog posts, 124 stored transcripts | No |
 | StockTalkwithJay美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 18 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | XTrader猫姐美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 19 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
-| 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 6 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
+| 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 8 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 
 ## Ranked work list: 10 steps that unlock the most channels for the least work
 

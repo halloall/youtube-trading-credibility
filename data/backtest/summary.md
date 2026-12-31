@@ -1,7 +1,7 @@
 # Backtest summary
 
-Generated: 2026-12-31T11:59:03+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 387; done: 187; no signal: 2; blocked: 198; not run: 0.
+Generated: 2026-12-31T12:57:31+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 388; done: 188; no signal: 2; blocked: 198; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +65,7 @@ Total specs: 387; done: 187; no signal: 2; blocked: 198; not run: 0.
 | 4848ec3bd05ff6d4 | 投机实验室 | XRP | 1d | mixed | quoted | 131 | 86 | 45 | 4.44% | 0.09 | -48.05% | 49.53% | 87.0% | -47.45% | -1.14% | done | literal | 5 | 0.09 | -47.38% | 49.04% | 87.0% | -47.04% | -0.64% |
 | 930afb32a1e0d7f1 | Quantified Strategies | GLD | 1d | mixed | quoted | 5561 | 1210 | 4350 | 35.75% | 0.66 | -98.23% | 98.26% | 87.0% | -94.69% | -66.53% | done | literal | 5 | 0.82 | -82.32% | 82.73% | 87.0% | -73.52% | -33.07% |
 | d379d4356341c598 | Quantified Strategies | GLD | 1d | mixed | quoted | 5561 | 1210 | 4350 | 35.75% | 0.66 | -98.23% | 98.26% | 87.0% | -94.69% | -66.53% | done | default | 5 | 0.82 | -82.32% | 82.73% | 87.0% | -73.52% | -33.07% |
+| e5a30d4755130bf1 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 761 | 0 | 412 | 30.34% | 0.75 | -77.28% | 85.45% | 84.5% | -69.49% | -25.56% | done | literal | 5 | 0.78 | -70.87% | 82.13% | 84.5% | -63.82% | -19.50% |
 | 6402cb3dff051450 | Quantified Strategies | SPY | monthly | mixed | quoted | 24 | 0 | 24 | 62.50% | 9.16 | 85.46% | 8.36% | 83.5% | 65.45% | 6.55% | done | default | 5 | 9.33 | 85.97% | 8.35% | 83.5% | 65.75% | 6.65% |
 | 44180427e6edbc57 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 1 | 0 | 1 | 100.00% | inf | 1.54% | 0.18% | 82.5% | 1.54% | 0.00% | done | literal | 5 | inf | 1.60% | 0.15% | 82.5% | 1.60% | 0.00% |
 | 6c1d84ff8f2ff1fb | 投机实验室 | BTC-USD | 4h | mixed | inferred | 1 | 0 | 1 | 100.00% | inf | 1.54% | 0.18% | 82.5% | 1.54% | 0.00% | done | literal | 5 | inf | 1.60% | 0.15% | 82.5% | 1.60% | 0.00% |

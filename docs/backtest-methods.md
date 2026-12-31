@@ -493,3 +493,41 @@ Totals: 11 of the 56 specs (4 groups, 1 channel) are now runnable and run; 1 spe
 unstated exit/stop; 44 specs in 26 groups (7 channels) remain blocked because
 they need a value, definition or pattern that the stored creator text does not
 state, so no parameter was guessed and no spec was run.
+
+## Claim-pool pass (2026-12-31)
+
+Screened the **477** testable claims that had no rule card and no spec at pass
+start (of 854 testable claims), in this order: 已泰 (1 counted rule, 2 away from
+the 3-rule gate), 投机实验室 (434 claims; already 28 counted), Algomatic Trading
+Database (20 claims, 5 counted), 罗尼交易指南 (13 claims, 3 counted), and the
+投机实验室 (Speculation Lab) alias (3 claims, same channel id). Second read of
+the stored claim text left **1** complete executable rule and **476** claims out.
+
+- **Built and run:** `e5a30d4755130bf1` (投机实验室, source video
+  `https://www.youtube.com/watch?v=T1CawPmNG-0`), BTC-USD 1d short. Entry
+  `prev_close_break` already requires the prior bearish bar and a close below
+  that bar's close, matching the stored quote's "价格泛红 ... 跌破前一日k线的收盘价".
+  Exit `prev_close_exit(lookback=1)` closes the short at the next open after a
+  close back above the prior day's close, matching "占上前一日k线的收盘价 ...
+  立刻止损离场". Stop and target are `none`; the quote states no separate price
+  stop or fixed target. All masks use only the current and prior completed bar,
+  and the `prev_close_break` signal bar closes before the next-open fill (no
+  look-ahead). The quote's earlier small-size trial entry on a gap-up reversal
+  is not modeled. The stored claim record supplies BTC and daily; the quote's
+  prior-day K-line close and multi-day text imply daily bars. The spec was built
+  from the rule card by the normal claims batch runner (no new engine block) and
+  produced 412 trades, profit factor 0.7474 at 5 bp and 0.7790 at 2 bp, total
+  return -77.28% / -70.87%; it is one counted rule (投机实验室 28 -> 29).
+- **Left out (476):** 226 already represented by a same-source tested rule (225
+  in already-tested clusters plus 1 sibling of the new rule); 210 not a complete
+  executable rule on second read (130 missing asset/timeframe/direction, 28
+  order-flow/order-block dependent, 16 range or alternative parameters, 15
+  undefined chart pattern/support-resistance, 9 example-only, 12 other vague or
+  discretionary); 40 with core fields but no stored series for the stated asset
+  or interval (for example BTC 15m/1h, ETH 15m, BTC/ETH 5m, ES/SPY 5m, NQ
+  daily/5m/1h, GOLD daily/15m/1m, EURUSD 15m/4h/1h). Near-complete examples left
+  out: the BTC 15m pivot-point claim `b0edc5923d4820c4` leaves the stop as an
+  undefined "SE" or short-term low/high alternative and the target as "2:1 or
+  better"; the wedge and trend-day claims lack pattern/entry thresholds.
+- No label, verdict threshold, band definition, fee, cost, cap or multiple-testing
+  N was changed; no claim file or price series was edited or fetched.

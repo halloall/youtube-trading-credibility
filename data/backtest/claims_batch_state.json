@@ -1,6 +1,6 @@
 {
   "schema": "claims-batch-state-v1",
-  "updated_at": "2026-12-31T11:59:04+00:00",
+  "updated_at": "2026-12-31T12:57:31+00:00",
   "index_dirty": false,
   "claims": {
     "00858751e26b8a58": {
@@ -1719,6 +1719,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "e5a30d4755130bf1": {
+      "card_path": "docs/strategies/e5a30d4755130bf1.md",
+      "card_sha256": "667808d48a4e1027f1fb19261f73f033fdcd07f80f647715e51213b8be108287",
+      "spec_path": "specs/e5a30d4755130bf1.yaml",
+      "cluster_id": "cl_98a3683743d3",
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/e5a30d4755130bf1.json",
+      "first_seen_at": "2026-12-31T12:56:53+00:00",
+      "last_run_at": "2026-12-31T12:57:19+00:00"
+    },
     "e6e8d17e140af61c": {
       "card_path": "docs/strategies/e6e8d17e140af61c.md",
       "card_sha256": "0604ed3773aac46393ba8de3d15f9dfcda0004237f3a9661e9be3d6ddfcfc192",
@@ -1942,12 +1955,12 @@
     }
   },
   "last_run": {
-    "run_at": "2026-12-31T11:58:48+00:00",
+    "run_at": "2026-12-31T12:57:16+00:00",
     "cards_only": false,
     "handled_claims": 1,
     "claims_tested": 1,
     "ran_claim_ids": [
-      "9f0f91ea1eff81ac"
+      "e5a30d4755130bf1"
     ],
     "no_signal_claim_ids": [],
     "blocked_claim_ids": [],
@@ -1956,14 +1969,14 @@
     "deferred_claim_ids": [],
     "skipped_counts": {
       "already_blocked": 197,
-      "already_done": 72,
+      "already_done": 73,
       "already_has_result": 114,
       "already_no_signal": 2,
-      "missing_rule_card": 470
+      "missing_rule_card": 476
     },
-    "results_index_rows": 387,
-    "results_index_bytes": 32772,
-    "wall_seconds": 15.66,
+    "results_index_rows": 388,
+    "results_index_bytes": 32892,
+    "wall_seconds": 14.65,
     "max_wall_minutes": 25.0
   }
 }

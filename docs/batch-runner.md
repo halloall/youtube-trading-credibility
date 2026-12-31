@@ -73,12 +73,12 @@ Use `run_status` to filter; blocked rows have no metrics. `data/backtest/summary
 
 ## Current coverage (2026-12-31)
 
-- Numeric-rule default pass (2026-12-31): reviewed the 30 numeric-rule blocked specs; **8 moved to ready and ran** (`scripts/backtest/apply_stated_defaults.py` writes the defaults and the 22 blocked reasons; list in `docs/backtest-status.md`). The 7 claims with a claim record were tested by the normal claims batch runner (7 done, 0 error, 0 no signal, 0 deferred, 19.6 s). `9d27f260b2d41899` has no claim record in `data/claims/index.jsonl`, so the batch runner skips it as `claim_not_found`; it ran through `scripts/backtest/run.py` on the same engine. No threshold, cap, cost, engine or data change.
-- Specs: **366** = 155 `done`, 2 `no_signal`, 209 `blocked`, 0 `not_run` (before: 147 / 2 / 217 / 0).
-- Rule cards: **266** = 155 done, 109 blocked, 2 no signal, 0 ready or pending backtest (257 cards are on testable claims; 9 are on other or retired claims).
-- Testable claims: **821**. **257** have a rule card and **564** have no rule card. In the runner report **465** testable claims skip as `missing_rule_card` (`投机实验室` 434, Algomatic Trading Database 20, 罗尼交易指南 11); the other 99 without cards already have blocked specs or results.
-- The next normal run is a no-op: `pending_before` is 0; it skips 41 `already_done`, 114 `already_has_result`, 208 `already_blocked`, 2 `already_no_signal` and 465 `missing_rule_card`.
-- Scorecards (12 channels): N = 155, 99 counted claims, 79,302 counted trades; median counted-claim profit factor / total return 0.854 / -13.57% at 5 bp and 0.968 / -2.14% at 2 bp; bands **6 black / 6 gray / 0 red** at both cost levels.
+- Claim-pool pass (2026-12-31): screened the **477** testable claims with no rule card or spec. **1** (`e5a30d4755130bf1`, 投机实验室 BTC-USD 1d short) had a full runnable rule, became a spec and ran through the normal batch runner (1 done, 0 error, 0 no signal, 0 blocked, 412 trades; profit factor 0.7474 at 5 bp and 0.7790 at 2 bp; 1 new counted rule). **476** left out: 226 already represented by a same-source tested rule, 210 incomplete on second read, 40 stated series not stored. No parameter guessed; no label, threshold, fee, cost, cap or N change.
+- Specs: **388** = 188 `done`, 2 `no_signal`, 198 `blocked`, 0 `not_run`.
+- Rule cards: **288** = 188 done, 98 blocked, 2 no signal, 0 ready or pending backtest (all 288 are on testable claims; blocked specs without a card page = 100).
+- Testable claims: **854**. **288** have a rule card and **566** have no rule card; in the runner report **476** testable claims skip as `missing_rule_card` and the other 90 without cards already have blocked specs or results.
+- The next normal run is a no-op: `pending_before` is 0; it skips `already_done`, `already_has_result`, `already_blocked`, `already_no_signal` and `missing_rule_card`.
+- Scorecards (21 channels with tested claims): N = 188, 127 counted claims, 92,126 counted trades; bands **6 black / 15 gray / 0 red** at both cost levels. Evidence gaps: 39 tracked channels, 8 channels 1 rule short of 3 and 3 channels 2 short.
 
 ## Workflow
 
