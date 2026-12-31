@@ -40,7 +40,7 @@ Python 3.12, managed with uv (`pyproject.toml`, `uv.lock`); `requirements.txt` l
 | `src/youtube/ytdlp.py` | yt-dlp wrapper: flat channel listing, metadata, ONE subtitle language per video, audio download; error classification (blocked / rate_limited / unavailable / ...), retries with backoff, optional upgrade-on-fail. |
 | `src/youtube/transcript.py` | Caption track choice: manual captions first, then auto captions; language priority = channel language, then `en`, `zh-Hans`, `zh-Hant`. Exactly one language key is requested per video. |
 | `src/youtube/whisper.py` | Opt-in fallback: audio -> ffmpeg 16 kHz mono WAV -> faster-whisper `small` on CPU `int8`; source = `whisper`. |
-| `src/youtube/proxy_pool.py` | Shared free HTTP/SOCKS5 proxy pool and yt-dlp audio path (fallback when savenow fails or is off): pulls hourly-tested lists, probes with honest bot UA, keeps a health record per proxy, drops dead/stale entries, cap 200 entries, re-probes when older than 4 h, saves `data/youtube/proxy_pool.json`; CLI `scripts/youtube/proxy_pool.py`. `webdl.py` re-exports the old proxy names. |
+| `src/youtube/proxy_pool.py` | Shared free HTTP/SOCKS5 proxy pool and yt-dlp audio path (fallback when savenow fails or is off): pulls 20 auto-tested lists (since 2026-12-31 incl. solproxy residential/mobile/datacenter and proxmint all), probes with honest bot UA, keeps a health record per proxy, drops dead/stale entries, cap 200 entries, re-probes when older than 4 h, saves `data/youtube/proxy_pool.json`; CLI `scripts/youtube/proxy_pool.py`. `webdl.py` re-exports the old proxy names. |
 | `src/youtube/webdl.py` | loader.to / p.savenow.to audio download client (first audio route for whisper when `--webdl-max-requests` > 0; API key `VIDEODOWNLOADAPI_KEY`): `fetch_audio` polls `progress_url` (2 s, 180 s timeout), `fetch_audio_file` writes a temp mp3; request ledger `data/youtube/webdl_usage.json` and budget (`--webdl-max-requests`, `--webdl-monthly-cap`). |
 | `src/youtube/discovery.py` | Creator discovery parsers and ranking: YouTube channel/video search HTML, channel pages (related channels, bio links, counts), RSS, watch caption probe, blog/Substack feed discovery, X account list from links, cheap rule signal, candidate YAML merge. |
 | `src/youtube/apify.py` | Apify actor `johnvc/YoutubeTranscripts` source: up to 100 video ids per run, transcript + metadata mapping, result cache, run ledger and budget. |
@@ -206,6 +206,53 @@ Code changes this pass: usable proxies rank by successful audio downloads (`down
 - Priority: used after savenow when `--webdl-max-requests > 0` and savenow fails, and used first when webdl is off (default 0). Enabling webdl also activates whisper; the pool is active whenever whisper is active on a whisper-capable source (`auto`, `apify`, `whisper`). The pool stays capped at 200 entries with its health records.
 - Security: free proxies can read and change traffic. Use them only for public video fetch; never send logins, keys or payment data through them. The savenow API key is never sent through a proxy.
 - Tests: `tests/youtube/test_proxy_pool.py` (health counters, 200 cap, dead/stale drop, bench and freshness, re-check existing, saved-pool reuse, scheduled re-probe, download health, list parsing) and `tests/youtube/test_proxy.py` (probe filter, SSL self-signed drop, size/ftyp/duration checks, max tries, savenow-first order with proxy fallback).
+
+### Blocked-row drain pass 3 (2026-12-31, 03:03-04:25 UTC, 0 spend)
+
+Start: **113 blocked rows / 2,240.5 effective audio minutes** (all `route: whisper`, `captions_blocked`), catalog 1,562 rows / 924 transcripts (131 whisper). No paid spend, no keys, webdl off, no Apify or Supadata calls.
+
+New proxy sources (added first in `PROXY_SOURCES`, the existing 16 sources kept in place; details in `docs/youtube-download-sources.md`): `solproxy/sol-free-proxy-list` `mobile.txt` / `residential.txt` / `datacenter.txt` (mobile-carrier, home-ISP and hosting labels; README: each proxy passed a live HTTPS test on solproxy.net, list refreshed **every minute**, sorted fastest first; no licence file, public list, link only) and `proxmint/free-proxy-list` `proxies/all.txt` (http/https/socks4/socks5 with scheme; re-validated **every 30 minutes** by a real HTTP request through it to their own echo endpoint; CC-BY-4.0 with attribution). Every source has a note in `PROXY_SOURCE_LICENSES` (source and test frequency), also stored in the pool file `last_refresh.by_source.<name>.license`. The JSON mirrors (`proxies.json`, `all.json`) hold the same entries and are not fetched separately.
+
+Wide `--verify-audio --probe-limit 400 --audio-workers 16 --audio-timeout 90` refreshes with all 20 sources, each run when usable audio-aware proxies fell to 0. Per-source values are tested / watch-alive / audio-capable:
+
+| Refresh (UTC) | Tested | Watch-alive | Audio-capable | solproxy mobile | solproxy residential | proxmint all | solproxy datacenter | Old 16 sources | Kept proxies (source) |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| 03:11:11Z | 5,293 | 40 | 5 | 21 / 1 / 1 | 185 / 2 / 0 | 400 / 5 / 0 | 400 / 1 / 1 | 4,287 / 31 / 3 | `122.187.52.182:8080` (solproxy-mobile), `31.57.228.100:8080` (solproxy-datacenter), `179.49.115.201:8080` (monosans-http), `144.79.95.211:8080` (mzyui-working-http), `34.101.229.7:80` (proxyscrape-http) |
+| 04:08:07Z | 5,315 | 59 | 5 | 21 / 2 / 0 | 152 / 1 / 1 | 400 / 5 / 0 | 400 / 0 / 0 | 4,340 / 50 / 3 (+ 1 pool-recheck audio: `31.57.228.100:8080`) | `31.57.228.100:8080` (solproxy-datacenter, recheck, downloads 4), `179.49.115.201:8080` (aliilapro-http), `202.57.2.19:443` (solproxy-residential), `102.0.36.148:8080` (monosans-http), `185.200.38.201:8080` (ercin-http) |
+
+New-source totals: 03:11:11Z 1,006 tested / 9 watch-alive / 2 audio-capable; 04:08:07Z 973 / 8 / 1. Old-source numbers include the pool-recheck row in tested/watch-alive; its audio-capable proxy is the old solproxy-datacenter entry `31.57.228.100:8080`. Per-proxy audio try results are in the pool file `last_refresh.audio_results`.
+
+freeapi.pro/transcribe (keyless; tested 03:04-03:10 UTC on 3 blocked queue rows `1QVRfxziw1I`, `a_YWF3hWDCg`, `1WT2BJgjU54`): YouTube-link route (`{"youtube": URL}`) returned **HTTP 502** `error code: 502` in 1.0 s / 2.08 s / 1.57 s on the cloud VM and 2.09 s / 1.43 s / 1.40 s on a GitHub Actions runner (run `52891662047`); audio data-URL route returned **HTTP 401** `{"error": "All backup keys were rejected."}` for the 9,195,112-byte m4a of `1QVRfxziw1I`, a 12 s mp3 clip and a 1 s WAV from the runner (1.9-8.0 s). The same failure appears from the cloud VM and the GitHub Actions runner, so the service is failing, not the IP. Not wired in (no code, no daily cap); `data/youtube/freeapi_probe.json` keeps the runner record. Full detail in `docs/youtube-download-sources.md`.
+
+Drain: local one-video batches (`--source whisper --whisper --resume --proxy-max-tries 8 --proxy-pool-size 120 --webdl-max-requests 0 --whisper-max-wall-minutes 4.5 --whisper-max-videos 1`), each inside a 275 s shell timeout, GitHub Actions checked idle first (no backfill active), webdl off, no paid calls. From batch 9, each batch used `--channel <id>` of the shortest queued row to avoid RSS 503 retries of the other channels. 15 batches:
+
+| Batch | Video | Duration | Result | Audio min | Wall min | Realtime | Chars | Audio proxy |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 1-2 | `1QVRfxziw1I` | 569 s | terminal `unavailable/no_speech` (whisper 0 chars, silent chart example; audio cached and reused) | 9.5 | 1.0 | — | 0 | `122.187.52.182:8080` |
+| 3-4 | `a_YWF3hWDCg` | 614 s | transcript (Swing Trading and Coffee, en) | 10.2 | 1.0 | 0.094x | 8,801 | `122.187.52.182:8080` |
+| 5-9 | `1WT2BJgjU54` | 619 s | transcript (投机实验室, zh-Hans) | 10.3 | 1.5 | 0.149x | 3,569 | `31.57.228.100:8080` |
+| 10 | `bF2IR82aD9I` | 621 s | transcript (Data Trader, en) | 10.3 | 1.4 | 0.137x | 11,464 | `31.57.228.100:8080` |
+| 11-12 | `wbhudlPUNy4` | 632 s | transcript (Data Trader, en) | 10.5 | 1.3 | 0.120x | 10,575 | `31.57.228.100:8080` |
+| 13 | `EGrErRRVBgg` | 649 s | transcript (罗尼交易指南, zh-Hans) | 10.8 | 1.5 | 0.139x | 3,036 | `31.57.228.100:8080` |
+| 14 | `AFv2XSw4bpk` | 658 s | transcript (Swing Trading and Coffee, en) | 10.9 | 1.4 | 0.129x | 9,108 | `31.57.228.100:8080` |
+| 15 | `38-431ysWik` | 659 s | transcript (The Inner Circle Trader, en) | 11.0 | 1.2 | 0.111x | 8,808 | `31.57.228.100:8080` |
+| Total | 7 transcripts + 1 silent row | — | 8 rows left the queue | **74.0** | **9.3** | **0.126x** | **55,361** | 6 solproxy-datacenter + 1 solproxy-mobile |
+
+Proxy life: `122.187.52.182:8080` (solproxy-mobile) delivered `1QVRfxziw1I` and `a_YWF3hWDCg` audio, failed `1WT2BJgjU54` (180 s) and was benched; old-source `144.79.95.211:8080`, `179.49.115.201:8080` and `34.101.229.7:80` failed `1WT2BJgjU54` / `wbhudlPUNy4` after passing the audio test and were benched (0 transcripts this pass); `31.57.228.100:8080` (solproxy-datacenter) delivered 6 transcripts (`1WT2BJgjU54`, `bF2IR82aD9I`, `wbhudlPUNy4`, `EGrErRRVBgg`, `AFv2XSw4bpk`, `38-431ysWik`), failed once on `wbhudlPUNy4`, was re-tested at 04:08:07Z and kept delivering. `wbhudlPUNy4` first failed with no working proxy at batch 11 (pool 0 usable) and succeeded after the second refresh.
+
+Code changes this pass: new proxy sources with licence/test-frequency notes and tests; whisper empty result after real audio now marks the row terminal `unavailable/no_speech`, removes the audio cache and lets it leave the queue (otherwise `1QVRfxziw1I` would stay at the queue head and be retried every batch). Tests: `tests/youtube/test_proxy.py` (new source URLs, licence and frequency notes) and `tests/youtube/test_proxy_pool.py`.
+
+| Measure | Before pass | After pass |
+| --- | --- | --- |
+| Rows blocked (queue) | 113 queue rows (`route: whisper`, `captions_blocked`) | 105 queue rows (all `route: whisper`, `captions_blocked`) |
+| Audio minutes left (effective) | 2,240.5 min | 2,156.8 min |
+| Rows attempted | — | 8 distinct rows in 15 one-video batches |
+| Rows drained | — | 7 transcripts + 1 terminal `no_speech` (8 rows left the queue; 74.0 audio min, 9.3 wall min, 0.126x, 55,361 chars) |
+| Route used | — | proxy (free proxy pool + yt-dlp -> whisper; all 7 audio downloads via new-source proxies; webdl off, 0 paid) |
+
+- Catalog 1,564 rows / 931 transcripts (138 whisper); manifest and `data/youtube/whisper_status.json` current (updated_at 04:25:01Z, queue_size 105, remaining_effective_minutes 2,156.8). `data/youtube/proxy_pool.json` holds the 04:08:07Z audio-verified refresh: 5 audio-capable entries, all fresh (`31.57.228.100:8080` downloads 4, `179.49.115.201:8080` downloads 2, three entries downloads 1). Two new RSS rows arrived during the run (1,562 -> 1,564 catalog rows).
+- Proxy-type verdict: the residential/mobile label is **not** the main blocker. New lists gave 2 of 5 audio-capable at 03:11:11Z (mobile + datacenter) and 1 of 5 fresh plus 1 recheck (residential + datacenter) at 04:08:07Z; residential itself gave 0 then 1. All 7 transcripts used new-source proxies, so the new sources help, but every proxy still fails after a few videos and a wide refresh yields only ~5 audio-capable proxies per 5,000+ probes. The cap remains free-proxy lifetime and yield, not the proxy type label.
+- Temp probe and push workflows removed; `data/youtube/freeapi_probe.json` is the only retained probe record.
 
 ### webdl + whisper (`src/youtube/webdl.py`, first audio option when enabled)
 

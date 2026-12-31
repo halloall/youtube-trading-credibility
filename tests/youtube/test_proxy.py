@@ -77,8 +77,10 @@ def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
     from youtube.webdl import PROXY_SOURCES
 
     names = [name for name, _url, _scheme in PROXY_SOURCES]
-    assert names[:3] == ["monosans-http", "aliilapro-http", "roosterkid-https"]
+    assert names[:4] == ["solproxy-mobile", "solproxy-residential", "proxmint-all", "solproxy-datacenter"]
     assert names[-3:] == ["monosans-socks5", "proxifly-http", "proxyscrape-http"]
+    for kept_source in ("monosans-http", "aliilapro-http", "roosterkid-https"):
+        assert kept_source in names
     for new_source in (
         "vann-youtube-http",
         "vann-youtube-https",
@@ -96,8 +98,8 @@ def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
 
     assert set(names) <= set(PROXY_SOURCE_LICENSES)
     assert all(PROXY_SOURCE_LICENSES[name] for name in names)
-    assert "ALIILAPRO/Proxy" in PROXY_SOURCES[1][1]
-    assert "roosterkid/openproxylist" in PROXY_SOURCES[2][1]
+    assert "ALIILAPRO/Proxy" in PROXY_SOURCES[5][1]
+    assert "roosterkid/openproxylist" in PROXY_SOURCES[6][1]
     lists = {source[1]: [f"10.0.{i}.{j}:8080" for j in range(1, 6)] for i, source in enumerate(PROXY_SOURCES)}
     urls: list[str] = []
     probed: list[str] = []
@@ -120,7 +122,22 @@ def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
     assert probed == expected_probed
     assert got == ["http://10.0.1.1:8080"]
     cache = json.loads(proxy_pool_path(tmp_path).read_text())
-    assert cache["proxies"]["http://10.0.1.1:8080"]["source"] == "aliilapro-http"
+    assert cache["proxies"]["http://10.0.1.1:8080"]["source"] == names[1]
+
+
+def test_residential_and_mobile_sources_have_source_and_test_frequency_notes():
+    from youtube.webdl import PROXY_SOURCE_LICENSES, PROXY_SOURCES
+
+    by_name = {name: (url, scheme) for name, url, scheme in PROXY_SOURCES}
+    assert by_name["solproxy-mobile"][0].endswith("/solproxy/sol-free-proxy-list/main/mobile.txt")
+    assert by_name["solproxy-residential"][0].endswith("/solproxy/sol-free-proxy-list/main/residential.txt")
+    assert by_name["solproxy-datacenter"][0].endswith("/solproxy/sol-free-proxy-list/main/datacenter.txt")
+    assert by_name["proxmint-all"][0].endswith("/proxmint/free-proxy-list/main/proxies/all.txt")
+    for name in ("solproxy-mobile", "solproxy-residential", "solproxy-datacenter"):
+        assert "solproxy/sol-free-proxy-list" in PROXY_SOURCE_LICENSES[name]
+        assert "every minute" in PROXY_SOURCE_LICENSES[name]
+    assert "CC-BY-4.0" in PROXY_SOURCE_LICENSES["proxmint-all"]
+    assert "every 30 minutes" in PROXY_SOURCE_LICENSES["proxmint-all"]
 
 
 def test_source_fetch_failure_falls_through_to_next_source(tmp_path):
@@ -719,6 +736,37 @@ def test_audio_failure_keeps_captions_off_row_queued(tmp_path, monkeypatch):
     assert transcribe_calls == []
     assert row["transcript_status"] == "pending"
     assert row["transcript_reason"] == "no_captions"
+
+
+def test_silent_whisper_audio_marks_row_terminal_and_clears_cache(tmp_path, monkeypatch):
+    import youtube.runner as runner_mod
+
+    def fake_empty(audio_path, workdir, **kwargs):
+        return {"text": "", "segments": [], "language": "en", "partial": False, "transcribed_seconds": 34.0}
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_empty)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    proxy_pool = make_pool(
+        data_dir,
+        max_tries=1,
+        list_fetcher=lambda url: ["http://good:8086"],
+        probe_fn=lambda proxy, vid: True,
+        attempt_fn=lambda proxy, vid, workdir: make_audio(workdir / f"{vid}.m4a"),
+        duration_probe=lambda p: 34.0,
+    )
+    fetcher, channel = _make_fetcher(data_dir, monkeypatch, proxy_pool=proxy_pool)
+    fetcher.catalog["4a_80du_GCg"].update(
+        {"transcript_status": "failed", "transcript_reason": "captions_blocked", "route": "whisper"}
+    )
+    outcome = fetcher.process_video("4a_80du_GCg", channel)
+    assert outcome == "unavailable"
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "unavailable"
+    assert kept["transcript_reason"] == "no_speech"
+    assert kept["route"] is None
+    assert "no speech" in kept["transcript_error"]
+    assert not (data_dir / "audio_cache" / "4a_80du_GCg").exists()
 
 
 def test_captions_blocked_row_stays_queued_when_proxy_pool_exhausted(tmp_path, monkeypatch):

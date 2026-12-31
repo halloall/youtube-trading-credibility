@@ -152,15 +152,27 @@ WEBDL_USAGE_FILENAME = "webdl_usage.json"
 
 # Free HTTP proxy pool for yt-dlp audio downloads (no key, no cost).
 # Only use free proxies for public video fetches; never for logins, keys or payments.
-# Sources in probe order: hourly-tested monosans http first, then the two sources that
-# measured best in the 2026-12-30 watch-page probe (ALIILAPRO HTTP, roosterkid HTTPS),
-# then the 2026-12-30 wide round of GitHub lists that auto-test their own proxies
-# (Vann-Dev checked against YouTube, iplocate, ProxyHatCom, mzyui working subset,
-# didsoft, elliottophellia, maximilianfeix, ErcinDedeoglu), then monosans socks5,
-# proxifly and raw proxyscrape last.
+# Sources in probe order: first the 2026-12-31 residential/mobile-labelled lists
+# (solproxy/sol-free-proxy-list re-tested every minute: mobile, residential,
+# datacenter; proxmint/free-proxy-list re-validated every 30 minutes: all
+# protocols), then hourly-tested monosans http, then the two sources that
+# measured best in the 2026-12-30 watch-page probe (ALIILAPRO HTTP, roosterkid
+# HTTPS), then the 2026-12-30 wide round of GitHub lists that auto-test their
+# own proxies (Vann-Dev checked against YouTube, iplocate, ProxyHatCom, mzyui
+# working subset, didsoft, elliottophellia, maximilianfeix, ErcinDedeoglu), then
+# monosans socks5, proxifly and raw proxyscrape last.
+# Every source tests its own proxies before publishing them.
 # A source list is already sorted fastest first, so only the first N entries from each
 # source are probed (N = --proxy-pool-size, default 120).
 PROXY_SOURCES = (
+    ("solproxy-mobile", "https://raw.githubusercontent.com/solproxy/sol-free-proxy-list/main/mobile.txt", "http"),
+    ("solproxy-residential", "https://raw.githubusercontent.com/solproxy/sol-free-proxy-list/main/residential.txt", "http"),
+    (
+        "proxmint-all",
+        "https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/all.txt",
+        "http",
+    ),
+    ("solproxy-datacenter", "https://raw.githubusercontent.com/solproxy/sol-free-proxy-list/main/datacenter.txt", "http"),
     ("monosans-http", "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt", "http"),
     ("aliilapro-http", "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt", "http"),
     ("roosterkid-https", "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt", "http"),
@@ -185,6 +197,10 @@ PROXY_SOURCES = (
 )
 # Licence note for every source list (shown in the pool file by_source entries and docs).
 PROXY_SOURCE_LICENSES = {
+    "solproxy-mobile": "No licence file (solproxy/sol-free-proxy-list; public list, link only; re-tested every minute)",
+    "solproxy-residential": "No licence file (solproxy/sol-free-proxy-list; public list, link only; re-tested every minute)",
+    "solproxy-datacenter": "No licence file (solproxy/sol-free-proxy-list; public list, link only; re-tested every minute)",
+    "proxmint-all": "CC-BY-4.0 (proxmint/free-proxy-list; attribution in docs; re-validated every 30 minutes)",
     "monosans-http": "MIT (monosans/proxy-list)",
     "aliilapro-http": "MIT (ALIILAPRO/Proxy)",
     "roosterkid-https": "No licence file (roosterkid/openproxylist; public list, link only)",

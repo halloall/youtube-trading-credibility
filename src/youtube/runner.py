@@ -1480,7 +1480,35 @@ class Fetcher:
         if partial:
             self.whisper_partial += 1
         if not result.get("text") or not result.get("segments"):
-            return None
+            # Whisper ran on real audio and found no speech (for example a silent
+            # chart-only example video).  Mark the row terminal so it leaves the
+            # whisper queue instead of being retried at the head on every batch.
+            audio_route = "cache" if used_cache else "proxy" if used_proxy else "webdl" if used_webdl else "direct"
+            fetched_at = utcnow_iso()
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": row.get("channel_name") or channel.name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": "no_speech",
+                        "transcript_error": f"whisper found no speech in audio ({audio_route})",
+                        "route": None,
+                        "updated_at": fetched_at,
+                    }
+                ]
+            )
+            self._persist_after_transcript()
+            shutil.rmtree(workdir, ignore_errors=True)
+            stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            self.log(
+                f"[no-speech] {channel.name} | {video_id} | whisper found no speech "
+                f"({audio_route}, {int(transcribed_seconds or 0)}s)"
+            )
+            return "unavailable"
 
         fetched_at = utcnow_iso()
         language = result.get("language") or channel.lang or None
