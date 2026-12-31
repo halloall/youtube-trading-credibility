@@ -363,9 +363,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "tested_rule_rows": 4,
         "rule_cards": 5,
         "family_pages": 0,
-        "part1_pages": 5,
+        "part1_pages": 6,
         "part2_pages": 7,
-        "pages": 26,
+        "pages": 27,
     }
     for name in (
         "index.html",
@@ -429,6 +429,8 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "Forward record (1 week, 1 month, 1 quarter, 1 year)" in creators
     assert "Strategies tested because of this creator" in creators
     assert 'href="creators/ranking.html"' in creators
+    assert 'href="creators/forward-audit.html"' in creators
+    assert "Forward calls: did they come true" in creators
 
     # Part 1 evidence ranking page: title, method, weights, gate, tables, every channel.
     ranking = (out / "creators/ranking.html").read_text(encoding="utf-8")
@@ -448,6 +450,18 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "Good Channel" in ranking and "Black Channel" in ranking and "Gray Channel" in ranking
     assert "../channels/UCgood.html" in ranking
     assert 'href="../creators.html"' in ranking and 'href="../style.css"' in ranking
+    assert 'href="forward-audit.html"' in ranking
+    assert "Forward calls: did they come true" in ranking
+
+    # Part 1 forward-call audit page: built and linked, with the definition and empty state.
+    audit_page = (out / "creators/forward-audit.html").read_text(encoding="utf-8")
+    assert "<h1>Forward calls: did they come true</h1>" in audit_page
+    assert "Per-channel audit" in audit_page
+    assert "20 example calls checked" in audit_page
+    assert "Findings" in audit_page
+    assert "No stored forward calls found." in audit_page
+    assert "No fees or slippage are applied" in audit_page
+    assert 'href="../creators.html"' in audit_page
 
     # Part 2 page: tested strategies ordered by evidence score, with family, numbers, costs and creators.
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
@@ -558,9 +572,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
     printed = capsys.readouterr().out
     assert "published channels=3 tested_claims=7 total_trades=620" in printed
-    assert "part1_pages=5" in printed and "part2_pages=7" in printed
-    assert "rule_cards=5" in printed and "pages=26" in printed
-    assert "Part 1: 5 pages; Part 2: 7 pages" in printed
+    assert "part1_pages=6" in printed and "part2_pages=7" in printed
+    assert "rule_cards=5" in printed and "pages=27" in printed
+    assert "Part 1: 6 pages; Part 2: 7 pages" in printed
     assert (other_out / "index.html").is_file()
 
 
@@ -759,7 +773,7 @@ def test_family_config_names_are_used_when_present(tmp_path: Path):
     out = root / "site"
     assert counts["family_pages"] == 1
     assert counts["part2_pages"] == 8
-    assert counts["pages"] == 27
+    assert counts["pages"] == 28
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
     assert "Test family name" in part2
     assert "The site tests 4 different rules grouped into 1 family." in part2

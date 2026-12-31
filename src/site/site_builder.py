@@ -18,6 +18,7 @@ from typing import Any
 
 import yaml
 
+from forward.audit import build_forward_audit
 from scoring.creator_ranking import build_creator_ranking, label_agreement
 from scoring.forward_bands import (
     FORWARD_MIN_HIT_RATE,
@@ -31,9 +32,11 @@ CREATOR_BAND_ORDER = ("red", "gray", "black")
 PART1_TITLE = "Creators: who to follow"
 PART2_TITLE = "Strategies and ideas: what tested well"
 RANKING_TITLE = "Creators: ranked by evidence"
+FORWARD_AUDIT_TITLE = "Forward calls: did they come true"
 PART1_FILE = "creators.html"
 PART2_FILE = "strategies.html"
 RANKING_FILE = "creators/ranking.html"
+FORWARD_AUDIT_FILE = "creators/forward-audit.html"
 # Fallback family names from the engine entry block when config/strategy_families.yaml is absent.
 FAMILY_LABELS = {
     "ma_cross": "Moving-average cross",
@@ -273,6 +276,7 @@ def collect_extra_channel_pages(
     root: Path,
     index: dict[str, Any],
     forward: dict[str, Any] | None,
+    audit_channels: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Return tracked, forward and claims channels that have no scorecard page."""
     existing = index.get("channels") or []
@@ -291,6 +295,14 @@ def collect_extra_channel_pages(
                         "channel_id": str(item.get("channel_id") or "").strip(),
                     }
                 )
+    for item in audit_channels or []:
+        if isinstance(item, dict):
+            candidates.append(
+                {
+                    "name": str(item.get("name") or item.get("channel") or "").strip(),
+                    "channel_id": str(item.get("channel_id") or "").strip(),
+                }
+            )
     claim_channels = _load_claim_channels(root)
     candidates.extend(claim_channels)
 
@@ -1369,6 +1381,8 @@ def render_creators_page(
         "Each strategy links to its strategy page.</p>",
         f'<p><a class="row-link" href="{RANKING_FILE}">{esc(RANKING_TITLE)} →</a> '
         "<span class=\"muted\">Every channel ordered by one evidence score, with its sample sizes, the method and the fixed weights.</span></p>",
+        f'<p><a class="row-link" href="{FORWARD_AUDIT_FILE}">{esc(FORWARD_AUDIT_TITLE)} →</a> '
+        "<span class=\"muted\">Call-by-call audit of stored forward calls against stored daily prices, with per-channel hit rates, median returns and 20 example calls.</span></p>",
         f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} A forward band is gray when there are fewer than '
         f"{FORWARD_MIN_SCORED_CALLS} scored calls at that horizon.</p>",
     ]
@@ -1553,6 +1567,8 @@ def render_ranking_page(
     parts = [
         '<p class="back"><a href="../creators.html">← Creators: who to follow</a></p>',
         f"<h1>{esc(RANKING_TITLE)}</h1>",
+        '<p><a class="row-link" href="forward-audit.html">Forward calls: did they come true →</a> '
+        '<span class="muted">Call-by-call audit of stored forward calls against stored daily prices.</span></p>',
         "<p>Every Part 1 channel is shown, split by an evidence gate. A channel enters the main ranked "
         "list only when it has at least 3 counted tested rules. Channels with fewer than 3 stay visible "
         "in the separate <strong>Too little evidence</strong> table and do not get a main rank. The current "
@@ -1692,6 +1708,328 @@ def render_ranking_page(
     parts.append(
         '<p class="muted">Ranking built from stored data only. No result is investment advice.</p>'
     )
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Forward-call audit page (Part 1)
+# ---------------------------------------------------------------------------
+
+def _short_text(value: Any, limit: int = 180) -> str:
+    text = str(value or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def _audit_channel_href(name: str, channel_id: str) -> str:
+    try:
+        return f"../channels/{channel_filename({'name': name, 'channel_id': channel_id})}"
+    except SiteBuildError:
+        return ""
+
+
+def _audit_channel_link(name: str, channel_id: str) -> str:
+    if not channel_id:
+        return esc(name)
+    href = _audit_channel_href(name, channel_id)
+    if href:
+        return f'<a href="{esc(href)}">{esc(name)}</a>'
+    return esc(name)
+
+
+def _audit_rate_cell(horizon: dict[str, Any]) -> str:
+    n = int(horizon.get("n") or 0)
+    if n == 0 or horizon.get("hit_rate") is None:
+        return "— (n=0)"
+    return f"{esc(fmt_pct(horizon.get('hit_rate'), 1))} (n={esc(fmt_int(n))})"
+
+
+def _audit_median_cell(horizon: dict[str, Any]) -> str:
+    n = int(horizon.get("n") or 0)
+    value = horizon.get("median_realised_return")
+    if n == 0 or value is None:
+        return "— (n=0)"
+    return f"{esc(fmt_signed_pct(value, 2))} (n={esc(fmt_int(n))})"
+
+
+def _audit_no_data_cell(no_data: int, calls: int) -> str:
+    if calls <= 0:
+        return "— (0/0)"
+    share = no_data / calls
+    return f"{esc(fmt_pct(share, 1))} ({esc(fmt_int(no_data))}/{esc(fmt_int(calls))})"
+
+
+def _audit_channel_row_html(channel: dict[str, Any], horizon_meta: list[dict[str, Any]]) -> str:
+    calls = int(channel.get("calls") or 0)
+    cells = [
+        _audit_channel_link(str(channel.get("channel") or ""), str(channel.get("channel_id") or "")),
+        esc(fmt_int(calls)),
+    ]
+    for meta in horizon_meta:
+        key = str(meta.get("key") or "")
+        horizon = (channel.get("horizons") or {}).get(key) or {}
+        cells.extend(
+            [
+                _audit_rate_cell(horizon),
+                _audit_median_cell(horizon),
+                _audit_no_data_cell(int(horizon.get("no_data") or 0), calls),
+            ]
+        )
+    cells.append(
+        _audit_no_data_cell(
+            int(channel.get("calls_with_no_stored_data") or 0), calls
+        )
+    )
+    return "<tr>" + "".join(f'<td class="num">{cell}</td>' if index >= 1 else f"<td>{cell}</td>" for index, cell in enumerate(cells)) + "</tr>"
+
+
+def _audit_example_cell(row: dict[str, Any], key: str) -> str:
+    if row.get(f"data_available_{key}") == "yes":
+        return (
+            f"{esc(fmt_signed_pct(row.get(f'realised_return_{key}'), 2))} "
+            f"({esc(row.get(f'hit_{key}') or '—')})"
+        )
+    status = str(row.get(f"status_{key}") or "no data")
+    return f'<span class="muted">— ({esc(status)})</span>'
+
+
+def _audit_available_cell(row: dict[str, Any], horizon_meta: list[dict[str, Any]]) -> str:
+    available = [str(m.get("key")) for m in horizon_meta if row.get(f"data_available_{m.get('key')}") == "yes"]
+    if available:
+        return esc(", ".join(available))
+    statuses = sorted(
+        {
+            str(row.get(f"status_{m.get('key')}") or "no data")
+            for m in horizon_meta
+        }
+    )
+    return esc("none (" + ", ".join(statuses) + ")")
+
+
+def _audit_source_cell(row: dict[str, Any]) -> str:
+    url = str(row.get("source_url") or "").strip()
+    title = _short_text(row.get("video_title") or row.get("video") or "Source", 90)
+    if url:
+        main = f'<a href="{esc(url)}">{esc(title)}</a>'
+    else:
+        main = esc(title)
+    source_type = str(row.get("source_type") or "").strip()
+    video = str(row.get("video") or "").strip()
+    meta_bits = [bit for bit in (source_type, video) if bit]
+    if meta_bits:
+        main += f'<br><span class="muted">{esc(": ".join(meta_bits))}</span>'
+    return main
+
+
+def _audit_rate_with_n(horizon: dict[str, Any]) -> str:
+    n = int(horizon.get("n") or 0)
+    hits = int(horizon.get("hits") or 0)
+    if n == 0 or horizon.get("hit_rate") is None:
+        return "— (n=0)"
+    return f"{esc(fmt_pct(horizon.get('hit_rate'), 1))} (n={esc(fmt_int(n))}; {esc(fmt_int(hits))} hits)"
+
+
+def render_forward_audit_page(audit: dict[str, Any]) -> str:
+    summary = audit.get("summary") or {}
+    channels = summary.get("channels") or []
+    horizon_meta = summary.get("horizons") or [
+        {"key": "1w", "label": "1 week", "trading_days": 5},
+        {"key": "1m", "label": "1 month", "trading_days": 21},
+        {"key": "1q", "label": "1 quarter", "trading_days": 63},
+        {"key": "1y", "label": "1 year", "trading_days": 252},
+    ]
+    totals = summary.get("totals") or {}
+    calls = int(summary.get("calls_audited") or 0)
+    no_stored = int(summary.get("calls_with_no_stored_data") or 0)
+    through = str(summary.get("price_data_through") or "unknown")
+    parts = [
+        '<p class="back"><a href="../creators.html">← Creators: who to follow</a></p>',
+        f"<h1>{esc(FORWARD_AUDIT_TITLE)}</h1>",
+        f"<p>Every stored forward call is recomputed from the stored daily price bars: "
+        f"<strong>{esc(fmt_int(calls))}</strong> calls audited; <strong>{esc(fmt_int(no_stored))}</strong> "
+        "calls have no stored data at any horizon. Price data through "
+        f"<strong>{esc(through)}</strong>. This page is a separate audit beside the existing forward "
+        "bands; it does not change any label, band, threshold or cost.</p>",
+        "<p><strong>Definition (the same one the existing forward bands use):</strong> entry is the "
+        "<strong>open</strong> of the first stored daily bar strictly after the call date. The horizon "
+        "exits at the <strong>close</strong> of the 5th (1 week), 21st (1 month), 63rd (1 quarter) or "
+        "252nd (1 year) trading bar after the call date. Realised return = exit close / entry open - 1, "
+        "the raw price move of the named ticker. A call is a <strong>hit</strong> when its directional "
+        "return is above 0 (raw return for a long call, negative raw return for a short call); otherwise "
+        "it is a <strong>miss</strong>. The full definition is in <code>docs/forward-returns.md</code> "
+        "and <code>docs/forward-audit.md</code>.</p>",
+        '<p class="muted">No fees or slippage are applied to forward returns. The 5 bp and 2 bp cost '
+        "levels apply only to the backtests and are not part of this forward audit; the existing 5 bp "
+        "and 2 bp backtest numbers are unchanged.</p>",
+        '<h2>Per-channel audit</h2>',
+        '<p class="muted">Calls = stored deduplicated forward calls. Hit rate = hits divided by scored '
+        "calls at that horizon. Median realised return = median raw price move of the ticker at that "
+        "horizon (not sign-flipped for a short). No data = calls without a scored result at that "
+        "horizon. Calls with no stored data = calls with no scored result at any of the four horizons. "
+        "Open (exit after the newest stored bar), no_next_bar, missing price and missing benchmark count "
+        "as no stored data.</p>",
+        '<div class="table-wrap"><table><thead><tr>',
+        '<th rowspan="2">Channel</th><th rowspan="2" class="num">Calls</th>',
+    ]
+    for meta in horizon_meta:
+        label = str(meta.get("label") or meta.get("key") or "")
+        days = meta.get("trading_days")
+        day_text = f" ({esc(fmt_int(days))} trading days)" if days is not None else ""
+        parts.append(f'<th colspan="3">{esc(label)}{day_text}</th>')
+    parts.append('<th rowspan="2" class="num">Calls with no stored data</th>')
+    parts.append("</tr><tr>")
+    for _meta in horizon_meta:
+        parts.append(
+            '<th class="num">Hit rate</th><th class="num">Median realised return</th>'
+            '<th class="num">No data</th>'
+        )
+    parts.append("</tr></thead><tbody>")
+    if channels:
+        for channel in channels:
+            parts.append(_audit_channel_row_html(channel, horizon_meta))
+        total_row = {
+            "channel": "All channels",
+            "channel_id": "",
+            "calls": totals.get("calls", calls),
+            "calls_with_no_stored_data": totals.get("calls_with_no_stored_data", no_stored),
+            "horizons": totals.get("horizons") or {},
+        }
+        total_html = _audit_channel_row_html(total_row, horizon_meta)
+        total_html = total_html.replace(
+            f"<td>{esc('All channels')}</td>",
+            f"<td><strong>{esc('All channels')}</strong></td>",
+            1,
+        )
+        parts.append(total_html)
+    else:
+        parts.append('<tr><td colspan="14">No stored forward calls found.</td></tr>')
+    parts.append("</tbody></table></div>")
+
+    examples = summary.get("examples") or []
+    channel_ids = {
+        str(channel.get("channel") or ""): str(channel.get("channel_id") or "")
+        for channel in channels
+    }
+    parts.extend(
+        [
+            "<h2>20 example calls checked</h2>",
+            f"<p>{esc(summary.get('example_rule') or 'Examples of the biggest right and biggest wrong calls at 1 week.')}</p>",
+            '<p class="muted">Each row shows the realised raw return and hit/miss at all four horizons. '
+            "A dash with a status means there was no stored data for that horizon. Every channel name links "
+            "to its channel page.</p>",
+            '<div class="table-wrap"><table><thead><tr>',
+            "<th>Example</th><th>Channel</th><th>Video / source</th><th>Call date</th><th>Ticker</th>"
+            "<th>Direction</th><th>Target or claim text</th>"
+            + "".join(
+                f'<th class="num">{esc(str(meta.get("label") or meta.get("key")))} return (hit/miss)</th>'
+                for meta in horizon_meta
+            )
+            + "<th>Data available</th>",
+            "</tr></thead><tbody>",
+        ]
+    )
+    if examples:
+        for example in examples:
+            group = str(example.get("example_group") or "example").capitalize()
+            rank = example.get("example_rank") or ""
+            channel_name = str(example.get("channel") or "")
+            channel_id = channel_ids.get(channel_name) or str(example.get("channel_id") or "")
+            cells = [
+                f"{esc(group)} #{esc(rank)}",
+                _audit_channel_link(channel_name, channel_id),
+                _audit_source_cell(example),
+                esc(example.get("call_date") or ""),
+                esc(example.get("ticker") or ""),
+                esc(example.get("direction") or ""),
+                esc(_short_text(example.get("target_or_claim_text"), 180)),
+            ]
+            cells.extend(
+                _audit_example_cell(example, str(meta.get("key"))) for meta in horizon_meta
+            )
+            cells.append(_audit_available_cell(example, horizon_meta))
+            parts.append(
+                "<tr>"
+                + "".join(
+                    f'<td class="num">{cell}</td>' if index in (3, 4, 5) or 7 <= index < 7 + len(horizon_meta) else f"<td>{cell}</td>"
+                    for index, cell in enumerate(cells)
+                )
+                + "</tr>"
+            )
+    else:
+        parts.append('<tr><td colspan="13">No scored 1-week calls to show as examples.</td></tr>')
+    parts.append("</tbody></table></div>")
+
+    findings = summary.get("findings") or {}
+    beat = findings.get("coin_flip_beat") or []
+    not_beat = findings.get("coin_flip_not_beat") or []
+    no_1w = findings.get("no_1w_data") or []
+    contradictions = findings.get("contradictions") or []
+
+    def say_channels(items: list[dict[str, Any]], horizon_key: str = "1w") -> str:
+        if not items:
+            return "None."
+        rendered = []
+        for channel in items:
+            horizon = (channel.get("horizons") or {}).get(horizon_key) or {}
+            text = f"<strong>{esc(channel.get('channel'))}</strong>: {_audit_rate_with_n(horizon)}"
+            if int(horizon.get("n") or 0) < 30:
+                text += " — thin sample (n &lt; 30)"
+            rendered.append(text)
+        return "; ".join(rendered) + "."
+
+    pooled_bits = []
+    for meta in horizon_meta:
+        key = str(meta.get("key") or "")
+        stats = (totals.get("horizons") or {}).get(key) or {}
+        pooled_bits.append(
+            f"{esc(str(meta.get('label') or key))}: {_audit_rate_with_n(stats)}"
+        )
+    no_1w_parts = []
+    for channel in no_1w:
+        count = int(channel.get("calls") or 0)
+        word = "call" if count == 1 else "calls"
+        no_1w_parts.append(
+            f"<strong>{esc(channel.get('channel'))}</strong> "
+            f"({esc(fmt_int(count))} {word}, 0 scored at 1 week)"
+        )
+    no_1w_text = "; ".join(no_1w_parts) + "." if no_1w_parts else "None."
+    parts.extend(
+        [
+            "<h2>Findings</h2>",
+            f"<p class=\"muted\">{esc(findings.get('coin_flip_rule') or '')} "
+            f"{esc(findings.get('contradiction_rule') or '')} The existing confidence minimum "
+            "is 30 scored calls at a horizon; a smaller sample is marked thin and is only the "
+            "number observed. Channels without a 1-year scored call are not compared.</p>",
+            f"<p><strong>Pooled across all audited calls:</strong> {'; '.join(pooled_bits)}.</p>",
+            "<h3>1 week against a coin flip</h3>",
+            f"<p><strong>Beat a coin flip at 1 week (hit rate above 50%):</strong> {say_channels(beat)}</p>",
+            f"<p><strong>Did not beat a coin flip at 1 week (hit rate 50% or below):</strong> {say_channels(not_beat)}</p>",
+            f"<p><strong>No scored 1-week call:</strong> {no_1w_text}</p>",
+            "<h3>1 year against 1 week</h3>",
+        ]
+    )
+    if contradictions:
+        parts.append("<ul>")
+        for item in contradictions:
+            week = item.get("week") or {}
+            year = item.get("year") or {}
+            thin_bits = []
+            if int(week.get("n") or 0) < 30:
+                thin_bits.append(f"1 week n={fmt_int(week.get('n'))} &lt; 30")
+            if int(year.get("n") or 0) < 30:
+                thin_bits.append(f"1 year n={fmt_int(year.get('n'))} &lt; 30")
+            thin_note = (
+                f" Thin sample: {', '.join(thin_bits)}." if thin_bits else ""
+            )
+            parts.append(
+                f"<li><strong>{esc(item.get('channel'))}</strong>: 1 week {_audit_rate_with_n(week)} "
+                f"vs 1 year {_audit_rate_with_n(year)}.{thin_note}</li>"
+            )
+        parts.append("</ul>")
+    else:
+        parts.append("<p>None.</p>")
+    parts.append(f'<p class="muted">Audit built from stored data only. {esc(DISCLAIMER)}</p>')
     return "\n".join(parts)
 
 
@@ -2555,7 +2893,16 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     }
     channels = index.get("channels") or []
     forward_summary = docs.get("forward_summary")
-    extra_channels = collect_extra_channel_pages(root_path, index, forward_summary)
+    audit_dataset = build_forward_audit(root_path)
+    audit_summary = audit_dataset.get("summary") or {}
+    audit_channels = [
+        {"name": channel.get("channel"), "channel_id": channel.get("channel_id")}
+        for channel in (audit_summary.get("channels") or [])
+        if isinstance(channel, dict)
+    ]
+    extra_channels = collect_extra_channel_pages(
+        root_path, index, forward_summary, audit_channels
+    )
     cluster_map = cluster_info_map(docs.get("clusters"))
     channel_lookup_map = channel_lookup(channels, extra_channels)
     family_plugins = load_family_plugins(root_path)
@@ -2583,7 +2930,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
         "rule_cards": len(cards),
         "family_pages": len(family_plugins.get("families") or []),
-        "part1_pages": 2 + len(channels) + len(extra_channels),
+        "part1_pages": 3 + len(channels) + len(extra_channels),
         "part2_pages": 2 + len(cards) + len(family_plugins.get("families") or []),
         "pages": 0,
     }
@@ -2619,6 +2966,15 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         prefix="../",
     )
     (out_dir / "creators" / "ranking.html").write_text(ranking_html, encoding="utf-8")
+    pages += 1
+
+    audit_html = render_page(
+        title=f"{FORWARD_AUDIT_TITLE} — Red and black list",
+        body=render_forward_audit_page(audit_dataset),
+        index=index,
+        prefix="../",
+    )
+    (out_dir / FORWARD_AUDIT_FILE).write_text(audit_html, encoding="utf-8")
     pages += 1
 
     strategies_html = render_page(

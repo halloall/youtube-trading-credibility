@@ -34,6 +34,15 @@ The site has two clear parts so a reader never mixes them.
    to each rank, shows sample sizes and the method, weights and sample-size
    caveat, and has a table with every channel and its components. The label
    thresholds and all existing scorecard rules are unchanged.
+   The forward-call audit page (`creators/forward-audit.html`, title "Forward
+   calls: did they come true") is linked from `creators.html` and
+   `creators/ranking.html`. It recomputes every stored forward call from stored
+   daily prices with the same definition as the existing forward bands and
+   shows a per-channel table (calls, hit rate and median realised return per
+   horizon, no-data share), 20 example calls (biggest right and biggest wrong
+   at 1 week) with channel links and chart-less numbers, and one short findings
+   section. Definition and commands are in `docs/forward-audit.md`; no label,
+   band, threshold, fee, cost, cap or multiple-testing N is changed.
 2. **Part 2 — Strategies and ideas: what tested well** (`site/strategies.html`).
    One row per tested strategy, ordered by evidence strength, best first.
    Evidence strength is the claim score from 0 to 100 (higher is better):
@@ -62,7 +71,11 @@ switch part from any page.
 - Home -> Part 1 and Part 2, plus the Part 1 evidence ranking page.
 - Header on every page -> Part 1 and Part 2.
 - Part 1 page (`creators.html`) -> evidence ranking page
-  (`creators/ranking.html`); ranking page -> Part 1 page (`../creators.html`).
+  (`creators/ranking.html`) and forward-call audit page
+  (`creators/forward-audit.html`); ranking page -> Part 1 page
+  (`../creators.html`) and forward-call audit page (`forward-audit.html`).
+- Forward-call audit page -> Part 1 page (`../creators.html`) and each example
+  call's channel page (`../channels/<file>.html`).
 - Creator card (Part 1) and creator page -> each strategy page for that creator.
 - Strategy page (`strategies/<claim_id>.html`) -> creator page ("Creator who
   said it"), plus claim page and spec page.
@@ -126,13 +139,13 @@ stay visible together.
 
 ## Page counts (2026-12-31 build)
 
-- Part 1: **32 pages** = `creators.html` + `creators/ranking.html` + 30 creator
-  pages (`channels/*.html`).
+- Part 1: **33 pages** = `creators.html` + `creators/ranking.html` +
+  `creators/forward-audit.html` + 30 creator pages (`channels/*.html`).
 - Part 2: **359 pages** = `strategies.html` + 268 rule-card pages
   (`strategies/<id>.html`, including the 155 tested done strategies) +
   `strategies/index.html` (rule card list) + 89 family pages
   (`strategies/families/<family_id>.html`).
-- Whole site: **1,125 HTML pages**, including `index.html`, `methods.html`,
+- Whole site: **1,126 HTML pages**, including `index.html`, `methods.html`,
   366 claim pages and 366 spec pages.
 
 ## Checks
@@ -141,7 +154,10 @@ stay visible together.
   Part 2 score order, both cross-link directions, the family plug note, the
   family pages (variables table, member results, links and status counts), the
   forward record on the Part 1 page and the evidence ranking page
-  (`creators/ranking.html`) with its links and method.
+  (`creators/ranking.html`) with its links and method, and the forward-call
+  audit page (`creators/forward-audit.html`) with its definition, tables and
+  links from `creators.html` and the ranking page. `tests/test_forward_audit.py`
+  covers the audit module, CSV, findings and page rendering.
 - The build prints `family_pages`, `part1_pages` and `part2_pages` in its
   counts. `family_pages` and the family pages are part of Part 2.
 - No rule, spec, fee, cost, threshold, cap or backtest result changes for a

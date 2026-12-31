@@ -153,6 +153,17 @@ is `src/forward/aliases.py`.
   number, and mark the row as thin. There is no separate minimum for a channel
   total; every horizon is judged on its own `n`.
 
+## Call-by-call audit
+
+The same definition is used by the forward-call audit in
+`docs/forward-audit.md`: every stored call in `data/forward/calls.json` is
+recomputed from stored daily prices into `data/forward/call_audit.csv`, and
+`site/creators/forward-audit.html` shows per-channel and per-call results next
+to the existing forward bands. The audit applies the same next-open entry,
+fixed 5/21/63/252-bar close exits, raw return, directional return and hit
+(`directional_return > 0`) rules, with no fees or slippage. It does not change
+the stored calls, summary, bands, labels or backtest costs.
+
 ## Rebuild from stored calls after the 7-call prune (2026-12-30)
 
 - After the stricter paragraph / 1,500-character claim lookup pass
