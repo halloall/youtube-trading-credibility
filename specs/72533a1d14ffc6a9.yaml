@@ -1,0 +1,50 @@
+claim_id: 72533a1d14ffc6a9
+channel: 投机实验室
+title: '极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统'
+source_url: https://www.youtube.com/watch?v=dupK4CXT7tU
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: XRP
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: price_action
+  basis: 'Cluster representative rule: 条件 确保只有在K线收盘后才确认买卖信号 这样可以尽量避免出现重绘的现象 策略会在满足做多条件的k线下方绘制绿色的三角形'
+  pattern: close_beyond_range
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: 我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 Plain default: signal-bar extreme
+    stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: 可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价 Plain default target: 2R
+    because the claim gives a relative price level, not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- 'Source videos: 1; latest claim date: unknown.'
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
