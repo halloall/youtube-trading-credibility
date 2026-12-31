@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "All right, I'll do that. Oh man, expect more drop on this market. More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen. So this is weekly key level. Then a possible buy key level which the next possible key level.",
   "context": "All right, I'll do that. Oh man, expect more drop on this market. So this is weekly key level. Then a possible buy key level which the next possible key level.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "fx",
+  "assets": [
+    "GBPUSD"
+  ],
   "timeframe": "weekly",
   "direction": "both",
   "regime": null,
@@ -40,8 +42,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Then a possible buy key level which the next possible key level.",
+  "field_source": "stored_text",
+  "field_source_sentence": "More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen.",
   "context_fill_quotes": {
     "entry_condition": "Then a possible buy key level which the next possible key level.",
     "timeframe": "So this is weekly key level."
@@ -54,10 +56,19 @@
     "timeframe": {
       "source": "context",
       "quote": "So this is weekly key level."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen.",
+      "span": [
+        53166,
+        53272
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GBPUSD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -77,10 +88,10 @@
   "testability_reason": "Missing: stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

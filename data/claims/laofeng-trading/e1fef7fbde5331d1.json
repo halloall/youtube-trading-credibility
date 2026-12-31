@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": null,
   "regime": null,
   "entry_rule": ">> It has moved down, from my entry position, a total of over 60 points.",
@@ -41,8 +41,8 @@
   "context_fill_parts": [
     "target"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": ">> The first target is 541, 541.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "target": ">> The first target is 541, 541."
   },
@@ -54,11 +54,20 @@
     "target_rule": {
       "source": "context",
       "quote": ">> The first target is 541, 541."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
@@ -79,8 +88,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 2,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

@@ -10,7 +10,7 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Main list channels (all black) | 6 |
 | Too little evidence channels | 28 |
 | Extracted claims (tracked channels) | 13988 |
-| Testable claims extracted | 838 |
+| Testable claims extracted | 845 |
 | Claims with a rule card (markdown cards) | 278 |
 | Rule cards that produced a counted tested result | 99 |
 | Blocked rule cards (markdown cards) | 109 |
@@ -23,6 +23,48 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 `data/youtube/sources.yaml` has 30 `tracked: true` channels and `data/scorecards/creator_rank.csv` has 34 rows (6 main + 28 Too little evidence). The files show 35 name labels only because `投机实验室 (Speculation Lab)` in the source list is the same channel as `投机实验室` in the ranking (same id `UCjQfmtuNPsHXVMhK74hFpog`); `老冯交易 | Laofeng Trading` in forward/claim rows is also the same id as `Laofeng Trading`. `罗尼交易指南` has two id strings in the files and is matched by name. This report merges those aliases so each real tracked channel is one row; no channel is dropped.
 
 No channel has 2 counted tested rules, so **0 channels are 1 counted rule from 3**. The closest are **2** channels with 1 counted rule: The Algorithmic Advantage, 已泰.
+
+## One-field gap fill pass (2026-12-31)
+
+Deterministic fill of the one missing field in the **674** one-field-short claims of the 14 Too-little channels, using stored text only. Every fill keeps its exact quote, character span and span source in `field_sources[field]`; claim IDs stay unchanged. No rule card, spec, backtest, fetch or threshold change was made. Full per-claim evidence is in `data/claims/gap_fill_report.json`.
+
+| Missing field group (schema names) | Before | Filled | Became testable | Stayed incomplete |
+| --- | ---: | ---: | ---: | ---: |
+| timeframe | 298 | 52 | 3 | 295 |
+| assets | 234 | 7 | 4 | 230 |
+| exit_rule, stop_rule, target_rule | 142 | 0 | 0 | 142 |
+| **Total** | **674** | **59** | **7** | **667** |
+
+**Testable claims (all tracked channels): 838 -> 845** (+7); extracted claims stay **13988**. Pass baseline before the concurrent 2026-12-31 daily extract was 821 testable; this pass made 7 testable (821 -> 828). The current-main comparison above includes the daily extract and litmustrade cross-check already merged on main; the same +7 fills give 838 -> 845. One-field-short claims in these 14 channels: **674** targeted at pass start, 615 unfilled targets left; current main shows **626** (615 unfilled targets + 11 newer near-complete claims added by the concurrent daily extract).
+
+| Channel | Before one-field-short | Filled | Became testable | Before testable | After testable | Stayed incomplete |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| The Algorithmic Advantage | 20 | 0 | 0 | 2 | 2 | 20 |
+| 已泰 | 169 | 12 | 7 | 2 | 9 | 162 |
+| Laofeng Trading | 46 | 8 | 0 | 0 | 0 | 46 |
+| Financial Wisdom | 12 | 1 | 0 | 4 | 4 | 12 |
+| The Inner Circle Trader | 332 | 31 | 0 | 3 | 3 | 332 |
+| HangukQuant Research | 3 | 0 | 0 | 0 | 0 | 3 |
+| Swing Trading and Coffee | 17 | 0 | 0 | 0 | 0 | 17 |
+| Trade with Pat | 12 | 0 | 0 | 1 | 1 | 12 |
+| Day Trading Geek | 54 | 7 | 0 | 0 | 0 | 54 |
+| Simple Swing Trading | 2 | 0 | 0 | 0 | 0 | 2 |
+| 交易倫 - AT | 1 | 0 | 0 | 0 | 0 | 1 |
+| 美股大数据 | 3 | 0 | 0 | 0 | 0 | 3 |
+| Data Trader | 2 | 0 | 0 | 0 | 0 | 2 |
+| 罗尼的图表 | 1 | 0 | 0 | 0 | 0 | 1 |
+
+| Stayed incomplete reason (top 5) | Claims |
+| --- | ---: |
+| Missing: stop/invalidation, target/exit. | 238 |
+| Missing: entry condition, stop/invalidation, target/exit. | 134 |
+| Missing: timeframe, entry condition, exit or stop. | 36 |
+| Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule. | 29 |
+| Missing: asset, entry condition, exit or stop. | 26 |
+| Other reasons (full list in report JSON) | 204 |
+| **Total stayed incomplete** | **667** |
+
+Unfilled rule reasons (615 claims with no safe fill): `no_timeframe_stated` 234, `no_asset_stated` 225, `no_exit_or_stop_stated` 142, `ambiguous_timeframe` 12, `ambiguous_asset` 2. The `exit_rule, stop_rule, target_rule` group has 0 fills: no claim-local quote/context sentence gives one plausible explicit exit or stop.
 
 ## Counts for every tracked channel
 
@@ -37,19 +79,19 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | 美股大数据 | Too little evidence | gray | 63 | 0 | 0 | 0 | 0 | 0 | 6 |
 | Ali Casey \| StatOasis | Too little evidence | gray | 4 | 4 | 4 | 0 | 0 | 0 | 0 |
 | Swing Trading and Coffee | Too little evidence | gray | 240 | 0 | 0 | 0 | 0 | 0 | 17 |
-| Day Trading Geek | Too little evidence | gray | 442 | 0 | 0 | 0 | 0 | 0 | 54 |
+| Day Trading Geek | Too little evidence | gray | 442 | 0 | 0 | 0 | 0 | 0 | 47 |
 | The Rumers | Main | black | 1866 | 45 | 25 | 8 | 12 | 36 | 218 |
 | The Algorithmic Advantage | Too little evidence | gray | 360 | 2 | 2 | 1 | 0 | 0 | 20 |
-| Financial Wisdom | Too little evidence | gray | 275 | 4 | 2 | 0 | 0 | 2 | 17 |
+| Financial Wisdom | Too little evidence | gray | 275 | 4 | 2 | 0 | 0 | 2 | 16 |
 | Jonee de Leon | Too little evidence | gray | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Critical Trading | Too little evidence | gray | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | Rayner Teo | Too little evidence | gray | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
-| 已泰 | Too little evidence | gray | 2744 | 2 | 1 | 1 | 0 | 1 | 169 |
+| 已泰 | Too little evidence | gray | 2744 | 9 | 1 | 1 | 0 | 1 | 157 |
 | 罗尼交易指南 | Main | black | 623 | 30 | 4 | 3 | 0 | 13 | 185 |
-| Laofeng Trading | Too little evidence | gray | 281 | 0 | 0 | 0 | 0 | 0 | 46 |
+| Laofeng Trading | Too little evidence | gray | 281 | 0 | 0 | 0 | 0 | 0 | 38 |
 | Trade with Pat | Too little evidence | gray | 197 | 1 | 0 | 0 | 0 | 1 | 12 |
 | 布欧的量化日记 | Too little evidence | gray | 25 | 0 | 0 | 0 | 0 | 0 | 2 |
-| The Inner Circle Trader | Too little evidence | gray | 2290 | 3 | 1 | 0 | 1 | 3 | 335 |
+| The Inner Circle Trader | Too little evidence | gray | 2290 | 3 | 1 | 0 | 1 | 3 | 304 |
 | Simple Swing Trading | Too little evidence | gray | 119 | 0 | 0 | 0 | 0 | 0 | 2 |
 | 罗尼的图表 | Too little evidence | gray | 13 | 0 | 0 | 0 | 0 | 0 | 1 |
 | HangukQuant Research | Too little evidence | gray | 73 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -64,7 +106,7 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **13988** | **838** | **278** | **99** | **109** | **209** | **1593** |
+| **Total** | | | **13988** | **845** | **278** | **99** | **109** | **209** | **1534** |
 
 Note: the repo has 378 specs on tracked channels: 167 done (of which 99 counted tested results), 2 no signal and 209 blocked. The 278 markdown rule cards split into done/blocked/no-signal; 109 blocked cards plus 100 blocked specs without a card page make the 209 blocked specs below.
 
@@ -97,17 +139,17 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 美股大数据 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 6 partly-testable claim(s) are one field short; 63 extracted claims; 50 blog posts, 9 stored transcripts | No |
 | Ali Casey \| StatOasis | 0 | 3 | 4 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 4 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Swing Trading and Coffee | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 17 partly-testable claim(s) are one field short; 240 extracted claims; 26 blog posts, 6 stored transcripts | No |
-| Day Trading Geek | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 54 partly-testable claim(s) are one field short; 442 extracted claims; 14 blog posts, 14 stored transcripts | No |
+| Day Trading Geek | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 47 partly-testable claim(s) are one field short; 442 extracted claims; 14 blog posts, 14 stored transcripts | No |
 | The Algorithmic Advantage | 1 | 2 | 2 | 0 | Creator statement missing | no blocked spec; need 2 new counted rule(s) from creator statements; 20 partly-testable claim(s) are one field short; 360 extracted claims; 90 blog posts, 0 stored transcripts | No |
-| Financial Wisdom | 0 | 3 | 4 | 2 | Creator statement missing | 2 blocked spec(s) exist (up to 2 could become counted); 1 more creator rule(s) still needed; MRVL stored: 1d, 1h; engine exit close_vs_ma_exit and stop percent_from_entry exist elsewhere; 5m MRVL not stored; 17 partly-testable claim(s) are one field short; 275 extracted claims; 29 blog posts, 3 stored transcripts | No |
+| Financial Wisdom | 0 | 3 | 4 | 2 | Creator statement missing | 2 blocked spec(s) exist (up to 2 could become counted); 1 more creator rule(s) still needed; MRVL stored: 1d, 1h; engine exit close_vs_ma_exit and stop percent_from_entry exist elsewhere; 5m MRVL not stored; 16 partly-testable claim(s) are one field short; 275 extracted claims; 29 blog posts, 3 stored transcripts | No |
 | Jonee de Leon | 0 | 3 | 2 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Critical Trading | 0 | 3 | 2 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
 | Rayner Teo | 0 | 3 | 2 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 extracted claims; 0 blog posts, 0 stored transcripts | No |
-| 已泰 | 1 | 2 | 2 | 1 | Creator statement missing | 1 blocked spec(s) exist (up to 1 could become counted); 1 more creator rule(s) still needed; QQQ stored: 1d, 1h, 1m, 5m; 169 partly-testable claim(s) are one field short; 2744 extracted claims; 380 blog posts, 15 stored transcripts | No |
-| Laofeng Trading | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 46 partly-testable claim(s) are one field short; 281 extracted claims; 34 blog posts, 10 stored transcripts | No |
+| 已泰 | 1 | 2 | 9 | 1 | Creator statement missing | 1 blocked spec(s) exist (up to 1 could become counted); 1 more creator rule(s) still needed; QQQ stored: 1d, 1h, 1m, 5m; 157 partly-testable claim(s) are one field short; 2744 extracted claims; 380 blog posts, 15 stored transcripts | No |
+| Laofeng Trading | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 38 partly-testable claim(s) are one field short; 281 extracted claims; 34 blog posts, 10 stored transcripts | No |
 | Trade with Pat | 0 | 3 | 1 | 1 | Creator statement missing | 1 blocked spec(s) exist (up to 1 could become counted); 2 more creator rule(s) still needed; no stored series for EURAUD; 12 partly-testable claim(s) are one field short; 197 extracted claims; 12 blog posts, 15 stored transcripts | No |
 | 布欧的量化日记 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 25 extracted claims; 0 blog posts, 12 stored transcripts | No |
-| The Inner Circle Trader | 0 | 3 | 3 | 3 | Creator statement missing | 3 blocked spec(s) exist (up to 3 could become counted); 0 more creator rule(s) still needed; NQ stored: 1m; QQQ stored: 1d, 1h, 1m, 5m; NQ 15m not stored; 335 partly-testable claim(s) are one field short; 2290 extracted claims; 0 blog posts, 108 stored transcripts | No |
+| The Inner Circle Trader | 0 | 3 | 3 | 3 | Creator statement missing | 3 blocked spec(s) exist (up to 3 could become counted); 0 more creator rule(s) still needed; NQ stored: 1m; QQQ stored: 1d, 1h, 1m, 5m; NQ 15m not stored; 304 partly-testable claim(s) are one field short; 2290 extracted claims; 0 blog posts, 108 stored transcripts | No |
 | Simple Swing Trading | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 2 partly-testable claim(s) are one field short; 119 extracted claims; 3 blog posts, 12 stored transcripts | No |
 | 罗尼的图表 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 partly-testable claim(s) are one field short; 13 extracted claims; 20 blog posts, 5 stored transcripts | No |
 | HangukQuant Research | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 3 partly-testable claim(s) are one field short; 73 extracted claims; 153 blog posts, 0 stored transcripts | No |
@@ -129,16 +171,16 @@ Steps are ordered by number of channels moved, then by the smaller evidence dist
 
 | Rank | Step | Channels moved | Count | Files / data needed | Detail |
 | ---: | --- | --- | ---: | --- | --- |
-| 1 | Fill the one missing field in near-complete claims from stored text | The Inner Circle Trader, 已泰, Day Trading Geek, Laofeng Trading, The Algorithmic Advantage, Financial Wisdom, Swing Trading and Coffee, Trade with Pat, 美股大数据, HangukQuant Research, Data Trader, Simple Swing Trading, 布欧的量化日记, 交易倫 - AT, 罗尼的图表 | 15 | data/claims/index.jsonl; data/youtube/transcripts/<channel_id>/*.jsonl; data/blog/<slug>/*.md | 687 partly-testable claims are missing only exit/stop, timeframe or asset; each needs the creator statement. No new data fetch. |
+| 1 | Fill the one missing field in near-complete claims from stored text | The Inner Circle Trader, 已泰, Day Trading Geek, Laofeng Trading, The Algorithmic Advantage, Swing Trading and Coffee, Financial Wisdom, Trade with Pat, 美股大数据, HangukQuant Research, Data Trader, Simple Swing Trading, 布欧的量化日记, 交易倫 - AT, 罗尼的图表 | 15 | data/claims/index.jsonl; data/youtube/transcripts/<channel_id>/*.jsonl; data/blog/<slug>/*.md | 628 partly-testable claims are missing only exit/stop, timeframe or asset; each needs the creator statement. No new data fetch. |
 | 2 | Manual complete-rule pass on scanned channels with extracted claims but 0 testable claims | 美股大数据, Swing Trading and Coffee, Day Trading Geek, Laofeng Trading, 布欧的量化日记, Simple Swing Trading, 罗尼的图表, HangukQuant Research, Data Trader, 交易倫 - AT, AI賦能:量化交易策略Lab(原財富自由大師的頻道) | 11 | data/claims/index.jsonl; data/youtube/transcripts/<channel_id>/*.jsonl; data/blog/<slug>/*.md | 1362 extracted claims; read the stored text and write only rules the creator states completely. |
 | 3 | Enable claim scan for stored-text channels with scan:false in config/claims_sources.yaml | Brooks Trading Course, Money or Life 美股频道, 美投讲美股, ARK Invest, 美股投资网, StockTalkwithJay美股, XTrader猫姐美股, 牛顿师兄 | 8 | config/claims_sources.yaml; data/youtube/transcripts/<channel_id>/*.jsonl; data/blog/<slug>/*.md | Stored text already exists; this is a scan switch plus a claims extraction run, not a new data fetch. It can still yield 0 complete rules because several are commentary. |
 | 4 | Owner decision: use paid/login-only sources or keep these channels unranked | Money or Life 美股频道, 美投讲美股, StockTalkwithJay美股, XTrader猫姐美股, 牛顿师兄 | 5 | data/youtube/sources.yaml; config/claims_sources.yaml | These channels have no free fetchable source and scan:false; paid or login access needs owner approval before any future fetch. |
 | 5 | Unblock the existing blocked specs on Too-little channels | Financial Wisdom, The Inner Circle Trader, Trade with Pat, 已泰 | 4 | specs/1685cf36fe43c450.yaml; specs/580589a7dfcb1b44.yaml; specs/73e9d41f62ddd389.yaml; specs/775eef2485eeb021.yaml; specs/aaa1f0e18e509eea.yaml; specs/c1b5c8050ffccf71.yaml; specs/fb8c15a17904ee0f.yaml; data/claims/index.jsonl; data/backtest/summary.json; data/daily/ticker=MRVL/part.parquet; data/intraday/interval=1m/symbol=NQ/part.parquet | 7 blocked specs across 4 channels. Financial Wisdom can reuse existing engine blocks close_vs_ma_exit and percent_from_entry and stored MRVL 1d; the rest need the missing creator entry/timeframe statement. Missing series: 5m MRVL, EUR/AUD daily, NQ 15m. |
 | 6 | Store the three series named by blocked Too-little specs: 5m MRVL, EUR/AUD daily, NQ 15m | Financial Wisdom, The Inner Circle Trader, Trade with Pat | 3 | data/intraday/interval=5m/symbol=MRVL/part.parquet; data/daily/ticker=EURAUD/part.parquet; data/intraday/interval=15m/symbol=NQ/part.parquet | These series are not stored (NQ 1m and MRVL 1d are stored; EURUSD daily is stored, not EUR/AUD). No new fetch was done in this read-only piece. |
 | 7 | Add 2 counted rules for The Algorithmic Advantage from the 1 counted rule | The Algorithmic Advantage | 1 | data/claims/index.jsonl; data/backtest/summary.json | currently 1 counted; distance 2; 20 one-field-short claim(s); 90 blog posts and 0 stored transcripts |
-| 8 | Add 2 counted rules for 已泰 (unblock 1 blocked spec and add 1 complete creator rule) | 已泰 | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/1685cf36fe43c450.yaml | currently 1 counted; distance 2; 1 blocked spec(s); 169 one-field-short claim(s); 380 blog posts and 15 stored transcripts |
-| 9 | Get creator timeframe and entry statements for the 3 blocked NQ specs | The Inner Circle Trader | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/580589a7dfcb1b44.yaml; specs/73e9d41f62ddd389.yaml; specs/775eef2485eeb021.yaml | currently 0 counted; distance 3; 3 blocked spec(s); 335 one-field-short claim(s); 0 blog posts and 108 stored transcripts |
-| 10 | Unblock Financial Wisdom's 2 blocked specs with reusable engine exit/stop and stored MRVL 1d, then add 1 rule | Financial Wisdom | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/aaa1f0e18e509eea.yaml; specs/fb8c15a17904ee0f.yaml | currently 0 counted; distance 3; 2 blocked spec(s); 17 one-field-short claim(s); 29 blog posts and 3 stored transcripts |
+| 8 | Add 2 counted rules for 已泰 (unblock 1 blocked spec and add 1 complete creator rule) | 已泰 | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/1685cf36fe43c450.yaml | currently 1 counted; distance 2; 1 blocked spec(s); 157 one-field-short claim(s); 380 blog posts and 15 stored transcripts |
+| 9 | Get creator timeframe and entry statements for the 3 blocked NQ specs | The Inner Circle Trader | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/580589a7dfcb1b44.yaml; specs/73e9d41f62ddd389.yaml; specs/775eef2485eeb021.yaml | currently 0 counted; distance 3; 3 blocked spec(s); 304 one-field-short claim(s); 0 blog posts and 108 stored transcripts |
+| 10 | Unblock Financial Wisdom's 2 blocked specs with reusable engine exit/stop and stored MRVL 1d, then add 1 rule | Financial Wisdom | 1 | data/claims/index.jsonl; data/backtest/summary.json; specs/aaa1f0e18e509eea.yaml; specs/fb8c15a17904ee0f.yaml | currently 0 counted; distance 3; 2 blocked spec(s); 16 one-field-short claim(s); 29 blog posts and 3 stored transcripts |
 
 ## What is needed from Just
 

@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": null,
   "regime": null,
   "entry_rule": "So now if you look at what my my target was initially from the entry down here, it was this high.",
@@ -35,22 +35,35 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
+      "span": [
+        448,
+        674
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.25,
+  "policy_reason": "own_position",
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

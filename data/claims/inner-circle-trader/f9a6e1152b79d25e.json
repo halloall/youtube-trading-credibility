@@ -13,7 +13,7 @@
   "assets": [
     "QQQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "both",
   "regime": null,
   "entry_rule": "Okay, so we have buy sign balance, sell sign, and efficiency.",
@@ -42,11 +42,22 @@
   "context_fill_parts": [
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "All right, so we're looking at the 15-minute time frame for NASDAQ September delivery contract for 2026.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "All right, so we're looking at the 15-minute time frame for NASDAQ September delivery contract for 2026.",
+      "span": [
+        32,
+        136
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "QQQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
       {
@@ -65,8 +76,9 @@
   "testability_reason": "Missing: stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.45,
+  "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

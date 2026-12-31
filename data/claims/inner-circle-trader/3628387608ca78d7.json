@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": "short",
   "regime": null,
   "entry_rule": "So it is below that low which is the minimum criteria for trading and buying sellside liquidity. So right here right below that anything at that price or lower you're buying where smart money buys and you're buying the sell stops.",
@@ -37,11 +37,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
+      "span": [
+        448,
+        674
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
@@ -76,8 +87,9 @@
   "testability_reason": "Missing: stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.45,
+  "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

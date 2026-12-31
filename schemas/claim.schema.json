@@ -290,9 +290,10 @@
         "quote",
         "context",
         "post_header",
+        "stored_text",
         null
       ],
-      "description": "Set to context when a missing field was filled from a same-trade sentence in the claim paragraph or bounded lookup window, quote when filled from a reviewed explicit creator statement, or post_header when read from the post title or a labelled section."
+      "description": "Set to context when a missing field was filled from a same-trade sentence in the claim paragraph or bounded lookup window, quote when filled from a reviewed explicit creator statement, post_header when read from the post title or a labelled section, or stored_text when filled by the deterministic one-field gap rule from stored text."
     },
     "field_source_sentence": {
       "type": [
@@ -354,6 +355,7 @@
               "quote",
               "context",
               "post_header",
+              "stored_text",
               null
             ]
           },
@@ -361,6 +363,26 @@
             "type": [
               "string",
               "null"
+            ]
+          },
+          "span": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Character span of the quoted fill in the stored title, description, source text or claim field named by span_source."
+          },
+          "span_source": {
+            "type": "string",
+            "enum": [
+              "title",
+              "description",
+              "source_text",
+              "quote",
+              "context"
             ]
           },
           "window": {

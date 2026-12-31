@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "long",
   "regime": null,
   "entry_rule": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
@@ -41,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "entry_condition": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet."
   },
@@ -54,11 +54,20 @@
     "entry_rule": {
       "source": "context",
       "quote": "The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
       {
@@ -77,10 +86,10 @@
   "testability_reason": "Missing: stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 5,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

@@ -15,7 +15,7 @@
     "GOLD",
     "DXY"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": "long",
   "regime": null,
   "entry_rule": "Entry trigger: Bullish reversal candle on gold at the 21 EMA, coinciding with DXY failing at resistance.",
@@ -48,8 +48,8 @@
     "stop",
     "target"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Stop loss: Below the gold pullback low.",
+  "field_source": "stored_text",
+  "field_source_sentence": "DXY (Dollar Index) is declining: Below its 21 EMA on the daily chart.",
   "context_fill_quotes": {
     "stop": "Stop loss: Below the gold pullback low.",
     "target": "Target: Previous swing high or 2R."
@@ -62,11 +62,20 @@
     "target_rule": {
       "source": "context",
       "quote": "Target: Previous swing high or 2R."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "DXY (Dollar Index) is declining: Below its 21 EMA on the daily chart.",
+      "span": [
+        3380,
+        3449
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "GOLD",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": {
@@ -90,12 +99,11 @@
     }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition.",
-  "missing_field": null,
-  "short_reason": null,
-  "policy_reason": null,
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "Deterministic stored-text fill set timeframe; entry condition is still not stated for this rule.",
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human",

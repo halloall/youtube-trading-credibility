@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "Support and resistance levels work because they represent price memory. Traders who bought at that level before and saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones. It breaks when a level fails. Support levels don't hold forever.",
   "context": "Traders who bought at that level before and saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. It breaks when a level fails. Support levels don't hold forever.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
   "timeframe": "15m",
   "direction": "long",
   "regime": null,
@@ -37,17 +39,26 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "Pair: EUR/USD",
   "context_fill_quotes": {},
   "field_sources": {
     "timeframe": {
       "source": "post_header",
       "quote": null
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Pair: EUR/USD",
+      "span": [
+        2954,
+        2967
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "EURUSD",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
@@ -72,15 +83,14 @@
       "text": "selling at resistance) creates predictable reaction zones."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 4,
-  "confidence": 0.55,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human",
+  "review": "pending",
   "field_window": "strict"
 }

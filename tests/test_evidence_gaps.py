@@ -89,7 +89,7 @@ def test_report_counts_match_files_and_rank():
     assert summary["main_black_channels"] == 6
     assert len(channels) == 34
     assert summary["extracted_claims"] == 13988
-    assert summary["testable_claims"] == 838
+    assert summary["testable_claims"] == 845
     assert summary["rule_cards"] == 278
     assert summary["counted_rules"] == 99
     assert summary["counted_cards"] == 99
@@ -231,6 +231,11 @@ def test_markdown_report_and_page_renderer_are_complete():
     report = build_evidence_gaps(ROOT)
     markdown = build_evidence_gaps_markdown(report)
     assert markdown.startswith("# What would change the list")
+    assert "## One-field gap fill pass (2026-12-31)" in markdown
+    assert "**Testable claims (all tracked channels): 838 -> 845**" in markdown
+    assert "| timeframe | 298 | 52 | 3 | 295 |" in markdown
+    assert "| assets | 234 | 7 | 4 | 230 |" in markdown
+    assert "| exit_rule, stop_rule, target_rule | 142 | 0 | 0 | 142 |" in markdown
     assert "## Counts for every tracked channel" in markdown
     assert "## Blocked rule cards by reason" in markdown
     assert "## Too little evidence: distance to 3 counted rules and cheapest step" in markdown
@@ -250,6 +255,8 @@ def test_markdown_report_and_page_renderer_are_complete():
 
     page = render_evidence_gaps_page(report)
     assert "<h1>What would change the list</h1>" in page
+    assert "One-field gap fill pass (2026-12-31)" in page
+    assert "Testable claims (all tracked channels): 838 -&gt; 845" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page

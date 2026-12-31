@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. Support and resistance levels work because they represent price memory. Traders who bought at that level before and saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels.",
   "context": "On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. Support and resistance levels work because they represent price memory. Institutional limit orders cluster at well-defined levels. This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
   "timeframe": "4h",
   "direction": "long",
   "regime": "range",
@@ -43,8 +45,8 @@
     "target",
     "exit"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Pair: EUR/USD",
   "context_fill_quotes": {
     "target": "On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed.",
     "exit": "This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones."
@@ -61,10 +63,19 @@
     "exit_rule": {
       "source": "context",
       "quote": "This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Pair: EUR/USD",
+      "span": [
+        2954,
+        2967
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "EURUSD",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
@@ -89,15 +100,14 @@
       "text": "On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: asset.",
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 3,
-  "confidence": 0.55,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human",
+  "review": "pending",
   "field_window": "strict"
 }

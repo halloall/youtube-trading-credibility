@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "both",
   "regime": null,
   "entry_rule": "Short scalp, yes, short scalp, I'm short .",
@@ -42,8 +42,8 @@
     "entry_condition",
     "target"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "Short scalp, yes, short scalp, I'm short .",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "entry_condition": "Short scalp, yes, short scalp, I'm short .",
     "target": "541, and the second target is this level."
@@ -60,11 +60,20 @@
     "target_rule": {
       "source": "context",
       "quote": "541, and the second target is this level."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
@@ -102,8 +111,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 1,
-  "confidence": 0.7,
+  "confidence": 0.85,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

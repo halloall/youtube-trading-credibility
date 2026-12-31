@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "Three forex strategies that beginners can learn, test, and apply. Each one has specific entry rules, stop placement, and target logic. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like \"trade with the trend\" or \"buy low, sell high\" without giving you anything specific enough to actually test.",
   "context": "Three forex strategies that beginners can learn, test, and apply. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like \"trade with the trend\" or \"buy low, sell high\" without giving you anything specific enough to actually test.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "fx",
+  "assets": [
+    "EURUSD"
+  ],
   "timeframe": "1h",
   "direction": "both",
   "regime": null,
@@ -36,17 +38,26 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "Pair: EUR/USD (works on other majors too, but learn it on EUR/USD first)",
   "context_fill_quotes": {},
   "field_sources": {
     "timeframe": {
       "source": "post_header",
       "quote": null
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Pair: EUR/USD (works on other majors too, but learn it on EUR/USD first)",
+      "span": [
+        998,
+        1070
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "EURUSD",
     "timeframe": "1h",
     "direction": "both",
     "entry_blocks": null,
@@ -54,12 +65,11 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "testability_reason": "Missing: entry condition, exit or stop.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.3,
+  "confidence": 0.45,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human",

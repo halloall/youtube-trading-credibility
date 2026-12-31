@@ -14,7 +14,7 @@
   "assets": [
     "GOLD"
   ],
-  "timeframe": null,
+  "timeframe": "4h",
   "direction": "both",
   "regime": null,
   "entry_rule": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
@@ -42,8 +42,8 @@
     "entry_condition",
     "asset"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
   "context_fill_quotes": {
     "entry_condition": "Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy.",
     "asset": "But, currently, I'm bullish on gold."
@@ -56,11 +56,20 @@
     "assets": {
       "source": "context",
       "quote": "But, currently, I'm bullish on gold."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
+      "span": [
+        14794,
+        14875
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "GOLD",
-    "timeframe": null,
+    "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
       {
@@ -81,8 +90,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 2,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

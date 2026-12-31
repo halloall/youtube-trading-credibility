@@ -14,7 +14,7 @@
   "assets": [
     "GOLD"
   ],
-  "timeframe": null,
+  "timeframe": "1m",
   "direction": null,
   "regime": null,
   "entry_rule": "Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them.",
@@ -41,8 +41,8 @@
   "context_fill_parts": [
     "asset"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Gold is moving funny.",
+  "field_source": "stored_text",
+  "field_source_sentence": "I got this sell on gold on the 1 minute time frame, which I'm going to show you guys if I if I'm able to see it.",
   "context_fill_quotes": {
     "asset": "Gold is moving funny."
   },
@@ -50,11 +50,20 @@
     "assets": {
       "source": "context",
       "quote": "Gold is moving funny."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "I got this sell on gold on the 1 minute time frame, which I'm going to show you guys if I if I'm able to see it.",
+      "span": [
+        30847,
+        30959
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "GOLD",
-    "timeframe": null,
+    "timeframe": "1m",
     "direction": null,
     "entry_blocks": null,
     "stop_rule": {
@@ -74,8 +83,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 1,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

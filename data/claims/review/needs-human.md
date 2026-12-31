@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-31T11:11:06Z
-Total needs_human claims: 13150
+Generated: 2026-12-31T11:47:45Z
+Total needs_human claims: 13143
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -7521,12 +7521,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 3f7d79ef632fec7f
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct. That gold trade we had, the stop loss I typed on that gold trade was not correct. That trade later hit full take profit, but I told you guys to close that trade at entry. So, my stop loss was not correct.
+
+decision: 
+
 ## Day Trading Geek - 416e3a261958d7c9
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: weekly
 - quote: Now, directly on gold, we're having a sell key level around here on the monthly view. The year is almost ending. So from a monthly view, we're having this possible sell key level around um $3,875 per ounce right there at the top. Then from a weekly view, this is a weekly key level price got to last week. Did some rejection, but it didn't buy that much.
+
+decision: 
+
+## Day Trading Geek - 48c1cf11a14b1245
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: So, this is still a valid order block if it comes back. Still a valid buy order block. Then, if you give us a turn of character, we'll sell from there. So, for now, no clear setup on gold. Let's Anyways, let's check out another gold chart.
 
 decision: 
 
@@ -7566,6 +7584,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 6b3e63ebe3e15896
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: I made a video about it, right? Then, the loss we had on gold, notice the key level price was buying from. The loss was around here where we tried selling gold yesterday that we got stopped out on. So, this was the trade right here. Now, this was the key level price was buying from.
+
+decision: 
+
 ## Day Trading Geek - 89361441cf80ab38
 - confidence: 0.55
 - testability: partly_testable
@@ -7584,6 +7611,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 9d465992cb35d25d
+- confidence: 0.55
+- testability: partly_testable
+- assets: GBPUSD
+- timeframe: weekly
+- quote: All right, I'll do that. Oh man, expect more drop on this market. More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen. So this is weekly key level. Then a possible buy key level which the next possible key level.
+
+decision: 
+
 ## Day Trading Geek - a3b6514f1f4a7686
 - confidence: 0.55
 - testability: partly_testable
@@ -7599,6 +7635,33 @@ decision:
 - assets: -
 - timeframe: 4h
 - quote: Stop loss, let's keep it slightly above the high. You know, BTC can be crazy sometimes. Then my overall target is for price to clear this major low because this is like um a major low from our um 4 hour time frame. But you remember that there's no key level around here. So I'm going to expect price to clear all of this low and then maybe get to this other level so we can target somewhere there.
+
+decision: 
+
+## Day Trading Geek - c02ca5a02531a9cf
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 1m
+- quote: Notice what I said. Gold is moving funny. Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them. Stop loss was it. And also same thing on silver.
+
+decision: 
+
+## Day Trading Geek - ccce7e8a71e800b5
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: Because this is where I'm expecting price to get to. Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy. Until it gives the change of character from this level, that's when I'll consider maybe looking for sell from that level. But, currently, I'm bullish on gold. Right?
+
+decision: 
+
+## Day Trading Geek - d23310816f9d16a0
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: Right? So from a no clear setup, but this is a possible move we can expect on gold. A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here. But you know, with the break of structure that's happening, that's what I'm working with. But this key level is a possible move for us.
 
 decision: 
 
@@ -7989,15 +8052,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 3f7d79ef632fec7f
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: And then, we had like I had two losses on this account, but the one of the losses, I told you guys that the stop loss I had was not correct. That gold trade we had, the stop loss I typed on that gold trade was not correct. That trade later hit full take profit, but I told you guys to close that trade at entry. So, my stop loss was not correct.
-
-decision: 
-
 ## Day Trading Geek - 41164b3696198145
 - confidence: 0.4
 - testability: partly_testable
@@ -8040,15 +8094,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Then from our six hour, we have it the same level around Then for possible sell, there's a sell key level around here from our four hour time frame. Then there's this initial buy key level. This initial buy key level, but this buy level now has failed because price price went up from there and then started dropping again. So this buy key level now has failed.
-
-decision: 
-
-## Day Trading Geek - 48c1cf11a14b1245
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: So, this is still a valid order block if it comes back. Still a valid buy order block. Then, if you give us a turn of character, we'll sell from there. So, for now, no clear setup on gold. Let's Anyways, let's check out another gold chart.
 
 decision: 
 
@@ -8148,15 +8193,6 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: Now, if this market gives us our MSS from here, maybe from the 5-minute, then can expect sell from here. Right? But, if it doesn't, currently no buy setup. If I'm I'm on a 5-minute time frame and then you can't seem to see any clear order block to mark out. Let's see 15 minutes.
-
-decision: 
-
-## Day Trading Geek - 6b3e63ebe3e15896
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: I made a video about it, right? Then, the loss we had on gold, notice the key level price was buying from. The loss was around here where we tried selling gold yesterday that we got stopped out on. So, this was the trade right here. Now, this was the key level price was buying from.
 
 decision: 
 
@@ -8331,15 +8367,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 9d465992cb35d25d
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: All right, I'll do that. Oh man, expect more drop on this market. More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen. So this is weekly key level. Then a possible buy key level which the next possible key level.
-
-decision: 
-
 ## Day Trading Geek - a10269b7ad2c9b18
 - confidence: 0.4
 - testability: partly_testable
@@ -8430,15 +8457,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - c02ca5a02531a9cf
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: Notice what I said. Gold is moving funny. Since Monday it has been moving within our entry, but I just said I was going to hold for stop loss, and it was a losing trade, of which I told them. Stop loss was it. And also same thing on silver.
-
-decision: 
-
 ## Day Trading Geek - c1c2cc3b3774c356
 - confidence: 0.4
 - testability: partly_testable
@@ -8448,30 +8466,12 @@ decision:
 
 decision: 
 
-## Day Trading Geek - ccce7e8a71e800b5
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: Because this is where I'm expecting price to get to. Now, if you go to your entry time frame, if I go to my entry time frame, then I see that the market clearly is break structure to the upside, I'm interested in buy. Until it gives the change of character from this level, that's when I'll consider maybe looking for sell from that level. But, currently, I'm bullish on gold. Right?
-
-decision: 
-
 ## Day Trading Geek - d0b3b18a9c0b29e3
 - confidence: 0.4
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 15m
 - quote: There's this low which price failed to take out as a break to the downside. Then there was an order block around here which I marked out for a possible sell. I had this order block marked out for possible sell, which was a zone I was actually considering to sell from, right? Notice the order block, this 10 minutes timeframe order block.
-
-decision: 
-
-## Day Trading Geek - d23310816f9d16a0
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: Right? So from a no clear setup, but this is a possible move we can expect on gold. A possible buy from this key level for now and then maybe once it comes up, we can expect a possible sell from here. But you know, with the break of structure that's happening, that's what I'm working with. But this key level is a possible move for us.
 
 decision: 
 
@@ -11409,6 +11409,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 71dfc38b4eccf408
+- confidence: 0.8
+- testability: partly_testable
+- assets: USO
+- timeframe: 15m
+- quote: He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart. However, he was stopped out for a small loss of less than 0.5%. He entered again when the price reclaimed this cluster of EMAs on the 15-minute chart and pulled back to and reclaimed its nine EMA. His stop loss at the low of the day would have been 0.7% risk.
+
+decision: 
+
 ## Financial Wisdom - 2effc15301dc8b23
 - confidence: 0.65
 - testability: partly_testable
@@ -11424,15 +11433,6 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price. A re-entry with under 1% stop loss would have been possible the next day when the price got resistance again at nine and 21 EMA on the 15 minute chart. A commonality across three of these setups is the undercut and reclaim.
-
-decision: 
-
-## Financial Wisdom - 71dfc38b4eccf408
-- confidence: 0.65
-- testability: partly_testable
-- assets: USO
-- timeframe: -
-- quote: He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart. However, he was stopped out for a small loss of less than 0.5%. He entered again when the price reclaimed this cluster of EMAs on the 15-minute chart and pulled back to and reclaimed its nine EMA. His stop loss at the low of the day would have been 0.7% risk.
 
 decision: 
 
@@ -14505,6 +14505,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 6fc4c14c71e8c94d
+- confidence: 0.75
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Okay? And you got to be practical. So, from this position here and then aiming for that initially and then stretching the boundaries to here, maybe reaching out for that buy side. That's what I envisioned as now I'm still able to go long inside of this idea of buying on the basis of this upper half of that wick because price should support it. Look at the bodies.
+
+decision: 
+
 ## The Inner Circle Trader - 951eff27bc09f2fc
 - confidence: 0.75
 - testability: partly_testable
@@ -14583,6 +14592,15 @@ decision:
 - assets: QQQ
 - timeframe: daily
 - quote: So, in other words, if we were bearish, normal ICT power three concept would be open go above the open at midnight and then drop lower and go lower for the day. And then close somewhere off the lower or whatever. But here we have this open at midnight and then as we enter into Frankfurt and then London and whatnot uh we had these relative equal highs here. So, we did drop down to around 4:40 a.m.
+
+decision: 
+
+## The Inner Circle Trader - d040e6864ac82533
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: It can create all these really crazy price runs that are fun if you're on side, but if you don't expect that kind of weird volatility at weird different times, too, um it can take you by surprise. But here, because of the expectation I held, I'm expecting it to go below these lows here. And it gives that little short here. Wonderful.
 
 decision: 
 
@@ -14784,6 +14802,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3628387608ca78d7
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: There's my fill right there. So it is below that low which is the minimum criteria for trading and buying sellside liquidity. So right here right below that anything at that price or lower you're buying where smart money buys and you're buying the sell stops. you're you're buying the the breakout artists that sell short on a breakout.
+
+decision: 
+
 ## The Inner Circle Trader - 3c6694d6ff70db0c
 - confidence: 0.6
 - testability: partly_testable
@@ -14865,6 +14892,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5693a67753798720
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: That's a draw. We want to see this first present fair value gap behave in a way that presents it as what now? Inversion fair value gap because the first utilization is that of a buy side imbalance, sell side inefficiency. So it's an up close candle, meaning if markets are bullish and order flow is bullish and we trade down into it, it should send price higher. And it does.
+
+decision: 
+
 ## The Inner Circle Trader - 58d1cea8a5bfa3b8
 - confidence: 0.6
 - testability: partly_testable
@@ -14937,15 +14973,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 6fc4c14c71e8c94d
-- confidence: 0.6
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Okay? And you got to be practical. So, from this position here and then aiming for that initially and then stretching the boundaries to here, maybe reaching out for that buy side. That's what I envisioned as now I'm still able to go long inside of this idea of buying on the basis of this upper half of that wick because price should support it. Look at the bodies.
-
-decision: 
-
 ## The Inner Circle Trader - 72ffc6b959fbbdcc
 - confidence: 0.6
 - testability: partly_testable
@@ -14997,6 +15024,15 @@ decision:
 - assets: GOLD
 - timeframe: daily
 - quote: previous day's high down goes that's how gold topped do it took out the previous day's high false breakout dropped down a lot. And if you bought up there and held on to that, man, you got murdered. You got murdered. So when I post these types of things, okay, I don't want to come back and say, "See how smart I was?" I want to be able to
+
+decision: 
+
+## The Inner Circle Trader - 87322883d1009029
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: What's this right here? That big run up there. That's a buy side imbalance, sell side inefficiency. Okay? So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap.
 
 decision: 
 
@@ -15069,6 +15105,15 @@ decision:
 - assets: COIN
 - timeframe: daily
 - quote: We try to run out outside of it again, quickly snatched right back inside, hit the daily volume imbalance high, lower quadrant, starts to displace sell side, and then finally selling down here after hitting consequent encroachment of the daily buy side imbalance sell side inefficiency in the form of that suspension block.
+
+decision: 
+
+## The Inner Circle Trader - 9e6c586a142b1bbb
+- confidence: 0.6
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: It's just it's you're scalping and it's nothing bad about that. You can make lots of money buying and selling all day long in a day that could be bullish or bearish, but I was expecting it to take out these relative equal lows and giving it the chance to trade down into first presented fair value gap.
 
 decision: 
 
@@ -15360,6 +15405,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - f9a6e1152b79d25e
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: 15m
+- quote: Everything's here from yesterday except for these two lines. I just added that and this. Okay, so we have buy sign balance, sell sign, and efficiency. I'd like to see it wilt below this low and then treat this as an inversion for everybody gap. It can wick up in the upper half.
+
+decision: 
+
 ## The Inner Circle Trader - 00095df86fe25825
 - confidence: 0.55
 - testability: partly_testable
@@ -15585,6 +15639,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7ed88295b794fbc1
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And that's why I said, you can hear it like you can hear my concern in in the in the moment when it was happening. There's my fill right there. So it is below that low which is the minimum criteria for trading and buying sellside liquidity. So right here right below that anything at that price or lower you're buying where smart money buys and you're buying the sell stops.
+
+decision: 
+
 ## The Inner Circle Trader - 80f02265d128ebb7
 - confidence: 0.55
 - testability: partly_testable
@@ -15645,6 +15708,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And if it can take out this high here on a closing basis, then I'll roll the stop up to just below here. I like to see it really make a strong showing above this this minor short-term high. So, that would be a minor buy side liquidity pool. There's like Bella was. You give her a bone, she tears it up real quick.
+
+decision: 
+
+## The Inner Circle Trader - 9555163eaad7c5aa
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: You don't need to have any kind of look inside the candle and look at raw numbers of many people executed around a particular price level cuz that's not indicative of future results. Okay, so um the market creates this buy side and balance sell side inefficiency after creating a close above that wick after doing the damage down here. So, we have two things changing the direction.
 
 decision: 
 
@@ -15729,6 +15801,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b8c2a4163eae5882
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Now, I'm going to counsel you to go look at the very first moments of that October 27th, 2026 video on my YouTube channel. It's NQ commentary video that leads up to this sell off here, okay? Now I understand some of you demand that I give you immediate entry, stop loss, target, ongoing trade management, or you'll see or view me as a fraud.
+
+decision: 
+
 ## The Inner Circle Trader - baec2968c851ca22
 - confidence: 0.55
 - testability: partly_testable
@@ -15747,12 +15828,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - c4bab32ca144a005
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And it scrunches up a little bit. Come back down in here. And buy side of the bounce also an inefficiency here. Rallies up. Now we're just basically pulling back down into this sell side right here.
+
+decision: 
+
 ## The Inner Circle Trader - c73be2a6f83f9dcb
 - confidence: 0.55
 - testability: partly_testable
 - assets: DXY
 - timeframe: daily
 - quote: So, we're going to quick go through all these uh markets. If you didn't watch this weekend's analysis video I gave, um some of this stuff isn't going to seem so uh timely. So this dollar index is a daily chart and we had the market open trade out into a buy side and bounce southside efficiency. I'll note that for you here I'll just go right to the fib with it encouragement level.
+
+decision: 
+
+## The Inner Circle Trader - c7a303bee195ca5e
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: If you understand how the markets book price, they can't change these things, folks. It's it literally would undermine the whole the whole thing. Like the markets have to promote people's interest to buy and sell. So they're not going to wreck all that. They have a perfect little casino thing going on.
 
 decision: 
 
@@ -15789,15 +15888,6 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: And I'm anticipating it trading up into this lower portion. Just just a small amount. And that'll pad me out for any potential short. I can afford to be uh a little bit more loose with it. So, all I'm looking for is a run up, clear this high, trade into this, and then snag that and see what we get in terms of uh price action after that.
-
-decision: 
-
-## The Inner Circle Trader - d040e6864ac82533
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: It can create all these really crazy price runs that are fun if you're on side, but if you don't expect that kind of weird volatility at weird different times, too, um it can take you by surprise. But here, because of the expectation I held, I'm expecting it to go below these lows here. And it gives that little short here. Wonderful.
 
 decision: 
 
@@ -16008,6 +16098,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 11f749927b132f5f
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And we'll go in here and give it a little little bit more detail here, okay? So this inefficiency, I'll counsel you to go and look at the previous video prior to this one and this will make sense to you, okay? Here at 9:30 we have a displacement lower, so that's a sell side imbalance buy side inefficiency. I'm not treating that as first presented fair value gap.
+
+decision: 
+
 ## The Inner Circle Trader - 12b8faf73049b70e
 - confidence: 0.45
 - testability: partly_testable
@@ -16188,6 +16287,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 2d3c36772f3c9b67
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency. Couldn't get down into it, but if we show Here's that level, institutional order flow entry drill. Institutional order flow entry drill. A strong reaction to the upside.
+
+decision: 
+
 ## The Inner Circle Trader - 302fc51dae9d0d2c
 - confidence: 0.45
 - testability: partly_testable
@@ -16221,15 +16329,6 @@ decision:
 - assets: DXY, EURUSD
 - timeframe: daily
 - quote: So we're trading right here at this price on the daily range right there. Okay. And the market starts going lower, creates another fair value gap, respects the consequent encroachment, and then breaks lower once more. CBY fair value gap, trades up to consequent encroachment again, and moves into this old inefficiency here in the green rectangle.
-
-decision: 
-
-## The Inner Circle Trader - 3628387608ca78d7
-- confidence: 0.45
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: There's my fill right there. So it is below that low which is the minimum criteria for trading and buying sellside liquidity. So right here right below that anything at that price or lower you're buying where smart money buys and you're buying the sell stops. you're you're buying the the breakout artists that sell short on a breakout.
 
 decision: 
 
@@ -16296,6 +16395,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 461bc0951688e43b
+- confidence: 0.45
+- testability: partly_testable
+- assets: DXY, EURUSD
+- timeframe: daily
+- quote: this this is the real science behind it because you can really read real institutional order flow, real order flow, and you don't need to worry about how many contracts somebody wants to buy or sell above or below the marketplace because the number of those contracts absolutely has no bearing on where the market's going to go.
+
+decision: 
+
 ## The Inner Circle Trader - 47082ade3df2b164
 - confidence: 0.45
 - testability: partly_testable
@@ -16341,6 +16449,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 4da4aa02abf75d96
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Then we went right back to respecting first percentage fair value gap, which is the suspension block over here. So now it changes its characteristic back to its first utilization, which is it was bullish the way it was presented. It's a buy-side imbalance sell-side inefficiency. If bullish prices are in order and it trades back down into it, it should support price going higher.
+
+decision: 
+
 ## The Inner Circle Trader - 4db3672a49c7cd7b
 - confidence: 0.45
 - testability: partly_testable
@@ -16374,15 +16491,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: But what you're seeing here is the the reality of what it really is doing. Why bullish? Because we failed to get down to that August 4th, 2026 NQ buy side imbalance sell side inefficiency, the volume imbalance high of it. So since it didn't have any means to do that, Come on, man. Run up from here.
-
-decision: 
-
-## The Inner Circle Trader - 5693a67753798720
-- confidence: 0.45
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: That's a draw. We want to see this first present fair value gap behave in a way that presents it as what now? Inversion fair value gap because the first utilization is that of a buy side imbalance, sell side inefficiency. So it's an up close candle, meaning if markets are bullish and order flow is bullish and we trade down into it, it should send price higher. And it does.
 
 decision: 
 
@@ -16482,6 +16590,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: It was below and then it rallied all the way up to the high and then started coming down. Okay. So, when I'm looking for price to get into a short, if I'm getting early warning signs that last Friday we closed below a key PDR level, which is the low of the CBI there, which is this candlestick's high. Then we opened not with a gap higher. We didn't get that.
+
+decision: 
+
+## The Inner Circle Trader - 6aa7571021f851c1
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Okay, so we have institutional order flow entry drill here, which is a partial entry into but not even consequent encroachment. Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency. Couldn't get down into it, but if we show Here's that level, institutional order flow entry drill. Institutional order flow entry drill.
 
 decision: 
 
@@ -16683,15 +16800,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 87322883d1009029
-- confidence: 0.45
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: What's this right here? That big run up there. That's a buy side imbalance, sell side inefficiency. Okay? So now, it's a buy side imbalance, sell side inefficiency and this will operate as when I'm looking for lower prices, it'll operate as an inversion fair value gap.
-
-decision: 
-
 ## The Inner Circle Trader - 8747b83da16d48d5
 - confidence: 0.45
 - testability: partly_testable
@@ -16773,6 +16881,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9855f2f19ca4c326
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: What we have there is the actual low of that first initial run. See that? So, I took the risk of trading it knowing that again we would likely see seeking and destroying conditions, which is buy taking out the previous buy side, sell side. Sell side. Buy side.
+
+decision: 
+
 ## The Inner Circle Trader - 9a657b12b34481cc
 - confidence: 0.45
 - testability: partly_testable
@@ -16815,15 +16932,6 @@ decision:
 - assets: ES, QQQ
 - timeframe: -
 - quote: So far, I said that this could act as a U inversion for a gap. Why? because it first starts off as a volume imbalance, but it was delivered with a buy side delivery. In other words, the next candle up that created the volume imbalance where there's no bodies touching these two candlesticks. That means it's a bullish PDA if the market's bullish.
-
-decision: 
-
-## The Inner Circle Trader - 9e6c586a142b1bbb
-- confidence: 0.45
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: It's just it's you're scalping and it's nothing bad about that. You can make lots of money buying and selling all day long in a day that could be bullish or bearish, but I was expecting it to take out these relative equal lows and giving it the chance to trade down into first presented fair value gap.
 
 decision: 
 
@@ -17412,15 +17520,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - f9a6e1152b79d25e
-- confidence: 0.45
-- testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Everything's here from yesterday except for these two lines. I just added that and this. Okay, so we have buy sign balance, sell sign, and efficiency. I'd like to see it wilt below this low and then treat this as an inversion for everybody gap. It can wick up in the upper half.
-
-decision: 
-
 ## The Inner Circle Trader - faf216fe36fdc5e5
 - confidence: 0.45
 - testability: partly_testable
@@ -17436,6 +17535,15 @@ decision:
 - assets: -
 - timeframe: 1h
 - quote: Um The reason why it's important is number one, it's an hourly chart. And it's part of an old swing low in price action on the hourly chart. And if you look at that Wednesday noon Eastern time buy side imbalance sell side inefficiency, as you see in these prices here. >> [sighs] >> It's the most obvious little reference point than not just simply looking at old lows broken become resistance.
+
+decision: 
+
+## The Inner Circle Trader - fc140d8058c9e11c
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: So it finds its willingness to trade down into here. It's reaching into this gap. Okay, so we have institutional order flow entry drill here, which is a partial entry into but not even consequent encroachment. Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency.
 
 decision: 
 
@@ -18060,6 +18168,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5ba3484f4a5b3751
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Look where the bodies are stopping below consequent encouragement. But there's no algorithm. That's just me being lucky and being able to determine where selling pressure comes in and buying pressure stops. Think about what you're saying when you say those things to me.
+
+decision: 
+
 ## The Inner Circle Trader - 5ffbb4f555d8e9cd
 - confidence: 0.4
 - testability: partly_testable
@@ -18120,6 +18237,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So, if you see we traded down into it here. And then we worked higher. And then once we broke this high, it went right into an efficient buy model. Or buy program rather. What is that?
+
+decision: 
+
+## The Inner Circle Trader - 6ad1d9a34457766d
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And you get this experience by practicing how I'm teaching reading price action. Okay. So now if you look at what my my target was initially from the entry down here, it was this high. Why? Because it's seek and destroy.
 
 decision: 
 
@@ -18312,15 +18438,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 7ed88295b794fbc1
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And that's why I said, you can hear it like you can hear my concern in in the in the moment when it was happening. There's my fill right there. So it is below that low which is the minimum criteria for trading and buying sellside liquidity. So right here right below that anything at that price or lower you're buying where smart money buys and you're buying the sell stops.
-
-decision: 
-
 ## The Inner Circle Trader - 7f6c1db2f79e0f64
 - confidence: 0.4
 - testability: partly_testable
@@ -18411,12 +18528,12 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 9555163eaad7c5aa
+## The Inner Circle Trader - 954d68373425f844
 - confidence: 0.4
 - testability: partly_testable
 - assets: NQ
-- timeframe: -
-- quote: You don't need to have any kind of look inside the candle and look at raw numbers of many people executed around a particular price level cuz that's not indicative of future results. Okay, so um the market creates this buy side and balance sell side inefficiency after creating a close above that wick after doing the damage down here. So, we have two things changing the direction.
+- timeframe: daily
+- quote: We're not reacting. We're anticipating. We're letting the market walk right into our model, right into our setup, right into our entry entry mechanism and then we manage it accordingly. So, these lines on here, I'm going to take these off because they were just pertinent to yesterday's CPI buy side and sell side liquidity. Okay, so they're no longer salient.
 
 decision: 
 
@@ -18537,12 +18654,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - a3ebc967ff73f7ff
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And you can see eventually even though it was slow drawing out, it was just not allowing it to go lower because they were going to go after those stops above here. And they ran up real close to that high and then dropped it down. So this was engineering liquidity to get more people to build buy stops here. What is that doing?
+
+decision: 
+
 ## The Inner Circle Trader - a4dd8064fd4eb338
 - confidence: 0.4
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: Now, you would have used this high here. So, you would have done this and it goes through it. How are you going to trust when you're going to buy it? When you think it's going to supposedly bounce off of that versus this is the bleed over. I'm trying to find right where that that that point is where they become an overlap between the shaded area red here or pink and this box here overlaps.
+
+decision: 
+
+## The Inner Circle Trader - a66145924cba950f
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: That's that's my logic, folks. Nobody else teaches that. There's a whole lot of people out there teaching it now because they see me using it and I've proven the concept works and I'm putting trades out that a lot of you can't even imagine entering at levels you can't even imagine and using stop loss management that none of you can even imagine. But that comes because of authorship.
 
 decision: 
 
@@ -18570,6 +18705,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: What to do in there? Look at that. If it does that, and then we open up here, we trade down to the wick, that's a perfect buy. Anything in here to here is perfect. But this is a bonus down here.
+
+decision: 
+
+## The Inner Circle Trader - ab430db5de65e5bb
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: If you've been watching all the videos, you know that this is that area here. Okay. So I graded this buy side and balance sell sign efficiency from this candlestick's close up to this candlestick's low. That's what these levels are. But the gray box area is just simply this.
 
 decision: 
 
@@ -18627,21 +18771,21 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - b4e3c4f2d6323db8
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: It's taking out sell side here. Then it rallies up. Takes out buy side here. It leaves this buy side. Notice it's not as high.
+
+decision: 
+
 ## The Inner Circle Trader - b56b30c1e1955895
 - confidence: 0.4
 - testability: partly_testable
 - assets: -
 - timeframe: 1h
 - quote: Wicks formed by creating the movement beyond the boundary. Back to my entry. Remember the stop loss is just below that candlestick low. That all alert right there will tell you. As soon as we get to 10:30 that's 1 hour's dealing range.
-
-decision: 
-
-## The Inner Circle Trader - b8c2a4163eae5882
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Now, I'm going to counsel you to go look at the very first moments of that October 27th, 2026 video on my YouTube channel. It's NQ commentary video that leads up to this sell off here, okay? Now I understand some of you demand that I give you immediate entry, stop loss, target, ongoing trade management, or you'll see or view me as a fraud.
 
 decision: 
 
@@ -18726,6 +18870,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - c27171f64b525f11
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Now last night, right before we had a restart at 6:00 p.m. Eastern Time, the objective I was looking for, I felt that we would probably try to get down into that buy side imbalance, sell side inefficiency level right here. And it got close to it, but it said, nah, I'm not interested in going down there.
+
+decision: 
+
 ## The Inner Circle Trader - c2738ee9af00075f
 - confidence: 0.4
 - testability: partly_testable
@@ -18735,30 +18888,12 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - c4bab32ca144a005
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And it scrunches up a little bit. Come back down in here. And buy side of the bounce also an inefficiency here. Rallies up. Now we're just basically pulling back down into this sell side right here.
-
-decision: 
-
 ## The Inner Circle Trader - c4d8304aec4e2e03
 - confidence: 0.4
 - testability: partly_testable
 - assets: NQ
 - timeframe: -
 - quote: And that'll There you go. All right. So I could break the stop out there just at the low. And right inside that imbalance imbalance right there. You see that?
-
-decision: 
-
-## The Inner Circle Trader - c7a303bee195ca5e
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: If you understand how the markets book price, they can't change these things, folks. It's it literally would undermine the whole the whole thing. Like the markets have to promote people's interest to buy and sell. So they're not going to wreck all that. They have a perfect little casino thing going on.
 
 decision: 
 
@@ -18870,6 +19005,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - d434eb750d249991
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: are participating um it gets thrown out to the ether and then the market does with it what it does and it uses it as a a smoke screen and affects the what you believe is buying and selling pressure. [snorts] So, we're going to minimize that and now we're going to take our attention completely to the one minute time frame.
+
+decision: 
+
 ## The Inner Circle Trader - d6b6fd637924a6f7
 - confidence: 0.4
 - testability: partly_testable
@@ -18903,6 +19047,15 @@ decision:
 - assets: NQ
 - timeframe: weekly
 - quote: Okay? It's not what that is. It's not selling pressure evaporating. This is it printed there and now it's going to quickly run for the liquidity here because they don't want to take them and and present them an opportunity to to pull their orders. That's why the speed which you see it doing that it's quickly to get up to here and then we have a retracement.
+
+decision: 
+
+## The Inner Circle Trader - dae03ba1683863dc
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: [laughter] Think about that now, Jack, okay? Think about that. I'm either following an algorithm that supposedly doesn't exist using logic that no one else knew or I'm predicting the end of buying pressure and the beginning of selling pressure. Which one is it, kiddo? Which one is it?
 
 decision: 
 
@@ -19014,6 +19167,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e41614294a80e64f
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: We open, we trade down. What is it doing? It's taking out sell side here. Then it rallies up. Takes out buy side here.
+
+decision: 
+
 ## The Inner Circle Trader - e507c65d3cb79b0b
 - confidence: 0.4
 - testability: partly_testable
@@ -19065,6 +19227,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: They're not allowed to close down on the low or outside of it to the downside. So, the bodies are telling you there's a likelihood that it's going to go higher and it does. And we draw back down into this buy side imbalance sell side inefficiency. And every one of these ranges are qualified with the key levels that make up the individual range. So, 7:00 start time.
+
+decision: 
+
+## The Inner Circle Trader - ee24c1f07c55564f
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Look where the body stopped. >> [laughter] >> Come on, right? Buying and selling pressure, right? Come on now. You know it's funny.
 
 decision: 
 
@@ -19347,15 +19518,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 11f749927b132f5f
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And we'll go in here and give it a little little bit more detail here, okay? So this inefficiency, I'll counsel you to go and look at the previous video prior to this one and this will make sense to you, okay? Here at 9:30 we have a displacement lower, so that's a sell side imbalance buy side inefficiency. I'm not treating that as first presented fair value gap.
-
-decision: 
-
 ## The Inner Circle Trader - 128afe459b7acd8d
 - confidence: 0.3
 - testability: partly_testable
@@ -19533,15 +19695,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Um we have this sibi price utilized that and utilized it once more. Hammered the old low. Sold off to this acted as an inversion fair value gap. And this acted as an inversion fair value gap. And then once it got down to our daily discount wick on the daily chart and swept that sell side liquidity, look how fast and sharply we returned back inside that range.
-
-decision: 
-
-## The Inner Circle Trader - 2d3c36772f3c9b67
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency. Couldn't get down into it, but if we show Here's that level, institutional order flow entry drill. Institutional order flow entry drill. A strong reaction to the upside.
 
 decision: 
 
@@ -19743,15 +19896,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 461bc0951688e43b
-- confidence: 0.3
-- testability: partly_testable
-- assets: DXY, EURUSD
-- timeframe: -
-- quote: this this is the real science behind it because you can really read real institutional order flow, real order flow, and you don't need to worry about how many contracts somebody wants to buy or sell above or below the marketplace because the number of those contracts absolutely has no bearing on where the market's going to go.
-
-decision: 
-
 ## The Inner Circle Trader - 46c8621a68908a9a
 - confidence: 0.3
 - testability: partly_testable
@@ -19812,15 +19956,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: 9:00 session close. So now between 7:00 and 9:00, that part is done. So now we enter the time when it can become trending. It can start having one directional price runs. But usually it just meanders around until 9:30 and then it kick off and then boom, it starts running.
-
-decision: 
-
-## The Inner Circle Trader - 4da4aa02abf75d96
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Then we went right back to respecting first percentage fair value gap, which is the suspension block over here. So now it changes its characteristic back to its first utilization, which is it was bullish the way it was presented. It's a buy-side imbalance sell-side inefficiency. If bullish prices are in order and it trades back down into it, it should support price going higher.
 
 decision: 
 
@@ -19983,15 +20118,6 @@ decision:
 - assets: DXY, EURUSD
 - timeframe: -
 - quote: annotations there because I want to do it in one chart and be done uh I didn't annotate here but it's institutional or entry entry drill here and then we have the low tagged one more time of that fair value gap trades lower but also notice it's hitting it at at the same time it's consequent encouragement inside this inefficiency right here.
-
-decision: 
-
-## The Inner Circle Trader - 6aa7571021f851c1
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Okay, so we have institutional order flow entry drill here, which is a partial entry into but not even consequent encroachment. Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency. Couldn't get down into it, but if we show Here's that level, institutional order flow entry drill. Institutional order flow entry drill.
 
 decision: 
 
@@ -20190,15 +20316,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: All right. So, here's the dollar daily chart. And you can see the buy side that was taken there. We pulled that back down into this inefficiency and use this as an inversion fair value gap. So, you can see that there.
-
-decision: 
-
-## The Inner Circle Trader - 9855f2f19ca4c326
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: What we have there is the actual low of that first initial run. See that? So, I took the risk of trading it knowing that again we would likely see seeking and destroying conditions, which is buy taking out the previous buy side, sell side. Sell side. Buy side.
 
 decision: 
 
@@ -20730,15 +20847,6 @@ decision:
 - assets: -
 - timeframe: 1h
 - quote: Okay, you can see the 1 hour gap down here. Here look at the bodies respecting consequent encouragement and then market reaching up into this measure of buy side and here is the new week opening gap and the high and low of it. You can see we just ripped right on through that.
-
-decision: 
-
-## The Inner Circle Trader - fc140d8058c9e11c
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: So it finds its willingness to trade down into here. It's reaching into this gap. Okay, so we have institutional order flow entry drill here, which is a partial entry into but not even consequent encroachment. Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency.
 
 decision: 
 
@@ -21705,15 +21813,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 5ba3484f4a5b3751
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Look where the bodies are stopping below consequent encouragement. But there's no algorithm. That's just me being lucky and being able to determine where selling pressure comes in and buying pressure stops. Think about what you're saying when you say those things to me.
-
-decision: 
-
 ## The Inner Circle Trader - 5bdbd1e58e53a622
 - confidence: 0.25
 - testability: partly_testable
@@ -21936,15 +22035,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Works in here. Works right at 9:30 opening price. And then boom, breaks lower, takes the sell side here. That's why this is dimmed out. And then right there is where I was gathering your attention during the execution video I shared on X.
-
-decision: 
-
-## The Inner Circle Trader - 6ad1d9a34457766d
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And you get this experience by practicing how I'm teaching reading price action. Okay. So now if you look at what my my target was initially from the entry down here, it was this high. Why? Because it's seek and destroy.
 
 decision: 
 
@@ -22407,15 +22497,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 954d68373425f844
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: We're not reacting. We're anticipating. We're letting the market walk right into our model, right into our setup, right into our entry entry mechanism and then we manage it accordingly. So, these lines on here, I'm going to take these off because they were just pertinent to yesterday's CPI buy side and sell side liquidity. Okay, so they're no longer salient.
-
-decision: 
-
 ## The Inner Circle Trader - 96e44966809bde64
 - confidence: 0.25
 - testability: partly_testable
@@ -22542,15 +22623,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - a3ebc967ff73f7ff
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And you can see eventually even though it was slow drawing out, it was just not allowing it to go lower because they were going to go after those stops above here. And they ran up real close to that high and then dropped it down. So this was engineering liquidity to get more people to build buy stops here. What is that doing?
-
-decision: 
-
 ## The Inner Circle Trader - a45eaddddca59cd8
 - confidence: 0.25
 - testability: partly_testable
@@ -22584,15 +22656,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: And I was trading with very low leverage, only three contracts of a mini, not you know, 10, not 30, not 15, something like that. It's just very small, it's manageable. And I'm not upset about missing the low candle on my exit because the the logic is is I want to be out and you'll see look right here. You'll see there's my exit there at the low end, right above the sell-side liquidity pool.
-
-decision: 
-
-## The Inner Circle Trader - a66145924cba950f
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: That's that's my logic, folks. Nobody else teaches that. There's a whole lot of people out there teaching it now because they see me using it and I've proven the concept works and I'm putting trades out that a lot of you can't even imagine entering at levels you can't even imagine and using stop loss management that none of you can even imagine. But that comes because of authorship.
 
 decision: 
 
@@ -22665,15 +22728,6 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: So, it's not just a simple thing of saying, well, we're in a bull market, so only look for buys. If you have experience, if you know what you're looking for, uh there's simply nothing inherently wrong with assuming you have experience and you have control over your your emotions and you're not trying to get trigger-happy. Uh you certainly can find shorts, okay? So, this is the Nasdaq, okay?
-
-decision: 
-
-## The Inner Circle Trader - ab430db5de65e5bb
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: If you've been watching all the videos, you know that this is that area here. Okay. So I graded this buy side and balance sell sign efficiency from this candlestick's close up to this candlestick's low. That's what these levels are. But the gray box area is just simply this.
 
 decision: 
 
@@ -22764,15 +22818,6 @@ decision:
 - assets: QQQ
 - timeframe: -
 - quote: So let me dress it like this. Okay? So that's still on my radar, just like I think that um the relative equal highs on the uh Nasdaq, they're potentially uh target on the upside. So I I I really favor it going down to go up. That that's kind of like what I'm getting at.
-
-decision: 
-
-## The Inner Circle Trader - b4e3c4f2d6323db8
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: It's taking out sell side here. Then it rallies up. Takes out buy side here. It leaves this buy side. Notice it's not as high.
 
 decision: 
 
@@ -22974,15 +23019,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - c27171f64b525f11
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Now last night, right before we had a restart at 6:00 p.m. Eastern Time, the objective I was looking for, I felt that we would probably try to get down into that buy side imbalance, sell side inefficiency level right here. And it got close to it, but it said, nah, I'm not interested in going down there.
-
-decision: 
-
 ## The Inner Circle Trader - c4f6f7978bf46496
 - confidence: 0.25
 - testability: partly_testable
@@ -23172,15 +23208,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - d434eb750d249991
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: are participating um it gets thrown out to the ether and then the market does with it what it does and it uses it as a a smoke screen and affects the what you believe is buying and selling pressure. [snorts] So, we're going to minimize that and now we're going to take our attention completely to the one minute time frame.
-
-decision: 
-
 ## The Inner Circle Trader - d49422c37ed3ebb4
 - confidence: 0.25
 - testability: partly_testable
@@ -23259,15 +23286,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: And then I would have went short using this area up in here. But because it just started right out the gate at 9:30 right there, that's a Judas swing. It took out buy side. We gapped higher. 9:30's opening right there.
-
-decision: 
-
-## The Inner Circle Trader - dae03ba1683863dc
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: [laughter] Think about that now, Jack, okay? Think about that. I'm either following an algorithm that supposedly doesn't exist using logic that no one else knew or I'm predicting the end of buying pressure and the beginning of selling pressure. Which one is it, kiddo? Which one is it?
 
 decision: 
 
@@ -23361,15 +23379,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - e41614294a80e64f
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: We open, we trade down. What is it doing? It's taking out sell side here. Then it rallies up. Takes out buy side here.
-
-decision: 
-
 ## The Inner Circle Trader - e4ad9ae2198883d5
 - confidence: 0.25
 - testability: partly_testable
@@ -23430,15 +23439,6 @@ decision:
 - assets: CL
 - timeframe: -
 - quote: So, we're inside this. I expect this to act as an inversion your vagus. So, should we trade lower, they should treat it as a premium array and then attack that minor sell side and then the more prominent sell side liquidity there. Let's take a look at the crude oil market. So, as I mentioned, you know, stay [snorts] away from this market.
-
-decision: 
-
-## The Inner Circle Trader - ee24c1f07c55564f
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Look where the body stopped. >> [laughter] >> Come on, right? Buying and selling pressure, right? Come on now. You know it's funny.
 
 decision: 
 
@@ -35089,20 +35089,47 @@ decision:
 decision: 
 
 ## 老冯交易 | Laofeng Trading - f78b7ddfdde7b7ee
-- confidence: 0.7
+- confidence: 0.85
 - testability: partly_testable
 - assets: NQ
-- timeframe: -
+- timeframe: 15m
 - quote: 541, and the second target is this level. >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points. Short scalp, yes, short scalp, I'm short . Below is a 5-minute bullish FVG, right here.
 
 decision: 
 
 ## 老冯交易 | Laofeng Trading - 0f11cfb225e36bc4
-- confidence: 0.6
+- confidence: 0.75
 - testability: partly_testable
 - assets: NQ
-- timeframe: -
+- timeframe: 15m
 - quote: Hopefully, nothing unexpected happens. Because I already lost one trade earlier , and the stop loss was larger, over 50 points. So, I don't want to take too much risk on short positions now. I'll move this trade to break even, to the BE position. Also, the price above has broken through this FVG.
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 46ba6b442cebddff
+- confidence: 0.75
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: I entered a short position here, and when it pulled back to the FVG, I added another, for a total of two. The risk-reward ratio is decent. Our entry position was around here. And the stop loss was at this high. Take profit, first target is this low here, 1 to...
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 83d7c49a03a66215
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: A short scalp, a short scalp. The first target is this level, the first target is right here, 540. 540 is the first target. Stop loss, let me check, the stop loss. Over 60 points.
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - b5eda910edaf3475
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points. Short scalp, yes, short scalp, I'm short . Below is a 5-minute bullish FVG, right here. Oh, moved to BE, moved to breakeven.
 
 decision: 
 
@@ -35121,15 +35148,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: At this position, since the previous low wasn't swept, I'm still worried. If this low were swept and there was an SMT below, I would have entered long ago . Now, I'll see if this FVG gets swept or if there’s a pullback and confirmation. If I enter right after this candle closes, the stop loss is a bit large, 60 points. If a bullish FVG doesn't form here, I'll wait a bit.
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - 46ba6b442cebddff
-- confidence: 0.6
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: I entered a short position here, and when it pulled back to the FVG, I added another, for a total of two. The risk-reward ratio is decent. Our entry position was around here. And the stop loss was at this high. Take profit, first target is this low here, 1 to...
 
 decision: 
 
@@ -35241,6 +35259,15 @@ decision:
 
 decision: 
 
+## 老冯交易 | Laofeng Trading - 0a2d39fba06e94cd
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: Ah, as for the stop loss, I’ll just leave it here. Not moving it. And for the take profit, I’m still aiming for the price to hit this level. It has now reached the 15-minute bullish FVG, here is the 15-minute bullish FVG. The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 0a63a2e1666cafc1
 - confidence: 0.55
 - testability: partly_testable
@@ -35322,15 +35349,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 83d7c49a03a66215
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: A short scalp, a short scalp. The first target is this level, the first target is right here, 540. 540 is the first target. Stop loss, let me check, the stop loss. Over 60 points.
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - 8ce77dee9ee9027e
 - confidence: 0.55
 - testability: partly_testable
@@ -35376,6 +35394,15 @@ decision:
 
 decision: 
 
+## 老冯交易 | Laofeng Trading - 9f713b33ebc82b5d
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: although the maximum drawdown didn't increase that much, it did go up by over 200. Direct 3-2 take-profit. So, if you are trading, for example, a 50K account and only entering one or two positions at a time, you might consider using the direct 3-2 take-profit. Hmm, let's take a look at the stable version, and one more thing, we have included the trading commissions here.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - a776bbeb97916430
 - confidence: 0.55
 - testability: partly_testable
@@ -35394,15 +35421,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - b5eda910edaf3475
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points. Short scalp, yes, short scalp, I'm short . Below is a 5-minute bullish FVG, right here. Oh, moved to BE, moved to breakeven.
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - b71046517d0deb46
 - confidence: 0.55
 - testability: partly_testable
@@ -35418,6 +35436,15 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些 如果这里形成一个first f1g 啊 看空的first f1g的话 我会看价格有没有可能回到这个f1g 然后在这里去做工 有位置 好我在这里进了一个空单 进了一个空单 现在我的直损还是得放在上方
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - e1fef7fbde5331d1
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: Oh, moved to BE, moved to breakeven. >> The first target is 541, 541. >> It has moved down, from my entry position, a total of over 60 points. That's 70, ah 80 points total, 80 points in total. If you wanted to take some profit, you could, but I haven't reached my first target yet, so I still want to wait a bit to see if it hits that first target .
 
 decision: 
 
@@ -35727,15 +35754,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 0a2d39fba06e94cd
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Ah, as for the stop loss, I’ll just leave it here. Not moving it. And for the take profit, I’m still aiming for the price to hit this level. It has now reached the 15-minute bullish FVG, here is the 15-minute bullish FVG. The price reacted upward after touching it, but, uh, there's definitely no long entry, no long model yet.
-
-decision: 
-
 ## Laofeng Trading - 0b05ab84947fd78c
 - confidence: 0.4
 - testability: partly_testable
@@ -35925,15 +35943,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 9f713b33ebc82b5d
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: although the maximum drawdown didn't increase that much, it did go up by over 200. Direct 3-2 take-profit. So, if you are trading, for example, a 50K account and only entering one or two positions at a time, you might consider using the direct 3-2 take-profit. Hmm, let's take a look at the stable version, and one more thing, we have included the trading commissions here.
-
-decision: 
-
 ## Laofeng Trading - a99b4ed799a91092
 - confidence: 0.4
 - testability: partly_testable
@@ -36039,15 +36048,6 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: There's also buy-side liquidity above. If price reaches this area or the 26486 level above, takes out this short-term high, and forms a downward structure, then I'll look for shorting opportunities, with the pre-market low as the target.
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - e1fef7fbde5331d1
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Oh, moved to BE, moved to breakeven. >> The first target is 541, 541. >> It has moved down, from my entry position, a total of over 60 points. That's 70, ah 80 points total, 80 points in total. If you wanted to take some profit, you could, but I haven't reached my first target yet, so I still want to wait a bit to see if it hits that first target .
 
 decision: 
 
@@ -93687,6 +93687,15 @@ decision:
 
 decision: 
 
+## 已泰 - 6348d586741aaddc
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD, DXY
+- timeframe: daily
+- quote: DXY (Dollar Index) is declining: Below its 21 EMA on the daily chart. Gold is above its 21 EMA: Confirming the bullish trend. Gold pulls back to the 21 EMA while DXY attempts a small rally. Entry trigger: Bullish reversal candle on gold at the 21 EMA, coinciding with DXY failing at resistance. Stop loss: Below the gold pullback low. Target: Previous swing high or 2R.
+
+decision: 
+
 ## 已泰 - a79f21333375a553
 - confidence: 0.75
 - testability: partly_testable
@@ -93822,6 +93831,15 @@ decision:
 
 decision: 
 
+## 已泰 - dd5f6b18330ed501
+- confidence: 0.6
+- testability: partly_testable
+- assets: EURUSD, USDJPY
+- timeframe: 15m
+- quote: A forex simulator can help you practice: spotting support, resistance, trendlines, ranges, and breakouts waiting for confirmation instead of chasing candles defining stop-loss and take-profit zones before entry comparing different timeframes recognizing how pairs may behave during London, New York, and Asian sessions journaling repeatable patterns rather than random trades.
+
+decision: 
+
 ## 已泰 - e127c6d042a5d7e1
 - confidence: 0.6
 - testability: partly_testable
@@ -93849,30 +93867,12 @@ decision:
 
 decision: 
 
-## 已泰 - 06510f62dace7168
-- confidence: 0.55
-- testability: partly_testable
-- assets: SPY, QQQ, EURUSD
-- timeframe: -
-- quote: Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying and executing wedge patterns using ChartMini:
-
-decision: 
-
 ## 已泰 - 07098a1c71a52644
 - confidence: 0.55
 - testability: partly_testable
 - assets: ES
 - timeframe: -
 - quote: In real trading, position size must be derived mathematically from predetermined risk: $$\text{Position Size} = \frac{\text{Account Capital} \times \text{Risk %}}{|\text{Entry Price} - \text{Stop Loss Price}| \times \text{Point/Contract Value}}$$ Sizing Multi-Asset Worked Example ($10,000 Practice Account, 1% Fixed Risk = $100):
-
-decision: 
-
-## 已泰 - 0a40d9d2b2e36534
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: Support and resistance levels work because they represent price memory. Traders who bought at that level before and saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones. It breaks when a level fails. Support levels don't hold forever.
 
 decision: 
 
@@ -93972,15 +93972,6 @@ decision:
 - assets: BTC, ETH
 - timeframe: weekly
 - quote: Simulators build technical skills and process habits, but cannot reproduce the full emotional or financial consequences of real capital exposure. Treat every simulated session like a real trade: define your plan before entering, log decisions, and review results weekly.
-
-decision: 
-
-## 已泰 - 38ed21c7199c673e
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: Enter at the close of the rejection candle. Below the support level by 10-15 pips (enough room that a brief wick through support doesn't stop you out, but close enough that a genuine breakdown is caught). The midpoint of the recent range, or the nearest resistance level above.
 
 decision: 
 
@@ -94092,15 +94083,6 @@ decision:
 
 decision: 
 
-## 已泰 - 6348d586741aaddc
-- confidence: 0.55
-- testability: partly_testable
-- assets: GOLD, DXY
-- timeframe: -
-- quote: DXY (Dollar Index) is declining: Below its 21 EMA on the daily chart. Gold is above its 21 EMA: Confirming the bullish trend. Gold pulls back to the 21 EMA while DXY attempts a small rally. Entry trigger: Bullish reversal candle on gold at the 21 EMA, coinciding with DXY failing at resistance. Stop loss: Below the gold pullback low. Target: Previous swing high or 2R.
-
-decision: 
-
 ## 已泰 - 63962c3f32390351
 - confidence: 0.55
 - testability: partly_testable
@@ -94116,15 +94098,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Wait for price to tag the DEMA line and print a clear rejection candle in the direction of the main trend, rather than buying blindly the instant price touches the line. Open ChartMini and load 60 to 90 historical sessions on one ticker you actually trade, covering both a trending month and a sideways month. Add DEMA 9 and EMA 9 on the same chart so you can see every bar where DEMA turns earlier.
-
-decision: 
-
-## 已泰 - 656a5c6645cfa930
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 1h
-- quote: Add 2-3 pips of buffer below that low. First target: the most recent swing high (before the pullback started). This is a conservative target that gives you a known reference point. If reached, you can close the full position or close half and trail the remainder.
 
 decision: 
 
@@ -94182,15 +94155,6 @@ decision:
 
 decision: 
 
-## 已泰 - 87532b9cd144c993
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. Support and resistance levels work because they represent price memory. Traders who bought at that level before and saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels.
-
-decision: 
-
 ## 已泰 - 890b2bc32325f902
 - confidence: 0.55
 - testability: partly_testable
@@ -94215,15 +94179,6 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: Yes, you can day trade on the Investopedia Simulator, though it behaves like a delayed portfolio-management contest rather than a live intraday trading terminal. You are allowed to buy a stock and sell it the same afternoon using virtual cash, or sell short and buy to cover before the closing bell.
-
-decision: 
-
-## 已泰 - 9d3c02db643496d5
-- confidence: 0.55
-- testability: partly_testable
-- assets: SPY
-- timeframe: -
-- quote: Is the histogram building or flat? Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart. Stop loss: Below the pullback low. Target: Hold until the 9 EMA is broken on a closing basis, or until the end of day. Do NOT counter-trend trade on a trend day. Chop Day Rules (SPY moving sideways):
 
 decision: 
 
@@ -94368,15 +94323,6 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: Because exchange and regulatory fees represent a larger fraction of a Micro tick, smaller contracts actually require a higher win rate on tight 4-tick scalps. To lower that 66.6% Micro break-even barrier, beginner futures traders often widen their target from 4 ticks (1 point) to 12–16 ticks (3–4 points) on a 5-minute chart so commission drag drops below 10% of the gross move.
-
-decision: 
-
-## 已泰 - efd22f7a0fe6a899
-- confidence: 0.55
-- testability: partly_testable
-- assets: EURUSD
-- timeframe: -
-- quote: Setup trigger: Pullback to 20 EMA in established uptrend bullish pin bar at the level Entry: 1.0847 | Stop: 1.0821 (below swing low) | Target: 1.0895 (prior resistance) Outcome: Hit target. R:R = 1.8:1 Rule adherence: Yes — waited for candle close before entering Note: Felt urge to enter early when price first touched the EMA.
 
 decision: 
 
@@ -94728,6 +94674,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: According to Investopedia's definition, backtesting tells you whether a set of rules has had a statistical edge in the past. You define precise entry and exit conditions (e.g., "Buy when the 9 EMA crosses above the 20 EMA on the daily chart"), run them over years of historical data, and receive objective performance metrics: win rate, average win/loss ratio, maximum drawdown, and total return.
+
+decision: 
+
+## 已泰 - 0b72dbb3fe2cf962
+- confidence: 0.45
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: 1h
+- quote: Three forex strategies that beginners can learn, test, and apply. Each one has specific entry rules, stop placement, and target logic. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like "trade with the trend" or "buy low, sell high" without giving you anything specific enough to actually test.
 
 decision: 
 
@@ -95775,6 +95730,15 @@ decision:
 
 decision: 
 
+## 已泰 - c8a17f1e9f8b0554
+- confidence: 0.45
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: 1h
+- quote: Each one has specific entry rules, stop placement, and target logic. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like "trade with the trend" or "buy low, sell high" without giving you anything specific enough to actually test. Principles are fine, but you can't practice a principle.
+
+decision: 
+
 ## 已泰 - c8e421db3b09ee99
 - confidence: 0.45
 - testability: partly_testable
@@ -95898,15 +95862,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Practice first: Use a trading simulator to read bearish charts before using real money. Learn risk management: Understand how stop loss vs stop limit orders work to protect capital. Know the requirements: You need a margin account to short. If you are trading in a U.S. margin account, Pattern Day Trader rules may apply if you frequently open and close positions within the same trading day.
-
-decision: 
-
-## 已泰 - dd5f6b18330ed501
-- confidence: 0.45
-- testability: partly_testable
-- assets: EURUSD, USDJPY
-- timeframe: -
-- quote: A forex simulator can help you practice: spotting support, resistance, trendlines, ranges, and breakouts waiting for confirmation instead of chasing candles defining stop-loss and take-profit zones before entry comparing different timeframes recognizing how pairs may behave during London, New York, and Asian sessions journaling repeatable patterns rather than random trades.
 
 decision: 
 
@@ -96747,6 +96702,15 @@ decision:
 
 decision: 
 
+## 已泰 - b2466d5a1edb780b
+- confidence: 0.4
+- testability: partly_testable
+- assets: EURUSD, USDJPY
+- timeframe: 15m
+- quote: After each session, run a quick self-check: Was my setup rule written before replay started? Did I avoid looking ahead? Did I log entry, stop, and target for every trade? Did I record the R result, including skipped trades? Did I note at least one mistake or observation?
+
+decision: 
+
 ## 已泰 - b6451277653423af
 - confidence: 0.4
 - testability: partly_testable
@@ -97275,15 +97239,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: This ensures no single pattern can significantly damage your account. Three White Soldiers triggers greed—traders see the reversal potential and hold for massive gains. But markets don't move in straight lines. After a strong 3-day rally, a pullback is normal. If you don't take profits, you'll watch gains evaporate on the first correction. The solution: scale out.
-
-decision: 
-
-## 已泰 - 0b72dbb3fe2cf962
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: 1h
-- quote: Three forex strategies that beginners can learn, test, and apply. Each one has specific entry rules, stop placement, and target logic. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like "trade with the trend" or "buy low, sell high" without giving you anything specific enough to actually test.
 
 decision: 
 
@@ -98553,15 +98508,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: During a sideways range, price crosses back and forth across a flat moving average repeatedly. To reduce range whipsaws when testing this family, test whether requiring a minimum breakout distance (such as P_t - MA_t >= 0.25 x ATR_14) or requiring the cross to coincide with a horizontal structure break improves net expectancy after costs.
-
-decision: 
-
-## 已泰 - c8a17f1e9f8b0554
-- confidence: 0.3
-- testability: partly_testable
-- assets: -
-- timeframe: 1h
-- quote: Each one has specific entry rules, stop placement, and target logic. No vague principles — concrete setups you can practice on historical data. Most articles about beginner forex strategies describe general principles like "trade with the trend" or "buy low, sell high" without giving you anything specific enough to actually test. Principles are fine, but you can't practice a principle.
 
 decision: 
 
@@ -99921,15 +99867,6 @@ decision:
 - assets: CME
 - timeframe: -
 - quote: The terms are often used interchangeably, but the distinction is useful. CME Group's trading-plan education recommends keeping a trade log with entry and exit points, targets, time of trade, market observations, and comments explaining why the trade was made. It also emphasizes reviewing both successful and unsuccessful trades rather than looking only at profit and loss.
-
-decision: 
-
-## 已泰 - b2466d5a1edb780b
-- confidence: 0.25
-- testability: partly_testable
-- assets: EURUSD, USDJPY
-- timeframe: -
-- quote: After each session, run a quick self-check: Was my setup rule written before replay started? Did I avoid looking ahead? Did I log entry, stop, and target for every trade? Did I record the R result, including skipped trades? Did I note at least one mistake or observation?
 
 decision: 
 

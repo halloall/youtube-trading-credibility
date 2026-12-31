@@ -16,7 +16,7 @@
     "QQQ",
     "EURUSD"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": null,
   "regime": null,
   "entry_rule": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
@@ -46,8 +46,8 @@
     "entry_condition",
     "asset"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Consider an hourly chart setup on the Invesco QQQ Trust:",
   "context_fill_quotes": {
     "entry_condition": "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary.",
     "asset": "Open ChartMini and load a liquid instrument such as SPY, QQQ, or EUR/USD."
@@ -60,11 +60,20 @@
     "assets": {
       "source": "context",
       "quote": "Open ChartMini and load a liquid instrument such as SPY, QQQ, or EUR/USD."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Consider an hourly chart setup on the Invesco QQQ Trust:",
+      "span": [
+        2358,
+        2414
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": null,
     "entry_blocks": [
       {
@@ -88,15 +97,14 @@
       "text": "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human",
+  "review": "pending",
   "field_window": "strict"
 }

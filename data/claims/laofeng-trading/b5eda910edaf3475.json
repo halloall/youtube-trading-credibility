@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "both",
   "regime": null,
   "entry_rule": "The stop loss is, oh, also over 60 points.",
@@ -42,8 +42,8 @@
     "entry_condition",
     "stop"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "The stop loss is, oh, also over 60 points.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "entry_condition": "The stop loss is, oh, also over 60 points.",
     "stop": "The stop loss is, oh, also over 60 points."
@@ -60,11 +60,20 @@
     "stop_rule": {
       "source": "context",
       "quote": "The stop loss is, oh, also over 60 points."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
@@ -93,8 +102,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

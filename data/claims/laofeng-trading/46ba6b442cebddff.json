@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "short",
   "regime": null,
   "entry_rule": "Our entry position was around here.",
@@ -42,8 +42,8 @@
     "stop",
     "target"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "And the stop loss was at this high.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "stop": "And the stop loss was at this high.",
     "target": "Take profit, first target is this low here, 1 to..."
@@ -60,11 +60,20 @@
     "target_rule": {
       "source": "context",
       "quote": "Take profit, first target is this low here, 1 to..."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": null,
     "stop_rule": {
@@ -93,8 +102,9 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 3,
-  "confidence": 0.6,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

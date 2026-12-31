@@ -14,7 +14,7 @@
   "assets": [
     "EURUSD"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": "long",
   "regime": null,
   "entry_rule": "Rule adherence: Yes — waited for candle close before entering",
@@ -46,8 +46,8 @@
     "entry_condition",
     "target"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "Rule adherence: Yes — waited for candle close before entering",
+  "field_source": "stored_text",
+  "field_source_sentence": "Asset: EUR/USD, 1-hour chart",
   "context_fill_quotes": {
     "entry_condition": "Rule adherence: Yes — waited for candle close before entering",
     "target": "Entry: 1.0847 | Stop: 1.0821 (below swing low) | Target: 1.0895 (prior resistance)"
@@ -64,11 +64,20 @@
     "target_rule": {
       "source": "context",
       "quote": "Entry: 1.0847 | Stop: 1.0821 (below swing low) | Target: 1.0895 (prior resistance)"
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Asset: EUR/USD, 1-hour chart",
+      "span": [
+        6683,
+        6711
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "EURUSD",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": "long",
     "entry_blocks": [
       {
@@ -92,15 +101,14 @@
       "text": "Entry: 1.0847 | Stop: 1.0821 (below swing low) | Target: 1.0895 (prior resistance)"
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 3,
-  "confidence": 0.55,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human",
+  "review": "pending",
   "field_window": "strict"
 }

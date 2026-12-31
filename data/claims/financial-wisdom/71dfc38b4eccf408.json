@@ -14,7 +14,7 @@
   "assets": [
     "USO"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": null,
   "regime": null,
   "entry_rule": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
@@ -49,7 +49,7 @@
     "stop",
     "asset"
   ],
-  "field_source": "context",
+  "field_source": "stored_text",
   "field_source_sentence": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
   "context_fill_quotes": {
     "entry_condition": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
@@ -68,11 +68,20 @@
     "assets": {
       "source": "context",
       "quote": "Note that while he used the US oil chart for setup and timing, he used the ETF USO for trade execution."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
+      "span": [
+        15033,
+        15127
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "USO",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": null,
     "entry_blocks": [
       {
@@ -98,11 +107,11 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
   "missing_field": "target/exit",
-  "short_reason": "No explicit target/exit statement in the quote or its two-sentence context; left short, nothing inferred.",
-  "policy_reason": null,
+  "short_reason": "Deterministic stored-text fill set timeframe; target/exit is still not stated for this rule.",
   "merged_count": 1,
-  "confidence": 0.65,
+  "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

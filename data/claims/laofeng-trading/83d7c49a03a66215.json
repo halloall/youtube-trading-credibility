@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "short",
   "regime": null,
   "entry_rule": "A short scalp, a short scalp.",
@@ -41,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "A short scalp, a short scalp.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {
     "entry_condition": "A short scalp, a short scalp."
   },
@@ -54,11 +54,20 @@
     "entry_rule": {
       "source": "context",
       "quote": "A short scalp, a short scalp."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
@@ -84,12 +93,12 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
-  "missing_field": null,
-  "short_reason": null,
-  "policy_reason": null,
+  "missing_field": "stop/invalidation",
+  "short_reason": "Deterministic stored-text fill set timeframe; stop/invalidation is still not stated for this rule.",
   "merged_count": 2,
-  "confidence": 0.55,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

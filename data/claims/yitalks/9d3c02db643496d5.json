@@ -14,7 +14,7 @@
   "assets": [
     "SPY"
   ],
-  "timeframe": null,
+  "timeframe": "5m",
   "direction": "neutral",
   "regime": "Chop",
   "entry_rule": "Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
@@ -48,8 +48,8 @@
     "exit",
     "asset"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
   "context_fill_quotes": {
     "entry_condition": "Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
     "target": "Target: Hold until the 9 EMA is broken on a closing basis, or until the end of day.",
@@ -72,11 +72,20 @@
     "assets": {
       "source": "context",
       "quote": "Trend Day Rules (SPY moving with conviction):"
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
+      "span": [
+        3339,
+        3469
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "SPY",
-    "timeframe": null,
+    "timeframe": "5m",
     "direction": null,
     "entry_blocks": [
       {
@@ -108,15 +117,14 @@
       "text": "Target: Hold until the 9 EMA is broken on a closing basis, or until the end of day."
     }
   },
-  "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe.",
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.9,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human",
+  "review": "pending",
   "field_window": "strict"
 }

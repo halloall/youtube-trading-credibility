@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2026-12-31T11:11:06Z
-Total testable claims: 834
+Generated: 2026-12-31T11:47:45Z
+Total testable claims: 854
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
 
@@ -969,9 +969,34 @@ No testable claims.
 | --- | --- | --- | --- |
 | 72aa7f42e88b0d5f | SPY | daily | entry: SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. / stop: Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. / exit: Exit when the 10-period RSI crosses above 40 (at the next day's ope... |
 
-## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 2 testable
+## Pursuit of Edge (unknown, youtube-pursuitofedge) - 13 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 128491786134f905 | SPY | daily | entry: Go long when the closing price is above the 200-bar simple moving average and the 2-period RSI falls below 20 (creator tests ES futures; litmustrade tests SPY daily). / stop: No stops: 'this doesn't have any stops' (creator's baseline Larry Connors version). / exit: Close the trade when the 2-period RSI rises... |
+| 2f6c44fc5d85c6f8 | TQQQ | daily | entry: Buy TQQQ at the open when the open is 2% below the close 2 days prior, the prior close is below its 5-period simple moving average, SPY closed down the prior day, and the day is not Friday. / stop: No stop: the code uses only a same-day +4% limit exit and an at-close exit. / target: +4% same-day limit (FillPr... |
+| ecace388b036140c | SPY | daily | entry: Daily, both sides: price above the 200-period SMA -> longs only, price below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. / stop: No stop loss: 'larry connors did not recommend a stop loss on this strategy' and the creator fol... |
+| 34b1ea3fa606385d | SPY | daily | entry: Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest of the last 5 values. / stop: Stop loss at entry price minus 2 x ATR(20) a... |
+| fb76e13f78f9c2d1 | SPY | daily | entry: SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. / stop: Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. / exit: Exit when the 10-period RSI crosses above 40 (at the next day's ope... |
+| 8ad83e7c782e7928 | SPY | monthly | entry: Buy the S&P 500 index when the monthly close crosses back above its 10-month simple moving average; the article says they re-enter when price closes back over the moving average. / stop: No stop-loss stated; the exit is a monthly close below the 10-month moving average. / target: No price target stated; the e... |
+| 981c07f15210dfa6 | QQQ | monthly | entry: Litmustrade's Nasdaq 100 row applies the creator's 10-month moving average timing rule to QQQ: re-enter when the monthly close is back over the 10-month SMA. / stop: No stop-loss stated; the exit is a monthly close below the 10-month moving average. / target: No price target stated; the exit is a monthly clos... |
+| 38c80ce026a62fdb | SPY | daily | entry: SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days (current day included, ties count); buy at the next morning's open. / stop: No stop: 'The rule has no price target and no stop.' / target: No price target. / exit: Sell at the next open after a cl... |
+| 69ac61a8e11be71d | QQQ | daily | entry: Litmustrade's Nasdaq 100 row applies the creator's 200-day switch to QQQ: hold QQQ while its close is above its 200-day SMA. / stop: No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. / target: No price target stated; the exit is a close below the 200-day simple mo... |
+| df2e8e96840537ea | SPY | daily | entry: Hold SPY while its daily close is above its 200-day simple moving average; enter at the next open after a close above the average. / stop: No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. / target: No price target stated; the exit is a close below the 200-day sim... |
+| 21707058d8bcabd0 | QQQ | daily | entry: Litmustrade's Nasdaq 100 row applies the creator's 200-day SMA rule to QQQ: buy when the close is greater than the 200-day SMA of the close. / stop: No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). / target: No price target... |
+| c6a81367529614d3 | SPY | daily | entry: Buy SPY when the close is greater than the 200-day simple moving average of the close. / stop: No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). / target: No price target stated; the exit is a close below the 200-day simple m... |
+| f63879c3060fa6dc | SPY | daily | entry: Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA and then another close below it. / stop: 5% stop-loss from the entry pri... |
+
+## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 9 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 0a40d9d2b2e36534 | EURUSD | 15m | entry: This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones. / target/exit: selling at resistance) creates predictable reaction zones. |
+| 38ed21c7199c673e | EURUSD | 4h | entry: On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. / target/exit: On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. |
+| 656a5c6645cfa930 | EURUSD | 1h | entry: This strategy works because trends persist more often than they reverse, and pullbacks to a moving average are a natural pause in a trend where new buyers enter. / target/exit: First target: the most recent swing high (before the pullback started). |
+| 87532b9cd144c993 | EURUSD | 4h | entry: Traders who bought at that level before and saw it work are inclined to buy there again. / target/exit: On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. |
 | 1685cf36fe43c450 | QQQ | daily | entry: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. / target/exit: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
 | 44a07b0f0ce0f294 | SPY | daily | entry: Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. / target/exit: Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
+| 9d3c02db643496d5 | SPY | 5m | entry: Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart. / stop: Stop loss: Below the pullback low. / target/exit: Target: Hold until the 9 EMA is broken on a closing basis, or until the end of day. |
+| efd22f7a0fe6a899 | EURUSD | 1h | entry: Rule adherence: Yes — waited for candle close before entering / target/exit: Entry: 1.0847 / Stop: 1.0821 (below swing low) / Target: 1.0895 (prior resistance) |
+| 06510f62dace7168 | SPY | 1h | entry: Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. / target/exit: Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. |

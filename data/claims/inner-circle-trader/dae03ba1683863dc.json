@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": null,
   "regime": null,
   "entry_rule": "I'm either following an algorithm that supposedly doesn't exist using logic that no one else knew or I'm predicting the end of buying pressure and the beginning of selling pressure.",
@@ -35,11 +35,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
+      "span": [
+        423,
+        541
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": null,
@@ -49,8 +60,9 @@
   "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.25,
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

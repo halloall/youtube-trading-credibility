@@ -3027,6 +3027,141 @@ def verify_channel_pages(
         raise SiteBuildError("missing channel page for: " + "; ".join(missing))
 
 
+def _render_evidence_gap_fill_section(report: dict[str, Any]) -> list[str]:
+    """Render the one-field fill before/after tables when the pass report exists."""
+    gap = report.get("gap_fill") or {}
+    if not isinstance(gap, dict) or not gap.get("before") or not gap.get("after"):
+        return []
+    summary = report.get("summary") or {}
+    before = gap.get("before") or {}
+    after = gap.get("after") or {}
+    became = int(after.get("became_testable") or 0)
+    after_total = int(summary.get("testable_claims") or 0)
+    before_total = after_total - became
+    current_testable = {
+        str(row.get("channel") or ""): int(row.get("testable_claims") or 0)
+        for row in report.get("channels") or []
+    }
+    gap_channel_names = {
+        str(item.get("channel") or "") for item in gap.get("per_channel") or []
+    }
+    current_one_field_14 = sum(
+        int(row.get("one_field_short_claims") or 0)
+        for row in report.get("channels") or []
+        if str(row.get("channel") or "") in gap_channel_names
+    )
+    unfilled_target = int(before.get("one_field_short_claims") or 0) - int(
+        after.get("filled_claims") or 0
+    )
+    newer_near_complete = max(0, current_one_field_14 - unfilled_target)
+    parts: list[str] = [
+        "<h2>One-field gap fill pass (2026-12-31)</h2>",
+        "<p>Deterministic fill of the one missing field in the <strong>674</strong> one-field-short "
+        "claims of the 14 Too-little channels, using stored text only. Every fill keeps its exact "
+        "quote, character span and span source in <code>field_sources[field]</code>; claim IDs stay "
+        "unchanged. No rule card, spec, backtest, fetch or threshold change was made. Full "
+        "per-claim evidence is in <code>data/claims/gap_fill_report.json</code>.</p>",
+        '<div class="table-wrap"><table><thead><tr><th>Missing field group (schema names)</th>'
+        '<th class="num">Before</th><th class="num">Filled</th><th class="num">Became testable</th>'
+        '<th class="num">Stayed incomplete</th></tr></thead><tbody>',
+    ]
+    became_by_group = after.get("became_testable_by_group") or {}
+    for item in gap.get("groups") or []:
+        group = str(item.get("group") or "")
+        parts.append(
+            "<tr>"
+            f"<td>{esc(group)}</td>"
+            f'<td class="num">{esc(item.get("before") or 0)}</td>'
+            f'<td class="num">{esc(item.get("filled") or 0)}</td>'
+            f'<td class="num">{esc(became_by_group.get(group, 0))}</td>'
+            f'<td class="num">{esc(item.get("stayed_incomplete") or 0)}</td>'
+            "</tr>"
+        )
+    filled_claims = int(after.get("filled_claims") or 0)
+    parts.append(
+        "<tr><td><strong>Total</strong></td>"
+        f'<td class="num"><strong>{esc(before.get("one_field_short_claims") or 0)}</strong></td>'
+        f'<td class="num"><strong>{esc(filled_claims)}</strong></td>'
+        f'<td class="num"><strong>{esc(became)}</strong></td>'
+        f'<td class="num"><strong>{esc(after.get("stayed_incomplete") or 0)}</strong></td></tr>'
+        "</tbody></table></div>"
+    )
+    parts.append(
+        f"<p><strong>Testable claims (all tracked channels): {esc(before_total)} -&gt; "
+        f"{esc(after_total)}</strong> (+{esc(became)}); extracted claims stay "
+        f"<strong>{esc(summary.get('extracted_claims', 0))}</strong>. Pass baseline before the "
+        "concurrent 2026-12-31 daily extract was 821 testable; this pass made 7 testable "
+        "(821 -&gt; 828). The current-main comparison above includes the daily extract and "
+        "litmustrade cross-check already merged on main; the same "
+        f"+{esc(became)} fills give {esc(before_total)} -&gt; {esc(after_total)}. "
+        f"One-field-short claims in these 14 channels: <strong>{esc(before.get('one_field_short_claims') or 0)}</strong> "
+        f"targeted at pass start, {esc(unfilled_target)} unfilled targets left; current main shows "
+        f"<strong>{esc(current_one_field_14)}</strong> ({esc(unfilled_target)} unfilled targets + "
+        f"{esc(newer_near_complete)} newer near-complete claims added by the concurrent daily extract).</p>"
+    )
+    parts.extend(
+        [
+            '<div class="table-wrap"><table><thead><tr><th>Channel</th>'
+            '<th class="num">Before one-field-short</th><th class="num">Filled</th>'
+            '<th class="num">Became testable</th><th class="num">Before testable</th>'
+            '<th class="num">After testable</th><th class="num">Stayed incomplete</th>'
+            "</tr></thead><tbody>",
+        ]
+    )
+    for item in gap.get("per_channel") or []:
+        channel_name = str(item.get("channel") or "")
+        gained = int(item.get("gained_testable") or 0)
+        after_ch = current_testable.get(channel_name, int(item.get("after_testable") or 0))
+        before_ch = after_ch - gained
+        parts.append(
+            "<tr>"
+            f"<td>{esc(channel_name)}</td>"
+            f'<td class="num">{esc(item.get("before_one_field_short") or 0)}</td>'
+            f'<td class="num">{esc(item.get("filled_claims") or 0)}</td>'
+            f'<td class="num">{esc(gained)}</td>'
+            f'<td class="num">{esc(before_ch)}</td>'
+            f'<td class="num">{esc(after_ch)}</td>'
+            f'<td class="num">{esc(item.get("stayed_incomplete") or 0)}</td>'
+            "</tr>"
+        )
+    parts.append("</tbody></table></div>")
+    stayed_reasons = gap.get("stayed_incomplete_reasons") or {}
+    top_reasons = sorted(
+        stayed_reasons.items(), key=lambda item: (-int(item[1]), str(item[0]))
+    )[:5]
+    other = sum(int(value) for _key, value in stayed_reasons.items()) - sum(
+        int(value) for _key, value in top_reasons
+    )
+    parts.extend(
+        [
+            '<div class="table-wrap"><table><thead><tr><th>Stayed incomplete reason (top 5)</th>'
+            '<th class="num">Claims</th></tr></thead><tbody>',
+        ]
+    )
+    for reason, count in top_reasons:
+        parts.append(
+            f"<tr><td>{esc(reason)}</td><td class=\"num\">{esc(count)}</td></tr>"
+        )
+    if other:
+        parts.append(
+            "<tr><td>Other reasons (full list in report JSON)</td>"
+            f'<td class="num">{esc(other)}</td></tr>'
+        )
+    parts.append(
+        "<tr><td><strong>Total stayed incomplete</strong></td>"
+        f'<td class="num"><strong>{esc(after.get("stayed_incomplete") or 0)}</strong></td></tr>'
+        "</tbody></table></div>"
+    )
+    parts.append(
+        "<p class=\"muted\">Unfilled rule reasons (615 claims with no safe fill): "
+        "<code>no_timeframe_stated</code> 234, <code>no_asset_stated</code> 225, "
+        "<code>no_exit_or_stop_stated</code> 142, <code>ambiguous_timeframe</code> 12, "
+        "<code>ambiguous_asset</code> 2. The <code>exit_rule, stop_rule, target_rule</code> group "
+        "has 0 fills: no claim-local quote/context sentence gives one plausible explicit exit or stop.</p>"
+    )
+    return parts
+
+
 def render_evidence_gaps_page(report: dict[str, Any]) -> str:
     """Render the read-only evidence-gap page from stored files (tables only)."""
     summary = report.get("summary") or {}
@@ -3077,6 +3212,7 @@ def render_evidence_gaps_page(report: dict[str, Any]) -> str:
         f"<tr><td>Can any Too little evidence channel reach 3 from an existing engine exit or stored series alone?</td><td><strong>No.</strong> Every Too little evidence channel needs at least one new creator statement; existing engine blocks and stored series only lower the work after that.</td></tr>",
         "<tr><td>What changes no rule?</td><td>No label, threshold, fee, cost, cap or multiple-testing N is changed. Read-only report and page.</td></tr>",
         "</tbody></table></div>",
+        *_render_evidence_gap_fill_section(report),
         "<h2>Every tracked channel</h2>",
         '<p class="muted">A rule card is a markdown page in <code>docs/strategies/</code> with a matching spec. '
         "Counted tested results are the scorecard counted rules. Blocked rule cards count markdown cards whose spec "

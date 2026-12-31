@@ -8,6 +8,8 @@ The rule extractor runs first. A language-model pass is a later, optional step (
 
 `data/claims/index.jsonl` currently holds **13,625 claims = 821 testable / 5,639 partly_testable / 7,165 not_testable**, of which **6,477 written-post claims = 202 testable / 2,260 partly_testable / 4,015 not_testable** (current as of 2026-12-30). These are the current counts after the daily extract stored on 2026-12-30 and supersede the earlier 13,603 = 821 / 5,620 / 7,162 and 6,472 = 202 / 2,258 / 4,012 figures quoted in the historical pass sections below. No claim was re-extracted and no claim file or index is changed by this review.
 
+After the 2026-12-31 one-field gap-fill pass and the concurrent 2026-12-31 daily extract, the same tracked channels hold **13,988 claims = 845 testable / 5,881 partly_testable / 7,262 not_testable** (full index with 9 litmus rows: 13,997 = 854 / 5,881 / 7,262). The pass filled **59** of the targeted 674 one-field-short claims with stored-text quote/span evidence and made **7** testable (pass baseline before the daily extract: 13,625 = 821 / 5,639 / 7,165; after pass: 828 / 5,632 / 7,165). Claim IDs, labels, thresholds, fees, costs, caps and N are unchanged; rule cards and backtests are unchanged.
+
 ## Written-post block-window pass (2026-12-30)
 
 This pass adds a second, clearly separated field window for written posts while keeping every strict claim and strict testable count unchanged. **Result: 0 written-post claims become testable at the 3,000-character block window; 0 also pass strict; 0 new block rows.** Fewer than 10 block-window claims are genuinely testable, so no specs, backtests, scorecards or site were changed. No threshold, cap, cost, band rule or paid spend changed.

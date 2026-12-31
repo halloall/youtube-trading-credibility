@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": null,
   "regime": null,
   "entry_rule": "So, if you are trading, for example, a 50K account and only entering one or two positions at a time, you might consider using the direct 3-2 take-profit.",
@@ -36,18 +36,27 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
   "context_fill_quotes": {},
   "field_sources": {
     "assets": {
       "source": "post_header",
       "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
+      "span": [
+        165,
+        284
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
@@ -66,10 +75,10 @@
   "testability_reason": "Missing: entry condition, stop/invalidation.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 7,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

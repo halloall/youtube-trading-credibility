@@ -15,7 +15,7 @@
     "EURUSD",
     "USDJPY"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": null,
   "regime": null,
   "entry_rule": "Did I log entry, stop, and target for every trade?",
@@ -37,30 +37,38 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "EUR/USD on the 15-minute chart",
   "context_fill_quotes": {},
   "field_sources": {
     "assets": {
       "source": "post_header",
       "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "EUR/USD on the 15-minute chart",
+      "span": [
+        4976,
+        5006
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "EURUSD",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": null,
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "testability_reason": "Missing: entry condition, exit or stop.",
   "missing_field": null,
   "short_reason": null,
-  "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.25,
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human",

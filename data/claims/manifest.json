@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T11:11:06Z",
+  "updated_at": "2026-12-31T11:47:45Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 13984,
-    "channels": 30,
+    "claims": 13997,
+    "channels": 31,
     "sources_processed": 1914,
     "sources_with_claims": 1441,
-    "testable": 834,
-    "partly_testable": 5888,
+    "testable": 854,
+    "partly_testable": 5881,
     "not_testable": 7262,
-    "pending": 826,
-    "needs_human": 13150
+    "pending": 833,
+    "needs_human": 13143
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -304,51 +304,62 @@
       "pending": 0,
       "needs_human": 0
     },
+    "unknown": {
+      "channel": "Pursuit of Edge",
+      "channel_id": "youtube-pursuitofedge",
+      "total": 13,
+      "testable": 13,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
     "yitalks": {
       "channel": "已泰",
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
       "total": 2744,
-      "testable": 2,
-      "partly_testable": 808,
+      "testable": 9,
+      "partly_testable": 801,
       "not_testable": 1934,
-      "pending": 2,
-      "needs_human": 2742
+      "pending": 9,
+      "needs_human": 2735
     }
   },
   "by_testability": {
-    "testable": 834,
-    "partly_testable": 5888,
+    "testable": 854,
+    "partly_testable": 5881,
     "not_testable": 7262
   },
   "by_source_type": {
-    "blog": 6539,
-    "post": 1,
+    "blog": 6547,
+    "post": 2,
     "telegram": 21,
-    "video": 7423
+    "video": 7427
   },
   "by_asset_class": {
     "crypto": 1091,
     "equity": 689,
-    "etf": 1234,
+    "etf": 1247,
     "futures": 1790,
-    "fx": 214,
-    "unknown": 8966
+    "fx": 220,
+    "unknown": 8960
   },
   "by_timeframe": {
-    "15m": 291,
-    "1h": 344,
-    "1m": 119,
-    "4h": 269,
-    "5m": 255,
-    "daily": 2351,
-    "unknown": 10084,
+    "15m": 304,
+    "1h": 346,
+    "1m": 120,
+    "4h": 273,
+    "5m": 256,
+    "daily": 2393,
+    "monthly": 2,
+    "unknown": 10032,
     "weekly": 271
   },
   "by_review": {
-    "pending": 826,
-    "accepted": 8,
+    "pending": 833,
+    "accepted": 21,
     "rejected": 0,
-    "needs_human": 13150
+    "needs_human": 13143
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
@@ -373,10 +384,10 @@
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 13150
+    "count": 13143
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 834
+    "count": 854
   }
 }

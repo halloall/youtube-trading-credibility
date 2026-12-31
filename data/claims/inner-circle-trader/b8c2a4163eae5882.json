@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": "short",
   "regime": null,
   "entry_rule": "Now I understand some of you demand that I give you immediate entry, stop loss, target, ongoing trade management, or you'll see or view me as a fraud.",
@@ -35,11 +35,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "NQ continuous contract on a daily chart.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "NQ continuous contract on a daily chart.",
+      "span": [
+        61663,
+        61703
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "short",
     "entry_blocks": null,
     "stop_rule": {
@@ -57,8 +68,9 @@
   "testability_reason": "Missing: entry condition, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": "both",
   "regime": null,
   "entry_rule": "We're letting the market walk right into our model, right into our setup, right into our entry entry mechanism and then we manage it accordingly. So, these lines on here, I'm going to take these off because they were just pertinent to yesterday's CPI buy side and sell side liquidity.",
@@ -35,22 +35,35 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
+      "span": [
+        381,
+        470
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": null,
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.25,
+  "policy_reason": "own_position",
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_window": null
 }

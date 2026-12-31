@@ -173,6 +173,7 @@ def _youtube_sources(
                     "source_url": row.get("url"),
                     "published_at": to_utc_iso(row.get("published_at")),
                     "title": str(row.get("title") or ""),
+                    "description": str(row.get("description") or ""),
                     "language": str(row.get("language") or "unknown"),
                 }
                 if not meta["source_id"]:
@@ -232,6 +233,7 @@ def _blog_sources(
                 "source_url": item.get("url") or row.get("url"),
                 "published_at": to_utc_iso(item.get("published_at") or row.get("published_at")),
                 "title": str(item.get("title") or row.get("title") or ""),
+                "description": str(item.get("description") or row.get("description") or ""),
                 "language": str(item.get("language") or row.get("language") or "unknown"),
             }
             yield {

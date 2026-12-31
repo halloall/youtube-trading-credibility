@@ -58,6 +58,7 @@ def _analyze_one_sentence(sentence: str, prose: bool) -> dict[str, Any]:
         result["condition_blocks"] = []
     return result
 from .context_fill import CREDIBLE_CHANNELS, get_reviewed_fill, one_field_missing, reviewed_exit_normalised
+from .gap_fill import apply_gap_fills
 from .merge import merge_overlapping_claims
 from .policy import apply_policy
 from .schema import validate_claim
@@ -2278,6 +2279,57 @@ def _claim_from_window(
     return claim
 
 
+def _apply_gap_fills_after_merge(
+    claim: dict[str, Any],
+    meta: dict[str, Any],
+    source_text: str,
+    *,
+    prose: bool,
+) -> list[dict[str, Any]]:
+    """Fill one missing field on an already merged claim.
+
+    Filling after merge keeps existing merge groups and claim counts intact:
+    two windows that were separate before the fill must not collapse just
+    because they now share one filled value.
+    """
+    if claim.get("testability") != "partly_testable":
+        return []
+    gap_decision = apply_gap_fills(claim, meta, source_text, prose=prose)
+    gap_fills = list(gap_decision.get("fills") or [])
+    if not gap_fills:
+        return []
+    confidence, testability, reason = _score_claim(claim)
+    claim["confidence"] = confidence
+    claim["testability"] = testability
+    claim["testability_reason"] = reason
+    apply_policy(claim)
+    if testability == "partly_testable" and not claim.get("policy_reason") and (
+        claim["channel"] in CREDIBLE_CHANNELS
+        or contains_zh(str(claim.get("quoted_text") or ""))
+        or str(claim.get("language") or "").lower().startswith("zh")
+    ):
+        missing = one_field_missing(reason)
+        if missing:
+            filled_fields = ", ".join(str(item.get("field")) for item in gap_fills)
+            claim["missing_field"] = missing
+            claim["short_reason"] = (
+                f"Deterministic stored-text fill set {filled_fields}; "
+                f"{missing} is still not stated for this rule."
+            )
+        else:
+            claim["missing_field"] = None
+            claim["short_reason"] = None
+    else:
+        claim["missing_field"] = None
+        claim["short_reason"] = None
+    claim["review"] = (
+        "pending" if testability == "testable" and confidence >= 0.5 else "needs_human"
+    )
+    channel_key = str(claim["channel_id"] or claim["channel"])
+    claim["claim_id"] = make_claim_id(channel_key, claim)
+    return gap_fills
+
+
 def extract_claims(
     text: str,
     meta: dict[str, Any],
@@ -2336,11 +2388,23 @@ def extract_claims(
         seen_ids.add(claim["claim_id"])
         claims.append(claim)
     merged = merge_overlapping_claims(claims)
+    prose = meta.get("source_type") == "blog"
     for claim in merged:
+        _apply_gap_fills_after_merge(claim, meta, text, prose=prose)
+    # A deterministic fill makes a formerly field-short claim collide with a
+    # same-signature sibling only if both describe the same rule; keep one.
+    deduped: list[dict[str, Any]] = []
+    seen_claim_ids: set[str] = set()
+    for claim in merged:
+        claim_id = str(claim.get("claim_id") or "")
+        if claim_id in seen_claim_ids:
+            continue
+        seen_claim_ids.add(claim_id)
         errors = validate_claim(claim)
         if errors:
             raise ValueError(f"merged claim failed schema validation: {errors[:3]}")
-    return merged
+        deduped.append(claim)
+    return deduped
 
 
 def extract_block_claims(
