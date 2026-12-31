@@ -63,6 +63,24 @@ jobs:
           print("ready specs and pre-run cards OK:", len(ready))
           PY
 
+      - name: Refresh summary and results index before the batch run
+        run: |
+          set -euo pipefail
+          uv run --frozen python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path[:0] = ["src"]
+          from backtest.runner import update_summary
+          from backtest.incremental import write_results_index
+          update_summary(".")
+          info = write_results_index(".")
+          assert info["rows"] == 366, info
+          summary = json.loads(Path("data/backtest/summary.json").read_text())
+          counts = (summary["done_count"], summary["no_signal_count"], summary["blocked_count"], summary["not_run_count"])
+          assert counts == (147, 2, 209, 8), counts
+          print("counts before batch OK:", counts)
+          PY
+
       - name: Run normal claims batch runner for the 7 claims
         run: |
           set -euo pipefail
@@ -82,7 +100,7 @@ jobs:
           assert report["errors"] == [], report["errors"]
           assert report["deferred_claim_ids"] == [], report["deferred_claim_ids"]
           assert report["summary_counts"] == {"done": 154, "no_signal": 2, "blocked": 209, "not_run": 1}, report["summary_counts"]
-          print("batch OK:", report["claims_tested"], "claims,", report.get("elapsed_seconds"), "s")
+          print("batch OK:", report["claims_tested"], "claims,", report.get("wall_seconds"), "s")
           PY
 
       - name: Run 9d27f260b2d41899 via backtest run script
