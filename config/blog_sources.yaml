@@ -91,7 +91,7 @@ survey:
   - name: 美投讲美股
     channel_id: UCBUH38E0ngqvmTqdchWunwQ
     status: new
-    reason: "Official jdbinvesting.com sitemap has 1,213 public /tofu/ video transcript pages (full text in HTML; comments need paid service; no login used); robots allows /tofu/."
+    reason: "Official jdbinvesting.com sitemap has 1,213 public /tofu/ video transcript pages and 466 public /whisper/ market-move articles (full text in HTML; comments and holdings need the paid service; no login used); robots allows /."
   - name: 已泰
     channel_id: UCLIFrck8EUhjRySvJAALa9Q
     status: new
@@ -259,6 +259,14 @@ channels:
         link_pattern: '/tofu/[^/]+$'
         max_items: 0
         note: "Public /tofu/ video transcript pages (1,213 URLs; full text in page HTML; comments need the paid service; no login used). max_items 0 = store all public posts."
+      - type: sitemap
+        base_url: https://www.jdbinvesting.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/whisper/[^/]+/[^/]+$'
+        max_items: 0
+        note: "Public /whisper/ market-move analysis articles (466 URLs with a ticker and slug, 2025-2026; full article text is in the public page HTML, no paywall metadata; the 2 category pages /whisper/ALL_T and /whisper/ALL_NO_T are excluded). Separate news/analysis writing, not a video transcript. max_items 0 = store all public posts."
   - name: 已泰
     channel_id: UCLIFrck8EUhjRySvJAALa9Q
     slug: yitalks
