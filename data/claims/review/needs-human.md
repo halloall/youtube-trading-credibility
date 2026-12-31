@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-31T11:47:45Z
-Total needs_human claims: 13143
+Generated: 2026-12-31T17:48:43Z
+Total needs_human claims: 13181
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -6630,6 +6630,24 @@ decision:
 
 decision: 
 
+## Data Trader - 17b797174ffa4c6a
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bearish candle or multiple consecutive candles pushing in the breakout direction. 3) Once momentum is confirmed, look to enter SELL trades
+
+decision: 
+
+## Data Trader - 22733751fb3e63ae
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 1) Price breaks below the support zone at $3,557 zone. The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bearish candle or multiple consecutive candles pushing in the breakout direction. 3) Once momentum is confirmed, look to enter SELL trades
+
+decision: 
+
 ## Data Trader - 25d4da4896424782
 - confidence: 0.3
 - testability: partly_testable
@@ -6639,12 +6657,48 @@ decision:
 
 decision: 
 
+## Data Trader - 535bb9ae713081ac
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Gold has been drifting lower in a quiet range after failing to reach the resistance zone, with price now sitting just above the support zone. TRADE PLAN: 🔼SETUP #1: RESISTANCE BREAKOUT 1) Price breaks above the resistance zone at $3,560 zone. The candle must fully close outside the zone (wicks don't count)
+
+decision: 
+
+## Data Trader - 6cda557a946c3c00
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bullish candle or multiple consecutive candles pushing in the breakout direction. 3) Once momentum is confirmed, look to enter BUY trades 🔼SETUP #2: SUPPORT BOUNCE 1) Price reaches the support zone at $3,547 zone
+
+decision: 
+
 ## Data Trader - 99c5c23aa2ce32c1
 - confidence: 0.3
 - testability: partly_testable
 - assets: NQ
 - timeframe: -
 - quote: The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss. Or, if you're aiming for a bigger move, you can instead target the liquidity resting at the highs. And in this setup, price moved up and hit that take profit level. Now, as promised, here are some real trading examples of the manipulation strategy in action.
+
+decision: 
+
+## Data Trader - a87bd94ad3a30a44
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: The candle must fully close outside the zone, wicks do not count. 2) Wait for price to retest the breakout zone and hold there 3) Look for bullish confirmation in a form of candlestick patterns or a market structure shift before entering BUY trades. 🔽SETUP #2: SUPPORT BREAKDOWN 1) Price breaks below the support zone at $3,557 zone.
+
+decision: 
+
+## Data Trader - af2a55eb7d7c96d1
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 1) Price breaks above the resistance zone at $3,564 zone. The candle must fully close outside the zone, wicks do not count. 2) Wait for price to retest the breakout zone and hold there 3) Look for bullish confirmation in a form of candlestick patterns or a market structure shift before entering BUY trades. 🔽SETUP #2: SUPPORT BREAKDOWN
 
 decision: 
 
@@ -6774,6 +6828,24 @@ decision:
 
 decision: 
 
+## Data Trader - 01b9057dfc8d371a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: First, you wait for the price to cross above the upper bands, then wait for it to cross back inside the bands. Now, make sure the center line turns purple, and when it does, you enter a short position. Again, look at how the price drops after entering our short. Now, I'm going to show you an example of what an invalidation for this setup looks like.
+
+decision: 
+
+## Data Trader - 02bffa8c0951661d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Trailing Stop Indicator. This indicator shows you the best time to close a trade. It includes partial take profit marks, which can be used to close a portion of your trade and secure profits along the way. And a trailing stop line, which tells us exactly when to fully exit a trade before price reverses.
+
+decision: 
+
 ## Data Trader - 0c5c3888c140059c
 - confidence: 0.2
 - testability: not_testable
@@ -6819,12 +6891,30 @@ decision:
 
 decision: 
 
+## Data Trader - 2c2e022595a08921
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To do this, wait for the trend strength to show at least 99%. Again, it has to be at least 99%, not even 98.5%. In this example, the indicator shows 99% uptrend, so we take a long position. This ensures you're entering into a strong trend, which means the price has a much higher chance of continuing in the same direction. The next feature in the toolkit is automatic market structures.
+
+decision: 
+
 ## Data Trader - 2f030158384c229c
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: This confirms your entry. Once you've got the confirmation, you can place a short trade here. Set your stop loss slightly above the swing high of your entry and aim for a take profit at twice the size of your stop loss. After that, price began to reverse and hits our profit target. Now, here's the thing.
+
+decision: 
+
+## Data Trader - 3499466c8aec6285
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And a trailing stop line, which tells us exactly when to fully exit a trade before price reverses. If you want to play it safe, you might sell around 70% of your position at the first take profit mark and let the rest of your trade continue. If you're feeling more aggressive, you might only sell 30% at the first mark and let a larger portion of the trade continue.
 
 decision: 
 
@@ -6843,6 +6933,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And here, we get an upwards crossover, so we enter a long trade. Besides the entry point, the placement of the stop loss is also equally important. We don't want to place it too close where it gets easily triggered, but not too far where we risk taking a big loss.
+
+decision: 
+
+## Data Trader - 3eff6d19638843a7
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Once this happens, you look at the trailing stop indicator and wait for it to turn blue as well. Once it does, you can enter a by position. After that, let the trade run until either the indicator displays a partial take profit or an exit signal. Here, we see it displays the first partial take profit, so I'll close a portion of my position and let the rest run.
 
 decision: 
 
@@ -6927,6 +7026,24 @@ decision:
 
 decision: 
 
+## Data Trader - 72c686ae3e4eec93
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: To use this indicator alongside your existing strategy, make sure that the indicator is displaying at least 70% trend strength on the position you're about to enter. For example, say you're preparing to enter a long trade, but when you apply the indicator and check the trend strength, notice it's only at 60.9%, which is below the target of 70%, indicating that the trend lacks momentum.
+
+decision: 
+
+## Data Trader - 7702826e071a289c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A quick side note, the invalidation of this strategy is similar to the DT oscillator strategy. If the DT oscillator crosses below the lower bands, crosses back inside, but right before the trailing stop indicator confirms the entry, the oscillator crosses above the upper bands, then the trade is invalidated and you should avoid taking a position. Now that's just the tip of the iceberg.
+
+decision: 
+
 ## Data Trader - 7d208a6df1da7abb
 - confidence: 0.2
 - testability: not_testable
@@ -6999,6 +7116,15 @@ decision:
 
 decision: 
 
+## Data Trader - b65fa9e6155d7d1a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Again, look at how the price drops after entering our short. Now, I'm going to show you an example of what an invalidation for this setup looks like. Let's say the indicator crosses below the lower bands and then crosses back inside so you're preparing to buy. However, if the center line hasn't turned blue yet, and the oscillator has already crossed the upper bands, then that's an invalidation.
+
+decision: 
+
 ## Data Trader - bc8e529b13f27519
 - confidence: 0.2
 - testability: not_testable
@@ -7062,6 +7188,15 @@ decision:
 
 decision: 
 
+## Data Trader - de5306cccdfdb510
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Pretty simple. There's also a divergence feature you can activate from the settings, like this. A blue line signals bullish divergence, which means you can enter long, and a purple line signals bearish divergence, which means you can enter short. Moving on to the next feature in the Toolkit, which is a huge game changer for my trading. The Trailing Stop Indicator.
+
+decision: 
+
 ## Data Trader - e006505e2bb8bdb4
 - confidence: 0.2
 - testability: not_testable
@@ -7098,6 +7233,15 @@ decision:
 
 decision: 
 
+## Data Trader - f4b06ec7d87599a8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 📊LONDON Session Analysis UPDATE: SETUP #1 is playing out! Price pumped +56 Pips from the zone. The Setup met our BUY criteria by breaking above the resistance zone at $3,564 and formed a retest. If you took the trade, secure partial profits and move your
+
+decision: 
+
 ## Data Trader - f6eecf22435de8a5
 - confidence: 0.2
 - testability: not_testable
@@ -7131,6 +7275,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: For the entry, we place a buy position at the close of the inverse fair value gap. The stop loss goes slightly below the gap, and the take profit can be set at two times stop loss. Or, if you're aiming for a bigger move, you can instead target the liquidity resting at the highs. And in this setup, price moved up and hit that take profit level.
+
+decision: 
+
+## Data Trader - 401cdf15474f25ad
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Then wait for the trailing stop indicator to confirm by turning red. Once it does, you can take a short position. Let the trade run until the indicator signals an exit. In this case, it tells us to fully close the position. And just like with the long trade, it captured the absolute bottom, helping us capitalize on most of the move before the trend reversed.
 
 decision: 
 
@@ -7188,6 +7341,15 @@ decision:
 
 decision: 
 
+## Data Trader - 6f8585ece131ba2d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Even if everything else looks good, it's better to wait until the indicator confirms a stronger trend. In this example, the price eventually went down, so the DT trend analyzer just saved us from this losing trade. Now for the second method, you can use the DT trend analyzer as your main buy-sell indicator. To do this, wait for the trend strength to show at least 99%.
+
+decision: 
+
 ## Data Trader - 700c10f915eacd60
 - confidence: 0.15
 - testability: not_testable
@@ -7224,6 +7386,15 @@ decision:
 
 decision: 
 
+## Data Trader - 8d97554da871deac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This means you should avoid entering any position. Pretty simple. There's also a divergence feature you can activate from the settings, like this. A blue line signals bullish divergence, which means you can enter long, and a purple line signals bearish divergence, which means you can enter short. Moving on to the next feature in the Toolkit, which is a huge game changer for my trading.
+
+decision: 
+
 ## Data Trader - 987f69a576568d66
 - confidence: 0.15
 - testability: not_testable
@@ -7239,6 +7410,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: When the faster moving average crosses above the slower one, traders usually take it as a signal to buy. If it crosses below, they take it as a signal to sell. While that sounds simple, trading it this way will almost guarantee you lose money fast, because in real market conditions, the signals won't be accurate.
+
+decision: 
+
+## Data Trader - b19dc040373bef5e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's say the indicator crosses below the lower bands and then crosses back inside so you're preparing to buy. However, if the center line hasn't turned blue yet, and the oscillator has already crossed the upper bands, then that's an invalidation. This means you should avoid entering any position. Pretty simple. There's also a divergence feature you can activate from the settings, like this.
 
 decision: 
 
@@ -7275,6 +7455,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Let's look at another example. Here, we see the price moving down, and the indicator gives the first green signal. However, the stochastic isn't in the oversold zone yet, meaning no entry. So, we wait. After a couple more green flashes, the blue line of the stochastic finally hits oversold and crosses above the orange line, confirming our entry.
+
+decision: 
+
+## Data Trader - 16026250b2491335
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: First, you wait for the DT oscillator line, this white line here, to move outside of these bands. If it crosses the lower bands, we prepare to enter by, and if it crosses the upper bands, we prepare to enter short. In this case, it crosses out of the lower bands, meaning we're getting ready to enter a buy position.
 
 decision: 
 
@@ -74013,6 +74202,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 4d93d83b2720d9ce
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So on the cues, this is the beginning of the breakout to the upside. Now if we get confirmation and especially if we can clear the 200-day moving average that would be extremely bullish. So the difference here between the cues and the spy is on the cues we are below the 200-day and on the spy we are above it.
+
+decision: 
+
 ## Swing Trading and Coffee - 5025b37181c558bb
 - confidence: 0.3
 - testability: partly_testable
@@ -74136,6 +74334,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So I’m in no rush to chase it. ASTS is up more than 40% in 3 trading days, and chasing a move usually costs more than missing it. The ASTS level I’m watching My main level for the breakout is $35.54. The stock couldn’t hold above it in November. On Monday morning it came within pennies of it again, then faded. Breakout level
+
+decision: 
+
+## Swing Trading and Coffee - c3ecb3e65672358f
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: It's right above that 9 EMA. So we'll see if this gets more momentum to the upside. Alright, let's talk about gold briefly here because I've been hearing people saying buy gold, buy gold for like months now. And all it's been doing for the past couple months is just to bleed out. Now it's mainly due to the Fed, what they're doing, raising rates.
 
 decision: 
 
@@ -74598,6 +74805,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 4facd85b569bd24a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So that gives Bloom Energy quite a bit of upside, roughly about 21%. And also tomorrow I'm going to be keeping an eye out on Target. Now Target has had its breakout from its previous high here and it's come back down for a retest. Now it is holding off of that white line which is the 9EMA.
+
+decision: 
+
 ## Swing Trading and Coffee - 5affe5e0c1973a09
 - confidence: 0.2
 - testability: not_testable
@@ -74751,6 +74967,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - a1ef0dce651b08a3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We came down to the 50, which is our anchor in swing trading. And then we came up, we had a bit of a pullback and then now we're continuing to the upside. So next target is 449 to roughly 450. And micron today continuing its move to the upside. It got a little bit of a fade, but the flow was really healthy today.
+
+decision: 
+
 ## Swing Trading and Coffee - a5ea84efe8a2e8d8
 - confidence: 0.2
 - testability: partly_testable
@@ -74793,6 +75018,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The same pattern behaves very differently depending on the trend. A breakout in a stage 2 uptrend has the wind at its back. The same breakout in a stage 4 downtrend usually fails. Check the stage before you look for an entry. Risk management: stops and position size This is the part that keeps you in the game.
+
+decision: 
+
+## Swing Trading and Coffee - bb08de4f209a1317
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So I think that we do get continuation, but we are also into resistance. Now I'm going to put down the EMAs and you can see that we are trying to push our way through the 21 EMA. This could set up an area for a pullback, but we are still holding this area at about 702. We had this area where we wicked up twice in that zone and then it happened again.
 
 decision: 
 
@@ -74985,6 +75219,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - f7c9832b3f9d90c5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now you gotta accept that the damage has already been done instead of doubling down on the spot. And we've all been there at one point, staring at a massive red candle, totally frozen in disbelief and you feel like you just can't exit. Now part of your brain tells you to double down or up your risk and that's not the part you want to listen to.
+
+decision: 
+
 ## Swing Trading and Coffee - fedd17034ab56797
 - confidence: 0.2
 - testability: partly_testable
@@ -75003,6 +75246,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 0d6ecf3df772ccac
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You can see that we do have this line here that goes from the 29th of October, tags that level on the 12th of November, and now we're just barely breaking out of it. So on the cues, this is the beginning of the breakout to the upside. Now if we get confirmation and especially if we can clear the 200-day moving average that would be extremely bullish.
+
+decision: 
+
 ## Swing Trading and Coffee - 0e899b25ed75a1a6
 - confidence: 0.15
 - testability: not_testable
@@ -75018,6 +75270,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: We have broken through the 21 EMA and 9 EMA levels. We are facing some resistance at the 50 EMA, which is approximately 6% growth. If we pass the 50 EMA, we will open up space for an upward move and the closing of this gap. Right now I only have a starting position. I want to see continued movement on volumes .
+
+decision: 
+
+## Swing Trading and Coffee - 1b625c6109123325
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And I know that there are some perma bears out there that are trying to take shorts here. And a short here could work because we could get a bit of a pullback. But as long as we continue to hold this long-term trend line, and I'm going to zoom out here so you can see what I'm talking about, we go all the way back to April of 2025.
 
 decision: 
 
@@ -75120,6 +75381,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 467cf4cb1dff14c3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now if we put down a trend line here, you can see that we have broken out of it. We have three days in a row outside the trend line. So what can happen here is you can get a bit of a pullback for a retest and then you get a big move or it can just steadily grind its way to the upside. But from what I'm seeing here, memory is looking pretty strong. And Nvidia today is still struggling.
+
+decision: 
+
+## Swing Trading and Coffee - 4e3b1934474bf9d1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So if it fades off the open, that's fine. A lot of stocks, they gap up and they fade after earnings a little bit. But if we can continue to hold this 298, that would be a decent entry. Now, speaking of stocks that gapped up today, there is GitLab, which had a really, really insane move, roughly about 22%. And as it started pulling back to roughly this $52 area, this is where I started loading up.
+
+decision: 
+
 ## Swing Trading and Coffee - 523acb1759789d33
 - confidence: 0.15
 - testability: not_testable
@@ -75201,12 +75480,39 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 7c1f52c4d023c45d
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So right now, this is actually a flag pattern, and we are beginning to break out of it. So what I'm watching tomorrow and the rest of week is if we get some kind of retest, any kind of pullback here that holds where we see buyer stepping in, I think that would be a very decent entry point for a play up to roughly 400 maybe even higher.
+
+decision: 
+
+## Swing Trading and Coffee - 849ede7ab3396dc2
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: we got all these overhead EMAs coming down. So zooming out, what we want to see is a breakout of this channel we're in. Alright, next up is Door Dash and what I like about this one is that we've come back down into this buy area. Right here we had a double bottom, we've dipped back below into it and now we're working our way up.
+
+decision: 
+
 ## Swing Trading and Coffee - 97ed731ef76e19a4
 - confidence: 0.15
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: We got a pretty decent looking hammer here. Now, next week, if we can get a nice close above 816 on volume, then this could set up an additional entry. I've scaled out roughly 75% of my position so far and I am in the MUU, which is the 2X leveraged ETF. And this one is running a lot faster and it's, you know, it's been compounding. Let's talk about some of the picks I have for next week.
+
+decision: 
+
+## Swing Trading and Coffee - 9991442be6a15369
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So we are headed into heavy resistance, but it's possible that we can get continuation up to about 930. This is where we have the most volume and we just cleared this area here. So I am out about 50% of my position because I am using MUU, which is the 2x ETF, and this one has had a very nice bounce here. And I'm up roughly about 50% on this one.
 
 decision: 
 
@@ -75243,6 +75549,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It can look like a base, but it comes after a big run, not after a decline. Traders tighten stops and get pickier here. Stage 4: Markdown Lower highs, lower lows, and a falling moving average with price below it. Long setups fail most often here, because every bounce runs into sellers. For most swing traders, the best move is to step aside. How to tell which stage you're in
+
+decision: 
+
+## Swing Trading and Coffee - c597778afab4f440
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For example, you got AMD here, which actually had a nice recovery here and it has a bit more room I think up to about 513 or more. we got all these overhead EMAs coming down. So zooming out, what we want to see is a breakout of this channel we're in. Alright, next up is Door Dash and what I like about this one is that we've come back down into this buy area.
 
 decision: 
 
@@ -75297,6 +75612,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Pullbacks Breakouts Resistance Breakout day Volume Range trading Ceiling
+
+decision: 
+
+## Swing Trading and Coffee - e2cca768f934319b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And the way to look at this is that on the right hand side here you got a decently sized volume node and at the peak of this node is where we stalled. Now that doesn't mean that we have to roll over completely and come back down to 682. And I know that there are some perma bears out there that are trying to take shorts here. And a short here could work because we could get a bit of a pullback.
 
 decision: 
 
@@ -75363,6 +75687,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 4397273ee284e6b3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, BlackRock came out today and upgraded US stocks to overweight for 2027. Basically, they're saying that the recent sell-off was the buy signal. Now today's big mover was Bloom Energy, which closed up about 18% after reports that SpaceX plans to use roughly 4.3 GW of its fuel cells at a giant AI data center at its star-based site in Texas.
+
+decision: 
+
 ## Swing Trading and Coffee - 44296719b344f3c6
 - confidence: 0.1
 - testability: not_testable
@@ -75423,6 +75756,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It varies a lot. A base can last months, and a markup can run for weeks or years. The stages describe the order things happen in, not a schedule. Some traders short stocks in stage 4, but it's a different skill set with its own risks. Many swing traders simply stay out of long trades until a new base forms. Yes.
+
+decision: 
+
+## Swing Trading and Coffee - 7b08a50aed75a621
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And remember, shares don't have time constraints but options definitely do. And if you're using 2x ETFs, remember that those can compound over time. So even if you get back to the entry price on the underlying contract, you're still likely going to be down. Now if the thesis is still valid, you can stay in the trade.
 
 decision: 
 

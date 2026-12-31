@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T11:47:45Z",
+  "updated_at": "2026-12-31T17:48:43Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 13997,
+    "claims": 14035,
     "channels": 31,
-    "sources_processed": 1914,
-    "sources_with_claims": 1441,
+    "sources_processed": 1925,
+    "sources_with_claims": 1448,
     "testable": 854,
-    "partly_testable": 5881,
-    "not_testable": 7262,
+    "partly_testable": 5894,
+    "not_testable": 7287,
     "pending": 833,
-    "needs_human": 13143
+    "needs_human": 13181
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -67,12 +67,12 @@
     "data-trader": {
       "channel": "Data Trader",
       "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
-      "total": 92,
+      "total": 113,
       "testable": 0,
-      "partly_testable": 33,
-      "not_testable": 59,
+      "partly_testable": 42,
+      "not_testable": 71,
       "pending": 0,
-      "needs_human": 92
+      "needs_human": 113
     },
     "day-trading-geek": {
       "channel": "Day Trading Geek",
@@ -257,12 +257,12 @@
     "swing-trading-and-coffee": {
       "channel": "Swing Trading and Coffee",
       "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "total": 240,
+      "total": 257,
       "testable": 0,
-      "partly_testable": 123,
-      "not_testable": 117,
+      "partly_testable": 127,
+      "not_testable": 130,
       "pending": 0,
-      "needs_human": 240
+      "needs_human": 257
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -327,22 +327,22 @@
   },
   "by_testability": {
     "testable": 854,
-    "partly_testable": 5881,
-    "not_testable": 7262
+    "partly_testable": 5894,
+    "not_testable": 7287
   },
   "by_source_type": {
     "blog": 6547,
     "post": 2,
-    "telegram": 21,
-    "video": 7427
+    "telegram": 28,
+    "video": 7458
   },
   "by_asset_class": {
     "crypto": 1091,
     "equity": 689,
-    "etf": 1247,
-    "futures": 1790,
+    "etf": 1248,
+    "futures": 1797,
     "fx": 220,
-    "unknown": 8960
+    "unknown": 8990
   },
   "by_timeframe": {
     "15m": 304,
@@ -350,20 +350,20 @@
     "1m": 120,
     "4h": 273,
     "5m": 256,
-    "daily": 2393,
+    "daily": 2394,
     "monthly": 2,
-    "unknown": 10032,
+    "unknown": 10069,
     "weekly": 271
   },
   "by_review": {
     "pending": 833,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 13143
+    "needs_human": 13181
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2026-12-31T11:11:06Z",
+    "at": "2026-12-31T17:48:43Z",
     "source": "all",
     "channel": "all",
     "ids_filter": null,
@@ -371,20 +371,20 @@
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 4013,
-    "sources_excluded": 2097,
-    "sources_skipped": 1855,
+    "sources_seen": 4030,
+    "sources_excluded": 2103,
+    "sources_skipped": 1914,
     "sources_quality_skipped": 2,
-    "sources_processed": 59,
-    "sources_with_claims": 45,
-    "claims_created": 351,
-    "claims_duplicates": 12,
+    "sources_processed": 11,
+    "sources_with_claims": 7,
+    "claims_created": 38,
+    "claims_duplicates": 6,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 13143
+    "count": 13181
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",

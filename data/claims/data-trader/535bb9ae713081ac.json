@@ -1,0 +1,72 @@
+{
+  "claim_id": "535bb9ae713081ac",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "telegram",
+  "source_id": "datatraderyoutube_2465",
+  "source_url": "https://t.me/datatraderyoutube/2465",
+  "published_at": "2026-12-31T13:13:11Z",
+  "title": "📊NEW YORK SESSION ANALYSIS: XAUUSD",
+  "language": "en",
+  "quoted_text": "Gold has been drifting lower in a quiet range after failing to reach the resistance zone, with price now sitting just above the support zone. TRADE PLAN: 🔼SETUP #1: RESISTANCE BREAKOUT 1) Price breaks above the resistance zone at $3,560 zone. The candle must fully close outside the zone (wicks don't count)",
+  "context": "1) Price breaks above the resistance zone at $3,560 zone. The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bullish candle or multiple consecutive candles pushing in the breakout direction. 3) Once momentum is confirmed, look to enter BUY trades",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

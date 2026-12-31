@@ -1,0 +1,70 @@
+{
+  "claim_id": "17b797174ffa4c6a",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "telegram",
+  "source_id": "datatraderyoutube_2462",
+  "source_url": "https://t.me/datatraderyoutube/2462",
+  "published_at": "2026-12-31T08:11:04Z",
+  "title": "📊LONDON SESSION ANALYSIS: XAUUSD",
+  "language": "en",
+  "quoted_text": "The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bearish candle or multiple consecutive candles pushing in the breakout direction. 3) Once momentum is confirmed, look to enter SELL trades",
+  "context": "🔽SETUP #2: SUPPORT BREAKDOWN 1) Price breaks below the support zone at $3,557 zone. The candle must fully close outside the zone (wicks don't count) 2) Breakout must be followed by strong momentum, either a large bearish candle or multiple consecutive candles pushing in the breakout direction.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "3) Once momentum is confirmed, look to enter SELL trades",
+  "exit_rule": "3) Once momentum is confirmed, look to enter SELL trades",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

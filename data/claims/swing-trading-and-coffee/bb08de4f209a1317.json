@@ -1,0 +1,95 @@
+{
+  "claim_id": "bb08de4f209a1317",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "CWF9M1yk3Pc",
+  "source_url": "https://www.youtube.com/watch?v=CWF9M1yk3Pc",
+  "published_at": "2026-12-03T01:31:15Z",
+  "title": "🚨This Market is Still Setting Up For a Big Move🚨Do This..",
+  "language": "en",
+  "quoted_text": "So I think that we do get continuation, but we are also into resistance. Now I'm going to put down the EMAs and you can see that we are trying to push our way through the 21 EMA. This could set up an area for a pullback, but we are still holding this area at about 702. We had this area where we wicked up twice in that zone and then it happened again.",
+  "context": "We undercut the EMAs, the 9 and the 21. We came down to the 50, which is our anchor in swing trading. And then we came up, we had a bit of a pullback and then now we're continuing to the upside. So next target is 449 to roughly 450. And micron today continuing its move to the upside. It got a little bit of a fade, but the flow was really healthy today. A lot of flow coming in on Micron, roughly three, four days in a row now. So I think that we do get continuation, but we are also into resistance. Now I'm going to put down the EMAs and you can see that we are trying to push our way through the 21 EMA. We had this area where we wicked up twice in that zone and then it happened again. Today was more of a kind of like a failed breakout, but I can't say that it's failed completely because we closed right into that resistance area. Now if we put down a trend line here, you can see that we have broken out of it. We have three days in a row outside the trend line. So what can happen here is you can get a bit of a pullback for a retest and then you get a big move or it can just steadily grind its way to the upside. But from what I'm seeing here, memory is looking pretty strong. And Nvidia today is still struggling. It's a complete chop fest and Jensen was testifying today.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So next target is 449 to roughly 450.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4139,
+    4176
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So next target is 449 to roughly 450.",
+  "context_fill_quotes": {
+    "target": "So next target is 449 to roughly 450."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So next target is 449 to roughly 450.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So next target is 449 to roughly 450.",
+      "window": "bounded_1500",
+      "distance_chars": 376
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So next target is 449 to roughly 450."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
