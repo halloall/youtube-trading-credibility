@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import html
+import importlib.util
 import json
 import math
 import re
@@ -46,6 +47,8 @@ FORWARD_AUDIT_FILE = "creators/forward-audit.html"
 EVIDENCE_GAPS_FILE = "creators/evidence-gaps.html"
 LITMUS_TITLE = "Do our results match litmustrade"
 LITMUS_FILE = "strategies/litmus-cross-check.html"
+WHAT_SURVIVES_TITLE = "What survives at both cost levels"
+WHAT_SURVIVES_FILE = "strategies/what-survives.html"
 # Fallback family names from the engine entry block when config/strategy_families.yaml is absent.
 FAMILY_LABELS = {
     "ma_cross": "Moving-average cross",
@@ -2190,6 +2193,7 @@ def render_strategies_page(
     strategy_rows: list[dict[str, Any]],
     family_plugins: dict[str, Any] | None = None,
     litmus_available: bool = False,
+    what_survives_count: int | None = None,
 ) -> str:
     family_ids: dict[str, str] = {}
     for family in (family_plugins or {}).get("families") or []:
@@ -2212,6 +2216,12 @@ def render_strategies_page(
             f'<p class="row-link"><a href="{LITMUS_FILE}">{esc(LITMUS_TITLE)} →</a> '
             "A wider cross-check of 21 free-stated rules against litmustrade, with every disagreeing rule and its reason.</p>"
             if litmus_available else ""
+        ),
+        (
+            f'<p class="row-link"><a href="{WHAT_SURVIVES_FILE}">{esc(WHAT_SURVIVES_TITLE)} →</a> '
+            f"All {what_survives_count} counted rules grouped by timeframe, asset class, direction, holding time "
+            "and stop type, with the traits that separate the rules that pass from the rules that fail.</p>"
+            if what_survives_count else ""
         ),
         f'<p class="muted">{STRENGTH_WORDING}</p>',
         f'<p class="muted">{FAMILY_PLUG_NOTE}</p>',
@@ -3514,6 +3524,22 @@ def render_evidence_gaps_page(report: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
+def load_what_survives(root_path: Path) -> tuple[str, int] | None:
+    """Render the what-survives body with the shared generator; None when data is absent."""
+    script = Path(__file__).resolve().parents[2] / "scripts" / "build_what_survives.py"
+    if not script.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("build_what_survives", script)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    data = module.load_dataset(root_path)
+    if data is None:
+        return None
+    return module.render_body(data), len(data["rows"])
+
+
 def build_site(root: str | Path | None = None, output_dir: str | Path | None = None) -> dict[str, int]:
     root_path = Path(root).resolve() if root is not None else Path(__file__).resolve().parents[2]
     out_dir = Path(output_dir).resolve() if output_dir is not None else root_path / "site"
@@ -3540,6 +3566,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     channel_lookup_map = channel_lookup(channels, extra_channels)
     family_plugins = load_family_plugins(root_path)
     strategy_rows = collect_strategy_rows(index, summary_by_id, specs, cards, family_plugins)
+    what_survives = load_what_survives(root_path)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -3564,7 +3591,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         "rule_cards": len(cards),
         "family_pages": len(family_plugins.get("families") or []),
         "part1_pages": 4 + len(channels) + len(extra_channels),
-        "part2_pages": 2 + len(cards) + len(family_plugins.get("families") or []),
+        "part2_pages": 2 + len(cards) + len(family_plugins.get("families") or []) + (1 if what_survives else 0),
         "pages": 0,
     }
     ranking_rows = build_creator_ranking(root_path)
@@ -3630,7 +3657,13 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
             litmus_sample = yaml.safe_load(litmus_sample_path.read_text(encoding="utf-8")) or {}
     strategies_html = render_page(
         title=f"{PART2_TITLE} — Red and black list",
-        body=render_strategies_page(counts, strategy_rows, family_plugins, litmus_available=bool(litmus_rows)),
+        body=render_strategies_page(
+            counts,
+            strategy_rows,
+            family_plugins,
+            litmus_available=bool(litmus_rows),
+            what_survives_count=what_survives[1] if what_survives else None,
+        ),
         index=index,
     )
     (out_dir / PART2_FILE).write_text(strategies_html, encoding="utf-8")
@@ -3643,6 +3676,15 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
             prefix="../",
         )
         (out_dir / LITMUS_FILE).write_text(litmus_html, encoding="utf-8")
+        pages += 1
+    if what_survives:
+        what_html = render_page(
+            title=f"{WHAT_SURVIVES_TITLE} — Red and black list",
+            body=what_survives[0],
+            index=index,
+            prefix="../",
+        )
+        (out_dir / WHAT_SURVIVES_FILE).write_text(what_html, encoding="utf-8")
         pages += 1
 
     family_entries = family_plugins.get("families") or []
