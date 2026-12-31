@@ -1,5 +1,62 @@
 # Data notes
 
+## ES futures ticker rule and missing-series fill (2026-12-31)
+
+**Rule.** `src/marketdb/symbols.py` resolves a symbol before any Yahoo request. Known futures
+roots use the Yahoo futures ticker with the `=F` suffix (`ES -> ES=F`, `NQ -> NQ=F`); FX pairs
+use their Yahoo pair ticker (`EURAUD -> EURAUD=X`, `EURUSD -> EURUSD=X`, `DXY -> DX-Y.NYB`);
+every other symbol is a stock/ETF and keeps its own ticker (`MRVL -> MRVL`), with no suffix.
+`summarize.py`, `deepcheck.py` and `fetch_data_block.py` classify `=F` tickers as futures and
+`EURAUD` as FX. Already stored series were not moved or rewritten: `data/daily/ticker=ES` and
+`data/intraday/interval=1h/symbol=ES` are Eversource Energy stock (closes around 70) and stay
+under `ES`; the new ES futures files are stored under `ES=F` (closes around 7,300) so they cannot
+collide. Existing NQ futures files were already stored under `NQ`; NQ 15m uses the same `NQ`
+symbol while the Yahoo request ticker is still `NQ=F`.
+
+**Fetched and stored:** 6 files / 40,291 rows / 770,808 bytes, all from free Yahoo Finance via
+yfinance (no paid API, no login, no key), Parquet zstd 17. All files are far below 100 MiB, so
+no file went to a Release and `data/releases/index.json` still has `files: []`. The in-progress
+local day 2026-12-31 is dropped; no bar is filled. Yahoo intraday requests run one symbol at a
+time (`threads=False`).
+
+| Series | Path under `data/` | Bars | Range (UTC) | Bytes | Source |
+| --- | --- | ---: | --- | ---: | --- |
+| ES futures 5m | `intraday/interval=5m/symbol=ES=F/part.parquet` | 11,013 | 2026-11-01 23:10Z .. 2026-12-31 04:55Z | 166,786 | Yahoo Finance via yfinance, ES=F 5m, period=60d, clipped at 2026-11-01Z (futures rule) |
+| ES futures 15m | `intraday/interval=15m/symbol=ES=F/part.parquet` | 3,690 | 2026-11-01 23:00Z .. 2026-12-31 04:45Z | 63,924 | Yahoo Finance via yfinance, ES=F 15m, period=60d, clipped at 2026-11-01Z (futures rule) |
+| ES futures 1h | `intraday/interval=1h/symbol=ES=F/part.parquet` | 11,363 | 2025-01-02 05:00Z .. 2026-12-31 04:00Z | 213,373 | Yahoo Finance via yfinance, ES=F 1h, period=2y, clipped at 2025-01-01Z (futures rule) |
+| NQ futures 15m | `intraday/interval=15m/symbol=NQ/part.parquet` | 3,690 | 2026-11-01 23:00Z .. 2026-12-31 04:45Z | 74,789 | Yahoo Finance via yfinance, NQ=F 15m, period=60d, clipped at 2026-11-01Z (futures rule) |
+| MRVL 5m | `intraday/interval=5m/symbol=MRVL/part.parquet` | 4,530 | 2026-10-07 13:30Z .. 2026-12-30 20:55Z | 112,838 | Yahoo Finance via yfinance, MRVL 5m, period=60d, NYSE regular session only, clipped at 2026-10-01Z (stock symbol stays MRVL) |
+| EURAUD daily | `daily/ticker=EURAUD/part.parquet` | 6,005 | 2003-12-01 .. 2026-12-30 | 139,098 | Yahoo Finance via yfinance, EURAUD=X daily, period=max (FX pair rule; Yahoo Adj Close) |
+
+**Skipped:** none. All six requested series returned free Yahoo bars, so the manifest pass block
+`es_ticker_fill_2026_12_31.skipped` is `{}`. A series the free source cannot give is skipped and
+its reason is recorded there instead of failing the pass.
+
+**Data notes:** EURAUD daily has 147 rows where Yahoo open/close fell outside high/low; high/low
+were widened to contain them and open/close stayed unchanged; 12 missing SPY trading days inside
+its range are recorded in the manifest gaps (FX calendar; no fill). Zero-volume bars: ES 5m 33,
+ES 1h 417, MRVL 5m 1, NQ 15m 0, ES 15m 0; EURAUD daily volume 0 (Yahoo FX). Manifest entries:
+`datasets.intraday_5m_ES=F`, `intraday_15m_ES=F`, `intraday_1h_ES=F`, `intraday_15m_NQ`,
+`intraday_5m_MRVL`, rescan of `daily_us_stocks` (540 symbols / 4,567,335 rows), venues
+`intraday.<interval>.<symbol>` and `daily.EURAUD`, and pass block `es_ticker_fill_2026_12_31`
+(`free_only: true`, `paid_spend_usd: 0`, `login_required: false`, `existing_series_changed: false`).
+`EURAUD` is also added to the non-equity daily lists in `src/marketdb/resample_intraday.py` and
+`src/backtest/equity.py`, and `ES=F` to the non-equity 1h map in `src/backtest/equity.py`, so
+equity coverage and resampling exclude these FX/futures files (missing 1h count stays 19; no
+backtest result changed). No threshold, cap or cost changed; `TOTAL_CAP_NEW_SYMBOLS` and every
+other guard are untouched.
+
+**Checks:** `scripts/validate.py --samples` is OK: samples 3 files / 620 rows / 0 problems; daily
+540 files / 4,567,335 rows / 0 problems; intraday 551 files / 10,908,751 rows / 0 problems.
+Offline tests in `tests/test_marketdb_ticker_fill.py` cover the resolution rule, the collision-free
+filenames, the manifest and the skip path. Reproduce with:
+`PYTHONPATH=src .venv/bin/python -m marketdb.fetch_ticker_fill --repo-root .`.
+
+**Totals after:** daily 540 files / 4,567,335 rows / 109,317,746 bytes; intraday 551 files /
+10,908,751 rows / 190,320,450 bytes; **1,091 files / 15,476,086 rows / 299,638,196 bytes
+(299.6 MB)**, was 1,085 files / 15,435,795 rows / 298,867,388 bytes (298.9 MB). Largest file is
+still NQ 1m (39,129,411 bytes), so no file is above 100 MiB and no Release is needed.
+
 ## Full free price-history pass (2026-12-31)
 
 The data-volume caps are gone. `src/marketdb/fetch_equity_1h.py` no longer has
@@ -289,11 +346,11 @@ Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Ad
 
 ## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 594 files, 208.1 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 additions are detailed in [docs/market-data.md](market-data.md).
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 1,091 files, 15,476,086 rows, 299.6 MB / 299,638,196 bytes; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 additions are detailed above and in [docs/market-data.md](market-data.md).
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ` (538 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ daily added 2026-12-31) | 4,554,694 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.0 MB (109,021,137 B) |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ, NQ, EURAUD and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ`, `NQ`, `EURAUD` (540 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ and EURAUD daily added 2026-12-31; NQ daily futures from NQ=F added 2026-12-31) | 4,567,335 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.3 MB (109,317,746 B) |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -448,7 +505,7 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 594 files, 208.1 MB (208,123,013 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 1,091 files, 15,476,086 rows, 299.6 MB (299,638,196 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

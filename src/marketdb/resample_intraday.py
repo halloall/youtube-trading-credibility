@@ -46,7 +46,7 @@ EXPECTED_PER_HOUR = {"1m": 60, "5m": 12}
 WHOLE_HOUR_BARS_PER_FULL_SESSION = 6
 
 # Daily series that are indices, FX or another non-equity instrument.
-NON_EQUITY_DAILY_SYMBOLS = frozenset({"XRP", "DXY", "EURUSD", "VIX", "VIX3M"})
+NON_EQUITY_DAILY_SYMBOLS = frozenset({"XRP", "DXY", "EURUSD", "EURAUD", "VIX", "VIX3M"})
 
 
 class ResampleError(ValueError):

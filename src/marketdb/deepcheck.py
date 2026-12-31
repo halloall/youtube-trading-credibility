@@ -10,6 +10,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from .symbols import is_futures_symbol
+
 JUMP_THRESHOLD = 0.25
 SPLIT_RATIO_CHANGE = 0.05
 HLE_RUN_WARN = 5
@@ -28,11 +30,11 @@ FREQ = {
 CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
 CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "BTCUSD", "ETHUSD"}
 # Daily FX / index / volatility / futures series that do not follow the NYSE stock calendar.
-NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX", "NQ"}
+NON_NYSE_DAILY = {"DXY", "EURUSD", "EURAUD", "VIX", "NQ"}
 # Intraday futures series (CME hours, not the NYSE regular session).
 FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
 # Intraday FX series (24/5, not the NYSE regular session).
-FX_SYMBOLS = {"EURUSD", "DXY"}
+FX_SYMBOLS = {"EURUSD", "EURAUD", "DXY"}
 # Intraday index series (NSE 09:15-15:30 IST and CBOE VIX hours, not the NYSE regular session).
 INDEX_SYMBOLS = {"NIFTY 50", "VIX", "VIX3M"}
 # Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
@@ -52,7 +54,7 @@ def intraday_market(symbol: str) -> str:
     """Market class for an intraday symbol: crypto (24/7), futures, NSE index or equity (NYSE)."""
     if symbol in CRYPTO_SYMBOLS:
         return "crypto"
-    if symbol in FUTURES_SYMBOLS:
+    if is_futures_symbol(symbol):
         return "futures"
     if symbol in FX_SYMBOLS:
         return "fx"

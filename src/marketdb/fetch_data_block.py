@@ -49,6 +49,7 @@ from .storage import (
     write_parquet,
 )
 from .summarize import scan_daily, scan_intraday
+from .symbols import is_futures_symbol
 from .validate import validate_daily, validate_intraday
 
 PASS_NAME = "data_block_2026_12_31"
@@ -135,9 +136,9 @@ def intraday_market_class(symbol: str) -> str:
     """Market class used for volume dtype and session checks in this pass."""
     if symbol in ("BTC-USD", "ETH-USD"):
         return "crypto"
-    if symbol in ("NQ", "CL"):
+    if is_futures_symbol(symbol):
         return "futures"
-    if symbol == "EURUSD":
+    if symbol in ("EURUSD", "EURAUD"):
         return "fx"
     return "equity"
 

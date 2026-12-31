@@ -50,12 +50,13 @@ DAYS_PER_YEAR = 365.25
 NON_EQUITY_DAILY_SUFFIXES = ("-USD",)
 """Crypto pairs such as BTC-USD and ETH-USD are not equities."""
 
-NON_EQUITY_DAILY_SYMBOLS = frozenset({"XRP", "DXY", "EURUSD", "VIX", "VIX3M", "NQ"})
+NON_EQUITY_DAILY_SYMBOLS = frozenset({"XRP", "DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "NQ"})
 """Stored daily series that are crypto, indices, FX or futures, not stocks or ETFs."""
 
 NON_EQUITY_1H_SYMBOLS = {
     "CL": "WTI crude oil futures (CL=F), not a stock (the daily ticker CL is Colgate-Palmolive)",
     "NQ": "E-mini Nasdaq-100 futures (NQ=F), not a stock (added by the 2026-12-31 data-block pass)",
+    "ES=F": "E-mini S&P 500 futures (ES=F), not a stock (the daily ticker ES is Eversource Energy stock)",
 }
 """1-hour files whose symbol collides with a stock ticker but is not equity data."""
 

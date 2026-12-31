@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from .manifest import now_utc
+from .symbols import is_futures_symbol
 
 INTERVAL_MINUTES = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240}
 EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "15m": 26, "1h": 7, "4h": 2}
@@ -15,7 +16,7 @@ EXPECTED_NSE_BARS = {"1m": 375}
 NSE_INDEX_SYMBOLS = frozenset({"NIFTY 50"})
 # Intraday futures/FX/index series that do not follow the NYSE regular session.
 FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"})
-FX_SYMBOLS = frozenset({"EURUSD", "DXY"})
+FX_SYMBOLS = frozenset({"EURUSD", "EURAUD", "DXY"})
 INDEX_SYMBOLS = frozenset({"VIX", "VIX3M"})
 CRYPTO_SYMBOLS = frozenset({"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"})
 NSE_REGULAR_START_MIN = 9 * 60 + 15
@@ -249,8 +250,8 @@ def scan_intraday(
             ),
             "note": "Short days include exchange early closes, special sessions (Muhurat/Saturday) and upstream gaps. Index volume is 0. Bars are never filled or invented.",
         }
-    elif symbol in FUTURES_SYMBOLS or symbol in FX_SYMBOLS:
-        label = "futures" if symbol in FUTURES_SYMBOLS else "FX"
+    elif is_futures_symbol(symbol) or symbol in FX_SYMBOLS:
+        label = "futures" if is_futures_symbol(symbol) else "FX"
         entry["gaps_noted"] = {
             "method": f"{label} hours (not the NYSE regular session); calendar and session-grid checks not applied",
             "present_bars": int(len(df)),
