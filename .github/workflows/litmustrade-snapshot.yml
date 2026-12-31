@@ -1,21 +1,19 @@
 name: litmustrade snapshot (temporary)
 
 # Temporary workflow: crawls the public free litmustrade.live pages, builds the
-# snapshot Parquet files and commits them. Runs on a 5-minute schedule until the
-# snapshot files exist; deleted in a second commit right after.
+# snapshot Parquet files and commits them. Deleted in a second commit right after.
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
-  push:
-    branches: [main]
 
 permissions:
   contents: write
 
 jobs:
   snapshot:
-    if: github.event_name == 'schedule' || contains(github.event.head_commit.added, '.github/workflows/litmustrade-snapshot.yml')
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
