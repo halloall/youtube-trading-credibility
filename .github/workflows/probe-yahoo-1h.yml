@@ -1,0 +1,55 @@
+name: Probe Yahoo 1h from runner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+      - name: Probe Yahoo 1h
+        run: |
+          uv run --frozen python - <<'PY'
+          import sys, traceback
+          try:
+              import yfinance as yf
+              df = yf.download("AAPL", period="5d", interval="1h", auto_adjust=False, prepost=False, actions=False, group_by="column", threads=False, progress=False)
+              print("PROBE_OK", type(df).__name__, getattr(df, "shape", None))
+              print("PROBE_INDEX_TZ", getattr(getattr(df, "index", None), "tz", None))
+              print(df.head(3).to_string() if hasattr(df, "head") else df)
+              if df is None or df.empty:
+                  print("PROBE_EMPTY")
+                  sys.exit(3)
+          except Exception as exc:
+              print("PROBE_ERROR", repr(exc))
+              traceback.print_exc()
+              sys.exit(2)
+          PY
