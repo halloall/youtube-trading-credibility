@@ -5,15 +5,12 @@ name: litmustrade snapshot (temporary)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
 
 jobs:
   snapshot:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -22,42 +19,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Skip when the snapshot Parquet files already exist
-        id: check
-        run: |
-          if [ -f data/litmustrade/channels.parquet ] && [ -f data/litmustrade/tests.parquet ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Setup Python
-        if: steps.check.outputs.present == 'false'
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install minimal dependencies
-        if: steps.check.outputs.present == 'false'
-        run: pip install -q pandas pyarrow requests PyYAML pytest
-
-      - name: Crawl public litmustrade.live pages (polite, cached locally on the runner)
-        if: steps.check.outputs.present == 'false'
-        run: python scripts/litmustrade/crawl.py
-
-      - name: Build snapshot Parquet, README and cross-check doc
-        if: steps.check.outputs.present == 'false'
-        run: python scripts/litmustrade/build_snapshot.py
-
-      - name: Run parser tests
-        if: steps.check.outputs.present == 'false'
-        run: python -m pytest -q tests/test_litmustrade_parser.py
-
-      - name: Commit snapshot files
-        if: steps.check.outputs.present == 'false'
+      - name: Record litmustrade note in MEMORY.md
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/litmustrade docs/litmustrade-cross-check.md
-          git commit -m "data(litmustrade): add public snapshot Parquet files [skip ci]" || exit 0
+          python3 - <<'PY'
+          from pathlib import Path
+          marker = "## 2026-12-31 (litmustrade.live public snapshot + cross-check)"
+          note = """## 2026-12-31 (litmustrade.live public snapshot + cross-check)
+
+- Fetched the public free pages of litmustrade.live on 2026-12-31 with a polite one-request-at-a-time crawler (`scripts/litmustrade/crawl.py`, plain user agent, raw HTML cached in `data/_cache/litmustrade/` outside git): `/c/` plus all 665 `/c/<slug>/` pages, 0 errors. No login, no paid access, no paid spend; no threshold, cap, cost or scoring change.
+- Snapshot `data/litmustrade/`: `channels.parquet` (665 rows: Proof 30, Weak edge 100, Breakeven 171, Didn't hold up 359, Too few trades 5) and `tests.parquet` (1,712 test rows), zstd level 17, plus README with fetch date/columns/counts. Parser `scripts/litmustrade/litmustrade_parse.py`, builder `scripts/litmustrade/build_snapshot.py`, tests `tests/test_litmustrade_parser.py`. Facts from page text only; missing numbers stay null; paid rules not accessed.
+- Cross-check `docs/litmustrade-cross-check.md`: 7 tracked channels on litmustrade (The Rumers, The Inner Circle Trader (listed as ICT), Trade with Pat: Didn't hold up; Swing Trading and Coffee, Financial Wisdom, Data Trader: Weak edge; Simple Swing Trading: Breakeven), 5 candidates (Booming Bulls, Raghee Horner: Breakeven; TradingLab, SMB Capital, EllyDTrades: Didn't hold up), 1 skipped in candidates.yaml (The Trading Channel: Weak edge), 652 not tracked. None of our tracked/candidate channels is Proof. Hand check verified: all 8 rows match. Quantified Strategies is Proof and is a written source of ours. Ranked next-channel list (Proof first, then Weak edge) tops: Trading with FYERS, Marvin, Pursuit of Edge, Trading to Freedom, Algorithmic Trading With Jeff Swanson, Ali Casey | StatOasis / Shaun Overton, Quantified Strategies.
+- Checks: `.venv/bin/python -m pytest -q` and `.venv/bin/python scripts/validate.py --samples` full, both green.
+"""
+          path = Path("MEMORY.md")
+          text = path.read_text(encoding="utf-8")
+          if marker not in text:
+              anchor = "Living log of project state. Newest entries at the top.\n"
+              text = text.replace(anchor, anchor + "\n" + note, 1)
+              path.write_text(text, encoding="utf-8")
+          PY
+          git add MEMORY.md
+          git commit -m "docs(memory): note litmustrade.live snapshot and cross-check [skip ci]" || exit 0
+          git pull --rebase origin main
           git push
