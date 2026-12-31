@@ -26,6 +26,45 @@ from scoring.forward_bands import (
 )
 
 BAND_ORDER = ("red", "black", "gray")
+CREATOR_BAND_ORDER = ("red", "gray", "black")
+PART1_TITLE = "Creators: who to follow"
+PART2_TITLE = "Strategies and ideas: what tested well"
+PART1_FILE = "creators.html"
+PART2_FILE = "strategies.html"
+# Fallback family names from the engine entry block when config/strategy_families.yaml is absent.
+FAMILY_LABELS = {
+    "ma_cross": "Moving-average cross",
+    "price_vs_ma": "Price vs moving average",
+    "rsi_threshold": "RSI threshold",
+    "rsi_cross": "RSI cross",
+    "price_action": "Price action",
+    "macd_cross": "MACD cross",
+    "macd_triple_divergence": "MACD divergence",
+    "pullback": "Pullback",
+    "pullback_depth": "Pullback depth",
+    "breakout": "Breakout",
+    "opening_range_breakout": "Opening range breakout",
+    "bollinger_breakout": "Bollinger breakout",
+    "keltner_breakout": "Keltner breakout",
+    "qullamaggie_breakout": "Qullamaggie breakout",
+    "calendar_entry": "Calendar or seasonal",
+    "pair_flip": "Pairs or pair flip",
+    "outside_bar": "Outside bar",
+    "linreg_hook": "Linear-regression hook",
+    "trendline": "Trendline",
+    "range_band_ibs": "Range and IBS",
+    "sequential_legs": "Sequential legs",
+    "momentum_cross": "Momentum cross",
+    "williams_r": "Williams %R",
+    "demarker": "DeMarker",
+    "futures_expiration_entry": "Futures expiration or event",
+    "always": "Always in the market",
+    "vix_term_entry": "VIX term structure",
+    "ema_vs_past": "EMA vs past price",
+    "rolling_vwap_discount": "VWAP discount",
+    "body_multiple": "Large-body bar",
+    "close_beyond_prev_extreme": "Close beyond prior extreme",
+}
 
 # Exact wording used on the home page, channel rows and channel pages.
 BAND_WORDING = {
@@ -604,6 +643,8 @@ def render_page(
 ) -> str:
     home_href = f"{prefix}index.html"
     methods_href = f"{prefix}methods.html"
+    creators_href = f"{prefix}{PART1_FILE}"
+    strategies_href = f"{prefix}{PART2_FILE}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -615,7 +656,7 @@ def render_page(
 <body>
 <header class="site-header">
 <a class="brand" href="{home_href}">Red and black list</a>
-<nav aria-label="Site"><a href="{home_href}">Home</a><a href="{methods_href}">Methods</a></nav>
+<nav aria-label="Site"><a href="{home_href}">Home</a><a href="{creators_href}">Creators</a><a href="{strategies_href}">Strategies and ideas</a><a href="{methods_href}">Methods</a></nav>
 </header>
 {render_banner(index)}
 <main>
@@ -862,38 +903,531 @@ def render_forward_section(forward: dict[str, Any] | None, index: dict[str, Any]
     return "\n".join(parts)
 
 
+# ---------------------------------------------------------------------------
+# Two-part split helpers: families, numbers, creator links
+# ---------------------------------------------------------------------------
+
+def _fmt_param(value: Any) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (list, tuple)):
+        return "/".join(_fmt_param(item) for item in value)
+    if isinstance(value, dict):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _blocks(value: Any) -> list[dict[str, Any]]:
+    if isinstance(value, dict):
+        return [value]
+    if isinstance(value, list):
+        return [item for item in value if isinstance(item, dict)]
+    return []
+
+
+def load_family_plugins(root: Path) -> dict[str, dict[str, str]]:
+    """Read optional config/strategy_families.yaml when present (read-only plug point).
+
+    Accepted shapes: a top-level ``families`` list or mapping, each entry with a
+    ``name`` and optional ``claims``/``claim_ids``/``members`` (claim ids) or
+    ``blocks``/``entry_blocks`` (engine entry block names). When the file is
+    absent, Part 2 falls back to the engine entry block of each spec.
+    """
+    plugins: dict[str, dict[str, str]] = {"claims": {}, "blocks": {}}
+    path = root / "config" / "strategy_families.yaml"
+    if not path.is_file():
+        return plugins
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return plugins
+    families = data.get("families") if isinstance(data, dict) else data
+    if isinstance(families, dict):
+        items = []
+        for key, value in families.items():
+            item = dict(value) if isinstance(value, dict) else {}
+            item.setdefault("name", key)
+            items.append(item)
+    elif isinstance(families, list):
+        items = [item for item in families if isinstance(item, dict)]
+    else:
+        return plugins
+    for item in items:
+        name = str(item.get("name") or item.get("label") or item.get("id") or "").strip()
+        if not name:
+            continue
+        for key in ("claim_ids", "claims", "members"):
+            values = item.get(key) or []
+            if isinstance(values, dict):
+                values = list(values)
+            for cid in values:
+                if isinstance(cid, str):
+                    plugins["claims"][cid] = name
+        for key in ("blocks", "entry_blocks", "block"):
+            values = item.get(key) or []
+            if isinstance(values, str):
+                values = [values]
+            for block in values:
+                if isinstance(block, str):
+                    plugins["blocks"][block] = name
+    return plugins
+
+
+def family_for(claim_id: str, spec: dict[str, Any], plugins: dict[str, dict[str, str]]) -> str:
+    if claim_id and claim_id in plugins.get("claims", {}):
+        return plugins["claims"][claim_id]
+    entry_blocks = _blocks(spec.get("entry"))
+    primary = str(entry_blocks[0].get("block") or "") if entry_blocks else ""
+    if primary and primary in plugins.get("blocks", {}):
+        return plugins["blocks"][primary]
+    if primary in FAMILY_LABELS:
+        return FAMILY_LABELS[primary]
+    if primary:
+        return str(primary).replace("_", " ").strip().capitalize()
+    return "Other or mixed"
+
+
+def engine_blocks_text(spec: dict[str, Any]) -> str:
+    bits = []
+    for key in ("entry", "exit", "stop", "target"):
+        names = [str(block.get("block") or "").strip() for block in _blocks(spec.get(key))]
+        names = [name for name in names if name]
+        if names:
+            bits.append(f"{key}: " + ", ".join(names))
+    return "; ".join(bits)
+
+
+def strategy_numbers_html(spec: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for key in ("entry", "exit", "stop", "target"):
+        for block in _blocks(spec.get(key)):
+            params = [
+                f"{name}={_fmt_param(value)}"
+                for name, value in sorted(block.items())
+                if name not in {"block", "basis"} and value is not None
+            ]
+            if params:
+                parts.append(
+                    f"<code>{esc(key)}.{esc(block.get('block'))}</code>: "
+                    + ", ".join(f"<code>{esc(param)}</code>" for param in params)
+                )
+    defaults = spec.get("defaults") or {}
+    if isinstance(defaults, dict) and defaults:
+        items = [f"{key}={_fmt_param(defaults[key])}" for key in sorted(defaults)]
+        parts.append("defaults: " + ", ".join(f"<code>{esc(item)}</code>" for item in items))
+    if not parts:
+        return '<span class="muted">No tunable numbers in this spec.</span>'
+    return "<br>".join(parts)
+
+
+def strategy_rule_line(card_text: str, title: Any) -> str:
+    for line in (card_text or "").splitlines():
+        if line.startswith("- **Rule (one line):**"):
+            return line.split(":**", 1)[1].strip()
+    return str(title or "")
+
+
+def channel_lookup(channels: list[dict[str, Any]], extra_channels: list[dict[str, Any]]) -> dict[tuple[str, str], tuple[str, str]]:
+    lookup: dict[tuple[str, str], tuple[str, str]] = {}
+    for channel in list(channels) + list(extra_channels):
+        try:
+            filename = channel_filename(channel)
+        except SiteBuildError:
+            continue
+        name = str(channel.get("name") or channel.get("channel_id") or "Unknown channel")
+        channel_id = str(channel.get("channel_id") or "").strip()
+        if channel_id:
+            lookup[("id", channel_id)] = (name, filename)
+        if channel.get("name"):
+            lookup[("name", str(channel["name"]).strip())] = (name, filename)
+    return lookup
+
+
+def channel_link_html(
+    lookup: dict[tuple[str, str], tuple[str, str]],
+    prefix: str,
+    *,
+    channel_id: Any = None,
+    channel_name: Any = None,
+) -> str:
+    for key in (("id", str(channel_id or "").strip()), ("name", str(channel_name or "").strip())):
+        if key[1] and key in lookup:
+            name, filename = lookup[key]
+            return f'<a href="{prefix}channels/{esc(filename)}">{esc(name)}</a>'
+    return esc(channel_name or channel_id or "—")
+
+
+STRENGTH_WORDING = (
+    "Evidence strength is the claim score from 0 to 100 (higher is better): profit factor 25%, "
+    "total return 20%, max drawdown 15%, adjusted random-control percentile 25%, out-of-sample "
+    "return 15%. A strategy is counted when it has at least 20 trades and is not a later duplicate "
+    "of the same test set; only counted strategies feed the creator label."
+)
+FAMILY_PLUG_NOTE = (
+    "Family names come from <code>config/strategy_families.yaml</code> when that file exists. "
+    "Until then, each strategy is grouped by its engine block fields (the first entry block)."
+)
+
+
+def _strength_word(score: float | None) -> str:
+    if score is None:
+        return "no score"
+    if score >= 65:
+        return "strong evidence"
+    if score >= 40:
+        return "mixed evidence"
+    return "weak evidence"
+
+
+def _claim_status_note(claim: dict[str, Any]) -> str:
+    if claim.get("counted") is False:
+        reason = str(claim.get("excluded_reason") or "excluded")
+        if reason == "duplicate":
+            duplicate_of = claim.get("duplicate_of")
+            return f"not counted (duplicate of {duplicate_of})" if duplicate_of else "not counted (duplicate)"
+        if reason == "fewer_than_20_trades":
+            return "not counted (fewer than 20 trades)"
+        return f"not counted ({reason})"
+    return "counted"
+
+
+def _claim_outcome_note(claim: dict[str, Any]) -> str:
+    win5 = bool(claim.get("winning"))
+    win2 = bool(claim.get("winning_2bp", win5))
+    if win5 and win2:
+        return "positive at 5 bp and 2 bp"
+    if win2:
+        return "positive only at 2 bp"
+    if win5:
+        return "positive only at 5 bp"
+    return "not positive at either cost level"
+
+
+def collect_strategy_rows(
+    index: dict[str, Any],
+    summary_by_id: dict[str, Any],
+    specs: dict[str, Any],
+    cards: dict[str, str],
+    plugins: dict[str, dict[str, str]],
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for channel in index.get("channels") or []:
+        try:
+            filename = channel_filename(channel)
+        except SiteBuildError:
+            filename = ""
+        channel_key = str(channel.get("channel_id") or channel.get("name") or "").strip()
+        for claim in channel.get("claims") or []:
+            if not isinstance(claim, dict):
+                continue
+            claim_id = str(claim.get("claim_id") or "")
+            if not claim_id:
+                continue
+            spec = specs.get(claim_id) or {}
+            meta = summary_by_id.get(claim_id) or {}
+            title = pick(claim.get("title"), meta.get("title"), spec.get("title"), claim_id)
+            rows.append(
+                {
+                    "claim_id": claim_id,
+                    "title": str(title),
+                    "asset": pick(claim.get("asset"), spec.get("asset"), "—"),
+                    "timeframe": pick(claim.get("timeframe"), spec.get("timeframe"), "—"),
+                    "score": _number(claim.get("score")),
+                    "adjusted_percentile": _number(claim.get("adjusted_percentile")) or 0.0,
+                    "profit_factor_5bp": pick(claim.get("profit_factor"), meta.get("profit_factor")),
+                    "profit_factor_2bp": pick(
+                        claim.get("profit_factor_2bp"),
+                        meta.get("low_cost_profit_factor"),
+                        claim.get("profit_factor"),
+                        meta.get("profit_factor"),
+                    ),
+                    "total_return_5bp": pick(claim.get("total_return"), meta.get("total_return")),
+                    "total_return_2bp": pick(
+                        claim.get("total_return_2bp"),
+                        meta.get("low_cost_total_return"),
+                        claim.get("total_return"),
+                        meta.get("total_return"),
+                    ),
+                    "trades": pick(claim.get("trades"), meta.get("trades")),
+                    "claim": claim,
+                    "creator_name": str(channel.get("name") or channel.get("channel_id") or "Unknown channel"),
+                    "creator_key": channel_key,
+                    "creator_file": filename,
+                    "family": family_for(claim_id, spec, plugins),
+                    "rule_line": strategy_rule_line(cards.get(claim_id) or "", title),
+                    "numbers_html": strategy_numbers_html(spec),
+                    "engine_blocks": engine_blocks_text(spec),
+                }
+            )
+    rows.sort(
+        key=lambda row: (
+            -(row["score"] if row["score"] is not None else -1.0),
+            -row["adjusted_percentile"],
+            -(_number(row["profit_factor_5bp"]) or 0.0),
+            -(_number(row["total_return_5bp"]) or 0.0),
+            row["claim_id"],
+        )
+    )
+    return rows
+
+
+def _group_strategy_rows(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        grouped.setdefault(row["creator_key"], []).append(row)
+    return grouped
+
+
+def _forward_mini_table(forward: dict[str, Any] | None, channel: dict[str, Any]) -> str:
+    forward_channel = _find_forward_channel(forward, channel)
+    if not isinstance(forward, dict) or forward_channel is None:
+        return '<p class="muted">No forward record yet.</p>'
+    horizons = forward.get("horizons") or [
+        {"key": "1w", "label": "1 week", "trading_days": 5},
+        {"key": "1m", "label": "1 month", "trading_days": 21},
+        {"key": "1q", "label": "1 quarter", "trading_days": 63},
+        {"key": "1y", "label": "1 year", "trading_days": 252},
+    ]
+    parts = [
+        '<div class="table-wrap"><table class="forward-mini"><thead><tr>'
+        '<th>Forward record</th><th>Forward band</th><th class="num">Hit rate (n)</th>'
+        '<th class="num">Mean excess (n)</th></tr></thead><tbody>'
+    ]
+    for horizon in horizons:
+        key = str(horizon.get("key") or "")
+        label = str(horizon.get("label") or key)
+        row = (forward_channel.get("horizons") or {}).get(key) or {}
+        result = band_for_horizon(row)
+        n = result["n"]
+        hit = result["hit_rate"]
+        mean = result["mean_excess_return"]
+        hit_text = f"{fmt_pct(hit, 1)} (n={n})" if hit is not None else f"— (n={n})"
+        mean_text = f"{fmt_signed_pct(mean)} (n={n})" if mean is not None else f"— (n={n})"
+        parts.append(
+            f"<tr><td>{esc(label)}</td><td>{forward_band_cell(row)}</td>"
+            f'<td class="num">{esc(hit_text)}</td><td class="num">{esc(mean_text)}</td></tr>'
+        )
+    parts.append("</tbody></table></div>")
+    return "".join(parts)
+
+
+def render_creator_card(
+    channel: dict[str, Any],
+    forward: dict[str, Any] | None,
+    rows: list[dict[str, Any]],
+) -> str:
+    band = band_of(channel)
+    try:
+        filename = channel_filename(channel)
+    except SiteBuildError:
+        filename = ""
+    name = channel.get("name") or channel.get("channel_id") or "Unknown channel"
+    page_href = f"channels/{esc(filename)}" if filename else "#"
+    parts = [
+        f'<article class="channel-row creator-row" data-channel-id="{esc(channel.get("channel_id"))}" data-band="{band}">',
+        '<div class="channel-head">',
+        f'<h3><a href="{page_href}">{esc(name)}</a></h3>',
+        band_badge(band),
+        "</div>",
+        f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
+        '<dl class="stats">',
+        f'<div><dt>Label (5 bp)</dt><dd>{band_badge(band)}</dd></div>',
+        f'<div><dt>Score (5 bp)</dt><dd>{esc(fmt_score(channel.get("score")))}</dd></div>',
+        f'<div><dt>Tested claims</dt><dd>{esc(fmt_int(channel.get("tested_claims") or 0))}</dd></div>',
+        f'<div><dt>Total trades</dt><dd>{esc(fmt_int(channel.get("total_trades") or 0))}</dd></div>',
+        "</dl>",
+        f'<p class="reason"><strong>Band reason (5 bp headline):</strong> '
+        f'{esc(channel.get("reason") or "No reason recorded.")}</p>',
+    ]
+    try:
+        tested_count = int(channel.get("tested_claims") or 0)
+    except (TypeError, ValueError):
+        tested_count = 0
+    if tested_count < SMALL_SAMPLE_CLAIMS:
+        parts.append(
+            '<p class="small-sample">Fewer than 5 tested claims: this band rests on '
+            f"{tested_count} tested claim{'s' if tested_count != 1 else ''}.</p>"
+        )
+    parts += [
+        "<h4>Forward record (1 week, 1 month, 1 quarter, 1 year)</h4>",
+        _forward_mini_table(forward, channel),
+        "<h4>Strategies tested because of this creator</h4>",
+    ]
+    if rows:
+        items = []
+        for row in rows[:6]:
+            counted = "" if row["claim"].get("counted", True) else ' <span class="muted">(not counted)</span>'
+            items.append(
+                f'<li><a href="strategies/{esc(row["claim_id"])}.html">{esc(row["title"])}</a> '
+                f'<span class="muted">— {esc(row["asset"])} {esc(row["timeframe"])}, '
+                f'PF {esc(fmt_pf(row["profit_factor_5bp"]))} (5 bp) / {esc(fmt_pf(row["profit_factor_2bp"]))} (2 bp), '
+                f'score {esc(fmt_score(row["score"]))}</span>{counted}</li>'
+            )
+        parts.append("<ul>" + "".join(items) + "</ul>")
+        if len(rows) > 6:
+            parts.append(
+                f'<p class="muted">… and {len(rows) - 6} more on the '
+                f'<a href="{page_href}">creator page</a>.</p>'
+            )
+    else:
+        parts.append('<p class="empty">No tested strategy yet.</p>')
+    parts.append(f'<p><a class="row-link" href="{page_href}">Open creator page →</a></p>')
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
 def render_home(
     index: dict[str, Any],
     counts: dict[str, int],
     forward: dict[str, Any] | None = None,
 ) -> str:
-    channels = index.get("channels") or []
     parts = [
         "<h1>Red and black list</h1>",
-        "<p>Every channel below comes from the generated scorecards. The list is generated, not edited by hand. "
-        "Each row shows the score, the sample size and the reason for its band at both cost levels: "
-        "5 bp commission/fee per side + 1 tick slippage (headline) and 2 bp per side + 1 tick slippage (optimistic). "
-        "A rule that only works at 2 bp is not a good rule.</p>",
-        '<p><a href="methods.html">How the scores, costs and bands are calculated</a></p>',
+        '<p class="muted">Two separate parts. Pick one.</p>',
+        '<div class="two-parts">',
+        '<section class="part-entry" id="part-1">',
+        f'<h2><a href="{PART1_FILE}">{esc(PART1_TITLE)}</a></h2>',
+        '<p class="part-number">Part 1: the YouTuber</p>',
+        "<p>The channel label (red, black or gray), the forward record at 1 week, 1 month, "
+        "1 quarter and 1 year, how many claims were tested, and the strategies tested because of them.</p>",
+        f'<p><a class="row-link" href="{PART1_FILE}">Open Part 1: creators →</a></p>',
+        "</section>",
+        '<section class="part-entry" id="part-2">',
+        f'<h2><a href="{PART2_FILE}">{esc(PART2_TITLE)}</a></h2>',
+        '<p class="part-number">Part 2: the strategy and the idea</p>',
+        "<p>The rule, its family, the numbers that can be changed and the values used, the result at "
+        "5 bp and 2 bp per side, the trade count, and the creators who said it.</p>",
+        f'<p><a class="row-link" href="{PART2_FILE}">Open Part 2: strategies →</a></p>',
+        "</section>",
+        "</div>",
+        f'<p class="muted">Published: {counts["channels"]} channels, '
+        f'{counts["tested_claims"]} tested claims, {counts["total_trades"]} total trades, '
+        f'{counts["rule_cards"]} rule cards.</p>',
     ]
-    for band in BAND_ORDER:
-        band_channels = [ch for ch in channels if band_of(ch) == band]
-        heading = band.capitalize()
+    return "\n".join(parts)
+
+
+def render_creators_page(
+    index: dict[str, Any],
+    extra_channels: list[dict[str, Any]],
+    forward: dict[str, Any] | None,
+    counts: dict[str, int],
+    strategy_rows: list[dict[str, Any]],
+) -> str:
+    grouped = _group_strategy_rows(strategy_rows)
+    all_channels = list(index.get("channels") or []) + list(extra_channels)
+    parts = [
+        '<p class="back"><a href="index.html">← Home</a></p>',
+        f"<h1>{esc(PART1_TITLE)}</h1>",
+        "<p>Part 1: the YouTuber. One card per creator. Order: red first, then gray, then black. "
+        "Each card shows the channel label, the forward record at 1 week, 1 month, 1 quarter and 1 year, "
+        "the number of tested claims, and a short list of the strategies tested because of this creator. "
+        "Each strategy links to its strategy page.</p>",
+        f'<p class="muted">{esc(FORWARD_SEPARATE_NOTE)} A forward band is gray when there are fewer than '
+        f"{FORWARD_MIN_SCORED_CALLS} scored calls at that horizon.</p>",
+    ]
+    for band in CREATOR_BAND_ORDER:
+        band_channels = [ch for ch in all_channels if band_of(ch) == band]
         parts.append(f'<section class="band band-{band}" id="band-{band}">')
-        parts.append(f"<h2>{heading} list</h2>")
+        parts.append(f"<h2>{band.capitalize()} list</h2>")
         parts.append(f'<p class="band-definition">{esc(BAND_WORDING[band])}</p>')
         if not band_channels:
             parts.append('<p class="empty">No channels in this band yet.</p>')
         for channel in band_channels:
-            parts.append(render_channel_row(channel))
+            key = str(channel.get("channel_id") or channel.get("name") or "").strip()
+            parts.append(render_creator_card(channel, forward, grouped.get(key, [])))
         parts.append("</section>")
     forward_html = render_forward_section(forward, index)
     if forward_html:
         parts.append(forward_html)
     parts.append(
-        f'<p class="muted">Published: {counts["channels"]} channels, '
-        f'{counts["tested_claims"]} tested claims, {counts["total_trades"]} total trades, '
-        f'{counts["rule_cards"]} rule cards.</p>'
+        f'<p class="muted">Part 1: this index plus {counts["channels"]} creator pages. '
+        f'Published: {counts["channels"]} channels, {counts["tested_claims"]} tested claims.</p>'
+    )
+    return "\n".join(parts)
+
+
+def render_strategies_page(
+    counts: dict[str, int],
+    strategy_rows: list[dict[str, Any]],
+) -> str:
+    parts = [
+        '<p class="back"><a href="index.html">← Home</a></p>',
+        f"<h1>{esc(PART2_TITLE)}</h1>",
+        "<p>Part 2: the strategy and the idea. One row per tested strategy, ordered by evidence strength, "
+        "best first. Each row shows the rule, its family, the numbers that can be changed and the values "
+        "used, the result at 5 bp and 2 bp per side, the trade count, and the creator names that said it "
+        "(each links to the creator page).</p>",
+        f'<p class="muted">{STRENGTH_WORDING}</p>',
+        f'<p class="muted">{FAMILY_PLUG_NOTE}</p>',
+        '<div class="table-wrap"><table class="strategy-table">',
+        "<thead><tr><th>#</th><th>Strategy</th><th>Family</th><th>What the rule is</th>"
+        "<th>Numbers that can be changed (value used)</th><th class=\"num\">Trades</th>"
+        "<th class=\"num\">5 bp result (PF / return)</th><th class=\"num\">2 bp result (PF / return)</th>"
+        "<th>Evidence score</th><th>What the number means</th><th>Creator</th></tr></thead><tbody>",
+    ]
+    for rank, row in enumerate(strategy_rows, start=1):
+        score = row["score"]
+        meaning = (
+            f"{_strength_word(score).capitalize()}: score {fmt_score(score)} of 100, "
+            f"{_claim_status_note(row['claim'])}, {_claim_outcome_note(row['claim'])}."
+        )
+        if row["creator_file"]:
+            creator = f'<a href="channels/{esc(row["creator_file"])}">{esc(row["creator_name"])}</a>'
+        else:
+            creator = esc(row["creator_name"])
+        rule = esc(row["rule_line"])
+        if len(rule) > 420:
+            rule = rule[:417].rstrip() + "…"
+        parts.append(
+            "<tr>"
+            f'<td class="num">{rank}</td>'
+            f'<td><a href="strategies/{esc(row["claim_id"])}.html">{esc(row["title"])}</a>'
+            f'<br><span class="muted">{esc(row["asset"])} {esc(row["timeframe"])} · {esc(row["claim_id"])}</span></td>'
+            f'<td>{esc(row["family"])}</td>'
+            f'<td>{rule}</td>'
+            f'<td>{row["numbers_html"]}</td>'
+            f'<td class="num">{esc(fmt_int(row["trades"]))}</td>'
+            f'<td class="num">{esc(fmt_pf(row["profit_factor_5bp"]))} / {esc(fmt_signed_pct(row["total_return_5bp"]))}</td>'
+            f'<td class="num">{esc(fmt_pf(row["profit_factor_2bp"]))} / {esc(fmt_signed_pct(row["total_return_2bp"]))}</td>'
+            f'<td class="num">{esc(fmt_score(score))}</td>'
+            f'<td>{esc(meaning)}</td>'
+            f'<td>{creator}</td>'
+            "</tr>"
+        )
+    parts.append("</tbody></table></div>")
+
+    families: dict[str, list[dict[str, Any]]] = {}
+    for row in strategy_rows:
+        families.setdefault(row["family"], []).append(row)
+    ordered = sorted(
+        families.items(),
+        key=lambda item: (-(item[1][0]["score"] if item[1][0]["score"] is not None else -1.0), item[0]),
+    )
+    parts.append("<h2>Strategies by family</h2>")
+    parts.append(
+        '<p class="muted">Families are ordered by their best evidence score; strategies in each family '
+        "keep the same best-first order. " + FAMILY_PLUG_NOTE + "</p>"
+    )
+    for family, items in ordered:
+        parts.append(f'<section class="family-block"><h3>{esc(family)} ({len(items)})</h3>')
+        parts.append(
+            f'<p class="muted">Best evidence score: {esc(fmt_score(items[0]["score"]))} · '
+            f'engine blocks (best row): {esc(items[0]["engine_blocks"])}</p>'
+        )
+        parts.append("<ul>")
+        for item in items:
+            parts.append(
+                f'<li><a href="strategies/{esc(item["claim_id"])}.html">{esc(item["title"])}</a> '
+                f'<span class="muted">— score {esc(fmt_score(item["score"]))}, '
+                f'{esc(_claim_status_note(item["claim"]))}</span></li>'
+            )
+        parts.append("</ul></section>")
+    parts.append(
+        f'<p class="muted">Part 2: this index, {len(strategy_rows)} tested strategy pages, '
+        f'and {counts["rule_cards"]} rule cards in total.</p>'
     )
     return "\n".join(parts)
 
@@ -1028,7 +1562,7 @@ def render_untested_channel_page(
         except (TypeError, ValueError):
             total_calls = 0
     parts = [
-        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        '<p class="back"><a href="../creators.html">← Back to Creators: who to follow</a></p>',
         f"<h1>{esc(name)}</h1>",
         f'<p><span class="badge badge-gray">gray</span></p>',
         f'<p class="band-wording">{esc(BAND_WORDING["gray"])}</p>',
@@ -1066,7 +1600,7 @@ def render_channel_page(
         tested_count = 0
     claims = channel.get("claims") or []
     parts = [
-        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        '<p class="back"><a href="../creators.html">← Back to Creators: who to follow</a></p>',
         f"<h1>{esc(name)}</h1>",
         f'<p><span class="badge badge-{band}">{esc(band)}</span></p>',
         f'<p class="band-wording">{esc(BAND_WORDING[band])}</p>',
@@ -1092,7 +1626,7 @@ def render_channel_page(
     if isinstance(forward, dict):
         parts.append(_render_forward_track_section(channel, band, forward))
 
-    parts.append('<h2>Tested rules</h2>')
+    parts.append('<h2>Strategies tested because of this creator</h2>')
     if not claims:
         parts.append('<p class="empty">No tested rules yet.</p>')
     else:
@@ -1156,7 +1690,10 @@ def render_channel_page(
                 info = {"source_video_count": 1}
             note = cluster_note(info)
             note_html = f'<br><span class="muted">{esc(note)}</span>' if note else ""
-            parts.append(f'<td>{esc(title)}<br><span class="muted">{esc(claim_id)}</span>{row_badge}{note_html}</td>')
+            parts.append(
+                f'<td><a href="../strategies/{esc(claim_id)}.html">{esc(title)}</a>'
+                f'<br><span class="muted">{esc(claim_id)}</span>{row_badge}{note_html}</td>'
+            )
             parts.append(f"<td>{esc(asset)}</td>")
             parts.append(f"<td>{esc(timeframe)}</td>")
             parts.append(f'<td class="num">{esc(fmt_int(trades))}</td>')
@@ -1269,15 +1806,27 @@ def render_channel_page(
 # Claim and spec pages
 # ---------------------------------------------------------------------------
 
-def render_claim_page(claim_id: str, row: dict[str, Any], spec: dict[str, Any], cards: dict[str, str]) -> str:
+def render_claim_page(
+    claim_id: str,
+    row: dict[str, Any],
+    spec: dict[str, Any],
+    cards: dict[str, str],
+    channel_lookup_map: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
     title = pick(row.get("title"), spec.get("title"), claim_id)
     status = pick(row.get("status"), spec.get("status"), "—")
+    channel_html = channel_link_html(
+        channel_lookup_map or {},
+        "../",
+        channel_id=pick(row.get("channel_id"), spec.get("channel_id")),
+        channel_name=pick(row.get("channel"), spec.get("channel"), "—"),
+    )
     parts = [
-        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
         f"<h1>Claim {esc(claim_id)} — {esc(title)}</h1>",
         '<dl class="stats">',
         f'<div><dt>Claim ID</dt><dd>{esc(claim_id)}</dd></div>',
-        f'<div><dt>Channel</dt><dd>{esc(pick(row.get("channel"), spec.get("channel"), "—"))}</dd></div>',
+        f'<div><dt>Channel</dt><dd>{channel_html}</dd></div>',
         f'<div><dt>Status</dt><dd>{esc(status)}</dd></div>',
         f'<div><dt>Asset</dt><dd>{esc(pick(row.get("asset"), spec.get("asset"), "—"))}</dd></div>',
         f'<div><dt>Timeframe</dt><dd>{esc(pick(row.get("timeframe"), spec.get("timeframe"), "—"))}</dd></div>',
@@ -1298,16 +1847,28 @@ def render_claim_page(claim_id: str, row: dict[str, Any], spec: dict[str, Any], 
     return "\n".join(parts)
 
 
-def render_spec_page(claim_id: str, row: dict[str, Any], spec: dict[str, Any], cards: dict[str, str]) -> str:
+def render_spec_page(
+    claim_id: str,
+    row: dict[str, Any],
+    spec: dict[str, Any],
+    cards: dict[str, str],
+    channel_lookup_map: dict[tuple[str, str], tuple[str, str]] | None = None,
+) -> str:
     title = pick(row.get("title"), spec.get("title"), claim_id)
     status = pick(row.get("status"), spec.get("status"), "—")
     spec_text = yaml.safe_dump(spec, allow_unicode=True, sort_keys=False) if spec else "not found"
+    channel_html = channel_link_html(
+        channel_lookup_map or {},
+        "../",
+        channel_id=pick(row.get("channel_id"), spec.get("channel_id")),
+        channel_name=pick(row.get("channel"), spec.get("channel"), "—"),
+    )
     parts = [
-        '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+        '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
         f"<h1>Spec {esc(claim_id)} — {esc(title)}</h1>",
         '<dl class="stats">',
         f'<div><dt>Spec ID</dt><dd>{esc(claim_id)}</dd></div>',
-        f'<div><dt>Channel</dt><dd>{esc(pick(row.get("channel"), spec.get("channel"), "—"))}</dd></div>',
+        f'<div><dt>Channel</dt><dd>{channel_html}</dd></div>',
         f'<div><dt>Status</dt><dd>{esc(status)}</dd></div>',
         f'<div><dt>Asset</dt><dd>{esc(pick(row.get("asset"), spec.get("asset"), "—"))}</dd></div>',
         f'<div><dt>Timeframe</dt><dd>{esc(pick(row.get("timeframe"), spec.get("timeframe"), "—"))}</dd></div>',
@@ -1403,6 +1964,9 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     forward_summary = docs.get("forward_summary")
     extra_channels = collect_extra_channel_pages(root_path, index, forward_summary)
     cluster_map = cluster_info_map(docs.get("clusters"))
+    channel_lookup_map = channel_lookup(channels, extra_channels)
+    family_plugins = load_family_plugins(root_path)
+    strategy_rows = collect_strategy_rows(index, summary_by_id, specs, cards, family_plugins)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1424,6 +1988,8 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         "total_trades": sum(int(ch.get("total_trades") or 0) for ch in channels),
         "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
         "rule_cards": len(cards),
+        "part1_pages": 1 + len(channels) + len(extra_channels),
+        "part2_pages": 2 + len(cards),
         "pages": 0,
     }
 
@@ -1433,6 +1999,28 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         index=index,
     )
     (out_dir / "index.html").write_text(home_html, encoding="utf-8")
+    pages += 1
+
+    creators_html = render_page(
+        title=f"{PART1_TITLE} — Red and black list",
+        body=render_creators_page(
+            index,
+            extra_channels,
+            docs.get("forward_summary"),
+            counts,
+            strategy_rows,
+        ),
+        index=index,
+    )
+    (out_dir / PART1_FILE).write_text(creators_html, encoding="utf-8")
+    pages += 1
+
+    strategies_html = render_page(
+        title=f"{PART2_TITLE} — Red and black list",
+        body=render_strategies_page(counts, strategy_rows),
+        index=index,
+    )
+    (out_dir / PART2_FILE).write_text(strategies_html, encoding="utf-8")
     pages += 1
 
     methods_html = render_page(
@@ -1489,11 +2077,33 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         card_spec = specs.get(stem) or {}
         is_default = card_spec.get("interpretation") == "default"
         card_parts = [
-            '<p class="back"><a href="../index.html">← Back to the red and black list</a></p>',
+            '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
             f'<p class="card-links"><a href="../claims/{esc(stem)}.html">Claim page</a> · '
             f'<a href="../specs/{esc(stem)}.html">Spec page</a></p>',
         ]
         card_row = summary_by_id.get(stem) or {}
+        card_channel_name = card_spec.get("channel") or card_row.get("channel")
+        card_channel_id = card_spec.get("channel_id") or card_row.get("channel_id")
+        if card_channel_name or card_channel_id:
+            card_parts.append(
+                '<p class="creator-link"><strong>Creator who said it:</strong> '
+                + channel_link_html(
+                    channel_lookup_map,
+                    "../",
+                    channel_id=card_channel_id,
+                    channel_name=card_channel_name,
+                )
+                + "</p>"
+            )
+        card_parts.append(
+            f'<p class="family-link"><strong>Family:</strong> {esc(family_for(stem, card_spec, family_plugins))}</p>'
+        )
+        if card_spec:
+            card_parts.append(
+                '<p class="numbers-used"><strong>Numbers that can be changed (value used):</strong><br>'
+                + strategy_numbers_html(card_spec)
+                + "</p>"
+            )
         if card_row.get("status") == "done":
             card_parts.append(
                 '<p class="costs-note"><strong>Cost check:</strong> '
@@ -1551,7 +2161,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         channel_name = pick(row.get("channel"), spec.get("channel"), "Claim")
         claim_html = render_page(
             title=f"Claim {claim_id} — {channel_name} — Red and black list",
-            body=render_claim_page(claim_id, row, spec, cards),
+            body=render_claim_page(claim_id, row, spec, cards, channel_lookup_map),
             index=index,
             prefix="../",
         )
@@ -1559,7 +2169,7 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         pages += 1
         spec_html = render_page(
             title=f"Spec {claim_id} — {channel_name} — Red and black list",
-            body=render_spec_page(claim_id, row, spec, cards),
+            body=render_spec_page(claim_id, row, spec, cards, channel_lookup_map),
             index=index,
             prefix="../",
         )

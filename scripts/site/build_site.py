@@ -51,7 +51,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Published {counts['channels']} channels, {counts['tested_claims']} tested claims, "
         f"{counts['total_trades']} total trades, {counts['tested_rule_rows']} tested-rule rows, "
-        f"{counts['rule_cards']} rule cards, {counts['pages']} pages to site/"
+        f"{counts['rule_cards']} rule cards, {counts['pages']} pages to site/ "
+        f"(Part 1: {counts['part1_pages']} pages; Part 2: {counts['part2_pages']} pages)"
     )
     return 0
 

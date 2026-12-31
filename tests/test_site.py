@@ -362,10 +362,14 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "total_trades": 620,
         "tested_rule_rows": 4,
         "rule_cards": 5,
-        "pages": 23,
+        "part1_pages": 4,
+        "part2_pages": 7,
+        "pages": 25,
     }
     for name in (
         "index.html",
+        "creators.html",
+        "strategies.html",
         "methods.html",
         "style.css",
         ".nojekyll",
@@ -390,20 +394,54 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         assert "Scorecard computed on" in text
         assert "2026-12-29" in text
         assert "<strong>7</strong> claims tested in total" in text
+        assert "creators.html" in text and "strategies.html" in text
         assert "<script" not in text.lower()
 
-    # Home page: three bands in plain language and generated channel rows.
+    # Home page: only the two part entry points above the fold, nothing mixed.
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Red = good, recommended creators." in home
-    assert "Black = not recommended." in home
-    assert "Gray = too little data, so no verdict." in home
-    assert "Good Channel" in home and "channels/UCgood.html" in home
-    assert "75.00" in home and "500" in home
-    assert "Red: score 75.00 is at least the 65 red threshold" in home
-    assert home.count("Fewer than 5 tested claims:") == 2
-    assert "Fewer than 5 tested claims: this band rests on 2 tested claims." in home
-    assert "Fewer than 5 tested claims: this band rests on 0 tested claims." in home
-    assert "No channels in this band yet." not in home
+    assert "Creators: who to follow" in home and "Strategies and ideas: what tested well" in home
+    assert 'href="creators.html"' in home and 'href="strategies.html"' in home
+    assert "Good Channel" not in home
+    assert "channel-row" not in home
+    assert "forward-returns" not in home
+    assert home.find("creators.html") < home.find("strategies.html")
+    assert "<h1>Red and black list</h1>" in home
+
+    # Part 1 page: bands in order red, gray, black; each creator links to its strategies.
+    creators = (out / "creators.html").read_text(encoding="utf-8")
+    assert "Creators: who to follow" in creators
+    assert creators.find('id="band-red"') < creators.find('id="band-gray"') < creators.find('id="band-black"')
+    assert "Red = good, recommended creators." in creators
+    assert "Black = not recommended." in creators
+    assert "Gray = too little data, so no verdict." in creators
+    assert "Good Channel" in creators and "channels/UCgood.html" in creators
+    assert "75.00" in creators and "500" in creators
+    assert "Red: score 75.00 is at least the 65 red threshold" in creators
+    assert creators.count("Fewer than 5 tested claims:") == 2
+    assert "Fewer than 5 tested claims: this band rests on 2 tested claims." in creators
+    assert "Fewer than 5 tested claims: this band rests on 0 tested claims." in creators
+    assert "No channels in this band yet." not in creators
+    assert 'href="strategies/g111111111111111.html"' in creators
+    assert 'href="strategies/b111111111111111.html"' in creators
+    assert "Forward record (1 week, 1 month, 1 quarter, 1 year)" in creators
+    assert "Strategies tested because of this creator" in creators
+
+    # Part 2 page: tested strategies ordered by evidence score, with family, numbers, costs and creators.
+    part2 = (out / "strategies.html").read_text(encoding="utf-8")
+    assert "Strategies and ideas: what tested well" in part2
+    assert "Evidence strength is the claim score from 0 to 100" in part2
+    assert "config/strategy_families.yaml" in part2
+    assert 'href="strategies/g222222222222222.html"' in part2
+    assert 'href="strategies/g111111111111111.html"' in part2
+    assert 'href="channels/UCgood.html"' in part2
+    assert "What the rule is" in part2 and "Numbers that can be changed (value used)" in part2
+    assert "What the number means" in part2
+    assert "Mixed evidence: score 50.00 of 100, not counted (duplicate of g111111111111111)" in part2
+    assert "Mixed evidence: score 50.00 of 100, counted, positive at 5 bp and 2 bp." in part2
+    assert "not counted (fewer than 20 trades)" in part2
+    assert "Strategies by family" in part2
+    assert part2.find("strategies/g222222222222222.html") < part2.find("strategies/g111111111111111.html")
+    assert part2.find("strategies/g111111111111111.html") < part2.find("strategies/b111111111111111.html")
 
     # Channel page: every metric, rule source, failure reason and rule card link.
     good = (out / "channels/UCgood.html").read_text(encoding="utf-8")
@@ -423,6 +461,8 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "1 signal generated, but 1 rejected before a valid trade.",
         "../strategies/g111111111111111.html",
         "../strategies/a111111111111111.html",
+        "Strategies tested because of this creator",
+        "../creators.html",
     ):
         assert expected in good, expected
     assert "TSLA" in good and "35" in good
@@ -473,6 +513,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert "uv run python x.py" in card
     assert "../claims/b111111111111111.html" in card
     assert "../specs/b111111111111111.html" in card
+    assert "Creator who said it:" in card and "../channels/UCblack.html" in card
+    assert "Family:" in card and "Numbers that can be changed (value used):" in card
+    assert "../strategies.html" in card
 
     # Claim and spec pages link back to the rule card.
     claim = (out / "claims/g111111111111111.html").read_text(encoding="utf-8")
@@ -492,7 +535,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
     printed = capsys.readouterr().out
     assert "published channels=3 tested_claims=7 total_trades=620" in printed
-    assert "rule_cards=5 pages=23" in printed
+    assert "part1_pages=4" in printed and "part2_pages=7" in printed
+    assert "rule_cards=5" in printed and "pages=25" in printed
+    assert "Part 1: 4 pages; Part 2: 7 pages" in printed
     assert (other_out / "index.html").is_file()
 
 
@@ -641,16 +686,41 @@ def test_home_shows_forward_return_table_with_sample_sizes(tmp_path: Path):
     (forward_dir / "summary.json").write_text(json.dumps(forward), encoding="utf-8")
 
     build_site(root)
+    creators = (root / "site" / "creators.html").read_text(encoding="utf-8")
+    assert "Forward returns after calls" in creators
+    assert "No fees or slippage are applied." in creators
+    assert "Good Channel" in creators
+    assert "50.0% (n=2)" in creators
+    assert "+1.23% (n=2)" in creators
+    assert "Too small to trust: n=2 &lt; 30." in creators
+    assert "Open calls: 2." in creators
+    assert "Date source split: claim=0, video=2, post=0, none=0" in creators
+    assert "measured in 2023, not today" in creators
     home = (root / "site" / "index.html").read_text(encoding="utf-8")
-    assert "Forward returns after calls" in home
-    assert "No fees or slippage are applied." in home
-    assert "Good Channel" in home
-    assert "50.0% (n=2)" in home
-    assert "+1.23% (n=2)" in home
-    assert "Too small to trust: n=2 &lt; 30." in home
-    assert "Open calls: 2." in home
-    assert "Date source split: claim=0, video=2, post=0, none=0" in home
-    assert "measured in 2023, not today" in home
+    assert "Forward returns after calls" not in home
+    assert "creators.html" in home and "strategies.html" in home
+
+
+def test_family_config_names_are_used_when_present(tmp_path: Path):
+    root = _make_root(tmp_path)
+    config_dir = root / "config"
+    config_dir.mkdir(parents=True, exist_ok=True)
+    (config_dir / "strategy_families.yaml").write_text(
+        "schema: strategy-families-v1\n"
+        "families:\n"
+        "  - id: test-family\n"
+        "    kind: rule\n"
+        "    name: Test family name\n"
+        "    members:\n"
+        "      - g111111111111111\n"
+        "      - g222222222222222\n",
+        encoding="utf-8",
+    )
+    build_site(root)
+    part2 = (root / "site" / "strategies.html").read_text(encoding="utf-8")
+    assert "Test family name" in part2
+    assert "<h3>Test family name (2)</h3>" in part2
+    assert "Other or mixed" in part2  # claims not in the config keep the fallback family
 
 
 def test_default_interpretation_badge_and_counts(tmp_path: Path):
