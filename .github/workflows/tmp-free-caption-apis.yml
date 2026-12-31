@@ -1,0 +1,133 @@
+name: Temporary free caption APIs push and drain
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "push-feature | push-patch | drain"
+        required: true
+        default: "drain"
+        type: string
+      limit:
+        description: "Max videos for one drain run (1-30)"
+        required: false
+        default: "30"
+        type: string
+      payload_url:
+        description: "xz-compressed git patch URL for push-feature or push-patch"
+        required: false
+        default: ""
+        type: string
+      payload_sha256:
+        description: "sha256 of the xz-compressed patch"
+        required: false
+        default: ""
+        type: string
+      message:
+        description: "Commit message"
+        required: false
+        default: "data(youtube): free caption APIs drain [skip ci]"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-pipeline
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "$PYTHON_VERSION"
+          uv sync --frozen --python "$PYTHON_VERSION"
+
+      - name: Apply patch and push
+        if: ${{ inputs.mode == 'push-feature' || inputs.mode == 'push-patch' }}
+        shell: bash
+        env:
+          PAYLOAD_URL: ${{ inputs.payload_url }}
+          PAYLOAD_SHA256: ${{ inputs.payload_sha256 }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git pull --rebase origin main
+          curl -fsSL --retry 3 -o /tmp/payload.patch.xz "$PAYLOAD_URL"
+          echo "$PAYLOAD_SHA256  /tmp/payload.patch.xz" | sha256sum -c -
+          xz -dc /tmp/payload.patch.xz > /tmp/payload.patch
+          git apply --binary /tmp/payload.patch
+          git add -A
+          git commit -m "$MESSAGE"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "pushed $(git rev-parse HEAD)"
+              exit 0
+            fi
+            echo "push rejected; fetching and rebasing (attempt $attempt)"
+            git fetch origin main
+            git rebase origin/main
+            sleep $((attempt * 2))
+          done
+          git push origin HEAD:main
+
+      - name: Drain whisper queue
+        if: ${{ inputs.mode == 'drain' }}
+        shell: bash
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git pull --rebase origin main
+          uv run --frozen python scripts/youtube/captions_free_apis.py --live --limit "$LIMIT" 2>&1 | tee drain.log
+
+      - name: Commit and push data changes
+        if: ${{ always() && inputs.mode == 'drain' }}
+        shell: bash
+        env:
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- data/youtube)" ]; then
+            echo "no data/youtube changes to commit"
+            exit 0
+          fi
+          git stash push --include-untracked -m tmp-free-caption-drain
+          git fetch origin main
+          git pull --rebase origin main
+          git stash pop
+          uv run --frozen python scripts/youtube/push_data_changes.py --message "$MESSAGE"
+
+      - name: Show drain log
+        if: ${{ always() && inputs.mode == 'drain' }}
+        shell: bash
+        run: |
+          echo '### Free caption APIs drain'
+          echo '```'
+          tail -n 120 drain.log || true
+          echo '```'
