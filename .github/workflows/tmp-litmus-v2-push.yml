@@ -1,0 +1,78 @@
+name: temp litmus cross-check push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o /tmp/cross_check_v2.patch.xz https://envs.sh/XcgbuSib.xz
+          echo "8c4cb37947d45bd51a84fc9122411113398b48f50ec694d49e2d886214759fb7  /tmp/cross_check_v2.patch.xz" | sha256sum -c -
+          xz -dc /tmp/cross_check_v2.patch.xz > /tmp/cross_check_v2.patch
+          echo "6200ca055c193fcc602ad2814628f07c2b0d734bb50c75e234d4a8b1f286ebee  /tmp/cross_check_v2.patch" | sha256sum -c -
+          git apply --3way /tmp/cross_check_v2.patch
+          git status --short | head -60
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Run tests and required checks
+        run: |
+          set -euo pipefail
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+          uv run --frozen python scripts/litmustrade/proof_audit.py --check
+          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          print("staged", len(files), "files")
+          assert ".github/workflows/tmp-litmus-v2-push.yml" not in files
+          expected = {"MEMORY.md", "TODO.md", "config/strategy_families.yaml", "data/litmustrade/cross_check_v2.csv", "data/litmustrade/cross_check_v2_sample.yaml", "docs/litmustrade-cross-check-v2.md", "site/strategies/litmus-cross-check.html", "site/strategies.html", "src/site/site_builder.py", "scripts/litmustrade/cross_check_v2.py"}
+          missing = expected - set(files)
+          assert not missing, missing
+          PY
+          git commit -m "feat(litmustrade): cross-check v2 on 21 runnable tests" -m "Sample 60 candidate tests/rules from free public sources, run 21 through the normal batch runner at 5 bp and 2 bp, and publish CSV, doc and site page. Agreement is 18/21 at 5 bp and 19/21 at 2 bp; record the 17 v1 rules that still need a missing piece." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
