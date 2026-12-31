@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T22:43:05Z",
+  "updated_at": "2026-12-31T23:51:27Z",
   "order": [
     "transcribeyoutube",
     "socialtap",
@@ -11,36 +11,36 @@
     "transcribeyoutube": {
       "date": "2026-12-31",
       "counters": {
-        "minute": 0,
-        "hour": 8,
-        "day": 8
+        "minute": 5,
+        "hour": 5,
+        "day": 13
       },
       "windows": {
-        "minute_start": "2026-12-31T22:43:00Z",
-        "hour_start": "2026-12-31T22:00:00Z"
+        "minute_start": "2026-12-31T23:51:00Z",
+        "hour_start": "2026-12-31T23:00:00Z"
       },
       "limits": {
         "minute": 5,
         "hour": 30,
         "day": 100
       },
-      "blocked_until": "2026-12-31T22:44:38Z",
-      "last_error": "HTTP 429 RATE_LIMITED retryAfter 125s",
-      "last_error_at": "2026-12-31T22:42:33Z",
-      "last_attempt_at": "2026-12-31T22:42:31Z",
-      "last_success_at": "2026-12-31T22:37:50Z",
+      "blocked_until": "2026-12-31T23:51:30Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 8s",
+      "last_error_at": "2026-12-31T23:51:22Z",
+      "last_attempt_at": "2026-12-31T23:51:21Z",
+      "last_success_at": "2026-12-31T23:51:21Z",
       "last_status": "rate_limited"
     },
     "socialtap": {
       "date": "2026-12-31",
       "counters": {
         "minute": 0,
-        "hour": 25,
+        "hour": 0,
         "day": 25
       },
       "windows": {
-        "minute_start": "2026-12-31T22:43:00Z",
-        "hour_start": "2026-12-31T22:00:00Z"
+        "minute_start": "2026-12-31T23:51:00Z",
+        "hour_start": "2026-12-31T23:00:00Z"
       },
       "limits": {
         "day": 25
@@ -55,24 +55,24 @@
     "powerfetch": {
       "date": "2026-12-31",
       "counters": {
-        "minute": 5,
-        "hour": 82,
-        "day": 85
+        "minute": 11,
+        "hour": 11,
+        "day": 96
       },
       "windows": {
-        "minute_start": "2026-12-31T22:43:00Z",
-        "hour_start": "2026-12-31T22:00:00Z"
+        "minute_start": "2026-12-31T23:51:00Z",
+        "hour_start": "2026-12-31T23:00:00Z"
       },
       "limits": {
         "minute": 90,
         "day": 100
       },
       "blocked_until": null,
-      "last_error": "No answer right now. Try again in a minute, or look somewhere else.",
-      "last_error_at": "2026-12-31T22:43:04Z",
-      "last_attempt_at": "2026-12-31T22:43:05Z",
+      "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
+      "last_error_at": "2026-12-31T23:51:27Z",
+      "last_attempt_at": "2026-12-31T23:51:26Z",
       "last_success_at": "2026-12-31T22:43:05Z",
-      "last_status": "ok"
+      "last_status": "no_transcript"
     }
   }
 }

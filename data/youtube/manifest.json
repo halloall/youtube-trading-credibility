@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:43:06Z",
+  "updated_at": "2026-12-31T23:51:27Z",
   "schema": {
     "catalog": "data/youtube/catalog.jsonl (one JSON row per known video, no transcript text)",
     "transcripts": "data/youtube/transcripts/<channel_id>/<YYYY-MM>.jsonl (published month, UTC)",
@@ -19,13 +19,13 @@
   "totals": {
     "catalog_videos": 1572,
     "catalog_dated": 463,
-    "transcripts": 960,
-    "manual": 214,
+    "transcripts": 961,
+    "manual": 215,
     "auto": 594,
     "whisper": 152,
     "pending": 22,
     "unavailable": 525,
-    "failed": 65,
+    "failed": 64,
     "uploads_listed": 5759
   },
   "channels": {
@@ -170,13 +170,13 @@
       "catalog_dated": 16,
       "earliest_published_at": "2026-11-24T01:02:23Z",
       "latest_published_at": "2026-12-29T00:35:32Z",
-      "transcripts": 128,
-      "manual": 121,
+      "transcripts": 129,
+      "manual": 122,
       "auto": 1,
       "whisper": 6,
       "pending": 0,
       "unavailable": 7,
-      "failed": 4,
+      "failed": 3,
       "uploads_listed": 483,
       "uploads_listed_at": "2026-12-28T23:48:19Z",
       "uploads_listing_truncated": false
@@ -507,30 +507,30 @@
   },
   "last_run": {
     "command": "free_caption_apis_drain",
-    "finished_at": "2026-12-31T22:43:05Z",
-    "run_id": "53050121459",
+    "finished_at": "2026-12-31T23:51:27Z",
+    "run_id": "53057920738",
     "source": "free_caption_apis",
     "status": "ok",
     "reason": null,
-    "queue_before": 75,
-    "queue_after": 74,
-    "remaining_effective_minutes_after": 1700.4,
-    "videos_requested": 30,
+    "queue_before": 74,
+    "queue_after": 73,
+    "remaining_effective_minutes_after": 1685.5,
+    "videos_requested": 12,
     "videos_succeeded": 1,
     "transcripts_by_source": {
-      "transcribeyoutube": 0,
+      "transcribeyoutube": 1,
       "socialtap": 0,
-      "powerfetch": 1
+      "powerfetch": 0
     },
     "source_attempts": {
-      "transcribeyoutube": 30,
-      "socialtap": 30,
-      "powerfetch": 30
+      "transcribeyoutube": 12,
+      "socialtap": 11,
+      "powerfetch": 11
     },
-    "chars_written": 19256,
+    "chars_written": 4742,
     "state": {
       "date": "2026-12-31",
-      "updated_at": "2026-12-31T22:43:05Z",
+      "updated_at": "2026-12-31T23:51:27Z",
       "order": [
         "transcribeyoutube",
         "socialtap",
@@ -539,9 +539,9 @@
       "sources": {
         "transcribeyoutube": {
           "counters": {
-            "minute": 0,
-            "hour": 8,
-            "day": 8
+            "minute": 5,
+            "hour": 5,
+            "day": 13
           },
           "limits": {
             "minute": 5,
@@ -549,23 +549,23 @@
             "day": 100
           },
           "remaining": {
-            "minute": 5,
-            "hour": 22,
-            "day": 92
+            "minute": 0,
+            "hour": 25,
+            "day": 87
           },
           "available": false,
-          "unavailable_reason": "cooldown_until:2026-12-31T22:44:38Z",
-          "blocked_until": "2026-12-31T22:44:38Z",
-          "last_error": "HTTP 429 RATE_LIMITED retryAfter 125s",
-          "last_error_at": "2026-12-31T22:42:33Z",
-          "last_attempt_at": "2026-12-31T22:42:31Z",
-          "last_success_at": "2026-12-31T22:37:50Z",
+          "unavailable_reason": "cooldown_until:2026-12-31T23:51:30Z",
+          "blocked_until": "2026-12-31T23:51:30Z",
+          "last_error": "HTTP 429 RATE_LIMITED retryAfter 8s",
+          "last_error_at": "2026-12-31T23:51:22Z",
+          "last_attempt_at": "2026-12-31T23:51:21Z",
+          "last_success_at": "2026-12-31T23:51:21Z",
           "last_status": "rate_limited"
         },
         "socialtap": {
           "counters": {
             "minute": 0,
-            "hour": 25,
+            "hour": 0,
             "day": 25
           },
           "limits": {
@@ -585,26 +585,26 @@
         },
         "powerfetch": {
           "counters": {
-            "minute": 5,
-            "hour": 82,
-            "day": 85
+            "minute": 11,
+            "hour": 11,
+            "day": 96
           },
           "limits": {
             "minute": 90,
             "day": 100
           },
           "remaining": {
-            "minute": 85,
-            "day": 15
+            "minute": 79,
+            "day": 4
           },
           "available": true,
           "unavailable_reason": null,
           "blocked_until": null,
-          "last_error": "No answer right now. Try again in a minute, or look somewhere else.",
-          "last_error_at": "2026-12-31T22:43:04Z",
-          "last_attempt_at": "2026-12-31T22:43:05Z",
+          "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
+          "last_error_at": "2026-12-31T23:51:27Z",
+          "last_attempt_at": "2026-12-31T23:51:26Z",
           "last_success_at": "2026-12-31T22:43:05Z",
-          "last_status": "ok"
+          "last_status": "no_transcript"
         }
       }
     }
