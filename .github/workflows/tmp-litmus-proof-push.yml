@@ -23,10 +23,10 @@ jobs:
       - name: Download payload and apply patch
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/litmus_proof.patch.xz https://paste.rs/McogZ
-          echo "95dbf459ec6872f86b63a69acd9cffac776d9d8da3a7207c3b824d43a1932aa3  /tmp/litmus_proof.patch.xz" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/litmus_proof.patch.xz https://paste.rs/YMa7g
+          echo "4ba7f24714ca76a574878d44efd2aa7db447703bd06ca3d4fcadf435f1076a50  /tmp/litmus_proof.patch.xz" | sha256sum -c -
           xz -dc /tmp/litmus_proof.patch.xz > /tmp/litmus_proof.patch
-          echo "baf6d95623e286fa1e9580034a3b2a886a52259e06f049997b33572759347a25  /tmp/litmus_proof.patch" | sha256sum -c -
+          echo "90adbdc20a6c93454650edae4c5163221600d98839e7d1d508ccbbd5f5b4a479  /tmp/litmus_proof.patch" | sha256sum -c -
           git apply --3way /tmp/litmus_proof.patch
           git status --short
 
