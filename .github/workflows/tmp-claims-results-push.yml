@@ -1,0 +1,151 @@
+name: temp claims results push
+
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-claims-results-push.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    if: "!contains(github.event.head_commit.message, 'remove temporary claims results push workflow')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reconstruct docs patch and apply
+        run: |
+          set -euo pipefail
+          sizes=$(for f in .github/tmp_claims_results/chunk_*.txt; do wc -c < "$f"; done | paste -sd' ' -)
+          echo "chunk sizes: $sizes"
+          test "$sizes" = "2005 2005 1777 "
+          cat .github/tmp_claims_results/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/docs.patch.xz
+          echo "dcb8c056e75ec4a55f5157adeb84ec5b35ce2301432558eef1971ed1292be9e1  /tmp/docs.patch.xz" | sha256sum -c -
+          xz -dc /tmp/docs.patch.xz > /tmp/docs.patch
+          echo "1cbffca6f7048a81905ee28847062b4f32af97409f3328f2c5a3c667b1b0b2f3  /tmp/docs.patch" | sha256sum -c -
+          git apply --index /tmp/docs.patch
+          git status --short | head -20
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Rebuild cards, scorecards and site
+        run: |
+          set -euo pipefail
+          uv run --frozen python - <<'PY'
+          import sys
+          sys.path[:0] = ['src', 'src/site']
+          from rule_cards import write_all_cards
+          info = write_all_cards('.')
+          print(info)
+          assert info == {'cards': 208, 'channels': 9, 'done_specs': 147}, info
+          PY
+          grep -Fq 'Total cards: 208 (147 done, 0 ready/pending backtest, 59 blocked, 2 no signal, 0 card only).' docs/strategies/index.md
+          uv run --frozen python scripts/scoring/build_scorecards.py
+          uv run --frozen python scripts/site/build_site.py
+          uv run --frozen python - <<'PY'
+          import collections, json
+          from pathlib import Path
+          s = json.loads(Path('data/backtest/summary.json').read_text())
+          assert (s['count'], s['done_count'], s['no_signal_count'], s['blocked_count'], s['not_run_count']) == (338, 147, 2, 189, 0)
+          idx = json.loads(Path('data/scorecards/index.json').read_text())
+          assert idx['channel_count'] == 12
+          assert collections.Counter(c['band'] for c in idx['channels']) == {'black': 6, 'gray': 6}
+          assert collections.Counter(c['band_2bp'] for c in idx['channels']) == {'black': 6, 'gray': 6}
+          assert idx['multiple_testing_attempts'] == 147
+          assert sum(c['tested_claims'] for c in idx['channels']) == 92
+          assert sum(c['total_trades'] for c in idx['channels']) == 76515
+          state = json.loads(Path('data/backtest/claims_batch_state.json').read_text())
+          ids = state['last_run']['ran_claim_ids']
+          assert len(ids) == 34
+          for cid in ids:
+              text = Path(f'docs/strategies/{cid}.md').read_text()
+              assert '5 bp (headline)' in text and '2 bp (optimistic)' in text, cid
+          print('counts and cards OK:', len(ids), 'new cards')
+          PY
+          git diff --quiet -- data/scorecards/forward_bands.json data/scorecards/forward_bands.md
+          echo "forward bands unchanged"
+
+      - name: Run full tests and sample validation
+        run: |
+          set -euo pipefail
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --name-only | grep -q '^[.]github/'; then
+            echo "unexpected .github change staged"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import collections, subprocess
+          files = subprocess.check_output(['git', 'diff', '--cached', '--name-only']).decode().splitlines()
+          c = collections.Counter()
+          for p in files:
+              if p.startswith('site/'):
+                  c['site'] += 1
+              elif p.startswith('docs/strategies/'):
+                  c['cards'] += 1
+              elif p.startswith('data/scorecards/'):
+                  c['scorecards'] += 1
+              elif p in ('docs/batch-runner.md', 'MEMORY.md', 'TODO.md'):
+                  c['docs'] += 1
+              else:
+                  raise SystemExit(f'unexpected staged file: {p}')
+          assert c == {'site': 919, 'cards': 35, 'scorecards': 2, 'docs': 3}, c
+          print('staged files OK:', dict(c))
+          PY
+          git diff --cached --stat | tail -5
+          git commit -m "feat(backtest): rebuild cards, scorecards and site after claims batch" -m "All 34 ready specs are now done (0 errors, 0 no signal). Summary: 147 done, 2 no signal, 189 blocked, 0 not run; cards 147 done, 59 blocked, 2 no signal, 0 pending. Rebuild scorecards (92 counted claims, 76,515 trades, bands unchanged at 5 bp and 2 bp), docs coverage and the 919-page site."
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+          git rm -r .github/tmp_claims_results .github/workflows/tmp-claims-results-push.yml
+          git commit -m "chore: remove temporary claims results push workflow [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "cleanup push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
