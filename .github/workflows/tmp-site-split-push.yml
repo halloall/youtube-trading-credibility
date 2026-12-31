@@ -1,0 +1,158 @@
+name: temp site split push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/site_split.patch.xz https://paste.rs/m2kH4
+          echo "4d8f41aa8bb4ed7b0aa6931bac6fc762e3aae9a2796971d47da7fbd023e8bee5  /tmp/site_split.patch.xz" | sha256sum -c -
+          xz -dc /tmp/site_split.patch.xz > /tmp/site_split.patch
+          echo "da73f2566daf471ca1e3597cd3cb00dbeb93122d93a4083ae1dd067afba27998  /tmp/site_split.patch" | sha256sum -c -
+          git apply --3way /tmp/site_split.patch
+          git status --short | head -30
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Rebuild the site and check the two parts
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/site/build_site.py | tee /tmp/site_build.txt
+          uv run --frozen python - <<'PY'
+          import json, re
+          from collections import Counter
+          from pathlib import Path
+          out = Path("site")
+          htmls = list(out.rglob("*.html"))
+          assert len(htmls) == 1035, len(htmls)
+          home = (out / "index.html").read_text(encoding="utf-8")
+          creators = (out / "creators.html").read_text(encoding="utf-8")
+          strategies = (out / "strategies.html").read_text(encoding="utf-8")
+          assert "Creators: who to follow" in home and "Strategies and ideas: what tested well" in home
+          assert "channel-row" not in home and "forward-returns" not in home
+          assert creators.find('id="band-red"') < creators.find('id="band-gray"') < creators.find('id="band-black"')
+          assert creators.count('class="channel-row creator-row"') == 30
+          assert creators.count('href="strategies/') > 30
+          rows = re.findall(r'<tr><td class="num">(\d+)</td><td><a href="strategies/([0-9a-f]{16})\.html">', strategies)
+          assert len(rows) == 155, len(rows)
+          scores = [float(x) for x in re.findall(r'<td class="num">(\d+\.\d+)</td><td>[A-Z][a-z]+ evidence:', strategies)]
+          assert len(scores) == 155 and all(scores[i] >= scores[i + 1] for i in range(len(scores) - 1))
+          families = re.findall(r'<section class="family-block"><h3>', strategies)
+          assert len(families) == 83, len(families)
+          assert "config/strategy_families.yaml" in strategies
+          assert 'href="channels/' in strategies
+          for page in htmls:
+              text = page.read_text(encoding="utf-8")
+              assert "creators.html" in text and "strategies.html" in text, page
+          sc = json.loads(Path("data/scorecards/index.json").read_text())
+          ch = sc["channels"]
+          assert len(ch) == 12
+          assert sum(c["tested_claims"] for c in ch) == 99
+          assert sum(c["total_trades"] for c in ch) == 79302
+          assert Counter(c["band"] for c in ch) == {"black": 6, "gray": 6}
+          assert Counter(c["band_2bp"] for c in ch) == {"black": 6, "gray": 6}
+          print("site split OK: 1035 pages, Part 1 31, Part 2 270, 83 families")
+          PY
+
+      - name: Run full tests and sample validation
+        run: |
+          set -euo pipefail
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          python3 - <<'PY'
+          import subprocess
+          files = subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines()
+          print("staged files:", len(files))
+          allowed = {
+              "src/site/site_builder.py", "src/site/style.css", "scripts/site/build_site.py",
+              "tests/test_site.py", "docs/site.md", "README.md", "docs/backtest-status.md",
+              "MEMORY.md", "TODO.md",
+          }
+          for path in files:
+              if path.startswith((".github/", ".tmp/")) or not (path.startswith("site/") or path in allowed):
+                  raise SystemExit(f"unexpected staged file: {path}")
+          assert "site/creators.html" in files and "site/strategies.html" in files
+          print("staged paths OK")
+          PY
+          git diff --cached --stat | tail -3
+          git commit -m "feat(site): split the site and docs into Creators and Strategies and ideas" -m "Add two separate parts: creators.html (Creators: who to follow; order red, gray, black; label, forward record at 1w/1m/1q/1y, tested claims, short list of strategies linking to strategy pages) and strategies.html (Strategies and ideas: what tested well; 155 tested strategies ordered by evidence score, family, tunable numbers and values, 5 bp/2 bp results, trades, creator links; grouped by family with config/strategy_families.yaml plug point). Home opens with only the two entry points; every page header links both parts; creator and strategy pages cross-link both ways. New docs/site.md; README and docs/backtest-status.md updated. No rule, spec, fee, cost, threshold, cap or backtest change. Site 1,035 pages (Part 1 31, Part 2 270)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+
+      - name: Remove temp workflow and push cleanup commit
+        run: |
+          set -euo pipefail
+          short=$(git rev-parse --short HEAD)
+          echo "task commit: $short"
+          python3 - "$short" <<'PY'
+          import sys
+          from pathlib import Path
+          short = sys.argv[1]
+          path = Path("MEMORY.md")
+          text = path.read_text(encoding="utf-8")
+          old = "Pushed to `main` via temporary workflow;"
+          new = f"Pushed to `main` via temporary workflow (task commit {short});"
+          assert old in text
+          path.write_text(text.replace(old, new), encoding="utf-8")
+          PY
+          git add MEMORY.md
+          git rm .github/workflows/tmp-site-split-push.yml
+          git commit -m "chore: remove temporary site split push workflow [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "cleanup push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
