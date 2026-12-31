@@ -25,10 +25,20 @@ jobs:
           PY
           python3 -m pip install --quiet pandas pyarrow pyyaml
           python3 scripts/litmustrade/add_candidates.py
-          python3 scripts/litmustrade/build_snapshot.py
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          import pandas as pd
+          sys.path.insert(0, "scripts/litmustrade")
+          import build_snapshot as bs
+          ch = pd.read_parquet("data/litmustrade/channels.parquet")
+          te = pd.read_parquet("data/litmustrade/tests.parquet")
+          date_fetched = str(ch["date_fetched"].max())
+          Path("docs/litmustrade-cross-check.md").write_text(bs.build_cross_check(ch, te, date_fetched), encoding="utf-8")
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add MEMORY.md data/youtube/candidates.yaml docs/litmustrade-cross-check.md tests/test_litmustrade_parser.py
+          git add MEMORY.md data/youtube/candidates.yaml docs/litmustrade-cross-check.md
           git commit -m "feat(litmustrade): add 44 Proof and Weak edge candidates and next-to-test table [skip ci]"
           git pull --rebase origin main
           git push
