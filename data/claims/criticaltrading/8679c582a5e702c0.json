@@ -1,0 +1,70 @@
+{
+  "claim_id": "8679c582a5e702c0",
+  "channel": "Critical Trading",
+  "channel_id": "youtube-criticaltrading",
+  "source_type": "video",
+  "source_id": "OtTQWlGFMhU",
+  "source_url": "https://www.youtube.com/watch?v=OtTQWlGFMhU",
+  "published_at": "2021-04-04T00:00:00Z",
+  "title": "Williams R indicator & MACD - Best Indicators for 2021?",
+  "language": "en",
+  "quoted_text": "I want to set up my test to buy the market when its readings get below a certain level. Level I will be using is minus 90 ... I will use level minus 20 as an exit level. The period of the indicator I'll be using is five bars ... only takes trades when the market is above the 200 day moving average ... Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest of the last 5 values.",
+  "exit_rule": "Exit when Williams %R crosses above -20. The modified version exits when the MACD histogram turns up from its 5-bar low.",
+  "stop_rule": "Stop loss at entry price minus 2 x ATR(20) at the time of entry.",
+  "target_rule": null,
+  "risk_rule": "Max five open positions, 50% margin; rank multiple signals by 21-day return (ETF basket portfolio rules).",
+  "filters": [
+    "williams_r",
+    "moving_average",
+    "atr",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Tested on 1006 trades (video description); backtest on a basket of ETFs from 2003, daily, commissions included.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1006,
+    "period": "2003-2021",
+    "raw": [
+      "Tested on 1006 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "quote",
+  "field_source_sentence": "Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Free video fully states entry (-90), exit (-20), period 5, 200-day filter, ATR(20)x2 stop and ETF basket; the engine cannot run it because it has no entry-price-minus-ATR stop block.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "llm",
+  "extractor_version": "free-rule-v1",
+  "review": "accepted",
+  "field_window": "strict"
+}

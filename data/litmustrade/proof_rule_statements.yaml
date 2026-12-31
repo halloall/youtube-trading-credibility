@@ -1,8 +1,10 @@
 # Public rule statements for the 25 unique Proof tests in the litmustrade.live snapshot.
 # Facts come from the free channel pages only: snapshot 2026-12-31 (data/litmustrade/*.parquet)
 # and the raw HTML cache data/_cache/litmustrade/<slug>.html (outside git).
-# The exact entry, exit and stop settings are in litmustrade's paid report; no paid access was used.
-# A missing value says "not stated"; no number is guessed.
+# Top-level fields state what litmustrade's free page says; the exact settings are in its paid report (not accessed).
+# creator_free states the rule the creator gives for free (video, blog, newsletter, public code), with its source URL and quote.
+# creator_free.status is runnable only when the free creator source states entry, exit, stop (or explicit no stop), filters and numbers.
+# A missing value says "not stated"; no number is guessed. comparison is agree / disagree / different data / not runnable.
 snapshot_date: '2026-12-31'
 tests:
 - lead_slug: tradingwithfyers
@@ -13,13 +15,34 @@ tests:
   market: Nifty 50
   timeframe: 1-min
   period: 11 years, 2015-2026
-  entry: 'Test name "range breakout"; claim "Automated 11:15 breakout"; member heading "range breakout". The range, trigger and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report); the page says costs include "slippage on the breakout order and on the stop", so a stop is used but its level is not stated'
-  numbers: '11:15 (claim quote)'
-  quote: 'Automated 11:15 breakout'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "range breakout"; claim "Automated 11:15 breakout"; member heading "range breakout". The range, trigger
+    and direction are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report); the page says costs include "slippage on the breakout order and on the stop", so a stop
+    is used but its level is not stated
+  numbers: 11:15 (claim quote)
+  quote: Automated 11:15 breakout
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=gWGovVxhJNI
+    source_title: I Automated the 11:15 Breakout Strategy | Here Are the Backtest Results
+    quote: An upside breakout creates a bull call spread, while a downside breakdown creates a bear put spread. The first
+      valid signal is taken, with predefined profit, loss and end-of-day exit conditions.
+    entry: 'NIFTY 11:00-11:15 range: first upside breakout buys a bull call spread, first downside breakdown buys a bear put
+      spread; first valid signal only. Strike, spread width and breakout buffer are not stated.'
+    exit: End-of-day exit (description); square-off time not stated.
+    stop: Predefined loss; level not stated.
+    filters: NIFTY 50; intraday; first signal only; options spread.
+    numbers: Range 11:00-11:15; 11:15 breakout.
+    missing: The exact strikes, spread width, breakout buffer, profit target and stop level.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The exact strikes, spread width, breakout buffer, profit target and stop level.
 - lead_slug: marvin3209
   strategy: RSI crosses
   members:
@@ -28,13 +51,35 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "RSI crosses"; member heading "RSI 2 cross". The cross direction and level are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI 2 (claim quote "RSI 2 strategy"; member heading "RSI 2 cross")'
-  quote: 'RSI 2 cross'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "RSI crosses"; member heading "RSI 2 cross". The cross direction and level are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI 2 (claim quote "RSI 2 strategy"; member heading "RSI 2 cross")
+  quote: RSI 2 cross
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=WQ2RIxM24fk
+    source_title: +1133%, RSI 2 Strategy, Back Tested 26 Years
+    quote: every time the RSI crosses the 20 level on the way down we will buy an es contract at the market open the next
+      day ... we will sell the contract after the RSI crosses the 80 level at the market open the next day ... Having a one
+      thousand two hundred dollar stop loss ... the choice is yours
+    entry: 'ES/NQ futures daily: buy at the next open when RSI(2) crosses under 20; the video also shows an optimized 27/86
+      setting.'
+    exit: Sell at the next open when RSI(2) crosses over 80 (optimized 86).
+    stop: The Pine code has no stop; a $1,200 stop is optional ('the choice is yours').
+    filters: ES/NQ futures; daily; RSI(2).
+    numbers: RSI(2); 20/80; optimized 27/86; optional $1,200 stop; 26 years 1997-onwards; +1133%.
+    missing: 'A fixed parameter set (20/80 or 27/86) and a prescribed stop: the stop is optional, and the creator tests ES/NQ
+      futures on the daily chart, not SPY.'
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: 'A fixed parameter set (20/80 or 27/86) and a prescribed stop: the stop is optional, and the creator
+      tests ES/NQ futures on the daily chart, not SPY.'
 - lead_slug: pursuitofedge
   strategy: Buy the open 2% under the close 2 days ago
   members:
@@ -43,13 +88,34 @@ tests:
   market: TQQQ (3x Nasdaq)
   timeframe: daily
   period: 2010-2026
-  entry: 'Test name "Buy the open 2% under the close 2 days ago"; member heading "Buy-the-dip open". This is the full public entry statement (long only).'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '2% under the close 2 days ago (buy the open)'
-  quote: 'Buy the open 2% under the close 2 days ago'
-  missing: 'the exact exit and stop-loss rules (paid report)'
+  entry: Test name "Buy the open 2% under the close 2 days ago"; member heading "Buy-the-dip open". This is the full public
+    entry statement (long only).
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 2% under the close 2 days ago (buy the open)
+  quote: Buy the open 2% under the close 2 days ago
+  missing: the exact exit and stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://raw.githubusercontent.com/PursuitOfEdge/youtube/main/lindq.rts
+    source_title: LindQ TQQQ strategy code (lindq.rts)
+    quote: 'Entry: Buy TQQQ at the open...if the open is 2% below the close 2 days prior...and if the close of the prior day
+      was below a 5 period simple moving average... and if SPY was down the prior day...and if the day is not Friday.'
+    entry: 'TQQQ daily: buy at the open when the open is 2% below the close 2 days prior, the prior close is below its 5-period
+      SMA, SPY was down the prior day, and the day is not Friday (public code linked from the creator''s video).'
+    exit: Exit at the close of the same day, or earlier if the trade gains 4% on the same day (FillPrice * 1.04 limit).
+    stop: 'None: the code sets a same-day +4% limit and an at-close exit, with no stop.'
+    filters: Prior close below the 5-period SMA; SPY down the prior day; not Friday; TQQQ daily.
+    numbers: 2% below the close 2 days ago; 5-period SMA; +4% same-day limit; SPY filter; TQQQ daily; 2010 onwards.
+    missing: none
+    status: runnable
+    claim_id: f2f52b2c779f8afa
+    spec_status: blocked
+    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so a same-day exit with no stop cannot be expressed.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so a same-day exit with
+      no stop cannot be expressed.'
 - lead_slug: tradingtofreedom7717
   strategy: Price above the 200 EMA + Parabolic SAR below…
   members:
@@ -58,13 +124,38 @@ tests:
   market: Bitcoin
   timeframe: 4-hour
   period: 2017-2026
-  entry: 'Test name "Price above the 200 EMA + Parabolic SAR below…" (cut off with an ellipsis on the page); claim title adds "MACD + Parabolic SAR + 200 EMA". The complete trigger is not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '200 EMA (test name); 1:1 ("56% win at 1:1"); MACD, Parabolic SAR and 200 EMA (claim title)'
-  quote: '56% win at 1:1'
-  missing: 'the exact complete entry trigger, exit and stop rules (paid report)'
+  entry: Test name "Price above the 200 EMA + Parabolic SAR below…" (cut off with an ellipsis on the page); claim title adds
+    "MACD + Parabolic SAR + 200 EMA". The complete trigger is not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 200 EMA (test name); 1:1 ("56% win at 1:1"); MACD, Parabolic SAR and 200 EMA (claim title)
+  quote: 56% win at 1:1
+  missing: the exact complete entry trigger, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
+    source_title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners
+    quote: for a long entry there are three things that need to be met first of all you need to be above the 200 ema um the
+      parabolic sar has to be below the price and the macd has to be crossed up... your take profit and stop loss are placed
+      like so for a long entry you want to take it at the candle close your stop is going to be at the parallel block sar
+      and your take profit will be a one-to-one risk reward ratio
+    entry: 'BTC 4-hour: go long when price is above the 200 EMA, Parabolic SAR is below price, and MACD has crossed up, with
+      one of the conditions newly changing; enter at the candle close. Short is the exact opposite (below 200 EMA, SAR above
+      price, MACD crossed down).'
+    exit: Take profit at a 1:1 reward-to-risk target; the stop is the Parabolic SAR.
+    stop: Stop at the Parabolic SAR level.
+    filters: 200 EMA; Parabolic SAR; MACD; one condition must newly change; BTC 4-hour.
+    numbers: 200 EMA; PSAR and MACD at TradingView defaults; 1:1 target; 100 trades, 67% win, 28.4% net profit (creator's
+      test).
+    missing: none
+    status: runnable
+    claim_id: 721e05b319af70e5
+    spec_status: blocked
+    spec_blocker: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the SAR stop can be expressed.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the
+      SAR stop can be expressed.'
 - lead_slug: algotradingwithjeff
   strategy: Connors RSI
   members:
@@ -73,13 +164,36 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Connors RSI"; claim "Improving Connors RSI-2"; member heading "Connors RSI". The modified trigger is not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI-2 (20/70) (public note "What we found")'
-  quote: 'RSI-2 (20/70)'
-  missing: 'the exact modified entry, exit and stop rules (paid report)'
+  entry: Test name "Connors RSI"; claim "Improving Connors RSI-2"; member heading "Connors RSI". The modified trigger is not
+    stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI-2 (20/70) (public note "What we found")
+  quote: RSI-2 (20/70)
+  missing: the exact modified entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
+    source_title: Improving Larry Connors 2-Period RSI Strategy Without Coding!
+    quote: Here are the rules for the two period RSI strategy. We're going to go long when the closing price is above that
+      200 bar simple moving average... We're also going to go long when the two period RSI falls below 20... We're going to
+      close that trade when the two period RSI rises above 70. All right, please notice this doesn't have any stops.
+    entry: 'ES futures daily (creator''s test; litmustrade tests SPY daily): go long when the closing price is above the 200-bar
+      SMA and the 2-period RSI falls below 20.'
+    exit: Close the trade when the 2-period RSI rises above 70.
+    stop: 'No stops: ''this doesn''t have any stops'' (the baseline Larry Connors version).'
+    filters: Close above the 200-bar SMA; RSI(2) below 20; daily.
+    numbers: 200-bar SMA; RSI(2) below 20 entry; RSI(2) above 70 exit; no stops; 2000-2025; ES futures.
+    missing: none
+    status: runnable
+    claim_id: d54d6563f0a2d75c
+    spec_status: blocked
+    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot
+      be expressed.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so the creator''s explicit
+      no-stop rule cannot be expressed.'
 - lead_slug: quantifiedstrategies
   strategy: Turn of the month
   members:
@@ -88,13 +202,33 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Turn of the month"; member heading "Turn of the month". The exact entry days are not stated.'
-  exit: 'not stated (paid report); the page says the rule is invested about a third of the time'
-  stop: 'not stated (paid report)'
-  numbers: 'about a third of the time in the market; 12 timing versions (the exact days are not stated)'
-  quote: 'invested a third of the time'
-  missing: 'the exact entry and exit days and the stop-loss rule (paid report)'
+  entry: Test name "Turn of the month"; member heading "Turn of the month". The exact entry days are not stated.
+  exit: not stated (paid report); the page says the rule is invested about a third of the time
+  stop: not stated (paid report)
+  numbers: about a third of the time in the market; 12 timing versions (the exact days are not stated)
+  quote: invested a third of the time
+  missing: the exact entry and exit days and the stop-loss rule (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.quantifiedstrategies.com/turn-of-the-month-trading-strategy
+    source_title: The Turn Of The Month Trading Strategy (Ultimo Effect) – Backtest and Trading Rules
+    quote: We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie. at the close
+      of the third trading day of the next month.
+    entry: Long at the close on the fifth-last trading day of the month (SPY daily).
+    exit: Exit at the close of the third trading day of the next month (after seven days).
+    stop: Not stated; the trading-rules block is members only.
+    filters: SPY daily; calendar/turn-of-the-month; invested about 33% of the time.
+    numbers: Fifth-last trading day entry; third trading day of next month exit; about 33% time in market.
+    missing: The stop-loss (and any further entry/exit settings in the members-only trading-rules block); no stop is stated
+      on the free page.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss (and any further entry/exit settings in the members-only trading-rules block); no stop
+      is stated on the free page.
 - lead_slug: 1minutemarketmastery
   strategy: Close under EMA10
   members:
@@ -103,13 +237,38 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Close under EMA10"; claim "RSI2 mean reversion strategy"; member heading "RSI2 + EMA10 pullback". The RSI trigger and the pullback rule are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'EMA10; RSI2 (claim and member heading)'
-  quote: 'RSI2 + EMA10 pullback'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Close under EMA10"; claim "RSI2 mean reversion strategy"; member heading "RSI2 + EMA10 pullback". The
+    RSI trigger and the pullback rule are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: EMA10; RSI2 (claim and member heading)
+  quote: RSI2 + EMA10 pullback
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+    source_title: RSI2 Mean Reversion Strategy
+    quote: Once um the candle or majority of the candle body closes below the 10 EMA, you want to look down to your RSI period
+      2 and the line should be below 15... uh give it 5% stop-loss from the entry price... move your stop loss to break even...
+      you only exit when price closes back below the 10 EMA... keep on trailing your profits for every swing.
+    entry: 'Daily long only (creator trades GER40 and names NASDAQ, S&P, gold, silver, oil): price above the 200 EMA, a candle
+      with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes
+      before the close. After a stop, wait for a close above the 10 EMA and then another close below it.'
+    exit: Exit on a decisive close below the 10 EMA; once the prior swing high is reached, move the stop to breakeven and
+      trail it with each swing.
+    stop: 5% stop-loss from the entry price; move to breakeven at the prior swing high, then trail for every swing.
+    filters: 10 EMA; 200 EMA; RSI(2) below 15; body majority below the 10 EMA; daily; long only.
+    numbers: 10 EMA; 200 EMA; RSI 2 level 15; 5% stop; next open or 15 minutes before close; GER40 daily (also NASDAQ, S&P,
+      gold, silver, oil).
+    missing: none
+    status: runnable
+    claim_id: be9d4d7f6dda0615
+    spec_status: blocked
+    spec_blocker: Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing stop block.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing
+      stop block.'
 - lead_slug: backtestedstrategieslab
   strategy: RSI
   members:
@@ -118,13 +277,33 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "RSI"; claim "Connors RSI(2): 73.8% win rate on SPY"; member heading "Connors RSI". No entry level or trigger is stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI(2) (claim quote)'
+  entry: 'Test name "RSI"; claim "Connors RSI(2): 73.8% win rate on SPY"; member heading "Connors RSI". No entry level or
+    trigger is stated.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI(2) (claim quote)
   quote: 'Connors RSI(2): 73.8% win rate on SPY'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.backtestedstrategies.com/tpp/807b982bb7a0fb7610d4aebf
+    source_title: Backtested Strategies Lab — Connors RSI(2) test page
+    quote: No other rules are modified
+    entry: RSI(2) below 10 (standard) or below 26 (tuned); no entry timing, asset or filter stated.
+    exit: Not stated on the free page.
+    stop: Not stated on the free page.
+    filters: Not stated; the free page mentions RSI(2) thresholds 10 and 26.
+    numbers: RSI(2); thresholds 10 and 26; claimed 73.8% win rate on SPY.
+    missing: The exit rule and stop-loss; the free page gives only the RSI(2) entry threshold and says no other rules are
+      modified.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The exit rule and stop-loss; the free page gives only the RSI(2) entry threshold and says no other
+      rules are modified.
 - lead_slug: tradingwithrayna
   strategy: Connors RSI
   members:
@@ -133,13 +312,36 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Connors RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI". No entry level or trigger is stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI-2 (claim quote); "invested only a few days at a time" (public note)'
-  quote: 'Larry Connors RSI-2 strategy'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Connors RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI". No entry level or trigger
+    is stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI-2 (claim quote); "invested only a few days at a time" (public note)
+  quote: Larry Connors RSI-2 strategy
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=WUn3uV6v6UI
+    source_title: Boost Your Trading Success with 2 Period RSI Strategy By Larry Connors
+    quote: Buy when RSI 2 is below 10 and Short when RSI 2 is above 90 ... If we are in a long position, we will buy when
+      the price is below the SMA 5 and sell when it's above the SMA 5 ... In a short setup, we will buy when the price is
+      above the SMA 5 and sell when it's below the SMA 5.
+    entry: Long when price is above the 200 SMA and RSI(2) crosses below 10 while price is below the 5 SMA (short mirror when
+      below the 200 SMA and RSI(2) crosses above 90 while price is above the 5 SMA); enter at the candle close.
+    exit: Long exit when price closes above the 5 SMA; short exit when it closes below the 5 SMA.
+    stop: Not stated; the video notes the strategy has no defined risk-reward ratio.
+    filters: SMA 200 trend filter; RSI(2) 10/90; SMA 5; 5-minute examples on Nifty 50 and Reliance.
+    numbers: SMA 200; SMA 5; RSI(2) 10/90; 75.8% accuracy claimed on Nifty 50 (5-minute).
+    missing: The stop-loss and the tested SPY daily variant; the free video is a 5-minute RSI 10/90 long/short rule on Nifty
+      50/Reliance with no stop stated.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss and the tested SPY daily variant; the free video is a 5-minute RSI 10/90 long/short rule
+      on Nifty 50/Reliance with no stop stated.
 - lead_slug: criticaltrading
   strategy: Williams %R
   members:
@@ -148,13 +350,39 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Williams %R"; claim "Williams %R + 200-day: beat the index with less risk"; member headings "Williams %R dip buying" and "Bollinger 100 breakout". The Williams %R period, threshold and use of the 200-day filter are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '200-day (claim quote); "Bollinger 100 breakout" (second member heading on the page)'
+  entry: 'Test name "Williams %R"; claim "Williams %R + 200-day: beat the index with less risk"; member headings "Williams
+    %R dip buying" and "Bollinger 100 breakout". The Williams %R period, threshold and use of the 200-day filter are not stated.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 200-day (claim quote); "Bollinger 100 breakout" (second member heading on the page)
   quote: 'Williams %R + 200-day: beat the index with less risk'
-  missing: 'the Williams %R period and threshold, the exit and the stop-loss rules (paid report)'
+  missing: the Williams %R period and threshold, the exit and the stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+    source_title: Williams R indicator & MACD - Best Indicators for 2021?
+    quote: I want to set up my test to buy the market when its readings get below a certain level. Level I will be using is
+      minus 90 ... I will use level minus 20 as an exit level. The period of the indicator I'll be using is five bars ...
+      only takes trades when the market is above the 200 day moving average ... Basic stop loss of ATR 20 multiplied by two
+      at the time of entry is used as well.
+    entry: 'Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price
+      above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest
+      of the last 5 values.'
+    exit: Exit when Williams %R crosses above -20. The modified version exits when the MACD histogram turns up from its 5-bar
+      low.
+    stop: Stop loss at entry price minus 2 x ATR(20) at the time of entry.
+    filters: Williams %R period 5; levels -90/-20; price above the 200-day MA; daily; long only; ETF basket.
+    numbers: Williams %R 5; -90 entry; -20 exit; 200-day MA; ATR 20 x 2 stop; 1006 trades tested.
+    missing: none
+    status: runnable
+    claim_id: 8679c582a5e702c0
+    spec_status: blocked
+    spec_blocker: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored to the signal-bar
+      or prior-bar extreme.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored
+      to the signal-bar or prior-bar extreme.'
 - lead_slug: masteringtqqqtrading
   strategy: Buy RSI
   members:
@@ -163,13 +391,34 @@ tests:
   market: Nasdaq 100
   timeframe: daily
   period: 1999-2026
-  entry: 'Test name "Buy RSI"; claim "RSI(2): my #1 short-term TQQQ indicator"; member heading "RSI 10/90". The page does not say whether 10 is the buy level and 90 the exit level.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI(2) (claim quote); 10/90 (member heading)'
-  quote: 'RSI 10/90'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: 'Test name "Buy RSI"; claim "RSI(2): my #1 short-term TQQQ indicator"; member heading "RSI 10/90". The page does
+    not say whether 10 is the buy level and 90 the exit level.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI(2) (claim quote); 10/90 (member heading)
+  quote: RSI 10/90
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=SH8xh6rT_Ek
+    source_title: 'RSI (2): My #1 Short Term TQQQ Indicator'
+    quote: I buy when the RSI 2 falls near 10 or below, and I sell when the RSI 2 hits 90 or higher.
+    entry: 'TQQQ: buy when RSI(2) falls near 10 or below (the creator says 11-13 can also qualify in a strong market); no
+      fixed threshold.'
+    exit: Sell when RSI(2) hits 90 or higher.
+    stop: Not stated.
+    filters: TQQQ; 1-3 day swing trading; RSI(2).
+    numbers: RSI(2); near/below 10 buy; 90 or higher sell.
+    missing: A fixed entry threshold and the stop-loss; the creator says 'near 10 or below' (11-13 can qualify) and gives
+      no stop.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: A fixed entry threshold and the stop-loss; the creator says 'near 10 or below' (11-13 can qualify)
+      and gives no stop.
 - lead_slug: relaxedtrader
   strategy: Williams VixFix spike
   members:
@@ -178,13 +427,35 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Williams VixFix spike"; member heading "VixFix fear buy". The VixFix formula, period and spike threshold are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated'
-  quote: 'VixFix fear buy'
-  missing: 'the VixFix period and threshold, the exit and the stop-loss rules (paid report)'
+  entry: Test name "Williams VixFix spike"; member heading "VixFix fear buy". The VixFix formula, period and spike threshold
+    are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated
+  quote: VixFix fear buy
+  missing: the VixFix period and threshold, the exit and the stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://relaxedtrader.com/vix-trading-strategy
+    source_title: The VIX Trading Strategy Made Simple
+    quote: The Price must be going up (a bull market), i.e., prices are above the 170-day moving average ... Buy when there
+      is a move higher in the Synthetic VIX – let's say above 4 ... Sell when things get back to 'normal' or when the Synthetic
+      VIX comes back down to a reasonable level – let's say below 2
+    entry: 'SPY daily: Synthetic_VIX = ((highest(close,21) - low) / highest(close,21)) * 100; price above the 170-day moving
+      average; buy when Synthetic VIX > 4.'
+    exit: Sell when Synthetic VIX < 2.
+    stop: Not stated.
+    filters: Synthetic VIX (21-day); 170-day moving average; SPY daily.
+    numbers: 21-day VIX Fix; 170-day MA; buy >4; sell <2; 98 trades, 81.63% winners, SPY 1993-2023. Free video variant uses
+      12/6 on SPX and states no stop.
+    missing: The stop-loss; neither the free blog (4/2) nor the free video (12/6) states a stop.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss; neither the free blog (4/2) nor the free video (12/6) states a stop.
 - lead_slug: projecttrade365
   strategy: RSI
   members:
@@ -193,13 +464,39 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "RSI"; claim "Larry Connors RSI-2 daily strategy"; member heading "Connors RSI-2". No entry level or trigger is stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI-2 (claim quote)'
-  quote: 'Larry Connors RSI-2 daily strategy'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "RSI"; claim "Larry Connors RSI-2 daily strategy"; member heading "Connors RSI-2". No entry level or trigger
+    is stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI-2 (claim quote)
+  quote: Larry Connors RSI-2 daily strategy
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+    source_title: Larry Connors RSI-2 D1 Strategy - Full
+    quote: if prices close above that average then we are only going to be taking buy entry signals and if prices close below
+      the 200 it will be sell trade city only for us then for the rsi ... we'll only be entering when the rsi value closes
+      above 95 or below five ... larry connors did not recommend a stop loss on this strategy ... when we are in a buy trade
+      we will shut it off when price closes above the five period simple moving average ... in a sell trade ... we'll exit
+      our trade when the price closes below the five period simple moving average
+    entry: 'Daily, both sides (creator tests 28 forex pairs; litmustrade tests SPY): price above the 200-period SMA -> longs
+      only, price below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the
+      close of the signal candle.'
+    exit: 'Long: exit when price closes above the 5-period SMA. Short: exit when price closes below the 5-period SMA.'
+    stop: 'No stop loss: ''larry connors did not recommend a stop loss on this strategy'' and the creator follows his recommendation.'
+    filters: 200-period SMA; RSI(2) 5/95; 5-period SMA; forex pairs daily (litmustrade SPY); entry at the close.
+    numbers: RSI(2) 5/95; 200 SMA; 5 SMA; daily; 1 x ATR = 1% risk sizing; no stop loss.
+    missing: none
+    status: runnable
+    claim_id: 5775dbac22d9b230
+    spec_status: blocked
+    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot
+      be expressed.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so the creator''s explicit
+      no-stop rule cannot be expressed.'
 - lead_slug: nhugaofficial
   strategy: Turtle breakout
   members:
@@ -208,13 +505,33 @@ tests:
   market: Bitcoin
   timeframe: 4-hour
   period: 2017-2026
-  entry: 'Test name "Turtle breakout". The breakout lookback, filter and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated in the test name or table'
-  quote: 'Turtle breakout'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Turtle breakout". The breakout lookback, filter and direction are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated in the test name or table
+  quote: Turtle breakout
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://nhuga.com/laboratory/lab-1003-btc
+    source_title: Lab 1003 - BTC
+    quote: 'A trend-following strategy trading BTCUSD on the 2H timeframe. Backtested across 2.8 years of BTCUSD price history:
+      248 closed trades, 52% win rate and a profit factor of 1.93, with a worst-case drawdown of 17.0%.'
+    entry: Not stated; the free lab page only calls it a trend-following strategy on BTCUSD 2H.
+    exit: Not stated.
+    stop: Not stated.
+    filters: Not stated; BTCUSD 2H trend-following.
+    numbers: 248 trades; 52% win rate; profit factor 1.93; average hold 8 bars; max drawdown 17.0% (Jan 2023 - Oct 2025).
+    missing: Any free creator statement of the Turtle/Donchian rule (40-bar breakout, ATR trailing stop) that litmustrade
+      tested; nhuga.com publishes only performance figures.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: Any free creator statement of the Turtle/Donchian rule (40-bar breakout, ATR trailing stop) that litmustrade
+      tested; nhuga.com publishes only performance figures.
 - lead_slug: curtis_daniel_jr
   strategy: RSI
   members:
@@ -223,13 +540,35 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI-2". No entry level or trigger is stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'RSI-2 (claim quote)'
-  quote: 'Larry Connors RSI-2 strategy'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "RSI"; claim "Larry Connors RSI-2 strategy"; member heading "Connors RSI-2". No entry level or trigger
+    is stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: RSI-2 (claim quote)
+  quote: Larry Connors RSI-2 strategy
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=z5qkSVJ-6w8
+    source_title: Connors RSI2 week 1 recap
+    quote: the strategy works is you trade using the 200 exponential moving average ... only five exponential moving average
+      and you use the RSI with a period of Two and a high level of 94 on a low level of five
+    entry: '4-hour forex: price above/below the 200 EMA (modified), RSI(2) high 94 / low 5, 5 EMA exit, 2 x ATR stop (video
+      z5qkSVJ-6w8); short mirror.'
+    exit: Exit on the 5 EMA.
+    stop: 2 x ATR; the ATR period is not stated; 3% risk per trade.
+    filters: 200 EMA; RSI(2) 94/5; 5 EMA; 4-hour forex.
+    numbers: 200 EMA; RSI(2) 94/5; 5 EMA; 2 x ATR (period not stated); 3% risk.
+    missing: The ATR period and a free SPY daily version matching the litmustrade test; the free video describes a 4-hour
+      forex strategy and does not state the ATR lookback.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The ATR period and a free SPY daily version matching the litmustrade test; the free video describes
+      a 4-hour forex strategy and does not state the ATR lookback.
 - lead_slug: tradingmarkets7835
   strategy: 3 lower highs
   members:
@@ -238,13 +577,33 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "3 lower highs"; claim "3-day high/low: 87.5% winners on SPY"; member heading "3-day high/low pullback". The exact setup is not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '3 lower highs (test name); 3-day high/low (claim quote and member heading)'
-  quote: '3-day high/low pullback'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: 'Test name "3 lower highs"; claim "3-day high/low: 87.5% winners on SPY"; member heading "3-day high/low pullback".
+    The exact setup is not stated.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 3 lower highs (test name); 3-day high/low (claim quote and member heading)
+  quote: 3-day high/low pullback
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=6pkTTlqY8Pk
+    source_title: TradingMarkets’ 3 Day High Low Trading Strategy
+    quote: we want to see three days in a row where both the high and low were lower than they were the previous day
+    entry: 'ETFs daily, both sides: long when price is in a long-term uptrend (for example above the 200-day MA), close below
+      the 5-day MA, and three consecutive days where both high and low are lower than the previous day; buy at the close of
+      the third day; short is the mirror below the 200-day MA with three higher highs/lows.'
+    exit: Long exit when price closes above the 5-day MA; short exit when it closes below the 5-day MA.
+    stop: Not stated.
+    filters: 200-day MA trend filter; 5-day MA; ETFs; daily.
+    numbers: 3 consecutive lower highs/lows; 5-day MA; 200-day MA; SPY 87.5% winners (creator's test).
+    missing: The stop-loss; the video states no stop, and the engine has no three-day lower-high/low entry block.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss; the video states no stop, and the engine has no three-day lower-high/low entry block.
 - lead_slug: adamkhoo
   strategy: Swing pullback to 50 MA
   members:
@@ -253,13 +612,34 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Swing pullback to 50 MA"; member heading "Swing pullback to the 50-day average". The pullback depth and trigger are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '50 MA / 50-day average (test name and member heading)'
-  quote: 'Swing pullback to the 50-day average'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Swing pullback to 50 MA"; member heading "Swing pullback to the 50-day average". The pullback depth and
+    trigger are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 50 MA / 50-day average (test name and member heading)
+  quote: Swing pullback to the 50-day average
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=slBxM4J3BEA
+    source_title: Adam Khoo 50-day moving average trading lesson
+    quote: 50-day moving average
+    entry: No complete free rule; the free lesson works through a 50-day MA bounce example (buy at $90) but gives no repeatable
+      entry filter or full rule set; the 50MA Bounce Strategy is in a paid course.
+    exit: Not stated as a rule; worked example targets $96.
+    stop: Worked example stop $87 (about 3.3% below the $90 entry); no rule stated.
+    filters: 50-day moving average discussed as an index filter.
+    numbers: '50-day MA; worked example: entry $90, stop $87, target $96 (2R).'
+    missing: A free creator statement of the complete entry, exit, filter and stop rules for the 50MA swing-pullback strategy;
+      the full strategy is in a paid course.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: A free creator statement of the complete entry, exit, filter and stop rules for the 50MA swing-pullback
+      strategy; the full strategy is in a paid course.
 - lead_slug: dillontrades
   strategy: Close under the 20-day Donchian low
   members:
@@ -268,13 +648,33 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Close under the 20-day Donchian low"; member heading "Donchian pullback". Long/short and the exact channel settings are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '20-day Donchian low (test name)'
-  quote: 'Close under the 20-day Donchian low'
-  missing: 'the exact exit and stop-loss rules (paid report)'
+  entry: Test name "Close under the 20-day Donchian low"; member heading "Donchian pullback". Long/short and the exact channel
+    settings are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 20-day Donchian low (test name)
+  quote: Close under the 20-day Donchian low
+  missing: the exact exit and stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/@DillonTrades/videos
+    source_title: Dillon Trades channel videos page
+    quote: This channel doesn't have any content
+    entry: Not stated; no public creator source found.
+    exit: Not stated.
+    stop: Not stated.
+    filters: Not stated.
+    numbers: None; litmustrade's test name is 'Close under the 20-day Donchian low'.
+    missing: Any free creator source for the Donchian pullback rule; the linked video kWNB2ofaHGY is private and the channel
+      videos page shows no accessible content, so only litmustrade's test name states a 20-day Donchian low.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: Any free creator source for the Donchian pullback rule; the linked video kWNB2ofaHGY is private and
+      the channel videos page shows no accessible content, so only litmustrade's test name states a 20-day Donchian low.
 - lead_slug: tradeakr
   strategy: Close beyond the 20-bar Donchian channel
   members:
@@ -283,13 +683,37 @@ tests:
   market: Bitcoin
   timeframe: daily
   period: 2017-2026
-  entry: 'Test name "Close beyond the 20-bar Donchian channel"; public note calls it "a trend-following breakout, not a dip-buy". The direction and exact channel settings are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '20-bar Donchian channel (test name)'
-  quote: 'Close beyond the 20-bar Donchian channel'
-  missing: 'the exact exit and stop-loss rules (paid report)'
+  entry: Test name "Close beyond the 20-bar Donchian channel"; public note calls it "a trend-following breakout, not a dip-buy".
+    The direction and exact channel settings are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 20-bar Donchian channel (test name)
+  quote: Close beyond the 20-bar Donchian channel
+  missing: the exact exit and stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=NuOTf-RU9Y8
+    source_title: Donchian Channel | Donchian Channel Trading Strategy | Breakout Trading Strategy
+    quote: we should take entry at this candle by putting stop loss at low of our entry candle or middle line and profit Target
+      would be 1 as to 2.5 risk reward ratio
+    entry: Long when price crosses the 20-day Donchian middle line upward and the MACD line is above zero after a bullish
+      crossover; short is the mirror; enter at the candle close.
+    exit: 1:2.5 reward-to-risk target, or no target and exit when the middle-line stop is hit.
+    stop: Low of the entry candle or the Donchian middle line (long); high of entry candle or middle line (short).
+    filters: 20-day Donchian channel; MACD above/below zero.
+    numbers: 20-day Donchian middle line; 20-bar channel; MACD zero line; 1:2.5 R.
+    missing: A free creator statement of the rule litmustrade tested ('Close beyond the 20-bar Donchian channel'); the creator's
+      only free Donchian video states a different rule (middle-line cross + MACD above zero, stop at entry-candle low or middle
+      line), and the engine has no middle-line-cross + MACD-above-zero entry block.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: A free creator statement of the rule litmustrade tested ('Close beyond the 20-bar Donchian channel');
+      the creator's only free Donchian video states a different rule (middle-line cross + MACD above zero, stop at entry-candle
+      low or middle line), and the engine has no middle-line-cross + MACD-above-zero entry block.
 - lead_slug: marketclub
   strategy: Donchian channel
   members:
@@ -298,13 +722,34 @@ tests:
   market: Bitcoin
   timeframe: daily
   period: 2017-2026
-  entry: 'Test name "Donchian channel"; member heading "Top Technical Indicators". The period, trigger and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated'
-  quote: 'Donchian channel'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Donchian channel"; member heading "Top Technical Indicators". The period, trigger and direction are not
+    stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated
+  quote: Donchian channel
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=GO1DRwSbDQc
+    source_title: Top Technical Indicators – How To Use Donchian Channels
+    quote: when prices actually touch the upper level of the band… you would get long
+    entry: Donchian channel, default 20 days; the free video says a touch of the upper band gives a long; the INO blog says
+      a close above the top gives a long and below the bottom gives a short or exit (trigger differs).
+    exit: 'INO blog: close below the bottom band exits or goes short; the video gives no exit.'
+    stop: Not stated.
+    filters: 20-day Donchian default; BTC daily test.
+    numbers: 20-day default; upper/lower channel; no stop stated.
+    missing: The stop-loss and one consistent trigger; the free video uses a touch of the band while the INO blog uses a close
+      beyond it.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss and one consistent trigger; the free video uses a touch of the band while the INO blog
+      uses a close beyond it.
 - lead_slug: thejourneymaninvestor6087
   strategy: Close back
   members:
@@ -313,13 +758,33 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Close back"; claim "Basic Bollinger: 93% win rate on SPY"; member heading "Basic Bollinger". The band period, deviations, trigger and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated'
-  quote: 'Basic Bollinger'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: 'Test name "Close back"; claim "Basic Bollinger: 93% win rate on SPY"; member heading "Basic Bollinger". The band
+    period, deviations, trigger and direction are not stated.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated
+  quote: Basic Bollinger
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=zdTx6qFIhRE
+    source_title: Best Bollinger Bands Strategy // 93% Win Rate // Stock Secrets
+    quote: rule number three enter a position when the closing price crosses above the lower band and rule number four exit
+      the trade when the last price or closing price touches the upper band
+    entry: 'SPY daily, long only: 20-period SMA with 2-standard-deviation Bollinger Bands; enter when the closing price crosses
+      above the lower band.'
+    exit: Exit when the last price or closing price touches or closes at/above the upper band.
+    stop: Not stated; the code has only the band entry and exit (no stop).
+    filters: 20-period SMA; 2 standard deviations; SPY daily; long only.
+    numbers: 20-period SMA; 2 SD; 93% win rate claimed on SPY; backtest 2010 onwards.
+    missing: The stop-loss; the free video and code state only the lower-band entry and upper-band exit.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: The stop-loss; the free video and code state only the lower-band entry and upper-band exit.
 - lead_slug: tradingwithrayner
   strategy: RSI pullback
   members:
@@ -328,13 +793,39 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "RSI pullback"; member heading "RSI pullback". Public note: "the entry waits for a dip that RSI marks as stretched, and trades the bounce." The RSI period and threshold are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated'
-  quote: 'The exact entry, exit and filter settings are in the paid report'
-  missing: 'the RSI period and threshold, the exit and the stop-loss rules (paid report)'
+  entry: 'Test name "RSI pullback"; member heading "RSI pullback". Public note: "the entry waits for a dip that RSI marks
+    as stretched, and trades the bounce." The RSI period and threshold are not stated.'
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated
+  quote: The exact entry, exit and filter settings are in the paid report
+  missing: the RSI period and threshold, the exit and the stop-loss rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
+    source_title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate)
+    quote: The market is above the 200-day moving average ... 10-period RSI is below 30 ... Buy on the next day's open ...
+      Exit when the 10-period RSI crosses above 40 (or after 10 trading days) ... We use a time-based stop loss instead of
+      a price-based stop loss. So, if the RSI doesn't cross above 40 after 10 trading days, we'll exit the trade on the open
+      of the 11th trading day.
+    entry: 'SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day''s
+      open.'
+    exit: Exit when the 10-period RSI crosses above 40 (at the next day's open per the examples), or after 10 trading days
+      at the open of the 11th trading day, whichever comes first.
+    stop: 'Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop.'
+    filters: 200-day moving average; 10-period RSI; SPY daily; long only.
+    numbers: 200-day MA; RSI(10) below 30; RSI exit above 40; 10 trading days; 38 trades, 86.84% win rate, 1.39% average profit
+      (creator's test).
+    missing: none
+    status: runnable
+    claim_id: 72aa7f42e88b0d5f
+    spec_status: blocked
+    spec_blocker: 'Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based stop cannot be
+      expressed.'
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based
+      stop cannot be expressed.'
 - lead_slug: statoasis
   strategy: Double 7s
   members:
@@ -344,13 +835,37 @@ tests:
   market: S&P 500
   timeframe: daily
   period: 1993-2026
-  entry: 'Test name "Double 7s"; public note "buy short dips in an uptrend". The exact 7-day rule, long/short and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: '7 (test name "Double 7s")'
-  quote: 'Double 7s'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Double 7s"; public note "buy short dips in an uptrend". The exact 7-day rule, long/short and direction
+    are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: 7 (test name "Double 7s")
+  quote: Double 7s
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+    source_title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data'
+    quote: Buy only when the close is above its 200-day average. Buy when the close is the lowest of the last 7 days, and
+      sell when it is the highest of the last 7 days. There is no short side. ... every trade buys at the next morning's open,
+      and the 7-day-high exit also sells at the next open. ... The rule has no price target and no stop.
+    entry: 'SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days
+      (current day included, ties count); buy at the next morning''s open.'
+    exit: Sell at the next open after a close that is the highest close of the last 7 days (current day included).
+    stop: 'No stop: ''The rule has no price target and no stop.'''
+    filters: 200-day SMA; 7-day closing low/high; SPY daily; long only.
+    numbers: 7-day low entry; 7-day high exit; 200-day SMA; next-open fills; no target; no stop; 322 trades, 74.5% win, PF
+      2.33 (creator's test).
+    missing: none
+    status: runnable
+    claim_id: c4faf257803f5181
+    spec_status: blocked
+    spec_blocker: Engine has no rolling close-highest exit block (its close/high exits compare only a single bar N bars back)
+      and no no-stop block.
+    comparison: not runnable
+    comparison_reason: 'spec blocked: Engine has no rolling close-highest exit block (its close/high exits compare only a
+      single bar N bars back) and no no-stop block.'
 - lead_slug: learntotradeofficial
   strategy: Ichimoku
   members:
@@ -360,13 +875,33 @@ tests:
   market: Bitcoin
   timeframe: 4-hour
   period: 2017-2026
-  entry: 'Test name "Ichimoku". The cloud, Tenkan, Kijun and span settings, trigger and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report)'
-  numbers: 'none stated'
-  quote: 'Ichimoku'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Ichimoku". The cloud, Tenkan, Kijun and span settings, trigger and direction are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report)
+  numbers: none stated
+  quote: Ichimoku
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=Tg5e2TBNjTY
+    source_title: Learn To Trade Ichimoku strategy video
+    quote: some way away underneath the cloud
+    entry: 'BTC 4-hour test; creator uses FX AUD/EUR: Ichimoku with Tenkan 9, Kijun 26, Senkou A/B 52; entry on a Tenkan/Kijun
+      cross with price on the correct side of the cloud and Chikou confirmation.'
+    exit: Exit when Chikou touches price or on the reverse Tenkan/Kijun cross.
+    stop: Some distance below the cloud (no number stated); 2% account risk.
+    filters: Ichimoku 9/26/52; cloud; Chikou; FX majors; 4-hour.
+    numbers: Tenkan 9; Kijun 26; Senkou B 52; Chikou 26; 2% risk; stop distance not stated.
+    missing: A numeric stop distance and a free BTC 4-hour rule matching the test; the free lessons use FX and place the stop
+      only 'some way away underneath the cloud'.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: A numeric stop distance and a free BTC 4-hour rule matching the test; the free lessons use FX and place
+      the stop only 'some way away underneath the cloud'.
 - lead_slug: tradingpsychologystick
   strategy: Turtle / Donchian
   members:
@@ -378,10 +913,35 @@ tests:
   market: Bitcoin
   timeframe: daily
   period: 2017-2026
-  entry: 'Test name "Turtle / Donchian"; public note "Turtle 20/10 breakout on Bitcoin daily since 2017". The page also mentions "system 1" and "system 2, 55/20" made +51R. The exact breakout and direction are not stated.'
-  exit: 'not stated (paid report)'
-  stop: 'not stated (paid report); the page says "Pyramiding was not tested"'
-  numbers: '20/10 (public note); 55/20 and system 1/system 2 (public note on the ThinkMarkets page)'
-  quote: 'Turtle 20/10 breakout'
-  missing: 'the exact entry, exit and stop rules (paid report)'
+  entry: Test name "Turtle / Donchian"; public note "Turtle 20/10 breakout on Bitcoin daily since 2017". The page also mentions
+    "system 1" and "system 2, 55/20" made +51R. The exact breakout and direction are not stated.
+  exit: not stated (paid report)
+  stop: not stated (paid report); the page says "Pyramiding was not tested"
+  numbers: 20/10 (public note); 55/20 and system 1/system 2 (public note on the ThinkMarkets page)
+  quote: Turtle 20/10 breakout
+  missing: the exact entry, exit and stop rules (paid report)
   status: not runnable as stated
+  creator_free:
+    source_kind: creator_free
+    source_url: https://www.youtube.com/watch?v=g8XHUYVOPkU
+    source_title: 'How to Trade the Turtle Strategy: A Full Guide to Beating Day & Swing Traders in 2025'
+    quote: 20-day breakout ... 10-day low ... initial stop 2N ... crypto ... 10-day breakout ... 5-day exit
+    entry: 'Turtle System 1: buy a 20-day high breakout, exit on a 10-day low; System 2: 55-day high breakout, 20-day low
+      exit; ThinkMarkets adds +1 tick beyond the channel and skips a System 1 breakout if the prior one was a winner; a crypto
+      chapter uses a 10-day breakout / 5-day exit.'
+    exit: Long exit on the 10-day low (System 1) or 20-day low (System 2); short mirror.
+    stop: Initial stop 2N from entry, where N is the ATR; TPS calls it 2 x ATR, but the ThinkMarkets worked example uses ATR(55)
+      for System 2, so the ATR period is not consistent; crypto chapter uses 0.5% risk and no pyramiding.
+    filters: 20/55-day Donchian breakout; 10/20-day exit; 2% risk; pyramiding every 0.5N; futures/Afterpay daily; no BTC.
+    numbers: 20/10 and 55/20; 2N stop; 2% risk; 0.5N add; crypto 10/5, 0.5% risk.
+    missing: A free creator statement of the tested 20/10 BTC daily rule with a defined ATR period for the 2N stop; the free
+      videos use futures and a different 10/5 crypto variant, the worked example's ATR period is inconsistent, and the engine
+      has no entry-minus-2N stop or low-channel exit block.
+    status: not runnable
+    claim_id: null
+    spec_status: not written
+    spec_blocker: null
+    comparison: not runnable
+    comparison_reason: A free creator statement of the tested 20/10 BTC daily rule with a defined ATR period for the 2N stop;
+      the free videos use futures and a different 10/5 crypto variant, the worked example's ATR period is inconsistent, and
+      the engine has no entry-minus-2N stop or low-channel exit block.

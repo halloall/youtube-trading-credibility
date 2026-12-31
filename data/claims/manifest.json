@@ -3,17 +3,27 @@
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 13625,
-    "channels": 22,
+    "claims": 13633,
+    "channels": 30,
     "sources_processed": 1855,
     "sources_with_claims": 1396,
-    "testable": 821,
+    "testable": 829,
     "partly_testable": 5639,
     "not_testable": 7165,
     "pending": 821,
     "needs_human": 12804
   },
   "by_channel": {
+    "1minutemarketmastery": {
+      "channel": "Jonee de Leon",
+      "channel_id": "youtube-1minutemarketmastery",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
     "algomatic-trading-database": {
       "channel": "Algomatic Trading Database",
       "channel_id": "web-algomatictrading",
@@ -33,6 +43,26 @@
       "not_testable": 267,
       "pending": 2,
       "needs_human": 358
+    },
+    "algotradingwithjeff": {
+      "channel": "Algorithmic Trading With Jeff Swanson",
+      "channel_id": "youtube-algotradingwithjeff",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
+    "criticaltrading": {
+      "channel": "Critical Trading",
+      "channel_id": "youtube-criticaltrading",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
     },
     "data-trader": {
       "channel": "Data Trader",
@@ -124,6 +154,26 @@
       "pending": 28,
       "needs_human": 491
     },
+    "projecttrade365": {
+      "channel": "Project Trade",
+      "channel_id": "youtube-projecttrade365",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
+    "pursuitofedge": {
+      "channel": "Pursuit of Edge",
+      "channel_id": "youtube-pursuitofedge",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
     "pyquant-news": {
       "channel": "PyQuant News",
       "channel_id": "web-pyquantnews",
@@ -184,6 +234,16 @@
       "pending": 541,
       "needs_human": 1037
     },
+    "statoasis": {
+      "channel": "Ali Casey | StatOasis",
+      "channel_id": "web-statoasis",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
     "stockwe": {
       "channel": "美股大数据",
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
@@ -224,6 +284,26 @@
       "pending": 1,
       "needs_human": 196
     },
+    "tradingtofreedom7717": {
+      "channel": "Trading to Freedom",
+      "channel_id": "youtube-tradingtofreedom7717",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
+    "tradingwithrayner": {
+      "channel": "Rayner Teo",
+      "channel_id": "web-tradingwithrayner",
+      "total": 1,
+      "testable": 1,
+      "partly_testable": 0,
+      "not_testable": 0,
+      "pending": 0,
+      "needs_human": 0
+    },
     "yitalks": {
       "channel": "已泰",
       "channel_id": "UCLIFrck8EUhjRySvJAALa9Q",
@@ -236,19 +316,20 @@
     }
   },
   "by_testability": {
-    "testable": 821,
+    "testable": 829,
     "partly_testable": 5639,
     "not_testable": 7165
   },
   "by_source_type": {
-    "blog": 6458,
+    "blog": 6460,
+    "post": 1,
     "telegram": 19,
-    "video": 7148
+    "video": 7153
   },
   "by_asset_class": {
-    "crypto": 968,
+    "crypto": 969,
     "equity": 668,
-    "etf": 1213,
+    "etf": 1220,
     "futures": 1744,
     "fx": 212,
     "unknown": 8820
@@ -257,45 +338,18 @@
     "15m": 288,
     "1h": 326,
     "1m": 119,
-    "4h": 234,
+    "4h": 235,
     "5m": 251,
-    "daily": 2298,
+    "daily": 2305,
     "unknown": 9847,
     "weekly": 262
   },
   "by_review": {
     "pending": 821,
-    "accepted": 0,
+    "accepted": 8,
     "rejected": 0,
     "needs_human": 12804
   },
   "review_file": "data/claims/review/needs-human.md",
-  "last_run": {
-    "at": "2026-12-30T17:35:06Z",
-    "source": "all",
-    "channel": "all",
-    "ids_filter": null,
-    "limit": 0,
-    "min_confidence": 0.0,
-    "force": false,
-    "dry_run": false,
-    "sources_seen": 3909,
-    "sources_excluded": 2052,
-    "sources_skipped": 1842,
-    "sources_quality_skipped": 2,
-    "sources_processed": 13,
-    "sources_with_claims": 6,
-    "claims_created": 22,
-    "claims_duplicates": 7,
-    "claims_removed": 0,
-    "claims_pruned_excluded": 0
-  },
-  "review_markdown": {
-    "path": "data/claims/review/needs-human.md",
-    "count": 12804
-  },
-  "testable_by_channel": {
-    "path": "data/claims/testable_by_channel.md",
-    "count": 821
-  }
+  "last_run": null
 }

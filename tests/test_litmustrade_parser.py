@@ -171,7 +171,12 @@ def test_proof_rule_audit_covers_all_25_unique_proof_tests():
     assert pa.quote_problems() == []
     audit = pa.build_audit(ch, te)
     assert audit["total"] == 25
-    assert audit["runnable"] == 0
+    assert audit["runnable_litmustrade"] == 0
+    assert audit["runnable"] == 8
+    assert audit["not_stated"] == 17
+    assert audit["specs_written"] == 8
+    assert audit["specs_blocked"] == 8
+    assert audit["specs_run"] == 0
     assert audit["compared"] == 0
     assert audit["agree"] == 0 and audit["disagree"] == 0 and audit["different_data"] == 0
     assert audit["not_runnable"] == 25
@@ -184,6 +189,27 @@ def test_proof_rule_audit_covers_all_25_unique_proof_tests():
     assert all(t["status"] == "not runnable as stated" for t in audit["tests"])
     assert all(t["our"] is None for t in audit["tests"])
     assert all(t["comparison"] == "not runnable" for t in audit["tests"])
+    runnable = [t for t in audit["tests"] if t["creator_status"] == "runnable"]
+    assert [t["lead_slug"] for t in runnable] == [
+        "pursuitofedge",
+        "tradingtofreedom7717",
+        "algotradingwithjeff",
+        "1minutemarketmastery",
+        "criticaltrading",
+        "projecttrade365",
+        "tradingwithrayner",
+        "statoasis",
+    ]
+    assert all(t["spec_status"] == "blocked" and t["spec_blocker"] for t in runnable)
+    assert all(t["creator_free"]["comparison_reason"].startswith("spec blocked: ") for t in runnable)
+    blocked = [t for t in audit["tests"] if t["creator_status"] == "not runnable"]
+    assert len(blocked) == 17
+    assert all(t["creator_free"]["claim_id"] is None and t["creator_free"]["missing"] for t in blocked)
+    assert all(t["creator_free"]["spec_status"] == "not written" for t in blocked)
+    for t in audit["tests"]:
+        cf = t["creator_free"]
+        assert cf["source_kind"] == "creator_free"
+        assert cf["source_url"].startswith("http") and cf["quote"]
     shared = {t["lead_slug"]: [c["slug"] for c in t["channels"]] for t in audit["tests"] if t["shared"]}
     assert shared == {
         "statoasis": ["statoasis", "shaunoverton"],
@@ -208,8 +234,10 @@ def test_proof_rule_audit_renders_not_runnable_comparison():
     te = pd.read_parquet(ROOT / "data" / "litmustrade" / "tests.parquet")
     section = pa.build_proof_sections(ch, te)
     assert "## Proof tests: rules as litmustrade states them" in section
+    assert "## Proof tests: the creators state the rules for free" in section
     assert "## Proof tests: our result against litmustrade" in section
-    assert "**Runnable as stated: 0 of 25.**" in section
+    assert "**Runnable as litmustrade states them: 0 of 25.**" in section
+    assert "**Creator states the rule fully for free: 8 of 25.**" in section
     assert "**Compared: 0 of 25 — agree 0, disagree 0, different data 0, not runnable 25.**" in section
     assert "Our data: all 25 of 25 tests use a series we store" in section
     assert "TQQQ daily, BTC-USD 4-hour and NIFTY 50 1-minute" in section

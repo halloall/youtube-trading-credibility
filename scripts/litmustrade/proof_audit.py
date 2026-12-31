@@ -37,7 +37,27 @@ STATEMENTS_PATH = SNAPSHOT_DIR / "proof_rule_statements.yaml"
 CACHE_DIR = REPO_ROOT / "data" / "_cache" / "litmustrade"
 NOT_RUNNABLE = "not runnable as stated"
 HEADING = "Proof tests: rules as litmustrade states them"
+CREATOR_HEADING = "Proof tests: the creators state the rules for free"
 COMPARISON_HEADING = "Proof tests: our result against litmustrade"
+CREATOR_FIELDS = (
+    "source_kind",
+    "source_url",
+    "source_title",
+    "quote",
+    "entry",
+    "exit",
+    "stop",
+    "filters",
+    "numbers",
+    "missing",
+    "status",
+    "claim_id",
+    "spec_status",
+    "spec_blocker",
+    "comparison",
+    "comparison_reason",
+)
+CLAIM_ID_RE = re.compile(r"^[0-9a-f]{16}$")
 
 REQUIRED_FIELDS = (
     "lead_slug",
@@ -170,6 +190,66 @@ def validate_statements(
                 problems.append(f"{lead}: {field} must say what is not stated")
         if "not stated" not in str(item.get("missing", "")).lower() and "paid report" not in str(item.get("missing", "")).lower():
             problems.append(f"{lead}: missing must name the missing item")
+        cf = item.get("creator_free")
+        if not isinstance(cf, dict):
+            problems.append(f"{lead}: missing creator_free mapping")
+            continue
+        for field in CREATOR_FIELDS:
+            if field not in cf:
+                problems.append(f"{lead}: creator_free missing field {field}")
+        if cf.get("source_kind") != "creator_free":
+            problems.append(f"{lead}: creator_free.source_kind must be 'creator_free'")
+        if not str(cf.get("source_url") or "").startswith("http"):
+            problems.append(f"{lead}: creator_free.source_url must be an http(s) link")
+        for field in ("source_title", "quote", "entry", "exit", "stop", "filters", "numbers", "missing", "comparison_reason"):
+            if not str(cf.get(field) or "").strip():
+                problems.append(f"{lead}: creator_free.{field} must be non-empty")
+        if cf.get("status") not in ("runnable", "not runnable"):
+            problems.append(f"{lead}: creator_free.status must be runnable or not runnable")
+        if cf.get("comparison") not in ("agree", "disagree", "different data", "not runnable"):
+            problems.append(f"{lead}: creator_free.comparison has an invalid value")
+        if cf.get("status") == "runnable":
+            claim_id = str(cf.get("claim_id") or "")
+            if not CLAIM_ID_RE.fullmatch(claim_id):
+                problems.append(f"{lead}: runnable creator rule needs a 16-hex claim_id")
+            else:
+                card = REPO_ROOT / "docs" / "strategies" / f"{claim_id}.md"
+                spec = REPO_ROOT / "specs" / f"{claim_id}.yaml"
+                if not card.is_file():
+                    problems.append(f"{lead}: rule card missing for claim {claim_id}")
+                elif cf.get("spec_status") == "blocked" and "- **Blocked:**" not in card.read_text(encoding="utf-8"):
+                    problems.append(f"{lead}: rule card {claim_id} must carry a Blocked line")
+                if not spec.is_file():
+                    problems.append(f"{lead}: spec missing for claim {claim_id}")
+            if cf.get("spec_status") not in ("blocked", "run"):
+                problems.append(f"{lead}: creator_free.spec_status must be blocked or run")
+            if str(cf.get("spec_blocker") or "").strip() == "":
+                problems.append(f"{lead}: runnable creator rule needs the one engine block reason or 'none'")
+            if cf.get("missing") != "none":
+                problems.append(f"{lead}: runnable creator rule must have missing: none")
+            if cf.get("spec_status") == "blocked":
+                claim_id = str(cf.get("claim_id") or "")
+                spec = REPO_ROOT / "specs" / f"{claim_id}.yaml"
+                if spec.is_file():
+                    try:
+                        spec_data = yaml.safe_load(spec.read_text(encoding="utf-8")) or {}
+                    except yaml.YAMLError:
+                        spec_data = {}
+                    if spec_data.get("status") != "blocked" or str(spec_data.get("blocked_reason") or "").strip() != str(cf.get("spec_blocker") or "").strip():
+                        problems.append(f"{lead}: blocked spec {claim_id} must state the blocker")
+                if cf.get("comparison") != "not runnable" or not str(cf.get("comparison_reason") or "").startswith("spec blocked: "):
+                    problems.append(f"{lead}: blocked spec must be not runnable with reason 'spec blocked: ...'")
+        else:
+            if cf.get("claim_id") is not None:
+                problems.append(f"{lead}: not runnable creator rule must have claim_id null")
+            if cf.get("spec_status") != "not written":
+                problems.append(f"{lead}: not runnable creator rule must have spec_status 'not written'")
+            if cf.get("spec_blocker") not in (None, ""):
+                problems.append(f"{lead}: not runnable creator rule must have spec_blocker null")
+            if str(cf.get("missing") or "").strip().lower() in ("", "none", "n/a"):
+                problems.append(f"{lead}: not runnable creator rule must name the exact missing item")
+            if cf.get("comparison") != "not runnable":
+                problems.append(f"{lead}: not runnable creator rule must have comparison 'not runnable'")
     for group in groups:
         lead = str(group["members"][0]["slug"])
         item = by_lead.get(lead)
@@ -228,6 +308,52 @@ def our_data_status(asset: str, timeframe: str, root: Path = REPO_ROOT) -> tuple
     return ("stored" if path.is_file() else "not stored"), label
 
 
+def _scenario_metrics(result: dict[str, Any], bps: int) -> dict[str, Any]:
+    scenarios = result.get("cost_scenarios") or {}
+    for key, value in scenarios.items():
+        try:
+            matches = float(key) == float(bps)
+        except (TypeError, ValueError):
+            continue
+        if matches and isinstance(value, dict) and isinstance(value.get("metrics"), dict):
+            return value["metrics"]
+    if bps == 5 and isinstance(result.get("metrics"), dict):
+        return result["metrics"]
+    return {}
+
+
+def load_our_result(claim_id: str, root: Path = REPO_ROOT) -> dict[str, Any] | None:
+    """Load our result JSON for a claim; None when the claim has not been run."""
+    path = root / "data" / "backtest" / f"{claim_id}.json"
+    if not path.is_file():
+        return None
+    try:
+        result = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(result, dict):
+        return None
+    m5 = _scenario_metrics(result, 5)
+    m2 = _scenario_metrics(result, 2)
+
+    def _win_rate(metrics: dict[str, Any]) -> float | None:
+        value = metrics.get("win_rate")
+        return None if value is None else float(value) * 100.0
+
+    def _return(metrics: dict[str, Any]) -> float | None:
+        value = metrics.get("total_return")
+        return None if value is None else float(value) * 100.0
+
+    return {
+        "trades": m5.get("trades"),
+        "win_rate": _win_rate(m5),
+        "profit_factor_5bp": m5.get("profit_factor"),
+        "return_5bp": _return(m5),
+        "profit_factor_2bp": m2.get("profit_factor"),
+        "return_2bp": _return(m2),
+    }
+
+
 def build_audit(
     ch_df: pd.DataFrame,
     te_df: pd.DataFrame,
@@ -254,6 +380,9 @@ def build_audit(
             for member in members
         ]
         data_status, data_label = our_data_status(str(item["asset"]), str(item["timeframe"]))
+        cf = item.get("creator_free") or {}
+        claim_id = cf.get("claim_id")
+        our_result = load_our_result(str(claim_id)) if claim_id else None
         records.append(
             {
                 "index": index,
@@ -280,17 +409,48 @@ def build_audit(
                 },
                 "our_data": data_status,
                 "our_data_label": data_label,
-                "our": None,
-                "comparison": "not runnable",
+                "creator_free": cf,
+                "creator_status": str(cf.get("status") or ""),
+                "spec_status": str(cf.get("spec_status") or ""),
+                "spec_blocker": cf.get("spec_blocker"),
+                "comparison_reason": str(cf.get("comparison_reason") or ""),
+                "our": our_result,
+                "comparison": str(cf.get("comparison") or "not runnable"),
             }
         )
-    runnable = [r for r in records if r["status"] != NOT_RUNNABLE]
+    runnable = [r for r in records if r["creator_status"] == "runnable"]
+    litmustrade_runnable = [r for r in records if r["status"] != NOT_RUNNABLE]
+    specs_run = [r for r in runnable if r["our"] is not None]
     compared = [r for r in records if r["comparison"] in ("agree", "disagree")]
     data_missing = [r for r in records if r["our_data"] != "stored"]
+
+    def top3(cost: str) -> list[dict[str, Any]]:
+        key = f"profit_factor_{cost}"
+        ret = f"return_{cost}"
+        rows = [r for r in runnable if r["our"] is not None and r["our"].get(key) is not None]
+        rows.sort(key=lambda r: float(r["our"][key]), reverse=True)
+        return [
+            {
+                "lead_slug": r["lead_slug"],
+                "claim_id": r["creator_free"].get("claim_id"),
+                "test": r["test"],
+                "trades": r["our"].get("trades"),
+                "win_rate": r["our"].get("win_rate"),
+                "profit_factor": round(float(r["our"][key]), 4),
+                "return_pct": r["our"].get(ret),
+            }
+            for r in rows[:3]
+        ]
+
     return {
         "snapshot_date": str(yaml.safe_load(STATEMENTS_PATH.read_text(encoding="utf-8")).get("snapshot_date") or ""),
         "total": len(records),
         "runnable": len(runnable),
+        "runnable_litmustrade": len(litmustrade_runnable),
+        "not_stated": len(records) - len(runnable),
+        "specs_written": sum(1 for r in runnable if r["creator_free"].get("claim_id")),
+        "specs_blocked": sum(1 for r in runnable if r["spec_status"] == "blocked"),
+        "specs_run": len(specs_run),
         "compared": len(compared),
         "agree": sum(1 for r in records if r["comparison"] == "agree"),
         "disagree": sum(1 for r in records if r["comparison"] == "disagree"),
@@ -298,10 +458,24 @@ def build_audit(
         "not_runnable": sum(1 for r in records if r["comparison"] == "not runnable"),
         "our_data_missing": len(data_missing),
         "our_data_missing_labels": sorted({r["our_data_label"] for r in data_missing}),
-        "top3_5bp": [],
-        "top3_2bp": [],
+        "top3_5bp": top3("5bp"),
+        "top3_2bp": top3("2bp"),
         "tests": records,
     }
+
+
+def _top3_text(audit: dict[str, Any], label: str, items: list[dict[str, Any]]) -> str:
+    if not items:
+        return f"**Top three by our profit factor at {label}:** none (no spec ran)."
+    parts = []
+    for item in items:
+        win = "n/a" if item.get("win_rate") is None else _pct(round(float(item["win_rate"]), 2))
+        ret = "n/a" if item.get("return_pct") is None else f"{float(item['return_pct']):.2f}%"
+        parts.append(
+            f"{item['test']} (`{item['claim_id']}`, {item['lead_slug']}): PF {float(item['profit_factor']):.2f}, "
+            f"{item.get('trades')} trades, win rate {win}, return {ret}"
+        )
+    return f"**Top three by our profit factor at {label}:** " + "; ".join(parts) + "."
 
 
 def render_sections(audit: dict[str, Any]) -> str:
@@ -318,10 +492,10 @@ def render_sections(audit: dict[str, Any]) -> str:
     )
     lines.append("")
     lines.append(
-        f"**Runnable as stated: {audit['runnable']} of {audit['total']}.** "
-        f"Not runnable as stated: {audit['total'] - audit['runnable']}. "
+        f"**Runnable as litmustrade states them: {audit['runnable_litmustrade']} of {audit['total']}.** "
+        f"Not runnable as stated by litmustrade's free pages: {audit['total'] - audit['runnable_litmustrade']}. "
         "Every test is missing at least the exact exit and stop-loss; most are also missing the exact entry trigger. "
-        "No claim, spec or rule card was added, and the normal claims batch runner has nothing new to test."
+        "The creators' own free statements are checked in the next section."
     )
     lines.append("")
     statement_rows: list[list[str]] = []
@@ -365,14 +539,99 @@ def render_sections(audit: dict[str, Any]) -> str:
         )
     )
     lines.append("")
+    lines.append(f"## {CREATOR_HEADING}")
+    lines.append("")
+    lines.append(
+        f"**Creator states the rule fully for free: {audit['runnable']} of {audit['total']}.** "
+        f"Not runnable from the creator's free source: {audit['not_stated']}. "
+        f"Of the {audit['runnable']} fully stated rules, {audit['specs_written']} got our claim and rule card, "
+        f"{audit['specs_blocked']} specs are blocked on an engine block and {audit['specs_run']} ran."
+    )
+    lines.append("")
+    lines.append("Rules the creator states fully for free (claim, rule card and spec status in our repo):")
+    lines.append("")
+    creator_rows: list[list[str]] = []
+    for row in audit["tests"]:
+        if row["creator_status"] != "runnable":
+            continue
+        cf = row["creator_free"]
+        channel_text = "<br>".join(f"{c['name']} (`{c['slug']}`)" for c in row["channels"])
+        spec_text = f"{row['spec_status']}: {row['spec_blocker']}"
+        creator_rows.append(
+            [
+                str(row["index"]),
+                row["test"],
+                channel_text,
+                f"[{cf['source_title']}]({cf['source_url']})",
+                cf["entry"],
+                cf["exit"],
+                cf["stop"],
+                cf["numbers"],
+                f"`{cf['claim_id']}`",
+                spec_text,
+                "not runnable (spec blocked)" if row["spec_status"] == "blocked" else row["comparison"],
+            ]
+        )
+    lines.append(
+        _table(
+            creator_rows,
+            [
+                "#",
+                "Test (litmustrade)",
+                "Channel(s)",
+                "Creator source (free)",
+                "Entry (creator)",
+                "Exit (creator)",
+                "Stop (creator)",
+                "Filters and numbers (creator)",
+                "Our claim",
+                "Our spec",
+                "Comparison",
+            ],
+        )
+    )
+    lines.append("")
+    lines.append("Rules the creator does not state fully for free (no claim, no spec):")
+    lines.append("")
+    missing_rows: list[list[str]] = []
+    for row in audit["tests"]:
+        if row["creator_status"] == "runnable":
+            continue
+        cf = row["creator_free"]
+        channel_text = "<br>".join(f"{c['name']} (`{c['slug']}`)" for c in row["channels"])
+        missing_rows.append(
+            [
+                str(row["index"]),
+                row["test"],
+                channel_text,
+                f"[{cf['source_title']}]({cf['source_url']})",
+                f"Entry: {cf['entry']} Exit: {cf['exit']} Stop: {cf['stop']} Filters: {cf['filters']} Numbers: {cf['numbers']}",
+                cf["missing"],
+            ]
+        )
+    lines.append(
+        _table(
+            missing_rows,
+            [
+                "#",
+                "Test (litmustrade)",
+                "Channel(s)",
+                "Creator source (free)",
+                "What the creator states for free",
+                "Missing (exact item)",
+            ],
+        )
+    )
+    lines.append("")
     lines.append(f"## {COMPARISON_HEADING}")
     lines.append("")
     lines.append(
         f"**Compared: {audit['compared']} of {audit['total']} — agree {audit['agree']}, disagree {audit['disagree']}, "
         f"different data {audit['different_data']}, not runnable {audit['not_runnable']}.** "
-        "We could not compare any Proof test because litmustrade does not state the entry, exit and stop rules "
-        "on its free pages (paid report only) and we did not guess them. No spec ran, so there are no trades, "
-        "win rate, profit factor or return at 5 bp or 2 bp, no agree/disagree count and no top three by our profit factor."
+        f"The creators state {audit['runnable']} of the 25 rules fully for free; those rules got our claim and rule card, "
+        f"but {audit['specs_blocked']} specs are blocked on one engine block each and {audit['specs_run']} ran, so no test "
+        "has our trades, win rate, profit factor or return at 5 bp or 2 bp. The other 17 tests have no complete free "
+        "creator statement (exact missing item in the table)."
     )
     lines.append("")
     stored_series = (
@@ -413,7 +672,7 @@ def render_sections(audit: dict[str, Any]) -> str:
                 "—" if our.get("return_2bp") is None else f"{our['return_2bp']:.2f}%",
                 f"{row['our_data']} ({row['our_data_label']})",
                 row["comparison"],
-                row["missing"],
+                row["comparison_reason"],
             ]
         )
     lines.append(
@@ -433,16 +692,16 @@ def render_sections(audit: dict[str, Any]) -> str:
                 "Our return 2 bp",
                 "Our data",
                 "Comparison",
-                "Why not compared",
+                "Comparison reason",
             ],
         )
     )
     lines.append("")
     lines.append(
-        "Tests we could not compare: all 25. Each row says what is missing; in every case the exact entry, exit and "
-        "stop settings sit in litmustrade's paid report. If Just wants a true comparison, the options are a paid "
-        "report (not done: no paid spend), or a public rule statement from the creator's own video or post that we "
-        "can quote and test as our own claim."
+        "Tests we could not compare: all 25. 17 have no complete free creator statement (each row names the exact "
+        "missing item); 8 have a complete free creator statement, but our engine cannot express the rule (each blocked "
+        "spec names the one missing block). If Just wants a true comparison, the options are a paid litmustrade report "
+        "(not done: no paid spend), engine blocks for the 8 stated rules, or a free creator rule that our engine can express."
     )
     lines.append("")
     return "\n".join(lines)
@@ -473,7 +732,28 @@ def main() -> int:
     if args.json:
         print(json.dumps(audit, ensure_ascii=False, indent=2))
     else:
-        summary = {key: audit[key] for key in ("snapshot_date", "total", "runnable", "compared", "agree", "disagree", "different_data", "not_runnable", "our_data_missing", "our_data_missing_labels")}
+        summary = {
+            key: audit[key]
+            for key in (
+                "snapshot_date",
+                "total",
+                "runnable_litmustrade",
+                "runnable",
+                "not_stated",
+                "specs_written",
+                "specs_blocked",
+                "specs_run",
+                "compared",
+                "agree",
+                "disagree",
+                "different_data",
+                "not_runnable",
+                "our_data_missing",
+                "our_data_missing_labels",
+            )
+        }
+        summary["top3_5bp"] = audit["top3_5bp"]
+        summary["top3_2bp"] = audit["top3_2bp"]
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 

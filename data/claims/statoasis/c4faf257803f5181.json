@@ -1,0 +1,71 @@
+{
+  "claim_id": "c4faf257803f5181",
+  "channel": "Ali Casey | StatOasis",
+  "channel_id": "web-statoasis",
+  "source_type": "blog",
+  "source_id": "connors-double-7-strategy",
+  "source_url": "https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success",
+  "published_at": "2024-12-06T00:00:00Z",
+  "title": "Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data",
+  "language": "en",
+  "quoted_text": "Buy only when the close is above its 200-day average. Buy when the close is the lowest of the last 7 days, and sell when it is the highest of the last 7 days. There is no short side. ... every trade buys at the next morning's open, and the 7-day-high exit also sells at the next open. ... The rule has no price target and no stop.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days (current day included, ties count); buy at the next morning's open.",
+  "exit_rule": "Sell at the next open after a close that is the highest close of the last 7 days (current day included).",
+  "stop_rule": "No stop: 'The rule has no price target and no stop.'",
+  "target_rule": "No price target.",
+  "risk_rule": "Whole-share full-account sizing, one position at a time; no compounding (creator's test).",
+  "filters": [
+    "moving_average",
+    "close_lowest",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "322 trades, 74.5% win rate, profit factor 2.33, $75,616.50 net profit on $35,000 (SPY 1993-2026, before costs).",
+  "claimed_numbers": {
+    "win_rate_pct": 74.5,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 322,
+    "period": "1993-2026",
+    "raw": [
+      "322 trades",
+      "74.5% win rate",
+      "Full history 322 | 74.5% | 0.67% | $75,616.50 | 2.33"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "quote",
+  "field_source_sentence": "The rule has no price target and no stop.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Free article fully states entry, exit, filters, next-open fills and explicit no stop; the engine cannot run it because it has no rolling close-highest exit block and no no-stop block.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "llm",
+  "extractor_version": "free-rule-v1",
+  "review": "accepted",
+  "field_window": "strict"
+}

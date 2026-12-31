@@ -219,7 +219,8 @@ def _part1_channels(
                     "channel_id": str(item.get("channel_id") or "").strip(),
                 }
             )
-    candidates.extend(claim_channels)
+    # Part 1 covers the tracked channels, scorecard channels and forward channels only.
+    # Claim-only channels outside Part 1 (for example litmustrade proof sources) are not added.
 
     seen_ids = set(existing_ids)
     seen_names = set(existing_names)

@@ -1,0 +1,15 @@
+claim_id: c4faf257803f5181
+channel: Ali Casey | StatOasis
+title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data'
+source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+source_type: blog
+published_at: '2024-12-06T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: Engine has no rolling close-highest exit block (its close/high exits compare only a single bar N bars back)
+  and no no-stop block.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/c4faf257803f5181.md.

@@ -1,0 +1,71 @@
+{
+  "claim_id": "d54d6563f0a2d75c",
+  "channel": "Algorithmic Trading With Jeff Swanson",
+  "channel_id": "youtube-algotradingwithjeff",
+  "source_type": "video",
+  "source_id": "gUeeddny_Dc",
+  "source_url": "https://www.youtube.com/watch?v=gUeeddny_Dc",
+  "published_at": null,
+  "title": "Improving Larry Connors 2-Period RSI Strategy Without Coding!",
+  "language": "en",
+  "quoted_text": "Here are the rules for the two period RSI strategy. We're going to go long when the closing price is above that 200 bar simple moving average. A lot of people call this a bull market, right? This is a regime filter. We're also going to go long when the two period RSI falls below 20. So, we're in a bull market. We're looking for a pullback as defined by the RSI, and we are going to go long. We're going to close that trade when the two period RSI rises above 70. All right, please notice this doesn't have any stops.",
+  "context": "",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Go long when the closing price is above the 200-bar simple moving average and the 2-period RSI falls below 20 (creator tests ES futures; litmustrade tests SPY daily).",
+  "exit_rule": "Close the trade when the 2-period RSI rises above 70.",
+  "stop_rule": "No stops: 'this doesn't have any stops' (creator's baseline Larry Connors version).",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "rsi",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "About 300 trades, 75% profitable, $134k net profit on one ES contract (2000-2025, creator's Build Alpha test).",
+  "claimed_numbers": {
+    "win_rate_pct": 75.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 300,
+    "period": "2000-2025",
+    "raw": [
+      "about 300 trades",
+      "75% are profitable",
+      "The P&L was 134k"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "quote",
+  "field_source_sentence": "We're going to close that trade when the two period RSI rises above 70. All right, please notice this doesn't have any stops.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "testable",
+  "testability_reason": "Free video states all entry, exit and filter numbers and explicitly no stops (ES futures in the creator's test; SPY daily in litmustrade); the engine cannot run it because it has no no-stop block.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.9,
+  "extractor": "llm",
+  "extractor_version": "free-rule-v1",
+  "review": "accepted",
+  "field_window": "strict"
+}

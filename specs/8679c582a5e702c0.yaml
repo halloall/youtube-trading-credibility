@@ -1,0 +1,15 @@
+claim_id: 8679c582a5e702c0
+channel: Critical Trading
+title: Williams R indicator & MACD - Best Indicators for 2021?
+source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+source_type: video
+published_at: '2021-04-04T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored to the signal-bar or
+  prior-bar extreme.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/8679c582a5e702c0.md.
