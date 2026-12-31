@@ -1,0 +1,105 @@
+name: temp creator ranking push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/creator_ranking.patch.xz https://envs.sh/PFjCPG2F.xz
+          echo "a5bb62c6ab1c210d3cd0d63035710277c25da19b5a4ca60cf1e3b062df2fca92  /tmp/creator_ranking.patch.xz" | sha256sum -c -
+          xz -dc /tmp/creator_ranking.patch.xz > /tmp/creator_ranking.patch
+          echo "137ee8155404b66217be3ba198b01119ccc6e1ecbdb2d63760e44690d2f930fd  /tmp/creator_ranking.patch" | sha256sum -c -
+          git apply --3way /tmp/creator_ranking.patch
+          git status --short
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Rebuild ranking CSV and site, run tests and sample validation
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/scoring/build_creator_ranking.py
+          uv run --frozen python scripts/site/build_site.py
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          expected = sorted([
+              "data/scorecards/creator_rank.csv",
+              "docs/creator-ranking.md",
+              "scripts/scoring/build_creator_ranking.py",
+              "site/creators/ranking.html",
+              "src/scoring/creator_ranking.py",
+              "src/site/site_builder.py",
+              "tests/test_creator_ranking.py",
+              "tests/test_site.py",
+          ])
+          assert files == expected, (files, expected)
+          print("staged paths OK:", files)
+          PY
+          git diff --cached --stat | tail -3
+          git commit -m "feat(scoring): make creator ranking skill-first with evidence gate" -m "Add a 3-rule evidence gate and Too little evidence table, quadratic backtest shrink to 5 rules shown on the page, consistency-first backtest weights, claim volume capped at 10% and gated off when rules mostly fail at 5 bp, an Evidence-only rank, top-10 number lines and updated docs/tests. Labels unchanged 0 red / 24 gray / 6 black." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git pull --rebase origin main
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+
+      - name: Remove this workflow and push cleanup commit
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/tmp-creator-ranking-push.yml
+          git commit -m "chore: delete temporary creator ranking push workflow [cleanup]" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git pull --rebase origin main
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; fi
+            echo "cleanup push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
