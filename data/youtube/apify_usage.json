@@ -1,27 +1,27 @@
 {
   "schema": "Apify run ledger: 1 run = 1 successful transcript ($0.00276); error rows (TranscriptsDisabled etc.) are free; buckets are UTC calendar months.",
-  "updated_at": "2026-12-30T05:05:00Z",
+  "updated_at": "2026-12-31T00:41:33Z",
   "monthly_cap": 1800,
   "months": {
     "2026-12": {
       "runs": 699,
       "transcripts": 699,
       "no_captions": 518,
-      "errors": 1033,
-      "requests": 2302,
-      "batch_calls": 35,
-      "invocations": 21,
-      "last_run_at": "2026-12-30T05:05:00Z"
+      "errors": 1034,
+      "requests": 2305,
+      "batch_calls": 36,
+      "invocations": 22,
+      "last_run_at": "2026-12-31T00:41:33Z"
     }
   },
   "totals": {
     "runs": 699,
     "transcripts": 699,
     "no_captions": 518,
-    "errors": 1033,
-    "requests": 2302,
-    "batch_calls": 35,
-    "invocations": 21
+    "errors": 1034,
+    "requests": 2305,
+    "batch_calls": 36,
+    "invocations": 22
   },
   "last_run": {
     "enabled": true,
@@ -32,15 +32,15 @@
     "runs_spent_this_month": 699,
     "monthly_remaining": 1101,
     "run_remaining": 1101,
-    "batch_calls": 0,
+    "batch_calls": 1,
     "transcripts": 0,
     "no_captions": 0,
-    "errors": 0,
-    "requests": 0,
+    "errors": 1,
+    "requests": 3,
     "estimated_cost_usd": 0.0,
     "estimated_cost_this_month_usd": 1.9292,
-    "stop_reason": "",
-    "started_at": "2026-12-30T04:53:06Z",
-    "finished_at": "2026-12-30T05:05:00Z"
+    "stop_reason": "credits: Free monthly allowance reached for this Actor. This run returned no results because the allowance was already used up. Free Apify accounts get $2.00 of usage on",
+    "started_at": "2026-12-31T00:41:21Z",
+    "finished_at": "2026-12-31T00:41:33Z"
   }
 }
