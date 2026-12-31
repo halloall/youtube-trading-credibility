@@ -1,0 +1,51 @@
+name: temp-youtube-drain-pass3-push
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "tmpfiles.org page URL for a payload .tgz (files/ overlay + deletes.txt + message.txt)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply payload
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          page="$PAYLOAD"
+          dl=$(curl -fsSL "$page" | grep -oE 'https://tmpfiles.org/dl/[^"'"'"']+' | head -1 || true)
+          if [ -z "$dl" ]; then
+            dl=$(printf '%s' "$page" | sed -E 's#https?://tmpfiles\.org/([0-9]+)/#https://tmpfiles.org/dl/\1/#')
+          fi
+          echo "download: $dl"
+          curl -fsSL -o payload.tgz "$dl"
+          rm -rf payload_dir && mkdir payload_dir
+          tar -xzf payload.tgz -C payload_dir
+          cp -a payload_dir/files/. .
+          if [ -f payload_dir/deletes.txt ]; then
+            while IFS= read -r path; do
+              [ -n "$path" ] && rm -rf "$path"
+            done < payload_dir/deletes.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -F payload_dir/message.txt
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 6
+          done
+          exit 1
