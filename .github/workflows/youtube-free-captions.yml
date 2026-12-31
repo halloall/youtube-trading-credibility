@@ -79,7 +79,7 @@ jobs:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: |
           set +e
-          args=(--scheduled --limit "$LIMIT")
+          args=(--scheduled --live --limit "$LIMIT")
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
           uv run --frozen python scripts/youtube/captions_free_apis.py "${args[@]}" 2>&1 | tee run.log
           code=${PIPESTATUS[0]}
