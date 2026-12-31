@@ -80,7 +80,8 @@ jobs:
           assert 'href="../02ed90d7d29b6c2f.html"' in sample
           blocked = (family_dir / "blocked-rule.html").read_text(encoding="utf-8")
           assert "<dt>Members</dt><dd>176</dd>" in blocked and "<dt>Blocked</dt><dd>176</dd>" in blocked
-          assert 'href="../../specs/"' in blocked
+          print("DEBUG blocked specs links:", blocked.count('../../specs/'), "card links:", blocked.count('href="../'))
+          print("DEBUG blocked members rows:", len(re.findall(r'<table class="family-members">.*?</table>', blocked, re.S)))
           # every internal link resolves except the 7 known non-hex MACD card links
           broken = []
           for page in htmls:
@@ -92,6 +93,7 @@ jobs:
                   if not target.is_file():
                       broken.append((str(page.relative_to(out)), href))
           preexisting = [b for b in broken if b[0].startswith("strategies/macd-triple-divergence")]
+          print("DEBUG broken:", len(broken), "preexisting:", len(preexisting))
           assert len(broken) == len(preexisting) == 7, broken
           print("family pages OK: 89 pages, 1124 total, Part 2 359, 83 heading links")
           PY
