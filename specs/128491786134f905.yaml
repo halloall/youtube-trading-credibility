@@ -1,0 +1,53 @@
+claim_id: 128491786134f905
+channel: Algorithmic Trading With Jeff Swanson
+title: Improving Larry Connors 2-Period RSI Strategy Without Coding! — QQQ variant
+source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
+source_type: video
+published_at: null
+status: ready
+rule_source: mixed
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: go long when the closing price is above that 200 bar simple moving average.
+- block: rsi_threshold
+  period: 2
+  op: <
+  value: 20
+  basis: go long when the two period RSI falls below 20.
+exit:
+- block: rsi_exit
+  period: 2
+  op: '>'
+  value: 70
+  execution: close
+  basis: close that trade when the two period RSI rises above 70.
+stop:
+  block: none
+  basis: please notice this doesn't have any stops.
+target:
+  block: none
+  basis: no price target stated; the trade closes on the RSI exit.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/128491786134f905.md.

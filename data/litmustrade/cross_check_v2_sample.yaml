@@ -1,0 +1,1315 @@
+snapshot_date: '2026-12-31'
+description: Litmustrade cross-check v2 sample. Runnable rows are the tests run through the normal batch runner at 5 bp and 2 bp; other rows are
+  candidates evaluated and recorded with the exact missing piece. No number is guessed.
+sample_size_run: 21
+sample_size_evaluated: 60
+tests:
+- key: pursuit_tqqq
+  group: runnable
+  creator: Pursuit of Edge
+  channel_slug: pursuitofedge
+  strategy: Buy the open 2% under the close 2 days ago
+  variant: ''
+  market: TQQQ
+  timeframe: daily
+  period: 2010-2026
+  their_reported_result: +200% sum of trades
+  source_url: https://raw.githubusercontent.com/PursuitOfEdge/youtube/main/lindq.rts
+  source_title: LindQ TQQQ strategy code (lindq.rts)
+  source_quote: 'Entry: Buy TQQQ at the open...if the open is 2% below the close 2 days prior...and if the close of the prior day was below a
+    5 period simple moving average... and if SPY was down the prior day...and if the day is not Friday. Exit: If the trade has gained 4% on the
+    same day...or exit at the end of the same day if profit target has not been reached.'
+  rule_summary: 'Long TQQQ 1d: Entry: if the open is 2% below the close 2 days prior. / the close of the prior day was below a 5 period simple
+    moving average. / SPY was down the prior day. / the day is not Friday (Monday=0, so Friday=4).; Stop: the code sets a same-day +4% limit and
+    an at-close exit, with no stop.; Target: Exit at the close of the same day, or earlier if the trade gains 4% on the same day (FillPrice *
+    1.04 limit).; Exit: Exit at the close of the same day.'
+  claim_id: f2f52b2c779f8afa
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: ttf_btc
+  group: runnable
+  creator: Trading to Freedom
+  channel_slug: tradingtofreedom7717
+  strategy: Price above the 200 EMA + Parabolic SAR below…
+  variant: ''
+  market: Bitcoin
+  timeframe: 4h
+  period: 2017-2026
+  their_reported_result: +36.5R
+  source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
+  source_title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners
+  source_quote: for a long entry there are three things that need to be met first of all you need to be above the 200 ema um the parabolic sar
+    has to be below the price and the macd has to be crossed up... now your take profit and stop loss are placed like so for a long entry you
+    want to take it at the candle close your stop is going to be at the parallel block sar and your take profit will be a one-to-one risk reward
+    ratio... a short is going to be the exact opposite we want price to be below the 200 ema we want the parabolic sar to be above the price and
+    we want the macd to be crossing down
+  rule_summary: 'Both BTC-USD 4h: Entry: above the 200 ema for a long entry; below the 200 ema for a short entry (exact opposite). / the parabolic
+    sar has to be below the price for a long entry; above the price for a short entry (exact opposite). / the macd has to be crossed up for a
+    long entry; crossed down for a short entry (exact opposite).; Stop: your stop is going to be at the parallel block sar (Parabolic SAR).; Target:
+    your take profit will be a one-to-one risk reward ratio.; Exit: closed by the stop or target'
+  claim_id: 721e05b319af70e5
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: jeff_spy
+  group: runnable
+  creator: Algorithmic Trading With Jeff Swanson
+  channel_slug: algotradingwithjeff
+  strategy: Connors RSI
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
+  source_title: Improving Larry Connors 2-Period RSI Strategy Without Coding!
+  source_quote: Here are the rules for the two period RSI strategy. We're going to go long when the closing price is above that 200 bar simple
+    moving average. A lot of people call this a bull market, right? This is a regime filter. We're also going to go long when the two period RSI
+    falls below 20. So, we're in a bull market. We're looking for a pullback as defined by the RSI, and we are going to go long. We're going to
+    close that trade when the two period RSI rises above 70. All right, please notice this doesn't have any stops.
+  rule_summary: 'Long SPY 1d: Entry: go long when the closing price is above that 200 bar simple moving average. / go long when the two period
+    RSI falls below 20.; Stop: please notice this doesn''t have any stops.; Target: none; Exit: close that trade when the two period RSI rises
+    above 70.'
+  claim_id: d54d6563f0a2d75c
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: jonee_spy
+  group: runnable
+  creator: Jonee de Leon
+  channel_slug: 1minutemarketmastery
+  strategy: Close under EMA10
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +284% compounded
+  source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+  source_title: RSI2 Mean Reversion Strategy
+  source_quote: you also need ... the 10 EMA ... the 200 EMA ... RSI ... but I changed the period to two ... the levels of concern would be 15
+    ... Once um the candle or majority of the candle body closes below the 10 EMA, you want to look down to your RSI period 2 and the line should
+    be below 15 ... the stop loss I want you to give it 5% stop-loss from the entry price ... move your stop loss to break even ... you only exit
+    when price closes back below the 10 EMA ... keep on trailing your profits for every swing.
+  rule_summary: 'Long SPY 1d: Entry: price above the 200 EMA (creator''s stated trend filter in the video). / the candle or majority of the candle
+    body closes below the 10 EMA. / look down to your RSI period 2 and the line should be below 15.; Stop: give it 5% stop-loss from the entry
+    price; move the stop loss to break even at the prior swing high, and keep on trailing your profits for every swing.; Target: none; Exit: you
+    only exit when price closes back below the 10 EMA.'
+  claim_id: be9d4d7f6dda0615
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: critical_spy
+  group: runnable
+  creator: Critical Trading
+  channel_slug: criticaltrading
+  strategy: Williams %R
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +178% sum of trades
+  source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+  source_title: Williams R indicator & MACD - Best Indicators for 2021?
+  source_quote: I want to set up my test to buy the market when its readings get below a certain level. Level I will be using is minus 90 ...
+    I will use level minus 20 as an exit level. The period of the indicator I'll be using is five bars ... only takes trades when the market is
+    above the 200 day moving average ... Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.
+  rule_summary: 'Long SPY 1d: Entry: only takes trades when the market is above the 200 day moving average. / buy the market when its readings
+    get below minus 90; the period of the indicator is five bars.; Stop: Basic stop loss of ATR 20 multiplied by two at the time of entry is used
+    as well.; Target: none; Exit: I will use level minus 20 as an exit level.'
+  claim_id: 8679c582a5e702c0
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: project_spy
+  group: runnable
+  creator: Project Trade
+  channel_slug: projecttrade365
+  strategy: RSI
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +117% sum of trades
+  source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+  source_title: Larry Connors RSI-2 D1 Strategy - Full
+  source_quote: if prices close above that average then we are only going to be taking buy entry signals and if prices close below the 200 it
+    will be sell trade city only for us then for the rsi ... we'll only be entering when the rsi value closes above 95 or below five for readings
+    above 95 or therefore enter a sell trade and for readings below five we'll enter a buy trade ... larry connors did not recommend a stop loss
+    on this strategy ... when we are in a buy trade we will shut it off when price closes above the five period simple moving average ... when
+    we're in a sale trade from that overbought rsi signal we'll exit our trade when the price closes below the five period simple moving average
+  rule_summary: 'Both SPY 1d: Entry: prices close above the 200 average gives buy entry signals only; prices close below the 200 gives sell signals
+    only. / only enter when the RSI value closes above 95 or below five.; Stop: larry connors did not recommend a stop loss on this strategy.;
+    Target: none; Exit: in a buy trade shut it off when price closes above the 5-period SMA; in a sell trade exit when price closes below the
+    5-period SMA.'
+  claim_id: 5775dbac22d9b230
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: rayner_spy
+  group: runnable
+  creator: Rayner Teo
+  channel_slug: tradingwithrayner
+  strategy: RSI pullback
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
+  source_title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate)
+  source_quote: The market is above the 200-day moving average ... 10-period RSI is below 30 ... Buy on the next day's open ... Exit when the
+    10-period RSI crosses above 40 (or after 10 trading days) ... We use a time-based stop loss instead of a price-based stop loss. So, if the
+    RSI doesn't cross above 40 after 10 trading days, we'll exit the trade on the open of the 11th trading day.
+  rule_summary: 'Long SPY 1d: Entry: the market is above the 200-day moving average. / 10-period RSI is below 30.; Stop: we use a time-based stop
+    loss instead of a price-based stop loss; exit on the open of the 11th trading day.; Target: none; Exit: exit when the 10-period RSI crosses
+    above 40; the article''s examples exit at the opening of the next day. / if the RSI doesn''t cross above 40 after 10 trading days, exit on
+    the open of the 11th trading day.'
+  claim_id: 72aa7f42e88b0d5f
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: statoasis_double7_spy
+  group: runnable
+  creator: Ali Casey | StatOasis
+  channel_slug: statoasis
+  strategy: Double 7s
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +199% sum of trades
+  source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+  source_title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data'
+  source_quote: Buy only when the close is above its 200-day average. Buy when the close is the lowest of the last 7 days, and sell when it is
+    the highest of the last 7 days. There is no short side. ... every trade buys at the next morning's open, and the 7-day-high exit also sells
+    at the next open. ... The rule has no price target and no stop.
+  rule_summary: 'Long SPY 1d: Entry: Buy only when the close is above its 200-day simple moving average. / Buy when the close is the lowest of
+    the last 7 days (current day included, ties count).; Stop: The rule has no price target and no stop.; Target: none; Exit: sell at the next
+    open after a close that is the highest close of the last 7 days (current day included).'
+  claim_id: c4faf257803f5181
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: pursuit_qqq
+  group: runnable
+  creator: Pursuit of Edge
+  channel_slug: pursuitofedge
+  strategy: Buy the open 2% under the close 2 days ago
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: profitable
+  source_url: https://raw.githubusercontent.com/PursuitOfEdge/youtube/main/lindq.rts
+  source_title: LindQ TQQQ strategy code (lindq.rts) — QQQ variant
+  source_quote: 'Entry: Buy TQQQ at the open...if the open is 2% below the close 2 days prior...and if the close of the prior day was below a
+    5 period simple moving average... and if SPY was down the prior day...and if the day is not Friday. Exit: If the trade has gained 4% on the
+    same day...or exit at the end of the same day if profit target has not been reached.'
+  rule_summary: 'Long QQQ 1d: Entry: if the open is 2% below the close 2 days prior. / the close of the prior day was below a 5 period simple
+    moving average. / SPY was down the prior day. / the day is not Friday (Monday=0, so Friday=4).; Stop: the code sets a same-day +4% limit and
+    an at-close exit, with no stop.; Target: Exit at the close of the same day, or earlier if the trade gains 4% on the same day (FillPrice *
+    1.04 limit).; Exit: Exit at the close of the same day.'
+  claim_id: 2f6c44fc5d85c6f8
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public LindQ buy-the-dip logic to QQQ; the same blocks are applied to QQQ.
+- key: jeff_qqq
+  group: runnable
+  creator: Algorithmic Trading With Jeff Swanson
+  channel_slug: algotradingwithjeff
+  strategy: Connors RSI
+  variant: QQQ variant
+  market: Nasdaq
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: profitable
+  source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
+  source_title: Improving Larry Connors 2-Period RSI Strategy Without Coding! — QQQ variant
+  source_quote: Here are the rules for the two period RSI strategy. We're going to go long when the closing price is above that 200 bar simple
+    moving average. A lot of people call this a bull market, right? This is a regime filter. We're also going to go long when the two period RSI
+    falls below 20. So, we're in a bull market. We're looking for a pullback as defined by the RSI, and we are going to go long. We're going to
+    close that trade when the two period RSI rises above 70. All right, please notice this doesn't have any stops.
+  rule_summary: 'Long QQQ 1d: Entry: go long when the closing price is above that 200 bar simple moving average. / go long when the two period
+    RSI falls below 20.; Stop: please notice this doesn''t have any stops.; Target: none; Exit: close that trade when the two period RSI rises
+    above 70.'
+  claim_id: 128491786134f905
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public Connors RSI-2 rule to QQQ; the same blocks are applied to QQQ.
+- key: jonee_qqq
+  group: runnable
+  creator: Jonee de Leon
+  channel_slug: 1minutemarketmastery
+  strategy: Close under EMA10
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +281% compounded
+  source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+  source_title: RSI2 Mean Reversion Strategy — QQQ variant
+  source_quote: you also need ... the 10 EMA ... the 200 EMA ... RSI ... but I changed the period to two ... the levels of concern would be 15
+    ... Once um the candle or majority of the candle body closes below the 10 EMA, you want to look down to your RSI period 2 and the line should
+    be below 15 ... the stop loss I want you to give it 5% stop-loss from the entry price ... move your stop loss to break even ... you only exit
+    when price closes back below the 10 EMA ... keep on trailing your profits for every swing.
+  rule_summary: 'Long QQQ 1d: Entry: price above the 200 EMA (creator''s stated trend filter in the video). / the candle or majority of the candle
+    body closes below the 10 EMA. / look down to your RSI period 2 and the line should be below 15.; Stop: give it 5% stop-loss from the entry
+    price; move the stop loss to break even at the prior swing high, and keep on trailing your profits for every swing.; Target: none; Exit: you
+    only exit when price closes back below the 10 EMA.'
+  claim_id: f63879c3060fa6dc
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public RSI(2)/EMA10 rule to QQQ; the same blocks are applied to QQQ.
+- key: critical_qqq
+  group: runnable
+  creator: Critical Trading
+  channel_slug: criticaltrading
+  strategy: Williams %R
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +204% sum of trades
+  source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+  source_title: Williams R indicator & MACD - Best Indicators for 2021? — QQQ variant
+  source_quote: I want to set up my test to buy the market when its readings get below a certain level. Level I will be using is minus 90 ...
+    I will use level minus 20 as an exit level. The period of the indicator I'll be using is five bars ... only takes trades when the market is
+    above the 200 day moving average ... Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.
+  rule_summary: 'Long QQQ 1d: Entry: only takes trades when the market is above the 200 day moving average. / buy the market when its readings
+    get below minus 90; the period of the indicator is five bars.; Stop: Basic stop loss of ATR 20 multiplied by two at the time of entry is used
+    as well.; Target: none; Exit: I will use level minus 20 as an exit level.'
+  claim_id: 34b1ea3fa606385d
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public Williams %R rule to QQQ; the same blocks are applied to QQQ.
+- key: project_qqq
+  group: runnable
+  creator: Project Trade
+  channel_slug: projecttrade365
+  strategy: RSI
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +131% sum of trades
+  source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+  source_title: Larry Connors RSI-2 D1 Strategy - Full — QQQ variant
+  source_quote: if prices close above that average then we are only going to be taking buy entry signals and if prices close below the 200 it
+    will be sell trade city only for us then for the rsi ... we'll only be entering when the rsi value closes above 95 or below five for readings
+    above 95 or therefore enter a sell trade and for readings below five we'll enter a buy trade ... larry connors did not recommend a stop loss
+    on this strategy ... when we are in a buy trade we will shut it off when price closes above the five period simple moving average ... when
+    we're in a sale trade from that overbought rsi signal we'll exit our trade when the price closes below the five period simple moving average
+  rule_summary: 'Both QQQ 1d: Entry: prices close above the 200 average gives buy entry signals only; prices close below the 200 gives sell signals
+    only. / only enter when the RSI value closes above 95 or below five.; Stop: larry connors did not recommend a stop loss on this strategy.;
+    Target: none; Exit: in a buy trade shut it off when price closes above the 5-period SMA; in a sell trade exit when price closes below the
+    5-period SMA.'
+  claim_id: ecace388b036140c
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public Connors RSI-2 rule to QQQ; the same blocks are applied to QQQ.
+- key: rayner_qqq
+  group: runnable
+  creator: Rayner Teo
+  channel_slug: tradingwithrayner
+  strategy: RSI pullback
+  variant: QQQ variant
+  market: Nasdaq
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: profitable
+  source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
+  source_title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate) — QQQ variant
+  source_quote: The market is above the 200-day moving average ... 10-period RSI is below 30 ... Buy on the next day's open ... Exit when the
+    10-period RSI crosses above 40 (or after 10 trading days) ... We use a time-based stop loss instead of a price-based stop loss. So, if the
+    RSI doesn't cross above 40 after 10 trading days, we'll exit the trade on the open of the 11th trading day.
+  rule_summary: 'Long QQQ 1d: Entry: the market is above the 200-day moving average. / 10-period RSI is below 30.; Stop: we use a time-based stop
+    loss instead of a price-based stop loss; exit on the open of the 11th trading day.; Target: none; Exit: exit when the 10-period RSI crosses
+    above 40; the article''s examples exit at the opening of the next day. / if the RSI doesn''t cross above 40 after 10 trading days, exit on
+    the open of the 11th trading day.'
+  claim_id: fb76e13f78f9c2d1
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public RSI(10) pullback rule to QQQ; the same blocks are applied to QQQ.
+- key: statoasis_double7_qqq
+  group: runnable
+  creator: Ali Casey | StatOasis
+  channel_slug: statoasis
+  strategy: Double 7s
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +168% sum of trades
+  source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+  source_title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data — QQQ variant'
+  source_quote: Buy only when the close is above its 200-day average. Buy when the close is the lowest of the last 7 days, and sell when it is
+    the highest of the last 7 days. There is no short side. ... every trade buys at the next morning's open, and the 7-day-high exit also sells
+    at the next open. ... The rule has no price target and no stop.
+  rule_summary: 'Long QQQ 1d: Entry: Buy only when the close is above its 200-day simple moving average. / Buy when the close is the lowest of
+    the last 7 days (current day included, ties count).; Stop: The rule has no price target and no stop.; Target: none; Exit: sell at the next
+    open after a close that is the highest close of the last 7 days (current day included).'
+  claim_id: 38c80ce026a62fdb
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: Litmustrade's Nasdaq 100 row applies the creator's public Double 7s rule to QQQ; the same blocks are applied to QQQ.
+- key: statoasis_sma200_spy
+  group: runnable
+  creator: Ali Casey | StatOasis
+  channel_slug: statoasis
+  strategy: Above SMA200
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +150% compounded
+  source_url: https://statoasis.com/overfit/research/dollar-cost-averaging-vs-moving-averages-why-risk-management-wins-every-time
+  source_title: 'Dollar Cost Averaging vs Lump Sum vs a 200-Day Moving Average: 273 S&P 500 Start Dates'
+  source_quote: '200-day switch: hold 100% SPY while SPY closes above its 200-day simple moving average, otherwise 100% cash; every change is
+    decided at the close and filled at the next open.'
+  rule_summary: Hold SPY while the close is above the 200-day SMA; hold cash while it closes below (creator fills at the next open).
+  claim_id: df2e8e96840537ea
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: statoasis_sma200_qqq
+  group: runnable
+  creator: Ali Casey | StatOasis
+  channel_slug: statoasis
+  strategy: Above SMA200
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +108% compounded
+  source_url: https://statoasis.com/overfit/research/dollar-cost-averaging-vs-moving-averages-why-risk-management-wins-every-time
+  source_title: 'Dollar Cost Averaging vs Lump Sum vs a 200-Day Moving Average: 273 S&P 500 Start Dates — QQQ variant'
+  source_quote: '200-day switch: hold 100% SPY while SPY closes above its 200-day simple moving average, otherwise 100% cash; every change is
+    decided at the close and filled at the next open.'
+  rule_summary: 'Litmustrade QQQ variant of the 200-day switch: hold QQQ above its 200-day SMA, cash below.'
+  claim_id: 69ac61a8e11be71d
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: finwisdom_10m_spy
+  group: runnable
+  creator: Financial Wisdom
+  channel_slug: financialwisdom
+  strategy: 10-month moving average timing
+  variant: ''
+  market: S&P 500
+  timeframe: monthly
+  period: 1993-2026
+  their_reported_result: +312% sum of trades
+  source_url: https://www.financialwisdomtv.com/post/best-trading-indicator-to-build-a-strategy-upon
+  source_title: Best Trading Indicator To Build A Strategy Upon
+  source_quote: The rule is simple, buy the S and P 500 index when price crosses above the 200-day moving average, and sell the position when
+    price crosses back down below the 200-day moving average. ... The strategy can however be improved upon further, this time replacing the 200-day
+    moving average rule with the 10-month moving average. We exit the index and remain in cash when price closes below the 10-month moving average,
+    and only re-enter when price closes back over the moving average.
+  rule_summary: Long SPY while its monthly close is above its 10-month SMA; cash while below (decisions at the monthly close).
+  claim_id: 8ad83e7c782e7928
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: finwisdom_10m_qqq
+  group: runnable
+  creator: Financial Wisdom
+  channel_slug: financialwisdom
+  strategy: 10-month moving average timing
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: monthly
+  period: 1999-2026
+  their_reported_result: +261% sum of trades
+  source_url: https://www.financialwisdomtv.com/post/best-trading-indicator-to-build-a-strategy-upon
+  source_title: Best Trading Indicator To Build A Strategy Upon — QQQ variant
+  source_quote: We exit the index and remain in cash when price closes below the 10-month moving average, and only re-enter when price closes
+    back over the moving average.
+  rule_summary: 'Litmustrade QQQ variant: long QQQ while its monthly close is above its 10-month SMA; cash while below.'
+  claim_id: 981c07f15210dfa6
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: liberated_200d_spy
+  group: runnable
+  creator: LiberatedStockTrader
+  channel_slug: liberatedstocktrader
+  strategy: Hold above the 200-day average, cash below
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +243% sum of trades
+  source_url: https://www.liberatedstocktrader.com/200-day-moving-average
+  source_title: Is the S&P 500 200-Day Moving Average Profitable? I Test It
+  source_quote: 'Buy Signal: Select Strategy Tester > Entry Condition > Add Script > Add Parameter > Condition > Price. Close > Greater than >
+    SMA (200, 0, Close). Sell Signal: Exit Condition > Click Add Script > Add Parameter > Condition > Price. Close > Less than > SMA (200, 0,
+    Close).'
+  rule_summary: Hold SPY while the close is above its 200-day SMA; sell when the close is below it.
+  claim_id: c6a81367529614d3
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: liberated_200d_qqq
+  group: runnable
+  creator: LiberatedStockTrader
+  channel_slug: liberatedstocktrader
+  strategy: Hold above the 200-day average, cash below
+  variant: QQQ variant
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +260% sum of trades
+  source_url: https://www.liberatedstocktrader.com/200-day-moving-average
+  source_title: Is the S&P 500 200-Day Moving Average Profitable? I Test It — QQQ variant
+  source_quote: 'Buy Signal: Select Strategy Tester > Entry Condition > Add Script > Add Parameter > Condition > Price. Close > Greater than >
+    SMA (200, 0, Close). Sell Signal: Exit Condition > Click Add Script > Add Parameter > Condition > Price. Close > Less than > SMA (200, 0,
+    Close).'
+  rule_summary: 'Litmustrade QQQ variant: hold QQQ while the close is above its 200-day SMA; sell when below.'
+  claim_id: 21707058d8bcabd0
+  status: runnable (run)
+  missing: none
+  missing_single: ''
+  note: ''
+- key: ttf_gold
+  group: data_unavailable
+  creator: Trading to Freedom
+  channel_slug: tradingtofreedom7717
+  strategy: Price above the 200 EMA + Parabolic SAR below…
+  variant: ''
+  market: Gold
+  timeframe: 4h
+  period: 2015-2026
+  their_reported_result: +4.8R
+  source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
+  source_title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners
+  source_quote: for a long entry there are three things that need to be met first of all you need to be above the 200 ema um the parabolic sar
+    has to be below the price and the macd has to be crossed up... your take profit and stop loss are placed like so for a long entry you want
+    to take it at the candle close your stop is going to be at the parallel block sar and your take profit will be a one-to-one risk reward ratio
+  rule_summary: 'BTC 4-hour: go long when price is above the 200 EMA, Parabolic SAR is below price, and MACD has crossed up, with one of the conditions
+    newly changing; enter at the candle close. Short is the exact opposite (below 200 EMA, SAR above price, MACD crossed down). / Take profit
+    at a 1:1 reward-to-risk target; the stop is the Parabolic SAR.'
+  claim_id: null
+  status: not runnable (data)
+  missing: Gold 4h data are not stored; no GC=F/XAUUSD series exists in data/, and data re-fetch is not allowed in this piece.
+  missing_single: stored Gold 4h data
+  note: Rule is fully stated publicly; the stored data or window is the blocker.
+- key: jonee_gold
+  group: data_unavailable
+  creator: Jonee de Leon
+  channel_slug: 1minutemarketmastery
+  strategy: Close under EMA10
+  variant: ''
+  market: Gold
+  timeframe: daily
+  period: 2015-2026
+  their_reported_result: +21% compounded
+  source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+  source_title: RSI2 Mean Reversion Strategy
+  source_quote: Once um the candle or majority of the candle body closes below the 10 EMA, you want to look down to your RSI period 2 and the
+    line should be below 15... uh give it 5% stop-loss from the entry price... move your stop loss to break even... you only exit when price closes
+    back below the 10 EMA... keep on trailing your profits for every swing.
+  rule_summary: 'Daily long only (creator trades GER40 and names NASDAQ, S&P, gold, silver, oil): price above the 200 EMA, a candle with the majority
+    of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait
+    for a close above the 10 EMA and then another close below it. / Exit on a decisive close below the 10 EMA; once the prior swing high is reached,
+    move the stop to breakeven and trail it with each swing.'
+  claim_id: null
+  status: not runnable (data)
+  missing: Gold daily data are not stored; no GC=F/XAUUSD series exists in data/, and data re-fetch is not allowed in this piece.
+  missing_single: stored Gold daily data
+  note: Rule is fully stated publicly; the stored data or window is the blocker.
+- key: project_gold
+  group: data_unavailable
+  creator: Project Trade
+  channel_slug: projecttrade365
+  strategy: RSI
+  variant: ''
+  market: Gold
+  timeframe: daily
+  period: 2021-26
+  their_reported_result: not stated
+  source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+  source_title: Larry Connors RSI-2 D1 Strategy - Full
+  source_quote: if prices close above that average then we are only going to be taking buy entry signals and if prices close below the 200 it
+    will be sell trade city only for us then for the rsi ... we'll only be entering when the rsi value closes above 95 or below five ... larry
+    connors did not recommend a stop loss on this strategy ... when we are in a buy trade we will shut it off when price closes above the five
+    period simple moving average ... in a sell trade ... we'll exit our trade when the price closes below the five period simple moving average
+  rule_summary: 'Daily, both sides (creator tests 28 forex pairs; litmustrade tests SPY): price above the 200-period SMA -> longs only, price
+    below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. / Long:
+    exit when price closes above the 5-period SMA. Short: exit when price closes below the 5-period SMA.'
+  claim_id: null
+  status: not runnable (data)
+  missing: Gold daily data are not stored; no GC=F/XAUUSD series exists in data/, and data re-fetch is not allowed in this piece.
+  missing_single: stored Gold daily data
+  note: Rule is fully stated publicly; the stored data or window is the blocker.
+- key: project_btc
+  group: data_unavailable
+  creator: Project Trade
+  channel_slug: projecttrade365
+  strategy: RSI
+  variant: ''
+  market: Bitcoin
+  timeframe: daily
+  period: 2021-26
+  their_reported_result: profitable
+  source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+  source_title: Larry Connors RSI-2 D1 Strategy - Full
+  source_quote: if prices close above that average then we are only going to be taking buy entry signals and if prices close below the 200 it
+    will be sell trade city only for us then for the rsi ... we'll only be entering when the rsi value closes above 95 or below five ... larry
+    connors did not recommend a stop loss on this strategy ... when we are in a buy trade we will shut it off when price closes above the five
+    period simple moving average ... in a sell trade ... we'll exit our trade when the price closes below the five period simple moving average
+  rule_summary: 'Daily, both sides (creator tests 28 forex pairs; litmustrade tests SPY): price above the 200-period SMA -> longs only, price
+    below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. / Long:
+    exit when price closes above the 5-period SMA. Short: exit when price closes below the 5-period SMA.'
+  claim_id: null
+  status: not runnable (data)
+  missing: Stored BTC daily history from resampled 5m bars starts 2017-08-17; the batch runner's card path cannot set litmustrade's 2021-26 start
+    window, so running the full stored history would change the market period.
+  missing_single: stored BTC daily window starting 2021-01 (stored history starts 2017-08-17)
+  note: Rule is fully stated publicly; the stored data or window is the blocker.
+- key: proof_tradingwithfyers
+  group: proof_v1_not_runnable
+  creator: Trading with FYERS
+  channel_slug: tradingwithfyers
+  strategy: range breakout
+  variant: ''
+  market: Nifty 50
+  timeframe: 1-min
+  period: 11 years, 2015-2026
+  their_reported_result: +204R
+  source_url: https://www.youtube.com/watch?v=gWGovVxhJNI
+  source_title: I Automated the 11:15 Breakout Strategy | Here Are the Backtest Results
+  source_quote: An upside breakout creates a bull call spread, while a downside breakdown creates a bear put spread. The first valid signal is
+    taken, with predefined profit, loss and end-of-day exit conditions.
+  rule_summary: 'NIFTY 11:00-11:15 range: first upside breakout buys a bull call spread, first downside breakdown buys a bear put spread; first
+    valid signal only. Strike, spread width and breakout buffer are not stated. / End-of-day exit (description); square-off time not stated.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The exact strikes, spread width, breakout buffer, profit target and stop level.
+  missing_single: the exact option-spread parameters (strikes, spread width, breakout buffer, profit target and stop level)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_marvin3209
+  group: proof_v1_not_runnable
+  creator: Marvin
+  channel_slug: marvin3209
+  strategy: RSI crosses
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +1,636% compounded
+  source_url: https://www.youtube.com/watch?v=WQ2RIxM24fk
+  source_title: +1133%, RSI 2 Strategy, Back Tested 26 Years
+  source_quote: every time the RSI crosses the 20 level on the way down we will buy an es contract at the market open the next day ... we will
+    sell the contract after the RSI crosses the 80 level at the market open the next day ... Having a one thousand two hundred dollar stop loss
+    ... the choice is yours
+  rule_summary: 'ES/NQ futures daily: buy at the next open when RSI(2) crosses under 20; the video also shows an optimized 27/86 setting. / Sell
+    at the next open when RSI(2) crosses over 80 (optimized 86).'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: 'A fixed parameter set (20/80 or 27/86) and a prescribed stop: the stop is optional, and the creator tests ES/NQ futures on the daily
+    chart, not SPY.'
+  missing_single: a fixed parameter set and stop rule (20/80 vs 27/86; the stop is optional)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_quantifiedstrategies
+  group: proof_v1_not_runnable
+  creator: Quantified Strategies
+  channel_slug: quantifiedstrategies
+  strategy: Turn of the month
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.quantifiedstrategies.com/turn-of-the-month-trading-strategy
+  source_title: The Turn Of The Month Trading Strategy (Ultimo Effect) – Backtest and Trading Rules
+  source_quote: We go long at the close on the fifth last trading day of the month, and we exit after seven days, ie. at the close of the third
+    trading day of the next month.
+  rule_summary: Long at the close on the fifth-last trading day of the month (SPY daily). / Exit at the close of the third trading day of the
+    next month (after seven days).
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss (and any further entry/exit settings in the members-only trading-rules block); no stop is stated on the free page.
+  missing_single: the stop-loss in the members-only trading-rules block
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_backtestedstrategieslab
+  group: proof_v1_not_runnable
+  creator: Backtested Strategies
+  channel_slug: backtestedstrategieslab
+  strategy: RSI
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.backtestedstrategies.com/tpp/807b982bb7a0fb7610d4aebf
+  source_title: Backtested Strategies Lab — Connors RSI(2) test page
+  source_quote: No other rules are modified
+  rule_summary: RSI(2) below 10 (standard) or below 26 (tuned); no entry timing, asset or filter stated. / Not stated on the free page.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The exit rule and stop-loss; the free page gives only the RSI(2) entry threshold and says no other rules are modified.
+  missing_single: the exit rule and stop-loss (the free page gives only the RSI(2) entry threshold)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_tradingwithrayna
+  group: proof_v1_not_runnable
+  creator: Rayna Insights
+  channel_slug: tradingwithrayna
+  strategy: Connors RSI
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.youtube.com/watch?v=WUn3uV6v6UI
+  source_title: Boost Your Trading Success with 2 Period RSI Strategy By Larry Connors
+  source_quote: Buy when RSI 2 is below 10 and Short when RSI 2 is above 90 ... If we are in a long position, we will buy when the price is below
+    the SMA 5 and sell when it's above the SMA 5 ... In a short setup, we will buy when the price is above the SMA 5 and sell when it's below
+    the SMA 5.
+  rule_summary: Long when price is above the 200 SMA and RSI(2) crosses below 10 while price is below the 5 SMA (short mirror when below the 200
+    SMA and RSI(2) crosses above 90 while price is above the 5 SMA); enter at the candle close. / Long exit when price closes above the 5 SMA;
+    short exit when it closes below the 5 SMA.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss and the tested SPY daily variant; the free video is a 5-minute RSI 10/90 long/short rule on Nifty 50/Reliance with no
+    stop stated.
+  missing_single: the tested SPY daily variant and its stop-loss (the free video is a 5-minute Nifty 50 rule with no stop)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_masteringtqqqtrading
+  group: proof_v1_not_runnable
+  creator: Mastering TQQQ Trading
+  channel_slug: masteringtqqqtrading
+  strategy: Buy RSI
+  variant: ''
+  market: Nasdaq 100
+  timeframe: daily
+  period: 1999-2026
+  their_reported_result: +119% sum of trades
+  source_url: https://www.youtube.com/watch?v=SH8xh6rT_Ek
+  source_title: 'RSI (2): My #1 Short Term TQQQ Indicator'
+  source_quote: I buy when the RSI 2 falls near 10 or below, and I sell when the RSI 2 hits 90 or higher.
+  rule_summary: 'TQQQ: buy when RSI(2) falls near 10 or below (the creator says 11-13 can also qualify in a strong market); no fixed threshold.
+    / Sell when RSI(2) hits 90 or higher.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: A fixed entry threshold and the stop-loss; the creator says 'near 10 or below' (11-13 can qualify) and gives no stop.
+  missing_single: a fixed entry threshold and the stop-loss (the free video says 'near 10 or below')
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_relaxedtrader
+  group: proof_v1_not_runnable
+  creator: Relaxed Trader
+  channel_slug: relaxedtrader
+  strategy: Williams VixFix spike
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +159% sum of trades
+  source_url: https://relaxedtrader.com/vix-trading-strategy
+  source_title: The VIX Trading Strategy Made Simple
+  source_quote: The Price must be going up (a bull market), i.e., prices are above the 170-day moving average ... Buy when there is a move higher
+    in the Synthetic VIX – let's say above 4 ... Sell when things get back to 'normal' or when the Synthetic VIX comes back down to a reasonable
+    level – let's say below 2
+  rule_summary: 'SPY daily: Synthetic_VIX = ((highest(close,21) - low) / highest(close,21)) * 100; price above the 170-day moving average; buy
+    when Synthetic VIX > 4. / Sell when Synthetic VIX < 2.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss; neither the free blog (4/2) nor the free video (12/6) states a stop.
+  missing_single: the stop-loss (neither the free blog nor the free video states one)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_nhugaofficial
+  group: proof_v1_not_runnable
+  creator: Nhuga
+  channel_slug: nhugaofficial
+  strategy: Turtle breakout
+  variant: ''
+  market: Bitcoin
+  timeframe: 4-hour
+  period: 2017-2026
+  their_reported_result: +113R
+  source_url: https://nhuga.com/laboratory/lab-1003-btc
+  source_title: Lab 1003 - BTC
+  source_quote: 'A trend-following strategy trading BTCUSD on the 2H timeframe. Backtested across 2.8 years of BTCUSD price history: 248 closed
+    trades, 52% win rate and a profit factor of 1.93, with a worst-case drawdown of 17.0%.'
+  rule_summary: Not stated; the free lab page only calls it a trend-following strategy on BTCUSD 2H. / Not stated.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: Any free creator statement of the Turtle/Donchian rule (40-bar breakout, ATR trailing stop) that litmustrade tested; nhuga.com publishes
+    only performance figures.
+  missing_single: a free creator statement of the tested Turtle/Donchian rule (the free site publishes only performance figures)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_curtis_daniel_jr
+  group: proof_v1_not_runnable
+  creator: Curtis Daniel Jr
+  channel_slug: curtis_daniel_jr
+  strategy: RSI
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: profitable
+  source_url: https://www.youtube.com/watch?v=z5qkSVJ-6w8
+  source_title: Connors RSI2 week 1 recap
+  source_quote: the strategy works is you trade using the 200 exponential moving average ... only five exponential moving average and you use
+    the RSI with a period of Two and a high level of 94 on a low level of five
+  rule_summary: '4-hour forex: price above/below the 200 EMA (modified), RSI(2) high 94 / low 5, 5 EMA exit, 2 x ATR stop (video z5qkSVJ-6w8);
+    short mirror. / Exit on the 5 EMA.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The ATR period and a free SPY daily version matching the litmustrade test; the free video describes a 4-hour forex strategy and does
+    not state the ATR lookback.
+  missing_single: the ATR lookback period and a free SPY daily version matching the test (the free video is 4-hour forex)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_tradingmarkets7835
+  group: proof_v1_not_runnable
+  creator: TradingMarkets
+  channel_slug: tradingmarkets7835
+  strategy: 3 lower highs
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +88% sum of trades
+  source_url: https://www.youtube.com/watch?v=6pkTTlqY8Pk
+  source_title: TradingMarkets’ 3 Day High Low Trading Strategy
+  source_quote: we want to see three days in a row where both the high and low were lower than they were the previous day
+  rule_summary: 'ETFs daily, both sides: long when price is in a long-term uptrend (for example above the 200-day MA), close below the 5-day MA,
+    and three consecutive days where both high and low are lower than the previous day; buy at the close of the third day; short is the mirror
+    below the 200-day MA with three higher highs/lows. / Long exit when price closes above the 5-day MA; short exit when it closes below the 5-day
+    MA.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss; the video states no stop, and the engine has no three-day lower-high/low entry block.
+  missing_single: an engine entry block for three consecutive lower highs/lows (the free video states no stop)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_adamkhoo
+  group: proof_v1_not_runnable
+  creator: Adam Khoo
+  channel_slug: adamkhoo
+  strategy: Swing pullback to 50 MA
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +39.9R
+  source_url: https://www.youtube.com/watch?v=slBxM4J3BEA
+  source_title: Adam Khoo 50-day moving average trading lesson
+  source_quote: 50-day moving average
+  rule_summary: No complete free rule; the free lesson works through a 50-day MA bounce example (buy at $90) but gives no repeatable entry filter
+    or full rule set; the 50MA Bounce Strategy is in a paid course. / Not stated as a rule; worked example targets $96.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: A free creator statement of the complete entry, exit, filter and stop rules for the 50MA swing-pullback strategy; the full strategy
+    is in a paid course.
+  missing_single: a free creator statement of the complete 50MA swing-pullback rules (the course is paid)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_dillontrades
+  group: proof_v1_not_runnable
+  creator: Dillon Trades
+  channel_slug: dillontrades
+  strategy: Close under the 20-day Donchian low
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +91% sum of trades
+  source_url: https://www.youtube.com/@DillonTrades/videos
+  source_title: Dillon Trades channel videos page
+  source_quote: This channel doesn't have any content
+  rule_summary: Not stated; no public creator source found. / Not stated.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: Any free creator source for the Donchian pullback rule; the linked video kWNB2ofaHGY is private and the channel videos page shows no
+    accessible content, so only litmustrade's test name states a 20-day Donchian low.
+  missing_single: a free creator source for the Donchian pullback rule (the linked video kWNB2ofaHGY is private)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_tradeakr
+  group: proof_v1_not_runnable
+  creator: TRADE AKR
+  channel_slug: tradeakr
+  strategy: Close beyond the 20-bar Donchian channel
+  variant: ''
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  their_reported_result: +107R
+  source_url: https://www.youtube.com/watch?v=NuOTf-RU9Y8
+  source_title: Donchian Channel | Donchian Channel Trading Strategy | Breakout Trading Strategy
+  source_quote: we should take entry at this candle by putting stop loss at low of our entry candle or middle line and profit Target would be
+    1 as to 2.5 risk reward ratio
+  rule_summary: Long when price crosses the 20-day Donchian middle line upward and the MACD line is above zero after a bullish crossover; short
+    is the mirror; enter at the candle close. / 1:2.5 reward-to-risk target, or no target and exit when the middle-line stop is hit.
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: A free creator statement of the rule litmustrade tested ('Close beyond the 20-bar Donchian channel'); the creator's only free Donchian
+    video states a different rule (middle-line cross + MACD above zero, stop at entry-candle low or middle line), and the engine has no middle-line-cross
+    + MACD-above-zero entry block.
+  missing_single: a free creator statement of the litmustrade-tested 20-bar Donchian rule (the free video shows a different rule)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_marketclub
+  group: proof_v1_not_runnable
+  creator: MarketClub
+  channel_slug: marketclub
+  strategy: Donchian channel
+  variant: ''
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  their_reported_result: +54.6R
+  source_url: https://www.youtube.com/watch?v=GO1DRwSbDQc
+  source_title: Top Technical Indicators – How To Use Donchian Channels
+  source_quote: when prices actually touch the upper level of the band… you would get long
+  rule_summary: 'Donchian channel, default 20 days; the free video says a touch of the upper band gives a long; the INO blog says a close above
+    the top gives a long and below the bottom gives a short or exit (trigger differs). / INO blog: close below the bottom band exits or goes short;
+    the video gives no exit.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss and one consistent trigger; the free video uses a touch of the band while the INO blog uses a close beyond it.
+  missing_single: a stop-loss and one consistent trigger (the free video uses a band touch, the INO blog a close beyond)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_thejourneymaninvestor6087
+  group: proof_v1_not_runnable
+  creator: TheJourneymanInvestor
+  channel_slug: thejourneymaninvestor6087
+  strategy: Close back
+  variant: ''
+  market: S&P 500
+  timeframe: daily
+  period: 1993-2026
+  their_reported_result: +218% sum of trades
+  source_url: https://www.youtube.com/watch?v=zdTx6qFIhRE
+  source_title: Best Bollinger Bands Strategy // 93% Win Rate // Stock Secrets
+  source_quote: rule number three enter a position when the closing price crosses above the lower band and rule number four exit the trade when
+    the last price or closing price touches the upper band
+  rule_summary: 'SPY daily, long only: 20-period SMA with 2-standard-deviation Bollinger Bands; enter when the closing price crosses above the
+    lower band. / Exit when the last price or closing price touches or closes at/above the upper band.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: The stop-loss; the free video and code state only the lower-band entry and upper-band exit.
+  missing_single: the stop-loss (the free video and code state only the lower-band entry and upper-band exit)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_learntotradeofficial
+  group: proof_v1_not_runnable
+  creator: Learn To Trade Group
+  channel_slug: learntotradeofficial
+  strategy: Ichimoku
+  variant: ''
+  market: Bitcoin
+  timeframe: 4-hour
+  period: 2017-2026
+  their_reported_result: +79.5R
+  source_url: https://www.youtube.com/watch?v=Tg5e2TBNjTY
+  source_title: Learn To Trade Ichimoku strategy video
+  source_quote: some way away underneath the cloud
+  rule_summary: 'BTC 4-hour test; creator uses FX AUD/EUR: Ichimoku with Tenkan 9, Kijun 26, Senkou A/B 52; entry on a Tenkan/Kijun cross with
+    price on the correct side of the cloud and Chikou confirmation. / Exit when Chikou touches price or on the reverse Tenkan/Kijun cross.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: A numeric stop distance and a free BTC 4-hour rule matching the test; the free lessons use FX and place the stop only 'some way away
+    underneath the cloud'.
+  missing_single: a numeric stop distance (the free lessons only say 'some way below the cloud', on FX)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: proof_tradingpsychologystick
+  group: proof_v1_not_runnable
+  creator: Trading Psychology Stick
+  channel_slug: tradingpsychologystick
+  strategy: Turtle / Donchian
+  variant: ''
+  market: Bitcoin
+  timeframe: daily
+  period: 2017-2026
+  their_reported_result: +108R
+  source_url: https://www.youtube.com/watch?v=g8XHUYVOPkU
+  source_title: 'How to Trade the Turtle Strategy: A Full Guide to Beating Day & Swing Traders in 2025'
+  source_quote: 20-day breakout ... 10-day low ... initial stop 2N ... crypto ... 10-day breakout ... 5-day exit
+  rule_summary: 'Turtle System 1: buy a 20-day high breakout, exit on a 10-day low; System 2: 55-day high breakout, 20-day low exit; ThinkMarkets
+    adds +1 tick beyond the channel and skips a System 1 breakout if the prior one was a winner; a crypto chapter uses a 10-day breakout / 5-day
+    exit. / Long exit on the 10-day low (System 1) or 20-day low (System 2); short mirror.'
+  claim_id: null
+  status: not runnable (incomplete statement)
+  missing: A free creator statement of the tested 20/10 BTC daily rule with a defined ATR period for the 2N stop; the free videos use futures
+    and a different 10/5 crypto variant, the worked example's ATR period is inconsistent, and the engine has no entry-minus-2N stop or low-channel
+    exit block.
+  missing_single: a free creator statement of the tested 20/10 BTC daily rule with its ATR period (the free videos show a different 10/5 crypto
+    variant)
+  note: Still not runnable in v2; exact missing piece recorded in v1 and kept here.
+- key: other_01
+  group: other_not_runnable
+  creator: The Rumers
+  channel_slug: ''
+  strategy: Box Theory
+  variant: ''
+  market: S&P 500, Nasdaq 100, Gold
+  timeframe: intraday/daily
+  period: 27 months; 11-12 months (Gold)
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/the.rumers/
+  source_title: 'Litmustrade: The Rumers, Box Theory'
+  source_quote: Box Theory strategy that works every day (Stupid Simple And Proven)
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: 'The exact Box Theory entry, exit and stop rules: no complete free creator rule located; litmustrade''s exact rules are in its paid
+    report.'
+  missing_single: the exact Box Theory entry, exit and stop rules (paid report only)
+  note: ''
+- key: other_02
+  group: other_not_runnable
+  creator: ICT
+  channel_slug: ''
+  strategy: OTE in London killzone
+  variant: ''
+  market: Gold, BTC
+  timeframe: intraday
+  period: 12 months (Gold); 6 months (BTC)
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/innercircletrader/
+  source_title: 'Litmustrade: ICT, OTE in London killzone'
+  source_quote: Smart money models (OTE, Silver Bullet)
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact OTE entry definition, London killzone time window/timezone, stop and exit.
+  missing_single: the exact OTE definition and London killzone window/timezone
+  note: ''
+- key: other_03
+  group: other_not_runnable
+  creator: ICT
+  channel_slug: ''
+  strategy: Silver Bullet 10-11am
+  variant: ''
+  market: Gold, BTC
+  timeframe: intraday
+  period: 12 months (Gold); 6 months (BTC)
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/innercircletrader/
+  source_title: 'Litmustrade: ICT, Silver Bullet 10-11am'
+  source_quote: Smart money models (OTE, Silver Bullet)
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact Silver Bullet entry, killzone timezone, stop and exit.
+  missing_single: the exact Silver Bullet entry, timezone, stop and exit
+  note: ''
+- key: other_04
+  group: other_not_runnable
+  creator: ICT
+  channel_slug: ''
+  strategy: Silver Bullet 3-4am
+  variant: ''
+  market: Gold, BTC
+  timeframe: intraday
+  period: 12 months (Gold); 6 months (BTC)
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/innercircletrader/
+  source_title: 'Litmustrade: ICT, Silver Bullet 3-4am'
+  source_quote: Smart money models (OTE, Silver Bullet)
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact Silver Bullet entry, killzone timezone, stop and exit.
+  missing_single: the exact Silver Bullet entry, timezone, stop and exit
+  note: ''
+- key: other_05
+  group: other_not_runnable
+  creator: Swing Trading and Coffee
+  channel_slug: ''
+  strategy: 21 EMA
+  variant: ''
+  market: S&P 500, Nasdaq 100, Gold, Bitcoin
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2015-2026; 2017-2026
+  their_reported_result: see snapshot rows
+  source_url: https://swingtradingandcoffee.com/blog/21-50-ema-system
+  source_title: How to trade with the 21/50 EMA system
+  source_quote: Entries and exits. The EMAs say which side to be on. Where you enter, where the stop goes and how much you buy still decide whether
+    a trade works.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: 'The exact entry trigger, exit and stop: the public article explicitly leaves entry, stop size and position size to the trader.'
+  missing_single: the exact entry trigger, exit and stop (the public article leaves them to the trader)
+  note: ''
+- key: other_06
+  group: other_not_runnable
+  creator: Simple Swing Trading
+  channel_slug: ''
+  strategy: Buy ETF at 50-day low
+  variant: ''
+  market: Nasdaq 100, S&P 500
+  timeframe: daily
+  period: 1999-2026; 1993-2026
+  their_reported_result: see snapshot rows
+  source_url: https://simpleswingtrading.substack.com/p/two-years-of-swing-trading-my-results
+  source_title: 'Two years of swing trading: my results'
+  source_quote: I simply buy 50-day lows and swing trade them for a 7.5% profit. ... I now let them run for 90 days which is my usual time-based
+    stop loss.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: 'A fixed entry definition and horizon: creator says ''50-day lows'' without intraday-low vs closing-low/fill timing, and says 90 to
+    100 days elsewhere; creator trades US stocks, not ETFs.'
+  missing_single: the exact 50-day-low entry definition/fill and a fixed 90 vs 90-100 day horizon
+  note: ''
+- key: other_07
+  group: other_not_runnable
+  creator: Trade with Pat
+  channel_slug: ''
+  strategy: Displacement opening-range breakout
+  variant: ''
+  market: S&P 500, Nasdaq 100, Gold, Bitcoin
+  timeframe: intraday
+  period: 15 months; 12 months (Gold); 6 months (BTC)
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/tradewithpat/
+  source_title: 'Litmustrade: Trade with Pat, Displacement opening-range breakout'
+  source_quote: 'Backtested 1,000 times: 79.45% win rate'
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact opening-range window/timezone, displacement definition, stop and target; no complete free creator rule located.
+  missing_single: the exact opening-range window/timezone, displacement definition, stop and target
+  note: ''
+- key: other_08
+  group: other_not_runnable
+  creator: Data Trader
+  channel_slug: ''
+  strategy: MACD cross
+  variant: ''
+  market: BTC, Gold
+  timeframe: 4h
+  period: 2021-2026
+  their_reported_result: see snapshot rows
+  source_url: https://litmustrade.live/c/datatraders/
+  source_title: 'Litmustrade: Data Trader, MACD cross'
+  source_quote: Most Effective MACD Strategy (2.9M views)
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact MACD settings, cross trigger, exit and stop; no complete free creator rule located.
+  missing_single: the exact MACD settings, cross trigger, exit and stop
+  note: ''
+- key: other_09
+  group: other_not_runnable
+  creator: TrendSpider
+  channel_slug: ''
+  strategy: Turtle System 2
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin, Gold
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2021-26
+  their_reported_result: see snapshot rows
+  source_url: https://trendspider.com/learning-center/richard-dennis-turtle-trading-strategy
+  source_title: Richard Dennis Turtle Trading Strategy
+  source_quote: 'System 2: Buy when the price hits a 55-day high and exit when the price drops to a 20-day low. ... 2N stop ... doubling the 20-day
+    Average True Range (ATR).'
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: An existing engine exit block for a close/price below a 20-day low (and Gold data; BTC period window); the public rule is fully stated.
+  missing_single: an existing engine 20-day-low exit block (plus stored Gold data for the Gold row)
+  note: ''
+- key: other_10
+  group: other_not_runnable
+  creator: Wealthspace
+  channel_slug: ''
+  strategy: Turtle System 1
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin, Gold
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2021-26
+  their_reported_result: see snapshot rows
+  source_url: https://docs.google.com/document/d/14qT5vZCGvyisljhAbh7gBYKQAtr3o1V7LOQUJ7AqX-U/mobilebasic
+  source_title: Wealthspace Turtle System 1 public Pine code
+  source_quote: upperChannel = ta.highest(high[1], 20); exitLong = ta.lowest(low[1], 10); if (ta.crossunder(close, exitLong)) strategy.close('Long')
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: An existing engine exit block for a close crossing below the lowest low of the previous 10 bars (and Gold data); the public code is
+    fully stated.
+  missing_single: an existing engine 10-day-low exit block (plus stored Gold data for the Gold row)
+  note: ''
+- key: other_11
+  group: other_not_runnable
+  creator: TanQuant Labs
+  channel_slug: ''
+  strategy: Williams Vix Fix
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2017-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/watch?v=jNGhWlu7NHk
+  source_title: How to Use the Williams Vix Fix Indicator to Turn $10K Into $156K
+  source_quote: After the green signal ended, we bought on the next candle. And when a new green signal started, we sold on the next candle.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: An existing engine Williams Vix Fix entry block; the creator states Bitcoin only, not the S&P 500 or Nasdaq 100 rows.
+  missing_single: an existing engine Williams Vix Fix entry block (and a creator statement for SPY/QQQ)
+  note: ''
+- key: other_12
+  group: other_not_runnable
+  creator: GeneZ Finance
+  channel_slug: ''
+  strategy: 1-year ROC two days
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2017-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.tradingview.com/script/l2nAUB2f
+  source_title: Rate of Change Strategy by geneZ_fi
+  source_quote: We are in a LONG position if ROC (365) > 0 for at least two days. ... By default, this percentage is set at 6%. ... we change
+    the direction of the trade when a SL is triggered.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: Existing engine blocks for ROC(365) two-day state, the bubble threshold and the fixed 6% stop-and-reverse; the creator does not state
+    the Nasdaq 100.
+  missing_single: existing engine ROC(365) two-day, bubble and 6% stop-and-reverse blocks (plus a QQQ statement)
+  note: ''
+- key: other_13
+  group: other_not_runnable
+  creator: Moocharoo
+  channel_slug: ''
+  strategy: Moving-average cross
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin 4h/daily
+  timeframe: daily/4h
+  period: 1993-2026; 2017-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/watch?v=4GpvotHwBNc
+  source_title: Moving Average strategy - WINNING STRATEGY
+  source_quote: the nine day and the free [three] day ... most traders will use a 200-day moving average
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The moving-average type (SMA or EMA), a stop/no-stop statement, and a creator 4-hour or S&P 500 test (the video tests daily 9/3 on
+    other markets).
+  missing_single: the MA type (SMA/EMA), a stop rule, and a matching market/timeframe statement
+  note: ''
+- key: other_14
+  group: other_not_runnable
+  creator: Treyding Stocks
+  channel_slug: ''
+  strategy: Long when the MACD histogram turns green
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2021-26
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/watch?v=z_7RSYy1_PM
+  source_title: I Traded a MACD Strategy 100 Times, Here's What Happened
+  source_quote: We will buy when the fast length crosses above the slow length, aka our histogram goes from red to green, and we will then sell
+    when we go from green to red.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: A fixed variant (base 12/26 cross or the improved 200-SMA-stopped version) and a creator Bitcoin statement; the video tests SPY and
+    US stocks only.
+  missing_single: a fixed base-vs-improved variant and a creator Bitcoin statement
+  note: ''
+- key: other_15
+  group: other_not_runnable
+  creator: Pips University
+  channel_slug: ''
+  strategy: Daily inside bar
+  variant: ''
+  market: S&P 500, Nasdaq 100, Bitcoin
+  timeframe: daily
+  period: 1993-2026; 1999-2026; 2021-26
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/watch?v=6XKD633ekBI
+  source_title: 5 Inside Bar Trading Strategies That Are Actually Profitable
+  source_quote: enter a long position when the price breaks above the high of the mother bar ... place the stop loss order just below the inside
+    bar ... your take profit must be three times your risk
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: A numeric stop buffer and which of the five inside-bar setups was tested; the creator teaches FX/intraday, not daily index bars.
+  missing_single: a numeric stop buffer and the selected inside-bar setup
+  note: ''
+- key: other_16
+  group: other_not_runnable
+  creator: The Transparent Trader
+  channel_slug: ''
+  strategy: 3-day trade
+  variant: ''
+  market: S&P 500, Nasdaq 100
+  timeframe: daily
+  period: 1993-2026; 1999-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/live/SxH9i4PQB5k
+  source_title: No Indicator Trading Strategy Still Working After 50 Years!
+  source_quote: a quick and easy '3 day trade' trading strategy which I picked up from trader Perry Kaufman ... I test the original exit and then
+    4 other exits
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: The exact 3-day-trade entry/exit variant and stop for the S&P 500/Nasdaq daily test; the creator teaches it on 14 Forex pairs.
+  missing_single: the exact entry/exit variant and stop for the daily index test
+  note: ''
+- key: other_17
+  group: other_not_runnable
+  creator: The Transparent Trader
+  channel_slug: ''
+  strategy: Red candle closing
+  variant: ''
+  market: S&P 500, Nasdaq 100
+  timeframe: daily
+  period: 1993-2026; 1999-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.youtube.com/watch?v=UGH3imryAf0
+  source_title: Buying Red Candlesticks and Selling Green ones Makes $7980 a Year on this Market!
+  source_quote: buying 4 Red Daily Candlesticks and Selling 4 Green Daily Candlesticks ... exit the trade after five bars ... the best value is
+    at 450... let's call it 500
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: A single fixed exit and stop variant (5-bar, 35-bar or 10-SMA exits; 450/500-pip stop) and a creator S&P 500/Nasdaq test (the video
+    is GBP/USD).
+  missing_single: one fixed exit/stop variant and a creator index statement
+  note: ''
+- key: other_18
+  group: other_not_runnable
+  creator: The Transparent Trader
+  channel_slug: ''
+  strategy: Outside bar closing
+  variant: ''
+  market: S&P 500, Nasdaq 100
+  timeframe: daily
+  period: 1993-2026; 1999-2026
+  their_reported_result: see snapshot rows
+  source_url: https://www.thetransparenttrader.com/wp-content/uploads/Beat-the-Markets-Strategy-Guidebook.pdf
+  source_title: Beat the Markets Strategy Guidebook
+  source_quote: we want to see an Outside Bar ... the close of the Outside bar less than the low of the previous day ... enter a Long trade at
+    the open of the next bar ... Place a Stop Loss 200 pips away from your entry price.
+  rule_summary: ''
+  claim_id: null
+  status: not runnable
+  missing: A creator statement of the S&P 500/Nasdaq version and the 100% win-rate claim attribution; the guidebook rule is on EUR/USD with a
+    200-pip stop.
+  missing_single: a creator S&P 500/Nasdaq statement and the 100% claim attribution
+  note: ''

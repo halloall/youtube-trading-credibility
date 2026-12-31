@@ -1,10 +1,12 @@
 # Backtest summary
 
-Generated: 2026-12-31T09:18:06+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
+Generated: 2026-12-31T10:39:28+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 387; done: 176; no signal: 2; blocked: 209; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128491786134f905 | Algorithmic Trading With Jeff Swanson | QQQ | 1d | mixed | quoted | 833 | 0 | 351 | 72.93% | 1.87 | 371.51% | 19.94% | 100.0% | 136.11% | 99.70% | done | literal | 5 | 2.02 | 481.81% | 19.88% | 100.0% | 170.99% | 114.70% |
+| 2f6c44fc5d85c6f8 | Pursuit of Edge | QQQ | 1d | quoted | quoted | 446 | 0 | 446 | 51.35% | 1.11 | 38.77% | 26.72% | 100.0% | 0.41% | 38.21% | done | literal | 5 | 1.22 | 81.35% | 24.57% | 100.0% | 21.52% | 49.23% |
 | 3bd74b2975beb647 | PyQuant News | TLT | 1d | mixed | quoted | 587 | 9 | 578 | 28.37% | 1.09 | 24.80% | 21.30% | 100.0% | 14.81% | 8.70% | done | default | 5 | 1.24 | 74.98% | 18.05% | 100.0% | 45.44% | 20.31% |
 | 5775dbac22d9b230 | Project Trade | SPY | 1d | quoted | quoted | 283 | 0 | 168 | 75.00% | 2.70 | 177.76% | 14.10% | 100.0% | 99.37% | 39.32% | done | literal | 5 | 2.95 | 207.09% | 14.07% | 100.0% | 112.91% | 44.23% |
 | 1258b86e0c657bf6 | PyQuant News | AAPL | 1d | mixed | quoted | 2611 | 202 | 819 | 26.01% | 0.25 | -91.98% | 95.31% | 99.5% | -94.52% | 48.09% | done | default | 5 | 0.28 | -89.35% | 94.74% | 99.5% | -93.36% | 62.18% |
@@ -12,6 +14,7 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | c41f24d6be0f8d32 | PyQuant News | AAPL | 1d | mixed | quoted | 2611 | 202 | 819 | 26.01% | 0.25 | -91.98% | 95.31% | 99.5% | -94.52% | 48.09% | done | default | 5 | 0.28 | -89.35% | 94.74% | 99.5% | -93.36% | 62.18% |
 | d0fecb79ec7e47f5 | Quantified Strategies | QQQ | 1d | mixed | quoted | 326 | 75 | 251 | 45.02% | 1.30 | 20.32% | 6.87% | 99.5% | 2.53% | 17.35% | done | literal | 5 | 1.55 | 35.42% | 4.69% | 99.5% | 11.70% | 21.23% |
 | d54d6563f0a2d75c | Algorithmic Trading With Jeff Swanson | SPY | 1d | mixed | quoted | 984 | 0 | 424 | 73.35% | 1.71 | 254.02% | 14.10% | 99.5% | 148.46% | 42.48% | done | default | 5 | 1.89 | 356.43% | 14.07% | 99.5% | 195.44% | 54.49% |
+| ecace388b036140c | Project Trade | QQQ | 1d | quoted | quoted | 260 | 0 | 155 | 73.55% | 2.44 | 208.34% | 17.99% | 99.5% | 108.32% | 48.01% | done | literal | 5 | 2.62 | 238.19% | 17.98% | 99.5% | 122.18% | 52.21% |
 | 2b23a9779cc6bb15 | Quantified Strategies | SPY | 1d | mixed | quoted | 822 | 66 | 723 | 22.54% | 1.08 | 22.46% | 35.57% | 99.0% | -0.80% | 23.45% | done | default | 5 | 1.27 | 88.84% | 25.94% | 99.0% | 33.93% | 41.00% |
 | 72aa7f42e88b0d5f | Rayner Teo | SPY | 1d | mixed | quoted | 85 | 0 | 47 | 78.72% | 4.17 | 61.45% | 6.09% | 99.0% | 38.99% | 16.16% | done | default | 5 | 4.50 | 66.05% | 6.03% | 99.0% | 41.33% | 17.49% |
 | 8679c582a5e702c0 | Critical Trading | SPY | 1d | mixed | quoted | 430 | 0 | 283 | 69.96% | 1.46 | 54.77% | 9.22% | 99.0% | 49.46% | 3.56% | done | default | 5 | 1.56 | 67.90% | 8.35% | 99.0% | 57.53% | 6.59% |
@@ -19,11 +22,13 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | bb8e73c94fe6a31c | Quantified Strategies | SPY | 1d | mixed | quoted | 822 | 66 | 723 | 22.54% | 1.08 | 22.46% | 35.57% | 99.0% | -0.80% | 23.45% | done | default | 5 | 1.27 | 88.84% | 25.94% | 99.0% | 33.93% | 41.00% |
 | c4faf257803f5181 | Ali Casey | StatOasis | SPY | 1d | quoted | quoted | 877 | 0 | 329 | 73.56% | 1.78 | 442.58% | 17.37% | 99.0% | 268.74% | 47.14% | done | literal | 5 | 1.90 | 560.69% | 17.17% | 99.0% | 322.65% | 56.32% |
 | b7a254a0e673c208 | The Algorithmic Advantage | SPY | 5m | mixed | quoted | 11 | 0 | 11 | 63.64% | 5.41 | 3.95% | 1.08% | 98.5% | 4.20% | -0.25% | done | default | 5 | 8.15 | 4.63% | 1.08% | 98.5% | 4.58% | 0.05% |
+| fb76e13f78f9c2d1 | Rayner Teo | QQQ | 1d | mixed | quoted | 81 | 0 | 45 | 75.56% | 3.65 | 58.39% | 13.46% | 98.5% | 35.63% | 16.79% | done | literal | 5 | 3.91 | 62.71% | 13.43% | 98.5% | 37.58% | 18.26% |
 | 2d7fd8dac1e3bcf9 | PyQuant News | BTC-USD | 1h | mixed | quoted | 270 | 1 | 269 | 8.18% | 1.97 | 319.74% | 23.48% | 97.5% | 289.42% | 5.90% | done | default | 5 | 2.24 | 390.16% | 21.04% | 97.5% | 332.44% | 11.36% |
 | 7be39b3ee9ba48ff | PyQuant News | BTC-USD | 1h | mixed | quoted | 270 | 1 | 269 | 8.18% | 1.97 | 319.74% | 23.48% | 97.5% | 289.42% | 5.90% | done | default | 5 | 2.24 | 390.16% | 21.04% | 97.5% | 332.44% | 11.36% |
 | 721e05b319af70e5 | Trading to Freedom | BTC-USD | 4h | mixed | quoted | 594 | 0 | 369 | 57.72% | 1.28 | 57.19% | 8.21% | 97.0% | 39.84% | 12.41% | done | default | 5 | 1.33 | 66.90% | 7.92% | 97.0% | 45.19% | 14.95% |
 | 9d27f260b2d41899 | The Rumers | SPY | 1h | mixed | quoted | 753 | 31 | 491 | 10.18% | 1.18 | 32.93% | 17.77% | 96.5% | 26.36% | 5.20% | done | default | 5 | 1.42 | 77.30% | 14.50% | 96.5% | 53.71% | 15.35% |
 | 00ceae5d241dc51e | PyQuant News | AAPL | 1d | mixed | quoted | 260 | 18 | 242 | 29.75% | 1.41 | 67.51% | 42.65% | 96.0% | 8.32% | 54.64% | done | default | 5 | 1.48 | 80.74% | 41.84% | 96.0% | 13.74% | 58.90% |
+| 34b1ea3fa606385d | Critical Trading | QQQ | 1d | mixed | quoted | 351 | 0 | 229 | 69.00% | 1.51 | 39.27% | 7.41% | 96.0% | 21.79% | 14.35% | done | literal | 5 | 1.59 | 46.09% | 7.04% | 96.0% | 25.82% | 16.11% |
 | 35f79339ad39c787 | PyQuant News | AAPL | 1d | mixed | quoted | 260 | 18 | 242 | 29.75% | 1.41 | 67.51% | 42.65% | 96.0% | 8.32% | 54.64% | done | default | 5 | 1.48 | 80.74% | 41.84% | 96.0% | 13.74% | 58.90% |
 | 7cc8f766341d095d | PyQuant News | AAPL | 1d | mixed | quoted | 260 | 18 | 242 | 29.75% | 1.41 | 67.51% | 42.65% | 96.0% | 8.32% | 54.64% | done | default | 5 | 1.48 | 80.74% | 41.84% | 96.0% | 13.74% | 58.90% |
 | 9081addfaa6f0a08 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 140 | 0 | 137 | 76.64% | 1.53 | 14.89% | 4.20% | 96.0% | 7.34% | 7.04% | done | literal | 5 | 1.61 | 17.02% | 4.03% | 96.0% | 8.48% | 7.87% |
@@ -31,6 +36,7 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | dd86fa11422fb209 | PyQuant News | AAPL | 1d | mixed | quoted | 260 | 18 | 242 | 29.75% | 1.41 | 67.51% | 42.65% | 96.0% | 8.32% | 54.64% | done | default | 5 | 1.48 | 80.74% | 41.84% | 96.0% | 13.74% | 58.90% |
 | f830ecc7dd9af48c | PyQuant News | AAPL | 1d | mixed | quoted | 260 | 18 | 242 | 29.75% | 1.41 | 67.51% | 42.65% | 96.0% | 8.32% | 54.64% | done | default | 5 | 1.48 | 80.74% | 41.84% | 96.0% | 13.74% | 58.90% |
 | 90d132fdb617a4eb | 罗尼交易指南 | BTC-USD | 4h | mixed | inferred | 771 | 0 | 391 | 34.27% | 0.97 | -8.46% | 34.13% | 95.0% | -13.69% | 6.06% | done | literal | 5 | 1.01 | 1.63% | 31.83% | 95.0% | -9.10% | 11.81% |
+| 38c80ce026a62fdb | Ali Casey | StatOasis | QQQ | 1d | quoted | quoted | 736 | 0 | 262 | 72.14% | 1.71 | 323.77% | 26.61% | 94.5% | 154.58% | 65.62% | done | literal | 5 | 1.80 | 395.72% | 26.60% | 94.5% | 183.72% | 73.85% |
 | 02c4ae01b95ce445 | Quantified Strategies | QQQ | 1d | mixed | quoted | 595 | 25 | 542 | 23.80% | 1.15 | 53.59% | 32.81% | 93.5% | 29.23% | 18.86% | done | default | 5 | 1.28 | 111.00% | 23.80% | 93.5% | 61.63% | 30.54% |
 | c2b4d90956af2376 | 投机实验室 | BTC-USD | 1d | mixed | inferred | 124 | 0 | 64 | 37.50% | 1.11 | 4.76% | 9.86% | 93.0% | 1.12% | 3.59% | done | literal | 5 | 1.13 | 5.58% | 9.44% | 93.0% | 1.45% | 4.07% |
 | 4285d4e62ac719ae | Quantified Strategies | USO | 1d | quoted | quoted | 498 | 0 | 498 | 51.41% | 1.03 | 17.20% | 35.98% | 92.5% | 12.82% | 3.88% | done | literal | 5 | 1.09 | 58.00% | 33.52% | 92.5% | 38.99% | 13.68% |
@@ -74,6 +80,7 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | 740e62e5d7ea3d59 | Quantified Strategies | SPY | 1d | mixed | inferred | 174 | 24 | 149 | 30.20% | 0.95 | -3.50% | 20.09% | 72.5% | -18.34% | 18.17% | done | default | 5 | 1.08 | 5.35% | 15.22% | 72.5% | -13.41% | 21.66% |
 | be9d4d7f6dda0615 | Jonee de Leon | SPY | 1d | mixed | quoted | 657 | 0 | 656 | 44.36% | 0.90 | -5.24% | 13.06% | 72.5% | -6.58% | 1.43% | done | default | 5 | 1.05 | 2.51% | 9.21% | 72.5% | -1.54% | 4.12% |
 | 5cf193d69d7f4b2e | 投机实验室 | BTC-USD | 1d | mixed | quoted | 140 | 92 | 48 | 18.75% | 1.27 | 4.75% | 5.03% | 70.0% | 0.08% | 4.67% | done | literal | 5 | 1.51 | 7.81% | 4.31% | 70.0% | 1.78% | 5.93% |
+| 8ad83e7c782e7928 | Financial Wisdom | SPY | monthly | quoted | quoted | 304 | 0 | 25 | 64.00% | 4.95 | 1083.82% | 23.56% | 69.5% | 490.83% | 93.03% | done | literal | 5 | 5.01 | 1101.00% | 23.42% | 69.5% | 495.92% | 94.28% |
 | 77c49dd516ddb9d9 | PyQuant News | MSFT | 1d | mixed | quoted | 29 | 5 | 24 | 12.50% | 8.36 | 208.92% | 23.84% | 69.0% | 10.48% | 179.63% | done | default | 5 | 8.80 | 211.98% | 23.84% | 69.0% | 11.14% | 180.70% |
 | 1b3648078f29bd3e | Quantified Strategies | SPY | 1d | mixed | quoted | 34 | 1 | 33 | 33.33% | 1.57 | 8.45% | 6.87% | 67.0% | 9.47% | -0.93% | done | literal | 5 | 1.78 | 10.51% | 6.33% | 67.0% | 10.88% | -0.33% |
 | a5db66a995619ea6 | 投机实验室 | BTC-USD | 4h | mixed | quoted | 274 | 0 | 271 | 45.39% | 0.85 | -13.50% | 20.88% | 66.5% | -15.11% | 1.90% | done | literal | 5 | 0.99 | -0.84% | 17.99% | 66.5% | -6.19% | 5.71% |
@@ -98,16 +105,21 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | a705487a122f33fb | 投机实验室 | QQQ | 1d | mixed | quoted | 5 | 2 | 3 | 33.33% | 1.30 | 0.37% | 1.23% | 58.5% | -1.23% | 1.63% | done | literal | 5 | 1.50 | 0.55% | 1.11% | 58.5% | -1.11% | 1.69% |
 | 9d140ae408cb2c8f | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 478 | 38 | 434 | 43.78% | 0.80 | -25.96% | 28.58% | 57.0% | -19.07% | -8.84% | done | default | 5 | 0.92 | -10.76% | 14.96% | 57.0% | -7.16% | -4.27% |
 | f6f28751b9f7c62d | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 478 | 38 | 434 | 43.78% | 0.80 | -25.96% | 28.58% | 57.0% | -19.07% | -8.84% | done | default | 5 | 0.92 | -10.76% | 14.96% | 57.0% | -7.16% | -4.27% |
+| 981c07f15210dfa6 | Financial Wisdom | QQQ | monthly | quoted | quoted | 231 | 0 | 27 | 44.44% | 7.57 | 615.58% | 36.81% | 56.0% | 167.10% | 168.85% | done | literal | 5 | 7.75 | 626.94% | 36.68% | 56.0% | 170.43% | 169.91% |
 | 38c841fa9b3a680e | 罗尼交易指南 | BTC-USD | 4h | mixed | quoted | 3606 | 0 | 11 | 27.27% | 198.25 | 1371.50% | 77.05% | 53.5% | 1936.33% | -15.15% | done | default | 5 | 209.79 | 1378.67% | 77.04% | 53.5% | 1946.24% | -13.59% |
 | 60ed419f58f29bf4 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | -27.77% | -24.72% |
 | 87b1d8fd9b58ec79 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | -27.77% | -24.72% |
 | c495056adf96b2e5 | Quantified Strategies | SPY | 1d | mixed | quoted | 877 | 140 | 682 | 23.90% | 0.91 | -24.60% | 35.75% | 53.0% | -21.75% | -3.64% | done | default | 5 | 1.04 | 11.19% | 25.85% | 53.0% | 2.19% | 8.81% |
 | e7c0dd3354c26112 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | -27.77% | -24.72% |
+| 21707058d8bcabd0 | LiberatedStockTrader | QQQ | 1d | quoted | quoted | 4960 | 0 | 88 | 22.73% | 4.74 | 564.31% | 59.79% | 51.5% | 119.57% | 198.37% | done | literal | 5 | 5.01 | 600.05% | 59.41% | 51.5% | 128.95% | 201.72% |
 | 4bf8aad438234c1b | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 472 | 99 | 373 | 37.00% | 0.71 | -35.73% | 35.73% | 51.5% | -21.37% | -18.26% | done | default | 5 | 0.82 | -21.92% | 23.09% | 51.5% | -10.78% | -12.49% |
+| 69ac61a8e11be71d | Ali Casey | StatOasis | QQQ | 1d | quoted | quoted | 4960 | 0 | 88 | 22.73% | 4.74 | 564.31% | 59.79% | 51.5% | 119.57% | 198.37% | done | literal | 5 | 5.01 | 600.05% | 59.41% | 51.5% | 128.95% | 201.72% |
 | 72f7f1619a73a26d | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 472 | 99 | 373 | 37.00% | 0.71 | -35.73% | 35.73% | 51.5% | -21.37% | -18.26% | done | default | 5 | 0.82 | -21.92% | 23.09% | 51.5% | -10.78% | -12.49% |
 | 76c09414158d2a6f | The Rumers | IWM | 1h | mixed | inferred | 815 | 265 | 377 | 36.07% | 0.63 | -36.37% | 37.51% | 49.5% | -29.93% | -9.19% | done | default | 5 | 0.79 | -20.51% | 24.07% | 49.5% | -17.85% | -3.24% |
 | bb98d46fa212b651 | Quantified Strategies | SPY | 1d | mixed | quoted | 488 | 0 | 484 | 45.87% | 0.93 | -17.97% | 40.84% | 49.5% | -2.21% | -16.12% | done | default | 5 | 1.01 | 3.43% | 31.14% | 49.5% | 15.24% | -10.25% |
+| c6a81367529614d3 | LiberatedStockTrader | SPY | 1d | quoted | quoted | 6244 | 0 | 114 | 24.56% | 2.78 | 626.97% | 33.24% | 49.5% | 218.06% | 127.88% | done | literal | 5 | 2.92 | 678.07% | 32.42% | 49.5% | 234.21% | 132.25% |
 | c6efdd89a6679b01 | The Rumers | IWM | 1h | mixed | quoted | 815 | 265 | 377 | 36.07% | 0.63 | -36.37% | 37.51% | 49.5% | -29.93% | -9.19% | done | default | 5 | 0.79 | -20.51% | 24.07% | 49.5% | -17.85% | -3.24% |
+| df2e8e96840537ea | Ali Casey | StatOasis | SPY | 1d | quoted | quoted | 6244 | 0 | 114 | 24.56% | 2.78 | 626.97% | 33.24% | 49.5% | 218.06% | 127.88% | done | literal | 5 | 2.92 | 678.07% | 32.42% | 49.5% | 234.21% | 132.25% |
 | a3b91fc14c0c9bbe | Quantified Strategies | GLD | 1d | mixed | quoted | 5561 | 29 | 5531 | 45.45% | 0.76 | -98.56% | 98.56% | 48.5% | -96.48% | -59.11% | done | literal | 5 | 0.93 | -65.00% | 77.67% | 48.5% | -67.55% | 7.32% |
 | bc70096a4b6f2493 | Quantified Strategies | SPY | 1d | mixed | quoted | 23 | 6 | 17 | 58.82% | 0.77 | -1.33% | 2.14% | 47.0% | -0.82% | -0.52% | done | default | 5 | 0.89 | -0.57% | 1.80% | 47.0% | -0.21% | -0.37% |
 | e64e69f71fef67a9 | Quantified Strategies | SPY | 1d | mixed | quoted | 23 | 6 | 17 | 58.82% | 0.77 | -1.33% | 2.14% | 47.0% | -0.82% | -0.52% | done | default | 5 | 0.89 | -0.57% | 1.80% | 47.0% | -0.21% | -0.37% |
@@ -117,6 +129,7 @@ Total specs: 374; done: 163; no signal: 2; blocked: 209; not run: 0.
 | 44a07b0f0ce0f294 | 已泰 | SPY | 1d | mixed | quoted | 616 | 39 | 454 | 30.18% | 1.15 | 30.70% | 24.63% | 45.5% | 9.50% | 19.36% | done | literal | 5 | 1.30 | 63.59% | 22.42% | 45.5% | 29.46% | 26.36% |
 | 8779212a84a2c555 | Quantified Strategies | SPY | 1d | mixed | quoted | 6244 | 9 | 142 | 17.61% | 2.61 | 292.16% | 22.41% | 45.5% | 141.52% | 74.78% | done | default | 5 | 2.81 | 318.78% | 21.64% | 45.5% | 153.36% | 78.54% |
 | bc41230b71c14191 | Quantified Strategies | SPY | 1d | mixed | quoted | 6244 | 9 | 142 | 17.61% | 2.61 | 292.16% | 22.41% | 45.5% | 141.52% | 74.78% | done | default | 5 | 2.81 | 318.78% | 21.64% | 45.5% | 153.36% | 78.54% |
+| f63879c3060fa6dc | Jonee de Leon | QQQ | 1d | mixed | quoted | 555 | 0 | 555 | 42.52% | 0.82 | -9.78% | 18.01% | 45.5% | -14.42% | 5.42% | done | literal | 5 | 0.93 | -3.58% | 14.68% | 45.5% | -10.47% | 7.70% |
 | 0be711e1056ed281 | Quantified Strategies | SPY | 1d | mixed | quoted | 2093 | 284 | 1126 | 31.79% | 0.75 | -73.67% | 74.25% | 45.0% | -60.72% | -32.97% | done | default | 5 | 0.84 | -55.58% | 56.67% | 45.0% | -40.66% | -25.14% |
 | 1162491b1c5cf85a | Quantified Strategies | SPY | 1d | mixed | quoted | 2093 | 284 | 1126 | 31.79% | 0.75 | -73.67% | 74.25% | 45.0% | -60.72% | -32.97% | done | literal | 5 | 0.84 | -55.58% | 56.67% | 45.0% | -40.66% | -25.14% |
 | 0ea51420353dde27 | 投机实验室 | BTC-USD | 15m | mixed | quoted | 3318 | 24 | 3272 | 34.63% | 0.60 | -96.56% | 96.62% | 44.0% | -90.26% | -64.69% | done | literal | 5 | 0.78 | -75.95% | 77.40% | 44.0% | -61.61% | -37.36% |

@@ -1,0 +1,60 @@
+claim_id: f63879c3060fa6dc
+channel: Jonee de Leon
+title: RSI2 Mean Reversion Strategy — QQQ variant
+source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+source_type: video
+published_at: '2025-11-20T00:00:00Z'
+status: ready
+rule_source: mixed
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: ema
+  period: 200
+  relation: above
+  basis: price above the 200 EMA (creator's stated trend filter in the video).
+- block: body_majority
+  ma_type: ema
+  period: 10
+  relation: below
+  basis: the candle or majority of the candle body closes below the 10 EMA.
+- block: rsi_threshold
+  period: 2
+  op: <
+  value: 15
+  basis: look down to your RSI period 2 and the line should be below 15.
+exit:
+- block: close_vs_ma_exit
+  ma_type: ema
+  period: 10
+  relation: below
+  basis: you only exit when price closes back below the 10 EMA.
+stop:
+  block: swing_trail
+  pct: 5
+  pivot: 3
+  basis: give it 5% stop-loss from the entry price; move the stop loss to break even at the prior swing high, and keep on
+    trailing your profits for every swing.
+target:
+  block: none
+  basis: no price target stated; the exit is a close below the 10 EMA.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/f63879c3060fa6dc.md.

@@ -1,6 +1,6 @@
 # Creator ranking by evidence
 
-Part 1 has two views of the same 30 tracked channels:
+Part 1 has two views of the same 34 tracked channels (30 source-tracked channels plus 4 channels that now appear in forward calls):
 
 - `site/creators.html` keeps the current **red / gray / black** label. The
   labels, thresholds, scores and reasons are not changed.
@@ -46,7 +46,7 @@ plus extra tracked, forward and claims channels.
 - **Too little evidence**: channels with 0, 1 or 2 counted tested rules stay in
   the separate table and have no main rank (`rank` is blank in the CSV). They
   keep every raw number and their Evidence-only rank.
-- **Evidence only (`evidence_only_rank`)**: the rank among all 30 channels by
+- **Evidence only (`evidence_only_rank`)**: the rank among all 34 channels by
   the evidence score alone, if the current labels and the evidence gate are
   ignored. It is the separate column that shows where the score disagrees with
   the black / red list. The current label is never used in the score.
@@ -131,29 +131,32 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
 
 ## Agreement with the current labels (2026-12-31 build)
 
-- Current labels unchanged: **0 red / 24 gray / 6 black** at both 5 bp and
-  2 bp.
+- Current labels unchanged for the original 30 source-tracked channels: **0 red /
+  28 gray / 6 black** at both 5 bp and 2 bp. The 4 extra forward-call channels
+  are gray only.
 - Main ranked list: **6 channels**, all **black** (0 red, 0 gray, 6 black).
-  Too little evidence: **24 channels**, all gray (0 red, 24 gray, 0 black).
+  Too little evidence: **28 channels**, all gray (0 red, 28 gray, 0 black).
 - Channels with counted tested rules: 8 total; 6 are in the main list and 2
   are in Too little evidence. The two single-rule gray channels are
   The Algorithmic Advantage (1 rule) and 已泰 (1 rule). They stay visible in
   the Too little evidence table with shrink 0.04 and their Evidence-only rank.
-- Evidence-only top 10 (labels and gate ignored): **6 black, 4 gray, 0 red**.
+- Evidence-only top 10 (labels and gate ignored): **5 black, 5 gray, 0 red**.
 - In Evidence-only order, a gray channel ranks above a black channel in
-  **3 of 144 gray-black pairs (2.1%)**: The Algorithmic Advantage (#6),
-  已泰 (#7) and Laofeng Trading (#8) sit above 罗尼交易指南 (#9).
+  **14 of 168 gray-black pairs (8.3%)**: 美股大数据 (#5), Ali Casey | StatOasis
+  (#6), Swing Trading and Coffee (#7) and Day Trading Geek (#8) sit above both
+  The Rumers (#9) and 罗尼交易指南 (#16); six more gray channels sit above
+  罗尼交易指南 (#16).
 - Spearman rank correlation between the evidence score and label verdict
-  (red +1, gray 0, black -1) is **-0.82**. A negative value means the score
+  (red +1, gray 0, black -1) is **-0.58**. A negative value means the score
   order does not reproduce the black = not-recommended ordering.
 - **Disagreement named plainly:** the score disagrees with the labels because
   the only channels with at least 3 counted tested rules are black channels,
-  so the main list is all black; Evidence only also puts six black channels in
-  the top 10 and puts three low-sample / forward-only gray channels above
-  black 罗尼交易指南. The gate keeps The Algorithmic Advantage and 已泰 out of
-  the main list, but black channels remain in the main list on tested skill,
-  not on claim volume. The black label stays "not recommended" and no label
-  is changed.
+  so the main list is all black; Evidence only also puts five black channels in
+  the top 10 and puts 14 gray-black pairs above black channels (four low-sample
+  forward-only gray channels above black The Rumers). The gate keeps
+  The Algorithmic Advantage and 已泰 out of the main list, but black channels
+  remain in the main list on tested skill, not on claim volume. The black label
+  stays "not recommended" and no label is changed.
 
 ### Top 10 by Evidence only
 
@@ -164,22 +167,22 @@ short numbers line for each channel in the Evidence-only top 10:
    5 bp and 2 bp, median PF 1.09 / 1.24, shrink 1.00.
 2. Quantified Strategies (black, 15.33) — main #2: 44 rules, 31.82% PF >1 at
    both, median PF 0.86 / 0.97, shrink 1.00.
-3. 投机实验室 (black, 13.62) — main #3: 28 rules, 42.86% PF >1 at both,
+3. 投机实验室 (black, 13.61) — main #3: 28 rules, 42.86% PF >1 at both,
    median PF 0.90 / 1.01, shrink 1.00.
 4. Algomatic Trading Database (black, 11.46) — main #4: 5 rules, 0.00% PF >1
    at both, median PF 0.80 / 0.92, forward component 48.5.
-5. The Rumers (black, 5.97) — main #5: 8 rules, 12.50% PF >1 at both,
+5. 美股大数据 (gray, 10.00) — Too little evidence: 0 rules, 15 forward calls
+   (1w n=2 100.00%, 1m n=2 100.00%), forward component 50.0, shrink 0.50.
+6. Ali Casey | StatOasis (gray, 8.00) — Too little evidence: 0 rules, 1 forward
+   call, 4 testable claims with stored data, coverage 80.0.
+7. Swing Trading and Coffee (gray, 7.62) — Too little evidence: 0 rules, 30
+   forward calls (1w n=21 38.10%), forward component 38.1, shrink 1.00.
+8. Day Trading Geek (gray, 7.39) — Too little evidence: 0 rules, 86 forward
+   calls (1w n=83 66.27%), forward component 37.0, shrink 1.00.
+9. The Rumers (black, 5.97) — main #5: 8 rules, 12.50% PF >1 at both,
    median PF 0.81 / 0.92, shrink 1.00.
-6. The Algorithmic Advantage (gray, 5.69) — Too little evidence: 1 rule,
+10. The Algorithmic Advantage (gray, 5.69) — Too little evidence: 1 rule,
    100.00% PF >1 at both, median PF 1.39 / 1.45, shrink 0.04, coverage 40.0.
-7. 已泰 (gray, 3.45) — Too little evidence: 1 rule, 100.00% PF >1 at both,
-   median PF 1.15 / 1.30, shrink 0.04, coverage 20.0.
-8. Laofeng Trading (gray, 1.56) — Too little evidence: 0 rules, 3 forward
-   calls at 100.00% 1w / 66.67% 1q, forward component 7.8, shrink 0.00.
-9. 罗尼交易指南 (black, 1.43) — main #6: 3 rules, 0.00% PF >1 at both,
-   median PF 0.37 / 0.40, shrink 0.36, coverage 14.3.
-10. Financial Wisdom (gray, 0.00) — Too little evidence: 0 rules, forward
-    component 0.0, claims component 0.0, coverage 0.0.
 
 ### Counted backtest totals at both costs
 

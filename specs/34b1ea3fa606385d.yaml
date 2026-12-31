@@ -1,0 +1,55 @@
+claim_id: 34b1ea3fa606385d
+channel: Critical Trading
+title: Williams R indicator & MACD - Best Indicators for 2021? — QQQ variant
+source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+source_type: video
+published_at: '2021-04-04T00:00:00Z'
+status: ready
+rule_source: mixed
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: only takes trades when the market is above the 200 day moving average.
+- block: williams_r
+  period: 5
+  op: <
+  value: -90
+  basis: buy the market when its readings get below minus 90; the period of the indicator is five bars.
+exit:
+- block: williams_r_exit
+  period: 5
+  op: '>'
+  value: -20
+  basis: I will use level minus 20 as an exit level.
+stop:
+  block: entry_minus_atr
+  atr_period: 20
+  atr_mult: 2
+  atr_method: sma
+  basis: Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.
+target:
+  block: none
+  basis: no price target stated; the exit is the Williams %R level.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/34b1ea3fa606385d.md.

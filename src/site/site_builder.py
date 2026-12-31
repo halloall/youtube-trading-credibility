@@ -7,6 +7,7 @@ external fonts, trackers or third-party assets are used.
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import html
 import json
@@ -43,6 +44,8 @@ PART2_FILE = "strategies.html"
 RANKING_FILE = "creators/ranking.html"
 FORWARD_AUDIT_FILE = "creators/forward-audit.html"
 EVIDENCE_GAPS_FILE = "creators/evidence-gaps.html"
+LITMUS_TITLE = "Do our results match litmustrade"
+LITMUS_FILE = "strategies/litmus-cross-check.html"
 # Fallback family names from the engine entry block when config/strategy_families.yaml is absent.
 FAMILY_LABELS = {
     "ma_cross": "Moving-average cross",
@@ -1840,6 +1843,132 @@ def _audit_rate_with_n(horizon: dict[str, Any]) -> str:
     return f"{esc(fmt_pct(horizon.get('hit_rate'), 1))} (n={esc(fmt_int(n))}; {esc(fmt_int(hits))} hits)"
 
 
+def _litmus_pf(value: Any) -> str:
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return "—"
+    if 0 < num < 0.01:
+        return f"{num:.4f}"
+    return f"{num:.2f}"
+
+
+def _litmus_ret(value: Any) -> str:
+    try:
+        return f"{float(value):+.2f}%"
+    except (TypeError, ValueError):
+        return "—"
+
+
+def render_litmus_cross_check_page(rows: list[dict[str, str]], sample: dict[str, Any]) -> str:
+    total = len(rows)
+    evaluated = int(sample.get("sample_size_evaluated") or len(sample.get("tests") or []))
+    a5 = sum(1 for row in rows if row.get("agree_5bp") == "agree")
+    a2 = sum(1 for row in rows if row.get("agree_2bp") == "agree")
+    pct5 = 100.0 * a5 / total if total else 0.0
+    pct2 = 100.0 * a2 / total if total else 0.0
+    disagree = [row for row in rows if not (row.get("agree_5bp") == "agree" and row.get("agree_2bp") == "agree")]
+    cause_by_claim = {
+        "f2f52b2c779f8afa": "costs",
+        "be9d4d7f6dda0615": "costs",
+        "f63879c3060fa6dc": "entry/exit timing and stop handling",
+    }
+    causes = {
+        "costs": sum(1 for row in disagree if cause_by_claim.get(row.get("our_claim_id")) == "costs"),
+        "entry/exit timing and stop handling": sum(1 for row in disagree if cause_by_claim.get(row.get("our_claim_id")) == "entry/exit timing and stop handling"),
+    }
+    parts = [
+        '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
+        f"<h1>{esc(LITMUS_TITLE)}</h1>",
+        "<p><strong>This is a comparison of two engines, not proof that either engine is right.</strong> "
+        "litmustrade keeps the exact rules behind its numbers in a paid report; we did not access it. Each rule here comes from "
+        "a creator's free public statement, and every source and missing piece is recorded in the sample list.</p>",
+        f"<p class=\"family-summary\"><strong>Sample:</strong> {evaluated} candidate tests/rules evaluated; "
+        f"<strong>{total}</strong> runnable tests run at 5 bp and 2 bp per side through the normal batch runner. "
+        f"The other {max(0, evaluated - total)} are recorded as not runnable with the exact missing piece.</p>",
+        f"<p class=\"family-summary\"><strong>Agree rate:</strong> at 5 bp per side, <strong>{a5} of {total} ({pct5:.1f}%)</strong> agree; "
+        f"at 2 bp per side, <strong>{a2} of {total} ({pct2:.1f}%)</strong> agree. A test agrees when our profit factor is above 1 "
+        "with at least 20 trades and litmustrade reports a positive after-cost result.</p>",
+        "<p class=\"muted\">Universe, timeframe, stored data, sizing and the 5 bp / 2 bp cost settings are unchanged; no label, "
+        "threshold, fee, cost, cap or multiple-testing N was changed.</p>",
+        "<h2>Every disagreeing rule and the reason</h2>",
+    ]
+    if disagree:
+        parts.append('<div class="table-wrap"><table class="strategy-table"><thead><tr>'
+                     '<th>Creator</th><th>Rule</th><th>Market</th><th>Our claim</th><th>Their result</th>'
+                     '<th class="num">Trades</th><th class="num">PF 5 bp</th><th class="num">Return 5 bp</th>'
+                     '<th class="num">PF 2 bp</th><th class="num">Return 2 bp</th><th>Comparison</th><th>Reason</th>'
+                     '</tr></thead><tbody>')
+        for row in disagree:
+            parts.append(
+                "<tr>"
+                f"<td>{esc(row.get('creator'))}</td><td>{esc(row.get('rule'))}</td><td>{esc(row.get('market'))}</td>"
+                f"<td>{esc(row.get('our_claim_id'))}</td><td>{esc(row.get('their_reported_result'))}</td>"
+                f"<td class=\"num\">{esc(row.get('our_trades'))}</td>"
+                f"<td class=\"num\">{esc(_litmus_pf(row.get('our_pf_5bp')))}</td>"
+                f"<td class=\"num\">{esc(_litmus_ret(row.get('our_total_return_5bp')))}</td>"
+                f"<td class=\"num\">{esc(_litmus_pf(row.get('our_pf_2bp')))}</td>"
+                f"<td class=\"num\">{esc(_litmus_ret(row.get('our_total_return_2bp')))}</td>"
+                f"<td>{esc(row.get('comparison'))}</td><td>{esc(row.get('reason'))}</td>"
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+    else:
+        parts.append("<p>No disagreements.</p>")
+    parts.append("<h2>Findings: causes of disagreement</h2>")
+    parts.append(
+        "<ul>"
+        f"<li><strong>Costs / tick size — {causes['costs']} disagreements.</strong> Pursuit of Edge TQQQ is a split-adjusted "
+        "TQQQ cost/tick-size artifact at 0.01 tick (PF 0.0037 at 5 bp, 0.0047 at 2 bp); the cost settings were left unchanged for Just. "
+        "Jonee de Leon's S&amp;P 500 test is cost-sensitive: PF 0.90 at 5 bp and 1.05 at 2 bp, so it agrees at 2 bp.</li>"
+        f"<li><strong>Entry/exit timing and stop handling — {causes['entry/exit timing and stop handling']} disagreement.</strong> "
+        "Jonee de Leon on Nasdaq 100 is PF 0.82 at 5 bp and 0.93 at 2 bp with negative total return against litmustrade's "
+        "+281% compounded; the trailing-stop and close-below-10-EMA exit handling is the likely gap.</li>"
+        "<li><strong>Data source — 0 sole-cause disagreements (1 overlap).</strong> SPY and QQQ use the same stored Yahoo daily "
+        "bars as v1; the only data-source artifact is the split-adjusted TQQQ series in the cost item above.</li>"
+        "<li><strong>Universe — 0 sole-cause disagreements.</strong> All 7 added QQQ market variants apply the same rule as their "
+        "base; 6 of 7 agree at 5 bp, and the Jonee QQQ miss is counted under exit/stop handling.</li>"
+        "<li><strong>Position sizing — 0 disagreements.</strong> Every run keeps the repo's fixed-risk 1% equity, no-leverage "
+        "sizing. litmustrade reports sum of trades, compounded or R multiples, so the comparison uses the profit-factor sign.</li>"
+        f"<li><strong>Incomplete statement — 0 disagreements; {max(0, evaluated - total)} candidates not run.</strong> "
+        "An incomplete rule is not run, so it cannot disagree; its exact missing piece is in the sample list and the full write-up.</li>"
+        "</ul>"
+    )
+    parts.append(
+        "<p>Control pair: StatOasis <code>Above SMA200</code> and LiberatedStockTrader's 200-day rule produce identical results "
+        "in our engine on SPY (114 trades, PF 2.78) and QQQ (88 trades, PF 4.74), while litmustrade's two versions report different "
+        "trade counts (127/111 vs 111/87). That points to entry/exit timing, universe and provider data differences between the "
+        "two engines, not to one magic indicator.</p>"
+    )
+    parts.append("<h2>All runnable tests</h2>")
+    parts.append('<div class="table-wrap"><table class="strategy-table"><thead><tr>'
+                 '<th>Creator</th><th>Rule</th><th>Market</th><th class="num">Trades</th>'
+                 '<th class="num">PF 5 bp / return</th><th class="num">PF 2 bp / return</th>'
+                 '<th>Theirs</th><th>5 bp</th><th>2 bp</th></tr></thead><tbody>')
+    for row in rows:
+        parts.append(
+            "<tr>"
+            f"<td>{esc(row.get('creator'))}</td><td>{esc(row.get('rule'))}</td><td>{esc(row.get('market'))}</td>"
+            f"<td class=\"num\">{esc(row.get('our_trades'))}</td>"
+            f"<td class=\"num\">{esc(_litmus_pf(row.get('our_pf_5bp')))} / {esc(_litmus_ret(row.get('our_total_return_5bp')))}</td>"
+            f"<td class=\"num\">{esc(_litmus_pf(row.get('our_pf_2bp')))} / {esc(_litmus_ret(row.get('our_total_return_2bp')))}</td>"
+            f"<td>{esc(row.get('their_reported_result'))}</td><td>{esc(row.get('agree_5bp'))}</td><td>{esc(row.get('agree_2bp'))}</td>"
+            "</tr>"
+        )
+    parts.append("</tbody></table></div>")
+    parts.append(
+        "<p><strong>Still not runnable from the 17 v1 Proof rules: 17 of 17.</strong> Their single missing pieces are listed "
+        "in <code>docs/litmustrade-cross-check-v2.md</code>, with the full sample sources in "
+        "<code>data/litmustrade/cross_check_v2_sample.yaml</code> and the results in <code>data/litmustrade/cross_check_v2.csv</code>.</p>"
+    )
+    parts.append(
+        "<p><strong>This is a comparison of two engines, not proof that either engine is right.</strong> Agreement on a rule's "
+        "sign is evidence that the two implementations broadly agree; disagreement locates a rule, a cost assumption or an "
+        "execution detail to inspect.</p>"
+    )
+    return "\n".join(parts)
+
+
 def render_forward_audit_page(audit: dict[str, Any]) -> str:
     summary = audit.get("summary") or {}
     channels = summary.get("channels") or []
@@ -2054,6 +2183,7 @@ def render_strategies_page(
     counts: dict[str, int],
     strategy_rows: list[dict[str, Any]],
     family_plugins: dict[str, Any] | None = None,
+    litmus_available: bool = False,
 ) -> str:
     family_ids: dict[str, str] = {}
     for family in (family_plugins or {}).get("families") or []:
@@ -2072,6 +2202,11 @@ def render_strategies_page(
         "(each links to the creator page).</p>",
         f'<p class="family-summary"><strong>The site tests {len(strategy_rows)} different rules '
         f'grouped into {families_count} {family_word}.</strong></p>',
+        (
+            f'<p class="row-link"><a href="{LITMUS_FILE}">{esc(LITMUS_TITLE)} →</a> '
+            "A wider cross-check of 21 free-stated rules against litmustrade, with every disagreeing rule and its reason.</p>"
+            if litmus_available else ""
+        ),
         f'<p class="muted">{STRENGTH_WORDING}</p>',
         f'<p class="muted">{FAMILY_PLUG_NOTE}</p>',
         '<div class="table-wrap"><table class="strategy-table">',
@@ -3219,13 +3354,31 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
     (out_dir / EVIDENCE_GAPS_FILE).write_text(evidence_html, encoding="utf-8")
     pages += 1
 
+    litmus_rows: list[dict[str, str]] = []
+    litmus_sample: dict[str, Any] = {}
+    litmus_csv = root_path / "data" / "litmustrade" / "cross_check_v2.csv"
+    litmus_sample_path = root_path / "data" / "litmustrade" / "cross_check_v2_sample.yaml"
+    if litmus_csv.is_file():
+        with litmus_csv.open(newline="", encoding="utf-8") as handle:
+            litmus_rows = list(csv.DictReader(handle))
+        if litmus_sample_path.is_file():
+            litmus_sample = yaml.safe_load(litmus_sample_path.read_text(encoding="utf-8")) or {}
     strategies_html = render_page(
         title=f"{PART2_TITLE} — Red and black list",
-        body=render_strategies_page(counts, strategy_rows, family_plugins),
+        body=render_strategies_page(counts, strategy_rows, family_plugins, litmus_available=bool(litmus_rows)),
         index=index,
     )
     (out_dir / PART2_FILE).write_text(strategies_html, encoding="utf-8")
     pages += 1
+    if litmus_rows:
+        litmus_html = render_page(
+            title=f"{LITMUS_TITLE} — Red and black list",
+            body=render_litmus_cross_check_page(litmus_rows, litmus_sample),
+            index=index,
+            prefix="../",
+        )
+        (out_dir / LITMUS_FILE).write_text(litmus_html, encoding="utf-8")
+        pages += 1
 
     family_entries = family_plugins.get("families") or []
     if family_entries:

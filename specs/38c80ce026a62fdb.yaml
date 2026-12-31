@@ -1,0 +1,49 @@
+claim_id: 38c80ce026a62fdb
+channel: Ali Casey | StatOasis
+title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data — QQQ variant'
+source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+source_type: blog
+published_at: '2024-12-06T00:00:00Z'
+status: ready
+rule_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: Buy only when the close is above its 200-day simple moving average.
+- block: close_lowest
+  lookback: 7
+  basis: Buy when the close is the lowest of the last 7 days (current day included, ties count).
+exit:
+- block: rolling_close_highest_exit
+  lookback: 7
+  execution: next_open
+  basis: sell at the next open after a close that is the highest close of the last 7 days (current day included).
+stop:
+  block: none
+  basis: The rule has no price target and no stop.
+target:
+  block: none
+  basis: 'basis: The rule has no price target and no stop.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/38c80ce026a62fdb.md.

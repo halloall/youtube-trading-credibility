@@ -1,0 +1,47 @@
+claim_id: 69ac61a8e11be71d
+channel: Ali Casey | StatOasis
+title: 'Dollar Cost Averaging vs Lump Sum vs a 200-Day Moving Average: 273 S&P 500 Start Dates — QQQ variant'
+source_url: https://statoasis.com/overfit/research/dollar-cost-averaging-vs-moving-averages-why-risk-management-wins-every-time
+source_type: blog
+published_at: '2025-08-17T00:00:00Z'
+status: ready
+rule_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: hold QQQ while its close is above its 200-day simple moving average.
+exit:
+- block: close_vs_ma_exit
+  ma_type: sma
+  period: 200
+  relation: below
+  basis: move to cash when QQQ closes below its 200-day simple moving average.
+stop:
+  block: none
+  basis: no stop-loss stated; the exit is a close below the 200-day simple moving average.
+target:
+  block: none
+  basis: no price target stated; the exit is a close below the 200-day simple moving average.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/69ac61a8e11be71d.md.

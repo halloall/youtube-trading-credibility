@@ -163,6 +163,10 @@ stay visible together.
 - Whole site: **1,167 HTML pages**, including `index.html`, `methods.html`,
   374 claim pages and 374 spec pages.
 
+## Litmustrade cross-check page
+
+- `site/strategies/litmus-cross-check.html`, titled "Do our results match litmustrade", is linked from the top of `site/strategies.html` when `data/litmustrade/cross_check_v2.csv` exists. It is built from that CSV and `data/litmustrade/cross_check_v2_sample.yaml` by `src/site/site_builder.py`: sample size (60 evaluated, 21 run), agree rate at 5 bp (18/21, 85.7%) and 2 bp (19/21, 90.5%), every disagreeing rule with its one-line reason, findings on causes, all 21 test rows, and the two-engines-not-proof statement. The full sources and missing pieces are in the sample YAML and `docs/litmustrade-cross-check-v2.md`.
+
 ## Checks
 
 - `tests/test_site.py` covers the home page entry points, Part 1 band order,

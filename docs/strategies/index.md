@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 274 (163 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 0 card only).
+Total cards: 287 (176 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 0 card only).
 
 ## Algomatic Trading Database (7)
 
@@ -14,29 +14,47 @@ Total cards: 274 (163 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 
 - [Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)](f6f28751b9f7c62d.md) — `f6f28751b9f7c62d` — QQQ 1d — 434 trades, profit factor 0.80 (5 bp) / 0.92 (2 bp)
 - [Your Filter Probably Isn’t Working](9d140ae408cb2c8f.md) — `9d140ae408cb2c8f` — QQQ 1d — 434 trades, profit factor 0.80 (5 bp) / 0.92 (2 bp)
 
-## Algorithmic Trading With Jeff Swanson (1)
+## Algorithmic Trading With Jeff Swanson (2)
 
 - [Improving Larry Connors 2-Period RSI Strategy Without Coding!](d54d6563f0a2d75c.md) — `d54d6563f0a2d75c` — SPY 1d — 424 trades, profit factor 1.71 (5 bp) / 1.89 (2 bp)
+- [Improving Larry Connors 2-Period RSI Strategy Without Coding! — QQQ variant](128491786134f905.md) — `128491786134f905` — QQQ 1d — 351 trades, profit factor 1.87 (5 bp) / 2.02 (2 bp)
 
-## Ali Casey | StatOasis (1)
+## Ali Casey | StatOasis (4)
 
+- [Dollar Cost Averaging vs Lump Sum vs a 200-Day Moving Average: 273 S&P 500 Start Dates](df2e8e96840537ea.md) — `df2e8e96840537ea` — SPY 1d — 114 trades, profit factor 2.78 (5 bp) / 2.92 (2 bp)
+- [Dollar Cost Averaging vs Lump Sum vs a 200-Day Moving Average: 273 S&P 500 Start Dates — QQQ variant](69ac61a8e11be71d.md) — `69ac61a8e11be71d` — QQQ 1d — 88 trades, profit factor 4.74 (5 bp) / 5.01 (2 bp)
 - [Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data](c4faf257803f5181.md) — `c4faf257803f5181` — SPY 1d — 329 trades, profit factor 1.78 (5 bp) / 1.90 (2 bp)
+- [Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data — QQQ variant](38c80ce026a62fdb.md) — `38c80ce026a62fdb` — QQQ 1d — 262 trades, profit factor 1.71 (5 bp) / 1.80 (2 bp)
 
-## Critical Trading (1)
+## Critical Trading (2)
 
 - [Williams R indicator & MACD - Best Indicators for 2021?](8679c582a5e702c0.md) — `8679c582a5e702c0` — SPY 1d — 283 trades, profit factor 1.46 (5 bp) / 1.56 (2 bp)
+- [Williams R indicator & MACD - Best Indicators for 2021? — QQQ variant](34b1ea3fa606385d.md) — `34b1ea3fa606385d` — QQQ 1d — 229 trades, profit factor 1.51 (5 bp) / 1.59 (2 bp)
 
-## Jonee de Leon (1)
+## Financial Wisdom (2)
+
+- [Best Trading Indicator To Build A Strategy Upon](8ad83e7c782e7928.md) — `8ad83e7c782e7928` — SPY monthly — 25 trades, profit factor 4.95 (5 bp) / 5.01 (2 bp)
+- [Best Trading Indicator To Build A Strategy Upon — QQQ variant](981c07f15210dfa6.md) — `981c07f15210dfa6` — QQQ monthly — 27 trades, profit factor 7.57 (5 bp) / 7.75 (2 bp)
+
+## Jonee de Leon (2)
 
 - [RSI2 Mean Reversion Strategy](be9d4d7f6dda0615.md) — `be9d4d7f6dda0615` — SPY 1d — 656 trades, profit factor 0.90 (5 bp) / 1.05 (2 bp)
+- [RSI2 Mean Reversion Strategy — QQQ variant](f63879c3060fa6dc.md) — `f63879c3060fa6dc` — QQQ 1d — 555 trades, profit factor 0.82 (5 bp) / 0.93 (2 bp)
 
-## Project Trade (1)
+## LiberatedStockTrader (2)
+
+- [Is the S&P 500 200-Day Moving Average Profitable? I Test It](c6a81367529614d3.md) — `c6a81367529614d3` — SPY 1d — 114 trades, profit factor 2.78 (5 bp) / 2.92 (2 bp)
+- [Is the S&P 500 200-Day Moving Average Profitable? I Test It — QQQ variant](21707058d8bcabd0.md) — `21707058d8bcabd0` — QQQ 1d — 88 trades, profit factor 4.74 (5 bp) / 5.01 (2 bp)
+
+## Project Trade (2)
 
 - [Larry Connors RSI-2 D1 Strategy - Full](5775dbac22d9b230.md) — `5775dbac22d9b230` — SPY 1d — 168 trades, profit factor 2.70 (5 bp) / 2.95 (2 bp)
+- [Larry Connors RSI-2 D1 Strategy - Full — QQQ variant](ecace388b036140c.md) — `ecace388b036140c` — QQQ 1d — 155 trades, profit factor 2.44 (5 bp) / 2.62 (2 bp)
 
-## Pursuit of Edge (1)
+## Pursuit of Edge (2)
 
 - [LindQ TQQQ strategy code (lindq.rts)](f2f52b2c779f8afa.md) — `f2f52b2c779f8afa` — TQQQ 1d — 572 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
+- [LindQ TQQQ strategy code (lindq.rts) — QQQ variant](2f6c44fc5d85c6f8.md) — `2f6c44fc5d85c6f8` — QQQ 1d — 446 trades, profit factor 1.11 (5 bp) / 1.22 (2 bp)
 
 ## PyQuant News (26)
 
@@ -199,9 +217,10 @@ Total cards: 274 (163 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 
 - [What Is the Best RSI Oversold Level? We Tested 1 Through 50](070a4f933a35ffed.md) — `070a4f933a35ffed` — SPY 1d — 306 trades, profit factor 0.92 (5 bp) / 1.06 (2 bp)
 - [Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)](d80724427ae8b260.md) — `d80724427ae8b260` — SPY 1d — 544 trades, profit factor 1.00 (5 bp) / 1.16 (2 bp)
 
-## Rayner Teo (1)
+## Rayner Teo (2)
 
 - [Mean Reversion Trading Strategy That Works (86.84% Winning Rate)](72aa7f42e88b0d5f.md) — `72aa7f42e88b0d5f` — SPY 1d — 47 trades, profit factor 4.17 (5 bp) / 4.50 (2 bp)
+- [Mean Reversion Trading Strategy That Works (86.84% Winning Rate) — QQQ variant](fb76e13f78f9c2d1.md) — `fb76e13f78f9c2d1` — QQQ 1d — 45 trades, profit factor 3.65 (5 bp) / 3.91 (2 bp)
 
 ## The Algorithmic Advantage (2)
 

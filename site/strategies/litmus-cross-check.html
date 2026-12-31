@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do our results match litmustrade — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Do our results match litmustrade</h1>
+<p><strong>This is a comparison of two engines, not proof that either engine is right.</strong> litmustrade keeps the exact rules behind its numbers in a paid report; we did not access it. Each rule here comes from a creator's free public statement, and every source and missing piece is recorded in the sample list.</p>
+<p class="family-summary"><strong>Sample:</strong> 60 candidate tests/rules evaluated; <strong>21</strong> runnable tests run at 5 bp and 2 bp per side through the normal batch runner. The other 39 are recorded as not runnable with the exact missing piece.</p>
+<p class="family-summary"><strong>Agree rate:</strong> at 5 bp per side, <strong>18 of 21 (85.7%)</strong> agree; at 2 bp per side, <strong>19 of 21 (90.5%)</strong> agree. A test agrees when our profit factor is above 1 with at least 20 trades and litmustrade reports a positive after-cost result.</p>
+<p class="muted">Universe, timeframe, stored data, sizing and the 5 bp / 2 bp cost settings are unchanged; no label, threshold, fee, cost, cap or multiple-testing N was changed.</p>
+<h2>Every disagreeing rule and the reason</h2>
+<div class="table-wrap"><table class="strategy-table"><thead><tr><th>Creator</th><th>Rule</th><th>Market</th><th>Our claim</th><th>Their result</th><th class="num">Trades</th><th class="num">PF 5 bp</th><th class="num">Return 5 bp</th><th class="num">PF 2 bp</th><th class="num">Return 2 bp</th><th>Comparison</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Pursuit of Edge</td><td>Buy the open 2% under the close 2 days ago</td><td>TQQQ</td><td>f2f52b2c779f8afa</td><td>+200% sum of trades</td><td class="num">572</td><td class="num">0.0037</td><td class="num">-99.92%</td><td class="num">0.0047</td><td class="num">-99.89%</td><td>disagree</td><td>Cost/tick-size artifact: split-adjusted TQQQ with 1 tick of 0.01 slippage costs more than the edge (PF 0.0037 at 5 bp, 0.0047 at 2 bp); left for Just, costs unchanged.</td></tr>
+<tr><td>Jonee de Leon</td><td>Close under EMA10</td><td>S&amp;P 500</td><td>be9d4d7f6dda0615</td><td>+284% compounded</td><td class="num">656</td><td class="num">0.90</td><td class="num">-5.24%</td><td class="num">1.05</td><td class="num">+2.51%</td><td>disagree at 5 bp; agree at 2 bp</td><td>Cost-sensitive at 5 bp: PF 0.90 (return -5.24%), flipping to PF 1.05 (return +2.51%) at 2 bp against litmustrade&#x27;s +284% compounded.</td></tr>
+<tr><td>Jonee de Leon</td><td>Close under EMA10 (QQQ variant)</td><td>Nasdaq 100</td><td>f63879c3060fa6dc</td><td>+281% compounded</td><td class="num">555</td><td class="num">0.82</td><td class="num">-9.78%</td><td class="num">0.93</td><td class="num">-3.58%</td><td>disagree</td><td>Exit/stop handling plus costs: PF 0.82 at 5 bp and 0.93 at 2 bp (negative total return) against litmustrade&#x27;s +281% compounded; the trailing-stop/exit timing is the likely gap.</td></tr>
+</tbody></table></div>
+<h2>Findings: causes of disagreement</h2>
+<ul><li><strong>Costs / tick size — 2 disagreements.</strong> Pursuit of Edge TQQQ is a split-adjusted TQQQ cost/tick-size artifact at 0.01 tick (PF 0.0037 at 5 bp, 0.0047 at 2 bp); the cost settings were left unchanged for Just. Jonee de Leon's S&amp;P 500 test is cost-sensitive: PF 0.90 at 5 bp and 1.05 at 2 bp, so it agrees at 2 bp.</li><li><strong>Entry/exit timing and stop handling — 1 disagreement.</strong> Jonee de Leon on Nasdaq 100 is PF 0.82 at 5 bp and 0.93 at 2 bp with negative total return against litmustrade's +281% compounded; the trailing-stop and close-below-10-EMA exit handling is the likely gap.</li><li><strong>Data source — 0 sole-cause disagreements (1 overlap).</strong> SPY and QQQ use the same stored Yahoo daily bars as v1; the only data-source artifact is the split-adjusted TQQQ series in the cost item above.</li><li><strong>Universe — 0 sole-cause disagreements.</strong> All 7 added QQQ market variants apply the same rule as their base; 6 of 7 agree at 5 bp, and the Jonee QQQ miss is counted under exit/stop handling.</li><li><strong>Position sizing — 0 disagreements.</strong> Every run keeps the repo's fixed-risk 1% equity, no-leverage sizing. litmustrade reports sum of trades, compounded or R multiples, so the comparison uses the profit-factor sign.</li><li><strong>Incomplete statement — 0 disagreements; 39 candidates not run.</strong> An incomplete rule is not run, so it cannot disagree; its exact missing piece is in the sample list and the full write-up.</li></ul>
+<p>Control pair: StatOasis <code>Above SMA200</code> and LiberatedStockTrader's 200-day rule produce identical results in our engine on SPY (114 trades, PF 2.78) and QQQ (88 trades, PF 4.74), while litmustrade's two versions report different trade counts (127/111 vs 111/87). That points to entry/exit timing, universe and provider data differences between the two engines, not to one magic indicator.</p>
+<h2>All runnable tests</h2>
+<div class="table-wrap"><table class="strategy-table"><thead><tr><th>Creator</th><th>Rule</th><th>Market</th><th class="num">Trades</th><th class="num">PF 5 bp / return</th><th class="num">PF 2 bp / return</th><th>Theirs</th><th>5 bp</th><th>2 bp</th></tr></thead><tbody>
+<tr><td>Pursuit of Edge</td><td>Buy the open 2% under the close 2 days ago</td><td>TQQQ</td><td class="num">572</td><td class="num">0.0037 / -99.92%</td><td class="num">0.0047 / -99.89%</td><td>+200% sum of trades</td><td>disagree</td><td>disagree</td></tr>
+<tr><td>Trading to Freedom</td><td>Price above the 200 EMA + Parabolic SAR below…</td><td>Bitcoin</td><td class="num">369</td><td class="num">1.28 / +57.19%</td><td class="num">1.33 / +66.90%</td><td>+36.5R</td><td>agree</td><td>agree</td></tr>
+<tr><td>Algorithmic Trading With Jeff Swanson</td><td>Connors RSI</td><td>S&amp;P 500</td><td class="num">424</td><td class="num">1.71 / +254.02%</td><td class="num">1.89 / +356.43%</td><td>profitable</td><td>agree</td><td>agree</td></tr>
+<tr><td>Jonee de Leon</td><td>Close under EMA10</td><td>S&amp;P 500</td><td class="num">656</td><td class="num">0.90 / -5.24%</td><td class="num">1.05 / +2.51%</td><td>+284% compounded</td><td>disagree</td><td>agree</td></tr>
+<tr><td>Critical Trading</td><td>Williams %R</td><td>S&amp;P 500</td><td class="num">283</td><td class="num">1.46 / +54.77%</td><td class="num">1.56 / +67.90%</td><td>+178% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Project Trade</td><td>RSI</td><td>S&amp;P 500</td><td class="num">168</td><td class="num">2.70 / +177.76%</td><td class="num">2.95 / +207.09%</td><td>+117% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Rayner Teo</td><td>RSI pullback</td><td>S&amp;P 500</td><td class="num">47</td><td class="num">4.17 / +61.45%</td><td class="num">4.50 / +66.05%</td><td>profitable</td><td>agree</td><td>agree</td></tr>
+<tr><td>Ali Casey | StatOasis</td><td>Double 7s</td><td>S&amp;P 500</td><td class="num">329</td><td class="num">1.78 / +442.58%</td><td class="num">1.90 / +560.69%</td><td>+199% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Pursuit of Edge</td><td>Buy the open 2% under the close 2 days ago (QQQ variant)</td><td>Nasdaq 100</td><td class="num">446</td><td class="num">1.11 / +38.77%</td><td class="num">1.22 / +81.35%</td><td>profitable</td><td>agree</td><td>agree</td></tr>
+<tr><td>Algorithmic Trading With Jeff Swanson</td><td>Connors RSI (QQQ variant)</td><td>Nasdaq</td><td class="num">351</td><td class="num">1.87 / +371.51%</td><td class="num">2.02 / +481.81%</td><td>profitable</td><td>agree</td><td>agree</td></tr>
+<tr><td>Jonee de Leon</td><td>Close under EMA10 (QQQ variant)</td><td>Nasdaq 100</td><td class="num">555</td><td class="num">0.82 / -9.78%</td><td class="num">0.93 / -3.58%</td><td>+281% compounded</td><td>disagree</td><td>disagree</td></tr>
+<tr><td>Critical Trading</td><td>Williams %R (QQQ variant)</td><td>Nasdaq 100</td><td class="num">229</td><td class="num">1.51 / +39.27%</td><td class="num">1.59 / +46.09%</td><td>+204% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Project Trade</td><td>RSI (QQQ variant)</td><td>Nasdaq 100</td><td class="num">155</td><td class="num">2.44 / +208.34%</td><td class="num">2.62 / +238.19%</td><td>+131% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Rayner Teo</td><td>RSI pullback (QQQ variant)</td><td>Nasdaq</td><td class="num">45</td><td class="num">3.65 / +58.39%</td><td class="num">3.91 / +62.71%</td><td>profitable</td><td>agree</td><td>agree</td></tr>
+<tr><td>Ali Casey | StatOasis</td><td>Double 7s (QQQ variant)</td><td>Nasdaq 100</td><td class="num">262</td><td class="num">1.71 / +323.77%</td><td class="num">1.80 / +395.72%</td><td>+168% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Ali Casey | StatOasis</td><td>Above SMA200</td><td>S&amp;P 500</td><td class="num">114</td><td class="num">2.78 / +626.97%</td><td class="num">2.92 / +678.07%</td><td>+150% compounded</td><td>agree</td><td>agree</td></tr>
+<tr><td>Ali Casey | StatOasis</td><td>Above SMA200 (QQQ variant)</td><td>Nasdaq 100</td><td class="num">88</td><td class="num">4.74 / +564.31%</td><td class="num">5.01 / +600.05%</td><td>+108% compounded</td><td>agree</td><td>agree</td></tr>
+<tr><td>Financial Wisdom</td><td>10-month moving average timing</td><td>S&amp;P 500</td><td class="num">25</td><td class="num">4.95 / +1083.82%</td><td class="num">5.01 / +1101.00%</td><td>+312% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>Financial Wisdom</td><td>10-month moving average timing (QQQ variant)</td><td>Nasdaq 100</td><td class="num">27</td><td class="num">7.57 / +615.58%</td><td class="num">7.75 / +626.94%</td><td>+261% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>LiberatedStockTrader</td><td>Hold above the 200-day average, cash below</td><td>S&amp;P 500</td><td class="num">114</td><td class="num">2.78 / +626.97%</td><td class="num">2.92 / +678.07%</td><td>+243% sum of trades</td><td>agree</td><td>agree</td></tr>
+<tr><td>LiberatedStockTrader</td><td>Hold above the 200-day average, cash below (QQQ variant)</td><td>Nasdaq 100</td><td class="num">88</td><td class="num">4.74 / +564.31%</td><td class="num">5.01 / +600.05%</td><td>+260% sum of trades</td><td>agree</td><td>agree</td></tr>
+</tbody></table></div>
+<p><strong>Still not runnable from the 17 v1 Proof rules: 17 of 17.</strong> Their single missing pieces are listed in <code>docs/litmustrade-cross-check-v2.md</code>, with the full sample sources in <code>data/litmustrade/cross_check_v2_sample.yaml</code> and the results in <code>data/litmustrade/cross_check_v2.csv</code>.</p>
+<p><strong>This is a comparison of two engines, not proof that either engine is right.</strong> Agreement on a rule's sign is evidence that the two implementations broadly agree; disagreement locates a rule, a cost assumption or an execution detail to inspect.</p>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

@@ -83,29 +83,29 @@ def test_report_counts_match_files_and_rank():
     summary = report["summary"]
     channels = report["channels"]
 
-    assert summary["tracked_channels"] == 30
+    assert summary["tracked_channels"] == 34
     assert summary["main_channels"] == 6
-    assert summary["too_little_channels"] == 24
+    assert summary["too_little_channels"] == 28
     assert summary["main_black_channels"] == 6
-    assert len(channels) == 30
-    assert summary["extracted_claims"] == 13625
-    assert summary["testable_claims"] == 821
-    assert summary["rule_cards"] == 266
+    assert len(channels) == 34
+    assert summary["extracted_claims"] == 13988
+    assert summary["testable_claims"] == 838
+    assert summary["rule_cards"] == 278
     assert summary["counted_rules"] == 99
     assert summary["counted_cards"] == 99
     assert summary["blocked_rule_cards"] == 109
     assert summary["blocked_specs"] == 209
-    assert summary["specs_total"] == 366
-    assert summary["done_specs"] == 155
+    assert summary["specs_total"] == 378
+    assert summary["done_specs"] == 167
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 100
     assert summary["source_tracked_channels"] == 30
-    assert summary["source_or_rank_name_labels"] == 31
+    assert summary["source_or_rank_name_labels"] == 35
 
     # No channel has 2 counted rules; two channels have 1 counted rule.
     assert summary["one_rule_short_channels"] == []
     assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "已泰"]
-    assert len(summary["three_rules_short_channels"]) == 22
+    assert len(summary["three_rules_short_channels"]) == 26
     assert all(row["counted_rules"] != 2 for row in channels)
 
     # Every per-channel count is the sum of its card/spec/claim status.
@@ -161,7 +161,7 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     report = build_evidence_gaps(ROOT)
     too = [row for row in report["channels"] if row["gate"] == "too_little"]
-    assert len(too) == 24
+    assert len(too) == 28
     assert all(row["cheapest_step"] == "Creator statement missing" for row in too)
     assert all(row["step_detail"] for row in too)
 
@@ -200,7 +200,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [14, 11, 8, 5, 4, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [15, 11, 8, 5, 4, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -210,7 +210,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
         assert item["detail"]
 
     assert "one missing field" in work[0]["step"]
-    assert work[0]["channel_count"] == 14
+    assert work[0]["channel_count"] == 15
     assert "scan:false" in work[2]["step"]
     assert work[3]["owner_decision"] is True
     assert "blocked specs" in work[4]["step"]
@@ -241,7 +241,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "Missing engine block or indicator definition | 56" in markdown
     assert len([line for line in markdown.splitlines() if line.startswith("| ") and "|" in line]) > 60
     for row in report["channels"]:
-        assert row["channel"] in markdown
+        assert row["channel"].replace("|", "\\|") in markdown
     for item in report["work_list"]:
         assert item["step"] in markdown
 

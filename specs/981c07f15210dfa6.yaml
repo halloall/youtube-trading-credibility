@@ -1,0 +1,47 @@
+claim_id: 981c07f15210dfa6
+channel: Financial Wisdom
+title: Best Trading Indicator To Build A Strategy Upon — QQQ variant
+source_url: https://www.financialwisdomtv.com/post/best-trading-indicator-to-build-a-strategy-upon
+source_type: blog
+published_at: '2023-01-06T00:00:00Z'
+status: ready
+rule_source: quoted
+asset: QQQ
+venue: yahoo
+timeframe: monthly
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 10
+  relation: above
+  basis: re-enter when price closes back over the 10-month moving average.
+exit:
+- block: close_vs_ma_exit
+  ma_type: sma
+  period: 10
+  relation: below
+  basis: exit the index and remain in cash when price closes below the 10-month moving average.
+stop:
+  block: none
+  basis: no stop-loss stated; the exit is a monthly close below the 10-month moving average.
+target:
+  block: none
+  basis: no price target stated; the exit is a monthly close below the 10-month moving average.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/981c07f15210dfa6.md.
