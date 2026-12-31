@@ -2,6 +2,12 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-31 (Part 1 evidence ranking: creator_rank.csv, creators/ranking.html)
+
+- Added `src/scoring/creator_ranking.py`, CLI `scripts/scoring/build_creator_ranking.py`, tests `tests/test_creator_ranking.py`, `data/scorecards/creator_rank.csv`, `docs/creator-ranking.md`, and `site/creators/ranking.html` rendered by `scripts/site/build_site.py`, linked from `site/creators.html` and `site/index.html`; site 1,125 pages (Part 1 32, Part 2 359).
+- Ranking 30 Part 1 channels from stored data only (scorecards index, backtest summary, forward summary, claims index, tracked channel lists; no rewrites or fetch): fixed weights backtest quality 50% (median PF 5 bp 20%, 2 bp 10%, share PF > 1 at both 20%), forward record 25% (average horizon hit rate above the 50% coin flip), claim volume 15% (extracted / testable / share tested), stored-data coverage 10%; shrink backtest by min(1, rules/5), forward by min(1, calls/30), coverage by min(1, testable/5); small samples marked; no label, threshold, fee, cost, cap or N change.
+- Current result: labels stay 0 red / 24 gray / 6 black; top 10 PyQuant News, Algomatic Trading Database, Quantified Strategies, 投机实验室, The Algorithmic Advantage, The Rumers, 已泰, 罗尼交易指南, Laofeng Trading, The Inner Circle Trader; top 10 labels 6 black + 4 gray; all 8 channels with counted rules rank 1-8; gray-above-black 3/144 pairs (2.1%); Spearman vs label verdict -0.67. Full `.venv/bin/python -m pytest -q` exit 0; `scripts/validate.py --samples` OK; site build OK; temp workflow deleted in second commit.
+
 ## 2026-12-31 (Free market-series pass: TQQQ daily, BTC-USD 4h, NIFTY 50 1m; free, no login)
 
 - Added three missing free series through new `src/marketdb/fetch_market_data.py` and `scripts/data/build_market_data_additions.py` (manifest pass `market_data_additions_2026_12_31`, `free_only: true`, `paid_spend_usd: 0`, `login_required: false`). No edits to `specs/`, `docs/strategies/`, `data/litmustrade/`, `config/strategy_families.yaml` or `src/families/`; no change to the 40-symbol 1h cap. All files are Parquet zstd 17 below 100 MB and live in the git tree; no Release.

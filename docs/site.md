@@ -27,6 +27,13 @@ The site has two clear parts so a reader never mixes them.
    if one exists. The detailed forward-return table is below the creator cards.
    Creator pages (`channels/<channel>.html`) list every strategy tested because
    of that creator and link each rule title to its strategy page.
+   The evidence ranking page (`creators/ranking.html`, title "Creators: ranked by
+   evidence") is linked from `creators.html` and from the home page. It orders
+   every Part 1 channel by one evidence score (fixed weights documented in
+   `docs/creator-ranking.md`), shows the current red / gray / black label next
+   to each rank, shows sample sizes and the method, weights and sample-size
+   caveat, and has a table with every channel and its components. The label
+   thresholds and all existing scorecard rules are unchanged.
 2. **Part 2 — Strategies and ideas: what tested well** (`site/strategies.html`).
    One row per tested strategy, ordered by evidence strength, best first.
    Evidence strength is the claim score from 0 to 100 (higher is better):
@@ -52,8 +59,10 @@ switch part from any page.
 
 ## Cross-links
 
-- Home -> Part 1 and Part 2.
+- Home -> Part 1 and Part 2, plus the Part 1 evidence ranking page.
 - Header on every page -> Part 1 and Part 2.
+- Part 1 page (`creators.html`) -> evidence ranking page
+  (`creators/ranking.html`); ranking page -> Part 1 page (`../creators.html`).
 - Creator card (Part 1) and creator page -> each strategy page for that creator.
 - Strategy page (`strategies/<claim_id>.html`) -> creator page ("Creator who
   said it"), plus claim page and spec page.
@@ -117,20 +126,22 @@ stay visible together.
 
 ## Page counts (2026-12-31 build)
 
-- Part 1: **31 pages** = `creators.html` + 30 creator pages (`channels/*.html`).
+- Part 1: **32 pages** = `creators.html` + `creators/ranking.html` + 30 creator
+  pages (`channels/*.html`).
 - Part 2: **359 pages** = `strategies.html` + 268 rule-card pages
   (`strategies/<id>.html`, including the 155 tested done strategies) +
   `strategies/index.html` (rule card list) + 89 family pages
   (`strategies/families/<family_id>.html`).
-- Whole site: **1,124 HTML pages**, including `index.html`, `methods.html`,
+- Whole site: **1,125 HTML pages**, including `index.html`, `methods.html`,
   366 claim pages and 366 spec pages.
 
 ## Checks
 
 - `tests/test_site.py` covers the home page entry points, Part 1 band order,
   Part 2 score order, both cross-link directions, the family plug note, the
-  family pages (variables table, member results, links and status counts) and
-  the forward record on the Part 1 page.
+  family pages (variables table, member results, links and status counts), the
+  forward record on the Part 1 page and the evidence ranking page
+  (`creators/ranking.html`) with its links and method.
 - The build prints `family_pages`, `part1_pages` and `part2_pages` in its
   counts. `family_pages` and the family pages are part of Part 2.
 - No rule, spec, fee, cost, threshold, cap or backtest result changes for a

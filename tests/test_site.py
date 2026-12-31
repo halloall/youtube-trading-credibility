@@ -363,13 +363,14 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "tested_rule_rows": 4,
         "rule_cards": 5,
         "family_pages": 0,
-        "part1_pages": 4,
+        "part1_pages": 5,
         "part2_pages": 7,
-        "pages": 25,
+        "pages": 26,
     }
     for name in (
         "index.html",
         "creators.html",
+        "creators/ranking.html",
         "strategies.html",
         "methods.html",
         "style.css",
@@ -402,6 +403,7 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Creators: who to follow" in home and "Strategies and ideas: what tested well" in home
     assert 'href="creators.html"' in home and 'href="strategies.html"' in home
+    assert 'href="creators/ranking.html"' in home
     assert "Good Channel" not in home
     assert "channel-row" not in home
     assert "forward-returns" not in home
@@ -426,6 +428,20 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert 'href="strategies/b111111111111111.html"' in creators
     assert "Forward record (1 week, 1 month, 1 quarter, 1 year)" in creators
     assert "Strategies tested because of this creator" in creators
+    assert 'href="creators/ranking.html"' in creators
+
+    # Part 1 evidence ranking page: title, method, weights, caveat, every channel.
+    ranking = (out / "creators/ranking.html").read_text(encoding="utf-8")
+    assert "<h1>Creators: ranked by evidence</h1>" in ranking
+    assert "<h2>Method</h2>" in ranking
+    assert "<h2>Weights</h2>" in ranking
+    assert "<h2>Sample-size caveat</h2>" in ranking
+    assert "<h2>Agreement with current labels</h2>" in ranking
+    assert "50%" in ranking and "25%" in ranking and "15%" in ranking and "10%" in ranking
+    assert "few rules (0&lt;5)" in ranking
+    assert "Good Channel" in ranking and "Black Channel" in ranking and "Gray Channel" in ranking
+    assert "../channels/UCgood.html" in ranking
+    assert 'href="../creators.html"' in ranking and 'href="../style.css"' in ranking
 
     # Part 2 page: tested strategies ordered by evidence score, with family, numbers, costs and creators.
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
@@ -536,9 +552,9 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
     assert build_main(["--root", str(root), "--output", str(other_out)]) == 0
     printed = capsys.readouterr().out
     assert "published channels=3 tested_claims=7 total_trades=620" in printed
-    assert "part1_pages=4" in printed and "part2_pages=7" in printed
-    assert "rule_cards=5" in printed and "pages=25" in printed
-    assert "Part 1: 4 pages; Part 2: 7 pages" in printed
+    assert "part1_pages=5" in printed and "part2_pages=7" in printed
+    assert "rule_cards=5" in printed and "pages=26" in printed
+    assert "Part 1: 5 pages; Part 2: 7 pages" in printed
     assert (other_out / "index.html").is_file()
 
 
@@ -737,7 +753,7 @@ def test_family_config_names_are_used_when_present(tmp_path: Path):
     out = root / "site"
     assert counts["family_pages"] == 1
     assert counts["part2_pages"] == 8
-    assert counts["pages"] == 26
+    assert counts["pages"] == 27
     part2 = (out / "strategies.html").read_text(encoding="utf-8")
     assert "Test family name" in part2
     assert "The site tests 4 different rules grouped into 1 family." in part2
