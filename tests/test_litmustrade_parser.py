@@ -1,0 +1,119 @@
+"""Offline tests for the litmustrade.live index/channel parser and the snapshot files."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+PARSER_DIR = ROOT / "scripts" / "litmustrade"
+if str(PARSER_DIR) not in sys.path:
+    sys.path.insert(0, str(PARSER_DIR))
+
+import litmustrade_parse as lp  # noqa: E402
+
+INDEX_HTML = """
+<section class="hsec"><h2 id="proof"><span class="hpill">Proof</span> <span class="hcount">2 channels</span></h2><ul class="wf hub">
+<li data-q="rayner teo @tradingwithrayner rsi pullback"><a href="/c/tradingwithrayner/"><b>Rayner Teo</b><span class="hs"><span class="sep"> · </span>RSI pullback</span><small>49 trades · 80% wins</small><i aria-hidden="true">→</i></a></li>
+<li data-q="stick @tradingpsychologystick turtle"><a href="/c/tradingpsychologystick/"><b>Trading Psychology Stick</b><span class="hs"><span class="sep"> · </span>Turtle / Donchian</span><small>88 trades · 44% wins · +108R · same test shared with 3 other channels</small><i aria-hidden="true">→</i></a></li>
+</ul></section>
+<section class="hsec"><h2 id="hype"><span class="hpill">Didn&#x27;t hold up</span> <span class="hcount">1 channel</span></h2><ul class="wf hub">
+<li data-q="rumers"><a href="/c/the.rumers/"><b>The Rumers</b><span class="hs"><span class="sep"> · </span>Box Theory</span><small>1,533 trades · 32% wins · −232R</small></a></li>
+</ul></section>
+"""
+
+CHANNEL_HTML = """
+<div class="mono crumb"><a href="/">Litmus Trade</a> · <a href="/c/">Channels</a> · @tradingwithrayner</div>
+<h1>Is Rayner Teo legit? We backtested the strategy.</h1>
+<p class="meta">@tradingwithrayner · 2.2M subscribers · 10 of 786 videos read</p>
+<div class="verdict"><span class="pill">Proof</span><span>The strategy held up.</span></div>
+<p><b>The claim:</b> “88.89% winning rate strategy”</p>
+<div class="kn"><div><span>Trades</span><strong>49</strong></div><div><span>Win rate</span><strong>80%</strong><small>claimed 89%</small></div><div><span>After costs</span><strong class="pos">profitable</strong></div><div><span>Versions profitable</span><strong>72 / 72</strong></div></div><p class="small" style="margin-top:4px">Main test: S&amp;P 500 (SPY, 1993-2026). Every test is in the table below.</p>
+<h2>Every test we ran</h2><div class="tw"><table><thead><tr><th>Strategy</th><th>Market</th><th>Trades</th><th>Win rate</th><th>After costs</th><th>Versions profitable</th><th>Verdict</th></tr></thead><tbody>
+<tr><td data-l="Strategy" class="st">RSI pullback</td><td data-l="Market">S&amp;P 500 (SPY, 1993-2026)</td><td data-l="Trades" class="n">49</td><td data-l="Win rate" class="n"><span>80% <span class="small">(claimed 89%)</span></span></td><td data-l="After costs" class="n">profitable</td><td data-l="Versions +" class="n">72/72</td><td data-l="Verdict" class="vd">Proof</td></tr>
+<tr><td data-l="Strategy" class="st">RSI pullback</td><td data-l="Market">Nasdaq 100 (QQQ daily, 1999-2026)</td><td data-l="Trades" class="n">46</td><td data-l="Win rate" class="n">78%</td><td data-l="After costs" class="n">profitable</td><td data-l="Versions +" class="n">72/72</td><td data-l="Verdict" class="vd">Proof</td></tr>
+<tr><td data-l="Strategy" class="st">Box Theory</td><td data-l="Market">Gold (12 months)</td><td data-l="Trades" class="n">184</td><td data-l="Win rate" class="n">33%</td><td data-l="After costs" class="n">−15.9R</td><td data-l="Versions +" class="n">2/36</td><td data-l="Verdict" class="vd">Didn&#x27;t hold up</td></tr>
+</tbody></table></div>
+"""
+
+
+def test_parse_index_sections_labels_and_shared_note():
+    rows = lp.parse_index(INDEX_HTML)
+    assert [r["slug"] for r in rows] == ["tradingwithrayner", "tradingpsychologystick", "the.rumers"]
+    assert [r["overall_verdict"] for r in rows] == ["Proof", "Proof", "Didn't hold up"]
+    assert rows[0]["channel_name"] == "Rayner Teo"
+    assert rows[0]["strategy_label"] == "RSI pullback"
+    assert rows[0]["index_trades"] == 49
+    assert rows[0]["index_wins_pct"] == 80.0
+    assert rows[0]["shared_test_note"] is None
+    assert rows[1]["shared_test_note"] == "same test shared with 3 other channels"
+    assert rows[1]["index_r"] == "+108R"
+    assert rows[2]["index_trades"] == 1533
+
+
+def test_split_market_keeps_only_stated_parts():
+    assert lp.split_market("S&P 500 (SPY, 1993-2026)") == ("S&P 500", None, "1993-2026")
+    assert lp.split_market("Nasdaq 100 (QQQ daily, 1999-2026)") == ("Nasdaq 100", "daily", "1999-2026")
+    assert lp.split_market("Gold daily (2015-2026)") == ("Gold", "daily", "2015-2026")
+    assert lp.split_market("Gold (11 years, 2015-2026)") == ("Gold", None, "11 years, 2015-2026")
+    assert lp.split_market("Gold (12 months)") == ("Gold", None, "12 months")
+    assert lp.split_market("BTC (6 months)") == ("BTC", None, "6 months")
+
+
+def test_parse_channel_facts_and_tests():
+    index_row = lp.parse_index(INDEX_HTML)[0]
+    ch = lp.parse_channel(CHANNEL_HTML, "tradingwithrayner", index_row)
+    assert ch["handle"] == "tradingwithrayner"
+    assert ch["subscribers"] == "2.2M"
+    assert ch["overall_verdict"] == "Proof"
+    assert ch["claim_quote"] == "88.89% winning rate strategy"
+    assert ch["main_test_market"] == "S&P 500 (SPY, 1993-2026)"
+    assert ch["trades"] == 49
+    assert ch["claimed_win_rate"] == 89.0
+    assert ch["measured_win_rate"] == 80.0
+    assert ch["after_costs"] == "profitable"
+    assert ch["versions_profitable"] == "72 / 72"
+    tests = ch["tests"]
+    assert len(tests) == 3
+    first, second, third = tests
+    assert first["strategy"] == "RSI pullback"
+    assert first["market"] == "S&P 500" and first["years"] == "1993-2026" and first["timeframe"] is None
+    assert first["trades"] == 49 and first["claimed_win_rate"] == 89.0 and first["measured_win_rate"] == 80.0
+    assert first["verdict"] == "Proof"
+    # No "(claimed ...)" in this row: claimed win rate stays None, never copied from the summary.
+    assert second["claimed_win_rate"] is None
+    assert second["timeframe"] == "daily" and second["years"] == "1999-2026" and second["measured_win_rate"] == 78.0
+    assert third["market"] == "Gold" and third["years"] == "12 months" and third["timeframe"] is None
+    assert third["claimed_win_rate"] is None and third["measured_win_rate"] == 33.0
+    assert third["verdict"] == "Didn't hold up"
+
+
+def test_snapshot_parquet_counts_and_hand_check():
+    ch_path = ROOT / "data" / "litmustrade" / "channels.parquet"
+    te_path = ROOT / "data" / "litmustrade" / "tests.parquet"
+    ch = pd.read_parquet(ch_path)
+    te = pd.read_parquet(te_path)
+    assert len(ch) == 665
+    assert ch["slug"].is_unique
+    counts = ch["overall_verdict"].value_counts().to_dict()
+    assert counts == {"Didn't hold up": 359, "Breakeven": 171, "Weak edge": 100, "Proof": 30, "Too few trades": 5}
+    assert len(te) > 1000
+    for col in ["channel_name", "slug", "handle", "subscribers", "overall_verdict", "strategy_label", "main_test_market",
+                "trades", "claimed_win_rate", "measured_win_rate", "versions_profitable", "shared_test_note", "date_fetched"]:
+        assert col in ch.columns
+    for col in ["channel_slug", "claim_quote", "market", "timeframe", "years", "trades",
+                "claimed_win_rate", "measured_win_rate", "verdict"]:
+        assert col in te.columns
+    assert ch["date_fetched"].notna().all()
+    by_slug = ch.set_index("slug")["overall_verdict"].to_dict()
+    assert by_slug["the.rumers"] == "Didn't hold up"
+    assert by_slug["innercircletrader"] == "Didn't hold up"
+    assert by_slug["tradewithpat"] == "Didn't hold up"
+    assert by_slug["swingtradingandcoffee"] == "Weak edge"
+    assert by_slug["financialwisdom"] == "Weak edge"
+    assert by_slug["datatraders"] == "Weak edge"
+    assert by_slug["simpleswingtrading"] == "Breakeven"
+    assert by_slug["thetradingchannel"] == "Weak edge"
+    assert set(te["channel_slug"]).issubset(set(ch["slug"]))
