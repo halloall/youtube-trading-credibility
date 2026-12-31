@@ -1,5 +1,82 @@
 # Data notes
 
+## Full free price-history pass (2026-12-31)
+
+The data-volume caps are gone. `src/marketdb/fetch_equity_1h.py` no longer has
+`TOTAL_CAP_NEW_SYMBOLS = 40`, `PREVIOUS_PASS`, `PRIOR_PASS_NEW_SYMBOLS` or `MAX_NEW_SYMBOLS`;
+no total symbol cap and no per-symbol row cap remain. `--max-new N` is an optional per-run batch
+size only (the 2026-12-31 pass ran in batches of 70), and the manifest `equity_1h_fetch` block
+has `caps.total_symbol_cap: null`, `caps.per_symbol_row_cap: null`, the optional batch limit,
+symbols left for later runs, and the safety guards. The pass name is
+`equity_1h_full_universe_2026_12_31`; the two older capped passes are archived under
+`equity_1h_fetch_passes`, and same-pass batch records under `equity_1h_fetch_runs`.
+
+**Caps kept (safety guards only, to stop runaway API use in one run):** Yahoo 1h requests run
+one symbol at a time with 3 retry attempts, backoff capped at 30 s and request timeouts 30–180 s;
+Hugging Face syncster downloads one 1m file per symbol only when a gap or zero-volume bar needs
+a fill; Binance pages hold 1,000 bars with 8 workers, 5 attempts, a 30 s timeout and
+`Retry-After` capped at 60 s; the Yahoo daily builder uses batch size 20; the NIFTY builder uses
+at most 8 workers. `HISTORY_YEARS = 2` is the free Yahoo 1h source window, not a data cap;
+crypto history from Binance is fetched in full. Free sources only (Yahoo, Binance, public
+Hugging Face data); no paid API, no login, no key.
+
+**Storage and Release rule.** All price files are Parquet with zstd level 17, one file per symbol
+and timeframe at the existing paths. A file up to 100 MiB (104,857,600 bytes) after compression
+lives in git. A file over that limit goes to a GitHub Release asset, not plain git, and
+`data/releases/index.json` keeps one small entry for it with the release tag, asset name, row
+count, date range, bytes, sha256, compression, source and download URL (schema in
+`src/marketdb/releases.py`; `publish_if_large` uploads with `GITHUB_TOKEN` / `GH_TOKEN`, then
+removes the local file and updates the index). **This pass created no Release:** every new file
+is far below the limit (largest new: ETH-USD 1h, 2,297,377 bytes; largest stored file: NQ 1m,
+39,129,411 bytes) and `data/releases/index.json` has `files: []`.
+
+**Six requested series checked first.** All six already had daily files: `TSM`, `DXY`,
+`DOGE-USD`, `SOL-USD`, `BNB-USD`, `TLT`; `TSM` and `TLT` already had 1h files too. No duplicate
+file was made. Missing 1h files for `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD` were added, plus
+`ETH-USD`, `XRP` (symbol `XRP`), `VIX` and `VIX3M` 1h to cover the remaining daily symbols.
+Daily data was already complete (539 files = 523 universe symbols + 16 extras), so no daily
+bar was re-fetched.
+
+**Added data (all 1h, 474 files / 1,982,414 bars / 48,378,930 bytes):**
+
+| Group | Files | Bars | Bytes | Range (UTC) | Source |
+| --- | ---: | ---: | ---: | --- | --- |
+| Equity/ETF 1h (466 new symbols) | 466 | 1,600,442 | 38,935,835 | 2025-01-02 14:30Z .. 2026-12-30 20:30Z | Yahoo 1h 2y; gap/zero-volume fill from HF syncster 1m derived 1h, then Yahoo 5m, then Yahoo 30m; complete 1h buckets only |
+| Crypto 1h: ETH-USD, DOGE-USD, SOL-USD, BNB-USD, XRP | 5 | 359,583 | 9,112,907 | 2017-08-17 04:00Z .. 2026-12-31 17:00Z | Binance public klines, full history |
+| FX/index 1h: DXY, VIX, VIX3M | 3 | 22,389 | 330,188 | 2024-12-31 17:30Z/18:00Z .. 2026-12-31 16:30Z/17:00Z | Yahoo 1h 2y; volume 0 |
+
+18 daily equity symbols failed strict 1h validation and were dropped, not filled: split mismatch
+vs stored daily closes (SNDK, BNY, CMCSA, IP, SPGI); free-source gaps on 2026-06-09 / 07-10 /
+07-13 outside the 60-day fill window (CCEP, FERG, MDT, NBIS, PDD, ROIV, SW, TT); older gaps or
+zero-volume bars (ANT, BF-B, BRK-B, MDLN, RJF). 1h `CL` is WTI futures, so the daily stock `CL`
+(Colgate-Palmolive) has no stock 1h file; it is the 19th missing symbol. Equity 1h coverage is
+now 509 of 528 daily stock/ETF symbols (was 43 of 528); 1h files overall are 521 (was 47).
+Crypto/FX/index missing hours inside the source range are recorded in the manifest (no fill).
+
+**Validation and tests.** `.venv/bin/python scripts/validate.py --samples` reports samples
+3 files / 620 rows / 0 problems; daily 539 files / 4,561,330 rows / 0 problems; intraday 546
+files / 10,874,465 rows / 0 problems; **OK**. Full `python -m pytest` exits 0. New code:
+`src/marketdb/fetch_free_1h.py`, `src/marketdb/releases.py`, `scripts/data/build_free_1h.py`,
+`scripts/data/build_equity_1h.py`, tests `tests/test_marketdb_fetch_free_1h.py` and
+`tests/test_marketdb_storage_rules.py`; `fetch_equity_1h.py` gained the Yahoo 30m fill fallback;
+`summarize.py` / `deepcheck.py` classify DXY as FX and VIX/VIX3M as index and new crypto symbols.
+Reproduce with:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m marketdb.fetch_equity_1h --repo-root . --max-new 70
+PYTHONPATH=src .venv/bin/python scripts/data/build_free_1h.py
+PYTHONPATH=src .venv/bin/python scripts/validate.py --samples
+PYTHONPATH=src .venv/bin/python -m pytest -q
+```
+
+**Totals after.** Daily: 539 files / 4,561,330 rows / 109,178,648 bytes (unchanged). Intraday:
+546 files / 10,874,465 rows / 189,688,740 bytes (was 72 / 8,892,051 / 141,309,810). Total:
+**1,085 files / 15,435,795 rows / 298,867,388 bytes (298.9 MB)**, was 611 files /
+13,453,381 rows / 250,488,458 bytes (250.5 MB). Data tree grew by 48,378,930 bytes (+18.6 MB).
+GitHub API repo size before this pass: 784,078 KB. Full report:
+[docs/free-history-report-2026-12-31.md](free-history-report-2026-12-31.md). No backtest, spec,
+claim, scorecard, threshold, band, fee, cost or N changed; no off-limits path was touched.
+
 ## Data-block series pass (2026-12-31)
 
 The claim-pool pass left out **40 testable claims** because the asset/timeframe they name had no

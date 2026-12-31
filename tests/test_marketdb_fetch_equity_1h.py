@@ -221,24 +221,30 @@ def test_plan_ranks_by_specs_then_claims_and_skips_exclusions(tmp_path):
     assert "XRP" not in plan["selected"]
 
 
-def test_plan_caps_at_32_remaining_from_total_cap_40(tmp_path):
+def test_plan_has_no_total_cap_and_batch_limit_is_optional(tmp_path):
     _empty_manifest(tmp_path)
-    assert f1h.TOTAL_CAP_NEW_SYMBOLS == 40
-    assert f1h.PRIOR_PASS_NEW_SYMBOLS == 8
-    assert f1h.MAX_NEW_SYMBOLS == 32
+    assert not hasattr(f1h, "TOTAL_CAP_NEW_SYMBOLS")
+    assert not hasattr(f1h, "MAX_NEW_SYMBOLS")
     symbols = [f"T{i:02d}" for i in range(45)]
     _daily_stub(tmp_path, symbols)
-    plan = f1h.plan_equity_1h(tmp_path, symbols=symbols, max_new=100)
-    assert plan["previous_pass_new_symbols"] == 8
-    assert plan["remaining_budget_before_pass"] == 32
-    assert plan["this_pass_cap"] == 32
-    assert plan["hard_cap"] == 40
-    assert plan["max_new"] == 32
-    assert plan["selected"] == symbols[:32]
-    assert plan["cap_skipped"] == symbols[32:]
+    # Default: no total symbol cap and no per-run batch limit.
+    plan = f1h.plan_equity_1h(tmp_path, symbols=symbols)
+    assert plan["max_new"] == 45
+    assert plan["per_run_batch_limit"] is None
+    assert plan["selected"] == symbols
+    assert plan["batch_skipped"] == []
+    assert not hasattr(f1h, "TOTAL_CAP_NEW_SYMBOLS")
+    # Optional per-run batch size splits a pull across runs; no hard total cap.
+    first = f1h.plan_equity_1h(tmp_path, symbols=symbols, max_new=20)
+    assert first["selected"] == symbols[:20]
+    assert first["batch_skipped"] == symbols[20:]
+    assert first["per_run_batch_limit"] == 20
+    second = f1h.plan_equity_1h(tmp_path, symbols=symbols, max_new=100)
+    assert second["selected"] == symbols
+    assert second["batch_skipped"] == []
 
 
-def test_plan_reduces_budget_from_prior_manifest_usage(tmp_path):
+def test_plan_ignores_prior_manifest_usage(tmp_path):
     symbols = [f"P{i:02d}" for i in range(10)]
     _daily_stub(tmp_path, symbols)
     manifest = {
@@ -248,17 +254,16 @@ def test_plan_reduces_budget_from_prior_manifest_usage(tmp_path):
         "datasets": {},
         "samples": {},
         "equity_1h_fetch": {
-            "pass": f1h.PREVIOUS_PASS,
+            "pass": f1h.PASS_NAME,
             "new_symbols": symbols,
             "selected": symbols,
         },
     }
     save_manifest(manifest, tmp_path)
     plan = f1h.plan_equity_1h(tmp_path)
-    assert plan["previous_pass_new_symbols"] == 10
-    assert plan["remaining_budget_before_pass"] == 30
-    assert plan["this_pass_cap"] == 30
-    assert plan["max_new"] == 30
+    assert plan["max_new"] == 10
+    assert plan["selected"] == symbols
+    assert plan["batch_skipped"] == []
 
 
 # ---------------------------------------------------------------------------
@@ -304,7 +309,7 @@ def test_build_fills_gaps_and_zero_volume_enforces_cap_and_is_rerunnable(
         tmp_path, symbols=symbols, max_new=2, log=lambda line: None
     )
     assert [item["symbol"] for item in report["new_files"]] == ["T0", "T1"]
-    assert report["cap_skipped"] == ["T2"]
+    assert report["batch_skipped"] == ["T2"]
     assert report["dropped"] == []
     assert yahoo_calls == ["T0", "T1"]
     assert syncster_calls == ["T1"]
@@ -337,6 +342,7 @@ def test_build_fills_gaps_and_zero_volume_enforces_cap_and_is_rerunnable(
         "yahoo_1h": 12,
         "syncster_1h_fill": 2,
         "yahoo_5m_fill": 0,
+        "yahoo_30m_fill": 0,
     }
     assert t1_entry["fetch"]["zero_volume_rows_replaced"] == 1
     assert t1_entry["fetch"]["pass"] == f1h.PASS_NAME
@@ -349,24 +355,22 @@ def test_build_fills_gaps_and_zero_volume_enforces_cap_and_is_rerunnable(
     assert t1_entry["validation"]["split_adjustment_check"]["days_checked"] == 2
     assert t1_entry["gaps_noted"]["short_days"] == 0
     assert manifest["equity_1h_fetch"]["new_symbols"] == ["T0", "T1"]
-    assert manifest["equity_1h_fetch"]["cap_skipped"] == ["T2"]
-    budget = manifest["equity_1h_fetch"]["pass_budget"]
-    assert budget["total_cap_new_symbols"] == 40
-    assert budget["previous_pass_new_symbols"] == 8
-    assert budget["max_new_this_pass"] == 32
-    assert budget["stored_this_pass"] == 2
-    assert budget["used_after_this_pass"] == 10
-    assert budget["remaining_after_this_pass"] == 30
+    assert manifest["equity_1h_fetch"]["batch_skipped"] == ["T2"]
+    caps = manifest["equity_1h_fetch"]["caps"]
+    assert caps["total_symbol_cap"] is None
+    assert caps["per_symbol_row_cap"] is None
+    assert caps["per_run_batch_limit"] == 2
+    assert caps["remaining_after_this_run"] == 1
+    assert caps["stored_this_run"] == 2
     assert "ranking_rule" in manifest["equity_1h_fetch"]["universe"]
     early = manifest["equity_1h_early_close_1230"]
     assert early["affected_symbols"] == {}
     assert early["symbols_with_0_partial_buckets"] == ["T0", "T1"]
     assert "20 of 30" in early["partial_case"]["cost"]
-    # The pass selection is fixed in the manifest; a default rerun is a no-op.
-    fixed_plan = f1h.plan_equity_1h(tmp_path)
-    assert fixed_plan["fixed_pass_symbols"] is True
-    assert fixed_plan["skipped_existing"] == ["T0", "T1"]
-    assert fixed_plan["selected"] == []
+    # Stored 1h files are skipped; the next default run selects the rest.
+    next_plan = f1h.plan_equity_1h(tmp_path)
+    assert next_plan["skipped_existing"] == ["T0", "T1"]
+    assert next_plan["selected"] == ["T2"]
 
     manifest_before = (tmp_path / "data" / "manifest.json").read_text()
     mtimes_before = (t0_path.stat().st_mtime_ns, t1_path.stat().st_mtime_ns)
@@ -480,6 +484,50 @@ def test_yahoo_5m_partial_early_close_details_and_cost_math():
     assert out_normal.attrs["partial_early_close_buckets"] == 0
 
 
+def test_yahoo_30m_aggregates_full_hours_and_early_close_final_bucket():
+    normal = pd.Timestamp("2025-01-02")
+    times = pd.date_range(CAL.session_open(normal), CAL.session_close(normal), freq="30min", inclusive="left")
+    raw = pd.DataFrame(
+        {
+            "timestamp": times.tz_convert("UTC"),
+            "open": [100.0 + i for i in range(len(times))],
+            "high": [101.0 + i for i in range(len(times))],
+            "low": [99.0 + i for i in range(len(times))],
+            "close": [100.5 + i for i in range(len(times))],
+            "volume": [10 for _ in times],
+            "symbol": "TEST",
+        }
+    )
+    out = f1h._aggregate_yahoo_30m(raw, "TEST")
+    assert len(out) == 7
+    # 09:30-15:30 ET are full 60-minute buckets; the final 15:30-16:00 ET bucket is 30 minutes.
+    assert out["volume"].tolist() == [20] * 6 + [10]
+    assert out["timestamp"].iloc[0].isoformat() == "2025-01-02T14:30:00+00:00"
+    assert out["timestamp"].iloc[-1].isoformat() == "2025-01-02T20:30:00+00:00"
+
+    early = pd.Timestamp("2026-11-27")
+    times = pd.date_range(CAL.session_open(early), CAL.session_close(early), freq="30min", inclusive="left")
+    raw = pd.DataFrame(
+        {
+            "timestamp": times.tz_convert("UTC"),
+            "open": [100.0] * len(times),
+            "high": [101.0] * len(times),
+            "low": [99.0] * len(times),
+            "close": [100.5] * len(times),
+            "volume": [10] * len(times),
+            "symbol": "TEST",
+        }
+    )
+    out_early = f1h._aggregate_yahoo_30m(raw, "TEST")
+    assert len(out_early) == 4
+    assert out_early["timestamp"].iloc[-1].isoformat() == "2026-11-27T17:30:00+00:00"
+    assert out_early["volume"].iloc[-1] == 10  # one 30-minute bar on an early close
+    # An incomplete normal hour (one 30m bar) is dropped, never invented.
+    missing = raw.iloc[[0]].copy()
+    missing["timestamp"] = pd.Timestamp("2025-01-02T14:30:00+00:00")
+    assert f1h._aggregate_yahoo_30m(missing, "TEST").empty
+
+
 def test_manifest_records_early_close_for_all_affected_symbols():
     old_note = (
         "On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar "
@@ -506,7 +554,7 @@ def test_manifest_records_early_close_for_all_affected_symbols():
                     }
                 ],
                 "fetch": {
-                    "pass": f1h.PREVIOUS_PASS,
+                    "pass": "equity_1h_done_specs_2026-12-31",
                     "yahoo_5m_partial_early_close_buckets": 2,
                 },
             },
@@ -525,7 +573,7 @@ def test_manifest_records_early_close_for_all_affected_symbols():
                     }
                 ],
                 "fetch": {
-                    "pass": f1h.PREVIOUS_PASS,
+                    "pass": "equity_1h_done_specs_2026-12-31",
                     "yahoo_5m_partial_early_close_buckets": 0,
                 },
             },

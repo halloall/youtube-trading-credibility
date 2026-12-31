@@ -26,15 +26,15 @@ FREQ = {
 
 # Stored crypto daily series trade 24/7 (Yahoo crypto pairs, XRP stored from XRP-USD).
 CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
-CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "BTCUSD", "ETHUSD"}
+CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "BTCUSD", "ETHUSD"}
 # Daily FX / index / volatility / futures series that do not follow the NYSE stock calendar.
 NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX", "NQ"}
 # Intraday futures series (CME hours, not the NYSE regular session).
 FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
 # Intraday FX series (24/5, not the NYSE regular session).
-FX_SYMBOLS = {"EURUSD"}
-# Intraday NSE index series (09:15-15:30 IST, not the NYSE regular session).
-INDEX_SYMBOLS = {"NIFTY 50"}
+FX_SYMBOLS = {"EURUSD", "DXY"}
+# Intraday index series (NSE 09:15-15:30 IST and CBOE VIX hours, not the NYSE regular session).
+INDEX_SYMBOLS = {"NIFTY 50", "VIX", "VIX3M"}
 # Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
 CLOSE_ONLY_END = "2000-01-01"
 

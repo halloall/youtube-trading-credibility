@@ -13,9 +13,11 @@ EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "15m": 26, "1h": 7, "4h": 2}
 EXPECTED_NSE_BARS = {"1m": 375}
 # NSE index series use the 09:15-15:30 IST session, not the NYSE calendar.
 NSE_INDEX_SYMBOLS = frozenset({"NIFTY 50"})
-# Intraday futures/FX series that do not follow the NYSE regular session.
+# Intraday futures/FX/index series that do not follow the NYSE regular session.
 FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"})
-FX_SYMBOLS = frozenset({"EURUSD"})
+FX_SYMBOLS = frozenset({"EURUSD", "DXY"})
+INDEX_SYMBOLS = frozenset({"VIX", "VIX3M"})
+CRYPTO_SYMBOLS = frozenset({"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"})
 NSE_REGULAR_START_MIN = 9 * 60 + 15
 NSE_REGULAR_END_MIN = 15 * 60 + 30  # exclusive: last regular 1m bar starts 15:29
 NSE_FULL_DAY_BARS = 375
@@ -192,7 +194,7 @@ def scan_intraday(
     entry["date_range"] = [_iso(first), _iso(last)]
     entry["utc"] = True
     entry["volume_dtype"] = "float64" if str(df["volume"].dtype) == "float64" else "int64"
-    if symbol in ("BTC-USD", "ETH-USD"):
+    if symbol in CRYPTO_SYMBOLS or symbol.endswith("-USD"):
         expected = int((last - first) / step) + 1
         missing = expected - int(len(df))
         entry["gaps_noted"] = {
@@ -256,6 +258,12 @@ def scan_intraday(
                 "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks "
                 "are not gaps. Bars are never filled or invented."
             ),
+        }
+    elif symbol in INDEX_SYMBOLS:
+        entry["gaps_noted"] = {
+            "method": "index hours (not the NYSE regular session); calendar and session-grid checks not applied",
+            "present_bars": int(len(df)),
+            "note": "Index series keep the source hours; breaks, weekends and holidays are not gaps. Bars are never filled or invented.",
         }
     else:
         expected_per_day = (

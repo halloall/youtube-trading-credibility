@@ -221,17 +221,21 @@ def test_equity_one_hour_real_data_and_missing_symbols():
     coverage = equity_1h_coverage(ROOT)
     new_symbols = PASS1_NEW_SYMBOLS + PASS2_NEW_SYMBOLS
     assert len(new_symbols) == 40
-    assert coverage["available"] == sorted(["IWM", "QQQ", "SPY"] + new_symbols)
     assert "CL" in coverage["excluded_non_equity"]
     assert "NQ" in coverage["excluded_non_equity"]
-    assert "JPM" in coverage["missing"] and "KO" in coverage["missing"]
-    for symbol in new_symbols:
+    for symbol in ["IWM", "QQQ", "SPY"] + new_symbols:
+        assert symbol in coverage["available"]
         assert symbol not in coverage["missing"]
+    assert "JPM" not in coverage["missing"] and "KO" not in coverage["missing"]
     assert "AAPL" not in coverage["missing"] and "AMZN" not in coverage["missing"]
-    assert "IWM" not in coverage["missing"]
-    assert "QQQ" not in coverage["missing"] and "SPY" not in coverage["missing"]
-    assert coverage["missing_count"] == coverage["daily_equity_count"] - 43
-    assert coverage["missing_count"] == 485
+    # 18 symbols fail strict 1h validation (split mismatch or source gaps) and CL
+    # 1h is WTI futures, not Colgate-Palmolive stock; all other daily equity symbols load.
+    assert coverage["missing_count"] == 19
+    assert coverage["missing_count"] == coverage["daily_equity_count"] - len(coverage["available"])
+    assert set(coverage["missing"]) == {
+        "ANT", "BF-B", "BNY", "BRK-B", "CCEP", "CL", "CMCSA", "FERG", "IP",
+        "MDLN", "MDT", "NBIS", "PDD", "RJF", "ROIV", "SNDK", "SPGI", "SW", "TT",
+    }
 
     # QQQ and SPY 1-hour files were built from stored 5m/1m files by
     # marketdb.resample_intraday; they load with the same schema as IWM.
@@ -275,8 +279,10 @@ def test_equity_one_hour_real_data_and_missing_symbols():
             assert 3400 <= len(bars_sym) <= 3492
         assert meta_sym["timeframe"] == "1h"
 
+    jpm_bars, _ = load_equity_bars("JPM", "1h", ROOT)
+    assert len(jpm_bars) > 3000
     with pytest.raises(MissingEquityBarsError, match="no stored 1-hour bars"):
-        load_equity_bars("JPM", "1h", ROOT)
+        load_equity_bars("SNDK", "1h", ROOT)
     with pytest.raises(MissingEquityBarsError, match="not a stock"):
         load_equity_bars("CL", "1h", ROOT)
     daily = equity_symbols(ROOT, "1d")

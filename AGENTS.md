@@ -9,7 +9,8 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 ## Data conventions
 
 - Files are Apache Parquet with zstd compression at level 17 (EXCEPTION: GitHub-stored small samples may use zstd level 3 to keep repo size small; full datasets use 17).
-- Files over 100 MB go to GitHub Releases, not plain git. Files up to 100 MB are committed as-is (currently the full data is in git: 141.2 MB total, largest file 21.3 MB). Large public datasets can also be read from HuggingFace (public access, no key needed).
+- Storage rule: files up to 100 MiB (104,857,600 bytes) after compression are committed as-is; files over that limit go to GitHub Releases, not plain git, and `data/releases/index.json` records the release tag, asset name, row count and date range for each one. One file per symbol and timeframe at the normal path. Large public datasets can also be read from HuggingFace (public access, no key needed).
+- Price-history fetchers have no total symbol cap and no per-symbol row cap. Keep only guards against runaway API use in one run: bounded retries with capped backoff, request timeouts, one request at a time per source where possible, limited workers and page sizes. An optional per-run batch size (for example `--max-new`) may split one large pull across several runs.
 - Timestamps are UTC (timezone-aware). For daily equity bars, date is the trading date (YYYY-MM-DD, stored as date32).
 - OHLCV schema: `date` or `timestamp` (UTC), `open`, `high`, `low`, `close`, `volume`, plus `ticker` when not partitioned by ticker.
   - Daily columns: `date, open, high, low, close, adj_close, volume, ticker`.
@@ -20,7 +21,7 @@ YouTube trading creator credibility tracker. See PLAN.md for the goal and MEMORY
 - Never mix intervals. Never guess or fill missing bars silently; record gaps in a manifest.
 - Daily rows where Yahoo reports open/close slightly outside high/low are repaired by widening high/low to contain open/close (open/close unchanged) and the count is recorded in the manifest notes.
 - Keep secrets out of the repo. API keys live in environment variables or private files outside git.
-- Full datasets live in `data/daily/` and `data/intraday/` and are tracked in git as Parquet with zstd level 17 (527 files, 141.2 MB). `data/sample/`, `data/manifest.json`, `data/universe.json` and `data/README.md` are tracked too. `data/_state/`, `data/_cache/` and `data/full/` are ignored scratch.
+- Full datasets live in `data/daily/` and `data/intraday/` and are tracked in git as Parquet with zstd level 17 (except files over 100 MiB, which go to GitHub Releases with an entry in `data/releases/index.json`; current counts are in `docs/data.md` and `data/manifest.json`). `data/sample/`, `data/manifest.json`, `data/universe.json`, `data/releases/index.json` and `data/README.md` are tracked too. `data/_state/`, `data/_cache/` and `data/full/` are ignored scratch.
 
 ## Data sources
 
