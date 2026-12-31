@@ -20,6 +20,7 @@ blocked spec leaves blank.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -37,6 +38,9 @@ CARD_ID_RE = re.compile(r"^[0-9a-f]{16}$")
 CARD_FIELD_RE = re.compile(r"^- \*\*(.+?):\*\* (.*)$")
 STATUS_MAP = {"ready": "done", "done": "done", "no_signal": "no_signal", "blocked": "blocked"}
 STATUS_KEYS = ("done", "no_signal", "blocked")
+BLOCKED_VAR_FIELDS = {"asset": "asset", "timeframe": "timeframe", "direction": "side"}
+RULE_TOP_FIELDS = {"asset": "asset", "entry_timing": "entry_timing"}
+BLOCK_FIELDS = ("entry", "exit", "stop", "target")
 
 # Plain-English labels for the engine blocks.  Unknown blocks fall back to the
 # block id with underscores replaced by spaces.
@@ -416,7 +420,384 @@ def spec_variables(
 
 
 def _canonical(value: Any) -> str:
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) 
+
+
+def _strip_payload_leaves(value: Any) -> Any:
+    """Keep block scaffolding (block/basis text and containers), drop variable leaves."""
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            if key in ("block", "basis"):
+                out[key] = copy.deepcopy(item)
+            elif isinstance(item, dict):
+                out[key] = _strip_payload_leaves(item)
+            elif isinstance(item, list):
+                if not item:
+                    out[key] = []
+                elif all(isinstance(entry, (dict, list)) for entry in item):
+                    out[key] = [_strip_payload_leaves(entry) for entry in item]
+                # A non-empty scalar list is all variables; drop the key and
+                # let expansion rebuild it from the indexed variable values.
+            # A scalar payload value is a variable leaf; drop it.
+        return out
+    if isinstance(value, list):
+        return [_strip_payload_leaves(item) if isinstance(item, (dict, list)) else copy.deepcopy(item) for item in value]
+    return copy.deepcopy(value)
+
+
+def spec_fixed_skeleton(spec: dict[str, Any], *, blocked: bool = False) -> dict[str, Any]:
+    """Return a copy of the spec with every family variable removed.
+
+    The remaining fields are the fixed part (metadata, creator fields, notes,
+    basis texts, block scaffolding).  This is what the family entry stores in
+    ``fixed`` and ``member_fixed`` so expansion can rebuild the exact spec.
+    """
+    skeleton = copy.deepcopy(spec)
+    if blocked:
+        for key in BLOCKED_VAR_FIELDS.values():
+            skeleton.pop(key, None)
+        return skeleton
+    for key in RULE_TOP_FIELDS.values():
+        skeleton.pop(key, None)
+    for field in BLOCK_FIELDS:
+        if field in skeleton:
+            skeleton[field] = _strip_payload_leaves(skeleton[field])
+    return skeleton
+
+
+def _family_fixed_fields(
+    member_ids: list[str],
+    skeletons: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Split fixed spec fields into family-wide defaults and per-member overrides."""
+    common_keys = set(skeletons[member_ids[0]])
+    for spec_id in member_ids[1:]:
+        common_keys &= set(skeletons[spec_id])
+    fixed: dict[str, Any] = {}
+    for key in sorted(common_keys):
+        value = skeletons[member_ids[0]][key]
+        key_text = _canonical(value)
+        if all(_canonical(skeletons[spec_id][key]) == key_text for spec_id in member_ids[1:]):
+            fixed[key] = copy.deepcopy(value)
+    member_fixed: dict[str, dict[str, Any]] = {}
+    for spec_id in member_ids:
+        overrides: dict[str, Any] = {}
+        for key in sorted(skeletons[spec_id]):
+            value = skeletons[spec_id][key]
+            if key in fixed and _canonical(value) == _canonical(fixed[key]):
+                continue
+            overrides[key] = copy.deepcopy(value)
+        if overrides:
+            member_fixed[spec_id] = overrides
+    return fixed, member_fixed
+
+
+def _parse_path_tokens(path: str) -> list[str | int]:
+    tokens: list[str | int] = []
+    for match in re.finditer(r"([A-Za-z0-9_]+)|\[(\d+)\]", path):
+        if match.group(1) is not None:
+            tokens.append(match.group(1))
+        else:
+            tokens.append(int(match.group(2)))
+    return tokens
+
+
+def _locate_block(
+    spec: dict[str, Any],
+    field: str,
+    block_index: int | None,
+    block_name: str,
+) -> dict[str, Any]:
+    container = spec.get(field)
+    if isinstance(container, dict):
+        if container.get("block") != block_name:
+            raise ValueError(f"block {field} has no {block_name!r}")
+        return container
+    if isinstance(container, list):
+        if block_index is not None:
+            if block_index >= len(container):
+                raise ValueError(f"{field}[{block_index}] is out of range")
+            block = container[block_index]
+        else:
+            matches = [
+                item for item in container if isinstance(item, dict) and item.get("block") == block_name
+            ]
+            if len(matches) != 1:
+                raise ValueError(f"{field} has {len(matches)} blocks named {block_name!r}, expected 1")
+            block = matches[0]
+        if not isinstance(block, dict) or block.get("block") != block_name:
+            raise ValueError(f"{field} block {block_name!r} not found")
+        return block
+    raise ValueError(f"spec has no {field!r} blocks")
+
+
+def _split_block_variable(name: str) -> tuple[str, int | None, str, str | None]:
+    match = re.match(
+        r"^(entry|exit|stop|target)(?:\[(\d+)\])?\.([A-Za-z0-9_]+)(?:\.(.+))?$",
+        name,
+    )
+    if not match:
+        raise ValueError(f"variable {name!r} is not an entry/exit/stop/target block field")
+    field, index_text, block_name, tail = match.groups()
+    return field, int(index_text) if index_text is not None else None, block_name, tail
+
+
+def _delete_tokens(container: Any, tokens: list[str | int]) -> None:
+    current = container
+    for token in tokens[:-1]:
+        if isinstance(token, int):
+            if not isinstance(current, list) or token >= len(current):
+                return
+            current = current[token]
+        else:
+            if not isinstance(current, dict) or token not in current:
+                return
+            current = current[token]
+    last = tokens[-1]
+    if isinstance(last, int):
+        if isinstance(current, list) and last < len(current):
+            current[last] = None
+    elif isinstance(current, dict):
+        current.pop(last, None)
+
+
+def _set_tokens(container: Any, tokens: list[str | int], value: Any) -> None:
+    if value is None:
+        _delete_tokens(container, tokens)
+        return
+    current = container
+    for position, token in enumerate(tokens):
+        last = position == len(tokens) - 1
+        if isinstance(token, int):
+            if not isinstance(current, list):
+                raise ValueError("path index is not inside a list")
+            while len(current) <= token:
+                current.append(None)
+            if last:
+                current[token] = copy.deepcopy(value)
+                return
+            next_token = tokens[position + 1]
+            if not isinstance(current[token], (dict, list)):
+                current[token] = [] if isinstance(next_token, int) else {}
+            current = current[token]
+        else:
+            if not isinstance(current, dict):
+                raise ValueError("path key is not inside a mapping")
+            if last:
+                current[token] = copy.deepcopy(value)
+                return
+            next_token = tokens[position + 1]
+            if token not in current or not isinstance(current[token], (dict, list)):
+                current[token] = [] if isinstance(next_token, int) else {}
+            current = current[token]
+
+
+def _write_variable(spec: dict[str, Any], family_kind: str, name: str, value: Any) -> None:
+    if family_kind == "blocked":
+        if name not in BLOCKED_VAR_FIELDS:
+            raise ValueError(f"unknown blocked-family variable {name!r}")
+        key = BLOCKED_VAR_FIELDS[name]
+        if value is None:
+            spec.pop(key, None)
+        else:
+            spec[key] = copy.deepcopy(value)
+        return
+    if name in RULE_TOP_FIELDS:
+        key = RULE_TOP_FIELDS[name]
+        if value is None:
+            spec.pop(key, None)
+        else:
+            spec[key] = copy.deepcopy(value)
+        return
+    field, block_index, block_name, tail = _split_block_variable(name)
+    if tail is None:
+        raise ValueError(f"variable {name!r} has no block payload field")
+    block = _locate_block(spec, field, block_index, block_name)
+    _set_tokens(block, _parse_path_tokens(tail), value)
+
+
+def _apply_variable(
+    spec: dict[str, Any],
+    family: dict[str, Any],
+    variable: dict[str, Any],
+    spec_id: str,
+    *,
+    override: bool = False,
+    override_value: Any = None,
+) -> None:
+    name = variable["name"]
+    if override:
+        _write_variable(spec, family["kind"], name, override_value)
+        return
+    value = variable["members"].get(spec_id)
+    if family["kind"] == "blocked":
+        state = variable.get("field_states", {}).get(spec_id, "value")
+        if state == "absent":
+            return
+        if state == "null":
+            spec[BLOCKED_VAR_FIELDS[name]] = None
+            return
+        _write_variable(spec, "blocked", name, value)
+        return
+    if value is None:
+        return
+    if name in RULE_TOP_FIELDS:
+        _write_variable(spec, "rule", name, value)
+        return
+    _write_variable(spec, "rule", name, value)
+
+
+def expand_family(
+    config: dict[str, Any],
+    family_id: str,
+    *,
+    overrides: dict[str, Any] | None = None,
+    member_ids: list[str] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Rebuild spec dicts for one family in memory from the family config."""
+    families = {family["id"]: family for family in config.get("families", [])}
+    if family_id not in families:
+        raise ValueError(f"unknown family id {family_id!r}")
+    family = families[family_id]
+    variables = family.get("variables", [])
+    variable_names = {variable["name"] for variable in variables}
+    for name in (overrides or {}):
+        if name not in variable_names:
+            raise ValueError(f"family {family_id} has no variable {name!r}")
+    selected = list(member_ids) if member_ids is not None else list(family.get("members", []))
+    for spec_id in selected:
+        if spec_id not in family.get("members", []):
+            raise ValueError(f"{spec_id!r} is not a member of family {family_id}")
+    rebuilt: dict[str, dict[str, Any]] = {}
+    for spec_id in selected:
+        spec = copy.deepcopy(family.get("fixed", {}))
+        for key, value in family.get("member_fixed", {}).get(spec_id, {}).items():
+            spec[key] = copy.deepcopy(value)
+        for variable in variables:
+            if overrides and variable["name"] in overrides:
+                _apply_variable(
+                    spec,
+                    family,
+                    variable,
+                    spec_id,
+                    override=True,
+                    override_value=overrides[variable["name"]],
+                )
+            else:
+                _apply_variable(spec, family, variable, spec_id)
+        rebuilt[spec_id] = spec
+    return rebuilt
+
+
+def _diff_values(rebuilt: Any, actual: Any, path: str, diffs: list[dict[str, Any]]) -> None:
+    if isinstance(rebuilt, dict) and isinstance(actual, dict):
+        for key in sorted(set(rebuilt) | set(actual)):
+            field = f"{path}.{key}" if path else str(key)
+            if key not in rebuilt:
+                diffs.append({"field": field, "rebuilt": "<missing>", "spec": actual[key]})
+            elif key not in actual:
+                diffs.append({"field": field, "rebuilt": rebuilt[key], "spec": "<missing>"})
+            else:
+                _diff_values(rebuilt[key], actual[key], field, diffs)
+        return
+    if isinstance(rebuilt, list) and isinstance(actual, list):
+        for index in range(max(len(rebuilt), len(actual))):
+            field = f"{path}[{index}]"
+            if index >= len(rebuilt):
+                diffs.append({"field": field, "rebuilt": "<missing>", "spec": actual[index]})
+            elif index >= len(actual):
+                diffs.append({"field": field, "rebuilt": rebuilt[index], "spec": "<missing>"})
+            else:
+                _diff_values(rebuilt[index], actual[index], field, diffs)
+        return
+    if _canonical(rebuilt) != _canonical(actual):
+        diffs.append({"field": path, "rebuilt": rebuilt, "spec": actual})
+
+
+def diff_specs(rebuilt: Any, actual: Any) -> list[dict[str, Any]]:
+    """Return exact field-level differences between rebuilt and actual spec data."""
+    diffs: list[dict[str, Any]] = []
+    _diff_values(rebuilt, actual, "", diffs)
+    return diffs
+
+
+def load_config(root: Path | str | None = None) -> dict[str, Any]:
+    """Load config/strategy_families.yaml from a repository root."""
+    base = Path(root) if root is not None else DEFAULT_ROOT
+    path = base / CONFIG_RELATIVE_PATH
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} must contain a YAML mapping")
+    return data
+
+
+def check_roundtrip(
+    root: Path | str | None = None,
+    *,
+    config: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Expand every family and compare each rebuilt spec with the specs/ file."""
+    base = Path(root) if root is not None else DEFAULT_ROOT
+    if config is None:
+        config = load_config(base)
+    specs = load_specs(base)
+    report: dict[str, Any] = {
+        "total": 0,
+        "identical": 0,
+        "families": {},
+        "specs": {},
+        "unmapped": [],
+    }
+    seen: set[str] = set()
+    for family in config.get("families", []):
+        family_id = family["id"]
+        family_report: dict[str, Any] = {
+            "total": 0,
+            "identical": 0,
+            "diffs": {},
+        }
+        selected = [spec_id for spec_id in family.get("members", []) if spec_id not in seen]
+        expanded: dict[str, dict[str, Any]] = {}
+        expand_error: str | None = None
+        try:
+            expanded = expand_family(config, family_id, member_ids=selected)
+        except Exception as exc:  # report expansion errors as per-spec diffs
+            expand_error = f"{type(exc).__name__}: {exc}"
+        for spec_id in selected:
+            seen.add(spec_id)
+            report["total"] += 1
+            family_report["total"] += 1
+            actual = specs.get(spec_id)
+            if actual is None:
+                diffs = [{"field": "<spec file>", "rebuilt": "present", "spec": "<missing>"}]
+            elif spec_id not in expanded:
+                diffs = [{"field": "<expand>", "rebuilt": expand_error or "<missing>", "spec": "present"}]
+            else:
+                diffs = diff_specs(expanded[spec_id], actual)
+            identical = not diffs
+            if identical:
+                report["identical"] += 1
+                family_report["identical"] += 1
+            else:
+                family_report["diffs"][spec_id] = diffs
+            report["specs"][spec_id] = {
+                "family": family_id,
+                "identical": identical,
+                "diffs": diffs,
+            }
+        report["families"][family_id] = family_report
+    for spec_id in sorted(set(specs) - seen):
+        report["unmapped"].append(spec_id)
+        report["total"] += 1
+        diffs = [{"field": "<family membership>", "rebuilt": "<not in config>", "spec": "present"}]
+        report["specs"][spec_id] = {"family": None, "identical": False, "diffs": diffs}
+    return report
+
+
+def dump_spec_yaml(spec: dict[str, Any]) -> str:
+    """Serialize one expanded spec as YAML text."""
+    return yaml.safe_dump(spec, sort_keys=False, allow_unicode=True, width=120)
 
 
 def _value_sort_key(value: Any) -> tuple[int, Any]:
@@ -528,6 +909,22 @@ def build_families(
             for spec_id in member_ids
         }
         variables, stats = _family_variables(member_ids, member_vars)
+        if blocked:
+            for variable in variables:
+                field_key = BLOCKED_VAR_FIELDS[variable["name"]]
+                states: dict[str, str] = {}
+                for spec_id in member_ids:
+                    raw_spec = specs[spec_id]
+                    if field_key not in raw_spec:
+                        states[spec_id] = "absent"
+                    elif raw_spec[field_key] is None:
+                        states[spec_id] = "null"
+                if states:
+                    variable["field_states"] = states
+        skeletons = {
+            spec_id: spec_fixed_skeleton(specs[spec_id], blocked=blocked) for spec_id in member_ids
+        }
+        fixed, member_fixed = _family_fixed_fields(member_ids, skeletons)
         status_counts = {key_name: 0 for key_name in STATUS_KEYS}
         for spec_id in member_ids:
             raw_status = str(specs[spec_id].get("status"))
@@ -547,6 +944,8 @@ def build_families(
                 "shape": shape,
                 "members": member_ids,
                 "status_counts": status_counts,
+                "fixed": fixed,
+                "member_fixed": member_fixed,
                 "variables": variables,
             }
         )
@@ -578,7 +977,8 @@ def dump_config(config: dict[str, Any]) -> str:
     """Serialize the family config with a fixed header and stable ordering."""
     header = (
         "# Strategy families generated by scripts/build_strategy_families.py from specs/*.yaml\n"
-        "# and docs/strategies/*.md. Do not edit by hand; run the script to refresh.\n"
+        "# and docs/strategies/*.md. Variables hold the changeable numbers; fixed and\n"
+        "# member_fixed hold non-variable spec fields. Refresh with the script after spec changes.\n"
     )
     body = yaml.safe_dump(config, sort_keys=False, allow_unicode=True, width=120)
     return header + body
@@ -605,8 +1005,20 @@ def _varying_text(variables: list[dict[str, Any]]) -> str:
     return "; ".join(f"`{var['name']}` ({_format_values(var['values'])})" for var in differing)
 
 
-def render_markdown(config: dict[str, Any]) -> str:
+def _roundtrip_counts(roundtrip: dict[str, Any], family: dict[str, Any]) -> str:
+    family_report = roundtrip.get("families", {}).get(family["id"], {})
+    identical = family_report.get("identical", 0)
+    total = family_report.get("total", len(family.get("members", [])))
+    return f"{identical}/{total}"
+
+
+def render_markdown(
+    config: dict[str, Any],
+    roundtrip: dict[str, Any] | None = None,
+) -> str:
     """Render docs/strategy-families.md from the family config."""
+    if roundtrip is None:
+        roundtrip = check_roundtrip(None, config=config)
     counts = config["counts"]
     lines = [
         "# Strategy families",
@@ -621,12 +1033,20 @@ def render_markdown(config: dict[str, Any]) -> str:
         f"- **{counts['rule_families']} rule families** cover the {counts['done'] + counts['no_signal']} executable specs (done or no signal).",
         f"- **{counts['blocked_families']} blocked families** cover the {counts['blocked']} blocked specs. Blocked specs store no executable entry, exit, stop or target blocks (a placeholder entry block on a few blocked specs is ignored), so they group by the blocker that stops them (`rule`, `data`, `indicator`, `both`), not by a rule shape.",
         "- Each variable has a `default` (the value used by most members; ties go to the first value in sorted order), the `values` seen across the family, a numeric `range` when all set values are numbers, and a `members` map from spec id to its value (`not set` means the spec leaves that field out).",
+        "- Non-variable fields are stored in each family entry as fixed values: `fixed` holds values shared by all members, and `member_fixed` holds per-member values (claim id, creator, title, source, notes, basis text, costs, sizing and other free text or metadata). These are not variables and are not counted as free numbers. For blocked families, `field_states` records members whose `asset`, `timeframe` or `side` field is absent or null, so expansion restores the exact spec field.",
         "- A **free variable** (the free number in the headline) is a variable whose `values` list has more than one value across the family members. Fixed defaults are not free. Free variables can be numbers or value choices such as asset, entry timing, relation, date rule, direction or indicator method.",
+        "",
+        "## How to change a number",
+        "",
+        "1. Preview one change with `.venv/bin/python scripts/build_strategy_families.py --set FAMILY_ID VAR=VALUE`. It prints the rebuilt spec for the first member of the family (add `--member SPEC_ID` for another member) with the new value; the value is parsed as YAML. It writes no files and runs no backtest.",
+        "2. Print a whole family with the values stored in `config/strategy_families.yaml`: `.venv/bin/python scripts/build_strategy_families.py --expand FAMILY_ID` (add `--member SPEC_ID` for one member). Edit a variable value in the family entry of the config, or use `--set`, to change the printed spec.",
+        "3. Check that every rebuilt spec matches `specs/`: `.venv/bin/python scripts/build_strategy_families.py --check-roundtrip`. It reports each spec and every field that differs.",
+        "4. What happens next: these commands only rebuild specs in memory. They write no file in `specs/` and run no backtest. A saved change needs a normal spec edit and backtest through the project pipeline. The config and this page are generated from `specs/`; running `scripts/build_strategy_families.py` again replaces hand edits in the config with the current spec values.",
         "",
         "## Rule families",
         "",
-        "| Family id | Name | Members | Done | No signal | Blocked | Variables that differ |",
-        "| --- | --- | ---: | ---: | ---: | ---: | --- |",
+        "| Family id | Name | Members | Done | No signal | Blocked | Roundtrip | Variables that differ |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     rule_families = sorted(
         (fam for fam in config["families"] if fam["kind"] == "rule"),
@@ -636,14 +1056,15 @@ def render_markdown(config: dict[str, Any]) -> str:
         status = fam["status_counts"]
         lines.append(
             f"| `{fam['id']}` | {fam['name']} | {len(fam['members'])} | {status['done']} | "
-            f"{status['no_signal']} | {status['blocked']} | {_varying_text(fam['variables'])} |"
+            f"{status['no_signal']} | {status['blocked']} | {_roundtrip_counts(roundtrip, fam)} | "
+            f"{_varying_text(fam['variables'])} |"
         )
     lines += [
         "",
         "## Blocked families",
         "",
-        "| Family id | Name | Members | Done | No signal | Blocked | Variables that differ |",
-        "| --- | --- | ---: | ---: | ---: | ---: | --- |",
+        "| Family id | Name | Members | Done | No signal | Blocked | Roundtrip | Variables that differ |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     blocked_families = sorted(
         (fam for fam in config["families"] if fam["kind"] == "blocked"),
@@ -653,7 +1074,32 @@ def render_markdown(config: dict[str, Any]) -> str:
         status = fam["status_counts"]
         lines.append(
             f"| `{fam['id']}` | {fam['name']} | {len(fam['members'])} | {status['done']} | "
-            f"{status['no_signal']} | {status['blocked']} | {_varying_text(fam['variables'])} |"
+            f"{status['no_signal']} | {status['blocked']} | {_roundtrip_counts(roundtrip, fam)} | "
+            f"{_varying_text(fam['variables'])} |"
+        )
+    total_rt = roundtrip.get("total", 0)
+    identical_rt = roundtrip.get("identical", 0)
+    differing = [
+        spec_id for spec_id, item in roundtrip.get("specs", {}).items() if not item.get("identical")
+    ]
+    lines += ["", "## Roundtrip result", ""]
+    lines.append(
+        "`--check-roundtrip` rebuilds every spec from its family entry and compares the parsed YAML "
+        f"with the real file in `specs/`: **{identical_rt} of {total_rt} specs rebuild identical** "
+        f"across {len(roundtrip.get('families', {}))} families; {total_rt - identical_rt} differ. "
+        "Per-family counts are in the Roundtrip column of the two tables above."
+    )
+    if differing:
+        lines.append("")
+        lines.append(
+            "Specs that do not rebuild identical: " + ", ".join(f"`{spec_id}`" for spec_id in sorted(differing))
+            + ". Run `--check-roundtrip` for the exact fields that differ for each spec."
+        )
+    else:
+        lines.append("")
+        lines.append(
+            f"No spec fails to rebuild: 0 of {counts['specs']} specs differ. The fixed values in each family entry "
+            "carry all non-variable fields, so no spec is left out and no spec behaviour is changed to make the check pass."
         )
     lines += [
         "",
@@ -671,7 +1117,8 @@ def render_markdown(config: dict[str, Any]) -> str:
 def build_outputs(root: Path | str | None = None) -> tuple[dict[str, Any], str, str]:
     """Build config and return (config, config_yaml, doc_markdown)."""
     config = build_families(root)
-    return config, dump_config(config), render_markdown(config)
+    roundtrip = check_roundtrip(root, config=config)
+    return config, dump_config(config), render_markdown(config, roundtrip=roundtrip)
 
 
 def write_outputs(root: Path | str | None = None) -> dict[str, Any]:

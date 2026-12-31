@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import re
+import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,7 +18,10 @@ from families.build import (
     CONFIG_RELATIVE_PATH,
     DOC_RELATIVE_PATH,
     build_outputs,
+    check_roundtrip,
+    diff_specs,
     dump_config,
+    expand_family,
     render_markdown,
 )
 
@@ -338,3 +345,264 @@ def test_config_and_doc_are_current(repo_data):
         f"with {config['counts']['free_variables']} free numbers.**"
     )
     assert "366 specs are really" in doc_text.rstrip().splitlines()[-1] or config["counts"]["specs"] != 366
+
+
+MA_FAMILY = "ma-cross-ma-cross-exit-signal-bar-extreme-none-1d-long-5c37cbde"
+BLOCKED_FAMILY = "blocked-rule"
+
+
+def _run_cli(*args):
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build_strategy_families.py"), *args],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _fingerprint():
+    paths = [ROOT / CONFIG_RELATIVE_PATH, ROOT / DOC_RELATIVE_PATH]
+    paths.extend(sorted((ROOT / "specs").glob("*.yaml")))
+    return {
+        str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in paths
+    }
+
+
+def _family(config, family_id):
+    return next(family for family in config["families"] if family["id"] == family_id)
+
+
+def test_expand_family_applies_values_and_overrides(repo_data):
+    config = repo_data["config"]
+    specs = repo_data["specs"]
+    family = _family(config, MA_FAMILY)
+
+    rebuilt = expand_family(config, MA_FAMILY)
+    assert set(rebuilt) == set(family["members"])
+    for spec_id, spec in rebuilt.items():
+        assert spec == specs[spec_id], f"expanded {spec_id} does not match its spec"
+
+    overridden = expand_family(config, MA_FAMILY, overrides={"entry.ma_cross.fast_period": 21})
+    for spec_id, spec in overridden.items():
+        assert spec["entry"][0]["fast_period"] == 21
+        diffs = diff_specs(spec, specs[spec_id])
+        assert [diff["field"] for diff in diffs] == ["entry[0].fast_period"]
+        assert diffs[0]["rebuilt"] == 21
+        assert diffs[0]["spec"] == specs[spec_id]["entry"][0]["fast_period"]
+
+    # Editing a variable member value in the config changes the expanded spec.
+    edited = copy.deepcopy(config)
+    edited_family = _family(edited, MA_FAMILY)
+    variable = next(
+        var for var in edited_family["variables"] if var["name"] == "entry.ma_cross.fast_period"
+    )
+    member_id = edited_family["members"][0]
+    variable["members"][member_id] = 33
+    edited_rebuilt = expand_family(edited, MA_FAMILY, member_ids=[member_id])
+    assert edited_rebuilt[member_id]["entry"][0]["fast_period"] == 33
+    assert specs[member_id]["entry"][0]["fast_period"] != 33
+
+    # Blocked families preserve absent/null metadata fields exactly.
+    blocked = _family(config, BLOCKED_FAMILY)
+    blocked_rebuilt = expand_family(config, BLOCKED_FAMILY)
+    for spec_id, spec in blocked_rebuilt.items():
+        assert spec == specs[spec_id], f"expanded blocked spec {spec_id} differs"
+    absent_id = next(spec_id for spec_id in blocked["members"] if "asset" not in specs[spec_id])
+    null_id = next(
+        spec_id
+        for spec_id in blocked["members"]
+        if "asset" in specs[spec_id] and specs[spec_id]["asset"] is None
+    )
+    assert "asset" not in blocked_rebuilt[absent_id]
+    assert "asset" in blocked_rebuilt[null_id] and blocked_rebuilt[null_id]["asset"] is None
+    blocked_set = expand_family(config, BLOCKED_FAMILY, overrides={"asset": "QQQ"}, member_ids=[absent_id])
+    assert blocked_set[absent_id]["asset"] == "QQQ"
+
+    # Indexed list variables rebuild too.
+    nested_family = next(
+        fam
+        for fam in config["families"]
+        if any(var["name"] == "target.r_ladder.legs[0].r_multiple" for var in fam["variables"])
+    )
+    nested_member = nested_family["members"][0]
+    nested_rebuilt = expand_family(
+        config,
+        nested_family["id"],
+        overrides={"target.r_ladder.legs[0].r_multiple": 3.5},
+        member_ids=[nested_member],
+    )
+    assert nested_rebuilt[nested_member]["target"]["legs"][0]["r_multiple"] == 3.5
+    assert nested_rebuilt[nested_member]["target"]["legs"][0] == {
+        **specs[nested_member]["target"]["legs"][0],
+        "r_multiple": 3.5,
+    }
+
+    with pytest.raises(ValueError, match="no variable"):
+        expand_family(config, MA_FAMILY, overrides={"not.a.variable": 1})
+    with pytest.raises(ValueError, match="unknown family"):
+        expand_family(config, "no-such-family")
+    with pytest.raises(ValueError, match="not a member"):
+        expand_family(config, MA_FAMILY, member_ids=["0000000000000000"])
+
+
+def test_check_roundtrip_matches_every_spec_on_disk_and_fails_loudly(repo_data, monkeypatch):
+    report = check_roundtrip(ROOT)
+    bad = {
+        spec_id: item["diffs"]
+        for spec_id, item in report["specs"].items()
+        if not item["identical"]
+    }
+    if bad:
+        details = []
+        for spec_id, diffs in sorted(bad.items()):
+            family = report["specs"][spec_id]["family"]
+            fields = "; ".join(
+                f"{diff['field']} (rebuilt={diff['rebuilt']!r}, spec={diff['spec']!r})"
+                for diff in diffs
+            )
+            details.append(f"{spec_id} [{family}]: {fields}")
+        pytest.fail(
+            "specs on disk no longer match their strategy family; "
+            "run scripts/build_strategy_families.py after checking the spec change:\n"
+            + "\n".join(details)
+        )
+    assert report["total"] == len(repo_data["specs"]) == 366
+    assert report["identical"] == 366
+    assert report["unmapped"] == []
+    assert len(report["families"]) == len(repo_data["config"]["families"]) == 89
+    for family_id, family_report in report["families"].items():
+        assert family_report["total"] > 0
+        assert family_report["identical"] == family_report["total"], family_id
+
+    # A changed or new spec on disk is reported with exact field differences.
+    changed_specs = copy.deepcopy(repo_data["specs"])
+    family = _family(repo_data["config"], MA_FAMILY)
+    spec_id = family["members"][0]
+    changed_specs[spec_id]["entry"][0]["fast_period"] = 999
+    changed_specs[spec_id]["notes"] = ["changed note"]
+    changed_specs[spec_id]["title"] = "changed title"
+    monkeypatch.setattr("families.build.load_specs", lambda base=None: changed_specs)
+    changed_report = check_roundtrip(ROOT, config=repo_data["config"])
+    assert changed_report["identical"] == 365
+    diffs = changed_report["specs"][spec_id]["diffs"]
+    fields = {diff["field"] for diff in diffs}
+    assert {"entry[0].fast_period", "notes[0]", "title"} <= fields
+    assert changed_report["families"][MA_FAMILY]["identical"] == len(family["members"]) - 1
+
+    changed_specs["ffffffffffffffff"] = dict(changed_specs[spec_id], claim_id="ffffffffffffffff")
+    new_report = check_roundtrip(ROOT, config=repo_data["config"])
+    assert new_report["unmapped"] == ["ffffffffffffffff"]
+    assert new_report["specs"]["ffffffffffffffff"]["identical"] is False
+
+
+def test_expand_cli_prints_family_and_member_specs_from_config(repo_data):
+    family = _family(repo_data["config"], MA_FAMILY)
+    before = _fingerprint()
+    result = _run_cli("--expand", MA_FAMILY)
+    assert result.returncode == 0, result.stderr
+    docs = list(yaml.safe_load_all(result.stdout))
+    assert len(docs) == len(family["members"])
+    assert {doc["claim_id"] for doc in docs} == set(family["members"])
+    assert result.stdout.count("# family:") == len(family["members"])
+
+    member_id = family["members"][0]
+    one = _run_cli("--expand", MA_FAMILY, "--member", member_id)
+    assert one.returncode == 0, one.stderr
+    assert yaml.safe_load(one.stdout) == repo_data["specs"][member_id]
+    assert _fingerprint() == before
+
+
+def test_set_cli_prints_new_spec_without_writing_files(repo_data):
+    family = _family(repo_data["config"], MA_FAMILY)
+    member_id = family["members"][0]
+    before = _fingerprint()
+    result = _run_cli("--set", MA_FAMILY, "entry.ma_cross.fast_period=21", "--member", member_id)
+    assert result.returncode == 0, result.stderr
+    assert "# no spec file written; no backtest run" in result.stdout
+    data = yaml.safe_load(result.stdout)
+    assert data["claim_id"] == member_id
+    assert data["entry"][0]["fast_period"] == 21
+    diffs = diff_specs(data, repo_data["specs"][member_id])
+    assert [diff["field"] for diff in diffs] == ["entry[0].fast_period"]
+    assert diffs[0]["rebuilt"] == 21
+
+    # Without --member, the default is the first family member.
+    default_set = _run_cli("--set", MA_FAMILY, "entry.ma_cross.fast_period=22")
+    assert default_set.returncode == 0, default_set.stderr
+    assert yaml.safe_load(default_set.stdout)["claim_id"] == member_id
+    assert yaml.safe_load(default_set.stdout)["entry"][0]["fast_period"] == 22
+
+    # Values are parsed as YAML scalars, including booleans and indexed paths.
+    bool_set = _run_cli(
+        "--set",
+        "pair-flip-pair-flip-exit-pair-none-none-1d-both-aa5efa67",
+        "entry.pair_flip.flat_between_legs=false",
+    )
+    assert bool_set.returncode == 0, bool_set.stderr
+    assert yaml.safe_load(bool_set.stdout)["entry"][0]["flat_between_legs"] is False
+
+    nested_family = next(
+        fam
+        for fam in repo_data["config"]["families"]
+        if any(var["name"] == "target.r_ladder.legs[0].r_multiple" for var in fam["variables"])
+    )
+    nested_member = nested_family["members"][0]
+    nested_set = _run_cli(
+        "--set",
+        nested_family["id"],
+        "target.r_ladder.legs[0].r_multiple=3.5",
+        "--member",
+        nested_member,
+    )
+    assert nested_set.returncode == 0, nested_set.stderr
+    nested_data = yaml.safe_load(nested_set.stdout)
+    assert nested_data["target"]["legs"][0]["r_multiple"] == 3.5
+    assert nested_data["target"]["legs"][1:] == repo_data["specs"][nested_member]["target"]["legs"][1:]
+
+    blocked_set = _run_cli("--set", BLOCKED_FAMILY, "asset=QQQ")
+    assert blocked_set.returncode == 0, blocked_set.stderr
+    assert yaml.safe_load(blocked_set.stdout)["asset"] == "QQQ"
+
+    bad_var = _run_cli("--set", MA_FAMILY, "no.such.variable=1")
+    assert bad_var.returncode == 2
+    assert "no variable" in bad_var.stderr
+    bad_family = _run_cli("--set", "no-such-family", "asset=SPY")
+    assert bad_family.returncode == 2
+    bad_assignment = _run_cli("--set", MA_FAMILY, "entry.ma_cross.fast_period")
+    assert bad_assignment.returncode == 2
+    assert _fingerprint() == before
+
+
+def test_check_roundtrip_cli_reports_per_spec_and_fields(repo_data):
+    family = _family(repo_data["config"], MA_FAMILY)
+    member_id = family["members"][0]
+    result = _run_cli("--check-roundtrip")
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.splitlines()
+    assert lines[0] == "roundtrip: 366/366 specs rebuild identical across 89 families; 0 differ"
+    assert f"family {MA_FAMILY}: {len(family['members'])}/{len(family['members'])} identical" in lines
+    assert f"  OK   {member_id}" in lines
+    assert "DIFF" not in result.stdout
+
+
+def test_fixed_fields_and_doc_explain_roundtrip(repo_data):
+    config = repo_data["config"]
+    doc_text = repo_data["doc_text"]
+    for family in config["families"]:
+        assert isinstance(family["fixed"], dict)
+        assert isinstance(family["member_fixed"], dict)
+        assert set(family["member_fixed"]) <= set(family["members"])
+    blocked_vars = [
+        variable
+        for family in config["families"]
+        if family["kind"] == "blocked"
+        for variable in family["variables"]
+    ]
+    assert any("field_states" in variable for variable in blocked_vars)
+    assert "## How to change a number" in doc_text
+    assert "--set FAMILY_ID VAR=VALUE" in doc_text
+    assert "--check-roundtrip" in doc_text
+    assert "## Roundtrip result" in doc_text
+    assert "**366 of 366 specs rebuild identical** across 89 families; 0 differ" in doc_text
+    assert "Roundtrip" in doc_text

@@ -2,6 +2,13 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-31 (Strategy families roundtrip: config drives expansion; 366/366 specs rebuild identical)
+
+- Extended `config/strategy_families.yaml` entries with `fixed` (non-variable fields shared by all members) and `member_fixed` (per-member non-variable fields such as claim id, creator, source URL, title, notes, basis text, costs, sizing and other free text or metadata). Blocked-family variables record `field_states` for absent/null `asset`, `timeframe` and `side` fields that rule cards or missing metadata supplied, so expansion restores the exact spec field (or leaves it out). No fields that change rule behaviour were added or edited. No edits to `specs/`, `docs/strategies/`, `data/backtest/`, `data/scorecards/`, `src/site/`, `docs/site.md`, `README.md` or site output; no fee/cost/threshold/cap change; no backtest or paid spend.
+- Added `expand_family`, `diff_specs`, `check_roundtrip`, `load_config` and `dump_spec_yaml` in `src/families/build.py`. `scripts/build_strategy_families.py` now supports `--expand FAMILY_ID [--member SPEC_ID]` (prints rebuilt member spec YAML), `--check-roundtrip` (per family and per spec; lists exact differing field paths) and `--set FAMILY_ID VAR=VALUE [--member SPEC_ID]` (prints one rebuilt spec with the new value, writes no files, runs no backtest). `--check` still detects stale config/doc.
+- Roundtrip result: **366 of 366 specs rebuild identical** across **89 families** (85 rule + 4 blocked); **0 differ**. Counts unchanged: 155 done, 2 no signal, 209 blocked; 697 variable entries; **49 free variables** (12 numeric). `docs/strategy-families.md` adds a per-family Roundtrip column, a "How to change a number" section and the roundtrip result; the headline is unchanged: "366 specs are really 89 families, with 49 free numbers."
+- Tests added in `tests/test_strategy_families.py` for expand/override, config-driven variable edits, blocked absent/null fields, indexed list variables, roundtrip over every spec on disk (fails loudly with spec ids and differing fields), changed/new spec detection, `--expand`/`--set`/`--check-roundtrip` CLI output, no file writes and doc/fixed fields. Rebased on `319e4efd5` after the site two-part split; no overlap in our files. Checks: full `.venv/bin/python -m pytest -q` exit 0; `.venv/bin/python scripts/validate.py --samples` exit 0; `scripts/build_strategy_families.py --check` and `--check-roundtrip` exit 0.
+
 ## 2026-12-31 (Site two-part split: Creators vs Strategies and ideas)
 
 - Site and docs split into two parts; no rule, spec, fee, cost, threshold, cap or backtest changed; no new backtest run. Rebased on `main` (`f830d4ad`).
