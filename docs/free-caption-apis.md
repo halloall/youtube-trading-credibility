@@ -240,9 +240,28 @@ Manual run:
 
 - GitHub: **Actions -> YouTube free caption APIs drain (scheduled) -> Run
   workflow** (optional `force` to bypass the repeated-failure guard, optional
-  `limit` 1-12; the workflow always uses the guard and the 12-video cap).
+  `limit` 1-12; the workflow always uses the guard, the 12-video cap and
+  `--live`).
 - Local: `make free-captions-drain LIMIT=12` (or the CLI below with `--live
-  --limit 12`); add `--scheduled --force` to test the same guarded path.
+  --limit 12`); add `--scheduled --live --force` to test the same guarded
+  path.
+
+First real scheduled run (manual dispatch, run `53057920738`, 2026-12-31
+23:50 UTC, data commit `6ad156792`):
+
+- 12 videos selected (the 12-video cap), **1 transcribed**: `xhhA7sQ_d9A`
+  (美股投资网, manual `zh-Hans`, 4,742 chars, `route: transcribeyoutube`),
+  8 no_transcript, 3 failed (those rows stay on `route: whisper`).
+- Queue **74 -> 73**; remaining effective minutes **1700.4 -> 1685.5**.
+- Status line in the run summary: `free-caption-status: videos_done=1 |
+  source=transcribeyoutube=1 | queue=74 -> 73 |
+  effective_minutes_left=1685.5 | counters=transcribeyoutube 13/100
+  (h 5/30, m 5/5); socialtap 25/25; powerfetch 96/100 (m 11/90)`.
+- State file after the run (UTC day 2026-12-31): transcribeyoutube 13/100 day
+  (5/30 hour, 5/5 minute), SocialTap 25/25 (out for the day), Powerfetch
+  96/100 day (11/90 minute). `push_data_changes.py` committed and pushed the
+  7 changed `data/youtube` paths with fetch+rebase retry; no claim, spec,
+  backtest, scorecard or site file changed.
 
 ## Commands
 
