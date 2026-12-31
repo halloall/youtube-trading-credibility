@@ -867,7 +867,10 @@ def build_symbol_frame(
         sessions_after_cutoff[0].date() if len(sessions_after_cutoff) else first_day
     )
     history_note: str | None = None
-    if first_day > expected_first_day:
+    if (
+        first_day > expected_first_day
+        and (pd.Timestamp(first_day) - pd.Timestamp(expected_first_day)).days > 7
+    ):
         history_note = (
             f"Free-source 1h history starts {first_day}, later than the newest-2-year "
             f"window start {expected_first_day} (new listing or ticker history start). "

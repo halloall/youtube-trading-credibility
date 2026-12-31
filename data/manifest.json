@@ -7677,7 +7677,7 @@
       "failed_sources": [],
       "partial": false,
       "notes": [
-        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-29T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-29T20:30:00+00:00). Free public sources only; no API key and no paid data. Free-source 1h history starts 2024-12-31, later than the newest-2-year window start 2024-12-30 (new listing or ticker history start). All available bars inside the window are stored; no earlier history was added.",
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-29T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-29T20:30:00+00:00). Free public sources only; no API key and no paid data. Free-source 1h history starts 2024-12-31; the incomplete 2026-12-30 session from Yahoo 1h (6 of 7 bars, last raw bar 2026-12-30T19:30:00+00:00) was dropped, so the stored file ends 2026-12-29. No bar is invented.",
         "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 13, Yahoo 5m 2; Yahoo zero-volume bars replaced: 0. No bar was interpolated. On 2 early-close bar(s) (2026-11-27, 2026-12-24), Yahoo 5m stops at 12:45 ET. The early-close 12:30 ET bar is 30 minutes long (12:30-13:00 ET), not 60. It uses 4 of 6 5m bars = 20 of 30 minutes and misses the last 10 minutes (12:50-13:00 ET). Its high, low, close and volume cover only 12:30-12:50 ET; no bar is invented.",
         "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.17%, median 0.01%, tolerance 5%)."
       ],
@@ -7709,8 +7709,15 @@
           "last_bar": "2026-12-29T20:30:00+00:00",
           "first_session": "2024-12-31",
           "last_session": "2026-12-29",
-          "shorter_than_window": true,
-          "note": "Free-source 1h history starts 2024-12-31, later than the newest-2-year window start 2024-12-30 (new listing or ticker history start). All available bars inside the window are stored; no earlier history was added."
+          "shorter_than_window": false,
+          "note": "First stored bar 2024-12-31 is inside the newest-2-year window. Yahoo 1h returned an incomplete 2026-12-30 session (6 of 7 bars, last raw bar 2026-12-30T19:30:00+00:00); the incomplete final session was dropped, so the stored file ends 2026-12-29. No bar is invented.",
+          "incomplete_last_session": {
+            "session_date": "2026-12-30",
+            "bars_expected": 7,
+            "bars_returned": 6,
+            "last_raw_bar": "2026-12-30T19:30:00+00:00",
+            "action": "dropped incomplete final session"
+          }
         },
         "fill_sources": [
           "HF syncster-data/historical-market-data 1m derived 1h",
@@ -10998,8 +11005,9 @@
         },
         "zero_volume_rows_replaced": 0,
         "partial_early_close_buckets": 2,
-        "history_note": "Free-source 1h history starts 2024-12-31, later than the newest-2-year window start 2024-12-30 (new listing or ticker history start). All available bars inside the window are stored; no earlier history was added.",
-        "failed_sources": []
+        "history_note": null,
+        "failed_sources": [],
+        "final_session_note": "Yahoo 1h returned 6 of 7 bars for 2026-12-30 (last raw bar 2026-12-30T19:30:00+00:00); the incomplete final session was dropped, so the stored file ends 2026-12-29."
       },
       {
         "symbol": "BALL",

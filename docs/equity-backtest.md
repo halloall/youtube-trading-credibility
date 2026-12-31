@@ -17,11 +17,11 @@ numbers.
 A separate offline builder in `src/marketdb/resample_intraday.py` creates
 stored 1-hour equity files for QQQ and SPY from the stored 5m and 1m files
 already in `data/intraday/`. That raises stored 1-hour equity coverage from
-one symbol (IWM) to three symbols (IWM, QQQ, SPY). A later free fetch adds
-eight more equity/ETF symbols used by the done specs (AAPL, ES, GLD, MLM, TLT,
-TSLA, USO, VIXY), raising stored 1-hour equity coverage to eleven symbols. The
-equity loader still reads only stored 1-hour files at run time and never
-resamples on demand.
+one symbol (IWM) to three symbols (IWM, QQQ, SPY). Two later free fetches add
+40 more equity/ETF symbols: pass 1 adds eight symbols used by the done specs
+(AAPL, ES, GLD, MLM, TLT, TSLA, USO, VIXY) and pass 2 adds 32 ranked symbols,
+raising stored 1-hour equity coverage to 43 symbols. The equity loader still
+reads only stored 1-hour files at run time and never resamples on demand.
 
 ## Reused engine rules
 
@@ -59,7 +59,7 @@ and does not resample bars when a backtest runs.
   `data/daily/ticker=<SYMBOL>/part.parquet`. The loader leaves out 6 crypto
   series (`BNB-USD`, `BTC-USD`, `DOGE-USD`, `ETH-USD`, `SOL-USD`, `XRP`) and
   the index/FX series `DXY`, `EURUSD`, `VIX` and `VIX3M`.
-- **1-hour:** eleven stored equity symbols. Three existed before this pass:
+- **1-hour:** 43 stored equity symbols. Three existed before the resampler:
   - **IWM** (existing file):
     `data/intraday/interval=1h/symbol=IWM/part.parquet`, 5,084 bars from
     2024-02-01T14:30:00Z to 2026-12-29T20:30:00Z. This file did not change.
@@ -69,13 +69,24 @@ and does not resample bars when a backtest runs.
   - **SPY** (new resampled file):
     `data/intraday/interval=1h/symbol=SPY/part.parquet`, 16,498 bars from
     2016-01-04T15:00:00Z to 2026-12-28T20:00:00Z.
-  - **New free fetch (8 symbols, 2026-12-31):**
+  - **Pass 1 free fetch (8 symbols, 2026-12-31):**
     `data/intraday/interval=1h/symbol=<SYM>/part.parquet` for AAPL, ES, GLD,
     MLM, TLT, TSLA, USO and VIXY. Each file has 3,492 bars from
     2024-12-31T14:30:00Z to 2026-12-30T20:30:00Z. Full sessions have 7 bars
     (09:30 to 15:30 New York); early closes have 4 bars. Sources, fills and
     validation are below.
-- **Symbols with no 1-hour bars:** the other 516 daily stock/ETF symbols have
+  - **Pass 2 ranked free fetch (32 symbols, 2026-12-31):** 29 symbols
+    (AMD, AMZN, ANET, ARM, BALL, CB, CBOE, CME, COIN, DIA, ETR, GOOGL, GS,
+    IBKR, IEX, LH, MAR, META, MRVL, MSFT, MU, NFLX, NVDA, PLTR, PM, RKLB, RL,
+    SHOP, TSM) have 3,492 bars from 2024-12-31T14:30:00Z to
+    2026-12-30T20:30:00Z. Three have shorter or shifted ranges: XYZ has 3,408
+    bars from 2025-01-21T14:30:00Z to 2026-12-30T20:30:00Z (free-source 1h
+    history starts later than the window), SPCX has 960 bars from
+    2026-06-15T13:30:00Z to 2026-12-30T20:30:00Z (new listing), and ALL has
+    3,485 bars from 2024-12-31T14:30:00Z to 2026-12-29T20:30:00Z (Yahoo 1h
+    returned an incomplete 2026-12-30 session, 6 of 7 bars, so it was dropped;
+    no bar was invented). Total 32 files, 109,121 bars, 2,815,601 bytes.
+- **Symbols with no 1-hour bars:** the other 484 daily stock/ETF symbols have
   no stored 1-hour bars. The equity path leaves them out of 1-hour tests and
   raises `MissingEquityBarsError` if a spec asks for one of them. It never
   falls back to 5-minute bars and never resamples daily bars to 1 hour.
@@ -84,25 +95,24 @@ and does not resample bars when a backtest runs.
   stored daily `CL` file is Colgate-Palmolive equity data. The done-spec 1h
   fetch also skips `CL` for the same reason and does not overwrite it.
 
-### Coverage before the resampler, after the resampler, and after the done-spec fetch (2026-12-31)
+### Coverage before the resampler, after the resampler, and after the two free 1-hour fetch passes (2026-12-31)
 
-| Coverage measure | Before resampler | After resampler | After done-spec 1h fetch (2026-12-31) |
-| --- | ---: | ---: | ---: |
-| Daily stock/ETF tickers | 527 | 527 | 527 |
-| Daily stock/ETF tickers with stored 1h bars | 1 | 3 | 11 |
-| Daily stock/ETF tickers without 1h bars | 526 | 524 | 516 |
-| Stored 1h equity symbols | IWM | IWM, QQQ, SPY | IWM, QQQ, SPY, AAPL, ES, GLD, MLM, TLT, TSLA, USO, VIXY |
-| Stored 1h equity bars | 5,084 | 23,328 | 51,264 |
-| Stored 1h files (includes CL futures) | 2 | 4 | 12 |
-| All intraday Parquet files | 12 | 14 | 22 |
-| All intraday rows | 5,606,977 | 5,625,221 | 5,653,157 |
+| Coverage measure | Before resampler | After resampler | After pass 1 (8 symbols) | After pass 2 (32 ranked symbols) |
+| --- | ---: | ---: | ---: | ---: |
+| Daily stock/ETF tickers | 527 | 527 | 527 | 527 |
+| Daily stock/ETF tickers with stored 1h bars | 1 | 3 | 11 | 43 |
+| Daily stock/ETF tickers without 1h bars | 526 | 524 | 516 | 484 |
+| Stored 1h equity symbols | 1 | 3 | 11 | 43 |
+| Stored 1h equity bars | 5,084 | 23,328 | 51,264 | 160,385 |
+| Stored 1h files (includes CL futures) | 2 | 4 | 12 | 44 |
+| All intraday Parquet files | 12 | 14 | 22 | 54 |
+| All intraday rows | 5,606,977 | 5,625,221 | 5,653,157 | 5,762,278 |
 
-`equity_1h_coverage(root)` returns the available 1-hour symbols, the excluded
-non-equity symbols and the list of daily stock/ETF symbols without 1-hour
-bars. After the done-spec fetch it returns `available = ["AAPL", "ES", "GLD",
-"IWM", "MLM", "QQQ", "SPY", "TLT", "TSLA", "USO", "VIXY"]`,
-`daily_equity_count = 527`, `missing_count = 516` and `CL` in
-`excluded_non_equity`.
+Pass 2 adds 32 files, 109,121 bars and 2,815,601 bytes: 51,264 + 109,121 =
+160,385 stored 1h equity bars. `equity_1h_coverage(root)` returns the available
+1-hour symbols (IWM, QQQ, SPY plus the 8 pass-1 and 32 pass-2 symbols listed
+above; 43 total), `daily_equity_count = 527`, `missing_count = 484` and `CL`
+in `excluded_non_equity`.
 
 ### New resampled 1-hour files
 
@@ -153,27 +163,30 @@ The closing hour (15:00-16:00 New York) is a complete hour and is kept. Each
 full session therefore has 6 one-hour bars. Existing IWM bars start at 09:30
 New York and have 7 bars per full day; that file was not changed.
 
-The 1-hour sample is still narrow: eleven symbols (IWM, QQQ, SPY plus eight
-stocks/ETFs added by the done-spec fetch), not the full stock universe. IWM is
-about 2.9 years (2024-02-01 start), SPY is about 10.9 years (2016-01-04
-start), QQQ is about 1.2 years (2025-10-28 start), and the eight new files
-cover only the newest 2 years (2024-12-31 to 2026-12-30). Treat 1-hour results
-as tests of these symbols, not as a broad stock-market result. Daily tests can
+The 1-hour sample is wider but still narrow: 43 symbols (IWM, QQQ, SPY plus 40
+symbols added by the two free fetch passes), not the full stock universe. IWM
+is about 2.9 years (2024-02-01 start), SPY is about 10.9 years (2016-01-04
+start), and QQQ is about 1.2 years (2025-10-28 start). The 40 fetched files
+cover only the newest 2 years: 37 files have 3,492 bars (2024-12-31 to
+2026-12-30), XYZ has 3,408 bars from 2025-01-21, SPCX has 960 bars from
+2026-06-15, and ALL has 3,485 bars ending 2026-12-29. Treat 1-hour results as
+tests of these symbols, not as a broad stock-market result. Daily tests can
 use the full stored history of each symbol.
 
 Stored daily and intraday bars are used as stored OHLC (unadjusted). The engine
 does not adjust for dividends or splits beyond what is already in the stored
 bars.
 
-## New free 1-hour fetch for done-spec symbols (2026-12-31)
+## Free 1-hour fetch passes (2026-12-31)
 
-`src/marketdb/fetch_equity_1h.py` adds stored 1-hour bars for the equity/ETF
-tickers used by the 147 done specs. It uses only free public sources that need
-no API key. It ran from a GitHub Actions job
-(`.github/workflows/fetch-equity-1h.yml`, temporary and deleted in the cleanup
-commit), not from a local download.
+`src/marketdb/fetch_equity_1h.py` adds stored 1-hour bars from free public
+sources that need no API key. It ran from GitHub Actions jobs (temporary
+workflows, deleted in cleanup commits), not from local downloads. Pass 1
+covered the equity/ETF tickers used by the 147 done specs. Pass 2 used the
+remaining room in the 40-symbol cap to add the top-ranked 32 symbols across
+all specs and claims.
 
-### Universe, cap and exclusions
+### Pass 1: done-spec universe (8 symbols)
 
 - **Done specs:** 147 specs with status `done` in
   `data/backtest/summary.json`. Their assets (pair legs split) are AAPL,
@@ -189,10 +202,12 @@ commit), not from a local download.
   crude oil futures (`CL=F`), not Colgate-Palmolive equity; the fetcher does
   not overwrite it. The daily `CL` file is Colgate-Palmolive and is used by
   two done daily specs.
-- **Hard cap:** at most 40 new symbols per pass (`MAX_NEW_SYMBOLS = 40`).
-  This pass selected 8, skipped 0 for the cap and dropped 0 files. A second
-  run is a no-op: all selected symbols already have 1h files, no file is
-  written and the manifest is unchanged.
+- **Hard cap:** 40 new symbols total across both passes
+  (`TOTAL_CAP_NEW_SYMBOLS = 40`; pass 2 had 32 slots left,
+  `MAX_NEW_SYMBOLS = 32`). Pass 1 selected 8, skipped 0 for the cap and
+  dropped 0 files. After pass 2, 40 symbols are used and 0 remain. A rerun is
+  a no-op: all 40 selected symbols already have 1h files, the plan selects
+  none and writes nothing.
 - **Newest 2 years only:** each new file covers 2024-12-31T14:30:00Z to
   2026-12-30T20:30:00Z (window cutoff is the last bar minus 2 calendar years).
   No earlier history was added.
@@ -215,10 +230,14 @@ and fills missing or zero-volume timestamps from two free routes:
 2. **Yahoo 5m aggregated to 1h** for the recent remainder after 2026-10-23:
    Yahoo 5m `period=60d`, regular session, aggregated only into complete 1h
    NYSE buckets. On 2026-11-27 and 2026-12-24 (early closes), Yahoo 5m for
-   ES, GLD, MLM, USO and VIXY stops at 12:45 ET; the 12:30 1h bar uses the 4
-   available 5m bars (40 of 60 minutes, no bars invented). AAPL, TLT and TSLA
-   have the full 6 5m bars on those days. Every other Yahoo 5m bucket used is
-   complete; a partial bucket on a normal session is rejected.
+   ES, GLD, MLM, USO and VIXY stops at 12:45 ET. On an early close the 12:30
+   ET bar covers 12:30-13:00 ET (30 minutes, not 60; 6 of 6 5m bars when
+   complete). In the partial case the bar uses 4 of 6 5m bars = 20 of 30
+   minutes and misses the last 10 minutes (12:50-13:00 ET): its high, low,
+   close and volume cover only 12:30-12:50 ET; its close is not the 13:00 ET
+   close and volume misses the last 10 minutes. No bar is invented. AAPL, TLT
+   and TSLA have the full 6 5m bars on those days. Every other Yahoo 5m bucket
+   used is complete; a partial bucket on a normal session is rejected.
 
 Yahoo 1h bars win on overlaps; fill bars only replace missing or zero-volume
 timestamps. No bar is interpolated, and no raw 1m data is stored. In total:
@@ -264,19 +283,159 @@ in this pass. Checks and results:
 - **Manifest:** each file has an `intraday_1h_<SYMBOL>` entry in
   `data/manifest.json` with rows, date range, compression, sources, license
   note, fill counts, validation metrics and notes. A top-level
-  `equity_1h_fetch` block records the pass universe, cap, skipped symbols and
-  reasons, new files and dropped list.
+  `equity_1h_fetch` block records the latest pass universe, cap, skipped
+  symbols and reasons, new files and dropped list; the pass-1 block is kept in
+  `equity_1h_fetch_passes`. A top-level `equity_1h_early_close_1230` block and
+  every `intraday_1h_<SYMBOL>` entry record the early-close 12:30 ET bar case
+  for every affected symbol (19 of 43 after pass 2), with the full cost of a
+  partial bar; the other 21 symbols are listed with 0 partial buckets.
 
 No paid source, no API key, no threshold, cost or spec change was used.
 
-## Rerun of two done specs on newly covered symbols (unchanged)
+### Pass 2: ranked 32-symbol fetch (2026-12-31)
 
-Two done specs on newly covered symbols were rerun unchanged through the
-equity path (`run_equity_backtest`, random control 200 runs, seed 20261229).
-Both are long daily rules on stored daily bars, so the new 1h files do not
-change their input data. Both reproduce the existing stored result exactly
-(trades, profit factor, total return and drawdown). Long trades pay no borrow
-fee.
+Candidate ranking: all stored daily stock/ETF symbols without a 1h file and
+not excluded by the equity rules (515 candidates after the 11 covered symbols
+and the `CL` collision were removed). Rank key: `(-spec_count, -claim_count,
+ticker)`, where `spec_count` counts every `specs/*.yaml` spec of any status
+for the symbol (pair legs split) and `claim_count` counts claims in
+`data/claims/index.jsonl` whose `assets/rules_normalised.asset` is the symbol.
+Spec count comes first; claim count breaks ties; ticker breaks remaining ties.
+All 147 done specs use only already-covered symbols, so no done-spec asset was
+a pass-2 candidate. The ranking is stored in
+`equity_1h_fetch.universe.ranking_top_40` and `ranking_rule`; the selected
+order is:
+
+| Rank | Symbol | Specs (all) | Claims | Result |
+| ---: | --- | ---: | ---: | --- |
+| 1 | META | 3 | 16 | stored |
+| 2 | AMD | 2 | 37 | stored |
+| 3 | RKLB | 2 | 6 | stored |
+| 4 | NVDA | 1 | 77 | stored |
+| 5 | MSFT | 1 | 24 | stored |
+| 6 | TSM | 1 | 13 | stored |
+| 7 | MRVL | 1 | 1 | stored |
+| 8 | XYZ | 0 | 60 | stored |
+| 9 | COIN | 0 | 46 | stored |
+| 10 | PM | 0 | 39 | stored |
+| 11 | GOOGL | 0 | 32 | stored |
+| 12 | MU | 0 | 30 | stored |
+| 13 | MAR | 0 | 29 | stored |
+| 14 | CME | 0 | 26 | stored |
+| 15 | AMZN | 0 | 19 | stored |
+| 16 | LH | 0 | 17 | stored |
+| 17 | PLTR | 0 | 16 | stored |
+| 18 | ARM | 0 | 10 | stored |
+| 19 | DIA | 0 | 7 | stored |
+| 20 | SPCX | 0 | 7 | stored |
+| 21 | CB | 0 | 6 | stored |
+| 22 | IBKR | 0 | 6 | stored |
+| 23 | RL | 0 | 6 | stored |
+| 24 | ALL | 0 | 5 | stored |
+| 25 | BALL | 0 | 5 | stored |
+| 26 | CBOE | 0 | 5 | stored |
+| 27 | ETR | 0 | 5 | stored |
+| 28 | GS | 0 | 5 | stored |
+| 29 | NFLX | 0 | 5 | stored |
+| 30 | IEX | 0 | 4 | stored |
+| 31 | SHOP | 0 | 4 | stored |
+| 32 | ANET | 0 | 3 | stored |
+| 33 | JPM | 0 | 3 | cap-skipped |
+| 34 | KO | 0 | 3 | cap-skipped |
+| 35 | MCD | 0 | 3 | cap-skipped |
+| 36 | PEP | 0 | 3 | cap-skipped |
+| 37 | REG | 0 | 3 | cap-skipped |
+| 38 | AMP | 0 | 2 | cap-skipped |
+| 39 | DD | 0 | 2 | cap-skipped |
+| 40 | DOW | 0 | 2 | cap-skipped |
+
+The cap stopped selection at rank 32. Ranks 33-40 and 475 other eligible
+symbols (483 total) were cap-skipped, not failures; all 483 are listed in
+`equity_1h_fetch.cap_skipped`. `skipped` has 11 exclusions (6 crypto pairs, 4
+index/FX series, and the `CL` futures collision). None of the 32 is used by a
+done spec: META, AMD, RKLB, NVDA, MSFT, TSM and MRVL have specs, but all are
+blocked specs, not done specs.
+
+Budget: `pass_budget` records total cap 40, previous pass 8, max new this pass
+32, selected 32, stored 32, used after this pass 40, remaining 0. All 32 files
+were fetched and validated; `dropped` is `[]`. Pass 2 reuses the same Yahoo 1h
+primary, syncster 1m derived 1h fill and Yahoo 5m aggregated 1h fill routes,
+newest-2-year window, zstd level 17, schema/dtypes and validation as pass 1.
+Pass 2 totals: 109,121 bars, 2,815,601 bytes; sources: 108,542 Yahoo 1h bars
+used, 505 syncster 1h fills, 74 Yahoo 5m 1h fills, 129 zero-volume Yahoo rows
+replaced. No bar was interpolated and no raw 1m data was stored.
+
+| Symbol | Rows | Yahoo 1h bars used | Syncster 1h fills | Yahoo 5m 1h fills | Zero-volume Yahoo bars replaced | Early-close partial 5m buckets | Max intraday vs daily close diff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| META | 3,492 | 3,468 | 21 | 3 | 10 | 0 | 0.29% |
+| AMD | 3,492 | 3,471 | 19 | 2 | 7 | 0 | 1.43% |
+| RKLB | 3,492 | 3,473 | 17 | 2 | 5 | 0 | 0.52% |
+| NVDA | 3,492 | 3,465 | 24 | 3 | 13 | 0 | 0.43% |
+| MSFT | 3,492 | 3,467 | 22 | 3 | 11 | 0 | 0.72% |
+| TSM | 3,492 | 3,476 | 13 | 3 | 1 | 2 | 0.84% |
+| MRVL | 3,492 | 3,473 | 17 | 2 | 5 | 0 | 0.33% |
+| XYZ | 3,408 | 3,391 | 15 | 2 | 2 | 2 | 0.57% |
+| COIN | 3,492 | 3,474 | 16 | 2 | 4 | 0 | 0.40% |
+| PM | 3,492 | 3,474 | 16 | 2 | 3 | 2 | 0.53% |
+| GOOGL | 3,492 | 3,471 | 18 | 3 | 7 | 0 | 0.38% |
+| MU | 3,492 | 3,472 | 18 | 2 | 6 | 0 | 0.61% |
+| MAR | 3,492 | 3,476 | 14 | 2 | 2 | 0 | 0.21% |
+| CME | 3,492 | 3,477 | 13 | 2 | 1 | 0 | 0.86% |
+| AMZN | 3,492 | 3,476 | 14 | 2 | 2 | 0 | 0.92% |
+| LH | 3,492 | 3,477 | 13 | 2 | 0 | 2 | 1.06% |
+| PLTR | 3,492 | 3,474 | 16 | 2 | 4 | 0 | 0.27% |
+| ARM | 3,492 | 3,474 | 16 | 2 | 4 | 0 | 0.28% |
+| DIA | 3,492 | 3,476 | 14 | 2 | 1 | 2 | 0.24% |
+| SPCX | 960 | 958 | 0 | 2 | 0 | 0 | 4.44% |
+| CB | 3,492 | 3,474 | 14 | 4 | 3 | 2 | 0.60% |
+| IBKR | 3,492 | 3,475 | 15 | 2 | 3 | 0 | 0.67% |
+| RL | 3,492 | 3,473 | 17 | 2 | 4 | 2 | 0.16% |
+| ALL | 3,485 | 3,470 | 13 | 2 | 0 | 2 | 0.17% |
+| BALL | 3,492 | 3,472 | 16 | 4 | 5 | 2 | 0.13% |
+| CBOE | 3,492 | 3,475 | 15 | 2 | 2 | 2 | 0.82% |
+| ETR | 3,492 | 3,476 | 14 | 2 | 1 | 2 | 0.34% |
+| GS | 3,492 | 3,477 | 13 | 2 | 0 | 2 | 0.27% |
+| NFLX | 3,492 | 3,464 | 26 | 2 | 14 | 0 | 0.32% |
+| IEX | 3,492 | 3,472 | 17 | 3 | 5 | 2 | 0.33% |
+| SHOP | 3,492 | 3,474 | 16 | 2 | 4 | 0 | 0.62% |
+| ANET | 3,492 | 3,477 | 13 | 2 | 0 | 2 | 0.33% |
+
+All 32 files pass validation: 0 duplicate timestamps, 0 missing bars on the
+XNYS 1h grid, 0 off-grid bars, 0 zero-volume bars, exact QQQ/SPY schema and
+dtypes, Parquet zstd 17. Split-adjusted check against stored daily closes:
+maximum relative difference 4.44% (SPCX, 1 day over 1%); AMD 1.43% (1 day) and
+LH 1.06% (1 day) are the only other symbols over 1%; all are under the 5%
+tolerance, and no split factor mismatch occurred in the 2-year window.
+History: 29 files span 2024-12-31..2026-12-30; XYZ starts 2025-01-21 (3,408
+bars), SPCX starts 2026-06-15 (960 bars, new listing), ALL ends 2026-12-29
+(3,485 bars; Yahoo 1h returned 6 of 7 bars for 2026-12-30, so the incomplete
+final session was dropped, no bar invented). `tests/test_backtest_equity.py`
+covers all 43 available symbols (missing 484), with exact 3,492-bar checks for
+pass 1 and range checks for the shorter pass-2 files.
+
+Early close: on 2026-11-27 and 2026-12-24 (early closes), Yahoo 5m stops at
+12:45 ET for 14 pass-2 symbols (TSM, XYZ, PM, LH, DIA, CB, RL, ALL, BALL,
+CBOE, ETR, GS, IEX, ANET), giving 2 partial buckets each (28 total); the
+other 18 pass-2 symbols have 0 partial buckets. On an XNYS early close the
+12:30 ET bar covers 12:30-13:00 ET (30 minutes, not 60; 6 of 6 5m bars when
+complete). In the partial case the 12:30 bar uses 4 of 6 5m bars = 20 of 30
+minutes and misses 12:50-13:00 ET (10 minutes): its high, low, close and
+volume cover only 12:30-12:50 ET; its close is not the 13:00 ET close and
+volume misses the last 10 minutes. No bar is invented. The manifest records
+this in each affected symbol's `fetch.early_close_1230_bar` and in
+`equity_1h_early_close_1230`: after pass 2, 19 symbols are affected (the 5
+from pass 1 plus the 14 above) and 21 symbols have 0 partial buckets.
+
+## Reruns of done specs on newly covered symbols (unchanged)
+
+Four done specs on newly covered symbols were rerun unchanged through the
+equity path (`run_equity_backtest`, random control 200 runs, seed 20261229):
+two in pass 1 (AAPL and ES) and two more in pass 2 (GLD and USO). None of the
+32 pass-2 symbols is used by a done spec, so the pass-2 reruns use two of the
+eight symbols covered in pass 1. All four are long daily rules on stored daily
+bars, so the new 1h files do not change their input data. All four reproduce
+the existing stored result exactly (trades, profit factor, total return and
+drawdown). Long trades pay no borrow fee.
 
 ### AAPL daily: `00ceae5d241dc51e` (MACD cross long)
 
@@ -313,6 +472,43 @@ stored daily ES (Eversource Energy), 13,577 bars from 1973-02-21 to
 Profit factor is 0.6566 at 5 bp and 0.7459 at 2 bp. Average return per trade is
 -0.1656% at 5 bp and -0.1104% at 2 bp. The rule loses money at both cost
 levels and underperforms buy-and-hold ES.
+
+### GLD daily: `5e4f11c7bcf7390a` (Monday pullback long)
+
+Spec `5e4f11c7bcf7390a` (Quantified Strategies, "The 7 Best Algo Trading
+Strategies for Beginners to Build a Portfolio of Strategies", status `ready`)
+buys at the Monday close when the Monday close is below the prior Friday low,
+exits when price exceeds the previous day's high or after 4 days, and stops at
+the signal-bar low. Data: stored daily GLD, 5,561 bars from 2004-11-18 to
+2026-12-28.
+
+| Cost view | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Buy-and-hold benchmark return | Random-control percentile | Fees | Borrow cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp per side (headline) | 289 | 0.89 | -0.04% | -11.79% | 27.56% | +639.93% | 62.5% | $2,398.54 | $0.00 |
+| 2 bp per side (optimistic) | 289 | 1.04 | +0.02% | +4.74% | 19.60% | +640.18% | 62.5% | $1,043.42 | $0.00 |
+
+Profit factor is 0.8905 at 5 bp and 1.0445 at 2 bp. Average return per trade is
+-0.0374% at 5 bp and +0.0221% at 2 bp. The rule loses money at 5 bp and only
+turns slightly positive at 2 bp, far below buy-and-hold GLD at both levels.
+
+### USO daily: `943188fcdb64b070` (post-expiration long)
+
+Spec `943188fcdb64b070` (Quantified Strategies, "A 24-Hour Trading Strategy in
+USO (#CL - WTI)", status `ready`) buys at the close of the first trading day
+after WTI crude oil futures expiration (CME rule: 3 CME business days before
+the 25th of the month before delivery, offset 1), sells at the close of the
+next trading day (1-bar time exit), and stops at the signal-bar low. Data:
+stored daily USO, 5,212 bars from 2006-04-10 to 2026-12-28.
+
+| Cost view | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Buy-and-hold benchmark return | Random-control percentile | Fees | Borrow cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 bp per side (headline) | 247 | 1.11 | +0.07% | +16.07% | 22.81% | -75.25% | 92.5% | $2,147.49 | $0.00 |
+| 2 bp per side (optimistic) | 247 | 1.21 | +0.12% | +31.17% | 18.43% | -75.21% | 92.5% | $913.85 | $0.00 |
+
+Profit factor is 1.1087 at 5 bp and 1.2074 at 2 bp. Average return per trade is
++0.0732% at 5 bp and +0.1227% at 2 bp. The rule is positive at both cost
+levels while buy-and-hold USO loses about 75% over the same window; the random
+control is at the 92.5th percentile in both views.
 
 ### Same rules on the new 1h bars (extra check, not the unchanged rerun)
 
@@ -383,9 +579,10 @@ and partial fills. Short positions are size-capped at 1x equity.
 
 ## How to run
 
-Fetch new 1-hour equity/ETF files for done-spec tickers from free public
-sources (writes only missing files, cap 40 new symbols, updates the manifest;
-needs network; a second run is a no-op):
+Fetch new 1-hour equity/ETF files from free public sources (ranks eligible
+daily stock/ETF symbols when no explicit list is given; writes only missing
+files, 40-symbol total cap across passes, updates the manifest; needs network;
+a second run is a no-op):
 
 ```sh
 PYTHONPATH=src uv run --frozen python -m marketdb.fetch_equity_1h --repo-root .
@@ -444,8 +641,8 @@ Key functions in `src/marketdb/resample_intraday.py`:
 Key functions in `src/marketdb/fetch_equity_1h.py`:
 
 - `done_spec_assets(root)`: equity/ETF tickers used by the 147 done specs.
-- `plan_equity_1h(root, symbols=None, max_new=40)`: exclusions, existing-file
-  skip and hard cap.
+- `plan_equity_1h(root, symbols=None, max_new=32)`: ranking, exclusions,
+  existing-file skip, prior-pass budget and hard cap.
 - `validate_equity_1h_frame(...)` and `validate_equity_1h_file(...)`: duplicate,
   gap, zero-volume, schema/dtype and split-adjustment checks.
 - `build_equity_1h(root, ...)`: fetch, fill, validate, write files and update
@@ -596,9 +793,11 @@ synthetic frames:
 - the real 1-hour case on stored IWM bars, 1-hour hold formula, missing 1-hour
   symbols left out with a clear error, and the excluded 1-hour `CL` futures
   file;
-- updated coverage: stored 1-hour equity symbols are IWM, QQQ, SPY, AAPL, ES,
-  GLD, MLM, TLT, TSLA, USO and VIXY (missing count 516); QQQ, SPY, AAPL, ES and
-  the other new files load through the equity path with their bar counts;
+- updated coverage: stored 1-hour equity symbols are IWM, QQQ, SPY plus the
+  40 pass-1 and pass-2 symbols (43 total; missing count 484); QQQ, SPY, the 8
+  pass-1 files and the 32 pass-2 files load through the equity path, with
+  exact 3,492-bar checks for full files and range checks for XYZ (3,408),
+  SPCX (960) and ALL (3,485);
 - the end-to-end done-spec run on IWM 1-hour bars (470 trades, both cost views,
   benchmark and random control).
 
@@ -615,7 +814,13 @@ with small synthetic frames (offline, no network):
 - done-spec selection skips crypto (`BTC-USD`, `XRP`), the `CL` futures
   collision and existing 1h files, and splits pair assets (`SPY/TLT`) into
   legs;
-- the 40-symbol hard cap holds with 45 candidates;
+- the 40-symbol total cap and 32-symbol pass-2 budget hold (prior pass 8,
+  515 eligible candidates; 40 hard cap with 45 candidates; ranking by spec
+  count then claim count); the ranking order, spec/claim counts, cap-skipped
+  list and pass budget are recorded;
+- the early-close 12:30 ET bar cost math (30-minute bar, 4 of 6 5m bars = 20
+  of 30 minutes, missing 12:50-13:00 ET) and manifest refresh updates every
+  affected symbol, not only the latest pass;
 - the builder fills a gap and a zero-volume bar from syncster 1h, enforces the
   cap, writes zstd level 17 with the QQQ/SPY schema, adds manifest entries and
   is a no-op on a second run;
@@ -626,31 +831,43 @@ with small synthetic frames (offline, no network):
 
 ## Limits
 
-- 1-hour bars exist for 11 of 527 daily stock/ETF symbols: IWM, QQQ, SPY,
-  AAPL, ES, GLD, MLM, TLT, TSLA, USO and VIXY. The other 516 symbols have no
+- 1-hour bars exist for 43 of 527 daily stock/ETF symbols: IWM, QQQ, SPY plus
+  the 8 pass-1 symbols (AAPL, ES, GLD, MLM, TLT, TSLA, USO, VIXY) and 32
+  pass-2 symbols (META, AMD, RKLB, NVDA, MSFT, TSM, MRVL, XYZ, COIN, PM,
+  GOOGL, MU, MAR, CME, AMZN, LH, PLTR, ARM, DIA, SPCX, CB, IBKR, RL, ALL,
+  BALL, CBOE, ETR, GS, NFLX, IEX, SHOP, ANET). The other 484 symbols have no
   stored 1-hour bars and are left out of 1-hour tests. No paid data was used;
-  the eight new files came from free public sources in a GitHub Actions job.
+  all 40 fetched files came from free public sources in GitHub Actions jobs.
 - QQQ 1-hour history starts 2025-10-28 (about 1.2 years). SPY starts
   2016-01-04 (about 10.9 years). IWM starts 2024-02-01 (about 2.9 years). The
-  eight new files cover only the newest 2 years (2024-12-31 to 2026-12-30),
-  exactly 3,492 bars each. These are eleven symbols, not a broad stock
-  universe.
+  40 fetched files cover only the newest 2 years: 37 files have exactly 3,492
+  bars (2024-12-31 to 2026-12-30); XYZ has 3,408 bars from 2025-01-21; SPCX
+  has 960 bars from 2026-06-15 (new listing); ALL has 3,485 bars from
+  2024-12-31 to 2026-12-29 because Yahoo 1h returned an incomplete 2026-12-30
+  session that was dropped. These are 43 symbols, not a broad stock universe.
 - The resampled QQQ and SPY files keep complete whole UTC clock hours only.
   The opening half hour of the US session (09:30-10:00 New York) is dropped as
   partial, and the closing hour is kept, giving 6 bars per full session. IWM
-  keeps its existing 7 bars per full day from 09:30 New York. The eight new
+  keeps its existing 7 bars per full day from 09:30 New York. The 40 fetched
   files use 7 bars per full session and 4 bars on early closes, starting at
   09:30 New York (same XNYS 1h grid as IWM).
-- The eight new files are not raw Yahoo 1h pulls: Yahoo 1h has gaps and
+- The 40 fetched files are not raw Yahoo 1h pulls: Yahoo 1h has gaps and
   zero-volume bars, so missing or zero-volume timestamps were filled from HF
   syncster 1m derived 1h (license other, derived bars only, raw 1m not stored)
   and from Yahoo 5m aggregated to 1h for the recent remainder. On 2026-11-27
-  and 2026-12-24 early closes, Yahoo 5m for ES, GLD, MLM, USO and VIXY stops
-  at 12:45 ET; their 12:30 1h bar uses 40 of 60 minutes (4 of 6 5m bars).
-  AAPL, TLT and TSLA have the full 6 5m bars on those days. No bar is
-  interpolated.
+  and 2026-12-24 early closes, Yahoo 5m stops at 12:45 ET for 5 pass-1 symbols
+  (ES, GLD, MLM, USO, VIXY) and 14 pass-2 symbols (TSM, XYZ, PM, LH, DIA, CB,
+  RL, ALL, BALL, CBOE, ETR, GS, IEX, ANET). On an early close the 12:30 ET bar
+  covers 12:30-13:00 ET (30 minutes, not 60; 6 of 6 5m bars when complete).
+  In the partial case it uses 4 of 6 5m bars = 20 of 30 minutes and misses
+  12:50-13:00 ET (10 minutes): high, low, close and volume cover only
+  12:30-12:50 ET; the close is not the 13:00 ET close and volume misses the
+  last 10 minutes. No bar is interpolated. The manifest records this for all
+  19 affected symbols (5 pass-1 + 14 pass-2); 21 symbols have 0 partial
+  buckets.
 - Split adjustment is checked against stored daily closes with a 5% tolerance;
-  the largest difference is VIXY at 1.54% (4 days over 1%), and no split event
+  the largest difference is SPCX at 4.44% (1 day over 1%; AMD 1.43% and LH
+  1.06% also 1 day each), all within tolerance; no split factor mismatch
   occurred in the 2-year window. The `CL` ticker is skipped because the stored
   1h `CL` file is WTI crude oil futures (`CL=F`), not Colgate-Palmolive.
 - Daily OHLC results depend on stored unadjusted OHLC and skip pre-2000
