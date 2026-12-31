@@ -212,12 +212,16 @@ def test_equity_borrow_rate_configurable_in_spec_and_validated():
 
 def test_equity_one_hour_real_data_and_missing_symbols():
     coverage = equity_1h_coverage(ROOT)
-    assert coverage["available"] == ["IWM", "QQQ", "SPY"]
+    new_symbols = ["AAPL", "ES", "GLD", "MLM", "TLT", "TSLA", "USO", "VIXY"]
+    assert coverage["available"] == sorted(["IWM", "QQQ", "SPY"] + new_symbols)
     assert "CL" in coverage["excluded_non_equity"]
-    assert "AAPL" in coverage["missing"]
+    assert "AMZN" in coverage["missing"]
+    for symbol in new_symbols:
+        assert symbol not in coverage["missing"]
     assert "IWM" not in coverage["missing"]
     assert "QQQ" not in coverage["missing"] and "SPY" not in coverage["missing"]
-    assert coverage["missing_count"] == coverage["daily_equity_count"] - 3
+    assert coverage["missing_count"] == coverage["daily_equity_count"] - 11
+    assert coverage["missing_count"] == 516
 
     # QQQ and SPY 1-hour files were built from stored 5m/1m files by
     # marketdb.resample_intraday; they load with the same schema as IWM.
@@ -237,8 +241,19 @@ def test_equity_one_hour_real_data_and_missing_symbols():
     assert meta["source_path"] == "data/intraday/interval=1h/symbol=IWM/part.parquet"
     assert "stored 1-hour" in meta["resampling"]
 
+    # Newly fetched 1-hour equity/ETF files share the same loader schema.
+    new_bars, new_meta = load_equity_bars("AAPL", "1h", ROOT)
+    assert len(new_bars) == 3492
+    assert str(new_bars.index.tz) == "UTC"
+    assert new_bars.index[0].isoformat() == "2024-12-31T14:30:00+00:00"
+    assert new_meta["source_path"] == "data/intraday/interval=1h/symbol=AAPL/part.parquet"
+    for symbol in new_symbols:
+        bars_sym, meta_sym = load_equity_bars(symbol, "1h", ROOT)
+        assert len(bars_sym) == 3492
+        assert meta_sym["timeframe"] == "1h"
+
     with pytest.raises(MissingEquityBarsError, match="no stored 1-hour bars"):
-        load_equity_bars("AAPL", "1h", ROOT)
+        load_equity_bars("AMZN", "1h", ROOT)
     with pytest.raises(MissingEquityBarsError, match="not a stock"):
         load_equity_bars("CL", "1h", ROOT)
     daily = equity_symbols(ROOT, "1d")

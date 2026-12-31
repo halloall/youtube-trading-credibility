@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T23:09:38+00:00",
+  "generated_at": "2026-12-31T00:56:49+00:00",
   "constituents": {
     "file": "data/universe.json",
     "retrieved_at": "2026-12-28T22:57:01+00:00",
@@ -1949,6 +1949,1126 @@
         }
       },
       "updated_at": "2026-12-30T23:09:38+00:00"
+    },
+    "intraday_1h_AAPL": {
+      "path": "data/intraday/interval=1h/symbol=AAPL/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "AAPL",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (AAPL, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "AAPL",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3449,
+          "zero_volume_rows_replaced": 10
+        },
+        {
+          "name": "HF syncster-data/historical-market-data AAPL 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/A/AAPL.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 40,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-09-14T13:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (AAPL, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "AAPL",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 3,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 0,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:30+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 40, Yahoo 5m 3; Yahoo zero-volume bars replaced: 10. No bar was interpolated.",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.91%, median 0.02%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3449,
+          "syncster_1h_fill": 40,
+          "yahoo_5m_fill": 3
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 0,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 10,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00015970484156713205,
+          "max_abs_rel_diff": 0.009091502513791094,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-06-26",
+          "error": null
+        },
+        "symbol": "AAPL"
+      },
+      "updated_at": "2026-12-31T00:56:30+00:00"
+    },
+    "intraday_1h_ES": {
+      "path": "data/intraday/interval=1h/symbol=ES/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "ES",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (ES, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "ES",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3458,
+          "zero_volume_rows_replaced": 1
+        },
+        {
+          "name": "HF syncster-data/historical-market-data ES 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/E/ES.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 32,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-10-12T13:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (ES, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "ES",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 2,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 2,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:33+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "ES"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 32, Yahoo 5m 2; Yahoo zero-volume bars replaced: 1. No bar was interpolated. On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.16%, median 0.01%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3458,
+          "syncster_1h_fill": 32,
+          "yahoo_5m_fill": 2
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 2,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 1,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00014458132677575009,
+          "max_abs_rel_diff": 0.0015645088063029888,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-12-24",
+          "error": null
+        },
+        "symbol": "ES"
+      },
+      "updated_at": "2026-12-31T00:56:33+00:00"
+    },
+    "intraday_1h_GLD": {
+      "path": "data/intraday/interval=1h/symbol=GLD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "GLD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "GLD",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3454,
+          "zero_volume_rows_replaced": 5
+        },
+        {
+          "name": "HF syncster-data/historical-market-data GLD 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/G/GLD.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 35,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-09-11T18:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "GLD",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 3,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 2,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:35+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "GLD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 35, Yahoo 5m 3; Yahoo zero-volume bars replaced: 5. No bar was interpolated. On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.49%, median 0.01%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3454,
+          "syncster_1h_fill": 35,
+          "yahoo_5m_fill": 3
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 2,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 5,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 7.934295957956472e-05,
+          "max_abs_rel_diff": 0.0049341923642353125,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-11-27",
+          "error": null
+        },
+        "symbol": "GLD"
+      },
+      "updated_at": "2026-12-31T00:56:35+00:00"
+    },
+    "intraday_1h_MLM": {
+      "path": "data/intraday/interval=1h/symbol=MLM/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "MLM",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (MLM, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "MLM",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3460,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3456,
+          "zero_volume_rows_replaced": 4
+        },
+        {
+          "name": "HF syncster-data/historical-market-data MLM 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/M/MLM.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 33,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-10-20T13:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (MLM, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "MLM",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 3,
+          "range": [
+            "2026-11-25T14:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 2,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:38+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "MLM"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 33, Yahoo 5m 3; Yahoo zero-volume bars replaced: 4. No bar was interpolated. On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.59%, median 0.02%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3456,
+          "syncster_1h_fill": 33,
+          "yahoo_5m_fill": 3
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 2,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 4,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00017728134628369752,
+          "max_abs_rel_diff": 0.005860981316427649,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-11-27",
+          "error": null
+        },
+        "symbol": "MLM"
+      },
+      "updated_at": "2026-12-31T00:56:38+00:00"
+    },
+    "intraday_1h_TLT": {
+      "path": "data/intraday/interval=1h/symbol=TLT/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "TLT",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (TLT, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "TLT",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3449,
+          "zero_volume_rows_replaced": 10
+        },
+        {
+          "name": "HF syncster-data/historical-market-data TLT 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/T/TLT.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 41,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-08-31T14:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (TLT, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "TLT",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 2,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 0,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:40+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "TLT"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 41, Yahoo 5m 2; Yahoo zero-volume bars replaced: 10. No bar was interpolated.",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.10%, median 0.01%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3449,
+          "syncster_1h_fill": 41,
+          "yahoo_5m_fill": 2
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 0,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 10,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00011481340017871489,
+          "max_abs_rel_diff": 0.0010459790498149601,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-11-27",
+          "error": null
+        },
+        "symbol": "TLT"
+      },
+      "updated_at": "2026-12-31T00:56:40+00:00"
+    },
+    "intraday_1h_TSLA": {
+      "path": "data/intraday/interval=1h/symbol=TSLA/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "TSLA",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (TSLA, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "TSLA",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3455,
+          "zero_volume_rows_replaced": 4
+        },
+        {
+          "name": "HF syncster-data/historical-market-data TSLA 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/T/TSLA.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 34,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-09-09T13:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (TSLA, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "TSLA",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 3,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 0,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:44+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 34, Yahoo 5m 3; Yahoo zero-volume bars replaced: 4. No bar was interpolated.",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.27%, median 0.02%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3455,
+          "syncster_1h_fill": 34,
+          "yahoo_5m_fill": 3
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 0,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 4,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00015231485467170902,
+          "max_abs_rel_diff": 0.0027499545295152084,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2025-01-29",
+          "error": null
+        },
+        "symbol": "TSLA"
+      },
+      "updated_at": "2026-12-31T00:56:44+00:00"
+    },
+    "intraday_1h_USO": {
+      "path": "data/intraday/interval=1h/symbol=USO/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "USO",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (USO, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "USO",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3459,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3459,
+          "zero_volume_rows_replaced": 0
+        },
+        {
+          "name": "HF syncster-data/historical-market-data USO 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/U/USO.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 31,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-07-14T19:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (USO, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "USO",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 2,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 2,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:46+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "USO"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 31, Yahoo 5m 2; Yahoo zero-volume bars replaced: 0. No bar was interpolated. On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 0.38%, median 0.02%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3459,
+          "syncster_1h_fill": 31,
+          "yahoo_5m_fill": 2
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 2,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 0,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 499,
+          "median_abs_rel_diff": 0.00015676100905304136,
+          "max_abs_rel_diff": 0.003822886320678842,
+          "days_over_1pct": 0,
+          "tolerance": 0.05,
+          "worst_date": "2026-12-24",
+          "error": null
+        },
+        "symbol": "USO"
+      },
+      "updated_at": "2026-12-31T00:56:46+00:00"
+    },
+    "intraday_1h_VIXY": {
+      "path": "data/intraday/interval=1h/symbol=VIXY/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "VIXY",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (VIXY, interval=1h, period=2y)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "VIXY",
+          "interval": "1h",
+          "period_requested": "2y",
+          "rows": 3458,
+          "range": [
+            "2024-12-31T14:30:00+00:00",
+            "2026-12-30T20:30:00+00:00"
+          ],
+          "rows_used": 3454,
+          "zero_volume_rows_replaced": 4
+        },
+        {
+          "name": "HF syncster-data/historical-market-data VIXY 1m resampled to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/V/VIXY.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived 1h bars only, raw 1m bars not copied",
+          "rows": 36,
+          "range": [
+            "2025-07-03T16:30:00+00:00",
+            "2026-07-14T19:30:00+00:00"
+          ],
+          "note": "Raw 1m bars are read in memory for derivation and are not stored in git."
+        },
+        {
+          "name": "Yahoo Finance via yfinance (VIXY, interval=5m, period=60d) aggregated to 1h NYSE regular-session bars (gap/zero-volume fill)",
+          "url": "https://query1.finance.yahoo.com/",
+          "symbol": "VIXY",
+          "interval": "5m",
+          "period_requested": "60d",
+          "rows": 2,
+          "range": [
+            "2026-11-27T17:30:00+00:00",
+            "2026-12-24T17:30:00+00:00"
+          ],
+          "partial_early_close_buckets": 2,
+          "note": "Only complete 1h buckets are used, plus a shortened final early-close bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+        }
+      ],
+      "pull_time": "2026-12-31T00:56:49+00:00",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ],
+      "symbols": [
+        "VIXY"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Newest 2 years only: 2024-12-31T14:30:00+00:00 to 2026-12-30T20:30:00+00:00 (window cutoff = last bar minus 2 calendar years, 2024-12-30T20:30:00+00:00). Free public sources only; no API key and no paid data.",
+        "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with positive volume are kept. Missing or zero-volume 1h stamps were filled from HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (license other; derived 1h bars only, raw 1m bars not copied), then from Yahoo 5m aggregated to 1h for the recent remainder after the syncster end. Filled bars: syncster 36, Yahoo 5m 2; Yahoo zero-volume bars replaced: 4. No bar was interpolated. On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+        "Validation passed: no duplicate timestamps; complete XNYS 1h grid (7 bars per full session, 4 on early-close days); no zero-volume bars; columns and dtypes match the QQQ/SPY 1h files; intraday daily closes match stored split-adjusted daily closes (max relative difference 1.54%, median 0.09%, tolerance 5%)."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 7 bars per full day",
+        "trading_days": 501,
+        "short_days": 5,
+        "short_day_examples": {
+          "2025-07-03": 4,
+          "2025-11-28": 4,
+          "2025-12-24": 4,
+          "2026-11-27": 4,
+          "2026-12-24": 4
+        },
+        "missing_bars_vs_full_days": 15,
+        "note": "Short days are NYSE early closes with 4 bars, complete for the shortened session; every full session has 7 bars. No missing bars on the NYSE 1h grid."
+      },
+      "fetch": {
+        "pass": "equity_1h_done_specs_2026-12-31",
+        "builder": "src/marketdb/fetch_equity_1h.py",
+        "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+        "history_window": {
+          "years": 2,
+          "cutoff": "2024-12-30T20:30:00+00:00",
+          "first_bar": "2024-12-31T14:30:00+00:00",
+          "last_bar": "2026-12-30T20:30:00+00:00",
+          "first_session": "2024-12-31",
+          "last_session": "2026-12-30"
+        },
+        "fill_sources": [
+          "HF syncster-data/historical-market-data 1m derived 1h",
+          "Yahoo 5m aggregated to 1h"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3454,
+          "syncster_1h_fill": 36,
+          "yahoo_5m_fill": 2
+        },
+        "bars_after_merge": 3492,
+        "yahoo_5m_attempted": true,
+        "yahoo_5m_partial_early_close_buckets": 2,
+        "syncster_attempted": true,
+        "zero_volume_rows_replaced": 4,
+        "raw_1m_stored_in_repo": false
+      },
+      "validation": {
+        "rows": 3492,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 0,
+        "expected_nyse_1h_bars": 3492,
+        "missing_bars_on_nyse_1h_grid": 0,
+        "missing_sessions": 0,
+        "off_grid_bars": 0,
+        "split_adjustment_check": {
+          "days_checked": 500,
+          "median_abs_rel_diff": 0.0009469038384211093,
+          "max_abs_rel_diff": 0.015370281055425705,
+          "days_over_1pct": 4,
+          "tolerance": 0.05,
+          "worst_date": "2026-11-27",
+          "error": null
+        },
+        "symbol": "VIXY"
+      },
+      "updated_at": "2026-12-31T00:56:49+00:00"
     }
   },
   "samples": {
@@ -2236,5 +3356,225 @@
       }
     },
     "rerun_reason_field": "meta.rerun_reason in each rerun backtest result JSON"
+  },
+  "equity_1h_fetch": {
+    "pass": "equity_1h_done_specs_2026-12-31",
+    "started_at": "2026-12-31T00:56:26+00:00",
+    "universe": {
+      "source": "specs/*.yaml for data/backtest/summary.json status=done (fallback: status=ready specs)",
+      "done_specs": 147,
+      "assets": [
+        "AAPL",
+        "BTC-USD",
+        "CL",
+        "ES",
+        "GLD",
+        "IWM",
+        "MLM",
+        "QQQ",
+        "SPY",
+        "TLT",
+        "TSLA",
+        "USO",
+        "VIXY",
+        "XRP"
+      ],
+      "candidates": [
+        "AAPL",
+        "BTC-USD",
+        "CL",
+        "ES",
+        "GLD",
+        "IWM",
+        "MLM",
+        "QQQ",
+        "SPY",
+        "TLT",
+        "TSLA",
+        "USO",
+        "VIXY",
+        "XRP"
+      ],
+      "explicit_symbols": false
+    },
+    "hard_cap_new_symbols": 40,
+    "max_new_per_pass": 40,
+    "history_years": 2,
+    "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
+    "fill_sources": [
+      "HF syncster-data/historical-market-data 1m resampled to 1h NYSE regular-session bars (derived bars only, license other)",
+      "Yahoo Finance 5m aggregated to complete 1h NYSE buckets (recent remainder)"
+    ],
+    "selected": [
+      "AAPL",
+      "ES",
+      "GLD",
+      "MLM",
+      "TLT",
+      "TSLA",
+      "USO",
+      "VIXY"
+    ],
+    "skipped_existing": [
+      "IWM",
+      "QQQ",
+      "SPY"
+    ],
+    "skipped": {
+      "BTC-USD": "not an equity/ETF (crypto pair)",
+      "CL": "ticker collision: stored 1h symbol=CL is WTI crude oil futures (CL=F), not Colgate-Palmolive equity; the 1h path is not overwritten",
+      "XRP": "not an equity/ETF (index/FX/crypto daily series)"
+    },
+    "cap_skipped": [],
+    "new_files": [
+      {
+        "symbol": "AAPL",
+        "path": "data/intraday/interval=1h/symbol=AAPL/part.parquet",
+        "rows": 3492,
+        "bytes": 93773,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3449,
+          "syncster_1h_fill": 40,
+          "yahoo_5m_fill": 3
+        },
+        "zero_volume_rows_replaced": 10,
+        "failed_sources": []
+      },
+      {
+        "symbol": "ES",
+        "path": "data/intraday/interval=1h/symbol=ES/part.parquet",
+        "rows": 3492,
+        "bytes": 74738,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3458,
+          "syncster_1h_fill": 32,
+          "yahoo_5m_fill": 2
+        },
+        "zero_volume_rows_replaced": 1,
+        "failed_sources": []
+      },
+      {
+        "symbol": "GLD",
+        "path": "data/intraday/interval=1h/symbol=GLD/part.parquet",
+        "rows": 3492,
+        "bytes": 92064,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3454,
+          "syncster_1h_fill": 35,
+          "yahoo_5m_fill": 3
+        },
+        "zero_volume_rows_replaced": 5,
+        "failed_sources": []
+      },
+      {
+        "symbol": "MLM",
+        "path": "data/intraday/interval=1h/symbol=MLM/part.parquet",
+        "rows": 3492,
+        "bytes": 89631,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3456,
+          "syncster_1h_fill": 33,
+          "yahoo_5m_fill": 3
+        },
+        "zero_volume_rows_replaced": 4,
+        "failed_sources": []
+      },
+      {
+        "symbol": "TLT",
+        "path": "data/intraday/interval=1h/symbol=TLT/part.parquet",
+        "rows": 3492,
+        "bytes": 81671,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3449,
+          "syncster_1h_fill": 41,
+          "yahoo_5m_fill": 2
+        },
+        "zero_volume_rows_replaced": 10,
+        "failed_sources": []
+      },
+      {
+        "symbol": "TSLA",
+        "path": "data/intraday/interval=1h/symbol=TSLA/part.parquet",
+        "rows": 3492,
+        "bytes": 96006,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3455,
+          "syncster_1h_fill": 34,
+          "yahoo_5m_fill": 3
+        },
+        "zero_volume_rows_replaced": 4,
+        "failed_sources": []
+      },
+      {
+        "symbol": "USO",
+        "path": "data/intraday/interval=1h/symbol=USO/part.parquet",
+        "rows": 3492,
+        "bytes": 85130,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3459,
+          "syncster_1h_fill": 31,
+          "yahoo_5m_fill": 2
+        },
+        "zero_volume_rows_replaced": 0,
+        "failed_sources": []
+      },
+      {
+        "symbol": "VIXY",
+        "path": "data/intraday/interval=1h/symbol=VIXY/part.parquet",
+        "rows": 3492,
+        "bytes": 83871,
+        "date_range": [
+          "2024-12-31T14:30:00+00:00",
+          "2026-12-30T20:30:00+00:00"
+        ],
+        "bars_from_source": {
+          "yahoo_1h": 3454,
+          "syncster_1h_fill": 36,
+          "yahoo_5m_fill": 2
+        },
+        "zero_volume_rows_replaced": 4,
+        "failed_sources": []
+      }
+    ],
+    "dropped": [],
+    "completed_at": "2026-12-31T00:56:49+00:00",
+    "new_symbols": [
+      "AAPL",
+      "ES",
+      "GLD",
+      "MLM",
+      "TLT",
+      "TSLA",
+      "USO",
+      "VIXY"
+    ]
   }
 }
