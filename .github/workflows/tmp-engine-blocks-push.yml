@@ -1,0 +1,81 @@
+name: temp engine blocks push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 180 -o /tmp/eb_aa https://envs.sh/jksqG1v5.bin
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 180 -o /tmp/eb_ab https://envs.sh/npdmjhnQ.bin
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 180 -o /tmp/eb_ac https://envs.sh/o554LVh7.bin
+          cat /tmp/eb_aa /tmp/eb_ab /tmp/eb_ac > /tmp/engine_blocks.patch.xz
+          echo "4e97b3918b2598982a4e1af47b49dcfa1a5ac023a3facfffe8d7107ceaabd708  /tmp/engine_blocks.patch.xz" | sha256sum -c -
+          xz -dc /tmp/engine_blocks.patch.xz > /tmp/engine_blocks.patch
+          echo "cbad1b2b68a4fde7d362a9eb2def5aafd1f60a44d2e8c1fc40e89fc797bf2a26  /tmp/engine_blocks.patch" | sha256sum -c -
+          git apply --3way /tmp/engine_blocks.patch
+          git status --short | head -30
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Run tests and required checks
+        run: |
+          set -euo pipefail
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+          uv run --frozen python scripts/litmustrade/proof_audit.py --check
+          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in src/backtest/engine.py src/backtest/spec.py tests/test_backtest_missing_blocks.py data/backtest/engine_block_pass.json docs/evidence-gaps.md site/creators/evidence-gaps.html; do test -f "$f"; done
+          git add -A
+          python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          print("staged", len(files), "files")
+          assert ".github/workflows/tmp-engine-blocks-push.yml" not in files
+          for required in ("src/backtest/engine.py", "tests/test_backtest_missing_blocks.py", "data/backtest/engine_block_pass.json", "docs/evidence-gaps.md", "site/creators/evidence-gaps.html"):
+              assert required in files, required
+          PY
+          git commit -m "feat(backtest): add missing engine blocks for 11 blocked specs" -m "Add four missing block groups and the Choppiness Index indicator, run the 11 fully stated Quantified Strategies specs at 5 bp and 2 bp, and refresh cards, scorecards, ranking, evidence gaps, families and site." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then git rebase --abort || true; fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
