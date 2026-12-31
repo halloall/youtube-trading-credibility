@@ -21,15 +21,11 @@ jobs:
           git apply --binary /tmp/es-ticker-fill.patch
           git add -A
           git status --short
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -F - <<'MESSAGE'
-feat(data): ES futures ticker rule and fill ES 5m/15m/1h, NQ 15m, MRVL 5m, EURAUD daily
-
-Add src/marketdb/symbols.py with the Yahoo futures resolution rule (ES -> ES=F, NQ -> NQ=F, stocks unchanged, EURAUD -> EURAUD=X) and src/marketdb/fetch_ticker_fill.py to fetch the six free Yahoo series with the one-symbol guard, zstd 17 storage and recorded skip reasons. Store ES=F 5m/15m/1h, NQ 15m, MRVL 5m and EURAUD daily; keep Eversource Energy stock under ES. Update manifest, docs/data.md and TODO.md; exclude EURAUD and ES=F from the equity lists.
-
-🤖 Generated with Freebuff
-
-Co-Authored-By: Freebuff <noreply@freebuff.com>
-MESSAGE
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit \
+            -m "feat(data): ES futures ticker rule and fill ES 5m/15m/1h, NQ 15m, MRVL 5m, EURAUD daily" \
+            -m "Add src/marketdb/symbols.py with the Yahoo futures resolution rule (ES -> ES=F, NQ -> NQ=F, stocks unchanged, EURAUD -> EURAUD=X) and src/marketdb/fetch_ticker_fill.py to fetch the six free Yahoo series with the one-symbol guard, zstd 17 storage and recorded skip reasons. Store ES=F 5m/15m/1h, NQ 15m, MRVL 5m and EURAUD daily; keep Eversource Energy stock under ES. Update manifest, docs/data.md and TODO.md; exclude EURAUD and ES=F from the equity lists." \
+            -m "🤖 Generated with Freebuff" \
+            -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           echo "feature_tree=$(git rev-parse HEAD^{tree})"
       - name: Push to main with rebase retry
         shell: bash
