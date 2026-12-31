@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           sizes=$(for f in .github/tmp_claims_results/chunk_*.txt; do wc -c < "$f"; done | paste -sd' ' -)
           echo "chunk sizes: $sizes"
-          test "$sizes" = "2005 2005 1777 "
+          test "$sizes" = "2005 2005 1777"
           cat .github/tmp_claims_results/chunk_*.txt | sed 's/^DATA://' | base64 -d > /tmp/docs.patch.xz
           echo "dcb8c056e75ec4a55f5157adeb84ec5b35ce2301432558eef1971ed1292be9e1  /tmp/docs.patch.xz" | sha256sum -c -
           xz -dc /tmp/docs.patch.xz > /tmp/docs.patch
