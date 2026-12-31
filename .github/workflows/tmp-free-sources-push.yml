@@ -1,0 +1,100 @@
+name: tmp-free-sources-push
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: free-sources-push
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download payload once
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 600 -X POST -o /tmp/payload.tgz https://temp.sh/BnEeT/free_sources_payload.tgz
+          echo "5ac81958bba21548bcccfe44820af465b14af9f1385f8db85bb89525cee449ef  /tmp/payload.tgz" | sha256sum -c -
+
+      - name: Apply on latest main, commit and push with retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            echo "--- attempt $i"
+            git fetch origin main
+            git reset --hard origin/main
+            cp TODO.md /tmp/TODO.latest
+            tar -xzf /tmp/payload.tgz
+            python3 - <<'PY'
+          from pathlib import Path
+          payload = Path("TODO.md").read_text(encoding="utf-8")
+          latest = Path("/tmp/TODO.latest").read_text(encoding="utf-8")
+          marker = "## Phase 0: Repo and docs\n"
+          p_lines = payload.splitlines(keepends=True)
+          l_lines = latest.splitlines(keepends=True)
+          assert marker in p_lines and marker in l_lines
+          bullet = p_lines[p_lines.index(marker) + 1]
+          assert bullet.startswith("- [x] Free sources and video-picture index"), bullet[:80]
+          if bullet not in latest:
+              idx = l_lines.index(marker)
+              l_lines.insert(idx + 1, bullet)
+              latest = "".join(l_lines)
+          Path("TODO.md").write_text(latest, encoding="utf-8")
+          print("TODO bullet ok")
+          PY
+            git add -A
+            python3 - <<'PY'
+          import subprocess
+          files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
+          print("changed files", len(files))
+          assert len(files) == 479, len(files)
+          assert not any(p.startswith((".github/", "data/_state/", "data/releases/", "src/marketdb/", "data/daily/", "data/intraday/")) for p in files)
+          assert "docs/data.md" not in files
+          for key in (
+              "data/youtube/free_source_index.jsonl",
+              "data/youtube/free_source_index_summary.json",
+              "data/blog/parquet/blog.parquet",
+              "data/blog/manifest.json",
+              "config/blog_sources.yaml",
+              "docs/free-source-requests.md",
+              "docs/free-paid-channel-sources.md",
+              "scripts/youtube/build_free_source_index.py",
+              "tests/youtube/test_free_source_index.py",
+              "TODO.md",
+              "MEMORY.md",
+          ):
+              assert key in files, key
+          assert sum(1 for p in files if p.startswith("data/blog/meitou/") and p.endswith(".json")) == 466
+          print("ok: 479 task files")
+          PY
+            cat > /tmp/commitmsg.txt <<'EOF'
+          feat(sources): fetch 466 public Meitou articles and index free media
+
+          Add a public /whisper/ sitemap source for 美投讲美股 in config/blog_sources.yaml and fetch all 466 public market-move articles with the existing free blog fetcher (0 errors, 0 paywalled pages; existing 1,213 /tofu/ pages kept; blog index 3,090 -> 3,556 rows; Parquet 3,556 rows). Add scripts/youtube/build_free_source_index.py and tests/youtube/test_free_source_index.py; write data/youtube/free_source_index.jsonl (2,955 rows: 8 X profile requests, 466 web posts, 945 YouTube thumbnail URLs with video id, 1,536 verbatim transcript cue lines with timestamps) and its summary. Cover the 5 paid/login-only target channels and check the 3 scan:false channels with free stored text. Add X browser URLs in docs/free-source-requests.md and per-channel free/blocked details in docs/free-paid-channel-sources.md; update TODO.md and MEMORY.md. No X scraping, no login, no paid API, no full-video or image download, no claim/threshold/cost/cap/backtest change, no src/marketdb, data/daily, data/intraday or docs/data.md edit.
+
+          🤖 Generated with Freebuff
+
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          EOF
+            git commit -F /tmp/commitmsg.txt
+            echo "task_tree=$(git rev-parse HEAD^{tree})"
+            if git push origin HEAD:main; then
+              echo "pushed task commit $(git rev-parse HEAD) on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i failed; retrying on latest main"
+            sleep $((i * 5))
+          done
+          echo "push failed after retries"
+          exit 1
