@@ -23,10 +23,10 @@ jobs:
       - name: Download payload and apply patch
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o /tmp/cross_check_v2.patch.xz https://envs.sh/XcgbuSib.xz
-          echo "8c4cb37947d45bd51a84fc9122411113398b48f50ec694d49e2d886214759fb7  /tmp/cross_check_v2.patch.xz" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o /tmp/cross_check_v2.patch.xz https://envs.sh/b09QQiMb.xz
+          echo "b06739bf68025a4b2627c49bcc7a873faae486f425dae9ad9c4c854863c0082b  /tmp/cross_check_v2.patch.xz" | sha256sum -c -
           xz -dc /tmp/cross_check_v2.patch.xz > /tmp/cross_check_v2.patch
-          echo "6200ca055c193fcc602ad2814628f07c2b0d734bb50c75e234d4a8b1f286ebee  /tmp/cross_check_v2.patch" | sha256sum -c -
+          echo "50d6862d1221b8a8aef5b0fc5b47b34a258b1ab6cd1cc7f4e78d2dd738dd4034  /tmp/cross_check_v2.patch" | sha256sum -c -
           git apply --3way /tmp/cross_check_v2.patch
           git status --short | head -60
 
