@@ -1,5 +1,60 @@
 # Backtest methods and honest limits
 
+## Data-block rerun after the full 1h pass (2026-12-31)
+
+The data-block pass was re-run over the same 40 claims, with the same script
+(`scripts/data/build_data_block_series.py`) and the same inputs. The script was
+run in a scratch copy and its 17 outputs were byte-identical to the stored
+series (17 of 17 sha256, size and rows matched); the committed data tree was not
+touched. **Old: 0 of 40 runnable. New: 0 of 40 runnable.** The old 0 was a rule-completeness result, not
+a thin-data result: the stored text of every one of the 40 claims is still not a
+complete executable rule (order-flow or order-block commentary, undefined
+P/S1/R1 points, discretionary setups, single-trade examples). All 40 claims now
+have at least one named price series stored (40 of 40; 36 of 40 have every named
+series: the four ES/SPY 5m claims lack ES futures 5m because ES is the stored
+Eversource stock ticker, while SPY 5m is stored). No new card, spec, result or
+counted rule was made. Report: `data/backtest/data_block_rerun.json`.
+
+| Measure | Old pass | Rerun |
+| --- | ---: | ---: |
+| Claims in the pass | 40 | 40 |
+| Runnable claims | 0 | 0 |
+| New counted rules | 0 | 0 |
+| Specs re-run | 0 | 0 |
+| Claims with at least one named series stored | 40 / 40 | 40 / 40 |
+| Claims with all named series stored | 36 / 40 | 36 / 40 |
+
+### Blocked and no-signal cards with a missing price-series blocker
+
+All **100** rule cards marked blocked or no signal were checked (98 blocked, 2
+no signal). **10** blocked cards had a blocked reason that named a missing price
+series; **0** are now runnable and **10** stay blocked. **0 cards changed state.**
+The two no-signal cards (`458bc40e7e2b9c42`, `ce4a8e2b24fb74be`) are ready specs
+with stored OHLCV data and 0 trades; they have no missing-series blocker and stay
+no signal.
+
+| Card | Channel | Asset / timeframe | Still blocked: why |
+| --- | --- | --- | --- |
+| `2898e44b7bd296ec` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `2e5bbcce52833469` | The Rumers | GOLD / 1h | The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them. |
+| `73e9d41f62ddd389` | The Inner Circle Trader | NQ / unstated | No chart timeframe is stated and NQ 15m is still not stored (NQ 1m, 5m, 1h and 1d are stored). The stored context is discretionary trade-review commentary with no repeatable entry trigger. |
+| `838a3f34c4da7379` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold. |
+| `860d1638fc9dc24e` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `923ce8301b7b791b` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold. |
+| `9ff1a89390a267ad` | Quantified Strategies | GOLD / 1d | The GOLD daily gap is served by the stored GLD daily proxy (5,561 rows). The excerpt still gives two alternative SMA crosses (downward or upward) with no chosen study, so no single rule can be built without guessing. |
+| `ae4dc0b24e53887c` | The Rumers | GOLD / 1h | The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them. |
+| `b971e4fa09ce47ef` | 投机实验室 | NQ / 15m | NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models. |
+| `f355067c5b299187` | 投机实验室 | ETH / 1d | The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout and an undefined support zone with no engine block or numeric threshold. |
+
+**Changed state:** 0 cards. **Newly runnable:** 0 cards. **New counted rules:**
+0. **New 5 bp / 2 bp results:** none; no new backtest was run. **Counts stay:**
+288 rule cards = 188 done, 0 ready/pending, 98 blocked, 2 no signal; 388 specs
+= 188 done, 2 no signal, 198 blocked, 0 not run; N = **188**; scorecard 127
+counted rules; `what_survives.csv` and the what-survives page stay at 127 rows
+(55 pass at 5 bp, 67 pass at 2 bp, 55 pass both). A full site rebuild matches the
+committed files. No threshold, band, fee, cost, cap or cost model was changed and
+no paid data or login was used.
+
 ## What survives at both cost levels (2026-12-31)
 
 Read-only review of the **127 counted rules** (92,126 trades, 18 channels) in the 2026-12-31 scorecard. No spec, claim, result file, scorecard, label, verdict threshold, band, fee, cost, cap or multiple-testing N was changed; no new claim test or backtest was run. N stays **188**.

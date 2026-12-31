@@ -1,0 +1,1083 @@
+{
+ "pass": "data_block_rerun_2026_12_31",
+ "date": "2026-12-31",
+ "builder_rerun": {
+  "script": "scripts/data/build_data_block_series.py",
+  "ran_date": "2026-12-31",
+  "scratch_only": true,
+  "files_built": 17,
+  "files_byte_identical_to_stored": 17,
+  "files_same_sha256": 17,
+  "files_same_size_bytes": 17,
+  "files_same_rows": 17,
+  "mismatches": [],
+  "note": "Re-ran scripts/data/build_data_block_series.py in a scratch copy (/tmp/db_rerun) with the same 17 series keys and same sources. All 17 outputs matched the stored sha256, size and row count in data/backtest/data_block_pass.json; the committed data tree was not touched."
+ },
+ "premise_note": "The old 0 of 40 was a rule-completeness result, not a data-availability result: the 40 claims' stored text gave no complete executable rule. Re-running the same 40 inputs after the wider 1h pass gives the same 0 of 40 runnable, even though their named price series are now stored. No blocked rule card with a missing price series changed state, so no new backtest, counted rule or result was stored.",
+ "data_block_pass": {
+  "source_report": "data/backtest/data_block_pass.json",
+  "script": "scripts/data/build_data_block_series.py",
+  "module": "src/marketdb/fetch_data_block.py",
+  "same_inputs": {
+   "claims_total": 40,
+   "claim_ids_sha256": "61af25851d89e5eb316c2946ba742ad72632bc274282cd3e41d2fd2b456e4a54",
+   "claim_assets_timeframe_unchanged": true,
+   "stored_rule_text_unchanged": true
+  },
+  "old": {
+   "claims_total": 40,
+   "claims_runnable_now": 0,
+   "new_counted_rules": 0,
+   "specs_rerun": [],
+   "new_free_series": 17
+  },
+  "new": {
+   "claims_total": 40,
+   "claims_runnable_now": 0,
+   "new_counted_rules": 0,
+   "specs_rerun": [],
+   "cards_created": 0,
+   "results_created": 0,
+   "claims_with_any_named_series_stored": 40,
+   "claims_with_all_named_series_stored": 36,
+   "claims_with_no_named_series_stored": 0,
+   "note": "Every one of the 40 claims has at least one named series stored now (36 have all named series; the four ES/SPY 5m claims lack ES futures 5m because ES is the Eversource stock ticker, while SPY 5m is stored). The rule text is unchanged and still gives no complete executable rule, so 0 of 40 are runnable."
+  },
+  "side_by_side": {
+   "old_claims_runnable": 0,
+   "new_claims_runnable": 0,
+   "old_new_counted_rules": 0,
+   "new_new_counted_rules": 0,
+   "changed": false
+  },
+  "claims": [
+   {
+    "claim_id": "068316c27a5d07b9",
+    "channel": "罗尼交易指南",
+    "assets": [
+     "GOLD"
+    ],
+    "timeframe": "daily",
+    "runnable": false,
+    "reason": "Exit/stop is discretionary (\"support zone\"): no defined support level, target or fresh entry rule; trade is commentary on a daily chart.",
+    "named_series_checked": {
+     "GOLD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "0076a752d81af80e",
+    "channel": "投机实验室",
+    "assets": [
+     "GOLD"
+    ],
+    "timeframe": "1m",
+    "runnable": false,
+    "reason": "Single gold trade example (discretionary key level, $2-3 stop, 6x target); no repeatable setup rule.",
+    "named_series_checked": {
+     "GOLD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "03c06e2ad0eb1d38",
+    "channel": "投机实验室",
+    "assets": [
+     "QQQ",
+     "IWM"
+    ],
+    "timeframe": "1m",
+    "runnable": false,
+    "reason": "Single stock example ($7.57 entry, stop at the low, 10% partial exits); no repeatable setup rule.",
+    "named_series_checked": {
+     "QQQ": true,
+     "IWM": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "20155f987119df23",
+    "channel": "投机实验室",
+    "assets": [
+     "ES",
+     "SPY"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Order-flow exhaustion (\"large-volume flush\") has no numeric definition; stop/target given only as multiples of cost.",
+    "named_series_checked": {
+     "ES": false,
+     "SPY": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": false,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "2451b597e3e2f822",
+    "channel": "投机实验室",
+    "assets": [
+     "QQQ",
+     "NQ"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Order-flow absorption entry (\"low of the absorption segment\") and value-area target are discretionary; no numbers.",
+    "named_series_checked": {
+     "QQQ": true,
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "273ce129501892d9",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Custom indicator points (P, S1, R1) are undefined; stop (\"SE or short-term low\") and 2:1 target are not executable.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "295eb8df86118991",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC",
+     "ETH"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Anecdote about a trade; the 40% stop / 50% target is hypothetical, not a stated rule.",
+    "named_series_checked": {
+     "BTC": true,
+     "ETH": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "31bcfa9a44b9c333",
+    "channel": "投机实验室",
+    "assets": [
+     "QQQ",
+     "NQ",
+     "GOLD"
+    ],
+    "timeframe": "1m",
+    "runnable": false,
+    "reason": "One specific trade example with hand-drawn Fibonacci levels (25,826 / 25,899.5); no repeatable setup rule.",
+    "named_series_checked": {
+     "QQQ": true,
+     "NQ": true,
+     "GOLD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "36c8b856bbe5a0f3",
+    "channel": "投机实验室",
+    "assets": [
+     "QQQ",
+     "NQ"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Same order-flow absorption example as 2451b597; no numeric entry, stop or target.",
+    "named_series_checked": {
+     "QQQ": true,
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "3951d81c4139ea9f",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Order-block breakout/retest entry is discretionary; stop \"near recent high\" and target undefined.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "3b6f60e64b3edbed",
+    "channel": "投机实验室",
+    "assets": [
+     "GOLD"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Discretionary \"strongest turn\" and fake-breakout confirmation; partial exits and target discretionary.",
+    "named_series_checked": {
+     "GOLD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "3fe26e84a8f1e79f",
+    "channel": "投机实验室",
+    "assets": [
+     "NQ"
+    ],
+    "timeframe": "daily",
+    "runnable": false,
+    "reason": "Fibonacci limit order 0.25 line with stop one tick beyond the 0 line; no rule for selecting the Fib anchors.",
+    "named_series_checked": {
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "4233a1dfb52ffd1a",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC",
+     "ETH"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Stop at the entry pivot low and target at daily resistance/round number are discretionary; no objective entry definition.",
+    "named_series_checked": {
+     "BTC": true,
+     "ETH": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "5a7e58b154fe3275",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Same undefined indicator points (P, S1, R1) and \"SE or short-term low\" stop as 273ce129.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "6d46d028cdaa5653",
+    "channel": "投机实验室",
+    "assets": [
+     "NQ"
+    ],
+    "timeframe": "daily",
+    "runnable": false,
+    "reason": "Value-area structure plus engulfing with \"sufficient volume\" undefined; complex discretionary sequence.",
+    "named_series_checked": {
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "7136def4b00a851f",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Order block plus \"price behaviour\" entry is discretionary; stop \"near recent high or block top\".",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "9aaefd92afe46237",
+    "channel": "投机实验室",
+    "assets": [
+     "NQ"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Single trade example with MACD divergence; stop moved to breakeven and target at a hand-drawn level; no entry rule.",
+    "named_series_checked": {
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "a0eabd10d2da25f0",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC",
+     "ETH"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Anecdote with a hypothetical 40% stop / 50% target.",
+    "named_series_checked": {
+     "BTC": true,
+     "ETH": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "b0edc5923d4820c4",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Undefined indicator points (P, S1, P); stop \"SE or short-term low\"; prior report already marked it incomplete.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "b197b088eb6d3014",
+    "channel": "投机实验室",
+    "assets": [
+     "GOLD"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Discretionary \"strongest\" turn and fake breakout ($2-3 against, 30 points in profit); exits discretionary.",
+    "named_series_checked": {
+     "GOLD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "b6e6ee40b658acfb",
+    "channel": "投机实验室",
+    "assets": [
+     "CL",
+     "NQ"
+    ],
+    "timeframe": "1m",
+    "runnable": false,
+    "reason": "Liquidity-pool sweep and daily-range positioning are discretionary; no executable entry, stop or target numbers.",
+    "named_series_checked": {
+     "CL": true,
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "bac37783a70299e9",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Liquidity-sweep order block; entry \"retest structural level\", stop model invalidation, 1:2 partial/breakeven; discretionary.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "beab162b26b2e2b7",
+    "channel": "投机实验室",
+    "assets": [
+     "NQ"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Order-flow entry (30-lot market orders, value-area low/POC) needs order-flow software and is not executable from OHLC.",
+    "named_series_checked": {
+     "NQ": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "c0509fc6cd0da26a",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Premium/discount zone rule refers to undefined indicator points (P, S1, R1).",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "c3e6cc569c51b55a",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Duplicate example of bac37783 (liquidity sweep order block); discretionary entry/stop.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "c9f25fa56ebf4971",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Only \"find a stabilisation turn and trade the breakout of structure\"; no objective level, stop or entry.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "da4ccf3f97d21e7d",
+    "channel": "投机实验室",
+    "assets": [
+     "ES",
+     "SPY"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Volume-flush mean reversion is discretionary; exits at day low/open or a long bearish candle; no stop numbers.",
+    "named_series_checked": {
+     "ES": false,
+     "SPY": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": false,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "e0f24744accb9ae6",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Same incomplete breakout-of-structure statement as c9f25fa5.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "eda383283bda19dd",
+    "channel": "投机实验室",
+    "assets": [
+     "ES",
+     "SPY"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Order-flow sell setup with \"three things unclear = no trade\"; discretionary; stop only described through a 1R sizing example.",
+    "named_series_checked": {
+     "ES": false,
+     "SPY": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": false,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "f7716fb15b372458",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Premium/discount zone rule refers to undefined indicator points (P, S1, R1).",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "f7ef78572c25176b",
+    "channel": "投机实验室",
+    "assets": [
+     "ES",
+     "SPY"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "One specific-day SPY put example at a supply zone with a futures stop; no repeatable setup rule.",
+    "named_series_checked": {
+     "ES": false,
+     "SPY": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": false,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "fda7f5ec093b35c1",
+    "channel": "投机实验室",
+    "assets": [
+     "TSLA",
+     "NVDA"
+    ],
+    "timeframe": "1m",
+    "runnable": false,
+    "reason": "Exit/trailing (3-5 day partial, 10/20 MA) is described but the entry setup is not; ADR definition not in the quote.",
+    "named_series_checked": {
+     "TSLA": true,
+     "NVDA": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "fe0a406f1e5cf480",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC",
+     "ETH"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Rising-wave trend with stop below the entry pivot low and target at daily resistance; entry discretionary.",
+    "named_series_checked": {
+     "BTC": true,
+     "ETH": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "fe8b2ff5ec958bb9",
+    "channel": "投机实验室",
+    "assets": [
+     "QQQ",
+     "IWM"
+    ],
+    "timeframe": "5m",
+    "runnable": false,
+    "reason": "Single trade example (breakout above 7.53, stop below the breakout bar, R-multiple targets); no repeatable setup.",
+    "named_series_checked": {
+     "QQQ": true,
+     "IWM": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "18f7d5b52e235a8d",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Order-block breakout/retest with stop at the block lower edge and target next block; block identification discretionary.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "7b7b177c3f18b70c",
+    "channel": "投机实验室",
+    "assets": [
+     "BTC"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Indicator-voting scheme (one leading plus confirmations within 3 bars) is undefined; stop \"ATR tiers\" undefined.",
+    "named_series_checked": {
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "81e97ee9558dd2bd",
+    "channel": "投机实验室",
+    "assets": [
+     "NVDA",
+     "BTC"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Indicator-vote entry plus close above MA200 and stop at the 10-bar low; the voting indicators are undefined.",
+    "named_series_checked": {
+     "NVDA": true,
+     "BTC": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "0a40d9d2b2e36534",
+    "channel": "已泰",
+    "assets": [
+     "EURUSD"
+    ],
+    "timeframe": "15m",
+    "runnable": false,
+    "reason": "Blog definition of support/resistance concentration; no entry, exit or stop.",
+    "named_series_checked": {
+     "EURUSD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "87532b9cd144c993",
+    "channel": "已泰",
+    "assets": [
+     "EURUSD"
+    ],
+    "timeframe": "4h",
+    "runnable": false,
+    "reason": "Support/resistance with a 50-80 pip target on a 100-pip range; entry and stop undefined.",
+    "named_series_checked": {
+     "EURUSD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   },
+   {
+    "claim_id": "efd22f7a0fe6a899",
+    "channel": "已泰",
+    "assets": [
+     "EURUSD"
+    ],
+    "timeframe": "1h",
+    "runnable": false,
+    "reason": "Single example trade (entry 1.0847, stop 1.0821, target 1.0895); no setup rule.",
+    "named_series_checked": {
+     "EURUSD": true
+    },
+    "has_named_series_stored": true,
+    "all_named_series_stored": true,
+    "has_card": false,
+    "has_spec": false,
+    "has_result": false
+   }
+  ]
+ },
+ "blocked_card_scan": {
+  "cards_checked": 100,
+  "blocked_cards": 98,
+  "no_signal_cards": 2,
+  "selection": "Blocked cards whose blocked reason names a missing/unstored price series/bars/data (including NQ 15m cards and the NQ card naming the absent 15m series). Cards whose blocker is paid options/constituent/earnings data or an unstated timeframe in the quote are not selected; the two no-signal cards are ready specs with stored data.",
+  "missing_price_series_cards": 10,
+  "now_runnable": [],
+  "still_blocked": [
+   "2898e44b7bd296ec",
+   "2e5bbcce52833469",
+   "73e9d41f62ddd389",
+   "838a3f34c4da7379",
+   "860d1638fc9dc24e",
+   "923ce8301b7b791b",
+   "9ff1a89390a267ad",
+   "ae4dc0b24e53887c",
+   "b971e4fa09ce47ef",
+   "f355067c5b299187"
+  ],
+  "changed_state": [],
+  "count_changed_state": 0,
+  "blocked_cards_with_any_rule_field": 0,
+  "blocked_cards_without_executable_rule_fields": 98,
+  "new_counted_rules": 0,
+  "new_results": [],
+  "passes_5bp_new": 0,
+  "passes_2bp_new": 0,
+  "cards": [
+   {
+    "claim_id": "2898e44b7bd296ec",
+    "channel": "投机实验室",
+    "asset": "NQ",
+    "timeframe": "15m",
+    "state": "blocked",
+    "blocked_reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+    "missing_rule_fields": [
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "timeframe still unsupported",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models."
+   },
+   {
+    "claim_id": "2e5bbcce52833469",
+    "channel": "The Rumers",
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "state": "blocked",
+    "blocked_reason": "No stored 1h gold series exists (stored GLD is daily only), and the quote gives no numeric entry or exit levels for the candlestick zones.",
+    "missing_rule_fields": [
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them."
+   },
+   {
+    "claim_id": "73e9d41f62ddd389",
+    "channel": "The Inner Circle Trader",
+    "asset": "NQ",
+    "timeframe": null,
+    "state": "blocked",
+    "blocked_reason": "The stored context around the quote is discretionary trade-review commentary and states neither a chart timeframe nor a repeatable entry trigger; stored NQ intraday data is 1m only, with no 15m series.",
+    "missing_rule_fields": [
+     "Timeframe",
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "timeframe still unsupported",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "No chart timeframe is stated and NQ 15m is still not stored (NQ 1m, 5m, 1h and 1d are stored). The stored context is discretionary trade-review commentary with no repeatable entry trigger."
+   },
+   {
+    "claim_id": "838a3f34c4da7379",
+    "channel": "投机实验室",
+    "asset": "ETH",
+    "timeframe": "1d",
+    "state": "blocked",
+    "blocked_reason": "The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.",
+    "missing_rule_fields": [
+     "Side",
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "symbol still has no data",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold."
+   },
+   {
+    "claim_id": "860d1638fc9dc24e",
+    "channel": "投机实验室",
+    "asset": "NQ",
+    "timeframe": "15m",
+    "state": "blocked",
+    "blocked_reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+    "missing_rule_fields": [
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "timeframe still unsupported",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models."
+   },
+   {
+    "claim_id": "923ce8301b7b791b",
+    "channel": "投机实验室",
+    "asset": "ETH",
+    "timeframe": "1d",
+    "state": "blocked",
+    "blocked_reason": "The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.",
+    "missing_rule_fields": [
+     "Side",
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "symbol still has no data",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout, an undefined support zone and a partial exit with no engine block or numeric threshold."
+   },
+   {
+    "claim_id": "9ff1a89390a267ad",
+    "channel": "Quantified Strategies",
+    "asset": "GOLD",
+    "timeframe": "1d",
+    "state": "blocked",
+    "blocked_reason": "The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no stored GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset.",
+    "missing_rule_fields": [
+     "Side",
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The GOLD daily gap is served by the stored GLD daily proxy (5,561 rows). The excerpt still gives two alternative SMA crosses (downward or upward) with no chosen study, so no single rule can be built without guessing."
+   },
+   {
+    "claim_id": "ae4dc0b24e53887c",
+    "channel": "The Rumers",
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "state": "blocked",
+    "blocked_reason": "No stored 1h gold series exists (stored GLD is daily only), and the quote gives no numeric entry or exit levels for the candlestick zones.",
+    "missing_rule_fields": [
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The gold series gap is closed: GLD 1h is stored (3,492 rows) and GOLD maps to GLD. The rule still gives no numeric entry or exit levels for the candlestick zones and no engine block models them."
+   },
+   {
+    "claim_id": "b971e4fa09ce47ef",
+    "channel": "投机实验室",
+    "asset": "NQ",
+    "timeframe": "15m",
+    "state": "blocked",
+    "blocked_reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+    "missing_rule_fields": [
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "timeframe still unsupported",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "NQ 15m is still not stored (NQ 1d, 1h, 5m and 1m are stored; 1m ends 2025-07-25), and the rule still needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models."
+   },
+   {
+    "claim_id": "f355067c5b299187",
+    "channel": "投机实验室",
+    "asset": "ETH",
+    "timeframe": "1d",
+    "state": "blocked",
+    "blocked_reason": "The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.",
+    "missing_rule_fields": [
+     "Side",
+     "Entry",
+     "Stop",
+     "Target"
+    ],
+    "still_blocked": true,
+    "now_runnable": false,
+    "changed_state": false,
+    "categories": [
+     "symbol still has no data",
+     "the rule needs something we cannot get"
+    ],
+    "detail": "The quote is a worked PEOPLE-token example and PEOPLE has no stored series (ETH-USD daily is stored but is not the quoted token). The rule also needs a discretionary volume breakout and an undefined support zone with no engine block or numeric threshold."
+   }
+  ],
+  "no_signal_cards_checked": [
+   {
+    "claim_id": "458bc40e7e2b9c42",
+    "channel": "投机实验室",
+    "asset": "BTC-USD",
+    "timeframe": "4h",
+    "state": "no_signal",
+    "blocked_reason": "",
+    "missing_price_series_blocker": false,
+    "note": "Spec is ready and ran with 0 trades; every input is stored OHLCV data. The card is no signal, not data-blocked, so it is not in the missing-series list."
+   },
+   {
+    "claim_id": "ce4a8e2b24fb74be",
+    "channel": "投机实验室",
+    "asset": "BTC-USD",
+    "timeframe": "1d",
+    "state": "no_signal",
+    "blocked_reason": "",
+    "missing_price_series_blocker": false,
+    "note": "Spec is ready and ran with 0 trades; every input is stored OHLCV data. The card is no signal, not data-blocked, so it is not in the missing-series list."
+   }
+  ],
+  "n_before": 188,
+  "n_after": 188,
+  "counted_rules_before": 127,
+  "counted_rules_after": 127,
+  "cost_bps_side": [
+   5,
+   2
+  ],
+  "note": "All 98 blocked cards have no executable rule fields (entry, stop, target and exit are absent from the parsed cards), so the wider 1h equity coverage does not make any of them testable. No spec, result, card state, scorecard, what-survives file, threshold, fee, cost, cap or N changed."
+ }
+}
