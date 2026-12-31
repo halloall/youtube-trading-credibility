@@ -80,6 +80,19 @@ def _write_spec(root: Path, name: str, asset: str, status: str = "ready") -> Non
     (specs / f"{name}.yaml").write_text(f"claim_id: {name}\nasset: {asset}\nstatus: {status}\n")
 
 
+def _write_claims(root: Path, rows: list[dict]) -> None:
+    path = root / "data" / "claims" / "index.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+
+
+def _daily_stub(root: Path, symbols: list[str] | tuple[str, ...]) -> None:
+    for symbol in symbols:
+        path = root / "data" / "daily" / f"ticker={symbol}" / "part.parquet"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"")
+
+
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
@@ -160,51 +173,92 @@ def test_validate_rejects_off_grid_bar():
 # ---------------------------------------------------------------------------
 
 
-def test_plan_uses_done_spec_assets_and_skips_collisions(tmp_path):
-    done = {
-        "a": "AAPL",
-        "b": "CL",
-        "c": "BTC-USD",
-        "d": "SPY/TLT",
-        "e": "XRP",
-    }
-    summary = {"specs": [{"claim_id": cid, "status": "done"} for cid in done]}
-    summary["specs"].append({"claim_id": "f", "status": "blocked"})
-    (tmp_path / "data" / "backtest").mkdir(parents=True)
-    (tmp_path / "data" / "backtest" / "summary.json").write_text(json.dumps(summary))
-    for cid, asset in done.items():
-        _write_spec(tmp_path, cid, asset)
-    _write_spec(tmp_path, "f", "MSFT", status="blocked")
-    for symbol in ("AAPL", "CL", "BTC-USD", "SPY", "TLT", "XRP"):
-        path = tmp_path / "data" / "daily" / f"ticker={symbol}" / "part.parquet"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b"")
+def test_plan_ranks_by_specs_then_claims_and_skips_exclusions(tmp_path):
+    symbols = ("AAA", "BBB", "CCC", "DDD", "EEE", "CL", "BTC-USD", "SPY", "XRP")
+    _daily_stub(tmp_path, symbols)
+    # Two specs on BBB (one pair leg), one spec on AAA, one blocked on CCC.
+    _write_spec(tmp_path, "s1", "BBB/AAA")
+    _write_spec(tmp_path, "s2", "BBB", status="blocked")
+    _write_spec(tmp_path, "s3", "CCC")
+    _write_claims(
+        tmp_path,
+        [
+            {"claim_id": "c1", "assets": ["AAA", "DDD"], "entry_rule": "x", "exit_rule": "y"},
+            {"claim_id": "c2", "assets": ["AAA"], "entry_rule": "x", "exit_rule": "y"},
+            {"claim_id": "c3", "assets": ["DDD"], "entry_rule": "x", "exit_rule": "y"},
+            {"claim_id": "c4", "assets": ["DDD"]},
+            {"claim_id": "c5", "assets": ["EEE"]},
+            {"claim_id": "c6", "assets": ["CCC"]},
+        ],
+    )
+    _write_spec(tmp_path, "done1", "SPY/TLT")
+    _daily_stub(tmp_path, ["TLT"])
     spy_1h = tmp_path / "data" / "intraday" / "interval=1h" / "symbol=SPY" / "part.parquet"
     spy_1h.parent.mkdir(parents=True, exist_ok=True)
     spy_1h.write_bytes(b"")
+    _empty_manifest(tmp_path)
 
     plan = f1h.plan_equity_1h(tmp_path)
-    assert plan["done_spec_count"] == 5
-    assert plan["selected"] == ["AAPL", "TLT"]
+    # BBB has 2 specs; AAA/CCC/TLT have 1 spec and rank by claim count;
+    # then DDD/EEE have 0 specs and rank by claim count.
+    assert plan["selected"][:6] == ["BBB", "AAA", "CCC", "TLT", "DDD", "EEE"]
+    rows = {row["symbol"]: row for row in plan["ranking"]}
+    assert rows["BBB"]["spec_count"] == 2
+    assert rows["BBB"]["done_spec_count"] == 1
+    assert rows["AAA"]["spec_count"] == 1
+    assert rows["AAA"]["claim_count"] == 2
+    assert rows["AAA"]["claims_with_entry_and_exit"] == 2
+    assert rows["TLT"]["spec_count"] == 1
+    assert rows["DDD"]["claim_count"] == 3
+    assert rows["EEE"]["spec_count"] == 0
+    assert rows["EEE"]["claim_count"] == 1
     assert plan["skipped_existing"] == ["SPY"]
     assert "collision" in plan["skipped"]["CL"]
     assert "crypto" in plan["skipped"]["BTC-USD"]
     assert "XRP" in plan["skipped"]
-    assert "MSFT" not in plan["candidates"]
+    assert "CL" not in plan["selected"]
+    assert "BTC-USD" not in plan["selected"]
+    assert "XRP" not in plan["selected"]
 
 
-def test_plan_caps_new_symbols_at_40(tmp_path):
-    symbols = [f"T{i:02d}" for i in range(45)]
-    for symbol in symbols:
-        path = tmp_path / "data" / "daily" / f"ticker={symbol}" / "part.parquet"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b"")
+def test_plan_caps_at_32_remaining_from_total_cap_40(tmp_path):
     _empty_manifest(tmp_path)
+    assert f1h.TOTAL_CAP_NEW_SYMBOLS == 40
+    assert f1h.PRIOR_PASS_NEW_SYMBOLS == 8
+    assert f1h.MAX_NEW_SYMBOLS == 32
+    symbols = [f"T{i:02d}" for i in range(45)]
+    _daily_stub(tmp_path, symbols)
     plan = f1h.plan_equity_1h(tmp_path, symbols=symbols, max_new=100)
-    assert f1h.MAX_NEW_SYMBOLS == 40
-    assert plan["max_new"] == 40
-    assert plan["selected"] == symbols[:40]
-    assert plan["cap_skipped"] == symbols[40:]
+    assert plan["previous_pass_new_symbols"] == 8
+    assert plan["remaining_budget_before_pass"] == 32
+    assert plan["this_pass_cap"] == 32
+    assert plan["hard_cap"] == 40
+    assert plan["max_new"] == 32
+    assert plan["selected"] == symbols[:32]
+    assert plan["cap_skipped"] == symbols[32:]
+
+
+def test_plan_reduces_budget_from_prior_manifest_usage(tmp_path):
+    symbols = [f"P{i:02d}" for i in range(10)]
+    _daily_stub(tmp_path, symbols)
+    manifest = {
+        "schema": 1,
+        "generated_at": None,
+        "constituents": None,
+        "datasets": {},
+        "samples": {},
+        "equity_1h_fetch": {
+            "pass": f1h.PREVIOUS_PASS,
+            "new_symbols": symbols,
+            "selected": symbols,
+        },
+    }
+    save_manifest(manifest, tmp_path)
+    plan = f1h.plan_equity_1h(tmp_path)
+    assert plan["previous_pass_new_symbols"] == 10
+    assert plan["remaining_budget_before_pass"] == 30
+    assert plan["this_pass_cap"] == 30
+    assert plan["max_new"] == 30
 
 
 # ---------------------------------------------------------------------------
@@ -285,6 +339,9 @@ def test_build_fills_gaps_and_zero_volume_enforces_cap_and_is_rerunnable(
         "yahoo_5m_fill": 0,
     }
     assert t1_entry["fetch"]["zero_volume_rows_replaced"] == 1
+    assert t1_entry["fetch"]["pass"] == f1h.PASS_NAME
+    assert t1_entry["fetch"]["early_close_1230_bar"]["partial"] is False
+    assert t1_entry["fetch"]["early_close_1230_bar"]["early_close_bar_minutes"] == 30
     assert len(t1_entry["sources"]) == 2
     assert "derived 1h bars only" in t1_entry["sources"][1]["license"]
     assert t1_entry["validation"]["missing_bars_on_nyse_1h_grid"] == 0
@@ -293,6 +350,23 @@ def test_build_fills_gaps_and_zero_volume_enforces_cap_and_is_rerunnable(
     assert t1_entry["gaps_noted"]["short_days"] == 0
     assert manifest["equity_1h_fetch"]["new_symbols"] == ["T0", "T1"]
     assert manifest["equity_1h_fetch"]["cap_skipped"] == ["T2"]
+    budget = manifest["equity_1h_fetch"]["pass_budget"]
+    assert budget["total_cap_new_symbols"] == 40
+    assert budget["previous_pass_new_symbols"] == 8
+    assert budget["max_new_this_pass"] == 32
+    assert budget["stored_this_pass"] == 2
+    assert budget["used_after_this_pass"] == 10
+    assert budget["remaining_after_this_pass"] == 30
+    assert "ranking_rule" in manifest["equity_1h_fetch"]["universe"]
+    early = manifest["equity_1h_early_close_1230"]
+    assert early["affected_symbols"] == {}
+    assert early["symbols_with_0_partial_buckets"] == ["T0", "T1"]
+    assert "20 of 30" in early["partial_case"]["cost"]
+    # The pass selection is fixed in the manifest; a default rerun is a no-op.
+    fixed_plan = f1h.plan_equity_1h(tmp_path)
+    assert fixed_plan["fixed_pass_symbols"] is True
+    assert fixed_plan["skipped_existing"] == ["T0", "T1"]
+    assert fixed_plan["selected"] == []
 
     manifest_before = (tmp_path / "data" / "manifest.json").read_text()
     mtimes_before = (t0_path.stat().st_mtime_ns, t1_path.stat().st_mtime_ns)
@@ -352,10 +426,9 @@ def test_build_stops_plainly_when_source_refuses_runner(tmp_path, monkeypatch):
     assert not (tmp_path / "data" / "intraday" / "interval=1h" / "symbol=BAD" / "part.parquet").exists()
 
 
-def test_yahoo_5m_partial_bucket_only_allowed_on_early_close():
-    early = pd.Timestamp("2026-11-27")
-    times = pd.date_range(CAL.session_open(early), periods=40, freq="5min")
-    raw = pd.DataFrame(
+def _five_minute_frame(session: pd.Timestamp, periods: int) -> pd.DataFrame:
+    times = pd.date_range(CAL.session_open(session), periods=periods, freq="5min")
+    return pd.DataFrame(
         {
             "timestamp": times.tz_convert("UTC"),
             "open": 100.0,
@@ -366,28 +439,117 @@ def test_yahoo_5m_partial_bucket_only_allowed_on_early_close():
             "symbol": "TEST",
         }
     )
-    out = f1h._aggregate_yahoo_5m(raw, "TEST")
+
+
+def test_yahoo_5m_partial_early_close_details_and_cost_math():
+    early = pd.Timestamp("2026-11-27")
+    # 40 bars of 5m = 09:30..12:45 ET; the 12:30 ET early-close bar has 4 of 6 bars.
+    out = f1h._aggregate_yahoo_5m(_five_minute_frame(early, 40), "TEST")
     assert len(out) == 4
     assert out["timestamp"].iloc[-1].isoformat() == "2026-11-27T17:30:00+00:00"
     assert out.attrs["partial_early_close_buckets"] == 1
+    detail = out.attrs["early_close_1230_bars"][0]
+    assert detail["session_date"] == "2026-11-27"
+    assert detail["bar_start_utc"] == "2026-11-27T17:30:00+00:00"
+    assert detail["bars_5m_used"] == 4
+    assert detail["bars_5m_expected"] == 6
+    assert detail["minutes_covered"] == 20
+    assert detail["minutes_expected"] == 30
+    assert detail["minutes_missing"] == 10
+    assert detail["missing_window_et"] == "12:50-13:00"
+    assert detail["partial"] is True
+    assert "20 of 30" in f1h.EARLY_CLOSE_SOURCE_NOTE
+    assert "40 of 60" not in f1h.EARLY_CLOSE_SOURCE_NOTE
+    assert "20 of 30" in f1h.PARTIAL_EARLY_CLOSE_COST
+
+    # Full early close: 42 bars of 5m = 09:30..12:55 ET, 6 of 6 bars (30 min).
+    out_full = f1h._aggregate_yahoo_5m(_five_minute_frame(early, 42), "TEST")
+    assert len(out_full) == 4
+    assert out_full.attrs["partial_early_close_buckets"] == 0
+    full = out_full.attrs["early_close_1230_bars"][0]
+    assert full["partial"] is False
+    assert full["bars_5m_used"] == 6
+    assert full["minutes_covered"] == 30
+    assert full["minutes_missing"] == 0
+    assert full["missing_window_et"] is None
 
     # Same truncation on a normal full session: the partial last bucket is dropped.
     normal = pd.Timestamp("2025-01-02")
-    times = pd.date_range(CAL.session_open(normal), periods=76, freq="5min")
-    raw = pd.DataFrame(
-        {
-            "timestamp": times.tz_convert("UTC"),
-            "open": 100.0,
-            "high": 101.0,
-            "low": 99.0,
-            "close": 100.5,
-            "volume": 10,
-            "symbol": "TEST",
-        }
+    out_normal = f1h._aggregate_yahoo_5m(_five_minute_frame(normal, 76), "TEST")
+    assert len(out_normal) == 6
+    assert out_normal.attrs["partial_early_close_buckets"] == 0
+
+
+def test_manifest_records_early_close_for_all_affected_symbols():
+    old_note = (
+        "On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar "
+        "uses the 4 available 5m bars (40 of 60 minutes; no bars invented)."
     )
-    out = f1h._aggregate_yahoo_5m(raw, "TEST")
-    assert len(out) == 6
-    assert out.attrs["partial_early_close_buckets"] == 0
+    wrong_source_note = (
+        "Only complete 1h buckets are used, plus a shortened final early-close "
+        "bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
+    )
+    manifest = {
+        "datasets": {
+            "intraday_1h_PART": {
+                "symbol": "PART",
+                "notes": [old_note],
+                "sources": [
+                    {
+                        "name": "Yahoo 5m",
+                        "partial_early_close_buckets": 2,
+                        "range": [
+                            "2026-11-27T17:30:00+00:00",
+                            "2026-12-24T17:30:00+00:00",
+                        ],
+                        "note": wrong_source_note,
+                    }
+                ],
+                "fetch": {
+                    "pass": f1h.PREVIOUS_PASS,
+                    "yahoo_5m_partial_early_close_buckets": 2,
+                },
+            },
+            "intraday_1h_FULL": {
+                "symbol": "FULL",
+                "notes": [],
+                "sources": [
+                    {
+                        "name": "Yahoo 5m",
+                        "partial_early_close_buckets": 0,
+                        "range": [
+                            "2026-11-27T17:30:00+00:00",
+                            "2026-12-24T17:30:00+00:00",
+                        ],
+                        "note": wrong_source_note,
+                    }
+                ],
+                "fetch": {
+                    "pass": f1h.PREVIOUS_PASS,
+                    "yahoo_5m_partial_early_close_buckets": 0,
+                },
+            },
+        }
+    }
+    f1h._refresh_early_close_manifest(manifest)
+    block = manifest["equity_1h_early_close_1230"]
+    assert sorted(block["affected_symbols"]) == ["PART"]
+    assert "FULL" in block["symbols_with_0_partial_buckets"]
+    partial = manifest["datasets"]["intraday_1h_PART"]["fetch"]["early_close_1230_bar"]
+    assert partial["partial"] is True
+    assert partial["partial_sessions"] == ["2026-11-27", "2026-12-24"]
+    assert partial["early_close_bar_minutes"] == 30
+    assert partial["normal_bar_minutes"] == 60
+    assert all(bar["minutes_covered"] == 20 for bar in partial["bars_from_yahoo_5m"])
+    assert all(bar["minutes_expected"] == 30 for bar in partial["bars_from_yahoo_5m"])
+    assert all(bar["missing_window_et"] == "12:50-13:00" for bar in partial["bars_from_yahoo_5m"])
+    assert "20 of 30" in manifest["datasets"]["intraday_1h_PART"]["notes"][0]
+    assert "40 of 60" not in manifest["datasets"]["intraday_1h_PART"]["notes"][0]
+    assert "20 of 30" in manifest["datasets"]["intraday_1h_PART"]["sources"][0]["note"]
+    full = manifest["datasets"]["intraday_1h_FULL"]["fetch"]["early_close_1230_bar"]
+    assert full["partial"] is False
+    assert all(bar["minutes_covered"] == 30 for bar in full["bars_from_yahoo_5m"])
+    assert all(bar["minutes_missing"] == 0 for bar in full["bars_from_yahoo_5m"])
 
 
 def test_stored_file_schema_checked_against_reference(tmp_path):
@@ -403,3 +565,25 @@ def test_stored_file_schema_checked_against_reference(tmp_path):
     _write_daily(tmp_path, "BAD", _daily_from_frame(_clean_frame("BAD")))
     problems = f1h.validate_equity_1h_file(bad_path, "BAD", tmp_path)
     assert any("Parquet schema" in problem for problem in problems)
+
+
+def test_derive_syncster_1h_clamps_rows_before_calendar_start():
+    # One valid 2025 session plus old rows before the XNYS calendar start.
+    day = pd.Timestamp("2025-01-02")
+    valid = pd.date_range(CAL.session_open(day), periods=390, freq="1min", tz="UTC")
+    old = pd.date_range("2003-09-10 13:30:00+00:00", periods=5, freq="1min")
+    stamps = valid.append(old)
+    raw = pd.DataFrame(
+        {
+            "ts": stamps,
+            "open": 100.0,
+            "high": 100.5,
+            "low": 99.5,
+            "close": 100.25,
+            "volume": 10,
+        }
+    )
+    out = f1h._derive_syncster_1h(raw, "TEST")
+    assert len(out) == 7
+    assert out["timestamp"].iloc[0].isoformat() == "2025-01-02T14:30:00+00:00"
+    assert not out["timestamp"].dt.year.eq(2003).any()

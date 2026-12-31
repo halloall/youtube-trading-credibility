@@ -22,6 +22,13 @@ from backtest.spec import SpecError, validate_spec
 
 ROOT = Path(__file__).resolve().parents[1]
 DONE_SPEC = ROOT / "specs" / "d214beb0af74c2c3.yaml"
+PASS1_NEW_SYMBOLS = ["AAPL", "ES", "GLD", "MLM", "TLT", "TSLA", "USO", "VIXY"]
+PASS2_NEW_SYMBOLS = [
+    "ALL", "AMD", "AMZN", "ANET", "ARM", "BALL", "CB", "CBOE", "CME",
+    "COIN", "DIA", "ETR", "GOOGL", "GS", "IBKR", "IEX", "LH", "MAR",
+    "META", "MRVL", "MSFT", "MU", "NFLX", "NVDA", "PLTR", "PM", "RKLB",
+    "RL", "SHOP", "SPCX", "TSM", "XYZ",
+]
 
 
 def _df(bars: list[tuple[float, float, float, float]], freq: str = "D") -> pd.DataFrame:
@@ -212,16 +219,18 @@ def test_equity_borrow_rate_configurable_in_spec_and_validated():
 
 def test_equity_one_hour_real_data_and_missing_symbols():
     coverage = equity_1h_coverage(ROOT)
-    new_symbols = ["AAPL", "ES", "GLD", "MLM", "TLT", "TSLA", "USO", "VIXY"]
+    new_symbols = PASS1_NEW_SYMBOLS + PASS2_NEW_SYMBOLS
+    assert len(new_symbols) == 40
     assert coverage["available"] == sorted(["IWM", "QQQ", "SPY"] + new_symbols)
     assert "CL" in coverage["excluded_non_equity"]
-    assert "AMZN" in coverage["missing"]
+    assert "JPM" in coverage["missing"] and "KO" in coverage["missing"]
     for symbol in new_symbols:
         assert symbol not in coverage["missing"]
+    assert "AAPL" not in coverage["missing"] and "AMZN" not in coverage["missing"]
     assert "IWM" not in coverage["missing"]
     assert "QQQ" not in coverage["missing"] and "SPY" not in coverage["missing"]
-    assert coverage["missing_count"] == coverage["daily_equity_count"] - 11
-    assert coverage["missing_count"] == 516
+    assert coverage["missing_count"] == coverage["daily_equity_count"] - 43
+    assert coverage["missing_count"] == 484
 
     # QQQ and SPY 1-hour files were built from stored 5m/1m files by
     # marketdb.resample_intraday; they load with the same schema as IWM.
@@ -247,13 +256,26 @@ def test_equity_one_hour_real_data_and_missing_symbols():
     assert str(new_bars.index.tz) == "UTC"
     assert new_bars.index[0].isoformat() == "2024-12-31T14:30:00+00:00"
     assert new_meta["source_path"] == "data/intraday/interval=1h/symbol=AAPL/part.parquet"
+    short_history = {
+        "XYZ": ("2025-01-21T14:30:00+00:00", 3400, 3420),
+        "SPCX": ("2026-06-15T13:30:00+00:00", 950, 970),
+    }
     for symbol in new_symbols:
         bars_sym, meta_sym = load_equity_bars(symbol, "1h", ROOT)
-        assert len(bars_sym) == 3492
+        if symbol in short_history:
+            expected_first, low, high = short_history[symbol]
+            assert bars_sym.index[0].isoformat() == expected_first
+            assert low <= len(bars_sym) <= high
+        elif symbol in PASS1_NEW_SYMBOLS:
+            assert len(bars_sym) == 3492
+            assert bars_sym.index[0].isoformat() == "2024-12-31T14:30:00+00:00"
+        else:
+            assert bars_sym.index[0].isoformat() == "2024-12-31T14:30:00+00:00"
+            assert 3400 <= len(bars_sym) <= 3492
         assert meta_sym["timeframe"] == "1h"
 
     with pytest.raises(MissingEquityBarsError, match="no stored 1-hour bars"):
-        load_equity_bars("AMZN", "1h", ROOT)
+        load_equity_bars("JPM", "1h", ROOT)
     with pytest.raises(MissingEquityBarsError, match="not a stock"):
         load_equity_bars("CL", "1h", ROOT)
     daily = equity_symbols(ROOT, "1d")

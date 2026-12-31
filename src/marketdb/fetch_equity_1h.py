@@ -1,4 +1,4 @@
-"""Fetch newest 2 years of 1-hour bars for equity/ETF tickers used by done specs.
+"""Fetch newest 2 years of 1-hour bars for ranked equity/ETF tickers.
 
 The primary source is Yahoo Finance through yfinance (``interval="1h"``,
 ``period="2y"``), the same keyless source and client already used for daily
@@ -18,15 +18,25 @@ Yahoo 1h bars with positive volume win on overlapping timestamps. Fill bars
 only replace missing or zero-volume timestamps. No bar is interpolated or
 invented.
 
-The builder selects the symbols used by the 147 done specs (status ``done`` in
-``data/backtest/summary.json``, fallback: ``status: ready`` specs), takes only
-equity/ETF tickers, skips symbols that already have a stored 1h file, and
-enforces a hard cap of at most :data:`MAX_NEW_SYMBOLS` new symbols per pass.
+Pass 1 (``equity_1h_done_specs_2026-12-31``) fetched the 8 equity/ETF tickers
+used by the 147 done specs that did not already have a 1h file. This pass uses
+the remaining room in the 40-symbol cap: 8 symbols were used, so at most 32
+new symbols are allowed here. Candidates are stored daily equity/ETF symbols
+that do not yet have a 1h file, ranked by:
+
+1. number of ``specs/*.yaml`` files naming the ticker (``asset``, pair legs
+   split; all statuses), then
+2. number of claims naming the ticker in ``data/claims/index.jsonl``
+   (``assets`` or ``rules_normalised.asset``), then
+3. ticker name (tie-break only).
+
 Each new file covers only the newest 2 years (timestamps at or after the last
-bar minus 2 calendar years). Files are validated before and after writing;
-a file that fails is deleted and recorded with its reasons. The builder is
-re-runnable: a second run with the same symbols writes no files and does not
-touch the manifest.
+bar minus 2 calendar years), or all available bars inside that window when the
+free source history is shorter (new listing or ticker change). Files are
+validated before and after writing; a file that fails is deleted and recorded
+with its reasons. The builder is re-runnable: a second run uses the same pass
+selection, writes no files when they are stored, and does not touch the
+manifest.
 """
 
 from __future__ import annotations
@@ -57,7 +67,10 @@ from .storage import FULL_COMPRESSION_LEVEL, INTRADAY_COLUMNS, write_parquet
 from .summarize import scan_intraday
 from .validate import validate_intraday
 
-MAX_NEW_SYMBOLS = 40
+TOTAL_CAP_NEW_SYMBOLS = 40
+PREVIOUS_PASS = "equity_1h_done_specs_2026-12-31"
+PRIOR_PASS_NEW_SYMBOLS = 8
+MAX_NEW_SYMBOLS = TOTAL_CAP_NEW_SYMBOLS - PRIOR_PASS_NEW_SYMBOLS  # 32 left for pass 2
 HISTORY_YEARS = 2
 YAHOO_INTERVAL = "1h"
 YAHOO_PERIOD = "2y"
@@ -66,7 +79,27 @@ YAHOO_FILL_PERIOD = "60d"
 EXPECTED_BARS_PER_FULL_DAY = 7
 CALENDAR_NAME = "XNYS"
 NY_TZ = "America/New_York"
-PASS_NAME = "equity_1h_done_specs_2026-12-31"
+PASS_NAME = "equity_1h_ranked_pass2_2026-12-31"
+EARLY_CLOSE_NORMAL_BAR_MINUTES = 60
+EARLY_CLOSE_BAR_MINUTES = 30
+EXPECTED_5M_BARS_PER_HOUR = 12
+EXPECTED_5M_BARS_PER_EARLY_CLOSE_BAR = 6
+PARTIAL_EARLY_CLOSE_MIN_5M_BARS = 4
+EARLY_CLOSE_SOURCE_NOTE = (
+    "Only complete 1h buckets are used: 12 of 12 5m bars on a full session. "
+    "On an XNYS early close (13:00 ET close), the final 12:30 ET bar is a "
+    "30-minute bar (12:30-13:00 ET, 6 of 6 5m bars). When Yahoo 5m stops at "
+    "12:45 ET, that 12:30 ET bar has only 4 of 6 5m bars = 20 of 30 minutes; "
+    "it is kept as a marked partial early-close bar. No bar is invented."
+)
+PARTIAL_EARLY_CLOSE_COST = (
+    "On an XNYS early close the 12:30 ET bar covers 12:30-13:00 ET (30 minutes, "
+    "not 60). In the partial case Yahoo 5m stops after the 12:45 ET bar, so the "
+    "bar uses 4 of 6 5m bars = 20 of 30 minutes and misses the last 10 minutes "
+    "(12:50-13:00 ET). Its high, low, close and volume cover only 12:30-12:50 ET. "
+    "The close is not the 13:00 ET close and volume misses the last 10 minutes. "
+    "No bar is invented."
+)
 
 SYNCSTER_1M_URL = (
     "https://huggingface.co/datasets/syncster-data/historical-market-data/"
@@ -159,8 +192,19 @@ def _finalize_bars(df: pd.DataFrame, symbol: str) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Done-spec universe, exclusions and cap
+# Spec/claim ranked universe, exclusions and cap
 # ---------------------------------------------------------------------------
+
+
+def _daily_symbols(root: Path) -> list[str]:
+    base = root / "data" / "daily"
+    if not base.exists():
+        return []
+    return sorted(
+        p.name.split("=", 1)[1]
+        for p in base.glob("ticker=*")
+        if (p / "part.parquet").exists()
+    )
 
 
 def done_spec_ids(root: str | Path) -> list[str]:
@@ -214,6 +258,125 @@ def done_spec_assets(root: str | Path) -> dict[str, list[str]]:
     return assets
 
 
+def spec_asset_counts(root: str | Path) -> tuple[dict[str, dict[str, int]], int]:
+    """Count specs naming each asset leg, by status. Returns (counts, specs total)."""
+    root_path = Path(root)
+    specs_dir = root_path / "specs"
+    counts: dict[str, dict[str, int]] = {}
+    total = 0
+    if not specs_dir.exists():
+        return counts, total
+    for path in sorted(specs_dir.glob("*.yaml")):
+        total += 1
+        try:
+            doc = yaml.safe_load(path.read_text()) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        asset = str(doc.get("asset") or "").strip().upper()
+        if not asset:
+            continue
+        legs = {
+            leg.strip().upper()
+            for leg in asset.replace(" ", "").split("/")
+            if leg.strip()
+        }
+        status = str(doc.get("status") or "").strip().lower()
+        for leg in sorted(legs):
+            row = counts.setdefault(
+                leg,
+                {
+                    "spec_count": 0,
+                    "done_spec_count": 0,
+                    "blocked_spec_count": 0,
+                    "no_signal_spec_count": 0,
+                },
+            )
+            row["spec_count"] += 1
+            if status == "ready":
+                row["done_spec_count"] += 1
+            elif status == "blocked":
+                row["blocked_spec_count"] += 1
+            elif status == "no_signal":
+                row["no_signal_spec_count"] += 1
+    return counts, total
+
+
+def claim_asset_counts(
+    root: str | Path,
+) -> tuple[dict[str, dict[str, int]], int, int]:
+    """Count claims naming each asset ticker in data/claims/index.jsonl."""
+    root_path = Path(root)
+    index_path = root_path / "data" / "claims" / "index.jsonl"
+    counts: dict[str, dict[str, int]] = {}
+    total = 0
+    with_assets = 0
+    if not index_path.exists():
+        return counts, total, with_assets
+    with index_path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                claim = json.loads(line)
+            except ValueError:
+                continue
+            total += 1
+            assets: set[str] = set()
+            for item in claim.get("assets") or []:
+                if isinstance(item, str):
+                    assets.add(item.strip().upper())
+                elif isinstance(item, dict):
+                    for key in ("ticker", "symbol", "asset"):
+                        if item.get(key):
+                            assets.add(str(item[key]).strip().upper())
+            rules = claim.get("rules_normalised")
+            raw_asset = rules.get("asset") if isinstance(rules, dict) else None
+            if raw_asset:
+                for leg in str(raw_asset).replace("/", " ").replace(",", " ").split():
+                    assets.add(leg.strip().upper())
+            assets = {a for a in assets if a}
+            if assets:
+                with_assets += 1
+            entry = claim.get("entry_rule") or (
+                isinstance(rules, dict) and rules.get("entry_blocks")
+            )
+            exit_rule = claim.get("exit_rule") or (
+                isinstance(rules, dict) and rules.get("exit_blocks")
+            )
+            for asset in assets:
+                row = counts.setdefault(
+                    asset,
+                    {"claim_count": 0, "claims_with_entry_and_exit": 0},
+                )
+                row["claim_count"] += 1
+                if entry and exit_rule:
+                    row["claims_with_entry_and_exit"] += 1
+    return counts, total, with_assets
+
+
+def _prior_pass_used(root: Path) -> tuple[int, list[str]]:
+    """New symbols already used by pass 1 (from the manifest; fallback constant)."""
+    manifest = load_manifest(root)
+    used: set[str] = set()
+    report = manifest.get("equity_1h_fetch")
+    if isinstance(report, dict) and report.get("pass") == PREVIOUS_PASS:
+        used.update(str(s) for s in report.get("new_symbols") or [])
+    for key, entry in (manifest.get("datasets") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        fetch = entry.get("fetch") or {}
+        if fetch.get("pass") == PREVIOUS_PASS:
+            sym = entry.get("symbol") or str(key).removeprefix("intraday_1h_")
+            used.add(str(sym).upper())
+    for old in (manifest.get("equity_1h_fetch_passes") or {}).values():
+        if isinstance(old, dict) and old.get("pass") == PREVIOUS_PASS:
+            used.update(str(s) for s in old.get("new_symbols") or [])
+    if used:
+        return len(used), sorted(used)
+    return PRIOR_PASS_NEW_SYMBOLS, []
+
+
 def _skip_reason(root: Path, symbol: str) -> str | None:
     if symbol in SKIP_SYMBOL_REASONS:
         return SKIP_SYMBOL_REASONS[symbol]
@@ -232,18 +395,55 @@ def plan_equity_1h(
     symbols: list[str] | None = None,
     max_new: int = MAX_NEW_SYMBOLS,
 ) -> dict[str, Any]:
-    """Select new equity/ETF 1h symbols, apply exclusions and the hard cap."""
+    """Rank new equity/ETF 1h symbols, apply exclusions and the remaining cap."""
     root_path = Path(root)
-    asset_claims = done_spec_assets(root_path)
-    candidates = (
-        sorted({str(s).strip().upper() for s in symbols if str(s).strip()})
-        if symbols
-        else sorted(asset_claims)
-    )
-    limit = max(0, min(int(max_new), MAX_NEW_SYMBOLS))
+    manifest = load_manifest(root_path)
+    existing_report = manifest.get("equity_1h_fetch")
+    if not isinstance(existing_report, dict):
+        existing_report = {}
+    prior_used, prior_symbols = _prior_pass_used(root_path)
+    remaining_budget = max(0, TOTAL_CAP_NEW_SYMBOLS - prior_used)
+    this_pass_cap = min(MAX_NEW_SYMBOLS, remaining_budget)
+    limit = max(0, min(int(max_new), this_pass_cap))
+    spec_counts, specs_total = spec_asset_counts(root_path)
+    claim_counts, claims_total, claims_with_assets = claim_asset_counts(root_path)
+
+    def _row(symbol: str) -> dict[str, Any]:
+        s = spec_counts.get(symbol, {})
+        c = claim_counts.get(symbol, {})
+        return {
+            "symbol": symbol,
+            "spec_count": int(s.get("spec_count", 0)),
+            "done_spec_count": int(s.get("done_spec_count", 0)),
+            "blocked_spec_count": int(s.get("blocked_spec_count", 0)),
+            "no_signal_spec_count": int(s.get("no_signal_spec_count", 0)),
+            "claim_count": int(c.get("claim_count", 0)),
+            "claims_with_entry_and_exit": int(c.get("claims_with_entry_and_exit", 0)),
+        }
+
+    fixed_pass_symbols: list[str] = []
+    if symbols:
+        candidates: list[str] = []
+        seen: set[str] = set()
+        for raw in symbols:
+            sym = str(raw).strip().upper()
+            if sym and sym not in seen:
+                seen.add(sym)
+                candidates.append(sym)
+        ranked = False
+    elif existing_report.get("pass") == PASS_NAME and existing_report.get("selected"):
+        fixed_pass_symbols = [
+            str(s).strip().upper() for s in existing_report.get("selected") or [] if str(s).strip()
+        ]
+        candidates = list(dict.fromkeys(fixed_pass_symbols))
+        ranked = False
+    else:
+        candidates = _daily_symbols(root_path)
+        ranked = True
+
     skipped: dict[str, str] = {}
     skipped_existing: list[str] = []
-    eligible: list[str] = []
+    eligible: list[dict[str, Any]] = []
     for symbol in candidates:
         reason = _skip_reason(root_path, symbol)
         if reason is not None:
@@ -252,20 +452,46 @@ def plan_equity_1h(
         if _intraday_path(root_path, "1h", symbol).exists():
             skipped_existing.append(symbol)
             continue
-        eligible.append(symbol)
+        eligible.append(_row(symbol))
+    if ranked:
+        eligible.sort(
+            key=lambda row: (-row["spec_count"], -row["claim_count"], row["symbol"])
+        )
+    for index, row in enumerate(eligible, start=1):
+        row["rank"] = index
+    selected_rows = eligible[:limit]
+    cap_skipped_rows = eligible[limit:]
     return {
+        "specs_total": specs_total,
         "done_spec_count": len(done_spec_ids(root_path)),
-        "universe_assets": sorted(asset_claims),
-        "candidates": candidates,
-        "eligible": eligible,
-        "selected": eligible[:limit],
-        "cap_skipped": eligible[limit:],
+        "claims_total": claims_total,
+        "claims_with_assets": claims_with_assets,
+        "daily_symbols": len(_daily_symbols(root_path)),
+        "candidate_count": len(eligible),
+        "candidates": [row["symbol"] for row in eligible],
+        "eligible": [row["symbol"] for row in eligible],
+        "ranking": eligible,
+        "ranking_top": eligible[:40],
+        "selected": [row["symbol"] for row in selected_rows],
+        "cap_skipped": [row["symbol"] for row in cap_skipped_rows],
         "skipped_existing": skipped_existing,
         "skipped": skipped,
         "max_new": limit,
-        "hard_cap": MAX_NEW_SYMBOLS,
+        "hard_cap": TOTAL_CAP_NEW_SYMBOLS,
+        "total_cap_new_symbols": TOTAL_CAP_NEW_SYMBOLS,
+        "previous_pass": PREVIOUS_PASS,
+        "previous_pass_new_symbols": prior_used,
+        "previous_pass_symbols": prior_symbols,
+        "remaining_budget_before_pass": remaining_budget,
+        "this_pass_cap": this_pass_cap,
         "history_years": HISTORY_YEARS,
         "explicit_symbols": bool(symbols),
+        "fixed_pass_symbols": bool(fixed_pass_symbols),
+        "ranking_rule": (
+            "stored daily equity/ETF symbols without a 1h file, sorted by "
+            "(-spec_count in specs/*.yaml all statuses, -claim_count in "
+            "data/claims/index.jsonl assets/rules_normalised.asset, ticker)"
+        ),
     }
 
 
@@ -334,9 +560,14 @@ def _derive_syncster_1h(raw: pd.DataFrame, symbol: str) -> pd.DataFrame:
     bucket_local = (local - pd.Timedelta(minutes=30)).dt.floor("h") + pd.Timedelta(minutes=30)
     out["bucket"] = bucket_local.dt.tz_convert("UTC")
     local_day = bucket_local.dt.tz_convert(NY_TZ).dt.normalize().dt.tz_localize(None)
-    first_day = local_day.min().date()
-    last_day = local_day.max().date()
     cal = _calendar()
+    # Some syncster 1m files start before the XNYS calendar range (e.g. NFLX
+    # starts in 2003, XNYS starts in 2007). Clamp to the calendar range; rows
+    # outside it are filtered out below.
+    first_day = max(local_day.min().date(), cal.first_session.date())
+    last_day = min(local_day.max().date(), cal.last_session.date())
+    if first_day > last_day:
+        return _empty_bars()
     sessions = pd.DatetimeIndex(cal.sessions_in_range(pd.Timestamp(first_day), pd.Timestamp(last_day)))
     session_days = pd.DatetimeIndex(sessions)
     out = out.loc[local_day.isin(session_days)]
@@ -436,6 +667,7 @@ def _aggregate_yahoo_5m(raw: pd.DataFrame, symbol: str) -> pd.DataFrame:
         bounds[day] = (cal.session_open(session), cal.session_close(session))
     keep: list[bool] = []
     partial_early_close = 0
+    early_close_bars: list[dict[str, Any]] = []
     for row in grouped.itertuples(index=False):
         bucket = row.bucket
         day = pd.Timestamp(bucket.tz_convert(NY_TZ).date())
@@ -446,26 +678,58 @@ def _aggregate_yahoo_5m(raw: pd.DataFrame, symbol: str) -> pd.DataFrame:
         end = min(bucket + pd.Timedelta(hours=1), pair[1])
         expected = int((end - bucket) / pd.Timedelta(minutes=5))
         count = int(row.count)
-        if count == expected:
-            keep.append(True)
-            continue
-        # Yahoo 5m truncates the early-close session at 12:45 ET for some
-        # NYSE-listed symbols (4 of 6 5m bars). The final bucket of an
-        # early-close session is accepted when at least 4 of 6 bars exist;
-        # partial buckets on normal sessions are always rejected.
         early_close = (pair[1] - pair[0]) < pd.Timedelta(hours=6, minutes=30)
         is_final_bucket = bucket + pd.Timedelta(hours=1) >= pair[1]
-        if early_close and is_final_bucket and count >= 4:
-            keep.append(True)
+        accepted = count == expected
+        partial = False
+        # Yahoo 5m truncates the early-close session at 12:45 ET for some
+        # symbols: the final 12:30 ET early-close bar is 30 minutes (6 5m
+        # bars), and the partial case has 4 of 6 bars (20 of 30 minutes).
+        # Only that final early-close bucket may be partial.
+        if (
+            not accepted
+            and early_close
+            and is_final_bucket
+            and count >= PARTIAL_EARLY_CLOSE_MIN_5M_BARS
+        ):
+            accepted = True
+            partial = True
             partial_early_close += 1
-        else:
-            keep.append(False)
+        keep.append(accepted)
+        if accepted and early_close and is_final_bucket:
+            minutes_expected = int((end - bucket) / pd.Timedelta(minutes=1))
+            minutes_covered = count * 5
+            covered_end = bucket + pd.Timedelta(minutes=minutes_covered)
+            bar_local = bucket.tz_convert(NY_TZ)
+            end_local = end.tz_convert(NY_TZ)
+            covered_local = covered_end.tz_convert(NY_TZ)
+            early_close_bars.append(
+                {
+                    "session_date": str(day.date()),
+                    "bar_start_utc": _iso(bucket),
+                    "bar_start_et": bar_local.isoformat(),
+                    "bar_end_et": end_local.isoformat(),
+                    "bars_5m_used": count,
+                    "bars_5m_expected": expected,
+                    "minutes_covered": int(minutes_covered),
+                    "minutes_expected": int(minutes_expected),
+                    "minutes_missing": int(max(0, minutes_expected - minutes_covered)),
+                    "covered_end_et": covered_local.isoformat(),
+                    "missing_window_et": (
+                        f"{covered_local.strftime('%H:%M')}-{end_local.strftime('%H:%M')}"
+                        if minutes_covered < minutes_expected
+                        else None
+                    ),
+                    "partial": bool(partial),
+                }
+            )
     grouped = grouped.loc[keep].copy()
     if grouped.empty:
         return _empty_bars()
     grouped["timestamp"] = pd.to_datetime(grouped["bucket"], utc=True).dt.as_unit("ms")
     out = _finalize_bars(grouped, symbol)
     out.attrs["partial_early_close_buckets"] = int(partial_early_close)
+    out.attrs["early_close_1230_bars"] = early_close_bars
     return out
 
 
@@ -592,6 +856,23 @@ def build_symbol_frame(
     first_day = yahoo["timestamp"].min().tz_convert(NY_TZ).date()
     last_day = yahoo["timestamp"].max().tz_convert(NY_TZ).date()
     grid = expected_nyse_1h_grid(first_day, last_day, cal)
+    cutoff_local = cutoff.tz_convert(NY_TZ)
+    sessions_after_cutoff = pd.DatetimeIndex(
+        cal.sessions_in_range(
+            pd.Timestamp(cutoff_local.date()) + pd.Timedelta(days=1),
+            pd.Timestamp(last_day),
+        )
+    )
+    expected_first_day = (
+        sessions_after_cutoff[0].date() if len(sessions_after_cutoff) else first_day
+    )
+    history_note: str | None = None
+    if first_day > expected_first_day:
+        history_note = (
+            f"Free-source 1h history starts {first_day}, later than the newest-2-year "
+            f"window start {expected_first_day} (new listing or ticker history start). "
+            "All available bars inside the window are stored; no earlier history was added."
+        )
 
     yahoo = _finalize_bars(yahoo, sym)
     yahoo_volume = yahoo.set_index("timestamp")["volume"]
@@ -612,6 +893,8 @@ def build_symbol_frame(
     sync_attempted = bool(missing_or_zero)
     y5_attempted = False
     y5_partial_early_close = 0
+    y5_partial_details: list[dict[str, Any]] = []
+    y5_early_close_bars: list[dict[str, Any]] = []
     remaining = list(missing_or_zero)
 
     if remaining:
@@ -634,10 +917,23 @@ def build_symbol_frame(
         y5_attempted = True
         try:
             y5_bars = fetch_yahoo_5m_1h(sym, log=log)
-            y5_partial_early_close = int(
-                getattr(y5_bars, "attrs", {}).get("partial_early_close_buckets", 0)
-            )
+            y5_attrs = getattr(y5_bars, "attrs", {}) or {}
+            y5_all_early = list(y5_attrs.get("early_close_1230_bars") or [])
             fill_5m = _select_fill_rows(y5_bars, remaining, sym)
+            used_ts = (
+                set(pd.DatetimeIndex(fill_5m["timestamp"]))
+                if not fill_5m.empty
+                else set()
+            )
+            y5_early_close_bars = [
+                detail
+                for detail in y5_all_early
+                if pd.Timestamp(detail["bar_start_utc"]) in used_ts
+            ]
+            y5_partial_details = [
+                detail for detail in y5_early_close_bars if detail.get("partial")
+            ]
+            y5_partial_early_close = len(y5_partial_details)
         except Exception as exc:  # noqa: BLE001
             y5_error = f"{type(exc).__name__}: {exc}"
             log(f"[equity 1h {sym}] Yahoo 5m fill unavailable: {y5_error}")
@@ -681,6 +977,8 @@ def build_symbol_frame(
         "last_session": str(last_day),
         "history_years": HISTORY_YEARS,
         "cutoff": cutoff.isoformat(),
+        "expected_first_session": str(expected_first_day),
+        "history_note": history_note,
         "yahoo": {
             "fetched_rows": int(len(yahoo_raw)),
             "fetched_range": [_iso(raw_min), _iso(raw_max)],
@@ -699,6 +997,8 @@ def build_symbol_frame(
             "fill_rows": int(len(fill_5m)),
             "range": _fill_range(fill_5m),
             "partial_early_close_buckets": int(y5_partial_early_close),
+            "partial_early_close_details": y5_partial_details,
+            "early_close_1230_bars": y5_early_close_bars,
             "error": y5_error,
         },
         "grid": {
@@ -976,6 +1276,145 @@ def equity_1h_quality_report(
 # ---------------------------------------------------------------------------
 
 
+def _early_close_summary(
+    details: list[dict[str, Any]],
+    partial_count: int,
+) -> dict[str, Any]:
+    """Structured record for the early-close 12:30 ET bar and its partial case."""
+    partial_sessions = sorted(
+        {
+            str(detail["session_date"])
+            for detail in details
+            if detail.get("partial") and detail.get("session_date")
+        }
+    )
+    return {
+        "rule": (
+            "On a normal XNYS session the 12:30 ET bar covers 60 minutes "
+            "(12:30-13:30 ET). On an XNYS early close (13:00 ET close) the final "
+            "12:30 ET bar covers only 30 minutes (12:30-13:00 ET)."
+        ),
+        "normal_bar_minutes": EARLY_CLOSE_NORMAL_BAR_MINUTES,
+        "early_close_bar_minutes": EARLY_CLOSE_BAR_MINUTES,
+        "partial": bool(partial_count > 0),
+        "partial_buckets": int(partial_count),
+        "partial_sessions": partial_sessions,
+        "bars_from_yahoo_5m": list(details),
+        "cost": PARTIAL_EARLY_CLOSE_COST
+        if partial_count
+        else "No partial early-close 12:30 ET bar in this file.",
+    }
+
+
+def _refresh_early_close_manifest(manifest: dict[str, Any]) -> None:
+    """Record the early-close 12:30 bar case for every stored equity 1h symbol."""
+    datasets = manifest.get("datasets") or {}
+    affected: dict[str, Any] = {}
+    no_partial: list[str] = []
+    for key, entry in datasets.items():
+        if not isinstance(entry, dict):
+            continue
+        fetch = entry.get("fetch")
+        if not isinstance(fetch, dict) or "yahoo_5m_partial_early_close_buckets" not in fetch:
+            continue
+        sym = str(entry.get("symbol") or str(key).removeprefix("intraday_1h_"))
+        for source in entry.get("sources") or []:
+            if isinstance(source, dict) and "partial_early_close_buckets" in source:
+                source["note"] = EARLY_CLOSE_SOURCE_NOTE
+        fixed_notes: list[str] = []
+        for note in entry.get("notes") or []:
+            if not isinstance(note, str):
+                fixed_notes.append(note)
+                continue
+            note = note.replace(
+                "On 2 early-close bar(s), Yahoo 5m stops at 12:45 ET; that 12:30 bar "
+                "uses the 4 available 5m bars (40 of 60 minutes; no bars invented).",
+                "On 2 early-close bar(s) (2026-11-27, 2026-12-24), Yahoo 5m stops at "
+                "12:45 ET. The early-close 12:30 ET bar is 30 minutes long "
+                "(12:30-13:00 ET), not 60. It uses 4 of 6 5m bars = 20 of 30 minutes "
+                "and misses the last 10 minutes (12:50-13:00 ET). Its high, low, close "
+                "and volume cover only 12:30-12:50 ET; no bar is invented.",
+            )
+            fixed_notes.append(note)
+        entry["notes"] = fixed_notes
+        count = int(fetch.get("yahoo_5m_partial_early_close_buckets") or 0)
+        record = fetch.get("early_close_1230_bar")
+        if not isinstance(record, dict):
+            sessions: list[str] = []
+            for source in entry.get("sources") or []:
+                if isinstance(source, dict) and "partial_early_close_buckets" in source:
+                    for value in source.get("range") or []:
+                        try:
+                            sessions.append(
+                                str(pd.Timestamp(value).tz_convert(NY_TZ).date())
+                            )
+                        except (TypeError, ValueError):
+                            continue
+            details: list[dict[str, Any]] = []
+            for session_date in sorted(set(sessions)):
+                # Pass 1 early-close dates (2026-11-27, 2026-12-24) were EST:
+                # 12:30 ET = 17:30Z; partial case had 4 of 6 5m bars.
+                start = pd.Timestamp(f"{session_date}T17:30:00+00:00")
+                start_et = start.tz_convert(NY_TZ)
+                end_et = start_et + pd.Timedelta(minutes=EARLY_CLOSE_BAR_MINUTES)
+                partial = count > 0
+                bars_used = PARTIAL_EARLY_CLOSE_MIN_5M_BARS if partial else EXPECTED_5M_BARS_PER_EARLY_CLOSE_BAR
+                minutes_covered = bars_used * 5
+                covered_end = start_et + pd.Timedelta(minutes=minutes_covered)
+                details.append(
+                    {
+                        "session_date": session_date,
+                        "bar_start_utc": _iso(start),
+                        "bar_start_et": start_et.isoformat(),
+                        "bar_end_et": end_et.isoformat(),
+                        "bars_5m_used": bars_used,
+                        "bars_5m_expected": EXPECTED_5M_BARS_PER_EARLY_CLOSE_BAR,
+                        "minutes_covered": minutes_covered,
+                        "minutes_expected": EARLY_CLOSE_BAR_MINUTES,
+                        "minutes_missing": EARLY_CLOSE_BAR_MINUTES - minutes_covered,
+                        "covered_end_et": covered_end.isoformat(),
+                        "missing_window_et": (
+                            f"{covered_end.strftime('%H:%M')}-{end_et.strftime('%H:%M')}"
+                            if minutes_covered < EARLY_CLOSE_BAR_MINUTES
+                            else None
+                        ),
+                        "partial": partial,
+                        "derived_from": "pass 1 manifest count and Yahoo 5m source range",
+                    }
+                )
+            record = _early_close_summary(details, count)
+            fetch["early_close_1230_bar"] = record
+        if count > 0:
+            affected[sym] = {
+                "partial_buckets": count,
+                "partial_sessions": record.get("partial_sessions", []),
+                "bars_from_yahoo_5m": record.get("bars_from_yahoo_5m", []),
+                "cost": PARTIAL_EARLY_CLOSE_COST,
+            }
+        else:
+            no_partial.append(sym)
+    manifest["equity_1h_early_close_1230"] = {
+        "rule": (
+            "On a normal XNYS session the 12:30 ET bar covers 60 minutes "
+            "(12:30-13:30 ET). On an XNYS early close (13:00 ET close) the final "
+            "12:30 ET bar is 30 minutes (12:30-13:00 ET)."
+        ),
+        "partial_case": {
+            "when": "Yahoo 5m stops after the 12:45 ET bar on an early-close day",
+            "bars_5m_used": PARTIAL_EARLY_CLOSE_MIN_5M_BARS,
+            "bars_5m_expected": EXPECTED_5M_BARS_PER_EARLY_CLOSE_BAR,
+            "minutes_covered": 20,
+            "minutes_expected": EARLY_CLOSE_BAR_MINUTES,
+            "minutes_missing": 10,
+            "missing_window_et": "12:50-13:00",
+            "cost": PARTIAL_EARLY_CLOSE_COST,
+        },
+        "affected_symbols": affected,
+        "symbols_with_0_partial_buckets": sorted(set(no_partial)),
+        "doc": "docs/equity-backtest.md",
+    }
+
+
 def _manifest_entry(
     root: Path,
     symbol: str,
@@ -1032,10 +1471,7 @@ def _manifest_entry(
             "rows": yahoo_5m["fill_rows"],
             "range": yahoo_5m["range"],
             "partial_early_close_buckets": yahoo_5m["partial_early_close_buckets"],
-            "note": (
-                "Only complete 1h buckets are used, plus a shortened final early-close "
-                "bucket when Yahoo 5m stops at 12:45 ET (4 of 6 5m bars, 40 of 60 minutes)."
-            ),
+            "note": EARLY_CLOSE_SOURCE_NOTE,
         }
         if yahoo_5m["error"]:
             source["error"] = yahoo_5m["error"]
@@ -1057,6 +1493,7 @@ def _manifest_entry(
             f"Newest {HISTORY_YEARS} years only: {meta['first_bar']} to {meta['last_bar']} "
             f"(window cutoff = last bar minus {HISTORY_YEARS} calendar years, "
             f"{meta['cutoff']}). Free public sources only; no API key and no paid data."
+            + (f" {meta['history_note']}" if meta.get("history_note") else "")
         ),
         (
             "Primary: Yahoo Finance 1h via yfinance (period=2y). Yahoo 1h bars with "
@@ -1067,9 +1504,22 @@ def _manifest_entry(
             f"the syncster end. Filled bars: syncster {sync_rows}, Yahoo 5m {y5_rows}; "
             f"Yahoo zero-volume bars replaced: {yahoo_zero}. No bar was interpolated."
             + (
-                f" On {yahoo_5m['partial_early_close_buckets']} early-close bar(s), Yahoo 5m "
-                "stops at 12:45 ET; that 12:30 bar uses the 4 available 5m bars "
-                "(40 of 60 minutes; no bars invented)."
+                f" On {yahoo_5m['partial_early_close_buckets']} early-close bar(s) "
+                "("
+                + ", ".join(
+                    sorted(
+                        {
+                            str(detail.get("session_date"))
+                            for detail in yahoo_5m.get("partial_early_close_details", [])
+                            if detail.get("session_date")
+                        }
+                    )
+                )
+                + "), Yahoo 5m stops at 12:45 ET. The early-close 12:30 ET bar is "
+                "30 minutes long (12:30-13:00 ET), not 60. It uses 4 of 6 5m bars = "
+                "20 of 30 minutes and misses the last 10 minutes (12:50-13:00 ET). "
+                "Its high, low, close and volume cover only 12:30-12:50 ET; no bar "
+                "is invented."
                 if yahoo_5m["partial_early_close_buckets"]
                 else ""
             )
@@ -1109,16 +1559,24 @@ def _manifest_entry(
         "history_window": {
             "years": HISTORY_YEARS,
             "cutoff": meta["cutoff"],
+            "expected_first_session": meta.get("expected_first_session"),
             "first_bar": meta["first_bar"],
             "last_bar": meta["last_bar"],
             "first_session": meta["first_session"],
             "last_session": meta["last_session"],
+            "shorter_than_window": bool(meta.get("history_note")),
+            "note": meta.get("history_note")
+            or "Full newest-2-year window available from the free routes.",
         },
         "fill_sources": ["HF syncster-data/historical-market-data 1m derived 1h", "Yahoo 5m aggregated to 1h"],
         "bars_from_source": meta["bars_from_source"],
         "bars_after_merge": int(len(frame)),
         "yahoo_5m_attempted": bool(yahoo_5m["attempted"]),
         "yahoo_5m_partial_early_close_buckets": int(yahoo_5m["partial_early_close_buckets"]),
+        "early_close_1230_bar": _early_close_summary(
+            yahoo_5m.get("early_close_1230_bars", []),
+            int(yahoo_5m["partial_early_close_buckets"]),
+        ),
         "syncster_attempted": bool(syncster["attempted"]),
         "zero_volume_rows_replaced": int(yahoo_zero),
         "raw_1m_stored_in_repo": False,
@@ -1129,7 +1587,19 @@ def _manifest_entry(
 
 def _write_manifest_report(root: Path, report: dict[str, Any]) -> None:
     manifest = load_manifest(root)
+    previous = manifest.get("equity_1h_fetch")
+    if (
+        isinstance(previous, dict)
+        and previous.get("pass")
+        and previous.get("pass") != report.get("pass")
+    ):
+        passes = manifest.get("equity_1h_fetch_passes")
+        if not isinstance(passes, dict):
+            passes = {}
+        passes[str(previous["pass"])] = previous
+        manifest["equity_1h_fetch_passes"] = passes
     manifest["equity_1h_fetch"] = report
+    _refresh_early_close_manifest(manifest)
     save_manifest(manifest, root)
     path = manifest_path(root)
     path.write_text(json.dumps(json.loads(path.read_text()), indent=2) + "\n")
@@ -1163,14 +1633,35 @@ def build_equity_1h(
         "pass": PASS_NAME,
         "started_at": now_utc(),
         "universe": {
-            "source": "specs/*.yaml for data/backtest/summary.json status=done (fallback: status=ready specs)",
+            "source": plan["ranking_rule"],
+            "specs_total": int(plan["specs_total"]),
             "done_specs": int(plan["done_spec_count"]),
-            "assets": plan["universe_assets"],
-            "candidates": plan["candidates"],
+            "claims_total": int(plan["claims_total"]),
+            "claims_with_assets": int(plan["claims_with_assets"]),
+            "daily_symbols": int(plan["daily_symbols"]),
+            "eligible": int(plan["candidate_count"]),
+            "already_1h_symbols": len(plan["skipped_existing"]),
+            "ranking_rule": plan["ranking_rule"],
+            "ranking_top_40": plan["ranking_top"],
             "explicit_symbols": plan["explicit_symbols"],
+            "fixed_pass_symbols": plan["fixed_pass_symbols"],
         },
-        "hard_cap_new_symbols": MAX_NEW_SYMBOLS,
+        "hard_cap_new_symbols": TOTAL_CAP_NEW_SYMBOLS,
         "max_new_per_pass": int(plan["max_new"]),
+        "this_pass_cap": int(plan["this_pass_cap"]),
+        "pass_budget": {
+            "total_cap_new_symbols": TOTAL_CAP_NEW_SYMBOLS,
+            "previous_pass": PREVIOUS_PASS,
+            "previous_pass_new_symbols": int(plan["previous_pass_new_symbols"]),
+            "previous_pass_symbols": list(plan["previous_pass_symbols"]),
+            "max_new_this_pass": int(plan["this_pass_cap"]),
+            "selected_this_pass": len(plan["selected"]),
+            "stored_this_pass": 0,
+            "used_after_this_pass": int(plan["previous_pass_new_symbols"]),
+            "remaining_after_this_pass": max(
+                0, TOTAL_CAP_NEW_SYMBOLS - int(plan["previous_pass_new_symbols"])
+            ),
+        },
         "history_years": HISTORY_YEARS,
         "primary_source": "Yahoo Finance via yfinance 1h, period=2y (no API key)",
         "fill_sources": [
@@ -1185,9 +1676,11 @@ def build_equity_1h(
         "dropped": [],
     }
     log(
-        f"[equity 1h] done_specs={plan['done_spec_count']} "
-        f"candidates={len(plan['candidates'])} eligible={len(plan['eligible'])} "
-        f"selected={len(plan['selected'])}/{plan['max_new']} (hard cap {MAX_NEW_SYMBOLS})"
+        f"[equity 1h] pass={PASS_NAME} specs={plan['specs_total']} "
+        f"done_specs={plan['done_spec_count']} claims={plan['claims_total']} "
+        f"eligible={plan['candidate_count']} prior_new={plan['previous_pass_new_symbols']} "
+        f"selected={len(plan['selected'])}/{plan['max_new']} "
+        f"(this pass cap {plan['this_pass_cap']}, total cap {TOTAL_CAP_NEW_SYMBOLS})"
     )
     if plan["skipped"]:
         log("[equity 1h] skipped: " + "; ".join(f"{sym} ({why})" for sym, why in plan["skipped"].items()))
@@ -1254,6 +1747,10 @@ def build_equity_1h(
             "date_range": entry["date_range"],
             "bars_from_source": meta["bars_from_source"],
             "zero_volume_rows_replaced": meta["yahoo"]["zero_volume_rows_replaced"],
+            "partial_early_close_buckets": int(
+                meta["yahoo_5m"]["partial_early_close_buckets"]
+            ),
+            "history_note": meta.get("history_note"),
             "failed_sources": failed_sources,
         }
         report["new_files"].append(file_result)
@@ -1273,6 +1770,15 @@ def build_equity_1h(
             f"(first failure {first_symbol}: {first_error})"
         )
 
+    prior_used = int(plan["previous_pass_new_symbols"])
+    used_after = prior_used + len(report["new_files"])
+    report["pass_budget"].update(
+        {
+            "stored_this_pass": len(report["new_files"]),
+            "used_after_this_pass": used_after,
+            "remaining_after_this_pass": max(0, TOTAL_CAP_NEW_SYMBOLS - used_after),
+        }
+    )
     if report["new_files"] or report["dropped"]:
         report["completed_at"] = now_utc()
         report["new_symbols"] = [item["symbol"] for item in report["new_files"]]
@@ -1291,13 +1797,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--symbols",
         nargs="+",
-        help="Explicit symbols to fetch (default: equity/ETF tickers used by done specs)",
+        help=(
+            "Explicit symbols to fetch (default: stored daily equity/ETF symbols "
+            "ranked by spec count, then claim count)"
+        ),
     )
     parser.add_argument(
         "--max-new",
         type=int,
         default=MAX_NEW_SYMBOLS,
-        help=f"Maximum new symbols this pass; hard-capped at {MAX_NEW_SYMBOLS}",
+        help=(
+            f"Maximum new symbols this pass; hard-capped at {MAX_NEW_SYMBOLS} "
+            f"(remaining from total cap {TOTAL_CAP_NEW_SYMBOLS} after {PRIOR_PASS_NEW_SYMBOLS} used)"
+        ),
     )
     args = parser.parse_args(argv)
     try:
