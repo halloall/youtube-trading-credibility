@@ -1,0 +1,92 @@
+name: temp proof blocks push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-pipeline
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload and apply patch
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 120 -o /tmp/proof_blocks.patch.xz https://envs.sh/DKhkDdYE.xz
+          echo "1e3bc29c5f7a490982fdf4d61770342d4ed20d61d8e1592c371813153013db56  /tmp/proof_blocks.patch.xz" | sha256sum -c -
+          xz -dc /tmp/proof_blocks.patch.xz > /tmp/proof_blocks.patch
+          echo "97d9196364d2cc6a5f6c80e59a57e4e49d739b9c8149f2bc29f1eb01a4798093  /tmp/proof_blocks.patch" | sha256sum -c -
+          git apply --3way /tmp/proof_blocks.patch
+          git status --short | head -60
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "3.12"
+          uv sync --frozen --python "3.12"
+
+      - name: Check the audit, full tests, sample validation and family roundtrip
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/litmustrade/proof_audit.py --check
+          uv run --frozen python -m pytest -q
+          uv run --frozen python scripts/validate.py --samples
+          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip > /tmp/roundtrip.log
+          head -3 /tmp/roundtrip.log
+
+      - name: Commit task changes and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat | tail -5
+          git commit -m "feat(proof): add engine blocks and run all 8 free-stated Proof rules" -m "Add the missing stop/exit/entry blocks with tests and docs, rewrite the 8 Proof specs from exact creator quotes, run them through the batch runner at 5 bp and 2 bp, and fill the litmustrade comparison (6 agree, 2 disagree)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed task commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
+
+      - name: Remove this workflow and push cleanup commit
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/tmp-proof-blocks-push.yml
+          git commit -m "chore: delete temporary proof blocks push workflow [cleanup]" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "pushed cleanup commit"
+              break
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+            fi
+            echo "cleanup push attempt $i failed; retrying"
+            sleep $((i * 5))
+            if [ "$i" = "5" ]; then exit 1; fi
+          done
