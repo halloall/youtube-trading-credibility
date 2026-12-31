@@ -1,0 +1,48 @@
+name: litmustrade snapshot (temporary)
+
+# Temporary workflow: crawls the public free litmustrade.live pages, builds the
+# snapshot Parquet files and commits them. Triggered only by the commit that adds
+# this file; deleted in a second commit right after.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    if: contains(github.event.head_commit.added, '.github/workflows/litmustrade-snapshot.yml')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal dependencies
+        run: pip install -q pandas pyarrow requests PyYAML pytest
+
+      - name: Crawl public litmustrade.live pages (polite, cached locally on the runner)
+        run: python scripts/litmustrade/crawl.py
+
+      - name: Build snapshot Parquet, README and cross-check doc
+        run: python scripts/litmustrade/build_snapshot.py
+
+      - name: Run parser tests
+        run: python -m pytest -q tests/test_litmustrade_parser.py
+
+      - name: Commit snapshot files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/litmustrade docs/litmustrade-cross-check.md
+          git commit -m "data(litmustrade): add public snapshot Parquet files [skip ci]" || exit 0
+          git push
