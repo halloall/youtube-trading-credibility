@@ -2,6 +2,13 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2026-12-31 (litmustrade next-to-test candidates: Proof first, then Weak edge)
+
+- Turned the litmustrade ranking into candidate rows: all 30 Proof channels plus the first 15 ranked Weak edge rows (45 channels, 40 unique tests: Proof 30 channels = 25 unique tests; Weak edge 15 = 15). Shared tests merged as one test each: Turtle / Donchian (4 Proof channels), Ichimoku (2 Proof), Double 7s (2 Proof; litmustrade prints no shared note but the two pages show identical test values). No paid spend, no new crawl, snapshot 2026-12-31 only.
+- Added 44 rows to `data/youtube/candidates.yaml` (29 Proof + 15 Weak edge) with `source: litmustrade`, `litmustrade_slug`, handle/link and a `note` (verdict, test count, unique or shared test group). Quantified Strategies (Proof) was not added: we already cover it as a written source (`written_only: true`). The Trading Channel stays in `skipped:` (inactive since 2024); no channel inactive since 2024 was added. `channels.yaml` untouched (7 tracked on litmustrade, none Proof).
+- Doc `docs/litmustrade-cross-check.md` regenerated: new Next to test table (one row per unique test, unique tests first then shared groups, Proof then Weak edge; channel status column), counts 49 candidates, 607 not in our lists; old priority list replaced. Scripts: `scripts/litmustrade/next_to_test.py` (selection, shared groups, notes), `scripts/litmustrade/add_candidates.py` (idempotent YAML insert before `skipped:`), `build_snapshot.py` renders the new table. Tests added in `tests/test_litmustrade_parser.py`.
+- Checks: `.venv/bin/python -m pytest -q` and `.venv/bin/python scripts/validate.py --samples` full, both green.
+
 ## 2026-12-31 (litmustrade.live public snapshot + cross-check)
 
 - Fetched the public free pages of litmustrade.live on 2026-12-31 with a polite one-request-at-a-time crawler (`scripts/litmustrade/crawl.py`, plain user agent, raw HTML cached in `data/_cache/litmustrade/` outside git): `/c/` plus all 665 `/c/<slug>/` pages, 0 errors. No login, no paid access, no paid spend; no threshold, cap, cost or scoring change.
