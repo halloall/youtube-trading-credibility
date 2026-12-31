@@ -26,39 +26,21 @@ REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 from litmustrade_parse import VERDICTS, index_slugs, parse_channel, parse_index  # noqa: E402
+from next_to_test import load_ours, match_ours, norm_handle, norm_name, select_next  # noqa: E402
 
 DEFAULT_CACHE = REPO_ROOT / "data" / "_cache" / "litmustrade"
 SNAPSHOT_DIR = REPO_ROOT / "data" / "litmustrade"
 DOC_PATH = REPO_ROOT / "docs" / "litmustrade-cross-check.md"
 
 
-def norm_handle(value: str | None) -> str:
-    return (value or "").strip().lstrip("@").strip().lower()
-
-
-def norm_name(value: str | None) -> str:
-    text = (value or "").lower().replace("&", " and ")
-    text = re.sub(r"[^a-z0-9\u00c0-\uffff]+", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
 def load_our_channels() -> list[dict[str, str]]:
-    rows: list[dict[str, str]] = []
-    ch_path = REPO_ROOT / "data" / "youtube" / "channels.yaml"
-    for item in (yaml.safe_load(ch_path.read_text(encoding="utf-8")) or {}).get("channels", []):
-        rows.append({"status": "tracked", "name": item.get("name", ""), "handle": item.get("handle") or "", "id": item.get("id") or ""})
-    cand_path = REPO_ROOT / "data" / "youtube" / "candidates.yaml"
-    cand = yaml.safe_load(cand_path.read_text(encoding="utf-8")) or {}
-    if isinstance(cand, dict):
-        items = cand.get("candidates", []) or []
-        skipped = cand.get("skipped", []) or []
-    else:
-        items, skipped = cand, []
-    for item in items:
-        rows.append({"status": "candidate", "name": item.get("name", ""), "handle": item.get("handle") or "", "id": item.get("id") or ""})
-    for item in skipped:
-        rows.append({"status": "skipped", "name": item.get("name", ""), "handle": item.get("handle") or "", "id": item.get("id") or ""})
-    return rows
+    ours = load_ours()
+    seen: dict[tuple[str, str, str], dict] = {}
+    for mapping in (ours["by_handle"], ours["by_name"]):
+        for row in mapping.values():
+            key = (row.get("status", ""), row.get("name", ""), row.get("handle", ""))
+            seen.setdefault(key, row)
+    return list(seen.values())
 
 
 def build_frames(cache_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, str, dict]:
@@ -156,7 +138,7 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
     matches: list[dict] = []
     for _, row in ch_df.iterrows():
         hit = by_handle.get(norm_handle(row["handle"])) or by_name.get(norm_name(row["channel_name"]))
-        matches.append(hit or {"status": "not tracked", "name": row["channel_name"], "handle": row["handle"] or ""})
+        matches.append(hit or {"status": "not in our lists", "name": row["channel_name"], "handle": row["handle"] or ""})
     ch_df = ch_df.copy()
     ch_df["our_status"] = [m["status"] for m in matches]
     ch_df["our_name"] = [m["name"] for m in matches]
@@ -167,19 +149,8 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
     tests_count = len(te_df)
     tracked = ch_df[ch_df["our_status"] == "tracked"]
     cand = ch_df[ch_df["our_status"] == "candidate"]
-    untracked = ch_df[ch_df["our_status"] == "not tracked"]
-
-    # Ranking: Proof first, then Weak edge; within a verdict prefer unique (non-shared)
-    # tests, then more trades, then higher share of profitable versions, then win rate.
-    priority_pool = ch_df[ch_df["overall_verdict"].isin(["Proof", "Weak edge"]) & (ch_df["our_status"] == "not tracked")].copy()
-    priority_pool["shared"] = priority_pool["shared_test_note"].notna()
-    priority_pool["vratio"] = priority_pool["versions_profitable"].map(versions_ratio)
-    priority_pool["_v"] = priority_pool["overall_verdict"].map({"Proof": 0, "Weak edge": 1})
-    priority_pool = priority_pool.sort_values(
-        ["_v", "shared", "trades", "vratio", "measured_win_rate"],
-        ascending=[True, True, False, False, False],
-        na_position="last",
-    )
+    untracked = ch_df[ch_df["our_status"] == "not in our lists"]
+    next_test = select_next(ch_df, te_df)
 
     # Market mix from test rows (facts from the pages).
     market_counts = Counter(
@@ -224,7 +195,8 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
             our_name, our_status, hand_verdict, str(r["channel_name"]), str(r["slug"]),
             ("match" if ok else "MISMATCH") + f" ({r['overall_verdict']})",
         ])
-    any_ours_proof = sorted(set(tracked[tracked["overall_verdict"] == "Proof"]["our_name"]) | set(cand[cand["overall_verdict"] == "Proof"]["our_name"]) | set(ch_df[(ch_df["our_status"] == "skipped") & (ch_df["overall_verdict"] == "Proof")]["our_name"]))
+    tracked_proof = sorted(set(tracked[tracked["overall_verdict"] == "Proof"]["our_name"]))
+    cand_proof = sorted(set(cand[cand["overall_verdict"] == "Proof"]["our_name"]))
 
     lines: list[str] = []
     lines.append("# litmustrade.live snapshot and cross-check")
@@ -245,7 +217,8 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
         ["tracked (`data/youtube/channels.yaml`)", str(counts.get("tracked", 0))],
         ["candidate (`data/youtube/candidates.yaml` candidates)", str(counts.get("candidate", 0))],
         ["skipped (`data/youtube/candidates.yaml` skipped list)", str(counts.get("skipped", 0))],
-        ["not tracked", str(counts.get("not tracked", 0))],
+        ["written source (`data/youtube/sources.yaml`, `written_only: true`)", str(counts.get("written source", 0))],
+        ["not in our lists", str(counts.get("not in our lists", 0))],
         ["total", str(total)],
     ], ["Group", "Channels on litmustrade"]))
     lines.append("")
@@ -268,12 +241,52 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
     lines.append("")
     lines.append(markdown_table(hand_rows, ["Our channel", "Our list", "Hand-check verdict", "Litmus name", "Slug", "Result"]))
     lines.append("")
-    if any_ours_proof:
-        lines.append("Channels we track or have as candidates that are Proof: " + ", ".join(any_ours_proof) + ".")
+    if tracked_proof:
+        lines.append("Tracked channels that are Proof: " + ", ".join(tracked_proof) + ".")
     else:
-        lines.append("**None of our tracked channels or candidates is Proof on litmustrade.**")
+        lines.append("**None of our tracked channels (`channels.yaml`) is Proof on litmustrade.**")
     lines.append("")
-    lines.append("Note: Quantified Strategies is Proof on litmustrade. It is not in `channels.yaml` or `candidates.yaml`; we cover it as a written source in `data/youtube/sources.yaml` and `config/claims_sources.yaml`.")
+    if cand_proof:
+        lines.append(f"Candidates (`candidates.yaml`) that are Proof: {len(cand_proof)} channels. All of them were added from litmustrade in the next-to-test pass; none is in `channels.yaml`.")
+    lines.append("")
+    lines.append("Note: Quantified Strategies is Proof on litmustrade. It is not in `channels.yaml` or `candidates.yaml`; we cover it as a written source in `data/youtube/sources.yaml` and `config/claims_sources.yaml`. It is shown in the next-to-test table as a written source and not added as a candidate.")
+    lines.append("")
+
+    lines.append("## Next to test (Proof first, then Weak edge)")
+    lines.append("")
+    lines.append("Selection: all 30 Proof channels plus the first 15 ranked Weak edge rows that are not tracked. That is " + f"**{next_test['channels']} channels = {next_test['unique_tests']} unique tests** (Proof: {next_test['channels_by_verdict'].get('Proof', 0)} channels, {next_test['unique_by_verdict'].get('Proof', 0)} unique tests; Weak edge: {next_test['channels_by_verdict'].get('Weak edge', 0)} channels, {next_test['unique_by_verdict'].get('Weak edge', 0)} unique tests).")
+    lines.append("")
+    lines.append("Order: unique tests first, then shared-test groups; inside each block, Proof before Weak edge, then more trades on the main test, then higher share of profitable versions, then higher measured win rate. This is a reading order, not a verdict of ours.")
+    lines.append("")
+    lines.append("Shared tests: one row per test. A group of channels with the same litmustrade test values is one rule, so we test it once. Channels are still listed one by one, and each added candidate row repeats the shared-test note. The groups are: Turtle / Donchian (4 Proof channels, 1 test), Ichimoku (2 Proof channels, 1 test) and Double 7s (2 Proof channels, 1 test; litmustrade prints no shared note for this pair, but the test numbers are identical on both pages).")
+    lines.append("")
+    lines.append("Our lists: 44 of the 45 channels were added to `data/youtube/candidates.yaml` with `source: litmustrade` (29 Proof + 15 Weak edge). Quantified Strategies (Proof) was not added because we already cover it as a written source. None of the 45 is in `channels.yaml` (tracked list); the 7 channels we already track are listed under Our channels on litmustrade. The Trading Channel stays in the `skipped:` list (inactive since 2024).")
+    lines.append("")
+
+    def status_label(member: dict) -> str:
+        status = member["our"]["status"]
+        if status == "candidate":
+            return "candidate (added from litmustrade)" if member["our"].get("litmustrade_slug") else "candidate (already in our list)"
+        if status == "written source":
+            return "written source (already ours, not added)"
+        return status
+
+    next_rows = []
+    for i, g in enumerate(next_test["groups"], 1):
+        member_cells = []
+        tests_cells = []
+        status_cells = []
+        for m in g["members"]:
+            member_cells.append(f"{fmt(m['channel_name'])} (`{m['slug']}`, @{fmt(m['handle'])})")
+            tests_cells.append(str(m["tests"]))
+            status_cells.append(status_label(m))
+        next_rows.append([
+            str(i), fmt(g["verdict"]), fmt(g["strategy"]), fmt(g["market"]), fmt(g["trades"]),
+            pct(g["measured_win_rate"]), fmt(g["versions_profitable"]),
+            "<br>".join(member_cells), "<br>".join(tests_cells),
+            "shared test group" if g["shared"] else "unique test", "<br>".join(status_cells),
+        ])
+    lines.append(markdown_table(next_rows, ["#", "Verdict", "Strategy", "Main test market", "Trades", "Measured win", "Versions profitable", "Channel(s) on litmustrade", "Tests on page", "Test scope", "Our status"]))
     lines.append("")
 
     def channel_table(df: pd.DataFrame) -> str:
@@ -289,27 +302,13 @@ def build_cross_check(ch_df: pd.DataFrame, te_df: pd.DataFrame, date_fetched: st
 
     proof_untracked = untracked[untracked["overall_verdict"] == "Proof"]
     weak_untracked = untracked[untracked["overall_verdict"] == "Weak edge"]
-    lines.append(f"## Proof channels we do not track ({len(proof_untracked)})")
+    lines.append(f"## Proof channels not in our lists ({len(proof_untracked)})")
     lines.append("")
-    lines.append(channel_table(proof_untracked))
+    lines.append(channel_table(proof_untracked) if len(proof_untracked) else "None. All 30 Proof channels are now candidates, a skipped entry or a written source.")
     lines.append("")
-    lines.append(f"## Weak edge channels we do not track ({len(weak_untracked)})")
+    lines.append(f"## Weak edge channels not in our lists ({len(weak_untracked)})")
     lines.append("")
     lines.append(channel_table(weak_untracked))
-    lines.append("")
-    lines.append("## Next-channel priority list (starting point, Proof first then Weak edge)")
-    lines.append("")
-    lines.append("Order: Proof before Weak edge; inside each verdict, channels whose test is not shared with other channels first, then more trades on the main test, then higher share of profitable versions, then higher measured win rate. This is a reading order, not a verdict of ours. The table shows the first 45 untracked rows: all 30 Proof rows and the first 15 Weak edge rows.")
-    lines.append("")
-    prio_rows = []
-    for i, (_, r) in enumerate(priority_pool.head(45).iterrows(), 1):
-        note = "unique test" if pd.isna(r["shared_test_note"]) else fmt(r["shared_test_note"])
-        prio_rows.append([
-            str(i), fmt(r["channel_name"]), f"`{r['slug']}`", fmt(r["overall_verdict"]),
-            fmt(r["strategy_label"]), fmt(r["main_test_market"]), fmt(r["trades"]),
-            pct(r["measured_win_rate"]), fmt(r["versions_profitable"]), note,
-        ])
-    lines.append(markdown_table(prio_rows, ["#", "Channel", "Slug", "Verdict", "Strategy label", "Main test", "Trades", "Measured win", "Versions profitable", "Shared-test note"]))
     lines.append("")
     lines.append("## Honest limits")
     lines.append("")
