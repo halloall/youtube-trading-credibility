@@ -57,8 +57,10 @@ and does not resample bars when a backtest runs.
 
 - **Daily:** 527 stored stock and ETF tickers under
   `data/daily/ticker=<SYMBOL>/part.parquet`. The loader leaves out 6 crypto
-  series (`BNB-USD`, `BTC-USD`, `DOGE-USD`, `ETH-USD`, `SOL-USD`, `XRP`) and
-  the index/FX series `DXY`, `EURUSD`, `VIX` and `VIX3M`.
+  series (`BNB-USD`, `BTC-USD`, `DOGE-USD`, `ETH-USD`, `SOL-USD`, `XRP`), the
+  index/FX series `DXY`, `EURUSD`, `VIX` and `VIX3M`, and the `NQ` E-mini
+  Nasdaq-100 futures series added on 2026-12-31 (`daily/ticker=NQ` and
+  `intraday/interval=1h/symbol=NQ`); `NQ` is not a stock or ETF.
 - **1-hour:** 43 stored equity symbols. Three existed before the resampler:
   - **IWM** (existing file):
     `data/intraday/interval=1h/symbol=IWM/part.parquet`, 5,084 bars from
@@ -93,7 +95,10 @@ and does not resample bars when a backtest runs.
 - **Ticker collision:** the stored 1-hour `CL` file is WTI crude oil futures
   (`CL=F`), not a stock. The equity 1-hour path excludes it, even though the
   stored daily `CL` file is Colgate-Palmolive equity data. The done-spec 1h
-  fetch also skips `CL` for the same reason and does not overwrite it.
+  fetch also skips `CL` for the same reason and does not overwrite it. The
+  stored `NQ` daily and 1-hour files are E-mini Nasdaq-100 futures (`NQ=F`)
+  added by the 2026-12-31 data-block pass; the equity paths exclude `NQ` too,
+  so the 43-symbol 1-hour equity coverage and 485 missing count do not change.
 
 ### Coverage before the resampler, after the resampler, and after the two free 1-hour fetch passes (2026-12-31)
 

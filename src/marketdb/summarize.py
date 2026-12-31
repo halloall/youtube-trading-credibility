@@ -13,6 +13,9 @@ EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "15m": 26, "1h": 7, "4h": 2}
 EXPECTED_NSE_BARS = {"1m": 375}
 # NSE index series use the 09:15-15:30 IST session, not the NYSE calendar.
 NSE_INDEX_SYMBOLS = frozenset({"NIFTY 50"})
+# Intraday futures/FX series that do not follow the NYSE regular session.
+FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"})
+FX_SYMBOLS = frozenset({"EURUSD"})
 NSE_REGULAR_START_MIN = 9 * 60 + 15
 NSE_REGULAR_END_MIN = 15 * 60 + 30  # exclusive: last regular 1m bar starts 15:29
 NSE_FULL_DAY_BARS = 375
@@ -101,8 +104,8 @@ def scan_daily(
         spy = pd.read_parquet(root / "ticker=SPY" / "part.parquet", columns=["date"])
         trading_days = pd.DatetimeIndex(sorted(pd.to_datetime(spy["date"]).unique()))
         for ticker in tickers_found:
-            if ticker in ("BTC-USD",):
-                continue  # trades every day, the equity calendar does not apply
+            if ticker in ("BTC-USD", "NQ"):
+                continue  # 24/7 crypto and futures use other calendars; SPY days do not apply
             first, last = frames_minmax[ticker]
             expected = trading_days[(trading_days >= first) & (trading_days <= last)]
             have = pd.read_parquet(root / f"ticker={ticker}" / "part.parquet", columns=["date"])
@@ -243,6 +246,16 @@ def scan_intraday(
                 sum(expected_map[str(day)] - int(count) for day, count in by_day.items() if int(count) < expected_map[str(day)])
             ),
             "note": "Short days include exchange early closes, special sessions (Muhurat/Saturday) and upstream gaps. Index volume is 0. Bars are never filled or invented.",
+        }
+    elif symbol in FUTURES_SYMBOLS or symbol in FX_SYMBOLS:
+        label = "futures" if symbol in FUTURES_SYMBOLS else "FX"
+        entry["gaps_noted"] = {
+            "method": f"{label} hours (not the NYSE regular session); calendar and session-grid checks not applied",
+            "present_bars": int(len(df)),
+            "note": (
+                "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks "
+                "are not gaps. Bars are never filled or invented."
+            ),
         }
     else:
         expected_per_day = (

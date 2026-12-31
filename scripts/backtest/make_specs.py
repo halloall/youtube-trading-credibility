@@ -1114,6 +1114,8 @@ def _resolve_market(
     asset = str(asset_raw).strip().upper()
     if asset in ("GOLD", "XAU", "GC"):
         asset = "GLD"
+    if asset == "ETH":
+        asset = "ETH-USD"
     tf_raw = str(timeframe_raw).strip().lower()
     tf = TIMEFRAME_MAP.get(tf_raw)
     if tf is None:

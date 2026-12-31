@@ -191,7 +191,7 @@ def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     assert "5m MRVL not stored" in fw["step_detail"]
     ict = by_name["The Inner Circle Trader"]
     assert ict["blocked_specs"] == 3
-    assert "NQ stored: 1m" in ict["step_detail"]
+    assert "NQ stored: 1d, 1h, 1m, 5m" in ict["step_detail"]
     assert "NQ 15m not stored" in ict["step_detail"]
     twp = by_name["Trade with Pat"]
     assert twp["blocked_specs"] == 1

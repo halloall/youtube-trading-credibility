@@ -1,5 +1,16 @@
 # Market data: three new free series (2026-12-31)
 
+## Data-block series pass (2026-12-31)
+
+The data-block pass added **17 more free series** for the asset/timeframe pairs named by the 40
+data-blocked claims: NQ daily, BTC-USD 15m/1h, ETH-USD 5m/15m, NQ 5m/1h, GLD 15m/1m, IWM 5m/1m,
+TSLA 1m, NVDA 1m, CL 1m and EURUSD 15m/1h/4h. Paths, bar counts, date ranges, bytes, sources,
+cap note and validation totals are in
+[docs/data.md](data.md#data-block-series-pass-2026-12-31); the machine-readable record is
+`data/backtest/data_block_pass.json` and manifest `data_block_2026_12_31`. None of these series
+uses or changes the 40-symbol 1-hour equity cap; none of the 40 claims is a complete executable
+rule, so 0 are runnable and no backtest ran.
+
 This page covers the free market-series pass that added three series the repo did not store:
 **TQQQ daily**, **BTC-USD 4-hour** and **NIFTY 50 index 1-minute**. They are separate
 datasets; they do not use or change the 40-symbol 1-hour equity cap.

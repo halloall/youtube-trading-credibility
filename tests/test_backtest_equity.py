@@ -223,6 +223,7 @@ def test_equity_one_hour_real_data_and_missing_symbols():
     assert len(new_symbols) == 40
     assert coverage["available"] == sorted(["IWM", "QQQ", "SPY"] + new_symbols)
     assert "CL" in coverage["excluded_non_equity"]
+    assert "NQ" in coverage["excluded_non_equity"]
     assert "JPM" in coverage["missing"] and "KO" in coverage["missing"]
     for symbol in new_symbols:
         assert symbol not in coverage["missing"]

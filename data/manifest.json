@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T07:37:40+00:00",
+  "generated_at": "2026-12-31T15:25:18+00:00",
   "constituents": {
     "file": "data/universe.json",
     "retrieved_at": "2026-12-28T22:57:01+00:00",
@@ -35,7 +35,7 @@
       "interval": "1d",
       "source": "Yahoo Finance via yfinance for stored daily equities/ETFs and XRP-USD (stored as XRP); VIX index daily OHLC from Hugging Face thillsss/SPX-MES-VIX-data (VIX_daily.txt; derived OHLC bars only); BTC-USD daily: Yahoo Finance for history before 2017-08-17 and Binance BTCUSDT 1d klines (data-api.binance.vision, UTC 00:00-23:59) from 2017-08-17.",
       "pull_time": "2026-12-30T03:56:12+00:00",
-      "rows": 4554694,
+      "rows": 4561330,
       "date_range": [
         "1962-01-02",
         "2026-12-30"
@@ -391,6 +391,7 @@
         "NKE",
         "NOC",
         "NOW",
+        "NQ",
         "NRG",
         "NSC",
         "NTAP",
@@ -580,8 +581,8 @@
         "ZBRA",
         "ZTS"
       ],
-      "symbol_count": 538,
-      "requested_symbol_count": 538,
+      "symbol_count": 539,
+      "requested_symbol_count": 539,
       "missing_requested_symbols": [],
       "failed_symbols": [],
       "partial": false,
@@ -638,7 +639,8 @@
         "Close-only rows (open == high == low == close) stay in the daily files unchanged. They are valid for close-to-close and adj_close rules only. Rules that use open, high, low, intraday range or volume must treat close-only rows as unusable and skip them. No open/high/low values are invented.",
         "HUBB and NVR pre-split periods are excluded from backtests through manifest datasets.daily_us_stocks.exclusions (HUBB start_date/split_date 1994-10-31, NVR 1993-10-01); both symbols stay in the daily files unchanged.",
         "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md).",
-        "Added 2026-12-31: TQQQ daily bars, full history from Yahoo Finance via yfinance (split-adjusted OHLC, Yahoo Adj Close split and dividend adjusted; same method as the other daily series); 4247 rows, 2010-02-11..2026-12-30, Parquet zstd 17."
+        "Added 2026-12-31: TQQQ daily bars, full history from Yahoo Finance via yfinance (split-adjusted OHLC, Yahoo Adj Close split and dividend adjusted; same method as the other daily series); 4247 rows, 2010-02-11..2026-12-30, Parquet zstd 17.",
+        "NQ daily futures (Yahoo NQ=F, split-adjusted OHLC, Yahoo Adj Close) for the NQ daily claims; 6636 rows, 2000-09-18..2026-12-30; the in-progress 2026-12-31 row is dropped; no rows are filled."
       ],
       "close_only_rule": {
         "definition": "open == high == low == close",
@@ -715,7 +717,7 @@
         "BTC-USD": "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md).",
         "primary_daily_venue_BTC-USD": "Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo only before 2017-08-17"
       },
-      "updated_at": "2026-12-31T07:35:34+00:00"
+      "updated_at": "2026-12-31T15:22:15+00:00"
     },
     "intraday_5m_SPY": {
       "path": "data/intraday/interval=5m/symbol=SPY/part.parquet",
@@ -9820,6 +9822,1122 @@
         "special_sessions": "NSE Muhurat/special local bar windows kept as stored; see validation.special_session_days"
       },
       "updated_at": "2026-12-31T07:37:40+00:00"
+    },
+    "intraday_15m_BTC-USD": {
+      "path": "data/intraday/interval=15m/symbol=BTC-USD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "15m",
+      "symbol": "BTC-USD",
+      "sources": [
+        {
+          "name": "Binance public klines (BTCUSDT interval=15m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "BTCUSDT",
+          "interval": "15m",
+          "rows": 328027,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:22:50+00:00",
+      "rows": 328027,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-30T23:45:00+00:00"
+      ],
+      "symbols": [
+        "BTC-USD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Full Binance BTCUSDT 15m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "float64",
+      "gaps_noted": {
+        "method": "24/7 grid, one bar per interval",
+        "expected_bars": 328592,
+        "missing_bars": 565,
+        "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 328027,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 56,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "d5c0fce898f852736c4f982e5aefcccfbf807206816612216ff62de6a6055a7e",
+      "size_bytes": 8345552,
+      "updated_at": "2026-12-31T15:22:50+00:00"
+    },
+    "intraday_1h_BTC-USD": {
+      "path": "data/intraday/interval=1h/symbol=BTC-USD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "BTC-USD",
+      "sources": [
+        {
+          "name": "Binance public klines (BTCUSDT interval=1h) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "BTCUSDT",
+          "interval": "1h",
+          "rows": 82020,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:00:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:22:59+00:00",
+      "rows": 82020,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-30T23:00:00+00:00"
+      ],
+      "symbols": [
+        "BTC-USD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Full Binance BTCUSDT 1h history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "float64",
+      "gaps_noted": {
+        "method": "24/7 grid, one bar per interval",
+        "expected_bars": 82148,
+        "missing_bars": 128,
+        "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 82020,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "e703ced0ffe391956ad3f080be492579428ee0c887c9dabe02f0033c2638c159",
+      "size_bytes": 2687201,
+      "updated_at": "2026-12-31T15:22:59+00:00"
+    },
+    "intraday_5m_ETH-USD": {
+      "path": "data/intraday/interval=5m/symbol=ETH-USD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "5m",
+      "symbol": "ETH-USD",
+      "sources": [
+        {
+          "name": "Binance public klines (ETHUSDT interval=5m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "ETHUSDT",
+          "interval": "5m",
+          "rows": 984061,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:55:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:24:33+00:00",
+      "rows": 984061,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-30T23:55:00+00:00"
+      ],
+      "symbols": [
+        "ETH-USD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Full Binance ETHUSDT 5m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "float64",
+      "gaps_noted": {
+        "method": "24/7 grid, one bar per interval",
+        "expected_bars": 985776,
+        "missing_bars": 1715,
+        "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 984061,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 1795,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "b06679e31c10f61ce7c49eb23c05ee80071f5b1e3c586dc63277479eef563592",
+      "size_bytes": 17653384,
+      "updated_at": "2026-12-31T15:24:33+00:00"
+    },
+    "intraday_15m_ETH-USD": {
+      "path": "data/intraday/interval=15m/symbol=ETH-USD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "15m",
+      "symbol": "ETH-USD",
+      "sources": [
+        {
+          "name": "Binance public klines (ETHUSDT interval=15m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "ETHUSDT",
+          "interval": "15m",
+          "rows": 328027,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:08+00:00",
+      "rows": 328027,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-30T23:45:00+00:00"
+      ],
+      "symbols": [
+        "ETH-USD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Full Binance ETHUSDT 15m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "float64",
+      "gaps_noted": {
+        "method": "24/7 grid, one bar per interval",
+        "expected_bars": 328592,
+        "missing_bars": 565,
+        "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 328027,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 150,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "ee90af788258ff8ff4ed00805cb53defc4ea2240f8bf0325d620b7b73d383c31",
+      "size_bytes": 7202569,
+      "updated_at": "2026-12-31T15:25:08+00:00"
+    },
+    "intraday_5m_NQ": {
+      "path": "data/intraday/interval=5m/symbol=NQ/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "5m",
+      "symbol": "NQ",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/NQ=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 11013,
+          "range": [
+            "2026-11-01T23:10:00+00:00",
+            "2026-12-31T04:55:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:08+00:00",
+      "rows": 11013,
+      "date_range": [
+        "2026-11-01T23:10:00+00:00",
+        "2026-12-31T04:55:00+00:00"
+      ],
+      "symbols": [
+        "NQ"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (60d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-11-01T00:00:00Z are dropped to keep the rolling 60d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "futures hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 11013,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 11013,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 35,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "2cff5342f5879f5ce9b6497fa5c5b1e8da408c31ef036d0d89b49782b2300ff5",
+      "size_bytes": 203135,
+      "updated_at": "2026-12-31T15:25:08+00:00"
+    },
+    "intraday_1h_NQ": {
+      "path": "data/intraday/interval=1h/symbol=NQ/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "NQ",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NQ=F, interval=1h, period=2y)",
+          "url": "https://finance.yahoo.com/quote/NQ=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 11363,
+          "range": [
+            "2025-01-02T05:00:00+00:00",
+            "2026-12-31T04:00:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:08+00:00",
+      "rows": 11363,
+      "date_range": [
+        "2025-01-02T05:00:00+00:00",
+        "2026-12-31T04:00:00+00:00"
+      ],
+      "symbols": [
+        "NQ"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (2y); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2025-01-01T00:00:00Z are dropped to keep the rolling 2y window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "futures hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 11363,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 11363,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 414,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "71dd1db4bb90e294b009c58968bb88c98b827bab897d557be24d579890438776",
+      "size_bytes": 250212,
+      "updated_at": "2026-12-31T15:25:08+00:00"
+    },
+    "intraday_15m_GLD": {
+      "path": "data/intraday/interval=15m/symbol=GLD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "15m",
+      "symbol": "GLD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=15m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/GLD",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1510,
+          "range": [
+            "2026-10-07T13:30:00+00:00",
+            "2026-12-30T20:45:00+00:00"
+          ]
+        },
+        {
+          "name": "HF syncster-data/historical-market-data GLD 1m resampled to 15m NYSE regular-session bars (older bars; derived only)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/G/GLD.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived bars only, raw 1m bars not copied",
+          "rows": 70076,
+          "range": [
+            "2016-01-04T14:30:00+00:00",
+            "2026-10-06T19:45:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:11+00:00",
+      "rows": 71586,
+      "date_range": [
+        "2016-01-04T14:30:00+00:00",
+        "2026-12-30T20:45:00+00:00"
+      ],
+      "symbols": [
+        "GLD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Recent window: Yahoo GLD 15m (60d); older window: syncster 1m resampled to 15m NYSE regular-session bars from 2016-01-04. Yahoo bars are preferred on the overlap (338 timestamps); the raw syncster 1m file stays in memory and is not stored (license: derived bars only). The in-progress local day 2026-12-31 is dropped; no bars are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 26 bars per full day",
+        "trading_days": 2764,
+        "short_days": 24,
+        "short_day_examples": {
+          "2016-11-25": 14,
+          "2017-07-03": 14,
+          "2017-11-24": 14,
+          "2018-07-03": 14,
+          "2018-11-23": 14,
+          "2018-12-24": 14,
+          "2019-07-03": 14,
+          "2019-08-12": 24
+        },
+        "missing_bars_vs_full_days": 278,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 71586,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "1ebb8b2c71e48d1bf827c51148f102fda1b04cb556ecfa143cda509c26d1f6d7",
+      "size_bytes": 1588452,
+      "updated_at": "2026-12-31T15:25:11+00:00"
+    },
+    "intraday_1m_GLD": {
+      "path": "data/intraday/interval=1m/symbol=GLD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "GLD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/GLD",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1366,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:11+00:00",
+      "rows": 1366,
+      "date_range": [
+        "2026-12-24T14:30:00+00:00",
+        "2026-12-30T20:59:00+00:00"
+      ],
+      "symbols": [
+        "GLD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 390 bars per full day",
+        "trading_days": 4,
+        "short_days": 1,
+        "short_day_examples": {
+          "2026-12-24": 196
+        },
+        "missing_bars_vs_full_days": 194,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 1366,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "a46602e4e5bbc1b4573048ce65518555e32266798d5b732706fa382532119272",
+      "size_bytes": 27004,
+      "updated_at": "2026-12-31T15:25:11+00:00"
+    },
+    "intraday_5m_IWM": {
+      "path": "data/intraday/interval=5m/symbol=IWM/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "5m",
+      "symbol": "IWM",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (IWM, interval=5m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/IWM",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4526,
+          "range": [
+            "2026-10-07T13:30:00+00:00",
+            "2026-12-30T20:55:00+00:00"
+          ]
+        },
+        {
+          "name": "HF syncster-data/historical-market-data IWM 1m resampled to 5m NYSE regular-session bars (older bars; derived only)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/I/IWM.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived bars only, raw 1m bars not copied",
+          "rows": 210220,
+          "range": [
+            "2016-01-04T14:30:00+00:00",
+            "2026-10-06T19:55:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:16+00:00",
+      "rows": 214746,
+      "date_range": [
+        "2016-01-04T14:30:00+00:00",
+        "2026-12-30T20:55:00+00:00"
+      ],
+      "symbols": [
+        "IWM"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Recent window: Yahoo IWM 5m (60d); older window: syncster 1m resampled to 5m NYSE regular-session bars from 2016-01-04. Yahoo bars are preferred on the overlap (1014 timestamps); the raw syncster 1m file stays in memory and is not stored (license: derived bars only). The in-progress local day 2026-12-31 is dropped; no bars are filled."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 78 bars per full day",
+        "trading_days": 2764,
+        "short_days": 29,
+        "short_day_examples": {
+          "2016-02-02": 77,
+          "2016-11-25": 42,
+          "2017-07-03": 42,
+          "2017-11-24": 42,
+          "2018-07-03": 42,
+          "2018-11-23": 42,
+          "2018-12-24": 42,
+          "2019-07-03": 42
+        },
+        "missing_bars_vs_full_days": 846,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 214746,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 6,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "834a17d78e734c19435e7b77bf2527e40d4aeab1c1bf011806e564e731741274",
+      "size_bytes": 3888430,
+      "updated_at": "2026-12-31T15:25:16+00:00"
+    },
+    "intraday_1m_IWM": {
+      "path": "data/intraday/interval=1m/symbol=IWM/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "IWM",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (IWM, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/IWM",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1366,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:16+00:00",
+      "rows": 1366,
+      "date_range": [
+        "2026-12-24T14:30:00+00:00",
+        "2026-12-30T20:59:00+00:00"
+      ],
+      "symbols": [
+        "IWM"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 390 bars per full day",
+        "trading_days": 4,
+        "short_days": 1,
+        "short_day_examples": {
+          "2026-12-24": 196
+        },
+        "missing_bars_vs_full_days": 194,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 1366,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "de04fc22c7a8214e84fc15aa72d91d62a4f84c75c1c28cb415102c8753280a0f",
+      "size_bytes": 25319,
+      "updated_at": "2026-12-31T15:25:16+00:00"
+    },
+    "intraday_1m_TSLA": {
+      "path": "data/intraday/interval=1m/symbol=TSLA/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "TSLA",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (TSLA, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/TSLA",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1380,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:17+00:00",
+      "rows": 1380,
+      "date_range": [
+        "2026-12-24T14:30:00+00:00",
+        "2026-12-30T20:59:00+00:00"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 390 bars per full day",
+        "trading_days": 4,
+        "short_days": 1,
+        "short_day_examples": {
+          "2026-12-24": 210
+        },
+        "missing_bars_vs_full_days": 180,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 1380,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "8a0c1728d5a4cce9ee23ca2014b191e4c44331bec012b4a3cd65709ecea156f0",
+      "size_bytes": 28892,
+      "updated_at": "2026-12-31T15:25:17+00:00"
+    },
+    "intraday_1m_NVDA": {
+      "path": "data/intraday/interval=1m/symbol=NVDA/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "NVDA",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NVDA, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/NVDA",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1380,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:17+00:00",
+      "rows": 1380,
+      "date_range": [
+        "2026-12-24T14:30:00+00:00",
+        "2026-12-30T20:59:00+00:00"
+      ],
+      "symbols": [
+        "NVDA"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "US regular session, 390 bars per full day",
+        "trading_days": 4,
+        "short_days": 1,
+        "short_day_examples": {
+          "2026-12-24": 210
+        },
+        "missing_bars_vs_full_days": 180,
+        "note": "Short days include exchange early closes and upstream gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 1380,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "004e3b4bd7ea3ee5039748f7d3391b3080c8679de52bbbbe99b1aa1886310c0e",
+      "size_bytes": 30199,
+      "updated_at": "2026-12-31T15:25:17+00:00"
+    },
+    "intraday_1m_CL": {
+      "path": "data/intraday/interval=1m/symbol=CL/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "CL",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (CL=F, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/CL=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4967,
+          "range": [
+            "2026-12-24T00:00:00+00:00",
+            "2026-12-31T04:58:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:17+00:00",
+      "rows": 4967,
+      "date_range": [
+        "2026-12-24T00:00:00+00:00",
+        "2026-12-31T04:58:00+00:00"
+      ],
+      "symbols": [
+        "CL"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "futures hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 4967,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 4967,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "44e1aea20eb0358b4456638aeddc90257c49edd9d875d8474f15fd8d46a9ff47",
+      "size_bytes": 55830,
+      "updated_at": "2026-12-31T15:25:17+00:00"
+    },
+    "intraday_15m_EURUSD": {
+      "path": "data/intraday/interval=15m/symbol=EURUSD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "15m",
+      "symbol": "EURUSD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=15m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/EURUSD=X",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4012,
+          "range": [
+            "2026-11-02T00:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:18+00:00",
+      "rows": 4012,
+      "date_range": [
+        "2026-11-02T00:00:00+00:00",
+        "2026-12-30T23:45:00+00:00"
+      ],
+      "symbols": [
+        "EURUSD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (60d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-11-01T00:00:00Z are dropped to keep the rolling 60d window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "FX hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 4012,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 4012,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4012,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "037081dc193896b3456d0a1610990b373125dc7f969460d86969e90c98afeef1",
+      "size_bytes": 42946,
+      "updated_at": "2026-12-31T15:25:18+00:00"
+    },
+    "intraday_1h_EURUSD": {
+      "path": "data/intraday/interval=1h/symbol=EURUSD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1h",
+      "symbol": "EURUSD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y)",
+          "url": "https://finance.yahoo.com/quote/EURUSD=X",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 12228,
+          "range": [
+            "2025-01-01T05:00:00+00:00",
+            "2026-12-30T23:00:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:18+00:00",
+      "rows": 12228,
+      "date_range": [
+        "2025-01-01T05:00:00+00:00",
+        "2026-12-30T23:00:00+00:00"
+      ],
+      "symbols": [
+        "EURUSD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (2y); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2025-01-01T00:00:00Z are dropped to keep the rolling 2y window repeatable."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "FX hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 12228,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 12228,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 12228,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "8f71855052c65fdd3bcb5b813a5b1ec2747f01e02b122ca5319a08e57d37700c",
+      "size_bytes": 138699,
+      "updated_at": "2026-12-31T15:25:18+00:00"
+    },
+    "intraday_4h_EURUSD": {
+      "path": "data/intraday/interval=4h/symbol=EURUSD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "4h",
+      "symbol": "EURUSD",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y) aggregated to complete 4h UTC buckets",
+          "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 2975,
+          "range": [
+            "2025-01-01T20:00:00+00:00",
+            "2026-12-30T20:00:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T15:25:18+00:00",
+      "rows": 2975,
+      "date_range": [
+        "2025-01-01T20:00:00+00:00",
+        "2026-12-30T20:00:00+00:00"
+      ],
+      "symbols": [
+        "EURUSD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Built from the same Yahoo EURUSD=X 1h window (period=2y): 4h UTC buckets with all 4 hourly bars required; partial edge buckets are dropped (no bars filled). Yahoo's native 4h bars are not on a fixed UTC grid and were not used. The in-progress local day 2026-12-31 is dropped."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "FX hours (not the NYSE regular session); calendar and session-grid checks not applied",
+        "present_bars": 2975,
+        "note": "Futures use CME hours and FX trades 24/5; weekends, holidays and maintenance breaks are not gaps. Bars are never filled or invented."
+      },
+      "validation": {
+        "problems": [],
+        "rows": 2975,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 2975,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "sha256": "03510668cca33b4e23dce8725aed5f0610ef1fa111128adbb93a7bd299334908",
+      "size_bytes": 40110,
+      "updated_at": "2026-12-31T15:25:18+00:00"
     }
   },
   "samples": {
@@ -9960,7 +11078,24 @@
     "daily.BTC-USD.history_before_2017_08": "Yahoo Finance BTC-USD (UTC day close), 2014-09-17..2017-08-16",
     "daily.TQQQ": "Yahoo Finance via yfinance (daily; split-adjusted OHLC, Adj Close split and dividend adjusted)",
     "intraday.4h.BTC-USD": "Binance BTCUSDT 4h klines (data-api.binance.vision)",
-    "intraday.1m.NIFTY 50": "Hugging Face Juhimishra/msx-india-nifty50 (CC0 1.0), NIFTY 50 index 1-minute bars"
+    "intraday.1m.NIFTY 50": "Hugging Face Juhimishra/msx-india-nifty50 (CC0 1.0), NIFTY 50 index 1-minute bars",
+    "daily.NQ": "Yahoo Finance via yfinance (NQ=F futures daily; split-adjusted OHLC, Adj Close split and dividend adjusted)",
+    "intraday.15m.BTC-USD": "Binance public klines (free, no key)",
+    "intraday.1h.BTC-USD": "Binance public klines (free, no key)",
+    "intraday.5m.ETH-USD": "Binance public klines (free, no key)",
+    "intraday.15m.ETH-USD": "Binance public klines (free, no key)",
+    "intraday.5m.NQ": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.1h.NQ": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.15m.GLD": "Yahoo Finance via yfinance (free, no key) + HF syncster 1m derived 15m bars",
+    "intraday.1m.GLD": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.5m.IWM": "Yahoo Finance via yfinance (free, no key) + HF syncster 1m derived 5m bars",
+    "intraday.1m.IWM": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.1m.TSLA": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.1m.NVDA": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.1m.CL": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.15m.EURUSD": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.1h.EURUSD": "Yahoo Finance via yfinance (free, no key)",
+    "intraday.4h.EURUSD": "Yahoo Finance via yfinance (free, no key)"
   },
   "quality_pass_2026_12_30": {
     "script": "scripts/data/fix_quality_flags.py",
@@ -13130,5 +14265,717 @@
       "NIFTY_50_1m": "Hugging Face Juhimishra/msx-india-nifty50 (CC0 1.0, public, no key), NIFTY 50 index rows from day CSV.gz files"
     },
     "updated_at": "2026-12-31T07:37:40+00:00"
+  },
+  "data_block_2026_12_31": {
+    "NQ_daily": {
+      "path": "data/daily/ticker=NQ/part.parquet",
+      "symbol": "NQ",
+      "interval": "1d",
+      "rows": 6636,
+      "first": "2000-09-18",
+      "last": "2026-12-30",
+      "size_bytes": 157511,
+      "sha256": "1f0d0a7f40b04f4d2149e4839d87969900ba713dd6003c5e2925e271ed11206a",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NQ=F, interval=1d, period=max)",
+          "url": "https://finance.yahoo.com/quote/NQ%3DF",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 6636,
+          "range": [
+            "2000-09-18",
+            "2026-12-30"
+          ]
+        }
+      ],
+      "notes": [
+        "NQ daily futures (Yahoo NQ=F, split-adjusted OHLC, Yahoo Adj Close) for the NQ daily claims; 6636 rows, 2000-09-18..2026-12-30; the in-progress 2026-12-31 row is dropped; no rows are filled."
+      ],
+      "repaired_ohlc_rows": 0,
+      "validation": {
+        "problems": [],
+        "rows": 6636,
+        "duplicate_dates": 0,
+        "columns": [
+          "date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "ticker"
+        ],
+        "dtype": "date32 on disk"
+      }
+    },
+    "BTC-USD_15m": {
+      "path": "data/intraday/interval=15m/symbol=BTC-USD/part.parquet",
+      "symbol": "BTC-USD",
+      "interval": "15m",
+      "rows": 328027,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 8345552,
+      "sha256": "d5c0fce898f852736c4f982e5aefcccfbf807206816612216ff62de6a6055a7e",
+      "sources": [
+        {
+          "name": "Binance public klines (BTCUSDT interval=15m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "BTCUSDT",
+          "interval": "15m",
+          "rows": 328027,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Full Binance BTCUSDT 15m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 328027,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 56,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "BTC-USD_1h": {
+      "path": "data/intraday/interval=1h/symbol=BTC-USD/part.parquet",
+      "symbol": "BTC-USD",
+      "interval": "1h",
+      "rows": 82020,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:00:00+00:00",
+      "size_bytes": 2687201,
+      "sha256": "e703ced0ffe391956ad3f080be492579428ee0c887c9dabe02f0033c2638c159",
+      "sources": [
+        {
+          "name": "Binance public klines (BTCUSDT interval=1h) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "BTCUSDT",
+          "interval": "1h",
+          "rows": 82020,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:00:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Full Binance BTCUSDT 1h history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 82020,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "ETH-USD_5m": {
+      "path": "data/intraday/interval=5m/symbol=ETH-USD/part.parquet",
+      "symbol": "ETH-USD",
+      "interval": "5m",
+      "rows": 984061,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:55:00+00:00",
+      "size_bytes": 17653384,
+      "sha256": "b06679e31c10f61ce7c49eb23c05ee80071f5b1e3c586dc63277479eef563592",
+      "sources": [
+        {
+          "name": "Binance public klines (ETHUSDT interval=5m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "ETHUSDT",
+          "interval": "5m",
+          "rows": 984061,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:55:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Full Binance ETHUSDT 5m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 984061,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 1795,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "ETH-USD_15m": {
+      "path": "data/intraday/interval=15m/symbol=ETH-USD/part.parquet",
+      "symbol": "ETH-USD",
+      "interval": "15m",
+      "rows": 328027,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 7202569,
+      "sha256": "ee90af788258ff8ff4ed00805cb53defc4ea2240f8bf0325d620b7b73d383c31",
+      "sources": [
+        {
+          "name": "Binance public klines (ETHUSDT interval=15m) via data-api.binance.vision",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "license": "Binance public market data (free, no key)",
+          "symbol": "ETHUSDT",
+          "interval": "15m",
+          "rows": 328027,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Full Binance ETHUSDT 15m history from the first kline; 24/7 bars; snapshot cut at 2026-12-31T00:00:00Z and the bar at the boundary is included only when closed; missing bars are exchange/upstream gaps and none are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 328027,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 150,
+        "market": "crypto",
+        "volume_dtype": "float64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "NQ_5m": {
+      "path": "data/intraday/interval=5m/symbol=NQ/part.parquet",
+      "symbol": "NQ",
+      "interval": "5m",
+      "rows": 11013,
+      "first": "2026-11-01T23:10:00+00:00",
+      "last": "2026-12-31T04:55:00+00:00",
+      "size_bytes": 203135,
+      "sha256": "2cff5342f5879f5ce9b6497fa5c5b1e8da408c31ef036d0d89b49782b2300ff5",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/NQ=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 11013,
+          "range": [
+            "2026-11-01T23:10:00+00:00",
+            "2026-12-31T04:55:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (60d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-11-01T00:00:00Z are dropped to keep the rolling 60d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 11013,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 35,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "NQ_1h": {
+      "path": "data/intraday/interval=1h/symbol=NQ/part.parquet",
+      "symbol": "NQ",
+      "interval": "1h",
+      "rows": 11363,
+      "first": "2025-01-02T05:00:00+00:00",
+      "last": "2026-12-31T04:00:00+00:00",
+      "size_bytes": 250212,
+      "sha256": "71dd1db4bb90e294b009c58968bb88c98b827bab897d557be24d579890438776",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NQ=F, interval=1h, period=2y)",
+          "url": "https://finance.yahoo.com/quote/NQ=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 11363,
+          "range": [
+            "2025-01-02T05:00:00+00:00",
+            "2026-12-31T04:00:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (2y); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2025-01-01T00:00:00Z are dropped to keep the rolling 2y window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 11363,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 414,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "GLD_15m": {
+      "path": "data/intraday/interval=15m/symbol=GLD/part.parquet",
+      "symbol": "GLD",
+      "interval": "15m",
+      "rows": 71586,
+      "first": "2016-01-04T14:30:00+00:00",
+      "last": "2026-12-30T20:45:00+00:00",
+      "size_bytes": 1588452,
+      "sha256": "1ebb8b2c71e48d1bf827c51148f102fda1b04cb556ecfa143cda509c26d1f6d7",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=15m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/GLD",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1510,
+          "range": [
+            "2026-10-07T13:30:00+00:00",
+            "2026-12-30T20:45:00+00:00"
+          ]
+        },
+        {
+          "name": "HF syncster-data/historical-market-data GLD 1m resampled to 15m NYSE regular-session bars (older bars; derived only)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/G/GLD.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived bars only, raw 1m bars not copied",
+          "rows": 70076,
+          "range": [
+            "2016-01-04T14:30:00+00:00",
+            "2026-10-06T19:45:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Recent window: Yahoo GLD 15m (60d); older window: syncster 1m resampled to 15m NYSE regular-session bars from 2016-01-04. Yahoo bars are preferred on the overlap (338 timestamps); the raw syncster 1m file stays in memory and is not stored (license: derived bars only). The in-progress local day 2026-12-31 is dropped; no bars are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 71586,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "stats": {
+        "raw_rows_in_memory": 1105886,
+        "source_sessions": 2718,
+        "partial_buckets": 441,
+        "bucket_minutes": 15,
+        "overlap_bars_prefer_yahoo": 338,
+        "older_bars_used": 70076
+      }
+    },
+    "GLD_1m": {
+      "path": "data/intraday/interval=1m/symbol=GLD/part.parquet",
+      "symbol": "GLD",
+      "interval": "1m",
+      "rows": 1366,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 27004,
+      "sha256": "a46602e4e5bbc1b4573048ce65518555e32266798d5b732706fa382532119272",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (GLD, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/GLD",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1366,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 1366,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "IWM_5m": {
+      "path": "data/intraday/interval=5m/symbol=IWM/part.parquet",
+      "symbol": "IWM",
+      "interval": "5m",
+      "rows": 214746,
+      "first": "2016-01-04T14:30:00+00:00",
+      "last": "2026-12-30T20:55:00+00:00",
+      "size_bytes": 3888430,
+      "sha256": "834a17d78e734c19435e7b77bf2527e40d4aeab1c1bf011806e564e731741274",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (IWM, interval=5m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/IWM",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4526,
+          "range": [
+            "2026-10-07T13:30:00+00:00",
+            "2026-12-30T20:55:00+00:00"
+          ]
+        },
+        {
+          "name": "HF syncster-data/historical-market-data IWM 1m resampled to 5m NYSE regular-session bars (older bars; derived only)",
+          "url": "https://huggingface.co/datasets/syncster-data/historical-market-data/resolve/main/data/stocks/1m/I/IWM.parquet",
+          "license": "other (HF syncster-data/historical-market-data); derived bars only, raw 1m bars not copied",
+          "rows": 210220,
+          "range": [
+            "2016-01-04T14:30:00+00:00",
+            "2026-10-06T19:55:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Recent window: Yahoo IWM 5m (60d); older window: syncster 1m resampled to 5m NYSE regular-session bars from 2016-01-04. Yahoo bars are preferred on the overlap (1014 timestamps); the raw syncster 1m file stays in memory and is not stored (license: derived bars only). The in-progress local day 2026-12-31 is dropped; no bars are filled."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 214746,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 6,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      },
+      "stats": {
+        "raw_rows_in_memory": 1101067,
+        "source_sessions": 2718,
+        "partial_buckets": 13,
+        "bucket_minutes": 5,
+        "overlap_bars_prefer_yahoo": 1014,
+        "older_bars_used": 210220
+      }
+    },
+    "IWM_1m": {
+      "path": "data/intraday/interval=1m/symbol=IWM/part.parquet",
+      "symbol": "IWM",
+      "interval": "1m",
+      "rows": 1366,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 25319,
+      "sha256": "de04fc22c7a8214e84fc15aa72d91d62a4f84c75c1c28cb415102c8753280a0f",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (IWM, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/IWM",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1366,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 1366,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "TSLA_1m": {
+      "path": "data/intraday/interval=1m/symbol=TSLA/part.parquet",
+      "symbol": "TSLA",
+      "interval": "1m",
+      "rows": 1380,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 28892,
+      "sha256": "8a0c1728d5a4cce9ee23ca2014b191e4c44331bec012b4a3cd65709ecea156f0",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (TSLA, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/TSLA",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1380,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 1380,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "NVDA_1m": {
+      "path": "data/intraday/interval=1m/symbol=NVDA/part.parquet",
+      "symbol": "NVDA",
+      "interval": "1m",
+      "rows": 1380,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 30199,
+      "sha256": "004e3b4bd7ea3ee5039748f7d3391b3080c8679de52bbbbe99b1aa1886310c0e",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (NVDA, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/NVDA",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 1380,
+          "range": [
+            "2026-12-24T14:30:00+00:00",
+            "2026-12-30T20:59:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 1380,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 0,
+        "market": "equity",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "CL_1m": {
+      "path": "data/intraday/interval=1m/symbol=CL/part.parquet",
+      "symbol": "CL",
+      "interval": "1m",
+      "rows": 4967,
+      "first": "2026-12-24T00:00:00+00:00",
+      "last": "2026-12-31T04:58:00+00:00",
+      "size_bytes": 55830,
+      "sha256": "44e1aea20eb0358b4456638aeddc90257c49edd9d875d8474f15fd8d46a9ff47",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (CL=F, interval=1m, period=7d)",
+          "url": "https://finance.yahoo.com/quote/CL=F",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4967,
+          "range": [
+            "2026-12-24T00:00:00+00:00",
+            "2026-12-31T04:58:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (7d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-12-24T00:00:00Z are dropped to keep the rolling 7d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 4967,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4,
+        "market": "futures",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "EURUSD_15m": {
+      "path": "data/intraday/interval=15m/symbol=EURUSD/part.parquet",
+      "symbol": "EURUSD",
+      "interval": "15m",
+      "rows": 4012,
+      "first": "2026-11-02T00:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 42946,
+      "sha256": "037081dc193896b3456d0a1610990b373125dc7f969460d86969e90c98afeef1",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=15m, period=60d)",
+          "url": "https://finance.yahoo.com/quote/EURUSD=X",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 4012,
+          "range": [
+            "2026-11-02T00:00:00+00:00",
+            "2026-12-30T23:45:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (60d); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2026-11-01T00:00:00Z are dropped to keep the rolling 60d window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 4012,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 4012,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "EURUSD_1h": {
+      "path": "data/intraday/interval=1h/symbol=EURUSD/part.parquet",
+      "symbol": "EURUSD",
+      "interval": "1h",
+      "rows": 12228,
+      "first": "2025-01-01T05:00:00+00:00",
+      "last": "2026-12-30T23:00:00+00:00",
+      "size_bytes": 138699,
+      "sha256": "8f71855052c65fdd3bcb5b813a5b1ec2747f01e02b122ca5319a08e57d37700c",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y)",
+          "url": "https://finance.yahoo.com/quote/EURUSD=X",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 12228,
+          "range": [
+            "2025-01-01T05:00:00+00:00",
+            "2026-12-30T23:00:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Yahoo intraday history is limited to the requested period (2y); the in-progress local day 2026-12-31 is dropped; no bars are filled or invented. Bars before 2025-01-01T00:00:00Z are dropped to keep the rolling 2y window repeatable."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 12228,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 12228,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "EURUSD_4h": {
+      "path": "data/intraday/interval=4h/symbol=EURUSD/part.parquet",
+      "symbol": "EURUSD",
+      "interval": "4h",
+      "rows": 2975,
+      "first": "2025-01-01T20:00:00+00:00",
+      "last": "2026-12-30T20:00:00+00:00",
+      "size_bytes": 40110,
+      "sha256": "03510668cca33b4e23dce8725aed5f0610ef1fa111128adbb93a7bd299334908",
+      "sources": [
+        {
+          "name": "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y) aggregated to complete 4h UTC buckets",
+          "url": "https://finance.yahoo.com/quote/EURUSD%3DX",
+          "license": "Yahoo Finance public data (unofficial, free, no key)",
+          "rows": 2975,
+          "range": [
+            "2025-01-01T20:00:00+00:00",
+            "2026-12-30T20:00:00+00:00"
+          ]
+        }
+      ],
+      "notes": [
+        "Built from the same Yahoo EURUSD=X 1h window (period=2y): 4h UTC buckets with all 4 hourly bars required; partial edge buckets are dropped (no bars filled). Yahoo's native 4h bars are not on a fixed UTC grid and were not used. The in-progress local day 2026-12-31 is dropped."
+      ],
+      "validation": {
+        "problems": [],
+        "rows": 2975,
+        "duplicate_timestamps": 0,
+        "off_grid_timestamps": 0,
+        "zero_volume_bars": 2975,
+        "market": "fx",
+        "volume_dtype": "int64",
+        "timestamp_dtype": "datetime64[ms, UTC]"
+      }
+    },
+    "pass": "data_block_2026_12_31",
+    "script": "scripts/data/build_data_block_series.py",
+    "fetch_date": "2026-12-31",
+    "free_only": true,
+    "paid_spend_usd": 0,
+    "login_required": false,
+    "crypto_end_utc": "2026-12-31T00:00:00Z",
+    "cap_note": "No 40-symbol 1-hour equity cap change: TOTAL_CAP_NEW_SYMBOLS = 40 in src/marketdb/fetch_equity_1h.py applies to new 1-hour equity/ETF symbols (8 + 32 = 40 used, 0 remaining). None of these series is a new 1-hour equity/ETF symbol.",
+    "sources": {
+      "BTC-USD_15m": [
+        "Binance public klines (BTCUSDT interval=15m) via data-api.binance.vision"
+      ],
+      "BTC-USD_1h": [
+        "Binance public klines (BTCUSDT interval=1h) via data-api.binance.vision"
+      ],
+      "CL_1m": [
+        "Yahoo Finance via yfinance (CL=F, interval=1m, period=7d)"
+      ],
+      "ETH-USD_15m": [
+        "Binance public klines (ETHUSDT interval=15m) via data-api.binance.vision"
+      ],
+      "ETH-USD_5m": [
+        "Binance public klines (ETHUSDT interval=5m) via data-api.binance.vision"
+      ],
+      "EURUSD_15m": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=15m, period=60d)"
+      ],
+      "EURUSD_1h": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y)"
+      ],
+      "EURUSD_4h": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y) aggregated to complete 4h UTC buckets"
+      ],
+      "GLD_15m": [
+        "Yahoo Finance via yfinance (GLD, interval=15m, period=60d)",
+        "HF syncster-data/historical-market-data GLD 1m resampled to 15m NYSE regular-session bars (older bars; derived only)"
+      ],
+      "GLD_1m": [
+        "Yahoo Finance via yfinance (GLD, interval=1m, period=7d)"
+      ],
+      "IWM_1m": [
+        "Yahoo Finance via yfinance (IWM, interval=1m, period=7d)"
+      ],
+      "IWM_5m": [
+        "Yahoo Finance via yfinance (IWM, interval=5m, period=60d)",
+        "HF syncster-data/historical-market-data IWM 1m resampled to 5m NYSE regular-session bars (older bars; derived only)"
+      ],
+      "NQ_1h": [
+        "Yahoo Finance via yfinance (NQ=F, interval=1h, period=2y)"
+      ],
+      "NQ_5m": [
+        "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d)"
+      ],
+      "NQ_daily": [
+        "Yahoo Finance via yfinance (NQ=F, interval=1d, period=max)"
+      ],
+      "NVDA_1m": [
+        "Yahoo Finance via yfinance (NVDA, interval=1m, period=7d)"
+      ],
+      "TSLA_1m": [
+        "Yahoo Finance via yfinance (TSLA, interval=1m, period=7d)"
+      ]
+    },
+    "updated_at": "2026-12-31T15:25:18+00:00"
   }
 }

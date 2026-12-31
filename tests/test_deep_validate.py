@@ -238,8 +238,10 @@ def test_market_classes_for_daily_and_intraday():
     assert daily_market("DXY") == "other"
     assert daily_market("EURUSD") == "other"
     assert daily_market("AAPL") == "equity"
+    assert daily_market("NQ") == "other"
     assert intraday_market("ETH-USD") == "crypto"
     assert intraday_market("NQ") == "futures"
+    assert intraday_market("EURUSD") == "fx"
     assert intraday_market("NIFTY 50") == "index"
     assert intraday_market("IWM") == "equity"
 

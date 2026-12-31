@@ -27,10 +27,12 @@ FREQ = {
 # Stored crypto daily series trade 24/7 (Yahoo crypto pairs, XRP stored from XRP-USD).
 CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
 CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "BTCUSD", "ETHUSD"}
-# Daily FX / index / volatility series that do not follow the NYSE stock calendar.
-NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX"}
+# Daily FX / index / volatility / futures series that do not follow the NYSE stock calendar.
+NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX", "NQ"}
 # Intraday futures series (CME hours, not the NYSE regular session).
 FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
+# Intraday FX series (24/5, not the NYSE regular session).
+FX_SYMBOLS = {"EURUSD"}
 # Intraday NSE index series (09:15-15:30 IST, not the NYSE regular session).
 INDEX_SYMBOLS = {"NIFTY 50"}
 # Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
@@ -52,6 +54,8 @@ def intraday_market(symbol: str) -> str:
         return "crypto"
     if symbol in FUTURES_SYMBOLS:
         return "futures"
+    if symbol in FX_SYMBOLS:
+        return "fx"
     if symbol in INDEX_SYMBOLS:
         return "index"
     return "equity"
@@ -210,12 +214,13 @@ def expected_intraday_grid(ts_utc: pd.DatetimeIndex, interval: str, market: str 
     """
     step = FREQ[interval]
     ts = pd.DatetimeIndex(ts_utc)
-    if market in ("futures", "index"):
-        note = (
-            "futures use CME hours, not the NYSE regular session; calendar and session-grid checks are not applied"
-            if market == "futures"
-            else "NSE index uses 09:15-15:30 IST, not the NYSE calendar; calendar and session-grid checks are not applied"
-        )
+    if market in ("futures", "index", "fx"):
+        if market == "futures":
+            note = "futures use CME hours, not the NYSE regular session; calendar and session-grid checks are not applied"
+        elif market == "fx":
+            note = "FX trades 24/5, not the NYSE regular session; calendar and session-grid checks are not applied"
+        else:
+            note = "NSE index uses 09:15-15:30 IST, not the NYSE calendar; calendar and session-grid checks are not applied"
         return {
             "market": market,
             "calendar_skipped": True,

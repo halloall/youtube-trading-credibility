@@ -1,0 +1,1246 @@
+{
+  "pass": "data_block_2026_12_31",
+  "date": "2026-12-31",
+  "script": "scripts/data/build_data_block_series.py",
+  "module": "src/marketdb/fetch_data_block.py",
+  "fetch_date": "2026-12-31",
+  "premise_note": "The 40 claims below are the claims left out of the claim-pool pass because the asset/timeframe they name had no stored series. That pass checked the series before reading completeness, so these 40 were never marked complete. Their stored text was read in this pass: none is a complete executable rule, so 0 are runnable and no spec was created or re-run.",
+  "claims_total": 40,
+  "claims_runnable_now": 0,
+  "new_counted_rules": 0,
+  "specs_rerun": [],
+  "cap": {
+    "name": "TOTAL_CAP_NEW_SYMBOLS",
+    "file": "src/marketdb/fetch_equity_1h.py",
+    "scope": "new 1-hour equity/ETF symbols",
+    "cap": 40,
+    "used": 40,
+    "remaining": 0,
+    "used_detail": "pass 1 added 8 done-spec symbols + pass 2 added 32 ranked symbols = 40",
+    "blocked_series": [],
+    "note": "No series in this pass is a new 1-hour equity/ETF symbol (NQ/CL/GLD/IWM/TSLA/NVDA/EURUSD/BTC/ETH series at other intervals, or symbols already stored at 1h), so the cap blocks none of the 40 and was not changed.",
+    "raise_cost": "One more 1h equity/ETF symbol costs one more Yahoo Finance 1h fetch (about 3,492 bars, about 0.1 MB Parquet, $0, a few seconds of the 8-worker GitHub Actions job). A raise from 40 to 40+N needs N more free Yahoo 1h symbols and N more files; no paid data."
+  },
+  "counts_by_claim_asset_timeframe": [
+    {
+      "label": "BTC 15m",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "claims": 9
+    },
+    {
+      "label": "BTC 1h",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "claims": 4
+    },
+    {
+      "label": "ES/SPY 5m",
+      "assets": [
+        "ES",
+        "SPY"
+      ],
+      "timeframe": "5m",
+      "claims": 4
+    },
+    {
+      "label": "BTC/ETH 15m",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "15m",
+      "claims": 2
+    },
+    {
+      "label": "GOLD 15m",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "15m",
+      "claims": 2
+    },
+    {
+      "label": "BTC/ETH 5m",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "5m",
+      "claims": 2
+    },
+    {
+      "label": "QQQ/NQ 5m",
+      "assets": [
+        "QQQ",
+        "NQ"
+      ],
+      "timeframe": "5m",
+      "claims": 2
+    },
+    {
+      "label": "NQ daily",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "daily",
+      "claims": 2
+    },
+    {
+      "label": "EURUSD 15m",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "15m",
+      "claims": 1
+    },
+    {
+      "label": "EURUSD 1h",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "label": "NQ 1h",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "label": "NVDA/BTC 1h",
+      "assets": [
+        "NVDA",
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "label": "CL/NQ 1m",
+      "assets": [
+        "CL",
+        "NQ"
+      ],
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "label": "GOLD 1m",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "label": "QQQ/IWM 1m",
+      "assets": [
+        "QQQ",
+        "IWM"
+      ],
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "label": "QQQ/NQ/GOLD 1m",
+      "assets": [
+        "QQQ",
+        "NQ",
+        "GOLD"
+      ],
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "label": "TSLA/NVDA 1m",
+      "assets": [
+        "TSLA",
+        "NVDA"
+      ],
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "label": "EURUSD 4h",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "4h",
+      "claims": 1
+    },
+    {
+      "label": "NQ 5m",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "5m",
+      "claims": 1
+    },
+    {
+      "label": "QQQ/IWM 5m",
+      "assets": [
+        "QQQ",
+        "IWM"
+      ],
+      "timeframe": "5m",
+      "claims": 1
+    },
+    {
+      "label": "GOLD daily",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "daily",
+      "claims": 1
+    }
+  ],
+  "counts_by_asset_timeframe": [
+    {
+      "asset": "BTC",
+      "timeframe": "15m",
+      "claims": 11
+    },
+    {
+      "asset": "BTC",
+      "timeframe": "1h",
+      "claims": 5
+    },
+    {
+      "asset": "ES",
+      "timeframe": "5m",
+      "claims": 4
+    },
+    {
+      "asset": "SPY",
+      "timeframe": "5m",
+      "claims": 4
+    },
+    {
+      "asset": "NQ",
+      "timeframe": "5m",
+      "claims": 3
+    },
+    {
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "claims": 3
+    },
+    {
+      "asset": "ETH",
+      "timeframe": "15m",
+      "claims": 2
+    },
+    {
+      "asset": "GOLD",
+      "timeframe": "15m",
+      "claims": 2
+    },
+    {
+      "asset": "GOLD",
+      "timeframe": "1m",
+      "claims": 2
+    },
+    {
+      "asset": "NQ",
+      "timeframe": "1m",
+      "claims": 2
+    },
+    {
+      "asset": "QQQ",
+      "timeframe": "1m",
+      "claims": 2
+    },
+    {
+      "asset": "BTC",
+      "timeframe": "5m",
+      "claims": 2
+    },
+    {
+      "asset": "ETH",
+      "timeframe": "5m",
+      "claims": 2
+    },
+    {
+      "asset": "NQ",
+      "timeframe": "daily",
+      "claims": 2
+    },
+    {
+      "asset": "EURUSD",
+      "timeframe": "15m",
+      "claims": 1
+    },
+    {
+      "asset": "EURUSD",
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "asset": "NQ",
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "asset": "NVDA",
+      "timeframe": "1h",
+      "claims": 1
+    },
+    {
+      "asset": "CL",
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "asset": "IWM",
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "asset": "NVDA",
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "asset": "TSLA",
+      "timeframe": "1m",
+      "claims": 1
+    },
+    {
+      "asset": "EURUSD",
+      "timeframe": "4h",
+      "claims": 1
+    },
+    {
+      "asset": "IWM",
+      "timeframe": "5m",
+      "claims": 1
+    },
+    {
+      "asset": "GOLD",
+      "timeframe": "daily",
+      "claims": 1
+    }
+  ],
+  "series": [
+    {
+      "series": "NQ daily",
+      "asset": "NQ",
+      "timeframe": "1d",
+      "status": "new",
+      "stored_as": "NQ_daily",
+      "note": "Yahoo NQ=F daily; engine already resolves NQ 1d to ticker=NQ.",
+      "path": "data/daily/ticker=NQ/part.parquet",
+      "interval": "1d",
+      "symbol": "NQ",
+      "rows": 6636,
+      "first": "2000-09-18",
+      "last": "2026-12-30",
+      "size_bytes": 157511,
+      "sha256": "1f0d0a7f40b04f4d2149e4839d87969900ba713dd6003c5e2925e271ed11206a",
+      "sources": [
+        "Yahoo Finance via yfinance (NQ=F, interval=1d, period=max)"
+      ]
+    },
+    {
+      "series": "BTC-USD 15m",
+      "asset": "BTC",
+      "timeframe": "15m",
+      "status": "new",
+      "stored_as": "BTC-USD_15m",
+      "note": "Binance BTCUSDT full history; engine already resampled stored 5m BTC for 15m.",
+      "path": "data/intraday/interval=15m/symbol=BTC-USD/part.parquet",
+      "interval": "15m",
+      "symbol": "BTC-USD",
+      "rows": 328027,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 8345552,
+      "sha256": "d5c0fce898f852736c4f982e5aefcccfbf807206816612216ff62de6a6055a7e",
+      "sources": [
+        "Binance public klines (BTCUSDT interval=15m) via data-api.binance.vision"
+      ]
+    },
+    {
+      "series": "BTC-USD 1h",
+      "asset": "BTC",
+      "timeframe": "1h",
+      "status": "new",
+      "stored_as": "BTC-USD_1h",
+      "note": "Binance BTCUSDT full history; engine already resampled stored 5m BTC for 1h.",
+      "path": "data/intraday/interval=1h/symbol=BTC-USD/part.parquet",
+      "interval": "1h",
+      "symbol": "BTC-USD",
+      "rows": 82020,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:00:00+00:00",
+      "size_bytes": 2687201,
+      "sha256": "e703ced0ffe391956ad3f080be492579428ee0c887c9dabe02f0033c2638c159",
+      "sources": [
+        "Binance public klines (BTCUSDT interval=1h) via data-api.binance.vision"
+      ]
+    },
+    {
+      "series": "ETH-USD 15m",
+      "asset": "ETH",
+      "timeframe": "15m",
+      "status": "new",
+      "stored_as": "ETH-USD_15m",
+      "note": "Binance ETHUSDT full history; make_specs.py now maps ETH -> ETH-USD like BTC.",
+      "path": "data/intraday/interval=15m/symbol=ETH-USD/part.parquet",
+      "interval": "15m",
+      "symbol": "ETH-USD",
+      "rows": 328027,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 7202569,
+      "sha256": "ee90af788258ff8ff4ed00805cb53defc4ea2240f8bf0325d620b7b73d383c31",
+      "sources": [
+        "Binance public klines (ETHUSDT interval=15m) via data-api.binance.vision"
+      ]
+    },
+    {
+      "series": "ETH-USD 5m",
+      "asset": "ETH",
+      "timeframe": "5m",
+      "status": "new",
+      "stored_as": "ETH-USD_5m",
+      "note": "Binance ETHUSDT full history; make_specs.py now maps ETH -> ETH-USD.",
+      "path": "data/intraday/interval=5m/symbol=ETH-USD/part.parquet",
+      "interval": "5m",
+      "symbol": "ETH-USD",
+      "rows": 984061,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-30T23:55:00+00:00",
+      "size_bytes": 17653384,
+      "sha256": "b06679e31c10f61ce7c49eb23c05ee80071f5b1e3c586dc63277479eef563592",
+      "sources": [
+        "Binance public klines (ETHUSDT interval=5m) via data-api.binance.vision"
+      ]
+    },
+    {
+      "series": "NQ 5m",
+      "asset": "NQ",
+      "timeframe": "5m",
+      "status": "new",
+      "stored_as": "NQ_5m",
+      "note": "Yahoo NQ=F 5m, 2026-11-01..2026-12-30 (rolling 60d window clipped at a fixed start).",
+      "path": "data/intraday/interval=5m/symbol=NQ/part.parquet",
+      "interval": "5m",
+      "symbol": "NQ",
+      "rows": 11013,
+      "first": "2026-11-01T23:10:00+00:00",
+      "last": "2026-12-31T04:55:00+00:00",
+      "size_bytes": 203135,
+      "sha256": "2cff5342f5879f5ce9b6497fa5c5b1e8da408c31ef036d0d89b49782b2300ff5",
+      "sources": [
+        "Yahoo Finance via yfinance (NQ=F, interval=5m, period=60d)"
+      ]
+    },
+    {
+      "series": "NQ 1h",
+      "asset": "NQ",
+      "timeframe": "1h",
+      "status": "new",
+      "stored_as": "NQ_1h",
+      "note": "Yahoo NQ=F 1h, 2025-01-01..2026-12-30 (rolling 2y window clipped at a fixed start).",
+      "path": "data/intraday/interval=1h/symbol=NQ/part.parquet",
+      "interval": "1h",
+      "symbol": "NQ",
+      "rows": 11363,
+      "first": "2025-01-02T05:00:00+00:00",
+      "last": "2026-12-31T04:00:00+00:00",
+      "size_bytes": 250212,
+      "sha256": "71dd1db4bb90e294b009c58968bb88c98b827bab897d557be24d579890438776",
+      "sources": [
+        "Yahoo Finance via yfinance (NQ=F, interval=1h, period=2y)"
+      ]
+    },
+    {
+      "series": "GLD 15m (GOLD proxy)",
+      "asset": "GOLD",
+      "timeframe": "15m",
+      "status": "new",
+      "stored_as": "GLD_15m",
+      "note": "Yahoo GLD 15m recent + older HF syncster GLD 1m resampled to 15m; make_specs maps GOLD -> GLD.",
+      "path": "data/intraday/interval=15m/symbol=GLD/part.parquet",
+      "interval": "15m",
+      "symbol": "GLD",
+      "rows": 71586,
+      "first": "2016-01-04T14:30:00+00:00",
+      "last": "2026-12-30T20:45:00+00:00",
+      "size_bytes": 1588452,
+      "sha256": "1ebb8b2c71e48d1bf827c51148f102fda1b04cb556ecfa143cda509c26d1f6d7",
+      "sources": [
+        "Yahoo Finance via yfinance (GLD, interval=15m, period=60d)",
+        "HF syncster-data/historical-market-data GLD 1m resampled to 15m NYSE regular-session bars (older bars; derived only)"
+      ]
+    },
+    {
+      "series": "GLD 1m (GOLD proxy)",
+      "asset": "GOLD",
+      "timeframe": "1m",
+      "status": "new",
+      "stored_as": "GLD_1m",
+      "note": "Yahoo GLD 1m recent (7d window clipped to 2026-12-24..2026-12-30); make_specs maps GOLD -> GLD.",
+      "path": "data/intraday/interval=1m/symbol=GLD/part.parquet",
+      "interval": "1m",
+      "symbol": "GLD",
+      "rows": 1366,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 27004,
+      "sha256": "a46602e4e5bbc1b4573048ce65518555e32266798d5b732706fa382532119272",
+      "sources": [
+        "Yahoo Finance via yfinance (GLD, interval=1m, period=7d)"
+      ]
+    },
+    {
+      "series": "IWM 5m",
+      "asset": "IWM",
+      "timeframe": "5m",
+      "status": "new",
+      "stored_as": "IWM_5m",
+      "note": "Yahoo IWM 5m recent + older HF syncster IWM 1m resampled to 5m.",
+      "path": "data/intraday/interval=5m/symbol=IWM/part.parquet",
+      "interval": "5m",
+      "symbol": "IWM",
+      "rows": 214746,
+      "first": "2016-01-04T14:30:00+00:00",
+      "last": "2026-12-30T20:55:00+00:00",
+      "size_bytes": 3888430,
+      "sha256": "834a17d78e734c19435e7b77bf2527e40d4aeab1c1bf011806e564e731741274",
+      "sources": [
+        "Yahoo Finance via yfinance (IWM, interval=5m, period=60d)",
+        "HF syncster-data/historical-market-data IWM 1m resampled to 5m NYSE regular-session bars (older bars; derived only)"
+      ]
+    },
+    {
+      "series": "IWM 1m",
+      "asset": "IWM",
+      "timeframe": "1m",
+      "status": "new",
+      "stored_as": "IWM_1m",
+      "note": "Yahoo IWM 1m recent (7d window clipped to 2026-12-24..2026-12-30).",
+      "path": "data/intraday/interval=1m/symbol=IWM/part.parquet",
+      "interval": "1m",
+      "symbol": "IWM",
+      "rows": 1366,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 25319,
+      "sha256": "de04fc22c7a8214e84fc15aa72d91d62a4f84c75c1c28cb415102c8753280a0f",
+      "sources": [
+        "Yahoo Finance via yfinance (IWM, interval=1m, period=7d)"
+      ]
+    },
+    {
+      "series": "TSLA 1m",
+      "asset": "TSLA",
+      "timeframe": "1m",
+      "status": "new",
+      "stored_as": "TSLA_1m",
+      "note": "Yahoo TSLA 1m recent (7d window clipped to 2026-12-24..2026-12-30).",
+      "path": "data/intraday/interval=1m/symbol=TSLA/part.parquet",
+      "interval": "1m",
+      "symbol": "TSLA",
+      "rows": 1380,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 28892,
+      "sha256": "8a0c1728d5a4cce9ee23ca2014b191e4c44331bec012b4a3cd65709ecea156f0",
+      "sources": [
+        "Yahoo Finance via yfinance (TSLA, interval=1m, period=7d)"
+      ]
+    },
+    {
+      "series": "NVDA 1m",
+      "asset": "NVDA",
+      "timeframe": "1m",
+      "status": "new",
+      "stored_as": "NVDA_1m",
+      "note": "Yahoo NVDA 1m recent (7d window clipped to 2026-12-24..2026-12-30).",
+      "path": "data/intraday/interval=1m/symbol=NVDA/part.parquet",
+      "interval": "1m",
+      "symbol": "NVDA",
+      "rows": 1380,
+      "first": "2026-12-24T14:30:00+00:00",
+      "last": "2026-12-30T20:59:00+00:00",
+      "size_bytes": 30199,
+      "sha256": "004e3b4bd7ea3ee5039748f7d3391b3080c8679de52bbbbe99b1aa1886310c0e",
+      "sources": [
+        "Yahoo Finance via yfinance (NVDA, interval=1m, period=7d)"
+      ]
+    },
+    {
+      "series": "CL 1m",
+      "asset": "CL",
+      "timeframe": "1m",
+      "status": "new",
+      "stored_as": "CL_1m",
+      "note": "Yahoo CL=F 1m recent (WTI futures, consistent with stored CL 1h).",
+      "path": "data/intraday/interval=1m/symbol=CL/part.parquet",
+      "interval": "1m",
+      "symbol": "CL",
+      "rows": 4967,
+      "first": "2026-12-24T00:00:00+00:00",
+      "last": "2026-12-31T04:58:00+00:00",
+      "size_bytes": 55830,
+      "sha256": "44e1aea20eb0358b4456638aeddc90257c49edd9d875d8474f15fd8d46a9ff47",
+      "sources": [
+        "Yahoo Finance via yfinance (CL=F, interval=1m, period=7d)"
+      ]
+    },
+    {
+      "series": "EURUSD 15m",
+      "asset": "EURUSD",
+      "timeframe": "15m",
+      "status": "new",
+      "stored_as": "EURUSD_15m",
+      "note": "Yahoo EURUSD=X 15m, clipped to 2026-11-01..2026-12-30.",
+      "path": "data/intraday/interval=15m/symbol=EURUSD/part.parquet",
+      "interval": "15m",
+      "symbol": "EURUSD",
+      "rows": 4012,
+      "first": "2026-11-02T00:00:00+00:00",
+      "last": "2026-12-30T23:45:00+00:00",
+      "size_bytes": 42946,
+      "sha256": "037081dc193896b3456d0a1610990b373125dc7f969460d86969e90c98afeef1",
+      "sources": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=15m, period=60d)"
+      ]
+    },
+    {
+      "series": "EURUSD 1h",
+      "asset": "EURUSD",
+      "timeframe": "1h",
+      "status": "new",
+      "stored_as": "EURUSD_1h",
+      "note": "Yahoo EURUSD=X 1h, clipped to 2025-01-01..2026-12-30.",
+      "path": "data/intraday/interval=1h/symbol=EURUSD/part.parquet",
+      "interval": "1h",
+      "symbol": "EURUSD",
+      "rows": 12228,
+      "first": "2025-01-01T05:00:00+00:00",
+      "last": "2026-12-30T23:00:00+00:00",
+      "size_bytes": 138699,
+      "sha256": "8f71855052c65fdd3bcb5b813a5b1ec2747f01e02b122ca5319a08e57d37700c",
+      "sources": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y)"
+      ]
+    },
+    {
+      "series": "EURUSD 4h",
+      "asset": "EURUSD",
+      "timeframe": "4h",
+      "status": "new",
+      "stored_as": "EURUSD_4h",
+      "note": "Built from the same Yahoo EURUSD=X 1h window; complete 4h UTC buckets only.",
+      "path": "data/intraday/interval=4h/symbol=EURUSD/part.parquet",
+      "interval": "4h",
+      "symbol": "EURUSD",
+      "rows": 2975,
+      "first": "2025-01-01T20:00:00+00:00",
+      "last": "2026-12-30T20:00:00+00:00",
+      "size_bytes": 40110,
+      "sha256": "03510668cca33b4e23dce8725aed5f0610ef1fa111128adbb93a7bd299334908",
+      "sources": [
+        "Yahoo Finance via yfinance (EURUSD=X, interval=1h, period=2y) aggregated to complete 4h UTC buckets"
+      ]
+    },
+    {
+      "series": "GLD daily (GOLD proxy)",
+      "asset": "GOLD",
+      "timeframe": "1d",
+      "status": "already_stored",
+      "stored_as": "daily ticker=GLD",
+      "note": "Stored GLD daily (5,561 rows, 2004-11-18..2026-12-28); make_specs maps GOLD -> GLD."
+    },
+    {
+      "series": "SPY 5m",
+      "asset": "SPY",
+      "timeframe": "5m",
+      "status": "already_stored",
+      "stored_as": "intraday_5m_SPY",
+      "note": "Stored SPY 5m (214,590 rows, 2016-01-04..2026-12-28); named with ES in the ES/SPY claims.",
+      "path": "data/intraday/interval=5m/symbol=SPY/part.parquet",
+      "rows": 214590,
+      "date_range": [
+        "2016-01-04T14:30:00+00:00",
+        "2026-12-28T20:55:00+00:00"
+      ]
+    },
+    {
+      "series": "QQQ 5m",
+      "asset": "QQQ",
+      "timeframe": "5m",
+      "status": "already_stored",
+      "stored_as": "intraday_5m_QQQ",
+      "note": "Stored QQQ 5m (22,710 rows).",
+      "path": "data/intraday/interval=5m/symbol=QQQ/part.parquet",
+      "rows": 22710,
+      "date_range": [
+        "2025-10-28T13:30:00+00:00",
+        "2026-12-28T20:55:00+00:00"
+      ]
+    },
+    {
+      "series": "QQQ 1m",
+      "asset": "QQQ",
+      "timeframe": "1m",
+      "status": "already_stored",
+      "stored_as": "intraday_1m_QQQ",
+      "note": "Stored QQQ 1m (93,219 rows).",
+      "path": "data/intraday/interval=1m/symbol=QQQ/part.parquet",
+      "rows": 93219,
+      "date_range": [
+        "2026-01-12T14:30:00+00:00",
+        "2026-12-28T20:59:00+00:00"
+      ]
+    },
+    {
+      "series": "NQ 1m",
+      "asset": "NQ",
+      "timeframe": "1m",
+      "status": "already_stored",
+      "stored_as": "intraday_1m_NQ",
+      "note": "Stored NQ 1m (3,666,547 rows, 2015-01-01..2025-07-25).",
+      "path": "data/intraday/interval=1m/symbol=NQ/part.parquet",
+      "rows": 3666547,
+      "date_range": [
+        "2015-01-01T23:00:00+00:00",
+        "2025-07-25T02:14:00+00:00"
+      ]
+    },
+    {
+      "series": "NVDA 1h",
+      "asset": "NVDA",
+      "timeframe": "1h",
+      "status": "already_stored",
+      "stored_as": "intraday_1h_NVDA",
+      "note": "Stored NVDA 1h (3,492 rows, 2024-12-31..2026-12-30).",
+      "path": "data/intraday/interval=1h/symbol=NVDA/part.parquet",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ]
+    },
+    {
+      "series": "GLD 1h (GOLD proxy)",
+      "asset": "GOLD",
+      "timeframe": "1h",
+      "status": "already_stored",
+      "stored_as": "intraday_1h_GLD",
+      "note": "Stored GLD 1h (3,492 rows, 2024-12-31..2026-12-30); make_specs maps GOLD -> GLD.",
+      "path": "data/intraday/interval=1h/symbol=GLD/part.parquet",
+      "rows": 3492,
+      "date_range": [
+        "2024-12-31T14:30:00+00:00",
+        "2026-12-30T20:30:00+00:00"
+      ]
+    },
+    {
+      "series": "BTC-USD 5m",
+      "asset": "BTC",
+      "timeframe": "5m",
+      "status": "already_stored",
+      "stored_as": "intraday_5m_BTC-USD",
+      "note": "Stored Binance BTC 5m (983,477 rows); engine also resamples it for BTC 15m/1h/4h.",
+      "path": "data/intraday/interval=5m/symbol=BTC-USD/part.parquet",
+      "rows": 983477,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-28T23:15:00+00:00"
+      ]
+    },
+    {
+      "series": "ETH-USD 4h",
+      "asset": "ETH",
+      "timeframe": "4h",
+      "status": "already_stored",
+      "stored_as": "intraday_4h_ETH-USD",
+      "note": "Stored Binance ETH 4h (20,513 rows).",
+      "path": "data/intraday/interval=4h/symbol=ETH-USD/part.parquet",
+      "rows": 20513,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-29T12:00:00+00:00"
+      ]
+    },
+    {
+      "series": "ES 5m (E-mini futures)",
+      "asset": "ES",
+      "timeframe": "5m",
+      "status": "not_added_no_conflict",
+      "stored_as": "-",
+      "note": "Not stored under symbol ES: stored ES daily and ES 1h are Eversource Energy stock (a done 1h spec uses it), so an ES futures file would collide. The 4 ES/SPY claims name SPY too and SPY 5m is stored."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "068316c27a5d07b9",
+      "channel": "罗尼交易指南",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "daily",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Exit/stop is discretionary (\"support zone\"): no defined support level, target or fresh entry rule; trade is commentary on a daily chart."
+    },
+    {
+      "claim_id": "0076a752d81af80e",
+      "channel": "投机实验室",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "1m",
+      "direction": "short",
+      "runnable": false,
+      "reason": "Single gold trade example (discretionary key level, $2-3 stop, 6x target); no repeatable setup rule."
+    },
+    {
+      "claim_id": "03c06e2ad0eb1d38",
+      "channel": "投机实验室",
+      "assets": [
+        "QQQ",
+        "IWM"
+      ],
+      "timeframe": "1m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Single stock example ($7.57 entry, stop at the low, 10% partial exits); no repeatable setup rule."
+    },
+    {
+      "claim_id": "20155f987119df23",
+      "channel": "投机实验室",
+      "assets": [
+        "ES",
+        "SPY"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order-flow exhaustion (\"large-volume flush\") has no numeric definition; stop/target given only as multiples of cost."
+    },
+    {
+      "claim_id": "2451b597e3e2f822",
+      "channel": "投机实验室",
+      "assets": [
+        "QQQ",
+        "NQ"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order-flow absorption entry (\"low of the absorption segment\") and value-area target are discretionary; no numbers."
+    },
+    {
+      "claim_id": "273ce129501892d9",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Custom indicator points (P, S1, R1) are undefined; stop (\"SE or short-term low\") and 2:1 target are not executable."
+    },
+    {
+      "claim_id": "295eb8df86118991",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Anecdote about a trade; the 40% stop / 50% target is hypothetical, not a stated rule."
+    },
+    {
+      "claim_id": "31bcfa9a44b9c333",
+      "channel": "投机实验室",
+      "assets": [
+        "QQQ",
+        "NQ",
+        "GOLD"
+      ],
+      "timeframe": "1m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "One specific trade example with hand-drawn Fibonacci levels (25,826 / 25,899.5); no repeatable setup rule."
+    },
+    {
+      "claim_id": "36c8b856bbe5a0f3",
+      "channel": "投机实验室",
+      "assets": [
+        "QQQ",
+        "NQ"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Same order-flow absorption example as 2451b597; no numeric entry, stop or target."
+    },
+    {
+      "claim_id": "3951d81c4139ea9f",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order-block breakout/retest entry is discretionary; stop \"near recent high\" and target undefined."
+    },
+    {
+      "claim_id": "3b6f60e64b3edbed",
+      "channel": "投机实验室",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Discretionary \"strongest turn\" and fake-breakout confirmation; partial exits and target discretionary."
+    },
+    {
+      "claim_id": "3fe26e84a8f1e79f",
+      "channel": "投机实验室",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "daily",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Fibonacci limit order 0.25 line with stop one tick beyond the 0 line; no rule for selecting the Fib anchors."
+    },
+    {
+      "claim_id": "4233a1dfb52ffd1a",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "5m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Stop at the entry pivot low and target at daily resistance/round number are discretionary; no objective entry definition."
+    },
+    {
+      "claim_id": "5a7e58b154fe3275",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Same undefined indicator points (P, S1, R1) and \"SE or short-term low\" stop as 273ce129."
+    },
+    {
+      "claim_id": "6d46d028cdaa5653",
+      "channel": "投机实验室",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "daily",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Value-area structure plus engulfing with \"sufficient volume\" undefined; complex discretionary sequence."
+    },
+    {
+      "claim_id": "7136def4b00a851f",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order block plus \"price behaviour\" entry is discretionary; stop \"near recent high or block top\"."
+    },
+    {
+      "claim_id": "9aaefd92afe46237",
+      "channel": "投机实验室",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "1h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Single trade example with MACD divergence; stop moved to breakeven and target at a hand-drawn level; no entry rule."
+    },
+    {
+      "claim_id": "a0eabd10d2da25f0",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Anecdote with a hypothetical 40% stop / 50% target."
+    },
+    {
+      "claim_id": "b0edc5923d4820c4",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Undefined indicator points (P, S1, P); stop \"SE or short-term low\"; prior report already marked it incomplete."
+    },
+    {
+      "claim_id": "b197b088eb6d3014",
+      "channel": "投机实验室",
+      "assets": [
+        "GOLD"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Discretionary \"strongest\" turn and fake breakout ($2-3 against, 30 points in profit); exits discretionary."
+    },
+    {
+      "claim_id": "b6e6ee40b658acfb",
+      "channel": "投机实验室",
+      "assets": [
+        "CL",
+        "NQ"
+      ],
+      "timeframe": "1m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Liquidity-pool sweep and daily-range positioning are discretionary; no executable entry, stop or target numbers."
+    },
+    {
+      "claim_id": "bac37783a70299e9",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Liquidity-sweep order block; entry \"retest structural level\", stop model invalidation, 1:2 partial/breakeven; discretionary."
+    },
+    {
+      "claim_id": "beab162b26b2e2b7",
+      "channel": "投机实验室",
+      "assets": [
+        "NQ"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order-flow entry (30-lot market orders, value-area low/POC) needs order-flow software and is not executable from OHLC."
+    },
+    {
+      "claim_id": "c0509fc6cd0da26a",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Premium/discount zone rule refers to undefined indicator points (P, S1, R1)."
+    },
+    {
+      "claim_id": "c3e6cc569c51b55a",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Duplicate example of bac37783 (liquidity sweep order block); discretionary entry/stop."
+    },
+    {
+      "claim_id": "c9f25fa56ebf4971",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Only \"find a stabilisation turn and trade the breakout of structure\"; no objective level, stop or entry."
+    },
+    {
+      "claim_id": "da4ccf3f97d21e7d",
+      "channel": "投机实验室",
+      "assets": [
+        "ES",
+        "SPY"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Volume-flush mean reversion is discretionary; exits at day low/open or a long bearish candle; no stop numbers."
+    },
+    {
+      "claim_id": "e0f24744accb9ae6",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Same incomplete breakout-of-structure statement as c9f25fa5."
+    },
+    {
+      "claim_id": "eda383283bda19dd",
+      "channel": "投机实验室",
+      "assets": [
+        "ES",
+        "SPY"
+      ],
+      "timeframe": "5m",
+      "direction": "short",
+      "runnable": false,
+      "reason": "Order-flow sell setup with \"three things unclear = no trade\"; discretionary; stop only described through a 1R sizing example."
+    },
+    {
+      "claim_id": "f7716fb15b372458",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Premium/discount zone rule refers to undefined indicator points (P, S1, R1)."
+    },
+    {
+      "claim_id": "f7ef78572c25176b",
+      "channel": "投机实验室",
+      "assets": [
+        "ES",
+        "SPY"
+      ],
+      "timeframe": "5m",
+      "direction": "short",
+      "runnable": false,
+      "reason": "One specific-day SPY put example at a supply zone with a futures stop; no repeatable setup rule."
+    },
+    {
+      "claim_id": "fda7f5ec093b35c1",
+      "channel": "投机实验室",
+      "assets": [
+        "TSLA",
+        "NVDA"
+      ],
+      "timeframe": "1m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Exit/trailing (3-5 day partial, 10/20 MA) is described but the entry setup is not; ADR definition not in the quote."
+    },
+    {
+      "claim_id": "fe0a406f1e5cf480",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC",
+        "ETH"
+      ],
+      "timeframe": "5m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Rising-wave trend with stop below the entry pivot low and target at daily resistance; entry discretionary."
+    },
+    {
+      "claim_id": "fe8b2ff5ec958bb9",
+      "channel": "投机实验室",
+      "assets": [
+        "QQQ",
+        "IWM"
+      ],
+      "timeframe": "5m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Single trade example (breakout above 7.53, stop below the breakout bar, R-multiple targets); no repeatable setup."
+    },
+    {
+      "claim_id": "18f7d5b52e235a8d",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Order-block breakout/retest with stop at the block lower edge and target next block; block identification discretionary."
+    },
+    {
+      "claim_id": "7b7b177c3f18b70c",
+      "channel": "投机实验室",
+      "assets": [
+        "BTC"
+      ],
+      "timeframe": "15m",
+      "direction": "both",
+      "runnable": false,
+      "reason": "Indicator-voting scheme (one leading plus confirmations within 3 bars) is undefined; stop \"ATR tiers\" undefined."
+    },
+    {
+      "claim_id": "81e97ee9558dd2bd",
+      "channel": "投机实验室",
+      "assets": [
+        "NVDA",
+        "BTC"
+      ],
+      "timeframe": "1h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Indicator-vote entry plus close above MA200 and stop at the 10-bar low; the voting indicators are undefined."
+    },
+    {
+      "claim_id": "0a40d9d2b2e36534",
+      "channel": "已泰",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "15m",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Blog definition of support/resistance concentration; no entry, exit or stop."
+    },
+    {
+      "claim_id": "87532b9cd144c993",
+      "channel": "已泰",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "4h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Support/resistance with a 50-80 pip target on a 100-pip range; entry and stop undefined."
+    },
+    {
+      "claim_id": "efd22f7a0fe6a899",
+      "channel": "已泰",
+      "assets": [
+        "EURUSD"
+      ],
+      "timeframe": "1h",
+      "direction": "long",
+      "runnable": false,
+      "reason": "Single example trade (entry 1.0847, stop 1.0821, target 1.0895); no setup rule."
+    }
+  ]
+}

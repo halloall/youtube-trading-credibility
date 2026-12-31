@@ -101,7 +101,7 @@ def evaluate_intraday(df: pd.DataFrame, interval: str, symbol: str, calendar_nam
     checks["duplicates"] = status(dup["duplicate_timestamps"] == 0 and dup["duplicate_symbol_timestamp"] == 0)
     checks["monotonic_time"] = status(bool(tz["monotonic"]))
     checks["timezone_utc"] = status(bool(tz["tz_aware_utc"]) and tz["naive_timestamps"] == 0 and tz["null_timestamps"] == 0 and bool(tz["dst_safe"]))
-    if market == "futures":
+    if market in ("futures", "fx"):
         checks["calendar_anomalies"] = "n/a"
         checks["grid_alignment"] = "n/a"
         checks["session_coverage"] = "n/a"
@@ -275,6 +275,8 @@ def run(root: Path, calendar_name: str = "XNYS") -> dict:
             notes = []
             if entry["market"] == "futures":
                 notes.append("futures series (CME hours): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied")
+            elif entry["market"] == "fx":
+                notes.append("FX series (24/5): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied")
             elif entry["market"] == "index":
                 notes.append("NSE index series (09:15-15:30 IST): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied; zero volume is expected for an index (WARN only)")
             elif entry["market"] == "equity":

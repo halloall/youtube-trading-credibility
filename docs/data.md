@@ -1,5 +1,143 @@
 # Data notes
 
+## Data-block series pass (2026-12-31)
+
+The claim-pool pass left out **40 testable claims** because the asset/timeframe they name had no
+stored series. This pass lists the 40, fetches every missing series a free public source can
+supply inside the existing caps, and stores it in the normal data layout with the normal
+manifest entries (`data_block_2026_12_31`, details in `data/backtest/data_block_pass.json`).
+
+**Completeness check (premise correction).** The claim-pool pass checked the stored series
+before reading rule completeness, so these 40 were never marked complete. Their stored text
+(`entry_rule`, `exit_rule`, `stop_rule`, `target_rule`, `quoted_text`) was read in this pass:
+**none is a complete executable rule** (most are order-flow or order-block commentary, custom
+indicator points P/S1/R1 with undefined inputs, discretionary "strongest" setups, or single
+trade examples). Therefore **0 of the 40 are runnable**, no spec was created, no batch run was
+made, and no new counted rule or 5 bp / 2 bp result exists. No parameter was guessed and the
+existing blocked specs that only regenerate as "ready" through plain defaults were not moved
+or run. The 40 claim ids with the missing item for each are in `data/backtest/data_block_pass.json`;
+no claim file, label, threshold, band, fee, cost, cap or N was changed.
+
+### The 40 claims by asset/timeframe
+
+| Claims | Asset/timeframe as named in the claim |
+| ---: | --- |
+| 9 | BTC 15m |
+| 4 | BTC 1h |
+| 4 | ES/SPY 5m |
+| 2 | BTC/ETH 15m |
+| 2 | GOLD 15m |
+| 2 | BTC/ETH 5m |
+| 2 | QQQ/NQ 5m |
+| 2 | NQ daily |
+| 1 | EURUSD 15m |
+| 1 | EURUSD 1h |
+| 1 | EURUSD 4h |
+| 1 | NQ 1h |
+| 1 | NQ 5m |
+| 1 | NVDA/BTC 1h |
+| 1 | CL/NQ 1m |
+| 1 | GOLD 1m |
+| 1 | GOLD daily |
+| 1 | QQQ/IWM 1m |
+| 1 | QQQ/IWM 5m |
+| 1 | QQQ/NQ/GOLD 1m |
+| 1 | TSLA/NVDA 1m |
+| **40** | total |
+
+Counted per named asset (a multi-asset claim counts for each asset): BTC 15m 11, BTC 1h 5,
+ES 5m 4, SPY 5m 4, NQ 5m 3, QQQ 5m 3, ETH 15m 2, GOLD 15m 2, GOLD 1m 2, NQ 1m 2, QQQ 1m 2,
+BTC 5m 2, ETH 5m 2, NQ daily 2, EURUSD 15m 1, EURUSD 1h 1, EURUSD 4h 1, NQ 1h 1, NVDA 1h 1,
+CL 1m 1, IWM 1m 1, NVDA 1m 1, TSLA 1m 1, IWM 5m 1, GOLD daily 1. Claim asset lists use
+`GOLD` and `ETH`; the stored series are the documented proxies/symbols `GLD` and `ETH-USD`
+(`make_specs.py` maps `GOLD -> GLD` as before and now maps `ETH -> ETH-USD` like `BTC -> BTC-USD`).
+
+### New series (17 files, fetch date 2026-12-31)
+
+All files use the standard schemas (daily `date, open, high, low, close, adj_close, volume,
+ticker` written as date32; intraday `timestamp, open, high, low, close, volume, symbol` with
+timestamps `datetime64[ms, UTC]`), Parquet zstd level 17, and are below 100 MB, so all live in
+the git tree (no Release). No bars are filled or invented. The in-progress local day
+2026-12-31 is dropped from the Yahoo series (NQ 5m/1h and CL 1m end late 2026-12-30 New York
+time), and the Binance crypto series end at the fixed UTC cutoff 2026-12-31T00:00Z.
+
+| Series | Path under `data/` | Bars | Range (UTC) | Bytes | Source |
+| --- | --- | ---: | --- | ---: | --- |
+| NQ daily | `daily/ticker=NQ/part.parquet` | 6,636 | 2000-09-18 .. 2026-12-30 | 157,511 | Yahoo Finance via yfinance, NQ=F daily, period=max (`adj_close` Yahoo adjusted) |
+| BTC-USD 15m | `intraday/interval=15m/symbol=BTC-USD/part.parquet` | 328,027 | 2017-08-17 04:00Z .. 2026-12-30 23:45Z | 8,345,552 | Binance public klines BTCUSDT 15m, full history (free, no key) |
+| BTC-USD 1h | `intraday/interval=1h/symbol=BTC-USD/part.parquet` | 82,020 | 2017-08-17 04:00Z .. 2026-12-30 23:00Z | 2,687,201 | Binance public klines BTCUSDT 1h, full history |
+| ETH-USD 5m | `intraday/interval=5m/symbol=ETH-USD/part.parquet` | 984,061 | 2017-08-17 04:00Z .. 2026-12-30 23:55Z | 17,653,384 | Binance public klines ETHUSDT 5m, full history |
+| ETH-USD 15m | `intraday/interval=15m/symbol=ETH-USD/part.parquet` | 328,027 | 2017-08-17 04:00Z .. 2026-12-30 23:45Z | 7,202,569 | Binance public klines ETHUSDT 15m, full history |
+| NQ 5m | `intraday/interval=5m/symbol=NQ/part.parquet` | 11,013 | 2026-11-01 23:10Z .. 2026-12-31 04:55Z | 203,135 | Yahoo Finance via yfinance, NQ=F 5m, period=60d, clipped at 2026-11-01Z |
+| NQ 1h | `intraday/interval=1h/symbol=NQ/part.parquet` | 11,363 | 2025-01-02 05:00Z .. 2026-12-31 04:00Z | 250,212 | Yahoo Finance via yfinance, NQ=F 1h, period=2y, clipped at 2025-01-01Z |
+| GLD 15m (GOLD) | `intraday/interval=15m/symbol=GLD/part.parquet` | 71,586 | 2016-01-04 14:30Z .. 2026-12-30 20:45Z | 1,588,452 | Yahoo GLD 15m (60d, 338 bars) + HF syncster GLD 1m resampled to 15m (70,076 older bars; derived only) |
+| GLD 1m (GOLD) | `intraday/interval=1m/symbol=GLD/part.parquet` | 1,366 | 2026-12-24 14:30Z .. 2026-12-30 20:59Z | 27,004 | Yahoo Finance via yfinance, GLD 1m, period=7d, clipped at 2026-12-24Z |
+| IWM 5m | `intraday/interval=5m/symbol=IWM/part.parquet` | 214,746 | 2016-01-04 14:30Z .. 2026-12-30 20:55Z | 3,888,430 | Yahoo IWM 5m (60d) + HF syncster IWM 1m resampled to 5m (210,220 older bars; derived only) |
+| IWM 1m | `intraday/interval=1m/symbol=IWM/part.parquet` | 1,366 | 2026-12-24 14:30Z .. 2026-12-30 20:59Z | 25,319 | Yahoo Finance via yfinance, IWM 1m, period=7d, clipped at 2026-12-24Z |
+| TSLA 1m | `intraday/interval=1m/symbol=TSLA/part.parquet` | 1,380 | 2026-12-24 14:30Z .. 2026-12-30 20:59Z | 28,892 | Yahoo Finance via yfinance, TSLA 1m, period=7d, clipped at 2026-12-24Z |
+| NVDA 1m | `intraday/interval=1m/symbol=NVDA/part.parquet` | 1,380 | 2026-12-24 14:30Z .. 2026-12-30 20:59Z | 30,199 | Yahoo Finance via yfinance, NVDA 1m, period=7d, clipped at 2026-12-24Z |
+| CL 1m | `intraday/interval=1m/symbol=CL/part.parquet` | 4,967 | 2026-12-24 00:00Z .. 2026-12-31 04:58Z | 55,830 | Yahoo Finance via yfinance, CL=F 1m (WTI futures, consistent with stored CL 1h) |
+| EURUSD 15m | `intraday/interval=15m/symbol=EURUSD/part.parquet` | 4,012 | 2026-11-02 00:00Z .. 2026-12-30 23:45Z | 42,946 | Yahoo Finance via yfinance, EURUSD=X 15m, period=60d, clipped at 2026-11-01Z (volume 0) |
+| EURUSD 1h | `intraday/interval=1h/symbol=EURUSD/part.parquet` | 12,228 | 2025-01-01 05:00Z .. 2026-12-30 23:00Z | 138,699 | Yahoo Finance via yfinance, EURUSD=X 1h, period=2y, clipped at 2025-01-01Z (volume 0) |
+| EURUSD 4h | `intraday/interval=4h/symbol=EURUSD/part.parquet` | 2,975 | 2025-01-01 20:00Z .. 2026-12-30 20:00Z | 40,110 | Built from the same Yahoo EURUSD=X 1h window; complete 4h UTC buckets only (volume 0) |
+
+Totals for the 17 new files: **2,067,153 bars / 42,365,445 bytes**. Sources cost $0, need no
+login or key, and no paid data was used. Manifest entries: `datasets.intraday_<interval>_<symbol>`
+for the 16 intraday files, `datasets.daily_us_stocks` rescanned with the `NQ` ticker note,
+venues `daily.NQ` and `intraday.<interval>.<symbol>`, and the pass record
+`data_block_2026_12_31` (`free_only: true`, `paid_spend_usd: 0`, `login_required: false`,
+fetch date 2026-12-31). Hugging Face syncster 1m files stay in memory; only derived 15m/5m
+bars are stored (license "other": derived bars only). GLD 15m has 441 partial 15m buckets and
+IWM 5m has 13 partial 5m buckets where the 1m source had missing minutes; they are kept as-is
+and recorded in the pass block, with no fill. Zero-volume bars: crypto 56 + 4 + 1,795 + 150,
+NQ 5m 35, NQ 1h 414, CL 1m 4, EURUSD all bars (Yahoo FX volume is 0).
+
+### Series already stored or served by a stored proxy
+
+- **GOLD daily**: served by stored `daily/ticker=GLD/part.parquet` (5,561 rows, 2004-11-18 ..
+  2026-12-28); `make_specs.py` maps `GOLD -> GLD` as before.
+- **GOLD 1h**: stored GLD 1h (3,492 rows, 2024-12-31 .. 2026-12-30).
+- **SPY 5m** (214,590 rows, 2016-01-04 .. 2026-12-28), **QQQ 5m** (22,710 rows), **QQQ 1m**
+  (93,219 rows), **NQ 1m** (3,666,547 rows, 2015-01-01 .. 2025-07-25), **NVDA 1h** (3,492 rows),
+  **BTC-USD 5m** (983,477 rows; the engine already resamples it for BTC 15m/1h/4h),
+  **ETH-USD 4h** (20,513 rows).
+- **ES 5m (E-mini futures): not added.** The stored `ES` daily and 1h series are Eversource
+  Energy stock (a done 1h spec uses it), so an ES futures file under symbol `ES` would collide
+  with it; the four ES/SPY claims also name SPY, whose stored 5m series covers the equity leg.
+
+### Cap check (no cap raised, no series blocked by a cap)
+
+The only existing cap is `TOTAL_CAP_NEW_SYMBOLS = 40` in `src/marketdb/fetch_equity_1h.py`. Its
+scope is **new 1-hour equity/ETF symbols**: pass 1 added 8 and pass 2 added 32, so 40 of 40 are
+used and 0 remain. None of the series in this pass is a new 1-hour equity/ETF symbol (NQ, CL,
+GLD, IWM, TSLA, NVDA, EURUSD, BTC and ETH at other intervals, or symbols already stored at 1h),
+so the cap blocks none of the 40 claims and was not changed. If the owner ever raises the cap,
+one more 1h equity/ETF symbol costs one more free Yahoo Finance 1h fetch (about 3,492 bars,
+about 0.09 MB Parquet, $0, a few seconds of the 8-worker GitHub Actions job); raising 40 to
+40+N costs N such files and no paid data. This pass did not fetch any new 1h equity symbol and
+did not touch `fetch_equity_1h.py`.
+
+### Code, validation and totals after the pass
+
+New code: `src/marketdb/fetch_data_block.py`, `scripts/data/build_data_block_series.py`, tests
+`tests/test_marketdb_fetch_data_block.py` and `tests/test_data_block_pass.py`. Supporting
+changes: `summarize.py`/`deepcheck.py`/`deep_validate.py` classify FX intraday (EURUSD) and NQ
+daily as non-NYSE series (session-grid checks off, same as futures), and `make_specs.py` maps
+`ETH -> ETH-USD`. Reproduce with:
+
+```sh
+.venv/bin/python scripts/data/build_data_block_series.py
+.venv/bin/python scripts/validate.py --samples
+```
+
+`scripts/validate.py --samples` after the pass: samples 3 files / 620 rows / 0 problems; daily
+**539 files / 4,561,330 rows / 0 problems** (was 538 / 4,554,694); intraday **72 files /
+8,892,051 rows / 0 problems** (was 56 / 6,831,534); **OK**. Current totals: daily
+109,178,648 bytes; intraday 141,309,810 bytes; **611 files / 13,453,381 rows / 250,488,458
+bytes (250.5 MB)**, of which the new files are 17 / 2,067,153 rows / 42,365,445 bytes. Largest
+file is still NQ 1m (39,129,411 bytes). No `specs/`, `docs/strategies/`, `data/claims/`,
+`src/claims/`, `data/youtube/` or proxy files were edited.
+
 ## Free market-series pass (2026-12-31)
 
 Added three new free series through `scripts/data/build_market_data_additions.py` (manifest
