@@ -22,6 +22,13 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from youtube.caption_api_drain import MAX_VIDEOS_PER_RUN, drain_whisper_queue  # noqa: E402
+from youtube.caption_api_schedule import (  # noqa: E402
+    RUN_VIDEO_CAP,
+    evaluate_guard,
+    format_status_line,
+    record_run,
+    skip_result,
+)
 from youtube.constants import default_data_dir  # noqa: E402
 from youtube.free_caption_apis import CAPTION_API_ORDER  # noqa: E402
 
@@ -45,6 +52,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--language", default="en", help="Caption language requested from the APIs (default: en)")
     p.add_argument("--live", action="store_true", help="Make real HTTP calls (default is dry-run, no request)")
+    p.add_argument(
+        "--scheduled",
+        action="store_true",
+        help=f"Scheduler mode: guard early exit, cap at {RUN_VIDEO_CAP} videos, record the run outcome",
+    )
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="With --scheduled: bypass the repeated-failure guard (not the queue/budget guards)",
+    )
     p.add_argument("--json", action="store_true", help="Print the full run result as JSON")
     return p
 
@@ -94,6 +111,7 @@ def _print_summary(result: dict, *, log=_log) -> None:
             "[free-caption-apis] stored: "
             + ", ".join(f"{item['video_id']}={item['source']}" for item in stored[:30])
         )
+    log(format_status_line(result))
 
 
 def run(
@@ -105,21 +123,60 @@ def run(
     log=_log,
 ) -> int:
     data_dir = Path(args.data_dir) if getattr(args, "data_dir", None) else default_data_dir()
+    scheduled = bool(getattr(args, "scheduled", False))
+    force = bool(getattr(args, "force", False))
+    execute = bool(getattr(args, "live", False))
+    requested_limit = int(getattr(args, "limit", MAX_VIDEOS_PER_RUN))
+    if scheduled:
+        run_cap = min(requested_limit, RUN_VIDEO_CAP)
+        if run_cap < 1:
+            log("[free-caption-apis] error: --limit must be at least 1")
+            return 1
+        guard = evaluate_guard(
+            data_dir,
+            now_fn=now_fn,
+            run_cap=run_cap,
+            force=force,
+        )
+        if guard.get("skip"):
+            result = skip_result(guard)
+            if getattr(args, "json", False):
+                print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
+            _print_summary(result, log=log)
+            log(f"[free-caption-apis] guard skip: {result.get('stop_reason')}")
+            return 0
+        requested_limit = int(guard.get("effective_limit") or 0)
+        log(
+            f"[free-caption-apis] scheduled run: cap {run_cap}, effective limit "
+            f"{requested_limit} (remaining daily budget)"
+        )
     try:
         result = drain_whisper_queue(
             data_dir,
-            limit=getattr(args, "limit", MAX_VIDEOS_PER_RUN),
+            limit=requested_limit,
             lang=getattr(args, "language", "en"),
-            execute=bool(getattr(args, "live", False)),
+            execute=execute,
             channels_file=getattr(args, "channels_file", None),
             transport=transport,
             sleep=sleep,
             now_fn=now_fn,
             log=log,
         )
-    except ValueError as exc:
+    except Exception as exc:  # noqa: BLE001 - scheduled guard records the failure
         log(f"[free-caption-apis] error: {exc}")
+        if scheduled and execute:
+            record_run(
+                data_dir,
+                {
+                    "status": "error",
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "updated_at": None,
+                },
+                now_fn=now_fn,
+            )
         return 1
+    if execute and result.get("status") != "dry_run":
+        record_run(data_dir, result, now_fn=now_fn)
     if getattr(args, "json", False):
         print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
     _print_summary(result, log=log)

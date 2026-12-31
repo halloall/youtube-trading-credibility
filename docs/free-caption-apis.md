@@ -196,6 +196,54 @@ Realistic limits from a single run:
 - While all three are out (all day counters at their limits, or all in
   cooldown), `all_sources_exhausted` is reported and the run exits cleanly.
 
+## Schedule (automatic daily drain)
+
+Workflow: `.github/workflows/youtube-free-captions.yml` (on `main`).
+
+- **Schedule:** every 4 hours at minute 40 UTC (`40 */4 * * *` -> 00:40,
+  04:40, 08:40, 12:40, 16:40, 20:40 UTC; 6 runs/day). This is offset from the
+  06:00 UTC whisper drain and the backfill cron at `:17`, and the workflow
+  shares the `youtube-pipeline` concurrency group with the other YouTube jobs
+  (`cancel-in-progress: false`, so a new run waits instead of overlapping).
+- **Per-run video cap: 12.** 6 runs x 12 videos = 72 videos/day; each video
+  normally spends one request per source, so at most 72 requests/day per source
+  (below the 100/day cap of transcribeyoutube and Powerfetch; transcribeyoutube's
+  30/hour cap is also above 12) and at most 6 x 12 x 3 = 216 requests/day in
+  total, inside the 225 nominal daily budget. SocialTap's 25/day can be reached
+  at the earliest in run 3, not in the first run. Powerfetch part splits and the
+  `EXTRACTION_FAILED` retry can add requests; the state file stops at each
+  source's limit and the run leaves remaining rows on `route: whisper`.
+- **State and budget honesty:** the run reads and writes
+  `data/youtube/caption_api_state.json` exactly as the manual drain does. The
+  per-run cap is also limited by the remaining total day budget in that file
+  (`effective_limit = min(12, sum of remaining day requests)`), so a state file
+  already at its day caps gives 0 and the guard skips; with N requests left a
+  run attempts at most N videos. Every request is still reserved and saved
+  before it is sent, so a fresh runner cannot overspend a limit.
+- **Guard (exits 0 early, no HTTP call):** skip when the queue has no eligible
+  row, when every source is out of budget/cooldown for the day
+  (`all_sources_exhausted`), or when the last two attempted runs failed with the
+  same failure signature (stored in `data/youtube/caption_api_schedule_state.json`;
+  a normal run with a transcript, a clean `queue_empty`/`all_sources_exhausted`
+  stop, or a manual successful run breaks the streak). `--force` / workflow
+  input `force` bypasses only the repeated-failure guard.
+- **Status line (printed each run and in the run summary):**
+  `free-caption-status: videos_done=N | source=<source>=N ... | queue=A -> B |
+  effective_minutes_left=M | counters=transcribeyoutube D/100 (h H/30, m M/5);
+  socialtap D/25; powerfetch D/100 (m M/90)`.
+- **Data commit:** after the run, `scripts/youtube/push_data_changes.py`
+  commits and pushes the transcripts, catalog/queue/status/manifest, the caption
+  API state file and the schedule state file with fetch+rebase retry; when
+  nothing under `data/youtube` changed the push is skipped cleanly.
+
+Manual run:
+
+- GitHub: **Actions -> YouTube free caption APIs drain (scheduled) -> Run
+  workflow** (optional `force` to bypass the repeated-failure guard, optional
+  `limit` 1-12; the workflow always uses the guard and the 12-video cap).
+- Local: `make free-captions-drain LIMIT=12` (or the CLI below with `--live
+  --limit 12`); add `--scheduled --force` to test the same guarded path.
+
 ## Commands
 
 ```bash

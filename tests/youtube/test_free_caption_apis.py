@@ -9,6 +9,17 @@ from pathlib import Path
 import pytest
 
 from youtube.caption_api_drain import MAX_VIDEOS_PER_RUN, drain_whisper_queue
+from youtube.caption_api_schedule import (
+    RUN_VIDEO_CAP,
+    effective_run_limit,
+    evaluate_guard,
+    failure_signature,
+    format_status_line,
+    record_run,
+    repeated_failure_signature,
+    schedule_state_path,
+    skip_result,
+)
 from youtube.catalog import TRANSCRIPT_ROUTES, catalog_path, load_catalog, normalize_catalog_row
 from youtube.constants import YOUTUBE_WATCH_URL
 from youtube.free_caption_apis import (
@@ -666,6 +677,154 @@ def test_never_fetches_terminal_rows_and_rejects_limit_over_30(tmp_path: Path):
 
     with pytest.raises(ValueError):
         drain_whisper_queue(data_dir, limit=MAX_VIDEOS_PER_RUN + 1, execute=False)
+
+
+def test_schedule_guard_skips_when_queue_empty(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [])
+    guard = evaluate_guard(data_dir, now_fn=Clock(T0))
+    assert guard["skip"] is True
+    assert guard["reason"] == "queue_empty"
+    assert guard["queue_size"] == 0
+    assert guard["effective_limit"] == 0
+    result = skip_result(guard)
+    assert result["status"] == "skipped"
+    line = format_status_line(result)
+    assert "videos_done=0" in line
+    assert "source=none" in line
+    assert "queue=0 -> 0" in line
+    assert "effective_minutes_left=0.0" in line
+    assert "transcribeyoutube 0/100" in line
+    assert not schedule_state_path(data_dir).exists()
+
+
+def test_schedule_guard_skips_when_all_daily_budgets_are_out(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [{"video_id": "vidBudgetOut"}])
+    state = _seed_state({source: CAPTION_API_LIMITS[source]["day"] for source in CAPTION_API_ORDER})
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+    clock = Clock(T0)
+    guard = evaluate_guard(data_dir, now_fn=clock, run_cap=RUN_VIDEO_CAP)
+    assert guard["skip"] is True
+    assert guard["reason"] == "all_sources_exhausted"
+    assert guard["effective_limit"] == 0
+    assert "day_limit" in str(guard["detail"])
+    loaded = CaptionAPIState(data_dir, now_fn=clock)
+    assert effective_run_limit(RUN_VIDEO_CAP, loaded, clock()) == 0
+
+
+def test_schedule_guard_skips_after_two_identical_failures(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [{"video_id": "vidFailSame"}])
+    clock = Clock(T0)
+    failure = {
+        "status": "ok",
+        "videos_attempted": 1,
+        "videos_transcribed": 0,
+        "videos_failed": 1,
+        "videos_no_transcript": 0,
+        "transcripts_by_source": {source: 0 for source in CAPTION_API_ORDER},
+        "state": {
+            "sources": {
+                source: {
+                    "last_status": "error",
+                    "last_error": "HTTP 502 bad gateway" if source != "powerfetch" else "No answer right now.",
+                }
+                for source in CAPTION_API_ORDER
+            }
+        },
+    }
+    expected_signature = failure_signature(failure)
+    assert expected_signature is not None
+    assert failure_signature({**failure, "videos_transcribed": 1}) is None
+    assert repeated_failure_signature([{"failure_signature": "a"}]) is None
+
+    record_run(data_dir, failure, now_fn=clock)
+    guard_one = evaluate_guard(data_dir, now_fn=clock)
+    assert guard_one["skip"] is False
+
+    record_run(data_dir, failure, now_fn=clock)
+    saved = json.loads(schedule_state_path(data_dir).read_text(encoding="utf-8"))
+    assert len(saved["runs"]) == 2
+    assert saved["runs"][-1]["failure_signature"] == expected_signature
+    guard_two = evaluate_guard(data_dir, now_fn=clock)
+    assert guard_two["skip"] is True
+    assert guard_two["reason"] == "repeated_failure"
+    assert guard_two["failure_signature"] == expected_signature
+    forced = evaluate_guard(data_dir, now_fn=clock, force=True)
+    assert forced["skip"] is False
+
+    # A clean run breaks the streak.
+    clean = {
+        **failure,
+        "videos_transcribed": 1,
+        "videos_failed": 0,
+        "status": "ok",
+    }
+    record_run(data_dir, clean, now_fn=clock)
+    assert evaluate_guard(data_dir, now_fn=clock)["skip"] is False
+
+
+def test_schedule_run_cap_respects_remaining_daily_budget(tmp_path: Path):
+    # Two requests left in the day: the 12-video cap is reduced to 2 videos and
+    # a 2-part Powerfetch transcript uses both requests (never exceeds the cap).
+    data_dir = _make_data_dir(
+        tmp_path,
+        [{"video_id": "vidCapOne01", "duration": 10}, {"video_id": "vidCapTwo02", "duration": 10}],
+    )
+    state = _seed_state({"transcribeyoutube": 100, "socialtap": 25, "powerfetch": 98})
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+    clock = Clock(T0)
+    api_state = CaptionAPIState(data_dir, now_fn=clock)
+    assert effective_run_limit(RUN_VIDEO_CAP, api_state, clock()) == 2
+    guard = evaluate_guard(data_dir, now_fn=clock, run_cap=RUN_VIDEO_CAP)
+    assert guard["skip"] is False
+    assert guard["effective_limit"] == 2
+
+    pf_calls: list[dict] = []
+
+    def handler(call):
+        assert call["url"] == POWERFETCH_MCP_URL
+        arguments = call["json"]["params"]["arguments"]
+        pf_calls.append(arguments)
+        if "part" not in arguments:
+            return _powerfetch_text(
+                "language: en, heard by a machine\ntranscript: [00:00] part one\n\n"
+                "This is part 1 of 2. Ask for part 2 to read on."
+            )
+        return _powerfetch_text(
+            "language: en, heard by a machine\ntranscript: [00:05] part two\n\n"
+            "This is part 2 of 2."
+        )
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=guard["effective_limit"],
+        execute=True,
+        transport=FakeHTTP(handler),
+        sleep=lambda _s: None,
+        now_fn=clock,
+    )
+    assert len(pf_calls) == 2
+    assert pf_calls[0].get("part") is None
+    assert pf_calls[1]["part"] == 2
+    assert result["videos_attempted"] == 1
+    assert result["videos_transcribed"] == 1
+    assert result["queue_after"] == 1
+    assert result["status"] == "all_sources_exhausted"
+    final_state = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
+    assert final_state["sources"]["powerfetch"]["counters"]["day"] == 100
+
+    # State already at every day cap: effective cap is 0 and the guard skips.
+    capped_dir = _make_data_dir(
+        tmp_path / "capped", [{"video_id": "vidCapZero1"}]
+    )
+    capped_state = _seed_state(
+        {source: CAPTION_API_LIMITS[source]["day"] for source in CAPTION_API_ORDER}
+    )
+    state_path(capped_dir).write_text(json.dumps(capped_state), encoding="utf-8")
+    capped = CaptionAPIState(capped_dir, now_fn=Clock(T0))
+    assert effective_run_limit(RUN_VIDEO_CAP, capped, T0) == 0
+    capped_guard = evaluate_guard(capped_dir, now_fn=Clock(T0), run_cap=RUN_VIDEO_CAP)
+    assert capped_guard["skip"] is True
+    assert capped_guard["effective_limit"] == 0
 
 
 def test_dry_run_makes_no_http_calls_or_changes(tmp_path: Path):
