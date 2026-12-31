@@ -23,10 +23,10 @@ jobs:
       - name: Download payload and apply patch
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/creator_ranking.patch.xz https://envs.sh/PFjCPG2F.xz
-          echo "a5bb62c6ab1c210d3cd0d63035710277c25da19b5a4ca60cf1e3b062df2fca92  /tmp/creator_ranking.patch.xz" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/creator_ranking.patch.xz https://envs.sh/unN7JFq2.xz
+          echo "fa0c8f65c4cbe55ad4ac74fa53bc33323f82f439926ec614e0f1d3cfa617c365  /tmp/creator_ranking.patch.xz" | sha256sum -c -
           xz -dc /tmp/creator_ranking.patch.xz > /tmp/creator_ranking.patch
-          echo "137ee8155404b66217be3ba198b01119ccc6e1ecbdb2d63760e44690d2f930fd  /tmp/creator_ranking.patch" | sha256sum -c -
+          echo "570bb4960c09ac421346e06a694a1dee6faf1b00b382c40ce3387d32414e5598  /tmp/creator_ranking.patch" | sha256sum -c -
           git apply --3way /tmp/creator_ranking.patch
           git status --short
 
@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add data/scorecards/creator_rank.csv docs/creator-ranking.md scripts/scoring/build_creator_ranking.py site/creators/ranking.html src/scoring/creator_ranking.py src/site/site_builder.py tests/test_creator_ranking.py tests/test_site.py
           python3 - <<'PY'
           import subprocess
           files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
@@ -71,8 +71,11 @@ jobs:
           assert files == expected, (files, expected)
           print("staged paths OK:", files)
           PY
+          git stash push --keep-index --include-untracked -m "unrelated site build output" || true
+          git status --short
           git diff --cached --stat | tail -3
           git commit -m "feat(scoring): make creator ranking skill-first with evidence gate" -m "Add a 3-rule evidence gate and Too little evidence table, quadratic backtest shrink to 5 rules shown on the page, consistency-first backtest weights, claim volume capped at 10% and gated off when rules mostly fail at 5 bp, an Evidence-only rank, top-10 number lines and updated docs/tests. Labels unchanged 0 red / 24 gray / 6 black." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git stash drop >/dev/null 2>&1 || true
           git pull --rebase origin main
           for i in 1 2 3 4 5; do
             if git push origin HEAD:main; then
