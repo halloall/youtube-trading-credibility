@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/248187a69d902636.html">Claim page</a> · <a href="../specs/248187a69d902636.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 228 trades; profit factor 1.15 at 5 bp per side and 1.18 at 2 bp per side.</li><li><strong>Average return:</strong> 14.10% per trade at 5 bp per side (total return 30.65% at 5 bp, 38.24% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 3130.38%, max drawdown 96.60%, annualised 13.74%; strategy annualised 1.00% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_depth_pct = 3.0</code> — named default <code>PULLBACK_DEPTH_PCT = 3.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>pullback_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>trend_ma_period = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_depth_pct = 3.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>trend_ma_period = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: VCP breakout-with-volume detail is reduced to a 3% pullback within 20 bars of a 20-bar high close breakout with an up close, matching ready card 67fe9990807db390 for the same video.</li><li>Default interpretation: 20-day SMA support is the stated 10/20-day support default (same as ready card 67fe9990807db390).</li><li>Default interpretation: stop below the signal bar low when the base low is not fixed.</li></ul>
 <h2>Data and links</h2>

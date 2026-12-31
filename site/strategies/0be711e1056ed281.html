@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/0be711e1056ed281.html">Claim page</a> · <a href="../specs/0be711e1056ed281.html">Spec page</a></p>
@@ -20,7 +20,7 @@
 <p class="numbers-used"><strong>Numbers that can be changed (value used):</strong><br><code>entry.price_vs_ma</code>: <code>ma_type=sma</code>, <code>period=200</code>, <code>relation=below</code><br><code>exit.time_exit</code>: <code>bars=1</code><br>defaults: <code>default_stop=signal_bar_extreme</code>, <code>entry_timing=next_open</code></p>
 <p class="costs-note"><strong>Cost check:</strong> 5 bp headline: return -73.67%, profit factor 0.75, random percentile 45.0% · 2 bp optimistic: return -55.58%, profit factor 0.84, random percentile 45.0%. A rule that only works at 2 bp is not a good rule.</p>
 <p><span class="badge badge-default">default interpretation</span></p>
-<p class="defaults-note">Default interpretations: 31 of 44 tested claims on this channel use defaults.</p>
+<p class="defaults-note">Default interpretations: 31 of 50 tested claims on this channel use defaults.</p>
 <p class="cluster-note">1 rule, said in 1 video.</p>
 <h1>Rule card: 0be711e1056ed281 — Does Short Selling Work Better in Bear Markets? A Backtest</h1>
 <ul><li><strong>Rule (one line):</strong> Short SPY 1d: Entry: Short SPY only when it closes below its 200-day moving average (Backtest #2).; Stop: Plain default signal-bar extreme stop because the claim states no explicit stop (no named constant in src/backtest/defaults.py).; Target: none; Exit: Cover the short position at the close of the following trading day.</li><li><strong>Channel:</strong> Quantified Strategies</li><li><strong>Source:</strong> <a href="https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in">Does Short Selling Work Better in Bear Markets? A Backtest</a> (blog), published 2026-12-02T09:21:34Z</li><li><strong>Claim quote (stored):</strong> "Shorting an up day without considering the underlying market trend has not been a profitable strategy over the tested period. But what happens if we restrict our short trades to bear markets? Backtest #2: Short selling below the 200-day moving average We add just one additional trading rule: SPY must close below its 200-day moving average before we initiate a short position."</li></ul>

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-31",
+  "group": "Missing engine block or indicator definition",
+  "specs_in_group_before": 56,
+  "specs_now_runnable": 11,
+  "specs_run_done": 11,
+  "new_counted_results": 6,
+  "channels_gained_counted_rules": [
+    {
+      "channel": "Quantified Strategies",
+      "counted_before": 44,
+      "counted_after": 50,
+      "gained": 6
+    }
+  ],
+  "new_spec_ids": [
+    "01fafca5333c59e9",
+    "19a6d57dc7b6d92e",
+    "46e6effcb0c24091",
+    "d2f04387456e14c4",
+    "df1518b2071234d4",
+    "2e1e0800c397265b",
+    "76c51c27e9780e8c",
+    "c7f82bf75c01585e",
+    "9f0f91ea1eff81ac",
+    "d8091ed6c11e830d",
+    "ef32e11756d8a7b2"
+  ],
+  "new_counted_claim_ids": [
+    "01fafca5333c59e9",
+    "19a6d57dc7b6d92e",
+    "d2f04387456e14c4",
+    "9f0f91ea1eff81ac",
+    "d8091ed6c11e830d",
+    "2e1e0800c397265b"
+  ],
+  "counted_duplicate_of": {
+    "46e6effcb0c24091": "19a6d57dc7b6d92e",
+    "df1518b2071234d4": "19a6d57dc7b6d92e",
+    "76c51c27e9780e8c": "2e1e0800c397265b",
+    "c7f82bf75c01585e": "2e1e0800c397265b",
+    "ef32e11756d8a7b2": "d8091ed6c11e830d"
+  },
+  "block_added_but_still_blocked": [
+    {
+      "claim_id": "1f566cb1bc01b34c",
+      "channel": "Quantified Strategies",
+      "block": "choppiness / choppiness_index",
+      "needed": "stored exit, stop or target (stored exit_rule belongs to a different Monday-close strategy)"
+    }
+  ],
+  "specs_still_blocked_in_group": 44,
+  "remaining_groups": 26,
+  "new_results": {
+    "5bp": {
+      "done_specs": 11,
+      "counted_rules": 6,
+      "counted_rule_trades": 7065,
+      "counted_rules_pf_gt1": 3,
+      "counted_median_pf": 1.7318463010420229,
+      "all_spec_trades": 18252,
+      "all_specs_pf_gt1": 5,
+      "all_specs_median_pf": 0.5749692597763487
+    },
+    "2bp": {
+      "done_specs": 11,
+      "counted_rules": 6,
+      "counted_rule_trades": 7065,
+      "counted_rules_pf_gt1": 3,
+      "counted_median_pf": 1.9513227807255857,
+      "all_spec_trades": 18252,
+      "all_specs_pf_gt1": 5,
+      "all_specs_median_pf": 0.7573951179544451
+    }
+  }
+}

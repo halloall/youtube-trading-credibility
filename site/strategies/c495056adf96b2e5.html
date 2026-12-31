@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/c495056adf96b2e5.html">Claim page</a> · <a href="../specs/c495056adf96b2e5.html">Spec page</a></p>
@@ -20,7 +20,7 @@
 <p class="numbers-used"><strong>Numbers that can be changed (value used):</strong><br><code>entry.price_vs_ma</code>: <code>ma_type=sma</code>, <code>period=200</code>, <code>relation=above</code><br><code>entry.close_lowest</code>: <code>lookback=7</code><br><code>exit.time_exit</code>: <code>bars=5</code><br>defaults: <code>default_hold_bars=5</code>, <code>default_stop=signal_bar_extreme</code></p>
 <p class="costs-note"><strong>Cost check:</strong> 5 bp headline: return -24.60%, profit factor 0.91, random percentile 53.0% · 2 bp optimistic: return 11.19%, profit factor 1.04, random percentile 53.0%. A rule that only works at 2 bp is not a good rule.</p>
 <p><span class="badge badge-default">default interpretation</span></p>
-<p class="defaults-note">Default interpretations: 31 of 44 tested claims on this channel use defaults.</p>
+<p class="defaults-note">Default interpretations: 31 of 50 tested claims on this channel use defaults.</p>
 <p class="cluster-note">1 rule, said in 1 video.</p>
 <h1>Rule card: c495056adf96b2e5 — 57 Pullback Trading Strategies for Buying Weakness</h1>
 <ul><li><strong>Rule (one line):</strong> Long SPY 1d: Entry: SPY must be above its 200-day moving average. / A close at the lowest closing price of the past seven sessions triggers a purchase.; Stop: Default interpretation: stop at the signal bar low when the claim gives no numeric stop.; Target: none; Exit: Default interpretation: the extracted claim gives no exit rule, so close after 5 bars.</li><li><strong>Channel:</strong> Quantified Strategies</li><li><strong>Source:</strong> <a href="https://quantifiedstrategies.substack.com/p/pullback-trading-strategies">57 Pullback Trading Strategies for Buying Weakness</a> (blog), published 2025-11-04T10:03:00Z</li><li><strong>Claim quote (stored):</strong> "Pullback trading strategies buy after a decline in anticipation of a rebound. Some require an established uptrend. Others look for a short-lived overreaction. How does a pullback trade work in SPY? Take the Double Seven setup in strategy 8. SPY must be above its 200-day moving average. A close at the lowest closing price of the past seven sessions triggers a purchase in the published test."</li></ul>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 682 trades; profit factor 0.91 at 5 bp per side and 1.04 at 2 bp per side.</li><li><strong>Average return:</strong> -3.36% per trade at 5 bp per side (total return -24.60% at 5 bp, 11.19% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1578.49%, max drawdown 56.48%, annualised 8.67%; strategy annualised -0.83% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_hold_bars = 5</code> — named default <code>DEFAULT_HOLD_BARS = 5</code> in <code>src/backtest/defaults.py</code>.</li><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>default_hold_bars = 5</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: stop at the signal bar low when the claim gives no numeric stop.</li><li>Default interpretation: the extracted claim gives no exit rule, so close after 5 bars.</li><li>Default interpretation: the entry is stated (SPY above 200-day SMA and close at the 7-session low), but the extracted claim gives no exit, so the documented 5-bar hold and signal-bar low stop are used.</li></ul>
 <h2>Data and links</h2>

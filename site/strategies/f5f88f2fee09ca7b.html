@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/f5f88f2fee09ca7b.html">Claim page</a> · <a href="../specs/f5f88f2fee09ca7b.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 131 trades; profit factor 0.66 at 5 bp per side and 0.79 at 2 bp per side.</li><li><strong>Average return:</strong> -12.84% per trade at 5 bp per side (total return -15.89% at 5 bp, -9.14% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 7.57%, max drawdown 19.96%, annualised 6.45%; strategy annualised -13.78% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>asset = QQQ</code> — named default <code>DEFAULT_ASSET = SPY</code> in <code>src/backtest/defaults.py</code>.</li><li><code>swing_pivot_length = 3</code> — named default <code>SWING_PIVOT_LENGTH = 3</code> in <code>src/backtest/defaults.py</code>.</li><li><code>target_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>asset = QQQ</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>swing_pivot_length = 3</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>target_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: wait for a green candle, then buy a close above that green candle high.</li><li>Default interpretation: stop below the signal bar low when the green candle low is not the retest bar.</li><li>Default interpretation: target the previous resistance/swing high within 20 bars (3-bar pivots).</li><li>Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.</li></ul>
 <h2>Data and links</h2>

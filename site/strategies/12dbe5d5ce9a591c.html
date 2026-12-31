@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/12dbe5d5ce9a591c.html">Claim page</a> · <a href="../specs/12dbe5d5ce9a591c.html">Spec page</a></p>
@@ -20,7 +20,7 @@
 <p class="numbers-used"><strong>Numbers that can be changed (value used):</strong><br><code>entry.rsi_threshold</code>: <code>op=&lt;</code>, <code>period=3</code>, <code>value=22</code><br><code>entry.ema_vs_past</code>: <code>lookback=5</code>, <code>period=100</code>, <code>relation=above</code><br><code>entry.rolling_vwap_discount</code>: <code>pct=1</code>, <code>period=10</code>, <code>relation=below</code><br><code>exit.rsi_exit</code>: <code>op=&gt;</code>, <code>period=3</code>, <code>value=55</code><br>defaults: <code>default_stop=signal_bar_extreme</code></p>
 <p class="costs-note"><strong>Cost check:</strong> 5 bp headline: return -19.08%, profit factor 0.85, random percentile 63.5% · 2 bp optimistic: return -4.16%, profit factor 0.97, random percentile 63.5%. A rule that only works at 2 bp is not a good rule.</p>
 <p><span class="badge badge-default">default interpretation</span></p>
-<p class="defaults-note">Default interpretations: 31 of 44 tested claims on this channel use defaults.</p>
+<p class="defaults-note">Default interpretations: 31 of 50 tested claims on this channel use defaults.</p>
 <p class="cluster-note">1 rule, said in 1 video.</p>
 <h1>Rule card: 12dbe5d5ce9a591c — 4 QQQ trading strategies (Backtested with Settings)</h1>
 <ul><li><strong>Rule (one line):</strong> Long QQQ 1d: Entry: At the daily close: RSI(3) is below 22. / At the daily close: the 100-day EMA is higher than it was five trading sessions ago. / At the daily close: QQQ closes at least 1% below its 10-day rolling VWAP.; Stop: Default interpretation: stop at the signal bar low when the claim gives no numeric stop.; Target: none; Exit: Starting the session after entry, sell at the close when RSI(3) is above 55.</li><li><strong>Channel:</strong> Quantified Strategies</li><li><strong>Source:</strong> <a href="https://quantifiedstrategies.substack.com/p/qqq-trading-strategies">4 QQQ trading strategies (Backtested with Settings)</a> (blog), published 2026-11-12T20:56:00Z</li><li><strong>Claim quote (stored):</strong> "The first two buy weakness on daily bars. The third looks for an intraday rebound. The fourth shorts QQQ on a fixed day of the month. All four trade the same instrument, but each asks a different question about when price tends to move. QQQ is an exchange-traded fund that tracks the Nasdaq-100 Index."</li></ul>

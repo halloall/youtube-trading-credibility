@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/67fe9990807db390.html">Claim page</a> · <a href="../specs/67fe9990807db390.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 450 trades; profit factor 0.97 at 5 bp per side and 1.05 at 2 bp per side.</li><li><strong>Average return:</strong> -0.47% per trade at 5 bp per side (total return -8.15% at 5 bp, 16.34% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1578.49%, max drawdown 56.48%, annualised 8.67%; strategy annualised -0.25% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>asset = SPY</code> — named default <code>DEFAULT_ASSET = SPY</code> in <code>src/backtest/defaults.py</code>.</li><li><code>pullback_depth_pct = 3.0</code> — named default <code>PULLBACK_DEPTH_PCT = 3.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>pullback_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>timeframe = 1d</code> — named default <code>DEFAULT_TIMEFRAME = 1d</code> in <code>src/backtest/defaults.py</code>.</li><li><code>trend_ma_period = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>asset = SPY</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_depth_pct = 3.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>timeframe = 1d</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>trend_ma_period = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: buy a pullback within 3% of the prior 20-bar high after a VCP breakout when price is still above its 20-day SMA.</li><li>Default interpretation: 20-day SMA support is the stated 10/20-day support default.</li><li>Default interpretation: stop below the signal bar low when the base low is not fixed.</li><li>Default interpretation: the claim names no asset; SPY daily is the default market and timeframe.</li></ul>
 <h2>Data and links</h2>

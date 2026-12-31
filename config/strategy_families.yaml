@@ -4,16 +4,16 @@
 schema: strategy-families-v1
 counts:
   specs: 387
-  done: 176
+  done: 187
   no_signal: 2
-  blocked: 209
-  families: 99
-  rule_families: 95
+  blocked: 198
+  families: 103
+  rule_families: 99
   blocked_families: 4
   rule_cards_read: 287
   rule_cards_matched: 287
-  variable_entries: 819
-  numeric_variables: 378
+  variable_entries: 839
+  numeric_variables: 386
   free_variables: 58
   numeric_free_variables: 12
 families:
@@ -1973,6 +1973,181 @@ families:
       8779212a84a2c555: below
       bc41230b71c14191: below
       c41f24d6be0f8d32: above
+- id: consecutive-lower-closes-prev-high-exit-none-none-1d-long-a1e7965e
+  kind: rule
+  name: Consecutive lower closes with a close above the prior high (1d, long)
+  rule: Go long on 1d bars when consecutive lower closes fires; exit on a close above the prior high; stop at no fixed target;
+    no fixed target.
+  shape:
+    kind: rule
+    entry_signal: consecutive_lower_closes
+    filters: []
+    entry_blocks:
+    - consecutive_lower_closes
+    exit_signal:
+    - prev_high_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - 01fafca5333c59e9
+  - 19a6d57dc7b6d92e
+  - 46e6effcb0c24091
+  - d2f04387456e14c4
+  - df1518b2071234d4
+  status_counts:
+    done: 5
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Quantified Strategies
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    exit:
+    - block: prev_high_exit
+      basis: 'Stored quote: "We exit the position when the close rises above yesterday’s high" / "You exit when the close
+        is higher than yesterday’s high."'
+    rule_source: quoted
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    status: ready
+    stop:
+      block: none
+      basis: No stop loss is stated in the stored quote.
+    target:
+      block: none
+      basis: No price target is stated; the exit is the previous-high rule.
+    timeframe: 1d
+    venue: yahoo
+  member_fixed:
+    01fafca5333c59e9:
+      claim_id: 01fafca5333c59e9
+      entry:
+      - block: consecutive_lower_closes
+        basis: 'Stored quote: "We buy the S&P 500 at the close on Monday if the market has closed lower for two consecutive
+          days."'
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/01fafca5333c59e9.md.
+      published_at: '2026-02-19T12:54:27Z'
+      source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
+      title: Five Algorithmic Trading Strategies for the Stock Market
+    19a6d57dc7b6d92e:
+      claim_id: 19a6d57dc7b6d92e
+      entry:
+      - block: consecutive_lower_closes
+        basis: 'Stored quote: "today’s close is lower than Friday’s close, and Friday’s close was lower than Thursday’s close"
+          — two lower closes ending on Monday.'
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/19a6d57dc7b6d92e.md.
+      published_at: '2026-03-19T10:04:17Z'
+      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+      title: 5 Swing Trading Strategies for Beginners
+    46e6effcb0c24091:
+      claim_id: 46e6effcb0c24091
+      entry:
+      - block: consecutive_lower_closes
+        basis: 'Stored quote: "today’s close is lower than Friday’s close, and Friday’s close was lower than Thursday’s close"
+          — two lower closes ending on Monday.'
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/46e6effcb0c24091.md.
+      published_at: '2026-03-19T10:04:17Z'
+      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+      title: 5 Swing Trading Strategies for Beginners
+    d2f04387456e14c4:
+      claim_id: d2f04387456e14c4
+      entry:
+      - block: consecutive_lower_closes
+        basis: 'Stored quote: "Here the weakness has to build over two sessions. The setup buys the Monday close..." and "Two
+          down closes into Monday".'
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/d2f04387456e14c4.md.
+      published_at: '2026-11-23T10:17:17Z'
+      source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+      title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+    df1518b2071234d4:
+      claim_id: df1518b2071234d4
+      entry:
+      - block: consecutive_lower_closes
+        basis: 'Stored quote: "the market has to be down two days in a row ending on a Monday. If that happens, you go long
+          at the Monday close."'
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/df1518b2071234d4.md.
+      published_at: '2026-03-19T10:04:17Z'
+      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
+      title: 5 Swing Trading Strategies for Beginners
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      01fafca5333c59e9: SPY
+      19a6d57dc7b6d92e: SPY
+      46e6effcb0c24091: SPY
+      d2f04387456e14c4: SPY
+      df1518b2071234d4: SPY
+  - name: entry.consecutive_lower_closes.count
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      01fafca5333c59e9: 2
+      19a6d57dc7b6d92e: 2
+      46e6effcb0c24091: 2
+      d2f04387456e14c4: 2
+      df1518b2071234d4: 2
+  - name: entry.consecutive_lower_closes.weekday
+    default: 0
+    values:
+    - 0
+    range:
+    - 0
+    - 0
+    members:
+      01fafca5333c59e9: 0
+      19a6d57dc7b6d92e: 0
+      46e6effcb0c24091: 0
+      d2f04387456e14c4: 0
+      df1518b2071234d4: 0
+  - name: entry_timing
+    default: close_of_bar
+    values:
+    - close_of_bar
+    members:
+      01fafca5333c59e9: close_of_bar
+      19a6d57dc7b6d92e: close_of_bar
+      46e6effcb0c24091: close_of_bar
+      d2f04387456e14c4: close_of_bar
+      df1518b2071234d4: close_of_bar
+  - name: exit.prev_high_exit.lookback
+    default: 1
+    values:
+    - 1
+    range:
+    - 1
+    - 1
+    members:
+      01fafca5333c59e9: 1
+      19a6d57dc7b6d92e: 1
+      46e6effcb0c24091: 1
+      d2f04387456e14c4: 1
+      df1518b2071234d4: 1
 - id: macd-cross-macd-cross-exit-signal-bar-extreme-none-1d-long-6755cbaf
   kind: rule
   name: MACD cross with the opposite MACD cross (1d, long)
@@ -3176,6 +3351,117 @@ families:
       5e817a871edc2d92: below_lower
       7d2de03051f4a2d0: below_lower
       84c78c47223708f7: below_lower
+- id: close-above-prev-close-time-exit-none-none-1d-short-56682da2
+  kind: rule
+  name: Higher close than the prior close with the fixed-bar time exit (1d, short)
+  rule: Go short on 1d bars when higher close than the prior close fires; exit on the fixed-bar time exit; stop at no fixed
+    target; no fixed target.
+  shape:
+    kind: rule
+    entry_signal: close_above_prev_close
+    filters: []
+    entry_blocks:
+    - close_above_prev_close
+    exit_signal:
+    - time_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: short
+  members:
+  - 2e1e0800c397265b
+  - 76c51c27e9780e8c
+  - c7f82bf75c01585e
+  status_counts:
+    done: 3
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Quantified Strategies
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: close_above_prev_close
+      basis: 'Stored quote: "If today’s close is higher than yesterday’s close, short SPY at the close."'
+    exit:
+    - block: time_exit
+      basis: 'Stored quote: "Cover the short position at the close of the following trading day."'
+    published_at: '2026-12-02T09:21:34Z'
+    rule_source: quoted
+    side: short
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
+    status: ready
+    stop:
+      block: none
+      basis: 'Stored quote: "We have no stop-loss..."'
+    target:
+      block: none
+      basis: 'Stored quote: "no stop-loss, profit target... or additional entry conditions."'
+    timeframe: 1d
+    title: Does Short Selling Work Better in Bear Markets? A Backtest
+    venue: yahoo
+  member_fixed:
+    2e1e0800c397265b:
+      claim_id: 2e1e0800c397265b
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/2e1e0800c397265b.md.
+    76c51c27e9780e8c:
+      claim_id: 76c51c27e9780e8c
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/76c51c27e9780e8c.md.
+    c7f82bf75c01585e:
+      claim_id: c7f82bf75c01585e
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/c7f82bf75c01585e.md.
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      2e1e0800c397265b: SPY
+      76c51c27e9780e8c: SPY
+      c7f82bf75c01585e: SPY
+  - name: entry_timing
+    default: close_of_bar
+    values:
+    - close_of_bar
+    members:
+      2e1e0800c397265b: close_of_bar
+      76c51c27e9780e8c: close_of_bar
+      c7f82bf75c01585e: close_of_bar
+  - name: exit.time_exit.bars
+    default: 1
+    values:
+    - 1
+    range:
+    - 1
+    - 1
+    members:
+      2e1e0800c397265b: 1
+      76c51c27e9780e8c: 1
+      c7f82bf75c01585e: 1
+  - name: exit.time_exit.execution
+    default: close
+    values:
+    - close
+    members:
+      2e1e0800c397265b: close
+      76c51c27e9780e8c: close
+      c7f82bf75c01585e: close
 - id: linreg-hook-ema-exit-signal-bar-extreme-none-1d-long-4407e042
   kind: rule
   name: Linear-regression hook with a move through the moving average (1d, long)
@@ -4677,6 +4963,98 @@ families:
     members:
       bc70096a4b6f2493: next_open
       e64e69f71fef67a9: next_open
+- id: last-hour-extreme-entry-time-of-day-exit-none-none-5m-both-d488d884
+  kind: rule
+  name: Last-hour day extreme with the set time of day (5m, both)
+  rule: Trade long and short on 5m bars when last-hour day extreme fires; exit on the set time of day; stop at no fixed target;
+    no fixed target.
+  shape:
+    kind: rule
+    entry_signal: last_hour_extreme_entry
+    filters: []
+    entry_blocks:
+    - last_hour_extreme_entry
+    exit_signal:
+    - time_of_day_exit
+    stop: none
+    target: none
+    timeframe: 5m
+    direction: both
+  members:
+  - d8091ed6c11e830d
+  - ef32e11756d8a7b2
+  status_counts:
+    done: 2
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Quantified Strategies
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: last_hour_extreme_entry
+      basis: 'Stored quote: "This test buys the next open after a last-hour low and tests a short after a last-hour high."'
+    exit:
+    - block: time_of_day_exit
+      basis: 'Stored quote: "Both trades exit at 11:30 on the entry day."'
+    published_at: '2026-11-23T10:17:17Z'
+    rule_source: quoted
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
+    status: ready
+    stop:
+      block: none
+      basis: No stop loss is stated in the stored quote.
+    target:
+      block: none
+      basis: No price target is stated; both trades exit at 11:30.
+    timeframe: 5m
+    title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+    venue: nasdaq_intraday
+  member_fixed:
+    d8091ed6c11e830d:
+      claim_id: d8091ed6c11e830d
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/d8091ed6c11e830d.md.
+    ef32e11756d8a7b2:
+      claim_id: ef32e11756d8a7b2
+      notes:
+      - Built by the claims batch runner from rule card docs/strategies/ef32e11756d8a7b2.md.
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      d8091ed6c11e830d: SPY
+      ef32e11756d8a7b2: SPY
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      d8091ed6c11e830d: next_open
+      ef32e11756d8a7b2: next_open
+  - name: exit.time_of_day_exit.time_et
+    default: '11:30'
+    values:
+    - '11:30'
+    members:
+      d8091ed6c11e830d: '11:30'
+      ef32e11756d8a7b2: '11:30'
 - id: ma-cross-ma-cross-exit-signal-bar-extreme-none-1h-long-a5645315
   kind: rule
   name: Moving-average cross with the opposite moving-average cross (1h, long)
@@ -15407,6 +15785,138 @@ families:
     - 70.0
     members:
       9d27f260b2d41899: 70.0
+- id: session-vwap-reversion-session-vwap-exit-plus-session-end-exit-none-1d19a9a4
+  kind: rule
+  name: Session-VWAP reversion entry with a close above session VWAP by the stated margin or the session close (5m, long)
+  rule: Go long on 5m bars when session-VWAP reversion entry fires; exit on a close above session VWAP by the stated margin
+    or the session close; stop at no fixed target; no fixed target.
+  shape:
+    kind: rule
+    entry_signal: session_vwap_reversion
+    filters: []
+    entry_blocks:
+    - session_vwap_reversion
+    exit_signal:
+    - session_vwap_exit
+    - session_end_exit
+    stop: none
+    target: none
+    timeframe: 5m
+    direction: long
+  members:
+  - 9f0f91ea1eff81ac
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Quantified Strategies
+    claim_id: 9f0f91ea1eff81ac
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: session_vwap_reversion
+      basis: 'Stored quote: "From 10:00 to 13:00 Eastern time, find the first five-minute bar that finishes more than 0.10%
+        below session VWAP and above the prior bar’s high. Buy at the next bar’s open only if the signal bar closes in the
+        bottom 40% of the day’s range as observed at that moment and every earlier five-minute close was less than 1% above
+        its own session VWAP."'
+    exit:
+    - block: session_vwap_exit
+      basis: 'Stored exit rule: "From the entry bar onward, exit at the next bar’s open following a close at least 0.025%
+        above VWAP."'
+    - block: session_end_exit
+      basis: 'Stored exit rule: "If that exit never triggers, close the trade at the regular session close."'
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/9f0f91ea1eff81ac.md.
+    published_at: '2026-11-12T20:56:00Z'
+    rule_source: quoted
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
+    status: ready
+    stop:
+      block: none
+      basis: No stop loss is stated in the stored quote.
+    target:
+      block: none
+      basis: No price target is stated; the exit rules close the trade.
+    timeframe: 5m
+    title: 4 QQQ trading strategies (Backtested with Settings)
+    venue: nasdaq_intraday
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: QQQ
+    values:
+    - QQQ
+    members:
+      9f0f91ea1eff81ac: QQQ
+  - name: entry.session_vwap_reversion.earlier_vwap_max_pct
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      9f0f91ea1eff81ac: 1.0
+  - name: entry.session_vwap_reversion.end_time_et
+    default: '13:00'
+    values:
+    - '13:00'
+    members:
+      9f0f91ea1eff81ac: '13:00'
+  - name: entry.session_vwap_reversion.range_position_max
+    default: 0.4
+    values:
+    - 0.4
+    range:
+    - 0.4
+    - 0.4
+    members:
+      9f0f91ea1eff81ac: 0.4
+  - name: entry.session_vwap_reversion.start_time_et
+    default: '10:00'
+    values:
+    - '10:00'
+    members:
+      9f0f91ea1eff81ac: '10:00'
+  - name: entry.session_vwap_reversion.vwap_discount_pct
+    default: 0.1
+    values:
+    - 0.1
+    range:
+    - 0.1
+    - 0.1
+    members:
+      9f0f91ea1eff81ac: 0.1
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      9f0f91ea1eff81ac: next_open
+  - name: exit.session_vwap_exit.threshold_pct
+    default: 0.025
+    values:
+    - 0.025
+    range:
+    - 0.025
+    - 0.025
+    members:
+      9f0f91ea1eff81ac: 0.025
 - id: trendline-none-signal-bar-extreme-range-midpoint-4h-long-d47e1fff
   kind: rule
   name: Trendline touch with no separate exit block (4h, long)
@@ -16141,7 +16651,6 @@ families:
   members:
   - 00858751e26b8a58
   - 019f11cf75bc2bfb
-  - 01fafca5333c59e9
   - 0665fe0baeeda459
   - 075f5b1c6a06b2ba
   - 0ad769c4e05ddc45
@@ -16155,7 +16664,6 @@ families:
   - 1685cf36fe43c450
   - 16883c57d299fbed
   - 1964df721b64778a
-  - 19a6d57dc7b6d92e
   - 1b1af4bfa1be32fb
   - 1ba34fb5609c1898
   - 1d95ad66bb2012ee
@@ -16171,7 +16679,6 @@ families:
   - 24079844098813ae
   - 2898e44b7bd296ec
   - 29701cf3e07336d8
-  - 2e1e0800c397265b
   - 2e5bbcce52833469
   - 31bdaa43a8acdbaf
   - 31c6b999cb9c567e
@@ -16189,7 +16696,6 @@ families:
   - 4201b14f9a181383
   - 44453f76aec71ee9
   - 46e019435d3ecf7e
-  - 46e6effcb0c24091
   - 4780868ba7dbd38f
   - 4786d6ed9a74a9e4
   - 48ea91169b62dd9a
@@ -16217,7 +16723,6 @@ families:
   - 71a036839ceda9d3
   - 7265874122edaca4
   - 73e9d41f62ddd389
-  - 76c51c27e9780e8c
   - 775eef2485eeb021
   - 786efa8876e61b8d
   - 7c1be617e41ab824
@@ -16249,7 +16754,6 @@ families:
   - 9cf3bd72ebe969ea
   - 9d0617ff3d1b389d
   - 9e94d679be19444a
-  - 9f0f91ea1eff81ac
   - 9ff1a89390a267ad
   - a35d814ba5f974b0
   - a64118e0dd753009
@@ -16273,7 +16777,6 @@ families:
   - c439e3fd426bb635
   - c6dd2378ce5e5807
   - c7ea89b2802ed2b8
-  - c7f82bf75c01585e
   - c8d70d7a1b7bddb7
   - c92189cd56c7c913
   - c9603be479c5e50b
@@ -16282,11 +16785,9 @@ families:
   - ce1d765fa6135c04
   - d0257dfadc332837
   - d107a6244f95cd06
-  - d2f04387456e14c4
   - d30d097c57720926
   - d5bd66e125fa8865
   - d66ee8fb44a53a92
-  - d8091ed6c11e830d
   - d81a435260975a9d
   - d8648f8a13ae2d87
   - d89b7d7bba9ece1c
@@ -16295,7 +16796,6 @@ families:
   - daa6bc9c8d34da4d
   - daf9ffa034ac3465
   - dbc785d7a36d8833
-  - df1518b2071234d4
   - e08e3495d4b7ad87
   - e71501caca3dbaa5
   - e7ae0bab3518585e
@@ -16303,7 +16803,6 @@ families:
   - e94db514f94d59e6
   - eabf8a3475c19c76
   - edc44f6043dcd743
-  - ef32e11756d8a7b2
   - f0d296ec90d2c781
   - f16903b942f2cf3a
   - f23b2e4713493d16
@@ -16318,7 +16817,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 176
+    blocked: 165
   fixed:
     blocker: rule
     status: blocked
@@ -16349,19 +16848,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=l0j1irTKIUw
       title: The ONLY INDICATOR I Use Everyday
-    01fafca5333c59e9:
-      blocked_reason: The rule buys the Monday close after two consecutive lower closes and exits above yesterday high; the
-        engine has no entry block for two consecutive lower closes ending on Monday (weekday_pullback checks a close below
-        the prior low).
-      channel: Quantified Strategies
-      claim_id: 01fafca5333c59e9
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/01fafca5333c59e9.md.
-      published_at: '2026-02-19T12:54:27Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
-      title: Five Algorithmic Trading Strategies for the Stock Market
     0665fe0baeeda459:
       blocked_reason: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger,
         stop distance or target.
@@ -16542,19 +17028,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/price-action-trading-strategies
       title: 83 Price Action Trading Strategies for Breakouts and Reversals
-    19a6d57dc7b6d92e:
-      blocked_reason: The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine
-        has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires
-        a close below the prior low, which is a different rule.
-      channel: Quantified Strategies
-      claim_id: 19a6d57dc7b6d92e
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/19a6d57dc7b6d92e.md.
-      published_at: '2026-03-19T10:04:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
-      title: 5 Swing Trading Strategies for Beginners
     1b1af4bfa1be32fb:
       blocked_reason: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe
         and no repeatable entry trigger.
@@ -16622,8 +17095,9 @@ families:
       source_url: https://quantifiedstrategies.substack.com/p/pullback-trading-strategies
       title: 57 Pullback Trading Strategies for Buying Weakness
     1f566cb1bc01b34c:
-      blocked_reason: The rule needs a 15-day Choppiness Index below 50 filter together with RSI(2) below 20; the engine has
-        no Choppiness Index block, and defaults.py has no default for it.
+      blocked_reason: The 15-day Choppiness Index block now exists, but the stored quote states no exit, stop or target; its
+        exit_rule field is context-filled from a different Monday-close strategy, so the rule cannot run without guessing
+        an exit.
       channel: Quantified Strategies
       claim_id: 1f566cb1bc01b34c
       notes:
@@ -16767,19 +17241,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=b8VNLyf1nmI
       title: '真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底'
-    2e1e0800c397265b:
-      blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next
-        close, but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior
-        candle colour and a break of the prior close, which is a different entry.
-      channel: Quantified Strategies
-      claim_id: 2e1e0800c397265b
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/2e1e0800c397265b.md.
-      published_at: '2026-12-02T09:21:34Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
-      title: Does Short Selling Work Better in Bear Markets? A Backtest
     2e5bbcce52833469:
       blocked_reason: No stored 1h gold series exists (stored GLD is daily only), and the quote gives no numeric entry or
         exit levels for the candlestick zones.
@@ -17008,19 +17469,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
       title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
-    46e6effcb0c24091:
-      blocked_reason: The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine
-        has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires
-        a close below the prior low, which is a different rule.
-      channel: Quantified Strategies
-      claim_id: 46e6effcb0c24091
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/46e6effcb0c24091.md.
-      published_at: '2026-03-19T10:04:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
-      title: 5 Swing Trading Strategies for Beginners
     4780868ba7dbd38f:
       blocked_reason: The article tests entry points from 1 to 21 trading days before inclusion using Norgate historical constituents,
         but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
@@ -17453,19 +17901,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=MD1Ts09dkYs
       title: NQ Trade Review & Deep Dive Into Price Delivery
-    76c51c27e9780e8c:
-      blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next
-        close, but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior
-        candle colour and a break of the prior close, which is a different entry.
-      channel: Quantified Strategies
-      claim_id: 76c51c27e9780e8c
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/76c51c27e9780e8c.md.
-      published_at: '2026-12-02T09:21:34Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
-      title: Does Short Selling Work Better in Bear Markets? A Backtest
     775eef2485eeb021:
       blocked_reason: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry
         rule, and the title names NQ futures while the claim stores QQQ.
@@ -17884,19 +18319,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
-    9f0f91ea1eff81ac:
-      blocked_reason: The rule needs intraday session-VWAP and bar-level conditions (10:00-13:00 ET window, prior-bar high,
-        bottom 40% of the day range so far, and every earlier five-minute close below a VWAP distance) that no existing engine
-        block models.
-      channel: Quantified Strategies
-      claim_id: 9f0f91ea1eff81ac
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/9f0f91ea1eff81ac.md.
-      published_at: '2026-11-12T20:56:00Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/qqq-trading-strategies
-      title: 4 QQQ trading strategies (Backtested with Settings)
     9ff1a89390a267ad:
       blocked_reason: The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no stored
         GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset.
@@ -18212,19 +18634,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=G-szvExXIHs
       title: 20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！
-    c7f82bf75c01585e:
-      blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next
-        close, but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior
-        candle colour and a break of the prior close, which is a different entry.
-      channel: Quantified Strategies
-      claim_id: c7f82bf75c01585e
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/c7f82bf75c01585e.md.
-      published_at: '2026-12-02T09:21:34Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
-      title: Does Short Selling Work Better in Bear Markets? A Backtest
     c8d70d7a1b7bddb7:
       blocked_reason: The rule trades Shanghai gold options (看涨/看跌期权 quotes in yuan per gram, 1000g lots, night-session orders,
         daily settlement price); no options data or options execution exists in the repo, and GOLD was only context-filled
@@ -18326,19 +18735,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/crypto-trading-strategies
       title: 12 Crypto Trading Strategies for Bitcoin and Beyond
-    d2f04387456e14c4:
-      blocked_reason: The rule buys the Monday close after two consecutive down closes and exits above the previous high;
-        the engine has no entry block for two consecutive lower closes ending on Monday (weekday_pullback requires a close
-        below the prior low).
-      channel: Quantified Strategies
-      claim_id: d2f04387456e14c4
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/d2f04387456e14c4.md.
-      published_at: '2026-11-23T10:17:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
-      title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
     d30d097c57720926:
       blocked_reason: The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement);
         no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.
@@ -18377,18 +18773,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/crypto-trading-strategies
       title: 12 Crypto Trading Strategies for Bitcoin and Beyond
-    d8091ed6c11e830d:
-      blocked_reason: The rule needs a last-hour low or high identification on intraday bars and an 11:30 exit on the entry
-        day; the engine has no entry block for a last-hour low/high, and the stored SPY intraday history starts in 2026-10.
-      channel: Quantified Strategies
-      claim_id: d8091ed6c11e830d
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/d8091ed6c11e830d.md.
-      published_at: '2026-11-23T10:17:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
-      title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
     d81a435260975a9d:
       blocked_reason: 'The gold commentary is discretionary: it says to short a shallow high breakout/triple pressure but
         gives no numeric entry trigger, stop distance or target.'
@@ -18569,19 +18953,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/pullback-trading-strategies
       title: 57 Pullback Trading Strategies for Buying Weakness
-    df1518b2071234d4:
-      blocked_reason: The stored quote refers back to "that happens" and does not restate the two-down-day condition; the
-        claim rule describes two consecutive lower closes ending on Monday, and the engine has no entry block for that condition
-        (weekday_pullback checks a close below the prior low, not two lower closes).
-      channel: Quantified Strategies
-      claim_id: df1518b2071234d4
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/df1518b2071234d4.md.
-      published_at: '2026-03-19T10:04:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
-      title: 5 Swing Trading Strategies for Beginners
     e08e3495d4b7ad87:
       blocked_reason: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical
         constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
@@ -18691,18 +19062,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=HRCwZPlBATQ
       title: '以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略'
-    ef32e11756d8a7b2:
-      blocked_reason: The rule needs a last-hour low or high identification on intraday bars and an 11:30 exit on the entry
-        day; the engine has no entry block for a last-hour low/high, and the stored SPY intraday history starts in 2026-10.
-      channel: Quantified Strategies
-      claim_id: ef32e11756d8a7b2
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/ef32e11756d8a7b2.md.
-      published_at: '2026-11-23T10:17:17Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
-      title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
     f0d296ec90d2c781:
       blocked_reason: The quote is only an example about Bitcoin daily close timing around a hypothetical $70,000 level, and
         the stored text provides no strategy entry, exit or band parameters.
@@ -18888,7 +19247,6 @@ families:
     members:
       00858751e26b8a58: not stated
       019f11cf75bc2bfb: QQQ
-      01fafca5333c59e9: SPY
       0665fe0baeeda459: GOLD
       075f5b1c6a06b2ba: CL
       0ad769c4e05ddc45: ES
@@ -18902,7 +19260,6 @@ families:
       1685cf36fe43c450: QQQ
       16883c57d299fbed: EURUSD
       1964df721b64778a: TLT
-      19a6d57dc7b6d92e: SPY
       1b1af4bfa1be32fb: not stated
       1ba34fb5609c1898: not stated
       1d95ad66bb2012ee: not stated
@@ -18918,7 +19275,6 @@ families:
       24079844098813ae: QQQ
       2898e44b7bd296ec: NQ
       29701cf3e07336d8: BTC
-      2e1e0800c397265b: SPY
       2e5bbcce52833469: GOLD
       31bdaa43a8acdbaf: QQQ
       31c6b999cb9c567e: QQQ
@@ -18936,7 +19292,6 @@ families:
       4201b14f9a181383: QQQ
       44453f76aec71ee9: BTC
       46e019435d3ecf7e: BTC
-      46e6effcb0c24091: SPY
       4780868ba7dbd38f: QQQ
       4786d6ed9a74a9e4: BTC
       48ea91169b62dd9a: QQQ
@@ -18964,7 +19319,6 @@ families:
       71a036839ceda9d3: BTC-USD
       7265874122edaca4: not stated
       73e9d41f62ddd389: NQ
-      76c51c27e9780e8c: SPY
       775eef2485eeb021: QQQ
       786efa8876e61b8d: BTC
       7c1be617e41ab824: SPY
@@ -18996,7 +19350,6 @@ families:
       9cf3bd72ebe969ea: not stated
       9d0617ff3d1b389d: ES
       9e94d679be19444a: QQQ
-      9f0f91ea1eff81ac: QQQ
       9ff1a89390a267ad: GOLD
       a35d814ba5f974b0: QQQ
       a64118e0dd753009: QQQ
@@ -19020,7 +19373,6 @@ families:
       c439e3fd426bb635: QQQ
       c6dd2378ce5e5807: TSLA
       c7ea89b2802ed2b8: not stated
-      c7f82bf75c01585e: SPY
       c8d70d7a1b7bddb7: GOLD
       c92189cd56c7c913: QQQ
       c9603be479c5e50b: QQQ
@@ -19029,11 +19381,9 @@ families:
       ce1d765fa6135c04: BTC
       d0257dfadc332837: RKLB
       d107a6244f95cd06: BTC-USD
-      d2f04387456e14c4: SPY
       d30d097c57720926: GOLD
       d5bd66e125fa8865: not stated
       d66ee8fb44a53a92: BTC-USD
-      d8091ed6c11e830d: SPY
       d81a435260975a9d: GLD
       d8648f8a13ae2d87: AMD
       d89b7d7bba9ece1c: XRP
@@ -19042,7 +19392,6 @@ families:
       daa6bc9c8d34da4d: QQQ
       daf9ffa034ac3465: BTC
       dbc785d7a36d8833: SPY
-      df1518b2071234d4: SPY
       e08e3495d4b7ad87: QQQ
       e71501caca3dbaa5: BTC
       e7ae0bab3518585e: BTC
@@ -19050,7 +19399,6 @@ families:
       e94db514f94d59e6: IWM
       eabf8a3475c19c76: not stated
       edc44f6043dcd743: not stated
-      ef32e11756d8a7b2: SPY
       f0d296ec90d2c781: BTC-USD
       f16903b942f2cf3a: GOLD
       f23b2e4713493d16: BTC
@@ -19099,7 +19447,6 @@ families:
     members:
       00858751e26b8a58: short
       019f11cf75bc2bfb: long
-      01fafca5333c59e9: long
       0665fe0baeeda459: not stated
       075f5b1c6a06b2ba: not stated
       0ad769c4e05ddc45: not stated
@@ -19113,7 +19460,6 @@ families:
       1685cf36fe43c450: not stated
       16883c57d299fbed: not stated
       1964df721b64778a: not stated
-      19a6d57dc7b6d92e: long
       1b1af4bfa1be32fb: short
       1ba34fb5609c1898: not stated
       1d95ad66bb2012ee: not stated
@@ -19129,7 +19475,6 @@ families:
       24079844098813ae: long
       2898e44b7bd296ec: short
       29701cf3e07336d8: not stated
-      2e1e0800c397265b: short
       2e5bbcce52833469: both
       31bdaa43a8acdbaf: long
       31c6b999cb9c567e: not stated
@@ -19147,7 +19492,6 @@ families:
       4201b14f9a181383: long
       44453f76aec71ee9: not stated
       46e019435d3ecf7e: not stated
-      46e6effcb0c24091: long
       4780868ba7dbd38f: not stated
       4786d6ed9a74a9e4: not stated
       48ea91169b62dd9a: not stated
@@ -19175,7 +19519,6 @@ families:
       71a036839ceda9d3: long
       7265874122edaca4: not stated
       73e9d41f62ddd389: long
-      76c51c27e9780e8c: short
       775eef2485eeb021: not stated
       786efa8876e61b8d: not stated
       7c1be617e41ab824: not stated
@@ -19207,7 +19550,6 @@ families:
       9cf3bd72ebe969ea: not stated
       9d0617ff3d1b389d: long
       9e94d679be19444a: long
-      9f0f91ea1eff81ac: long
       9ff1a89390a267ad: not stated
       a35d814ba5f974b0: long
       a64118e0dd753009: not stated
@@ -19231,7 +19573,6 @@ families:
       c439e3fd426bb635: long
       c6dd2378ce5e5807: both
       c7ea89b2802ed2b8: not stated
-      c7f82bf75c01585e: short
       c8d70d7a1b7bddb7: long
       c92189cd56c7c913: long
       c9603be479c5e50b: long
@@ -19240,11 +19581,9 @@ families:
       ce1d765fa6135c04: not stated
       d0257dfadc332837: short
       d107a6244f95cd06: not stated
-      d2f04387456e14c4: long
       d30d097c57720926: long
       d5bd66e125fa8865: not stated
       d66ee8fb44a53a92: not stated
-      d8091ed6c11e830d: both
       d81a435260975a9d: short
       d8648f8a13ae2d87: not stated
       d89b7d7bba9ece1c: short
@@ -19253,7 +19592,6 @@ families:
       daa6bc9c8d34da4d: long
       daf9ffa034ac3465: not stated
       dbc785d7a36d8833: not stated
-      df1518b2071234d4: long
       e08e3495d4b7ad87: long
       e71501caca3dbaa5: not stated
       e7ae0bab3518585e: not stated
@@ -19261,7 +19599,6 @@ families:
       e94db514f94d59e6: not stated
       eabf8a3475c19c76: not stated
       edc44f6043dcd743: short
-      ef32e11756d8a7b2: both
       f0d296ec90d2c781: not stated
       f16903b942f2cf3a: long
       f23b2e4713493d16: not stated
@@ -19276,7 +19613,6 @@ families:
     field_states:
       00858751e26b8a58: absent
       019f11cf75bc2bfb: absent
-      01fafca5333c59e9: absent
       0665fe0baeeda459: absent
       075f5b1c6a06b2ba: absent
       0ad769c4e05ddc45: absent
@@ -19290,7 +19626,6 @@ families:
       1685cf36fe43c450: absent
       16883c57d299fbed: absent
       1964df721b64778a: absent
-      19a6d57dc7b6d92e: absent
       1b1af4bfa1be32fb: absent
       1ba34fb5609c1898: absent
       1d95ad66bb2012ee: absent
@@ -19306,7 +19641,6 @@ families:
       24079844098813ae: absent
       2898e44b7bd296ec: absent
       29701cf3e07336d8: absent
-      2e1e0800c397265b: absent
       2e5bbcce52833469: absent
       31bdaa43a8acdbaf: absent
       31c6b999cb9c567e: absent
@@ -19324,7 +19658,6 @@ families:
       4201b14f9a181383: absent
       44453f76aec71ee9: absent
       46e019435d3ecf7e: absent
-      46e6effcb0c24091: absent
       4780868ba7dbd38f: absent
       4786d6ed9a74a9e4: absent
       48ea91169b62dd9a: absent
@@ -19351,7 +19684,6 @@ families:
       6ff48f234c17b473: absent
       7265874122edaca4: absent
       73e9d41f62ddd389: absent
-      76c51c27e9780e8c: absent
       775eef2485eeb021: absent
       786efa8876e61b8d: absent
       7c1be617e41ab824: absent
@@ -19383,7 +19715,6 @@ families:
       9cf3bd72ebe969ea: absent
       9d0617ff3d1b389d: absent
       9e94d679be19444a: absent
-      9f0f91ea1eff81ac: absent
       9ff1a89390a267ad: absent
       a35d814ba5f974b0: absent
       a64118e0dd753009: absent
@@ -19407,7 +19738,6 @@ families:
       c439e3fd426bb635: absent
       c6dd2378ce5e5807: absent
       c7ea89b2802ed2b8: absent
-      c7f82bf75c01585e: absent
       c8d70d7a1b7bddb7: absent
       c92189cd56c7c913: absent
       c9603be479c5e50b: absent
@@ -19416,18 +19746,15 @@ families:
       ce1d765fa6135c04: absent
       d0257dfadc332837: absent
       d107a6244f95cd06: absent
-      d2f04387456e14c4: absent
       d30d097c57720926: absent
       d5bd66e125fa8865: absent
       d66ee8fb44a53a92: absent
-      d8091ed6c11e830d: absent
       d8648f8a13ae2d87: absent
       d89b7d7bba9ece1c: absent
       d8c56c6818576de2: absent
       d984144ef4209d2f: absent
       daf9ffa034ac3465: absent
       dbc785d7a36d8833: absent
-      df1518b2071234d4: absent
       e08e3495d4b7ad87: absent
       e71501caca3dbaa5: absent
       e7ae0bab3518585e: absent
@@ -19435,7 +19762,6 @@ families:
       e94db514f94d59e6: absent
       eabf8a3475c19c76: absent
       edc44f6043dcd743: absent
-      ef32e11756d8a7b2: absent
       f0d296ec90d2c781: absent
       f16903b942f2cf3a: absent
       f23b2e4713493d16: absent
@@ -19461,7 +19787,6 @@ families:
     members:
       00858751e26b8a58: 1h
       019f11cf75bc2bfb: not stated
-      01fafca5333c59e9: 1d
       0665fe0baeeda459: 1d
       075f5b1c6a06b2ba: 1d
       0ad769c4e05ddc45: not stated
@@ -19475,7 +19800,6 @@ families:
       1685cf36fe43c450: 1d
       16883c57d299fbed: not stated
       1964df721b64778a: 1d
-      19a6d57dc7b6d92e: 1d
       1b1af4bfa1be32fb: not stated
       1ba34fb5609c1898: 1d
       1d95ad66bb2012ee: 1d
@@ -19491,7 +19815,6 @@ families:
       24079844098813ae: 1d
       2898e44b7bd296ec: 15m
       29701cf3e07336d8: 1d
-      2e1e0800c397265b: 1d
       2e5bbcce52833469: 1h
       31bdaa43a8acdbaf: not stated
       31c6b999cb9c567e: not stated
@@ -19509,7 +19832,6 @@ families:
       4201b14f9a181383: 1d
       44453f76aec71ee9: 4h
       46e019435d3ecf7e: 1d
-      46e6effcb0c24091: 1d
       4780868ba7dbd38f: 1d
       4786d6ed9a74a9e4: 5m
       48ea91169b62dd9a: not stated
@@ -19537,7 +19859,6 @@ families:
       71a036839ceda9d3: 4h
       7265874122edaca4: 15m
       73e9d41f62ddd389: not stated
-      76c51c27e9780e8c: 1d
       775eef2485eeb021: not stated
       786efa8876e61b8d: 4h
       7c1be617e41ab824: 1d
@@ -19569,7 +19890,6 @@ families:
       9cf3bd72ebe969ea: 1m
       9d0617ff3d1b389d: 1d
       9e94d679be19444a: 1d
-      9f0f91ea1eff81ac: 5m
       9ff1a89390a267ad: 1d
       a35d814ba5f974b0: 1d
       a64118e0dd753009: 1m
@@ -19593,7 +19913,6 @@ families:
       c439e3fd426bb635: 1d
       c6dd2378ce5e5807: 1h
       c7ea89b2802ed2b8: 1m
-      c7f82bf75c01585e: 1d
       c8d70d7a1b7bddb7: 1d
       c92189cd56c7c913: 1d
       c9603be479c5e50b: 1d
@@ -19602,11 +19921,9 @@ families:
       ce1d765fa6135c04: 1d
       d0257dfadc332837: not stated
       d107a6244f95cd06: 1d
-      d2f04387456e14c4: 1d
       d30d097c57720926: 1d
       d5bd66e125fa8865: 1d
       d66ee8fb44a53a92: 1d
-      d8091ed6c11e830d: 5m
       d81a435260975a9d: 1d
       d8648f8a13ae2d87: 1d
       d89b7d7bba9ece1c: 1d
@@ -19615,7 +19932,6 @@ families:
       daa6bc9c8d34da4d: 5m
       daf9ffa034ac3465: 1d
       dbc785d7a36d8833: 1d
-      df1518b2071234d4: 1d
       e08e3495d4b7ad87: 1d
       e71501caca3dbaa5: 1d
       e7ae0bab3518585e: 1h
@@ -19623,7 +19939,6 @@ families:
       e94db514f94d59e6: 1h
       eabf8a3475c19c76: 1d
       edc44f6043dcd743: 5m
-      ef32e11756d8a7b2: 5m
       f0d296ec90d2c781: 1d
       f16903b942f2cf3a: 1d
       f23b2e4713493d16: 4h

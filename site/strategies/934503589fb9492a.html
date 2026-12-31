@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/934503589fb9492a.html">Claim page</a> · <a href="../specs/934503589fb9492a.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 4107 trades; profit factor 0.54 at 5 bp per side and 0.69 at 2 bp per side.</li><li><strong>Average return:</strong> -12.15% per trade at 5 bp per side (total return -99.35% at 5 bp, -92.40% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1043.96%, max drawdown 84.00%, annualised 29.72%; strategy annualised -41.56% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>breakout_retest_window = 48</code> — named default <code>BREAKOUT_RETEST_WINDOW = 48</code> in <code>src/backtest/defaults.py</code>.</li><li><code>default_target_r = 2.0</code> — named default <code>DEFAULT_TARGET_R = 2.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>pullback_box_lookback = 288</code> — named default <code>PULLBACK_BOX_LOOKBACK = 288</code> in <code>src/backtest/defaults.py</code>.</li><li><code>pullback_depth_pct = 3.0</code> — named default <code>PULLBACK_DEPTH_PCT = 3.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>stabilization_ma_period = 50</code> — named default <code>STABILIZATION_MA_PERIOD = 50</code> in <code>src/backtest/defaults.py</code>.</li></ul>
+<ul><li><code>breakout_retest_window = 48</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_box_lookback = 288</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>pullback_depth_pct = 3.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>stabilization_ma_period = 50</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: after a close breaks the prior 288-bar (24h) box top, buy a retest within 3% of that box top in the next 48 bars that closes up.</li><li>Default interpretation: the pullback must also touch and close back above the 50-bar SMA as the stability test.</li><li>Default interpretation: stop below the signal bar low, as the claim says to put the stop below the pullback low.</li><li>Default interpretation: plain 2R target when the claim gives only a qualitative take-profit rule.</li><li>Default interpretation: the discretionary stable-pullback and first-divergence conditions are replaced by a 3% pullback to a 24h box top after breakout plus a 50-bar SMA touch.</li></ul>
 <h2>Data and links</h2>

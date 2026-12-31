@@ -4,13 +4,43 @@ title: 5 Swing Trading Strategies for Beginners
 source_url: https://quantifiedstrategies.substack.com/p/5-swing-trading-strategies-for-beginners
 source_type: blog
 published_at: '2026-03-19T10:04:17Z'
-status: blocked
+status: ready
 rule_source: quoted
-blocker: rule
-blocked_reason: The stored quote refers back to "that happens" and does not restate the two-down-day condition; the claim
-  rule describes two consecutive lower closes ending on Monday, and the engine has no entry block for that condition (weekday_pullback
-  checks a close below the prior low, not two lower closes).
 asset: SPY
+venue: yahoo
 timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: close_of_bar
+entry:
+- block: consecutive_lower_closes
+  count: 2
+  weekday: 0
+  basis: 'Stored quote: "the market has to be down two days in a row ending on a Monday. If that happens, you go long at the
+    Monday close."'
+exit:
+- block: prev_high_exit
+  lookback: 1
+  basis: 'Stored quote: "We exit the position when the close rises above yesterday’s high" / "You exit when the close is higher
+    than yesterday’s high."'
+stop:
+  block: none
+  basis: No stop loss is stated in the stored quote.
+target:
+  block: none
+  basis: No price target is stated; the exit is the previous-high rule.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- Blocked by the claims batch runner from rule card docs/strategies/df1518b2071234d4.md.
+- Built by the claims batch runner from rule card docs/strategies/df1518b2071234d4.md.

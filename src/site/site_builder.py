@@ -77,6 +77,12 @@ FAMILY_LABELS = {
     "vix_term_entry": "VIX term structure",
     "ema_vs_past": "EMA vs past price",
     "rolling_vwap_discount": "VWAP discount",
+    "session_vwap_reversion": "Session VWAP reversion",
+    "session_vwap_exit": "Session VWAP exit",
+    "last_hour_extreme_entry": "Last-hour extreme",
+    "consecutive_lower_closes": "Consecutive lower closes",
+    "close_above_prev_close": "Higher close than prior close",
+    "choppiness": "Choppiness Index",
     "body_multiple": "Large-body bar",
     "close_beyond_prev_extreme": "Close beyond prior extreme",
 }
@@ -3162,6 +3168,45 @@ def _render_evidence_gap_fill_section(report: dict[str, Any]) -> list[str]:
     return parts
 
 
+def _render_engine_block_pass_section(report: dict[str, Any]) -> list[str]:
+    engine_pass = report.get("engine_block_pass") or {}
+    if not engine_pass:
+        return []
+    res5 = (engine_pass.get("new_results") or {}).get("5bp") or {}
+    res2 = (engine_pass.get("new_results") or {}).get("2bp") or {}
+    gained = "; ".join(
+        f"{item.get('channel')} ({item.get('counted_before')} -> {item.get('counted_after')} counted rules, +{item.get('gained')})"
+        for item in engine_pass.get("channels_gained_counted_rules") or []
+    ) or "none"
+    held = "; ".join(
+        f"{item.get('claim_id')} ({item.get('channel')}): {item.get('needed')}"
+        for item in engine_pass.get("block_added_but_still_blocked") or []
+    ) or "none"
+    return [
+        "<h2>Missing engine-block pass (2026-12-31)</h2>",
+        f"<p>Of the {esc(engine_pass.get('specs_in_group_before', 0))} specs in the missing engine-block "
+        f"group, {esc(engine_pass.get('specs_now_runnable', 0))} specs are now runnable and ran at 5 bp and "
+        f"2 bp ({esc(engine_pass.get('specs_run_done', 0))} done), producing "
+        f"{esc(engine_pass.get('new_counted_results', 0))} new counted results at both cost levels. "
+        f"Channels that gained a counted rule: <strong>{esc(gained)}</strong>.</p>",
+        f"<p>The Choppiness Index block now exists but {esc(held)} stays blocked. "
+        f"{esc(engine_pass.get('specs_still_blocked_in_group', 0))} specs in "
+        f"{esc(engine_pass.get('remaining_groups', 0))} groups remain blocked because they need a value, "
+        "definition or pattern the stored creator text does not state; the needs are listed in "
+        "<code>docs/backtest-methods.md</code>. No parameter was guessed and no label, threshold, fee, "
+        "cost, cap or multiple-testing N formula was changed.</p>",
+        '<div class="table-wrap"><table><thead><tr><th>New results</th><th class="num">5 bp</th>'
+        '<th class="num">2 bp</th></tr></thead><tbody>',
+        f"<tr><td>Specs done</td><td class=\"num\">{esc(res5.get('done_specs', 0))}</td><td class=\"num\">{esc(res2.get('done_specs', 0))}</td></tr>",
+        f"<tr><td>New counted rules</td><td class=\"num\">{esc(res5.get('counted_rules', 0))}</td><td class=\"num\">{esc(res2.get('counted_rules', 0))}</td></tr>",
+        f"<tr><td>Trades across new counted rules</td><td class=\"num\">{esc(res5.get('counted_rule_trades', 0))}</td><td class=\"num\">{esc(res2.get('counted_rule_trades', 0))}</td></tr>",
+        f"<tr><td>New counted rules with PF &gt; 1</td><td class=\"num\">{esc(res5.get('counted_rules_pf_gt1', 0))} of {esc(res5.get('counted_rules', 0))}</td><td class=\"num\">{esc(res2.get('counted_rules_pf_gt1', 0))} of {esc(res2.get('counted_rules', 0))}</td></tr>",
+        f"<tr><td>Median PF of new counted rules</td><td class=\"num\">{float(res5.get('counted_median_pf') or 0):.4f}</td><td class=\"num\">{float(res2.get('counted_median_pf') or 0):.4f}</td></tr>",
+        f"<tr><td>Trades across all 11 new specs</td><td class=\"num\">{esc(res5.get('all_spec_trades', 0))}</td><td class=\"num\">{esc(res2.get('all_spec_trades', 0))}</td></tr>",
+        "</tbody></table></div>",
+    ]
+
+
 def render_evidence_gaps_page(report: dict[str, Any]) -> str:
     """Render the read-only evidence-gap page from stored files (tables only)."""
     summary = report.get("summary") or {}
@@ -3184,7 +3229,8 @@ def render_evidence_gaps_page(report: dict[str, Any]) -> str:
         "<h2>Summary</h2>",
         '<div class="table-wrap"><table><thead><tr><th>Measure</th><th class="num">Value</th></tr></thead><tbody>',
         f"<tr><td>Tracked channels (canonical, merged aliases)</td><td class=\"num\">{esc(summary.get('tracked_channels', 0))}</td></tr>",
-        f"<tr><td>Main list channels (all black)</td><td class=\"num\">{esc(summary.get('main_channels', 0))}</td></tr>",
+        f"<tr><td>Main list channels</td><td class=\"num\">{esc(summary.get('main_channels', 0))}</td></tr>",
+        f"<tr><td>Main list channels with black label</td><td class=\"num\">{esc(summary.get('main_black_channels', 0))}</td></tr>",
         f"<tr><td>Too little evidence channels</td><td class=\"num\">{esc(summary.get('too_little_channels', 0))}</td></tr>",
         f"<tr><td>Extracted claims (tracked channels)</td><td class=\"num\">{esc(summary.get('extracted_claims', 0))}</td></tr>",
         f"<tr><td>Testable claims extracted</td><td class=\"num\">{esc(summary.get('testable_claims', 0))}</td></tr>",
@@ -3213,6 +3259,7 @@ def render_evidence_gaps_page(report: dict[str, Any]) -> str:
         "<tr><td>What changes no rule?</td><td>No label, threshold, fee, cost, cap or multiple-testing N is changed. Read-only report and page.</td></tr>",
         "</tbody></table></div>",
         *_render_evidence_gap_fill_section(report),
+        *_render_engine_block_pass_section(report),
         "<h2>Every tracked channel</h2>",
         '<p class="muted">A rule card is a markdown page in <code>docs/strategies/</code> with a matching spec. '
         "Counted tested results are the scorecard counted rules. Blocked rule cards count markdown cards whose spec "

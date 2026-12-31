@@ -382,3 +382,114 @@ were not quoted are listed in each spec's `defaults` map and on its rule card.
 Stored TQQQ daily OHLC is split-adjusted, so the fixed 1-tick $0.01 slippage is a
 large fraction of early stored prices; this is visible in that rule's 5 bp and
 2 bp results and no cost assumption was changed.
+
+## Missing engine-block pass (2026-12-31)
+
+The 56 specs in the "Missing engine block or indicator definition" group were
+grouped by the missing block or indicator. Four groups (11 specs, all Quantified
+Strategies) had every rule detail, stop, target and timing stated, so the blocks
+below were added and those specs ran through the normal claims batch runner at
+5 bp and 2 bp. The other groups stay blocked where a creator parameter, level,
+exit or data series is missing; their one-line reasons are unchanged or refined
+without inventing a value. Every new block reads only bars up to the current
+close (no look-ahead); tests are in `tests/test_backtest_missing_blocks.py`.
+
+- **Entry `consecutive_lower_closes(count, weekday)`:** true when each of the
+  last `count` closes is strictly below the close before it (so `count=2` means
+  two consecutive lower closes) and, when `weekday` is present, the current bar
+  is that weekday (`0=Monday`). The count and weekday come from the rule; the
+  mask uses only closes through the current bar. Used by the five Quantified
+  Strategies SPY 1d specs that buy the Monday close after two consecutive lower
+  closes and exit with `prev_high_exit(lookback=1)`, stop `none`, target `none`.
+- **Entry `close_above_prev_close`:** true when the current close is strictly
+  above the prior bar's close; uses only the current and prior close. Used by
+  the three Quantified Strategies SPY 1d short specs that short at the close
+  after a higher close and cover at the next close (`time_exit(bars=1, execution=close)`),
+  stop `none`, target `none`.
+- **Entry `choppiness(period, op, value)` and indicator `choppiness_index`:**
+  standard Bill Dreiss Choppiness Index
+  `100 * log10(sum(TR, period) / (highest_high - lowest_low)) / log10(period)`
+  over the last `period` bars, clipped to 0..100 (`TR` is the repo's
+  `true_range`, first bar uses high-low). The rolling window uses only bars
+  through the current close. The indicator block was added for the stated
+  15-day below-50 filter, but the stored quote for `1f566cb1bc01b34c` states no
+  exit or stop at all (its `exit_rule` field is context-filled from a different
+  Monday-close strategy), so that spec stays blocked until a creator exit/stop
+  is stored rather than guessed.
+- **Entry `session_vwap_reversion(start_time_et, end_time_et, vwap_discount_pct, range_position_max, earlier_vwap_max_pct)`:**
+  for an intraday timeframe, computes the cumulative regular-session VWAP from
+  New York session bars through each close: `VWAP = sum(((high + low + close) / 3) * volume) / sum(volume)`.
+  A bar is a **primary** candidate when its New York timestamp is in
+  `[start_time_et, end_time_et)` (bar start labels; so a 10:00-13:00 window
+  uses bars finishing by 13:00), its close is more than `vwap_discount_pct`
+  below that bar's session VWAP, and its close is above the prior bar's high.
+  Only the first primary candidate in each session is considered; it signals
+  only if its close is in the bottom `range_position_max` fraction of the
+  session's running high-low range so far (0.40 means bottom 40%) and every
+  earlier close in that session was less than `earlier_vwap_max_pct` (1.0%)
+  above its own session VWAP. This encodes the stored QQQ 5m quote with its
+  quoted 10:00-13:00, 0.10%, 40% and 1% values; entry is next bar open. No
+  future session range, high or VWAP is used.
+- **Exit `session_vwap_exit(threshold_pct)`:** true at a close at or above the
+  bar's session VWAP times `(1 + threshold_pct / 100)`; it is filled at the
+  next bar's open (checked on the prior bar's close). The QQQ spec pairs it
+  with the existing `session_end_exit` so a day that never reaches the
+  threshold closes at the regular session close, as the quote states. Both
+  masks use only bars through the current close.
+- **Entry `last_hour_extreme_entry`:** on the last intraday bar of each New
+  York session, long side is true when the session's low occurred in its last
+  hour, and short side is true when the session's high occurred in its last
+  hour. The last hour is the final 60 minutes before the session's last bar
+  ends (`last_bar_timestamp + bar_delta - 1 hour`; 15:00-16:00 ET for a regular
+  09:30-16:00 session, and shortened automatically on a half day); ties count
+  as occurring in that window. It signals at the session close for a next-open
+  entry and uses only that session's completed bars. The two Quantified SPY 5m
+  specs use `time_of_day_exit(time_et=11:30)`, stop `none`, target `none`.
+
+The run added 6 counted results for Quantified Strategies (11 done specs; the
+three duplicate-source Monday-close copies reduce to one counted rule for their
+shared `5 Swing Trading Strategies` article, and duplicate-source copies of the
+short and last-hour rules likewise count once per source). No label, threshold,
+fee, cost, cap or multiple-testing formula changed.
+
+### Grouping of the 56, ordered by specs then distinct channels unlocked
+
+| Group (missing block or indicator) | Specs | Channels unlocked | Status / what is still needed |
+| --- | ---: | ---: | --- |
+| Monday two-lower-close long (`consecutive_lower_closes`) | 5 | 1 | Built and run; 3 counted results after source dedupe |
+| Higher-close short (`close_above_prev_close`) | 3 | 1 | Built and run; 1 counted result after source dedupe |
+| SPY last-hour low/high (`last_hour_extreme_entry`) | 2 | 1 | Built and run; 1 counted result after source dedupe |
+| QQQ 5m session-VWAP reversion (`session_vwap_reversion`, `session_vwap_exit`) | 1 | 1 | Built and run; 1 counted result |
+| Choppiness below 50 + RSI(2) below 20 (`choppiness_index`, `choppiness`) | 1 | 1 | Block and indicator built; spec stays blocked because the stored quote states no exit, stop or target (its `exit_rule` field is context-filled from a different Monday-close strategy) |
+| RSI Divergence (ProRealCode plot/pivot lookback) | 5 | 1 | Needs the indicator's plot/pivot lookback definition or code; settings [3, 40, 70, 20] alone are not enough |
+| Four-stochastic divergence and EMA rider | 4 | 1 | Needs a stochastic-divergence block, clean parameter sets/stop buffer/asset for the garbled examples, and an EMA-rider pattern definition |
+| Lower/upper early-boundary SPY strategy | 3 | 1 | Needs the boundary formula/width deferred to code, hourly VWAP stop and semi-hourly intraday execution rule; one copy also needs portfolio position sizing |
+| Bull/bear flag + four-index SMT divergence | 3 | 1 | Needs flag boundaries, SMT definition and indices, and partial swing-level exit; stop buffer and partial fraction are unstated ranges in some copies |
+| ICT short (sweep of highs + 1h gap + daily gap edge) | 3 | 1 | Needs an asset name, repeatable entry definition and stop/target; the quote gives one example trade and a discretionary combination |
+| VIX breakout SPY (long and short) | 2 | 1 | Needs a VIX breakout threshold, lookback window and VIX series/entry block; the quote states neither threshold nor window |
+| Power-of-tower / John Wick | 2 | 1 | Needs the entry block definition, ATR period and a single target; the target is a 50-100% range |
+| 半神 MACD conditional ATR stop + 1:1 partial exit | 2 | 1 | Needs the conditional 1/2/3 ATR stop by signal-bar range and the remainder exit after a 1:1 partial |
+| 滚仓 leverage-ladder example | 2 | 1 | Needs a repeatable entry signal and leverage/add-on/liquidation modeling; the 1x engine cannot model 50x margin doubling |
+| Fibonacci 50%/61.8% pullback zones | 2 | 1 | Needs a Fibonacci-retracement entry block, numeric stop level/buffer and entry-anchored targets; the quote says "here" for both |
+| Hull MA period + three-consecutive-bullish-days exit | 1 | 1 | Needs the Hull MA period and a three-consecutive-bullish-days exit definition |
+| RSI pullback confirmation | 1 | 1 | Needs the entry confirmation trigger for the stated 5-day RSI 30 pullback / 50 exit / 200-day filter |
+| VWAP extension in daily-ATR units | 1 | 1 | Needs an ATR period, a single target and a block measuring VWAP extension in daily ATR units |
+| Sneaky-pivot sequence | 1 | 1 | Needs the pivot definition (three bars holding the pivot then a close above the prior high) |
+| 9 EMA extension | 1 | 1 | Needs a numeric separation threshold and timeframe; no EMA-distance default exists |
+| QQQ 5m trade box | 1 | 1 | Needs the box top/bottom definition and a midpoint/opposite-side target block |
+| Pitchfork chart pattern | 1 | 1 | Needs a pitchfork sequence definition and asset/timeframe clarification (context names ENQ futures 5m, not QQQ 1h) |
+| PEAD consolidation | 1 | 1 | Needs stored earnings dates, box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback |
+| Box-top double-top/lower-third retest | 1 | 1 | Needs the numeric box lookback and pivot confirmation window, plus a single target rule |
+| Leader-pivot entry | 1 | 1 | Needs the general long-only leader-pivot block definition; the spec currently uses one SOL example on BTC |
+| Intraday parabolic short / VWAP failed bounce | 1 | 1 | Needs the failed-bounce VWAP block, prior-gain and lookback thresholds, and intraday mapping; daily QQQ does not fit |
+| Vegas-tunnel band pullback + 1R partial/EMA676 trailing | 1 | 1 | Needs the Vegas-tunnel entry block, volume-average lookback and the partial-then-EMA676 trailing exit |
+| SMC order-block tutorial | 1 | 1 | Needs an exact order-block definition, entry confirmation, stop buffer and numeric target |
+| Community ADX + chart stop line | 1 | 1 | Needs the correct quoted section, custom community-ADX definition and numeric chart stop line |
+| Percentage stop + 5m entry confirmation | 1 | 1 | Needs a percentage-stop block, numeric "as the stock stabilized" trigger and stored 5m MRVL; only daily MRVL is stored |
+| TSLA SMA periods + trailing stop + portfolio allocation | 1 | 1 | Needs fast/slow SMA periods, a 20% trailing-stop block and the shared 1h/4h/1d portfolio-allocation block (5%/10%/20%) |
+
+Totals: 11 of the 56 specs (4 groups, 1 channel) are now runnable and run; 1 spec
+(1 group) has its missing indicator and block built but stays blocked on an
+unstated exit/stop; 44 specs in 26 groups (7 channels) remain blocked because
+they need a value, definition or pattern that the stored creator text does not
+state, so no parameter was guessed and no spec was run.

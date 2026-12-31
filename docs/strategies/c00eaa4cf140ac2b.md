@@ -38,9 +38,9 @@
 
 Unclear parts were settled with these documented defaults (`interpretation: default`):
 
-- `asset = QQQ` — named default `DEFAULT_ASSET = SPY` in `src/backtest/defaults.py`.
-- `default_target_r = 2.0` — named default `DEFAULT_TARGET_R = 2.0` in `src/backtest/defaults.py`.
-- `timeframe = 15m` — named default `DEFAULT_TIMEFRAME = 1d` in `src/backtest/defaults.py`.
+- `asset = QQQ` — spec default (no named constant in `src/backtest/defaults.py`).
+- `default_target_r = 2.0` — spec default (no named constant in `src/backtest/defaults.py`).
+- `timeframe = 15m` — spec default (no named constant in `src/backtest/defaults.py`).
 
 Other plain-default notes:
 

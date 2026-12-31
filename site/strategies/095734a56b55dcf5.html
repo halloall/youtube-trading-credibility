@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/095734a56b55dcf5.html">Claim page</a> · <a href="../specs/095734a56b55dcf5.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 166 trades; profit factor 0.71 at 5 bp per side and 0.74 at 2 bp per side.</li><li><strong>Average return:</strong> -18.97% per trade at 5 bp per side (total return -29.66% at 5 bp, -25.58% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1043.96%, max drawdown 83.20%, annualised 29.72%; strategy annualised -3.69% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_hold_bars = 5</code> — named default <code>DEFAULT_HOLD_BARS = 5</code> in <code>src/backtest/defaults.py</code>.</li><li><code>huge_volume_pct = 0.9</code> — named default <code>HUGE_VOLUME_PCTL = 0.9</code> in <code>src/backtest/defaults.py</code>.</li><li><code>large_down_day_pct = 0.1</code> — named default <code>LARGE_DOWN_DAY_PCTL = 0.1</code> in <code>src/backtest/defaults.py</code>.</li><li><code>volume_lookback = 20</code> — named default <code>VOLUME_LOOKBACK = 20</code> in <code>src/backtest/defaults.py</code>.</li></ul>
+<ul><li><code>default_hold_bars = 5</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>huge_volume_pct = 0.9</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>large_down_day_pct = 0.1</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>volume_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation of the knife-catch: buy after a large down day (return in the bottom 10% of the last 20 bars) with huge volume (top 10% of the last 20 bars).</li><li>Default interpretation: stop at the signal bar low when the claim gives no numeric stop.</li><li>Default interpretation: exit by time, no fixed target for the quick bounce.</li><li>Default interpretation: quick bounce exits after 5 bars when the claim gives no holding time.</li><li>Default interpretation: knife-catch key-support zones are discretionary, so the rule uses a large down day and huge volume as percentiles of the last 20 bars.</li><li>The RSI/volume divergence variant and the high-multiple variant are not separately coded; this spec tests one documented default reading of the knife-catch.</li></ul>
 <h2>Data and links</h2>

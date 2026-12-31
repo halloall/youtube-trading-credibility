@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/72f7f1619a73a26d.html">Claim page</a> · <a href="../specs/72f7f1619a73a26d.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 373 trades; profit factor 0.71 at 5 bp per side and 0.82 at 2 bp per side.</li><li><strong>Average return:</strong> -11.40% per trade at 5 bp per side (total return -35.73% at 5 bp, -21.92% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1226.48%, max drawdown 82.98%, annualised 9.74%; strategy annualised -1.58% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>exit_ma_type = sma</code> — named default <code>PLAIN_MOVING_AVERAGE_TYPE = sma</code> in <code>src/backtest/defaults.py</code>.</li></ul>
+<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>exit_ma_type = sma</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: the quote states no numeric stop-loss; the article mentions ATR-based bands but gives no values, so use the entry signal bar low as the documented default.</li><li>The article mentions ATR bands without numeric parameters; no ATR threshold is invented. A default signal-bar extreme stop is used for fixed-risk sizing and shown with the default badge.</li></ul>
 <h2>Data and links</h2>

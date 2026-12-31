@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec f63879c3060fa6dc — Jonee de Leon — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec f63879c3060fa6dc — RSI2 Mean Reversion Strategy — QQQ variant</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>f63879c3060fa6dc</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/youtube-1minutemarketmastery.html">Jonee de Leon</a></dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>QQQ</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/f63879c3060fa6dc.html">f63879c3060fa6dc claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/f63879c3060fa6dc.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: f63879c3060fa6dc
+channel: Jonee de Leon
+title: RSI2 Mean Reversion Strategy — QQQ variant
+source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+source_type: video
+published_at: &#x27;2025-11-20T00:00:00Z&#x27;
+status: ready
+rule_source: mixed
+asset: QQQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: ema
+  period: 200
+  relation: above
+  basis: price above the 200 EMA (creator&#x27;s stated trend filter in the video).
+- block: body_majority
+  ma_type: ema
+  period: 10
+  relation: below
+  basis: the candle or majority of the candle body closes below the 10 EMA.
+- block: rsi_threshold
+  period: 2
+  op: &lt;
+  value: 15
+  basis: look down to your RSI period 2 and the line should be below 15.
+exit:
+- block: close_vs_ma_exit
+  ma_type: ema
+  period: 10
+  relation: below
+  basis: you only exit when price closes back below the 10 EMA.
+stop:
+  block: swing_trail
+  pct: 5
+  pivot: 3
+  basis: give it 5% stop-loss from the entry price; move the stop loss to break even
+    at the prior swing high, and keep on trailing your profits for every swing.
+target:
+  block: none
+  basis: no price target stated; the exit is a close below the 10 EMA.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/f63879c3060fa6dc.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

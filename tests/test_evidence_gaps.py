@@ -83,30 +83,38 @@ def test_report_counts_match_files_and_rank():
     summary = report["summary"]
     channels = report["channels"]
 
-    assert summary["tracked_channels"] == 34
-    assert summary["main_channels"] == 6
-    assert summary["too_little_channels"] == 28
+    assert summary["tracked_channels"] == 39
+    assert summary["main_channels"] == 7
+    assert summary["too_little_channels"] == 32
     assert summary["main_black_channels"] == 6
-    assert len(channels) == 34
-    assert summary["extracted_claims"] == 13988
-    assert summary["testable_claims"] == 845
-    assert summary["rule_cards"] == 278
-    assert summary["counted_rules"] == 99
-    assert summary["counted_cards"] == 99
-    assert summary["blocked_rule_cards"] == 109
-    assert summary["blocked_specs"] == 209
-    assert summary["specs_total"] == 378
-    assert summary["done_specs"] == 167
+    assert len(channels) == 39
+    assert summary["extracted_claims"] == 13997
+    assert summary["testable_claims"] == 854
+    assert summary["rule_cards"] == 287
+    assert summary["counted_rules"] == 126
+    assert summary["counted_cards"] == 126
+    assert summary["blocked_rule_cards"] == 98
+    assert summary["blocked_specs"] == 198
+    assert summary["specs_total"] == 387
+    assert summary["done_specs"] == 187
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 100
     assert summary["source_tracked_channels"] == 30
-    assert summary["source_or_rank_name_labels"] == 35
+    assert summary["source_or_rank_name_labels"] == 40
 
-    # No channel has 2 counted rules; two channels have 1 counted rule.
-    assert summary["one_rule_short_channels"] == []
-    assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "已泰"]
-    assert len(summary["three_rules_short_channels"]) == 26
-    assert all(row["counted_rules"] != 2 for row in channels)
+    # Eight channels have 2 counted rules; three channels have 1 counted rule.
+    assert summary["one_rule_short_channels"] == [
+        "Financial Wisdom",
+        "Rayner Teo",
+        "LiberatedStockTrader",
+        "Project Trade",
+        "Algorithmic Trading With Jeff Swanson",
+        "Critical Trading",
+        "Pursuit of Edge",
+        "Jonee de Leon",
+    ]
+    assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "Trading to Freedom", "已泰"]
+    assert len(summary["three_rules_short_channels"]) == 21
 
     # Every per-channel count is the sum of its card/spec/claim status.
     for row in channels:
@@ -143,8 +151,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 209
-    assert sum(group["cards"] for group in groups) == 109
+    assert sum(group["specs"] for group in groups) == 198
+    assert sum(group["cards"] for group in groups) == 98
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -154,14 +162,14 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 56
-    assert biggest["cards"] == 34
+    assert biggest["specs"] == 44
+    assert biggest["cards"] == 22
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     report = build_evidence_gaps(ROOT)
     too = [row for row in report["channels"] if row["gate"] == "too_little"]
-    assert len(too) == 28
+    assert len(too) == 32
     assert all(row["cheapest_step"] == "Creator statement missing" for row in too)
     assert all(row["step_detail"] for row in too)
 
@@ -232,7 +240,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     markdown = build_evidence_gaps_markdown(report)
     assert markdown.startswith("# What would change the list")
     assert "## One-field gap fill pass (2026-12-31)" in markdown
-    assert "**Testable claims (all tracked channels): 838 -> 845**" in markdown
+    assert "**Testable claims (all tracked channels): 847 -> 854**" in markdown
     assert "| timeframe | 298 | 52 | 3 | 295 |" in markdown
     assert "| assets | 234 | 7 | 4 | 230 |" in markdown
     assert "| exit_rule, stop_rule, target_rule | 142 | 0 | 0 | 142 |" in markdown
@@ -241,9 +249,12 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## Too little evidence: distance to 3 counted rules and cheapest step" in markdown
     assert "## Ranked work list: 10 steps" in markdown
     assert "## What is needed from Just" in markdown
-    assert "**0 channels are 1 counted rule from 3**" in markdown
+    assert "**8 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 56" in markdown
+    assert "Missing engine block or indicator definition | 44 | 22 |" in markdown
+    assert "## Missing engine-block pass (2026-12-31)" in markdown
+    assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
+    assert "**44** specs in **26** groups remain blocked" in markdown
     assert len([line for line in markdown.splitlines() if line.startswith("| ") and "|" in line]) > 60
     for row in report["channels"]:
         assert row["channel"].replace("|", "\\|") in markdown
@@ -256,12 +267,13 @@ def test_markdown_report_and_page_renderer_are_complete():
     page = render_evidence_gaps_page(report)
     assert "<h1>What would change the list</h1>" in page
     assert "One-field gap fill pass (2026-12-31)" in page
-    assert "Testable claims (all tracked channels): 838 -&gt; 845" in page
+    assert "Testable claims (all tracked channels): 847 -&gt; 854" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page
     assert "Missing engine block or indicator definition" in page
-    assert "56" in page
+    assert "Missing engine-block pass (2026-12-31)" in page
+    assert "Quantified Strategies (44 -&gt; 50 counted rules, +6)" in page
     assert "<table" in page
     assert "<script" not in page.lower()
     assert "<svg" not in page.lower() and "<canvas" not in page.lower()

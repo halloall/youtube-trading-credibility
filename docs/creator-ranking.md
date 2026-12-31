@@ -1,6 +1,6 @@
 # Creator ranking by evidence
 
-Part 1 has two views of the same 34 tracked channels (30 source-tracked channels plus 4 channels that now appear in forward calls):
+Part 1 has two views of the same 39 tracked channels (30 source-tracked channels plus 9 channels that have scorecards or forward calls):
 
 - `site/creators.html` keeps the current **red / gray / black** label. The
   labels, thresholds, scores and reasons are not changed.
@@ -46,7 +46,7 @@ plus extra tracked, forward and claims channels.
 - **Too little evidence**: channels with 0, 1 or 2 counted tested rules stay in
   the separate table and have no main rank (`rank` is blank in the CSV). They
   keep every raw number and their Evidence-only rank.
-- **Evidence only (`evidence_only_rank`)**: the rank among all 34 channels by
+- **Evidence only (`evidence_only_rank`)**: the rank among all 39 channels by
   the evidence score alone, if the current labels and the evidence gate are
   ignored. It is the separate column that shows where the score disagrees with
   the black / red list. The current label is never used in the score.
@@ -131,68 +131,74 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
 
 ## Agreement with the current labels (2026-12-31 build)
 
-- Current labels unchanged for the original 30 source-tracked channels: **0 red /
-  28 gray / 6 black** at both 5 bp and 2 bp. The 4 extra forward-call channels
-  are gray only.
-- Main ranked list: **6 channels**, all **black** (0 red, 0 gray, 6 black).
-  Too little evidence: **28 channels**, all gray (0 red, 28 gray, 0 black).
-- Channels with counted tested rules: 8 total; 6 are in the main list and 2
-  are in Too little evidence. The two single-rule gray channels are
-  The Algorithmic Advantage (1 rule) and 已泰 (1 rule). They stay visible in
-  the Too little evidence table with shrink 0.04 and their Evidence-only rank.
-- Evidence-only top 10 (labels and gate ignored): **5 black, 5 gray, 0 red**.
+- Current labels: **0 red / 33 gray / 6 black** at both 5 bp and 2 bp.
+- Main ranked list: **7 channels** (0 red, 1 gray, 6 black): Ali Casey |
+  StatOasis is the one gray main-list channel. Too little evidence: **32
+  channels**, all gray (0 red, 32 gray, 0 black).
+- Channels with counted tested rules: 18 total; 7 are in the main list and 11
+  are in Too little evidence. **8 channels have 2 counted rules** and are 1
+  rule short of the 3-rule gate: Financial Wisdom, Rayner Teo,
+  LiberatedStockTrader, Project Trade, Algorithmic Trading With Jeff Swanson,
+  Critical Trading, Pursuit of Edge, Jonee de Leon. **3 channels have 1 counted
+  rule**: The Algorithmic Advantage, Trading to Freedom, 已泰. They stay
+  visible in the Too little evidence table with their shrink and Evidence-only
+  rank.
+- Evidence-only top 10 (labels and gate ignored): **3 black, 7 gray, 0 red**.
 - In Evidence-only order, a gray channel ranks above a black channel in
-  **14 of 168 gray-black pairs (8.3%)**: 美股大数据 (#5), Ali Casey | StatOasis
-  (#6), Swing Trading and Coffee (#7) and Day Trading Geek (#8) sit above both
-  The Rumers (#9) and 罗尼交易指南 (#16); six more gray channels sit above
-  罗尼交易指南 (#16).
+  **37 of 198 gray-black pairs (18.7%)**. Seven gray channels are in the
+  Evidence-only top 10: Ali Casey | StatOasis (#1), Financial Wisdom (#4),
+  Rayner Teo (#6), LiberatedStockTrader (#7), Project Trade (#8), Algorithmic
+  Trading With Jeff Swanson (#9) and Critical Trading (#10).
 - Spearman rank correlation between the evidence score and label verdict
-  (red +1, gray 0, black -1) is **-0.58**. A negative value means the score
+  (red +1, gray 0, black -1) is **-0.41**. A negative value means the score
   order does not reproduce the black = not-recommended ordering.
-- **Disagreement named plainly:** the score disagrees with the labels because
-  the only channels with at least 3 counted tested rules are black channels,
-  so the main list is all black; Evidence only also puts five black channels in
-  the top 10 and puts 14 gray-black pairs above black channels (four low-sample
-  forward-only gray channels above black The Rumers). The gate keeps
-  The Algorithmic Advantage and 已泰 out of the main list, but black channels
-  remain in the main list on tested skill, not on claim volume. The black label
-  stays "not recommended" and no label is changed.
+- **Disagreement named plainly:** the main list is not all black. Ali Casey |
+  StatOasis is gray but ranks #1 on evidence: 4 counted rules, all with PF > 1
+  at both costs, median PF 2.28 / 2.41, shrink 0.64 (fewer than 5 rules; only
+  1 forward call). PyQuant News, Quantified Strategies and 投机实验室 are the
+  black channels in the Evidence-only top 10. The gate keeps the 11 gray
+  channels with 1-2 counted rules in Too little evidence. The black label stays
+  "not recommended" and no label, threshold or N formula is changed.
 
 ### Top 10 by Evidence only
 
-The main list has 6 channels because of the 3-rule gate. The page shows one
+The main list has 7 channels because of the 3-rule gate. The page shows one
 short numbers line for each channel in the Evidence-only top 10:
 
-1. PyQuant News (black, 40.74) — main #1: 9 rules, 55.56% PF >1 at both
-   5 bp and 2 bp, median PF 1.09 / 1.24, shrink 1.00.
-2. Quantified Strategies (black, 15.33) — main #2: 44 rules, 31.82% PF >1 at
+1. Ali Casey | StatOasis (gray, 50.53) — main #1: 4 rules, 100.00% PF >1 at
+   both 5 bp and 2 bp, median PF 2.28 / 2.41, shrink 0.64, 1 forward call,
+   coverage 80.0.
+2. PyQuant News (black, 40.74) — main #2: 9 rules, 55.56% PF >1 at both,
+   median PF 1.09 / 1.24, shrink 1.00.
+3. Quantified Strategies (black, 16.80) — main #3: 50 rules, 34.00% PF >1 at
    both, median PF 0.86 / 0.97, shrink 1.00.
-3. 投机实验室 (black, 13.61) — main #3: 28 rules, 42.86% PF >1 at both,
+4. Financial Wisdom (gray, 14.49) — Too little evidence: 2 rules, 100.00% PF >1
+   at both, median PF 6.26 / 6.38, shrink 0.16, 4 forward calls, coverage 40.0.
+5. 投机实验室 (black, 13.61) — main #4: 28 rules, 42.86% PF >1 at both,
    median PF 0.90 / 1.01, shrink 1.00.
-4. Algomatic Trading Database (black, 11.46) — main #4: 5 rules, 0.00% PF >1
-   at both, median PF 0.80 / 0.92, forward component 48.5.
-5. 美股大数据 (gray, 10.00) — Too little evidence: 0 rules, 15 forward calls
-   (1w n=2 100.00%, 1m n=2 100.00%), forward component 50.0, shrink 0.50.
-6. Ali Casey | StatOasis (gray, 8.00) — Too little evidence: 0 rules, 1 forward
-   call, 4 testable claims with stored data, coverage 80.0.
-7. Swing Trading and Coffee (gray, 7.62) — Too little evidence: 0 rules, 30
-   forward calls (1w n=21 38.10%), forward component 38.1, shrink 1.00.
-8. Day Trading Geek (gray, 7.39) — Too little evidence: 0 rules, 86 forward
-   calls (1w n=83 66.27%), forward component 37.0, shrink 1.00.
-9. The Rumers (black, 5.97) — main #5: 8 rules, 12.50% PF >1 at both,
-   median PF 0.81 / 0.92, shrink 1.00.
-10. The Algorithmic Advantage (gray, 5.69) — Too little evidence: 1 rule,
-   100.00% PF >1 at both, median PF 1.39 / 1.45, shrink 0.04, coverage 40.0.
+6. Rayner Teo (gray, 13.60) — Too little evidence: 2 rules, 100.00% PF >1 at
+   both, median PF 3.91 / 4.20, shrink 0.16, 1 forward call, coverage 40.0.
+7. LiberatedStockTrader (gray, 13.60) — Too little evidence: 2 rules, 100.00%
+   PF >1 at both, median PF 3.76 / 3.96, shrink 0.16, 0 forward calls, coverage
+   40.0.
+8. Project Trade (gray, 13.60) — Too little evidence: 2 rules, 100.00% PF >1 at
+   both, median PF 2.57 / 2.79, shrink 0.16, 0 forward calls, coverage 40.0.
+9. Algorithmic Trading With Jeff Swanson (gray, 12.92) — Too little evidence:
+   2 rules, 100.00% PF >1 at both, median PF 1.79 / 1.96, shrink 0.16, 0
+   forward calls, coverage 40.0.
+10. Critical Trading (gray, 11.96) — Too little evidence: 2 rules, 100.00% PF
+    >1 at both, median PF 1.48 / 1.58, shrink 0.16, 1 forward call, coverage
+    40.0.
 
 ### Counted backtest totals at both costs
 
-The labels and stored results are unchanged. Across the 99 counted tested
-rules (79,302 counted trades):
+The labels and stored results are unchanged. Across the 126 counted tested
+rules (91,714 counted trades):
 
-- At **5 bp**: 34 of 99 rules have PF > 1, median PF 0.85, median total return
-  -13.57%.
-- At **2 bp**: 45 of 99 rules have PF > 1, median PF 0.97, median total return
-  -2.14%.
+- At **5 bp**: 55 of 126 rules have PF > 1, median PF 0.92, median total return
+  -8.90%.
+- At **2 bp**: 67 of 126 rules have PF > 1, median PF 1.03, median total return
+  +3.37%.
 
 Every backtest number is reported at both 5 bp and 2 bp, and no result is
 investment advice.

@@ -79,6 +79,11 @@ ALLOWED_ENTRY_BLOCKS = (
     "aux_asset_down",
     "psar",
     "body_majority",
+    "consecutive_lower_closes",
+    "close_above_prev_close",
+    "choppiness",
+    "session_vwap_reversion",
+    "last_hour_extreme_entry",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -112,6 +117,7 @@ ALLOWED_EXIT_BLOCKS = (
     "close_vs_ma_exit",
     "rolling_close_highest_exit",
     "psar_exit",
+    "session_vwap_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
@@ -455,6 +461,51 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(block.get("ma_type", "ema") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
             _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
             _require(block.get("relation", "auto") in ("above", "below", "auto"), f"{prefix}.relation is invalid")
+        elif kind == "consecutive_lower_closes":
+            count = block.get("count")
+            _require(_is_int(count) and 1 <= count <= 250, f"{prefix}.count must be an integer 1..250")
+            if "weekday" in block:
+                weekday = block.get("weekday")
+                _require(
+                    _is_int(weekday) and 0 <= weekday <= 6,
+                    f"{prefix}.weekday must be an integer 0..6 (Monday=0)",
+                )
+        elif kind == "close_above_prev_close":
+            pass
+        elif kind == "choppiness":
+            period = block.get("period")
+            _require(_is_int(period) and period >= 2, f"{prefix}.period must be an integer >= 2")
+            _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+            value = block.get("value")
+            _require(_is_number(value) and 0 < float(value) < 100, f"{prefix}.value must be between 0 and 100")
+        elif kind == "session_vwap_reversion":
+            _require(timeframe in ("5m", "15m", "1h"), f"{prefix}.session_vwap_reversion requires an intraday timeframe")
+            start_time = block.get("start_time_et")
+            end_time = block.get("end_time_et")
+            _require(
+                isinstance(start_time, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", start_time) is not None,
+                f"{prefix}.start_time_et must be HH:MM (24-hour New York time)",
+            )
+            _require(
+                isinstance(end_time, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", end_time) is not None,
+                f"{prefix}.end_time_et must be HH:MM (24-hour New York time)",
+            )
+            _require(str(start_time) < str(end_time), f"{prefix}.start_time_et must be earlier than end_time_et")
+            for pname, lower, upper in (
+                ("vwap_discount_pct", 0.0, 100.0),
+                ("range_position_max", 0.0, 1.0),
+                ("earlier_vwap_max_pct", 0.0, 1000.0),
+            ):
+                _require(pname in block, f"{prefix}.{pname} is required")
+                val = block.get(pname)
+                _require(
+                    _is_number(val) and lower < float(val) <= upper,
+                    f"{prefix}.{pname} must be in ({lower}, {upper}]",
+                )
+            if "range_position_max" in block and _is_number(block.get("range_position_max")):
+                _require(float(block.get("range_position_max")) <= 1.0, f"{prefix}.range_position_max must be <= 1")
+        elif kind == "last_hour_extreme_entry":
+            _require(timeframe in ("5m", "15m", "1h"), f"{prefix}.last_hour_extreme_entry requires an intraday timeframe")
         elif kind in ("opex_week_entry", "opex_day_entry"):
             pass
         elif kind == "month_flow_schedule":
@@ -746,6 +797,13 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(block.get("relation", "above") in ("above", "below"), f"exit[{idx}].relation must be above or below")
         if block.get("block") == "session_end_exit":
             _require(timeframe != "1d", f"exit[{idx}].session_end_exit requires an intraday timeframe")
+        if block.get("block") == "session_vwap_exit":
+            _require(timeframe in ("5m", "15m", "1h"), f"exit[{idx}].session_vwap_exit requires an intraday timeframe")
+            threshold = block.get("threshold_pct")
+            _require(
+                _is_number(threshold) and float(threshold) > 0,
+                f"exit[{idx}].threshold_pct must be a positive number",
+            )
         if block.get("block") == "macd_cross_exit":
             fast = block.get("fast", 12)
             slow = block.get("slow", 26)

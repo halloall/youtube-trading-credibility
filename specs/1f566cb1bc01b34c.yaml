@@ -7,8 +7,9 @@ published_at: '2026-03-12T11:32:35Z'
 status: blocked
 rule_source: quoted
 blocker: rule
-blocked_reason: The rule needs a 15-day Choppiness Index below 50 filter together with RSI(2) below 20; the engine has no
-  Choppiness Index block, and defaults.py has no default for it.
+blocked_reason: The 15-day Choppiness Index block now exists, but the stored quote
+  states no exit, stop or target; its exit_rule field is context-filled from a different
+  Monday-close strategy, so the rule cannot run without guessing an exit.
 asset: GLD
 timeframe: 1d
 notes:

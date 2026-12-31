@@ -662,6 +662,29 @@ def parabolic_sar(
     return sar, trend
 
 
+def choppiness_index(high: Any, low: Any, close: Any, period: int = 15) -> np.ndarray:
+    """Choppiness Index (Bill Dreiss), 0..100; first valid value at index `period - 1`.
+
+    CI = 100 * log10(sum(TR, period) / (highest_high - lowest_low)) / log10(period).
+    Uses true range and the rolling high/low over the same window, so only bars
+    up to the current one are read.
+    """
+    h, l, c = _arr(high), _arr(low), _arr(close)
+    p = _check_period(period)
+    n = len(c)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if p < 2 or n < p:
+        return out
+    tr = true_range(h, l, c)
+    tr_sum = pd.Series(tr).rolling(p, min_periods=p).sum().to_numpy(dtype=np.float64)
+    hi = pd.Series(h).rolling(p, min_periods=p).max().to_numpy(dtype=np.float64)
+    lo = pd.Series(l).rolling(p, min_periods=p).min().to_numpy(dtype=np.float64)
+    span = hi - lo
+    valid = np.isfinite(tr_sum) & np.isfinite(span) & (span > 0) & (tr_sum > 0)
+    out[valid] = 100.0 * np.log10(tr_sum[valid] / span[valid]) / np.log10(float(p))
+    return np.clip(out, 0.0, 100.0)
+
+
 def linreg_slope(values: Any, period: int = 3) -> np.ndarray:
     """Rolling linear-regression slope over the last `period` values.
 

@@ -78,6 +78,9 @@ OHLC_ENTRY_BLOCKS = frozenset(
         "open_gap_below",
         "body_majority",
         "psar",
+        "choppiness",
+        "session_vwap_reversion",
+        "last_hour_extreme_entry",
     }
 )
 OHLC_EXIT_BLOCKS = frozenset(
@@ -89,6 +92,7 @@ OHLC_EXIT_BLOCKS = frozenset(
         "next_open_exit",
         "fpo_exit",
         "psar_exit",
+        "session_vwap_exit",
     }
 )
 OHLC_STOP_BLOCKS = frozenset(
@@ -1500,12 +1504,190 @@ def _shift_mask_forward(mask: np.ndarray, offset: int) -> np.ndarray:
     return out
 
 
+def _et_minutes(text: str) -> int:
+    hh, mm = [int(x) for x in str(text).split(":")]
+    return hh * 60 + mm
+
+
+def _session_vwap_arrays(ctx: dict[str, Any]) -> tuple[np.ndarray, pd.DatetimeIndex, np.ndarray, np.ndarray, np.ndarray]:
+    """Cumulative regular-session VWAP and running high/low, known at each bar close."""
+    key = "_session_vwap_arrays"
+    cached = ctx.get(key)
+    if cached is not None:
+        return cached
+    idx = pd.DatetimeIndex(ctx["index"])
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    dates = np.asarray([d.date() for d in et])
+    h, l, c, vol = ctx["high"], ctx["low"], ctx["close"], ctx["volume"]
+    n = len(c)
+    vwap = np.full(n, np.nan, dtype=np.float64)
+    run_hi = np.full(n, np.nan, dtype=np.float64)
+    run_lo = np.full(n, np.nan, dtype=np.float64)
+    cur = None
+    pv = 0.0
+    sv = 0.0
+    hi = -np.inf
+    lo = np.inf
+    for i in range(n):
+        if cur is None or dates[i] != cur:
+            cur = dates[i]
+            pv = 0.0
+            sv = 0.0
+            hi = -np.inf
+            lo = np.inf
+        typical = (h[i] + l[i] + c[i]) / 3.0
+        volume = vol[i] if np.isfinite(vol[i]) and vol[i] > 0 else 0.0
+        pv += typical * volume
+        sv += volume
+        vwap[i] = pv / sv if sv > 0 else np.nan
+        if np.isfinite(h[i]):
+            hi = max(hi, float(h[i]))
+        if np.isfinite(l[i]):
+            lo = min(lo, float(l[i]))
+        run_hi[i] = hi
+        run_lo[i] = lo
+    out = (dates, et, vwap, run_hi, run_lo)
+    ctx[key] = out
+    return out
+
+
+def _session_vwap_reversion_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    dates, et, vwap, run_hi, run_lo = _session_vwap_arrays(ctx)
+    n = ctx["n"]
+    c, h = ctx["close"], ctx["high"]
+    start = _et_minutes(block["start_time_et"])
+    end = _et_minutes(block["end_time_et"])
+    minutes = et.hour.to_numpy() * 60 + et.minute.to_numpy()
+    in_window = (minutes >= start) & (minutes < end)
+    discount = float(block["vwap_discount_pct"]) / 100.0
+    range_max = float(block["range_position_max"])
+    earlier_max = float(block["earlier_vwap_max_pct"]) / 100.0
+    primary = np.zeros(n, dtype=bool)
+    for i in range(1, n):
+        if dates[i] != dates[i - 1]:
+            continue
+        if not (np.isfinite(c[i]) and np.isfinite(vwap[i]) and np.isfinite(h[i - 1])):
+            continue
+        primary[i] = bool(
+            in_window[i]
+            and c[i] < vwap[i] * (1.0 - discount)
+            and c[i] > h[i - 1]
+        )
+    earlier_ok = np.zeros(n, dtype=bool)
+    cur = None
+    ok = True
+    for i in range(n):
+        if cur is None or dates[i] != cur:
+            cur = dates[i]
+            ok = True
+        earlier_ok[i] = ok
+        if not (np.isfinite(c[i]) and np.isfinite(vwap[i]) and c[i] < vwap[i] * (1.0 + earlier_max)):
+            ok = False
+    mask = np.zeros(n, dtype=bool)
+    s = 0
+    while s < n:
+        e = s
+        while e + 1 < n and dates[e + 1] == dates[s]:
+            e += 1
+        for i in range(s + 1, e + 1):
+            if not primary[i]:
+                continue
+            span = float(run_hi[i] - run_lo[i]) if np.isfinite(run_hi[i]) and np.isfinite(run_lo[i]) else np.nan
+            if earlier_ok[i] and np.isfinite(span) and span > 0:
+                pos = (float(c[i]) - float(run_lo[i])) / span
+                if pos <= range_max:
+                    mask[i] = True
+            break
+        s = e + 1
+    return mask
+
+
+def _session_vwap_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    _, _, vwap, _, _ = _session_vwap_arrays(ctx)
+    c = ctx["close"]
+    threshold = float(block["threshold_pct"]) / 100.0
+    return np.isfinite(c) & np.isfinite(vwap) & (c >= vwap * (1.0 + threshold))
+
+
+def _last_hour_extreme_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
+    idx = pd.DatetimeIndex(ctx["index"])
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    dates = np.asarray([d.date() for d in et])
+    h, l = ctx["high"], ctx["low"]
+    n = ctx["n"]
+    mask = np.zeros(n, dtype=bool)
+    bar_delta = ctx["bar_delta"]
+    s = 0
+    while s < n:
+        e = s
+        while e + 1 < n and dates[e + 1] == dates[s]:
+            e += 1
+        cutoff = idx[e] + bar_delta - pd.Timedelta(hours=1)
+        last = [j for j in range(s, e + 1) if idx[j] >= cutoff]
+        if last:
+            if side == "long":
+                day_low = float(np.nanmin(l[s : e + 1]))
+                last_low = float(np.nanmin(l[last]))
+                if np.isfinite(day_low) and np.isfinite(last_low) and last_low <= day_low + 1e-12:
+                    mask[e] = True
+            else:
+                day_high = float(np.nanmax(h[s : e + 1]))
+                last_high = float(np.nanmax(h[last]))
+                if np.isfinite(day_high) and np.isfinite(last_high) and last_high >= day_high - 1e-12:
+                    mask[e] = True
+        s = e + 1
+    return mask
+
+
+def _consecutive_lower_closes_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    c = ctx["close"]
+    n = ctx["n"]
+    count = int(block["count"])
+    mask = np.zeros(n, dtype=bool)
+    if n > count:
+        for i in range(count, n):
+            ok = True
+            for k in range(1, count + 1):
+                if not (np.isfinite(c[i - k + 1]) and np.isfinite(c[i - k]) and c[i - k + 1] < c[i - k]):
+                    ok = False
+                    break
+            mask[i] = ok
+    weekday = block.get("weekday")
+    if weekday is not None:
+        idx = pd.DatetimeIndex(ctx["index"])
+        idx = idx.tz_convert("UTC") if idx.tz is not None else idx.tz_localize("UTC")
+        mask &= idx.day_of_week.to_numpy() == int(weekday)
+    return mask
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
     c = ctx["close"]
     if kind == "always":
         return np.ones(n, dtype=bool)
+    if kind == "consecutive_lower_closes":
+        return _consecutive_lower_closes_mask(block, ctx)
+    if kind == "close_above_prev_close":
+        prev = _prev(c)
+        return np.isfinite(c) & np.isfinite(prev) & (c > prev)
+    if kind == "choppiness":
+        values = ind.choppiness_index(
+            ctx["high"], ctx["low"], c, int(block.get("period", 15))
+        )
+        return _compare(values, str(block["op"]), float(block["value"]))
+    if kind == "session_vwap_reversion":
+        return _session_vwap_reversion_mask(block, ctx)
+    if kind == "last_hour_extreme_entry":
+        return _last_hour_extreme_mask(block, ctx, side)
     if kind in ("calendar_entry", "futures_expiration_entry"):
         return _event_mask(block, ctx)
     if kind == "pair_flip":
@@ -2045,6 +2227,8 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
         return _vix_term_exit_mask(block, ctx)
     if kind == "time_of_day_exit":
         return _time_of_day_exit_mask(block, ctx)
+    if kind == "session_vwap_exit":
+        return _session_vwap_exit_mask(block, ctx)
     if kind == "hma_exit":
         return _hma_trend_mask(block, ctx)
     if kind == "macd_hist_hook_exit":
@@ -2208,7 +2392,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     ctx["exit_next_open_masks"] = [
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
-        if b.get("block") in ("prev_close_exit", "next_open_exit")
+        if b.get("block") in ("prev_close_exit", "next_open_exit", "session_vwap_exit")
         or (
             b.get("block") == "rsi_exit"
             and b.get("execution", "close") == "next_open"

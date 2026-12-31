@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec c6a81367529614d3 — LiberatedStockTrader — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec c6a81367529614d3 — Is the S&amp;P 500 200-Day Moving Average Profitable? I Test It</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>c6a81367529614d3</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/web-liberatedstocktrader.html">LiberatedStockTrader</a></dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/c6a81367529614d3.html">c6a81367529614d3 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/c6a81367529614d3.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: c6a81367529614d3
+channel: LiberatedStockTrader
+title: Is the S&amp;P 500 200-Day Moving Average Profitable? I Test It
+source_url: https://www.liberatedstocktrader.com/200-day-moving-average
+source_type: blog
+published_at: &#x27;2025-09-15T00:00:00Z&#x27;
+status: ready
+rule_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: above
+  basis: buy when Close &gt; greater than &gt; SMA(200, 0, Close).
+exit:
+- block: close_vs_ma_exit
+  ma_type: sma
+  period: 200
+  relation: below
+  basis: sell when Close &lt; less than &gt; SMA(200, 0, Close).
+stop:
+  block: none
+  basis: no stop-loss in the stated backtest; only the close versus the 200-day SMA
+    is used.
+target:
+  block: none
+  basis: no price target stated; the exit is a close below the 200-day simple moving
+    average.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Built by the claims batch runner from rule card docs/strategies/c6a81367529614d3.md.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

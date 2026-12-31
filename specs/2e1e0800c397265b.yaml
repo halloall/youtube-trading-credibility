@@ -4,13 +4,40 @@ title: Does Short Selling Work Better in Bear Markets? A Backtest
 source_url: https://quantifiedstrategies.substack.com/p/does-short-selling-work-better-in
 source_type: blog
 published_at: '2026-12-02T09:21:34Z'
-status: blocked
+status: ready
 rule_source: quoted
-blocker: rule
-blocked_reason: The rule shorts SPY at the close when today close is higher than yesterday close and covers at the next close,
-  but the engine has no entry block for a simple higher daily close. The prev_close_break block requires a prior candle colour
-  and a break of the prior close, which is a different entry.
 asset: SPY
+venue: yahoo
 timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: short
+entry_timing: close_of_bar
+entry:
+- block: close_above_prev_close
+  basis: 'Stored quote: "If today’s close is higher than yesterday’s close, short SPY at the close."'
+exit:
+- block: time_exit
+  bars: 1
+  execution: close
+  basis: 'Stored quote: "Cover the short position at the close of the following trading day."'
+stop:
+  block: none
+  basis: 'Stored quote: "We have no stop-loss..."'
+target:
+  block: none
+  basis: 'Stored quote: "no stop-loss, profit target... or additional entry conditions."'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- Blocked by the claims batch runner from rule card docs/strategies/2e1e0800c397265b.md.
+- Built by the claims batch runner from rule card docs/strategies/2e1e0800c397265b.md.

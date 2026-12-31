@@ -22,6 +22,7 @@ EVIDENCE_GAPS_TITLE = "What would change the list"
 RANK_CSV = Path("data") / "scorecards" / "creator_rank.csv"
 SCORECARD_INDEX = Path("data") / "scorecards" / "index.json"
 SUMMARY_JSON = Path("data") / "backtest" / "summary.json"
+ENGINE_BLOCK_PASS = Path("data") / "backtest" / "engine_block_pass.json"
 CLAIMS_INDEX = Path("data") / "claims" / "index.jsonl"
 GAP_FILL_REPORT = Path("data") / "claims" / "gap_fill_report.json"
 STRATEGY_DIR = Path("docs") / "strategies"
@@ -796,6 +797,7 @@ def build_evidence_gaps(root: str | Path = ".") -> dict[str, Any]:
 
     report: dict[str, Any] = {
         "summary": summary_block,
+        "engine_block_pass": _read_json(root_path / ENGINE_BLOCK_PASS),
         "channels": channel_rows,
         "blocked_reasons": blocked_groups,
         "owner_decisions": [
@@ -837,7 +839,8 @@ def build_evidence_gaps_markdown(report: dict[str, Any]) -> str:
         "| Measure | Value |",
         "| --- | ---: |",
         f"| Tracked channels in this report (canonical, merged aliases) | {summary.get('tracked_channels', 0)} |",
-        f"| Main list channels (all black) | {summary.get('main_channels', 0)} |",
+        f"| Main list channels | {summary.get('main_channels', 0)} |",
+        f"| Main list channels with black label | {summary.get('main_black_channels', 0)} |",
         f"| Too little evidence channels | {summary.get('too_little_channels', 0)} |",
         f"| Extracted claims (tracked channels) | {summary.get('extracted_claims', 0)} |",
         f"| Testable claims extracted | {summary.get('testable_claims', 0)} |",
@@ -860,7 +863,16 @@ def build_evidence_gaps_markdown(report: dict[str, Any]) -> str:
         "merges those aliases so each real tracked channel is one row; no channel is dropped.",
         "",
     ]
-    if not one_short:
+    if one_short:
+        lines.extend(
+            [
+                f"**{len(one_short)} channels are 1 counted rule from 3** (2 counted rules): "
+                + ", ".join(one_short)
+                + ".",
+                "",
+            ]
+        )
+    else:
         lines.extend(
             [
                 f"No channel has 2 counted tested rules, so **0 channels are 1 counted rule from 3**. "
@@ -976,6 +988,55 @@ def build_evidence_gaps_markdown(report: dict[str, Any]) -> str:
                 "`no_asset_stated` 225, `no_exit_or_stop_stated` 142, `ambiguous_timeframe` 12, "
                 "`ambiguous_asset` 2. The `exit_rule, stop_rule, target_rule` group has 0 fills: "
                 "no claim-local quote/context sentence gives one plausible explicit exit or stop.",
+                "",
+            ]
+        )
+
+    engine_pass = report.get("engine_block_pass") or {}
+    if engine_pass:
+        res5 = (engine_pass.get("new_results") or {}).get("5bp") or {}
+        res2 = (engine_pass.get("new_results") or {}).get("2bp") or {}
+        gained = engine_pass.get("channels_gained_counted_rules") or []
+        gained_text = "; ".join(
+            f"{item.get('channel')} ({item.get('counted_before')} -> {item.get('counted_after')} counted rules, +{item.get('gained')})"
+            for item in gained
+        ) or "none"
+        held = engine_pass.get("block_added_but_still_blocked") or []
+        held_text = "; ".join(
+            f"{item.get('claim_id')} ({item.get('channel')}): {item.get('needed')}"
+            for item in held
+        ) or "none"
+        lines.extend(
+            [
+                "## Missing engine-block pass (2026-12-31)",
+                "",
+                f"Of the **{engine_pass.get('specs_in_group_before', 0)}** specs in the "
+                "`Missing engine block or indicator definition` group, "
+                f"**{engine_pass.get('specs_now_runnable', 0)}** specs are now runnable and ran through the normal "
+                f"claims batch runner at 5 bp and 2 bp ({engine_pass.get('specs_run_done', 0)} done). "
+                f"They produced **{engine_pass.get('new_counted_results', 0)} new counted results** at both cost levels. "
+                f"Channels that gained a counted rule: **{gained_text}**.",
+                "",
+                f"Blocks and the Choppiness Index indicator were added in the normal engine, with definitions and "
+                "no-look-ahead notes in `docs/backtest-methods.md` and tests in "
+                "`tests/test_backtest_missing_blocks.py`. One block group "
+                f"({held_text}) now has its missing indicator but stays blocked because no exit/stop is stated; "
+                f"**{engine_pass.get('specs_still_blocked_in_group', 0)}** specs in "
+                f"**{engine_pass.get('remaining_groups', 0)}** groups remain blocked because they need a value, "
+                "definition or pattern the stored creator text does not state (the per-group needs are listed in "
+                "`docs/backtest-methods.md`). No parameter was guessed.",
+                "",
+                "| New results | 5 bp | 2 bp |",
+                "| --- | ---: | ---: |",
+                f"| Specs done | {res5.get('done_specs', 0)} | {res2.get('done_specs', 0)} |",
+                f"| New counted rules | {res5.get('counted_rules', 0)} | {res2.get('counted_rules', 0)} |",
+                f"| Trades across new counted rules | {res5.get('counted_rule_trades', 0)} | {res2.get('counted_rule_trades', 0)} |",
+                f"| New counted rules with PF > 1 | {res5.get('counted_rules_pf_gt1', 0)} of {res5.get('counted_rules', 0)} | {res2.get('counted_rules_pf_gt1', 0)} of {res2.get('counted_rules', 0)} |",
+                f"| Median PF of new counted rules | {float(res5.get('counted_median_pf') or 0):.4f} | {float(res2.get('counted_median_pf') or 0):.4f} |",
+                f"| Trades across all 11 new specs | {res5.get('all_spec_trades', 0)} | {res2.get('all_spec_trades', 0)} |",
+                f"| New specs with PF > 1 | {res5.get('all_specs_pf_gt1', 0)} of {res5.get('done_specs', 0)} | {res2.get('all_specs_pf_gt1', 0)} of {res2.get('done_specs', 0)} |",
+                "",
+                "No label, verdict threshold, band definition, fee, cost, cap or multiple-testing N formula was changed.",
                 "",
             ]
         )

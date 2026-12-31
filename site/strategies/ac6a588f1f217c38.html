@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="126">Scorecard computed on <strong>2026-12-31</strong> · <strong>126</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/ac6a588f1f217c38.html">Claim page</a> · <a href="../specs/ac6a588f1f217c38.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 375 trades; profit factor 0.82 at 5 bp per side and 0.90 at 2 bp per side.</li><li><strong>Average return:</strong> -9.89% per trade at 5 bp per side (total return -32.68% at 5 bp, -17.63% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1578.49%, max drawdown 56.48%, annualised 8.67%; strategy annualised -1.16% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>asset = SPY</code> — named default <code>DEFAULT_ASSET = SPY</code> in <code>src/backtest/defaults.py</code>.</li><li><code>breakout_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — named default <code>DEFAULT_TARGET_R = 2.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>timeframe = 1d</code> — named default <code>DEFAULT_TIMEFRAME = 1d</code> in <code>src/backtest/defaults.py</code>.</li></ul>
+<ul><li><code>asset = SPY</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>breakout_lookback = 20</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>timeframe = 1d</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation: buy a close above the prior 20-bar high as the breakout of the consolidation range.</li><li>Default interpretation: stop below the signal bar low when the breakout base low is not numeric.</li><li>Default interpretation: plain 2R target when the claim names only a qualitative resistance target.</li><li>Default interpretation: the claim names no asset; SPY daily is the default market and timeframe.</li></ul>
 <h2>Data and links</h2>
