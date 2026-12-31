@@ -1,0 +1,15 @@
+claim_id: b5ef2243a76d7b93
+channel: Quantified Strategies
+title: Systematic Intraday Trend-Following Strategy
+source_url: https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following
+source_type: blog
+published_at: '2026-02-23T09:30:28Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: 'The same article rule as 1247869344578033: the boundary formula and width are deferred to code, and the hourly
+  VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.'
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/b5ef2243a76d7b93.md.

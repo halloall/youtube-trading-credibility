@@ -1,0 +1,15 @@
+claim_id: f63337e73d146b44
+channel: Quantified Strategies
+title: Systematic Intraday Trend-Following Strategy
+source_url: https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following
+source_type: blog
+published_at: '2026-02-23T09:30:28Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based
+  position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
+asset: SPY
+timeframe: 1d
+notes:
+- Blocked by the claims batch runner from rule card docs/strategies/f63337e73d146b44.md.

@@ -1,8 +1,21 @@
 {
   "schema": "claims-batch-state-v1",
-  "updated_at": "2026-12-30T23:52:26+00:00",
+  "updated_at": "2026-12-31T02:39:58+00:00",
   "index_dirty": false,
   "claims": {
+    "00858751e26b8a58": {
+      "card_path": "docs/strategies/00858751e26b8a58.md",
+      "card_sha256": "0786c88b4ca29d3b9b883d7d4c680a902f684b661722f25a7107d34b58db027e",
+      "spec_path": "specs/00858751e26b8a58.yaml",
+      "cluster_id": "cl_c777cca8ad6b",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "00ceae5d241dc51e": {
       "card_path": "docs/strategies/00ceae5d241dc51e.md",
       "card_sha256": "d49a1d44a24f796d8ffb912ccecbdb83fd3823bc4ca4eb62005067aace85993d",
@@ -107,6 +120,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "1247869344578033": {
+      "card_path": "docs/strategies/1247869344578033.md",
+      "card_sha256": "9067678856eb9b0e13c3f74880a44593ec8686d3269f33fe7f0e7c9e6f0934ba",
+      "spec_path": "specs/1247869344578033.yaml",
+      "cluster_id": "cl_5d14b6d491c1",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The post states the boundary inputs (average move from the open over the past 14 days, adjusted for overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "1258b86e0c657bf6": {
       "card_path": "docs/strategies/1258b86e0c657bf6.md",
       "card_sha256": "2dc9c68bf07c5166acccf67950dbf998e818ab3b94beec3edbca4e1edf189e60",
@@ -198,6 +224,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "1fd9812efa6fdce7": {
+      "card_path": "docs/strategies/1fd9812efa6fdce7.md",
+      "card_sha256": "cd1da09b1505800aaecf6a0a1f70f3953c094aefefe1e1675c7886b0773a2b6e",
+      "spec_path": "specs/1fd9812efa6fdce7.yaml",
+      "cluster_id": "cl_f96e0823540d",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset and gives only the short EMA-pullback (bearish rider) entry; the four stochastic indicators' parameter sets are garbled and no engine block models stochastic divergence or the EMA rider pattern, so no executable entry, stop or target is stated.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "20b226096625e9ae": {
       "card_path": "docs/strategies/20b226096625e9ae.md",
       "card_sha256": "fc362cdc1ac69160d25c3445b574316a73fbc3af22f944427a77a58774c7dd3d",
@@ -276,6 +315,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:51:47+00:00"
     },
+    "2898e44b7bd296ec": {
+      "card_path": "docs/strategies/2898e44b7bd296ec.md",
+      "card_sha256": "9fd409611af0d79138482c81e55e739068c7ee66f13404a2e922635275902ead",
+      "spec_path": "specs/2898e44b7bd296ec.yaml",
+      "cluster_id": "cl_2060e553f537",
+      "status": "blocked",
+      "tested": false,
+      "reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "2e1e0800c397265b": {
       "card_path": "docs/strategies/2e1e0800c397265b.md",
       "card_sha256": "31801aa8cd4a04ff99a77b0c5da816de65a513595c29d24b59ec718832fe00c3",
@@ -315,6 +367,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "3413977e6a0838f8": {
+      "card_path": "docs/strategies/3413977e6a0838f8.md",
+      "card_sha256": "dd5a4b5d28e90284ab70e440a6bf5e5e3263c9c4b169488ef4a2007f8b2af7ca",
+      "spec_path": "specs/3413977e6a0838f8.yaml",
+      "cluster_id": "cl_c777cca8ad6b",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "351e9054b38ecd7c": {
       "card_path": "docs/strategies/351e9054b38ecd7c.md",
       "card_sha256": "d3e9e0180ad012290c641b1f523a23a4a2f43e655061345c6250e48e84fada0c",
@@ -340,6 +405,19 @@
       "result_path": null,
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
+    },
+    "4137deae1b4465da": {
+      "card_path": "docs/strategies/4137deae1b4465da.md",
+      "card_sha256": "cc1cc7a67cf5d944c3f48e5e1dc4988f7d69dc4c6d895f637d59bfd651704f70",
+      "spec_path": "specs/4137deae1b4465da.yaml",
+      "cluster_id": "cl_f96e0823540d",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset; the short entry needs four stochastic oscillators with garbled parameter sets and bearish divergence that no engine block models (only RSI divergence exists), and the target is an unspecified fixed proportion.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "4160014c91f78678": {
       "card_path": "docs/strategies/4160014c91f78678.md",
@@ -379,6 +457,32 @@
       "result_path": "data/backtest/42afae44046413c2.json",
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:51:49+00:00"
+    },
+    "44453f76aec71ee9": {
+      "card_path": "docs/strategies/44453f76aec71ee9.md",
+      "card_sha256": "ec62ae1c20de12edf3553dffc7f4245eb09cd2ecca8e4b772210c3fe862f9371",
+      "spec_path": "specs/44453f76aec71ee9.yaml",
+      "cluster_id": "cl_9b7db632b061",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is the 半神 MACD 4h example plus the ATR(14) stop-distance tier; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
+    "46e019435d3ecf7e": {
+      "card_path": "docs/strategies/46e019435d3ecf7e.md",
+      "card_sha256": "bb348569e8c3370c519599f71d88b08a323b63b633fcf1485f9e865cc1301be8",
+      "spec_path": "specs/46e019435d3ecf7e.yaml",
+      "cluster_id": "cl_c602265c848e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote states a 50x perpetual leverage ladder (margin doubling, leverage cuts from 50x to 5x, liquidation near a 1.5% drop) with no entry signal; the engine caps notional at 1x equity and models no leverage ladder, add-on or liquidation.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "46e6effcb0c24091": {
       "card_path": "docs/strategies/46e6effcb0c24091.md",
@@ -549,6 +653,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "60e8393e10c8a7b1": {
+      "card_path": "docs/strategies/60e8393e10c8a7b1.md",
+      "card_sha256": "11561619f33a4de8a06c9b5fa54a55a6ce00eed2941b12fc9ed3ae5928964340",
+      "spec_path": "specs/60e8393e10c8a7b1.yaml",
+      "cluster_id": "cl_c777cca8ad6b",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "6c1dc7bcac0e9d74": {
       "card_path": "docs/strategies/6c1dc7bcac0e9d74.md",
       "card_sha256": "64fa81a7b9a66a4b2be568e4c2745af93e2dd352e390059d1a6541764da6134b",
@@ -627,6 +744,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "786efa8876e61b8d": {
+      "card_path": "docs/strategies/786efa8876e61b8d.md",
+      "card_sha256": "15b92d353242de3cfd7affd377db4307d46f13765f69f4726cef0d46202641df",
+      "spec_path": "specs/786efa8876e61b8d.yaml",
+      "cluster_id": "cl_9b7db632b061",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote states only the ATR(14) stop-distance tiers (1/2/3 ATR by signal-bar range) for indicators without a built-in stop; it gives no entry or exit, and existing stop blocks support only a fixed ATR multiple, not a range-dependent one.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "7b79a7e9e74ee172": {
       "card_path": "docs/strategies/7b79a7e9e74ee172.md",
       "card_sha256": "deb5272fa2d21b8b0a2eecede6dd08871f5b7e34b57cf959a498af91b18002e8",
@@ -679,6 +809,32 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:51:58+00:00"
     },
+    "838a3f34c4da7379": {
+      "card_path": "docs/strategies/838a3f34c4da7379.md",
+      "card_sha256": "b10d18a0ef04c0cb4b5256c4dfbb8877fcf25abb8fb6dc7995983802176335f5",
+      "spec_path": "specs/838a3f34c4da7379.yaml",
+      "cluster_id": "cl_8ac074f91d2e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
+    "860d1638fc9dc24e": {
+      "card_path": "docs/strategies/860d1638fc9dc24e.md",
+      "card_sha256": "210e5c1d56d7a97f1be25625a2d4abbf7b90616868321913d439e7df060cf061",
+      "spec_path": "specs/860d1638fc9dc24e.yaml",
+      "cluster_id": "cl_2060e553f537",
+      "status": "blocked",
+      "tested": false,
+      "reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "87699d90fd0fb1e7": {
       "card_path": "docs/strategies/87699d90fd0fb1e7.md",
       "card_sha256": "8b2c007d57a6b836dae267b0d66933875bc097b05884b1a6eed70ea40e753c4f",
@@ -691,6 +847,19 @@
       "result_path": null,
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
+    },
+    "8b0afcdd280dfdaa": {
+      "card_path": "docs/strategies/8b0afcdd280dfdaa.md",
+      "card_sha256": "fb11ce374408afe6d0b2eab316041f18bcfc52d1940205d8daea6e43c1695b2c",
+      "spec_path": "specs/8b0afcdd280dfdaa.yaml",
+      "cluster_id": "cl_a629d4004554",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "8bbbfa544d11d34a": {
       "card_path": "docs/strategies/8bbbfa544d11d34a.md",
@@ -730,6 +899,32 @@
       "result_path": "data/backtest/9081addfaa6f0a08.json",
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:52:00+00:00"
+    },
+    "923ce8301b7b791b": {
+      "card_path": "docs/strategies/923ce8301b7b791b.md",
+      "card_sha256": "183196954763c546701dd709510e8f3d2f08039552d30d63e2fdb021dd8a07e9",
+      "spec_path": "specs/923ce8301b7b791b.yaml",
+      "cluster_id": "cl_8ac074f91d2e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
+    "94780e4715620af5": {
+      "card_path": "docs/strategies/94780e4715620af5.md",
+      "card_sha256": "98b9f0870c29320a17fe5c3ebd9694badde009066a37a94a5b1738e66927f445",
+      "spec_path": "specs/94780e4715620af5.yaml",
+      "cluster_id": "cl_9b7db632b061",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is the 半神 MACD 4h example plus the ATR(14) definition; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "95529c23f5a1bc19": {
       "card_path": "docs/strategies/95529c23f5a1bc19.md",
@@ -848,6 +1043,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "b5ef2243a76d7b93": {
+      "card_path": "docs/strategies/b5ef2243a76d7b93.md",
+      "card_sha256": "b75a3c9fbdc65b90df53a3bc37f64471491df66c29687d8045dddd2e5dd32721",
+      "spec_path": "specs/b5ef2243a76d7b93.yaml",
+      "cluster_id": "cl_5d14b6d491c1",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The same article rule as 1247869344578033: the boundary formula and width are deferred to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "b873eff3008be97c": {
       "card_path": "docs/strategies/b873eff3008be97c.md",
       "card_sha256": "9ebbc67ba09dc0bcaa9437a087940cd25175b69590e24f12c7abd41e73fa3eb0",
@@ -860,6 +1068,19 @@
       "result_path": "data/backtest/b873eff3008be97c.json",
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:52:02+00:00"
+    },
+    "b971e4fa09ce47ef": {
+      "card_path": "docs/strategies/b971e4fa09ce47ef.md",
+      "card_sha256": "7671cc0ace4d750c0a766ba1b45598f5c91022029453e09b27423e96f0e106ec",
+      "spec_path": "specs/b971e4fa09ce47ef.yaml",
+      "cluster_id": "cl_2060e553f537",
+      "status": "blocked",
+      "tested": false,
+      "reason": "No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "b9e4267e3ba95657": {
       "card_path": "docs/strategies/b9e4267e3ba95657.md",
@@ -913,6 +1134,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "c3032ba381a1b763": {
+      "card_path": "docs/strategies/c3032ba381a1b763.md",
+      "card_sha256": "e5c6ffb893845d93bb9a53f457d94b10401bdcc50986b37d9c199f8e7dabfc61",
+      "spec_path": "specs/c3032ba381a1b763.yaml",
+      "cluster_id": "cl_a629d4004554",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "c41f24d6be0f8d32": {
       "card_path": "docs/strategies/c41f24d6be0f8d32.md",
       "card_sha256": "6f5e8360a00e0eadc6140e554905c5a8ee3e8fc39dc4df169858c0839f04a138",
@@ -939,6 +1173,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "c6dd2378ce5e5807": {
+      "card_path": "docs/strategies/c6dd2378ce5e5807.md",
+      "card_sha256": "0a3e27a18b310f1cda76eab5aaf4bd35e515a40ba5098267fe8f20354f229077",
+      "spec_path": "specs/c6dd2378ce5e5807.yaml",
+      "cluster_id": "cl_aecdc98c4f46",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored post gives no fast or slow SMA periods, the 20% trailing stop and the shared 1h/4h/1d portfolio allocation (5%/10%/20%) have no engine block, so the rule is not executable.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "c7f82bf75c01585e": {
       "card_path": "docs/strategies/c7f82bf75c01585e.md",
       "card_sha256": "f70d2849a3570b5436b25d84dcb3f25fade49610c66714b8557ef54aed110b1b",
@@ -951,6 +1198,19 @@
       "result_path": null,
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
+    },
+    "c8d70d7a1b7bddb7": {
+      "card_path": "docs/strategies/c8d70d7a1b7bddb7.md",
+      "card_sha256": "c6011fce30be968da0be8a2df7659956b25f1a77427db5e00159a3b1e1c28182",
+      "spec_path": "specs/c8d70d7a1b7bddb7.yaml",
+      "cluster_id": "cl_c7678595326e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The rule trades Shanghai gold options (看涨/看跌期权 quotes in yuan per gram, 1000g lots, night-session orders, daily settlement price); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "c92189cd56c7c913": {
       "card_path": "docs/strategies/c92189cd56c7c913.md",
@@ -991,6 +1251,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "ce1d765fa6135c04": {
+      "card_path": "docs/strategies/ce1d765fa6135c04.md",
+      "card_sha256": "3f3b4a6fd4b62ccf8608e7017a72612f870e519263b269f908b234809b192258",
+      "spec_path": "specs/ce1d765fa6135c04.yaml",
+      "cluster_id": "cl_c602265c848e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "d0257dfadc332837": {
       "card_path": "docs/strategies/d0257dfadc332837.md",
       "card_sha256": "6b29586781e9533ec88df885cd859515b6d8191752bcec6c8b5555c980ceb9ae",
@@ -1017,6 +1290,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
     },
+    "d30d097c57720926": {
+      "card_path": "docs/strategies/d30d097c57720926.md",
+      "card_sha256": "1a11fc0531c5f9b08de1417d7e5a65b0b978a13f893f58ac92b5de5b72ea8482",
+      "spec_path": "specs/d30d097c57720926.yaml",
+      "cluster_id": "cl_c7678595326e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement); no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "d379d4356341c598": {
       "card_path": "docs/strategies/d379d4356341c598.md",
       "card_sha256": "2b2670c6092e230d8a9dad537ccaf4ddc9014352c6cbee8d04605f91247e5867",
@@ -1042,6 +1328,19 @@
       "result_path": null,
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
+    },
+    "d8648f8a13ae2d87": {
+      "card_path": "docs/strategies/d8648f8a13ae2d87.md",
+      "card_sha256": "67f8ebb5d2679379f966ed835d557607d1b17d2ef9183169f27f8c5f7005cb31",
+      "spec_path": "specs/d8648f8a13ae2d87.yaml",
+      "cluster_id": "cl_a629d4004554",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote gives only the 药明生物 example with fixed prices 85 and 79.5; the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "d89b7d7bba9ece1c": {
       "card_path": "docs/strategies/d89b7d7bba9ece1c.md",
@@ -1134,6 +1433,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:52:17+00:00"
     },
+    "e71501caca3dbaa5": {
+      "card_path": "docs/strategies/e71501caca3dbaa5.md",
+      "card_sha256": "4c9aad7ee6054ff726fc38a38307ad21f1db2e3d9298e4c0561159956ea08718",
+      "spec_path": "specs/e71501caca3dbaa5.yaml",
+      "cluster_id": "cl_c602265c848e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "ed1eb955eaef95ce": {
       "card_path": "docs/strategies/ed1eb955eaef95ce.md",
       "card_sha256": "321eca567a32d5a90c12c9310af5f85bef907dc129a0fbb115375754df1046a7",
@@ -1147,6 +1459,19 @@
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:52:18+00:00"
     },
+    "edc44f6043dcd743": {
+      "card_path": "docs/strategies/edc44f6043dcd743.md",
+      "card_sha256": "0d0f35c10465f7ebde9f68cfd5bba894ab213c153c720ae70de4bddf1cee68fd",
+      "spec_path": "specs/edc44f6043dcd743.yaml",
+      "cluster_id": "cl_f96e0823540d",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The stored quote names no asset and covers only the bearish stochastic-divergence short plus the start of the EMA rider setup with no numeric stop or target; no engine block models stochastic divergence or the EMA rider pattern.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
     "ef32e11756d8a7b2": {
       "card_path": "docs/strategies/ef32e11756d8a7b2.md",
       "card_sha256": "edccb48845c3257dfb7e26a2c56b8d8320b99c36e9cd24d7e83b37e32920f8e0",
@@ -1159,6 +1484,45 @@
       "result_path": null,
       "first_seen_at": "2026-12-30T23:47:58+00:00",
       "last_run_at": "2026-12-30T23:47:59+00:00"
+    },
+    "f16903b942f2cf3a": {
+      "card_path": "docs/strategies/f16903b942f2cf3a.md",
+      "card_sha256": "c6fd65edaf2150e982d1440ef0b4d0add15b78aff5689eae3aa5300cff51c87a",
+      "spec_path": "specs/f16903b942f2cf3a.yaml",
+      "cluster_id": "cl_c7678595326e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The rule trades Shanghai gold and commodity options (premium quotes, bid-ask queue orders, night-session orders, daily settlement); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
+    "f355067c5b299187": {
+      "card_path": "docs/strategies/f355067c5b299187.md",
+      "card_sha256": "b19854e548263b986546d22489a4d60c16f5bd656415792897416b3ed793a33e",
+      "spec_path": "specs/f355067c5b299187.yaml",
+      "cluster_id": "cl_8ac074f91d2e",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
+    },
+    "f63337e73d146b44": {
+      "card_path": "docs/strategies/f63337e73d146b44.md",
+      "card_sha256": "f5e00c888e2b8d8cbc526a852f3c5b8eb0f4b58b1689f04be80fc3dbc3ca13a0",
+      "spec_path": "specs/f63337e73d146b44.yaml",
+      "cluster_id": "cl_cbe6ddd460a6",
+      "status": "blocked",
+      "tested": false,
+      "reason": "The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.",
+      "blocker": "rule",
+      "result_path": null,
+      "first_seen_at": "2026-12-31T02:39:48+00:00",
+      "last_run_at": "2026-12-31T02:39:49+00:00"
     },
     "f7b2d7db13ae8827": {
       "card_path": "docs/strategies/f7b2d7db13ae8827.md",
@@ -1214,60 +1578,55 @@
     }
   },
   "last_run": {
-    "run_at": "2026-12-30T23:51:31+00:00",
-    "cards_only": false,
-    "handled_claims": 34,
-    "claims_tested": 34,
-    "ran_claim_ids": [
-      "00ceae5d241dc51e",
-      "07b8469b56487fe6",
-      "0a4464e9944d8477",
-      "0be711e1056ed281",
-      "0efe8ed8e231fb7e",
-      "1258b86e0c657bf6",
-      "1d1923f7bbd3860d",
-      "24375b97a8c7b7d7",
-      "4160014c91f78678",
-      "42afae44046413c2",
-      "499226753e4b4dd2",
-      "4f30b1fca4af0e6b",
-      "527e1c9108ec4a42",
-      "55609cfcf04cb1ca",
-      "5e817a871edc2d92",
-      "6c1dc7bcac0e9d74",
-      "6f4f37933ef256a3",
-      "7b79a7e9e74ee172",
-      "7cc8f766341d095d",
-      "8bbbfa544d11d34a",
-      "8e081a0c5922ecc6",
-      "9081addfaa6f0a08",
-      "9e569bad1fd53c1f",
-      "a517953ce6d62767",
-      "b873eff3008be97c",
-      "bb8e73c94fe6a31c",
-      "bc41230b71c14191",
-      "c41f24d6be0f8d32",
-      "d379d4356341c598",
-      "dd86fa11422fb209",
-      "e6e8d17e140af61c",
-      "ed1eb955eaef95ce",
-      "f830ecc7dd9af48c",
-      "ffafe4ed690112d8"
-    ],
+    "run_at": "2026-12-31T02:39:48+00:00",
+    "cards_only": true,
+    "handled_claims": 28,
+    "claims_tested": 0,
+    "ran_claim_ids": [],
     "no_signal_claim_ids": [],
-    "blocked_claim_ids": [],
+    "blocked_claim_ids": [
+      "00858751e26b8a58",
+      "1247869344578033",
+      "1fd9812efa6fdce7",
+      "2898e44b7bd296ec",
+      "3413977e6a0838f8",
+      "4137deae1b4465da",
+      "44453f76aec71ee9",
+      "46e019435d3ecf7e",
+      "60e8393e10c8a7b1",
+      "786efa8876e61b8d",
+      "838a3f34c4da7379",
+      "860d1638fc9dc24e",
+      "8b0afcdd280dfdaa",
+      "923ce8301b7b791b",
+      "94780e4715620af5",
+      "b5ef2243a76d7b93",
+      "b971e4fa09ce47ef",
+      "c3032ba381a1b763",
+      "c6dd2378ce5e5807",
+      "c8d70d7a1b7bddb7",
+      "ce1d765fa6135c04",
+      "d30d097c57720926",
+      "d8648f8a13ae2d87",
+      "e71501caca3dbaa5",
+      "edc44f6043dcd743",
+      "f16903b942f2cf3a",
+      "f355067c5b299187",
+      "f63337e73d146b44"
+    ],
     "ready_spec_claim_ids": [],
     "error_claim_ids": [],
     "deferred_claim_ids": [],
     "skipped_counts": {
       "already_blocked": 187,
+      "already_done": 34,
       "already_has_result": 113,
       "already_no_signal": 2,
-      "missing_rule_card": 493
+      "missing_rule_card": 465
     },
-    "results_index_rows": 338,
-    "results_index_bytes": 28117,
-    "wall_seconds": 55.02,
+    "results_index_rows": 366,
+    "results_index_bytes": 28751,
+    "wall_seconds": 9.66,
     "max_wall_minutes": 25.0
   }
 }
