@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "I've taught key level um since since 2025. How I use key level to take my trade. If you watch, price buys, get to the key level, and that's where we started selling from. If you cannot mark out that key level now, meaning you'll still be looking for buys, and then you get stopped out because you are still buying. So, it's a clear it's a very clear key level from our weekly uh time frame.",
   "context": "I've taught key level um since since 2025. How I use key level to take my trade. If you cannot mark out that key level now, meaning you'll still be looking for buys, and then you get stopped out because you are still buying. So, it's a clear it's a very clear key level from our weekly uh time frame.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
   "timeframe": "weekly",
   "direction": null,
   "regime": null,
@@ -40,8 +42,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "How I use key level to take my trade.",
+  "field_source": "stored_text",
+  "field_source_sentence": "I also have 12 months time frame on BTC, the CROT setup.",
   "context_fill_quotes": {
     "entry_condition": "How I use key level to take my trade.",
     "timeframe": "So, it's a clear it's a very clear key level from our weekly uh time frame."
@@ -54,10 +56,19 @@
     "timeframe": {
       "source": "context",
       "quote": "So, it's a clear it's a very clear key level from our weekly uh time frame."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "I also have 12 months time frame on BTC, the CROT setup.",
+      "span": [
+        46891,
+        46947
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "BTC",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -79,7 +90,7 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 1,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

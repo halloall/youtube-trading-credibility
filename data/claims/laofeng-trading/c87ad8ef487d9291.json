@@ -9,8 +9,10 @@
   "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
   "language": "zh-Hans",
   "quoted_text": "可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些 如果这里形成一个first f1g 啊 看空的first f1g的话 我会看价格有没有可能回到这个f1g 然后在这里去做工 有位置 好我在这里进了一个空单 进了一个空单 现在我的直损还是得放在上方",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
   "timeframe": "5m",
   "direction": "short",
   "regime": null,
@@ -33,10 +35,10 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
   "rules_normalised": {
-    "asset": null,
+    "asset": "MNQ",
     "timeframe": "5m",
     "direction": "short",
     "entry_blocks": [
@@ -62,11 +64,23 @@
     }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation.",
-  "missing_field": "stop/invalidation",
-  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
-  "confidence": 0.55,
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "assets": {
+      "source": "stored_text",
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title"
+    }
+  },
+  "policy_reason": "own_position"
 }

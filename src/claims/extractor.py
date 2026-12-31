@@ -269,7 +269,8 @@ ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"狗狗币|\bdogecoin\b|\bDOGE(?:-USD)?\b", re.I), "DOGE", "crypto"),
     (re.compile(r"币安币|\bBNB\b", re.I), "BNB", "crypto"),
     (re.compile(r"瑞波币|\bXRP\b", re.I), "XRP", "crypto"),
-    (re.compile(r"纳指期货|纳斯达克期货|nasdaq\s*futures|\bNQ(?:=F)?\b", re.I), "NQ", "futures"),
+    (re.compile(r"纳指期货|纳斯达克期货|nasdaq\s*futures|nasdaq\s+e\s*[-\s]\s*mini(?:\s+futures)?|e\s*[-\s]\s*mini\s+nasdaq(?:\s*100)?(?:\s+futures)?|micro\s+e\s*[-\s]\s*mini\s+nasdaq(?:\s*100)?|\bNQ(?:=F)?\b", re.I), "NQ", "futures"),
+    (re.compile(r"\bMNQ(?:=F)?\b", re.I), "MNQ", "futures"),
     (re.compile(r"标普期货|标普500期货|e-?mini|s&p\s*500\s*e-?mini|\bES(?:=F)?\b", re.I), "ES", "futures"),
     (re.compile(r"黄金期货|\bGC(?:=F)?\b", re.I), "GC", "futures"),
     (re.compile(r"原油|\bcrude\s*oil\b|\bCL(?:=F)?\b|\bwti\b", re.I), "CL", "futures"),
@@ -278,12 +279,15 @@ ASSET_ALIASES: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"标普(?:500)?|s&p\s*500|\bSPX\b|\bSPY\b", re.I), "SPY", "etf"),
     (re.compile(r"\bGLD\b", re.I), "GLD", "etf"),
     (re.compile(r"\bUSO\b", re.I), "USO", "etf"),
+    (re.compile(r"\bSOXX\b", re.I), "SOXX", "etf"),
+    (re.compile(r"\bVXX\b", re.I), "VXX", "etf"),
+    (re.compile(r"\bUVIX\b", re.I), "UVIX", "etf"),
     (re.compile(r"道指|道琼斯|dow\s*jones|\bDIA\b", re.I), "DIA", "etf"),
     (re.compile(r"罗素(?:2000)?|russell\s*2000|\bIWM\b", re.I), "IWM", "etf"),
     (re.compile(r"美元指数|dxy|dollar\s*index", re.I), "DXY", "fx"),
-    (re.compile(r"eur\s*/?\s*usd|欧元(?:兑美元)?", re.I), "EURUSD", "fx"),
+    (re.compile(r"eur\s*/?\s*usd|euro\s+dollar|欧元(?:兑美元)?", re.I), "EURUSD", "fx"),
     (re.compile(r"eur\s*/?\s*aud|欧元(?:兑|/)?澳元", re.I), "EURAUD", "fx"),
-    (re.compile(r"gbp\s*/?\s*usd|英镑(?:兑美元)?", re.I), "GBPUSD", "fx"),
+    (re.compile(r"gbp\s*/?\s*usd|pound\s+dollar|英镑(?:兑美元)?", re.I), "GBPUSD", "fx"),
     (re.compile(r"aud\s*/?\s*usd|澳元(?:兑美元)?", re.I), "AUDUSD", "fx"),
     (re.compile(r"usd\s*/?\s*jpy|美元兑日元", re.I), "USDJPY", "fx"),
     (re.compile(r"美光|micron|\bMU\b", re.I), "MU", "equity"),
@@ -1213,7 +1217,7 @@ _CONTEXT_TIMEFRAME_CONTEXT_RE = re.compile(
     r"\b(?:chart|charts|graph|graphs|timeframe|time\s*frame|candle|candles|bar|bars|"
     r"setup|strategy|system|signal|entry|exit|stop|target|trade|trading|backtest|"
     r"test|analysis|trend|indicator|ema|sma|rsi|macd|atr|vwap|breakout|pullback|"
-    r"position|session|range)\b|"
+    r"position|session|range|sib(?:i|bi|y)|sippy|sivy)\b|"
     r"图表|图|周期|K线|均线|区间|结构|趋势|策略|信号|级别|收盘|开盘|入场|进场|止损|止盈|"
     r"目标|交易|突破|回调",
     re.I,

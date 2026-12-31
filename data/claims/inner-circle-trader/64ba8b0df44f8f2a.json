@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "1m",
   "direction": null,
   "regime": null,
   "entry_rule": "Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be.",
@@ -35,11 +35,11 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "The very first gap that formed here at 9:38 a.m., 1-minute time frame, it's a sibi.",
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "1m",
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": null,
@@ -49,8 +49,19 @@
   "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.25,
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "The very first gap that formed here at 9:38 a.m., 1-minute time frame, it's a sibi.",
+      "span": [
+        6527,
+        6610
+      ],
+      "span_source": "source_text"
+    }
+  }
 }

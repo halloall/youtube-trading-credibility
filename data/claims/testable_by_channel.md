@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2026-12-31T17:48:43Z
+Generated: 2026-12-31T20:13:58Z
 Total testable claims: 854
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
@@ -969,7 +969,7 @@ No testable claims.
 | --- | --- | --- | --- |
 | 72aa7f42e88b0d5f | SPY | daily | entry: SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. / stop: Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. / exit: Exit when the 10-period RSI crosses above 40 (at the next day's ope... |
 
-## Pursuit of Edge (unknown, youtube-pursuitofedge) - 13 testable
+## Algorithmic Trading With Jeff Swanson (unknown, youtube-algotradingwithjeff) - 13 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |

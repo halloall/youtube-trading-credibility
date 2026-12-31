@@ -47345,7 +47345,7 @@
       "raw": []
     },
     "spec_path": "specs/66fbcf8c11e589a2.yaml",
-    "generated_at": "2026-12-31T05:41:56+00:00",
+    "generated_at": "2026-12-31T20:21:33+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "66fbcf8c11e589a2",
@@ -47353,9 +47353,15 @@
       "title": "What You Never Learn About Candlesticks Until It's Too Late",
       "source_url": "https://www.youtube.com/watch?v=I3V94DfU4CY",
       "source_type": "video",
-      "published_at": null,
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "default_target_r": 2.0,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "quoted",
       "asset": "TSLA",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -47384,8 +47390,8 @@
         "breakeven_after_first": false,
         "legs": [
           {
-            "fraction": 1.0,
-            "r_multiple": 2.0
+            "r_multiple": 2.0,
+            "fraction": 1.0
           }
         ],
         "basis": "Default interpretation: \"target back to the high\" has no stated lookback and a daily high-of-day target is not known at entry; DEFAULT_TARGET_R=2.0 is the documented plain 2R default."
@@ -47404,15 +47410,10 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/66fbcf8c11e589a2.md."
+        "Default interpretation: the quote gives \"buying on the break, stop goes below the low, target back to the high\"; the break is modeled as price_action close_beyond_range, the stop as the default signal-bar extreme, the non-executable high target as the documented 2R default (DEFAULT_TARGET_R=2.0), and entry at the next open by default.",
+        "Context review 2026-12-30: field_source quote - That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_stop": "signal_bar_extreme",
-        "default_target_r": 2.0,
-        "entry_timing": "next_open"
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/66fbcf8c11e589a2.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/66fbcf8c11e589a2.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -47440,7 +47441,8 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/66fbcf8c11e589a2.md."
+      "Default interpretation: the quote gives \"buying on the break, stop goes below the low, target back to the high\"; the break is modeled as price_action close_beyond_range, the stop as the default signal-bar extreme, the non-executable high target as the documented 2R default (DEFAULT_TARGET_R=2.0), and entry at the next open by default.",
+      "Context review 2026-12-30: field_source quote - That's the trade that I look for is buying on the break, stop goes below the low, and I look to target back to the high."
     ]
   },
   "metrics": {

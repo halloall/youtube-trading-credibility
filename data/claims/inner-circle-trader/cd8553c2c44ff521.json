@@ -18,7 +18,7 @@
   "regime": null,
   "entry_rule": "I'm going to try a short.",
   "exit_rule": null,
-  "stop_rule": null,
+  "stop_rule": "And we'll put the stop loss just above the volume balance I right?",
   "target_rule": null,
   "risk_rule": null,
   "filters": [
@@ -42,8 +42,8 @@
   "context_fill_parts": [
     "timeframe"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "And we'll put the stop loss just above the volume balance I right?",
   "rules_normalised": {
     "asset": "NQ",
     "timeframe": "daily",
@@ -58,15 +58,34 @@
         "text": "Because we we went above New York opening gap and then failed to hold on to it."
       }
     ],
-    "stop_rule": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "imbalance",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And we'll put the stop loss just above the volume balance I right?"
+    },
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
-  "missing_field": null,
-  "short_reason": null,
-  "confidence": 0.6,
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "Deterministic stored-text fill set stop_rule; target/exit is still not stated for this rule.",
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "stop_rule": {
+      "source": "stored_text",
+      "quote": "And we'll put the stop loss just above the volume balance I right?",
+      "span": [
+        182,
+        248
+      ],
+      "span_source": "source_text"
+    }
+  }
 }

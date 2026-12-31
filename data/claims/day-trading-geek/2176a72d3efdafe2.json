@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "So we can expect more sell to this very weekly time frame possible buy level. Right? So um let's get a sell. We're going to look out for entry now because we have our key level marked out and everything. So from this same four hour time frame, um from this four hour time frame, there's this long week.",
   "context": "So we can expect more sell to this very weekly time frame possible buy level. Right? We're going to look out for entry now because we have our key level marked out and everything. So from this same four hour time frame, um from this four hour time frame, there's this long week.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "weekly",
   "direction": "both",
   "regime": null,
@@ -40,8 +42,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So we can expect more sell to this very weekly time frame possible buy level.",
+  "field_source": "stored_text",
+  "field_source_sentence": "So this is the only possible on support level that price can buy from, which is around $3,500 per ounce on gold.",
   "context_fill_quotes": {
     "entry_condition": "So we can expect more sell to this very weekly time frame possible buy level.",
     "timeframe": "So we can expect more sell to this very weekly time frame possible buy level."
@@ -54,10 +56,19 @@
     "timeframe": {
       "source": "context",
       "quote": "So we can expect more sell to this very weekly time frame possible buy level."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "So this is the only possible on support level that price can buy from, which is around $3,500 per ounce on gold.",
+      "span": [
+        3023,
+        3135
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -79,7 +90,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 3,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

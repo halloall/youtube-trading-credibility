@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. So on the 4hour time frame, we have our 4hour time frame sell key level at the top right there. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.",
   "context": "believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
   "timeframe": "4h",
   "direction": "both",
   "regime": null,
@@ -39,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Then on BTC let's see what we having right here.",
   "context_fill_quotes": {
     "entry_condition": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying."
   },
@@ -48,10 +50,19 @@
     "entry_rule": {
       "source": "context",
       "quote": "So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Then on BTC let's see what we having right here.",
+      "span": [
+        14930,
+        14978
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "BTC",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
@@ -73,7 +84,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 4,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

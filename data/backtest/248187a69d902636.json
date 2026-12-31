@@ -27314,7 +27314,7 @@
     "claim_id": "248187a69d902636",
     "channel": "投机实验室",
     "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
-    "direction_source": "quoted",
+    "direction_source": "inferred",
     "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
     "published_at": null,
     "claim_quote": "正好是亏损的五倍 被止损了也不用急 形态没坏就按计划买回来 比赛那个账户他做得就激进一些 会用杠杆加大仓位 为的是回报率高一些 但他说自己平时一年能赚三四成 就已经很好了 而且就算再激进 也只拿赚来的钱去加大风险 比如年初先赚了百分之三 新开的仓加起来最多就只亏这百分之三 本金不动 要是做得不顺 他就马上把仓位减小 刚入门的更应该从小仓位做起 少冒险 多攒经验 第五步是卖出 涨了一段以后 先把止损挪到买入价的上面 比如涨了一成多就挪 这样这一笔就不会再亏钱了 卖法有两种 一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位",
@@ -27330,7 +27330,7 @@
       ]
     },
     "spec_path": "specs/248187a69d902636.yaml",
-    "generated_at": "2026-12-31T05:41:55+00:00",
+    "generated_at": "2026-12-31T20:19:16+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "248187a69d902636",
@@ -27338,9 +27338,17 @@
       "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
       "source_url": "https://www.youtube.com/watch?v=lEraW1ntbag",
       "source_type": "video",
-      "published_at": null,
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "pullback_depth_pct": 3.0,
+        "pullback_lookback": 20,
+        "trend_ma_period": 20,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "inferred",
       "asset": "AMD",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -27355,8 +27363,8 @@
       "entry": [
         {
           "block": "pullback_depth",
-          "depth_pct": 3.0,
           "lookback": 20,
+          "depth_pct": 3.0,
           "basis": "Default interpretation: VCP breakout-with-volume detail is reduced to a 3% pullback within 20 bars of a 20-bar high close breakout with an up close, matching ready card 67fe9990807db390 for the same video."
         },
         {
@@ -27377,8 +27385,8 @@
         "breakeven_after_first": false,
         "legs": [
           {
-            "fraction": 1.0,
-            "r_multiple": 4.0
+            "r_multiple": 4.0,
+            "fraction": 1.0
           }
         ],
         "basis": "Quote states a 20-25% gain against a 5% stop; 4R takes the lower end of that quoted reward-to-risk range (same as ready card 67fe9990807db390)."
@@ -27397,17 +27405,10 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/248187a69d902636.md."
+        "Default interpretation: same video and same default rule as ready card 67fe9990807db390; the documented pullback_depth 20-bar/3% default, 20-day SMA filter, signal-bar extreme stop and next-open timing are reused. Asset AMD is stated by the claim.",
+        "Default interpretation: the quote gives two alternative sells (prior resistance or 4R-5R) and no chosen fraction; 4R lower bound is quoted and full exit follows ready card 67fe9990807db390."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open",
-        "pullback_depth_pct": 3.0,
-        "pullback_lookback": 20,
-        "trend_ma_period": 20
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/248187a69d902636.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/248187a69d902636.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -27435,7 +27436,8 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/248187a69d902636.md."
+      "Default interpretation: same video and same default rule as ready card 67fe9990807db390; the documented pullback_depth 20-bar/3% default, 20-day SMA filter, signal-bar extreme stop and next-open timing are reused. Asset AMD is stated by the claim.",
+      "Default interpretation: the quote gives two alternative sells (prior resistance or 4R-5R) and no chosen fraction; 4R lower bound is quoted and full exit follows ready card 67fe9990807db390."
     ]
   },
   "metrics": {

@@ -84,6 +84,81 @@ def _split_sentences(text: str) -> list[str]:
     return split_sentences(text)
 
 
+def _source_local_bounds(
+    text: str,
+    quote_span: list[int],
+    *,
+    prose: bool,
+    video_window: int,
+) -> tuple[int, int]:
+    if prose:
+        from .extractor import _paragraph_bounds
+
+        para_start, para_end = _paragraph_bounds(text, quote_span[0], quote_span[1])
+        return int(para_start), int(para_end)
+    return (
+        max(0, quote_span[0] - video_window),
+        min(len(text), quote_span[1] + video_window),
+    )
+
+
+def _span_in_bounds(span: list[int] | tuple[int, int], bounds: tuple[int, int]) -> bool:
+    return span[0] >= bounds[0] and span[1] <= bounds[1]
+
+
+def _span_distance(span: list[int] | tuple[int, int], quote_span: list[int] | tuple[int, int]) -> int:
+    if span[1] <= quote_span[0]:
+        return quote_span[0] - span[1]
+    if span[0] >= quote_span[1]:
+        return span[0] - quote_span[1]
+    return 0
+
+
+def _spans_overlap(span: list[int] | tuple[int, int], quote_span: list[int] | tuple[int, int]) -> bool:
+    return not (span[1] <= quote_span[0] or span[0] >= quote_span[1])
+
+
+def _quote_span(scope_text: str, claim: dict[str, Any]) -> list[int] | None:
+    from .extractor import _find_quote_span
+
+    quoted = str(claim.get("quoted_text") or "")
+    if not quoted.strip():
+        return None
+    found = _find_quote_span(scope_text, quoted)
+    if found is None and len(quoted) > 40:
+        found = _find_quote_span(scope_text, quoted[:80])
+    if found is None:
+        return None
+    return [int(found[0]), int(found[1])]
+
+
+def _aligned_sentence_spans(sentences: list[str], text: str) -> list[list[int] | None]:
+    from .extractor import _sentence_spans
+
+    raw = _sentence_spans(sentences, text)
+    spans: list[list[int] | None] = []
+    for item in raw:
+        if item is None:
+            spans.append(None)
+        else:
+            spans.append([int(item[0]), int(item[1])])
+    return spans
+
+
+def _asset_topic_statement(sentence: str) -> bool:
+    return bool(_ASSET_TOPIC_VERB_RE.search(sentence))
+
+
+def _sentence_is_question_or_advice(sentence: str) -> bool:
+    from .extractor import _context_sentence_is_question_or_advice
+
+    stripped = sentence.strip()
+    if _TAG_QUESTION_RE.search(stripped):
+        trimmed = _TAG_QUESTION_RE.sub(".", stripped)
+        return _context_sentence_is_question_or_advice(trimmed)
+    return _context_sentence_is_question_or_advice(stripped)
+
+
 def _locate_span(
     scope_name: str,
     scope_text: str,
@@ -114,7 +189,7 @@ def _locate_span(
     return quote, span, span_source
 
 
-_TIMEFRAME_TIE_RE = re.compile(
+_TIMEFRAME_TIE_BASE_PATTERN = (
     r"\b(?:on|using|switch(?:ing)?\s+to|look\s+at|trade[sd]?\s+(?:on|the))\s+"
     r"(?:the\s+)?(?:(?:1|5|15)[- ]?(?:min(?:ute)?s?|m)|(?:1|4)[- ]?(?:hour|h)s?|"
     r"daily|weekly|hourly)\s+(?:chart|timeframe|time\s+frame|candles?|bars?|graph|"
@@ -127,8 +202,29 @@ _TIMEFRAME_TIE_RE = re.compile(
     r"[^。！？\n]{0,4}(?:图|圖|K线|K線|级别|周期|均线|收盘|趋势|策略|信号|入场|出场|"
     r"止损|止盈|做多|做空)|"
     r"(?:看|切换到|换成|用)\s*(?:日线|周线|小时|分钟)[^。！？\n]{0,2}"
-    r"(?:图|K线|级别|周期)",
+    r"(?:图|K线|级别|周期)"
+)
+_TIMEFRAME_TIE_BASE_RE = re.compile(_TIMEFRAME_TIE_BASE_PATTERN, re.I)
+_TIMEFRAME_TIE_EXTRA_PATTERN = (
+    r"\b(?:(?:1|5|15)[- ]?(?:min(?:ute)?s?|m)|(?:1|4)[- ]?(?:hour|h)s?|"
+    r"daily|weekly|hourly|\d+[- ]?day)\s+"
+    r"(?:moving\s+average|ma|fvg|fair\s+value\s+gap|order\s+block|"
+    r"buy[-\s]?side|sell[-\s]?side|imbalance|inefficiency|poi|point\s+of\s+interest|"
+    r"liquidity(?:\s+pool)?|market\s+structure|break\s+of\s+structure|mss|bos|choch|"
+    r"sib(?:i|bi|y)|sippy|sivy)\b|"
+    r"\b\d+[- ]?day\s+(?:moving\s+average|ema|sma|ma)\b"
+)
+_TIMEFRAME_TIE_RE = re.compile(
+    f"(?:{_TIMEFRAME_TIE_BASE_PATTERN})|(?:{_TIMEFRAME_TIE_EXTRA_PATTERN})",
     re.I,
+)
+_ASSET_TOPIC_VERB_RE = re.compile(
+    r"\b(?:watch(?:ing)?|look(?:ing)?\s+at|check(?:ing)?(?:\s+out)?|"
+    r"let'?s\s+(?:see|look(?:\s+at)?|check(?:\s+out)?))\b",
+    re.I,
+)
+_TAG_QUESTION_RE = re.compile(
+    r"\s*\b(?:right|okay|ok|yeah|huh|correct)\?\s*$", re.I
 )
 _ASSET_STRICT_ACTION_RE = re.compile(
     r"\b(?:buy|buys|buying|sell|sells|selling|short|shorts|shorting|enter|enters|"
@@ -144,16 +240,58 @@ _TIMEFRAME_REJECT_RE = re.compile(
     r"\b(?:for\s+example|for\s+instance|e\.g\.|example|suppose|imagine|"
     r"hypothetical|random\s+historic|workout|exercise|quiz|practice|"
     r"homework|load\s+up|let'?s\s+say|if\s+you\s+use|to\s+understand\s+how|"
-    r"consider\s+an\s+actual)\b",
+    r"consider\s+an\s+actual|do\s+not|don't|never|avoid|falsely|mistake|error|"
+    r"misconception|study|understand|learn|such\s+as|something\s+like|"
+    r"point\s+forecast|pull\s+up|let'?s\s+check\s+the|"
+    r"switch(?:ing)?\s+into)\b",
     re.I,
 )
+_WORD_TIMEFRAME_MAP = (
+    (re.compile(r"\bone[- ]min(?:ute)?s?\b", re.I), "1 minute"),
+    (re.compile(r"\bfive[- ]min(?:ute)?s?\b", re.I), "5 minute"),
+    (re.compile(r"\bfifteen[- ]min(?:ute)?s?\b", re.I), "15 minute"),
+    (re.compile(r"\bone[- ]hours?\b", re.I), "1 hour"),
+    (re.compile(r"\bfour[- ]hours?\b", re.I), "4 hour"),
+)
+_UNSUPPORTED_WORD_TIMEFRAME_RE = re.compile(
+    r"\b(?:two|three|six|seven|eight|nine|ten|twenty|thirty|sixty|"
+    r"twelve|twenty-four)[-\s]+(?:minute|min|hour)s?\b",
+    re.I,
+)
+_ASSET_ILLUSTRATIVE_RE = re.compile(
+    r"\b(?:such\s+as|something\s+like|point\s+forecast|demonstrat(?:e|es|ing)|"
+    r"decision\s+table|for\s+illustration|for\s+example|scenario)\b|\be\.g\.",
+    re.I,
+)
+_NAMED_LEVEL_INDICATORS = frozenset(
+    {
+        "low",
+        "high",
+        "close",
+        "open",
+        "range",
+        "value_area",
+        "order_block",
+        "consequent_encroachment",
+        "fvg",
+        "imbalance",
+        "support_resistance",
+    }
+)
+
+
+def _normalise_word_timeframes(sentence: str) -> str:
+    text = sentence
+    for pattern, replacement in _WORD_TIMEFRAME_MAP:
+        text = pattern.sub(replacement, text)
+    return text
 
 
 def _timeframe_values(sentence: str) -> set[str]:
     from .chinese import normalize_for_detection
     from .extractor import TIMEFRAME_PATTERNS
 
-    text = normalize_for_detection(sentence)
+    text = normalize_for_detection(_normalise_word_timeframes(sentence))
     # TIMEFRAME_PATTERNS accepts a space, not a hyphen, in "1-hour" / "15-minute".
     text = re.sub(
         r"(?<=\d)\s*-\s*(?=(?:min(?:ute)?s?|hours?|m\b|h\b))", " ", text, flags=re.I
@@ -173,21 +311,77 @@ def _timeframe_plan(
     from .extractor import _context_timeframe_candidate_ok, detect_assets
 
     claim_assets = set(str(a) for a in (claim.get("assets") or []))
+    prose = str(meta.get("source_type") or claim.get("source_type") or "") in (
+        "blog",
+        "telegram",
+        "post",
+    )
+    quoted_values: set[str] = set()
+    for sentence in _split_sentences(str(claim.get("quoted_text") or "")):
+        quoted_values.update(_timeframe_values(sentence))
+    if len(quoted_values) > 1:
+        return [], "ambiguous_timeframe"
+    source_sentences = _split_sentences(str(source_text or ""))
     source_assets = {
         asset
-        for sentence in _split_sentences(str(source_text or ""))
+        for sentence in source_sentences
         for asset in detect_assets(sentence)[0]
     }
     single_asset_source = bool(source_assets) and source_assets <= claim_assets
     for scope_name, scope_text in _scope_texts(claim, meta, source_text):
         if scope_name == "title" and re.search(r"\btimeframes?\b", scope_text, re.I):
             continue
+        if scope_name == "description" and re.search(
+            r"\b(?:CFTC|hypothetical|risk\s+disclosure|disclaimer)\b", scope_text, re.I
+        ):
+            continue
+        sentences = _split_sentences(scope_text)
+        is_source = scope_name == "source_text"
+        quote_span = _quote_span(scope_text, claim) if is_source else None
+        spans = (
+            _aligned_sentence_spans(sentences, scope_text)
+            if is_source
+            else [None] * len(sentences)
+        )
+        bounds = (
+            _source_local_bounds(
+                scope_text, quote_span, prose=prose, video_window=800
+            )
+            if is_source and quote_span
+            else None
+        )
+        local_assets: set[str] = set()
+        if is_source and bounds:
+            for sentence, sp in zip(sentences, spans):
+                if sp and _span_in_bounds(sp, bounds):
+                    local_assets.update(detect_assets(sentence)[0])
         candidates: list[tuple[str, set[str]]] = []
-        for sentence in _split_sentences(scope_text):
+        for sentence, sp in zip(sentences, spans):
             values = _timeframe_values(sentence)
             if not values:
                 continue
-            if not _TIMEFRAME_TIE_RE.search(sentence):
+            normalised_sentence = _normalise_word_timeframes(sentence)
+            if not _TIMEFRAME_TIE_RE.search(normalised_sentence):
+                continue
+            if _UNSUPPORTED_WORD_TIMEFRAME_RE.search(sentence):
+                continue
+            if re.search(
+                r"\bgo(?:ing)?\s+(?:right\s+)?(?:on\s+)?into\b", sentence, re.I
+            ) and not re.search(
+                r"\bwant\s+you\s+to\s+go\s+into\s+your\b", sentence, re.I
+            ):
+                continue
+            within_local = bool(
+                is_source
+                and bounds
+                and sp
+                and _span_in_bounds(sp, bounds)
+            )
+            # Source evidence must be local to the claim quote; distant chart
+            # talk from another section is not attached to this claim.
+            if is_source and not within_local:
+                continue
+            if quoted_values and not values <= quoted_values:
                 continue
             if _TIMEFRAME_REJECT_RE.search(sentence):
                 continue
@@ -196,11 +390,13 @@ def _timeframe_plan(
                 if sentence_assets:
                     if not (sentence_assets & claim_assets):
                         continue
-                elif scope_name == "source_text" and not (
-                    str(meta.get("source_type") or claim.get("source_type")) == "video"
-                    and single_asset_source
-                ):
-                    continue
+                elif is_source:
+                    if not (
+                        str(meta.get("source_type") or claim.get("source_type"))
+                        == "video"
+                        and single_asset_source
+                    ) and not (within_local and local_assets <= claim_assets):
+                        continue
             if not _context_timeframe_candidate_ok(sentence):
                 continue
             candidates.append((sentence, values))
@@ -237,11 +433,16 @@ def _asset_plan(
     source_text: str | None,
 ) -> tuple[list[dict[str, Any]], str | None]:
     from .extractor import (
+        _CONTEXT_ILLUSTRATIVE_RE,
+        _CONTEXT_META_RE,
         _CONTEXT_OTHER_TRADE_RE,
+        _CONTEXT_WARNING_RE,
         _context_asset_candidate_ok,
         _context_sentence_is_question_or_advice,
+        _explicit_entry_direction,
         detect_assets,
     )
+    from .policy import detect_policy_reason
 
     for scope_name, scope_text in _scope_texts(claim, meta, source_text):
         if scope_name == "source_text":
@@ -274,7 +475,93 @@ def _asset_plan(
                     (distance, start, end, quote, assets, asset_class)
                 )
             if not labelled:
-                continue
+                # No explicit labelled line: use a nearby single-asset topic
+                # sentence only (bounded window around the claim quote).
+                sentences = _split_sentences(scope_text)
+                spans = _aligned_sentence_spans(sentences, scope_text)
+                qspan = [int(quote_span[0]), int(quote_span[1])]
+                prose = str(
+                    meta.get("source_type") or claim.get("source_type") or ""
+                ) in ("blog", "telegram", "post")
+                bounds = _source_local_bounds(
+                    scope_text, qspan, prose=prose, video_window=1200
+                )
+                window = [
+                    (sentence, sp)
+                    for sentence, sp in zip(sentences, spans)
+                    if sp and _span_in_bounds(sp, bounds)
+                ]
+                if not window:
+                    continue
+                window_assets: set[str] = set()
+                for sentence, _sp in window:
+                    window_assets.update(detect_assets(sentence)[0])
+                if len(window_assets) > 1:
+                    return [], "ambiguous_asset"
+                entry_dir = _explicit_entry_direction(
+                    str(claim.get("entry_rule") or claim.get("quoted_text") or "")
+                )
+                local_candidates: list[
+                    tuple[int, str, list[str], str | None]
+                ] = []
+                for sentence, sp in window:
+                    if _spans_overlap(sp, qspan):
+                        continue
+                    assets, asset_class = detect_assets(sentence)
+                    if len(set(assets)) != 1:
+                        continue
+                    if window_assets and not window_assets <= set(assets):
+                        continue
+                    if not (
+                        _context_asset_candidate_ok(sentence, assets)
+                        or _asset_topic_statement(sentence)
+                    ):
+                        continue
+                    if (
+                        _sentence_is_question_or_advice(sentence)
+                        or _CONTEXT_OTHER_TRADE_RE.search(sentence)
+                        or detect_policy_reason(sentence)
+                    ):
+                        continue
+                    if (
+                        _CONTEXT_META_RE.search(sentence)
+                        or _CONTEXT_ILLUSTRATIVE_RE.search(sentence)
+                        or _CONTEXT_WARNING_RE.search(sentence)
+                        or _ASSET_ILLUSTRATIVE_RE.search(sentence)
+                    ):
+                        continue
+                    sentence_dir = _explicit_entry_direction(sentence)
+                    if (
+                        entry_dir in ("long", "short")
+                        and sentence_dir in ("long", "short", "both")
+                        and sentence_dir != entry_dir
+                    ):
+                        continue
+                    local_candidates.append(
+                        (_span_distance(sp, qspan), sentence, assets, asset_class)
+                    )
+                if not local_candidates:
+                    continue
+                local_candidates.sort(key=lambda item: item[0])
+                _distance, sentence, assets, asset_class = local_candidates[0]
+                quote, span, span_source = _locate_span(
+                    "source_text", scope_text, sentence, source_text
+                )
+                return (
+                    [
+                        {
+                            "group": GROUP_ASSETS,
+                            "field": "assets",
+                            "value": [assets[0]],
+                            "asset_class": asset_class,
+                            "quote": quote,
+                            "span": span,
+                            "span_source": span_source,
+                            "scope": "source_text",
+                        }
+                    ],
+                    None,
+                )
             preceding = [item for item in labelled if item[1] <= quote_span[0]]
             pool = preceding or labelled
             best_distance = min(item[0] for item in pool)
@@ -314,7 +601,10 @@ def _asset_plan(
                     or _context_sentence_is_question_or_advice(sentence)
                 ):
                     continue
-                if not _context_asset_candidate_ok(sentence, assets):
+                if not (
+                    _context_asset_candidate_ok(sentence, assets)
+                    or _asset_topic_statement(sentence)
+                ):
                     continue
                 if scope_name == "context" and not _ASSET_STRICT_ACTION_RE.search(sentence):
                     continue
@@ -380,6 +670,7 @@ def _exit_stop_plan(
         kind = block.get("block")
         value = block.get("value")
         indicator = block.get("indicator")
+        operator = block.get("operator")
         if kind == "percentage":
             return value is not None and 0 < float(value) <= 50
         if kind == "atr":
@@ -387,7 +678,12 @@ def _exit_stop_plan(
         if kind == "indicator":
             return bool(indicator)
         if kind == "price_level":
-            return value is not None or bool(indicator)
+            if value is not None:
+                return True
+            return bool(
+                operator in ("above", "below")
+                and indicator in _NAMED_LEVEL_INDICATORS
+            )
         return False
 
     def plausible_exit(block: dict[str, Any]) -> bool:
@@ -399,44 +695,116 @@ def _exit_stop_plan(
             return value is not None and float(value) > 0
         if kind == "percentage":
             return value is not None and 0 < float(value) <= 100
-        if kind in ("price_level", "indicator", "exit_condition"):
-            if value is not None or indicator or operator:
+        if kind == "price_level":
+            if value is not None:
                 return True
-            return bool(re.search(r"\d", str(block.get("text") or "")))
+            return bool(indicator in _NAMED_LEVEL_INDICATORS)
+        if kind in ("indicator", "exit_condition"):
+            if indicator in (None, "price", "level", "entry"):
+                return False
+            return bool(operator in ("above", "below") or value is not None)
         return False
 
-    # Only the claim's own quote/context; never a distant section of the same
-    # source or a title/description that may mention exit wording in passing.
+    def consider(sentence: str, scope_name: str, scope_text: str) -> None:
+        if not sentence.strip():
+            return
+        if (
+            detect_policy_reason(sentence)
+            or _CONTEXT_OTHER_TRADE_RE.search(sentence)
+            or _sentence_is_question_or_advice(sentence)
+        ):
+            return
+        sentence_assets, _ = detect_assets(sentence)
+        if (
+            sentence_assets
+            and guard_assets
+            and not set(sentence_assets) <= guard_assets
+        ):
+            return
+        ran = analyze_rule_sentences([sentence], prose=prose)
+        stop = ran.get("stop_normalised") if ran.get("has_stop") else None
+        target = (
+            ran.get("target_normalised") if ran.get("has_target_or_exit") else None
+        )
+        if stop and plausible_stop(stop):
+            strikes.append((sentence, stop, ran, scope_name, scope_text))
+        if target and plausible_exit(target):
+            exits.append((sentence, target, ran, scope_name, scope_text))
+
+    # The claim's own quote/context first; then the bounded local source window
+    # around the claim quote (never a distant section or title/description).
     for scope_name, scope_text in _scope_texts(
         claim, meta, source_text, include_source=False
     ):
         if scope_name not in ("quote", "context"):
             continue
         for sentence in split_sentences(scope_text):
-            if not sentence.strip():
-                continue
-            if (
-                detect_policy_reason(sentence)
-                or _CONTEXT_OTHER_TRADE_RE.search(sentence)
-                or _context_sentence_is_question_or_advice(sentence)
-            ):
-                continue
-            sentence_assets, _ = detect_assets(sentence)
-            if (
-                sentence_assets
-                and guard_assets
-                and not set(sentence_assets) <= guard_assets
-            ):
-                continue
-            ran = analyze_rule_sentences([sentence], prose=prose)
-            stop = ran.get("stop_normalised") if ran.get("has_stop") else None
-            target = (
-                ran.get("target_normalised") if ran.get("has_target_or_exit") else None
+            consider(sentence, scope_name, scope_text)
+
+    raw_source = str(source_text or "")
+    if raw_source:
+        qspan = _quote_span(raw_source, claim)
+        if qspan is not None:
+            source_sentences = split_sentences(raw_source)
+            source_spans = _aligned_sentence_spans(source_sentences, raw_source)
+            asset_sets = [set(detect_assets(s)[0]) for s in source_sentences]
+            prose = str(
+                meta.get("source_type") or claim.get("source_type") or ""
+            ) in ("blog", "telegram", "post")
+            bounds = _source_local_bounds(
+                raw_source, qspan, prose=prose, video_window=1010
             )
-            if stop and plausible_stop(stop):
-                strikes.append((sentence, stop, ran, scope_name, scope_text))
-            if target and plausible_exit(target):
-                exits.append((sentence, target, ran, scope_name, scope_text))
+            quote_assets: set[str] = set()
+            for sentence_assets, sp in zip(asset_sets, source_spans):
+                if sp and _spans_overlap(sp, qspan):
+                    quote_assets.update(sentence_assets)
+            skip_source = False
+            if not quote_assets:
+                preceding_quote_assets: set[str] | None = None
+                for prev in range(len(source_sentences) - 1, -1, -1):
+                    prev_span = source_spans[prev]
+                    if (
+                        prev_span
+                        and prev_span[1] <= qspan[0]
+                        and asset_sets[prev]
+                    ):
+                        preceding_quote_assets = asset_sets[prev]
+                        break
+                if (
+                    preceding_quote_assets
+                    and guard_assets
+                    and not preceding_quote_assets <= guard_assets
+                ):
+                    skip_source = True
+            if not skip_source:
+                for index, (sentence, sp) in enumerate(
+                    zip(source_sentences, source_spans)
+                ):
+                    if sp is None:
+                        continue
+                    if _spans_overlap(sp, qspan) or not _span_in_bounds(sp, bounds):
+                        continue
+                    sent_assets = asset_sets[index]
+                    if sent_assets and guard_assets and not sent_assets <= guard_assets:
+                        continue
+                    if not sent_assets:
+                        preceding_assets: set[str] | None = None
+                        for prev in range(index - 1, -1, -1):
+                            prev_span = source_spans[prev]
+                            if (
+                                prev_span
+                                and _span_in_bounds(prev_span, bounds)
+                                and asset_sets[prev]
+                            ):
+                                preceding_assets = asset_sets[prev]
+                                break
+                        if (
+                            preceding_assets
+                            and guard_assets
+                            and not preceding_assets <= guard_assets
+                        ):
+                            continue
+                    consider(sentence, "source_text", raw_source)
 
     def unique(items: list[tuple[str, dict[str, Any], dict[str, Any], str, str]]):
         seen: dict[str, tuple[str, dict[str, Any], dict[str, Any], str, str]] = {}

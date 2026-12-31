@@ -39,7 +39,7 @@
 Unclear parts were settled with these documented defaults (`interpretation: default`):
 
 - `default_stop = signal_bar_extreme` — spec default (no named constant in `src/backtest/defaults.py`).
-- `default_target_r = 2.0` — spec default (no named constant in `src/backtest/defaults.py`).
+- `default_target_r = 2.0` — named default `DEFAULT_TARGET_R = 2.0` in `src/backtest/defaults.py`.
 
 Other plain-default notes:
 

@@ -1,6 +1,6 @@
 # Claims that need human review
 
-Generated: 2026-12-31T17:48:43Z
+Generated: 2026-12-31T20:13:58Z
 Total needs_human claims: 13181
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
@@ -7620,6 +7620,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 19164d5749d28421
+- confidence: 0.7
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: So that's the reason I dropped a screenshot I posted earlier that I'm now expecting possible move on gold to the upside, possible buys. Not gold, sorry, BTC, bro. This that was where that's why I had this very possible move on BTC for possible buy because of this weekly and then the daily time frame key level around here. Right?
+
+decision: 
+
 ## Day Trading Geek - 2314dbb8512e9aba
 - confidence: 0.6
 - testability: partly_testable
@@ -7674,15 +7683,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 19164d5749d28421
-- confidence: 0.55
-- testability: partly_testable
-- assets: BTC
-- timeframe: weekly
-- quote: So that's the reason I dropped a screenshot I posted earlier that I'm now expecting possible move on gold to the upside, possible buys. Not gold, sorry, BTC, bro. This that was where that's why I had this very possible move on BTC for possible buy because of this weekly and then the daily time frame key level around here. Right?
-
-decision: 
-
 ## Day Trading Geek - 1e6c08449a93916a
 - confidence: 0.55
 - testability: partly_testable
@@ -7701,12 +7701,48 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 2176a72d3efdafe2
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: So we can expect more sell to this very weekly time frame possible buy level. Right? So um let's get a sell. We're going to look out for entry now because we have our key level marked out and everything. So from this same four hour time frame, um from this four hour time frame, there's this long week.
+
+decision: 
+
 ## Day Trading Geek - 2ce28505eb639d2b
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 5m
 - quote: So the moment silver got to that level gold was somewhere around here. If you check the time, it was around the same time. As silver was at that sell level, gold was here. So I went to check where did gold price get to or where is this current gold price at? So that was when I saw the 5 minutes time frame order block that made me enter the sell.
+
+decision: 
+
+## Day Trading Geek - 2d02aa9d696528c5
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 5m
+- quote: BTC, BTC playing out nice. What the hell is going on? Now, from on gold, directly from the five minutes time frame, there's this five minutes time frame order block which the possible buy or possible sell zone for us. I won't take trader of pressure, but I'm trying to look at it nicely. So it's a possible entry for us right there.
+
+decision: 
+
+## Day Trading Geek - 302366e4e54a6f16
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Then here we wait for either a break of structure or we wait for the MSS around there for it to sell and then get to this buy level. Right. So so I'm watching for on BTC.
+
+decision: 
+
+## Day Trading Geek - 317bb389d06e681b
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: Right? Does did this little rejection, so we can expect more buys. But same weekly time frame, we're having a key level for sell at the top right here. So we're having this sell key level and then price already go to this buy key level. Then we're having another one below around here.
 
 decision: 
 
@@ -7755,12 +7791,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 4e854621649cfa8e
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: Then on Friday, we had this very setup. So notice what I did. When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.
+
+decision: 
+
 ## Day Trading Geek - 53321693a675259c
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 5m
 - quote: This on the 5 minute time frame. Notice that I hardly use 5 minutes, but since gold has been crazy, we have to go go to our five minutes time frame. Our stop loss can be slightly above the order block like this. Honestly, your good has just been crazy this week. That's what that's all I have to say because I was seeing profits.
+
+decision: 
+
+## Day Trading Geek - 5ad6f1fd1e3e5e3e
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: Around here. Right here. So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling. But our lower time frame setup is what will determine what we are doing. So from our 15 minutes, there's a clear drawn liquidity right here.
 
 decision: 
 
@@ -7782,12 +7836,39 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 731e7219e3586631
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: And if you pay attention closely, it has not been able to do a new break of structure to the downside. So it has not been able to clear this low as a BS to the downside right there. So meaning this buy sorry this sell has not become more bearish. It didn't take out our low. So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.
+
+decision: 
+
+## Day Trading Geek - 77173593f610e38f
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. So on the 4hour time frame, we have our 4hour time frame sell key level at the top right there. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.
+
+decision: 
+
 ## Day Trading Geek - 89361441cf80ab38
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: weekly
 - quote: So this is a um weekly low that price going to likely clear. And around there, there's an order block. So we have this four hour timeframe order block here, which is also a possible buy for us on gold. So this is a zone I'm expecting gold price to very likely gets to. By that order block right there, you know, with the confirmation going for the sale.
+
+decision: 
+
+## Day Trading Geek - 8b6168f46162f155
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: There's this sell key level right here on a daily time frame. So we can expect price to maybe come up to somewhere here and then sell from here. And then sell there's another buy key level around here on a daily. It can get here to this weekly buy buy key level before buying, but there's also another key level on a daily right somewhere here. So we have to also mark it up.
 
 decision: 
 
@@ -7809,12 +7890,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - a10269b7ad2c9b18
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: Right, very like that's what's going to happen. Then we're having a sell key level at the top around here on the daily time frame. Possible sell key level. Um possible buy key level right here. Then let's go to our entry time frame.
+
+decision: 
+
 ## Day Trading Geek - a3b6514f1f4a7686
 - confidence: 0.55
 - testability: partly_testable
 - assets: GOLD
 - timeframe: weekly
 - quote: So let's see how it looks like. So on our um 15 minutes time frame these are sell key level. So price can get here and then give a sell setup then we can see sells or come here, give a sell change of character and then we can see sells or the buy will happen to clear out all of these highs and then gets to this weekly key level for possible sell. And then we might see selling from here.
+
+decision: 
+
+## Day Trading Geek - bae63eda74d880fc
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy. Right, very like that's what's going to happen. Then we're having a sell key level at the top around here on the daily time frame. Possible sell key level. Um possible buy key level right here.
 
 decision: 
 
@@ -7836,6 +7935,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - c1c2cc3b3774c356
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: I've taught key level um since since 2025. How I use key level to take my trade. If you watch, price buys, get to the key level, and that's where we started selling from. If you cannot mark out that key level now, meaning you'll still be looking for buys, and then you get stopped out because you are still buying. So, it's a clear it's a very clear key level from our weekly uh time frame.
+
+decision: 
+
 ## Day Trading Geek - ccce7e8a71e800b5
 - confidence: 0.55
 - testability: partly_testable
@@ -7854,6 +7962,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - d28465f288db7665
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: So obviously we're going to look for more more sales on this market. Then on BTC let's see what we having right here. So, from a daily view, we're having this daily time frame sell key level at the top, which to this candle is what is is minute. Right? Then, from a weekly, nothing much going on for possible buy.
+
+decision: 
+
 ## Day Trading Geek - d45fa8b098e186b5
 - confidence: 0.55
 - testability: partly_testable
@@ -7869,6 +7986,15 @@ decision:
 - assets: GOLD
 - timeframe: weekly
 - quote: Right? Now on gold, let's see what we're having from the from the weekly view, there's a buy key level around here for possible buy. So we can expect gold price to maybe sell to somewhere here before before they buy sells on to somewhere this price around 53 3,539 dollar per ounce before a possible buy because that's a possible buy key level. And you know, this is a buy key level.
+
+decision: 
+
+## Day Trading Geek - dbddc50f07018e3c
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? Then from our weekly view, we're having a sell key level. So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?
 
 decision: 
 
@@ -8160,15 +8286,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 2176a72d3efdafe2
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: So we can expect more sell to this very weekly time frame possible buy level. Right? So um let's get a sell. We're going to look out for entry now because we have our key level marked out and everything. So from this same four hour time frame, um from this four hour time frame, there's this long week.
-
-decision: 
-
 ## Day Trading Geek - 2355200a42621541
 - confidence: 0.4
 - testability: partly_testable
@@ -8196,33 +8313,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 2d02aa9d696528c5
-- confidence: 0.4
-- testability: partly_testable
-- assets: GOLD
-- timeframe: -
-- quote: BTC, BTC playing out nice. What the hell is going on? Now, from on gold, directly from the five minutes time frame, there's this five minutes time frame order block which the possible buy or possible sell zone for us. I won't take trader of pressure, but I'm trying to look at it nicely. So it's a possible entry for us right there.
-
-decision: 
-
-## Day Trading Geek - 302366e4e54a6f16
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Then here we wait for either a break of structure or we wait for the MSS around there for it to sell and then get to this buy level. Right. So so I'm watching for on BTC.
-
-decision: 
-
-## Day Trading Geek - 317bb389d06e681b
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: Right? Does did this little rejection, so we can expect more buys. But same weekly time frame, we're having a key level for sell at the top right here. So we're having this sell key level and then price already go to this buy key level. Then we're having another one below around here.
-
-decision: 
-
 ## Day Trading Geek - 3319068b4e7d79f3
 - confidence: 0.4
 - testability: partly_testable
@@ -8238,6 +8328,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: Then it became bearish again. So overall this market has been bearish and then that sell that buy was just retracement like I said because it didn't get to any buy level.
+
+decision: 
+
+## Day Trading Geek - 3b978ec779350acc
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC, GOLD
+- timeframe: 15m
+- quote: So very likely that's the reason the price used this other one at the top then the sell continued. So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells. I was not looking for different entries, but you know you can't um be desperate, you have to be patient.
 
 decision: 
 
@@ -8304,15 +8403,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 4e854621649cfa8e
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: Then on Friday, we had this very setup. So notice what I did. When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.
-
-decision: 
-
 ## Day Trading Geek - 4ebe724507d4d2fd
 - confidence: 0.4
 - testability: partly_testable
@@ -8328,15 +8418,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And then we're going to look for a new setup. We don't dwell much on missed opportunity. We're going to look for a new entry for the move. Now, from our daily time frame, there's a possible buy key level right here. This daily key level.
-
-decision: 
-
-## Day Trading Geek - 5ad6f1fd1e3e5e3e
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: Around here. Right here. So all we do is to either is to expect the price to either do some buy retracement for you to get here and then give a change of character around there and then sell or come up to this other extreme zone before selling. But our lower time frame setup is what will determine what we are doing. So from our 15 minutes, there's a clear drawn liquidity right here.
 
 decision: 
 
@@ -8439,24 +8520,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 731e7219e3586631
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: And if you pay attention closely, it has not been able to do a new break of structure to the downside. So it has not been able to clear this low as a BS to the downside right there. So meaning this buy sorry this sell has not become more bearish. It didn't take out our low. So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.
-
-decision: 
-
-## Day Trading Geek - 77173593f610e38f
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: 4h
-- quote: believe you guys can remember. So, from this view now, we can expect to sell more and then get here before any possible buy, but let's see what lower time frame is saying. So on the 4hour time frame, we have our 4hour time frame sell key level at the top right there. Then for possible buy, there's a possible buy key level as well. Have a possible buy key level right here as well.
-
-decision: 
-
 ## Day Trading Geek - 77dcc18af258a7af
 - confidence: 0.4
 - testability: partly_testable
@@ -8511,15 +8574,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - 8b6168f46162f155
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: There's this sell key level right here on a daily time frame. So we can expect price to maybe come up to somewhere here and then sell from here. And then sell there's another buy key level around here on a daily. It can get here to this weekly buy buy key level before buying, but there's also another key level on a daily right somewhere here. So we have to also mark it up.
-
-decision: 
-
 ## Day Trading Geek - 93ac5395632b2225
 - confidence: 0.4
 - testability: partly_testable
@@ -8553,15 +8607,6 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: Actually I'm on this trade directly on BTC. So this is a sell trade I'm on BTC and if this trade is able to go well that this trade goes well hits my take profit um that is going to make me some money and then I'll be requesting another payouts of over $700. I'll request another payout of over $700 directly from this very prop firm.
-
-decision: 
-
-## Day Trading Geek - a10269b7ad2c9b18
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Right, very like that's what's going to happen. Then we're having a sell key level at the top around here on the daily time frame. Possible sell key level. Um possible buy key level right here. Then let's go to our entry time frame.
 
 decision: 
 
@@ -8628,15 +8673,6 @@ decision:
 
 decision: 
 
-## Day Trading Geek - bae63eda74d880fc
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: So maybe once a new week starts, the new day candle starts, price going to come fill this key level and then we're going to see buy. Right, very like that's what's going to happen. Then we're having a sell key level at the top around here on the daily time frame. Possible sell key level. Um possible buy key level right here.
-
-decision: 
-
 ## Day Trading Geek - bcb3c94697312b10
 - confidence: 0.4
 - testability: partly_testable
@@ -8646,30 +8682,12 @@ decision:
 
 decision: 
 
-## Day Trading Geek - c1c2cc3b3774c356
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: I've taught key level um since since 2025. How I use key level to take my trade. If you watch, price buys, get to the key level, and that's where we started selling from. If you cannot mark out that key level now, meaning you'll still be looking for buys, and then you get stopped out because you are still buying. So, it's a clear it's a very clear key level from our weekly uh time frame.
-
-decision: 
-
 ## Day Trading Geek - d0b3b18a9c0b29e3
 - confidence: 0.4
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 15m
 - quote: There's this low which price failed to take out as a break to the downside. Then there was an order block around here which I marked out for a possible sell. I had this order block marked out for possible sell, which was a zone I was actually considering to sell from, right? Notice the order block, this 10 minutes timeframe order block.
-
-decision: 
-
-## Day Trading Geek - d28465f288db7665
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: So obviously we're going to look for more more sales on this market. Then on BTC let's see what we having right here. So, from a daily view, we're having this daily time frame sell key level at the top, which to this candle is what is is minute. Right? Then, from a weekly, nothing much going on for possible buy.
 
 decision: 
 
@@ -8688,15 +8706,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Then a daily time frame no possible buy zone outside this very breaker block that we mark out around $3,500 per ounce. So we can now expect price to get there. And we're going to look for sell. So this is a key level for possible sell on the 4-hour time frame. This is a long wick at the top around here.
-
-decision: 
-
-## Day Trading Geek - dbddc50f07018e3c
-- confidence: 0.4
-- testability: partly_testable
-- assets: -
-- timeframe: weekly
-- quote: So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? Then from our weekly view, we're having a sell key level. So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?
 
 decision: 
 
@@ -9291,15 +9300,6 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: You notice if our heart is a buy setup, even in 5 minutes time if you notice that there was no buy setup even around here on the 5 minutes time frame. So if I have a buy setup, I'll be interested in buying. But if it gives us the MSS from there, yeah, sell can work. So if you're here, always like the live. Like the live.
-
-decision: 
-
-## Day Trading Geek - 3b978ec779350acc
-- confidence: 0.25
-- testability: partly_testable
-- assets: BTC, GOLD
-- timeframe: -
-- quote: So very likely that's the reason the price used this other one at the top then the sell continued. So Wednesday we had our sell trade on BTC then I had a entry on gold and I was not looking for ways to join more sells. I was not looking for different entries, but you know you can't um be desperate, you have to be patient.
 
 decision: 
 
@@ -11607,6 +11607,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - b1f55c61ac82ef8f
+- confidence: 0.8
+- testability: partly_testable
+- assets: SOXX
+- timeframe: 1h
+- quote: An entry at the close of this hourly bar could have given a trade with a risk of 2%. The fourth is the pullback to a gap. Price tests or reclaims an unfilled gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.
+
+decision: 
+
+## Financial Wisdom - dd0fe6dffbd5a52e
+- confidence: 0.7
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Strategy One: The 225-Day Moving Average System This couldn't be more straightforward. When QQQ's price crosses above its 225-day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025? This simple system delivered 1,061% returns versus 628% for buy-and-hold.
+
+decision: 
+
 ## Financial Wisdom - 2effc15301dc8b23
 - confidence: 0.65
 - testability: partly_testable
@@ -11631,15 +11649,6 @@ decision:
 - assets: QQQ
 - timeframe: 1h
 - quote: Providing the specific details could also compromise future performance, and that's something I'm not willing to risk. You're welcome to join us where you can follow and be alerted of the Nasdaq positions. In fact, I'm entering the US Investing Championships where I'll be deploying the Nasdaq strategy and my breakout trades. As always, thanks for watching.
-
-decision: 
-
-## Financial Wisdom - b1f55c61ac82ef8f
-- confidence: 0.65
-- testability: partly_testable
-- assets: -
-- timeframe: 1h
-- quote: An entry at the close of this hourly bar could have given a trade with a risk of 2%. The fourth is the pullback to a gap. Price tests or reclaims an unfilled gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.
 
 decision: 
 
@@ -11697,21 +11706,21 @@ decision:
 
 decision: 
 
+## Financial Wisdom - c8ace4d648b39eb1
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: 1h
+- quote: The index fell by 16.5% during this period. We took four trades and all of them ended in losses for a total decline of 6.64%. That's not the outcome we'd want, but it represents roughly 10 percentage points less loss than a buy and hold approach. What about the pandemic at the beginning of 2020 when the market fell quickly and sharply?
+
+decision: 
+
 ## Financial Wisdom - dc82d6625bc68d10
 - confidence: 0.55
 - testability: partly_testable
 - assets: QQQ
 - timeframe: daily
 - quote: This could be one of the most beneficial videos for anyone serious about systematic investing in tech stocks. A simple 200-day moving average strategy on QQQ delivered 791% returns versus just 428% for buy-and-hold over a 24-year period from 2000 to 2024. That's nearly double the performance, with only a 28.6% maximum drawdown compared to a devastating 83% drawdown for passive investors.
-
-decision: 
-
-## Financial Wisdom - dd0fe6dffbd5a52e
-- confidence: 0.55
-- testability: partly_testable
-- assets: QQQ
-- timeframe: -
-- quote: Strategy One: The 225-Day Moving Average System This couldn't be more straightforward. When QQQ's price crosses above its 225-day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025? This simple system delivered 1,061% returns versus 628% for buy-and-hold.
 
 decision: 
 
@@ -11946,15 +11955,6 @@ decision:
 - assets: TSLA
 - timeframe: -
 - quote: The risk on these entries ranged from roughly 4% to 7%. The subsequent move generated gains exceeding 100%. Using a 9 EMA trailing stop produced approximately 76% profit, representing a reward-to-risk ratio approaching 20:1. Tesla: Buying the Flush Tesla provided another excellent example. Following months of consolidation, the stock: Reclaimed key moving averages
-
-decision: 
-
-## Financial Wisdom - c8ace4d648b39eb1
-- confidence: 0.4
-- testability: partly_testable
-- assets: QQQ
-- timeframe: 1h
-- quote: The index fell by 16.5% during this period. We took four trades and all of them ended in losses for a total decline of 6.64%. That's not the outcome we'd want, but it represents roughly 10 percentage points less loss than a buy and hold approach. What about the pandemic at the beginning of 2020 when the market fell quickly and sharply?
 
 decision: 
 
@@ -14712,12 +14712,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - cd8553c2c44ff521
+- confidence: 0.75
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: I'm going to try a short. That's what I'll do. Because we we went above New York opening gap and then failed to hold on to it.
+
+decision: 
+
 ## The Inner Circle Trader - 0172c76a3be98575
 - confidence: 0.7
 - testability: partly_testable
 - assets: NQ
 - timeframe: daily
 - quote: You're pumping it to dump it. That's what that is, okay? So, the market did in fact crash the very next day after taking that buy side and then wilted lower, took out that short term low there and that low there and this old high here and in the middle of that range. Now, I'm going to counsel you to go look at the very first moments of that October 27th, 2026 video on my YouTube channel.
+
+decision: 
+
+## The Inner Circle Trader - 30dc7a4ab36e523a
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1m
+- quote: Okay? This right here. Because as long as we don't put a body close above that, I'm going to try to be short. Okay? And in the recording, while I was lecturing my son, you can hear me say I'm watching this wick's consequent encroachment, its middle point.
 
 decision: 
 
@@ -15189,6 +15207,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 80fcc26803f63e2a
+- confidence: 0.6
+- testability: partly_testable
+- assets: ES, NQ
+- timeframe: 15m
+- quote: I want to see if you can get above that cuz it got real close to it here. And it gave like a like a a move like it wanted to go lower. So, anyone that's already short in here that has a stop loss there, they might get they're going to get banged. And then then another drop below this area here could act as inversion fair value gap.
+
+decision: 
+
 ## The Inner Circle Trader - 81153871e14814a2
 - confidence: 0.6
 - testability: partly_testable
@@ -15441,15 +15468,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - cd8553c2c44ff521
-- confidence: 0.6
-- testability: partly_testable
-- assets: NQ
-- timeframe: daily
-- quote: I'm going to try a short. That's what I'll do. Because we we went above New York opening gap and then failed to hold on to it.
-
-decision: 
-
 ## The Inner Circle Trader - d68445024fd0e94a
 - confidence: 0.6
 - testability: partly_testable
@@ -15672,15 +15690,6 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: Sunday morning, or Sunday evening, rather. And then traded lower aggressively. And rallied back up, climb back up into a quadrant level of that buy side imbalance sell side efficiency on the daily chart. See the background? It's a little graded out, okay?
-
-decision: 
-
-## The Inner Circle Trader - 30dc7a4ab36e523a
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Okay? This right here. Because as long as we don't put a body close above that, I'm going to try to be short. Okay? And in the recording, while I was lecturing my son, you can hear me say I'm watching this wick's consequent encroachment, its middle point.
 
 decision: 
 
@@ -15924,6 +15933,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: But if you don't have a long one and you place a stop sell on a stop order right below that low, when the market drops down to it, you're not in a long, so it's not stopping you out and getting you out of a long position. It's putting you in net short. You see?
+
+decision: 
+
+## The Inner Circle Trader - 9f205b49296218ef
+- confidence: 0.55
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1m
+- quote: Up close candle. I'm giving you this rough idea here because I want you to go into your one minute chart and flush it out. But this up close candle here is a bear shorter block and when it went up in that, that's a sell, short. And aiming for the liquidity resting below here. And then the market went back and forth in here.
 
 decision: 
 
@@ -16203,6 +16221,15 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: See that? It's also the high of that daily bias on the balance sell side inefficiency. And it's the daily volume imbalance, part of it, the upper portion of it, the one I shaded in in gray, and I've been talking about for like 3 weeks now.
+
+decision: 
+
+## The Inner Circle Trader - 03ecd333ebf44e7b
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And then right back up to the low of the inefficiency here and closing in that new day opening gap. So I want you to study this, okay? I shared a chart with price swings annotated where buying and selling, utilizing the things I teach. While that was not requiring all the things that I talk about, it was just simply one thing, the Daily Sibbi.
 
 decision: 
 
@@ -16941,15 +16968,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: How is it possible that the market reacts off of it like this and then behaves with this real clean price action run? Low resistance that means it's big candles, speed, it's got everything you want. Everything you want when you're wanting to go long. And wouldn't you know it, it just races right on into that level. Straight from here.
-
-decision: 
-
-## The Inner Circle Trader - 80fcc26803f63e2a
-- confidence: 0.45
-- testability: partly_testable
-- assets: ES, NQ
-- timeframe: -
-- quote: I want to see if you can get above that cuz it got real close to it here. And it gave like a like a a move like it wanted to go lower. So, anyone that's already short in here that has a stop loss there, they might get they're going to get banged. And then then another drop below this area here could act as inversion fair value gap.
 
 decision: 
 
@@ -18384,6 +18402,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 64ba8b0df44f8f2a
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1m
+- quote: The wicks were showing an attempt to try to get above it, but the bodies were telling you the narrative. Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be. Okay, if you want to look at it that way, that's fine.
+
+decision: 
+
 ## The Inner Circle Trader - 65d3ee2e627eae4a
 - confidence: 0.4
 - testability: partly_testable
@@ -18570,6 +18597,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Since I've been trading for a bit of time, I'm used to this pattern here and I know if I just submit to time, it's likely to get up here and at least blow out the high. I'm aiming for five contracts to be sold at. Whether or not it has enough gusto to get up there and clear the buy side, that obviously remains to be seen.
+
+decision: 
+
+## The Inner Circle Trader - 7c3947a001838740
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And then we have the market trade around this level here, which is the low of the SIBY. This is the SIBY over here. Sell side imbalance, buy side inefficiency. We don't need to extend that over cuz there's going to be too many things on the chart. And we'll just There you go.
 
 decision: 
 
@@ -18795,15 +18831,6 @@ decision:
 - assets: DXY
 - timeframe: daily
 - quote: Uh that blue line right there. Okay, that is the September 22nd, 2025 daily open and it's this candlestick's opening price. Okay, so the dollar index traded lower into this old buy side of balance sell sign deficiency that's shaded in blue and hit that old order block level there. So right in here as it hits that there's most likely going to be some sensitivity off of that.
-
-decision: 
-
-## The Inner Circle Trader - 9f205b49296218ef
-- confidence: 0.4
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Up close candle. I'm giving you this rough idea here because I want you to go into your one minute chart and flush it out. But this up close candle here is a bear shorter block and when it went up in that, that's a sell, short. And aiming for the liquidity resting below here. And then the market went back and forth in here.
 
 decision: 
 
@@ -19329,6 +19356,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e2eab1b2504320aa
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1h
+- quote: And we went through it last week. So it's reasonable as I gave guidance in the pre-market session that I wanted to see it drop down, take sell side, and then run up there. And then I would have went short using this area up in here. But because it just started right out the gate at 9:30 right there, that's a Judas swing. It took out buy side.
+
+decision: 
+
 ## The Inner Circle Trader - e312f24a5b2a8b2d
 - confidence: 0.4
 - testability: partly_testable
@@ -19596,15 +19632,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And you'll remember the day because you'll read the little annotations and it's like a little time machine. You'll be able to say I remember that day I did that. I remember I learned the understanding of the fair value gap that forms in the hours and and how to run to the short-term high or the short-term low for sell side. I knew how to figure it out on this particular day.
-
-decision: 
-
-## The Inner Circle Trader - 03ecd333ebf44e7b
-- confidence: 0.3
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And then right back up to the low of the inefficiency here and closing in that new day opening gap. So I want you to study this, okay? I shared a chart with price swings annotated where buying and selling, utilizing the things I teach. While that was not requiring all the things that I talk about, it was just simply one thing, the Daily Sibbi.
 
 decision: 
 
@@ -22155,15 +22182,6 @@ decision:
 
 decision: 
 
-## The Inner Circle Trader - 64ba8b0df44f8f2a
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: The wicks were showing an attempt to try to get above it, but the bodies were telling you the narrative. Okay, so the folks that like to believe in buying and selling pressure, uh my interpretation of reading price action algorithmically will tell you what that buying and selling pressure proverbially would be. Okay, if you want to look at it that way, that's fine.
-
-decision: 
-
 ## The Inner Circle Trader - 64fd6800ab79e314
 - confidence: 0.25
 - testability: partly_testable
@@ -22458,15 +22476,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Half of this range here that's this blue line here. So up here, upper quadrant, that's reasonable because it would be going below that low. If there sell side below that, try to reach to the upper quadrant of that daily suspension block. It hits it and look what it does. It hits it and slices through it.
-
-decision: 
-
-## The Inner Circle Trader - 7c3947a001838740
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And then we have the market trade around this level here, which is the low of the SIBY. This is the SIBY over here. Sell side imbalance, buy side inefficiency. We don't need to extend that over cuz there's going to be too many things on the chart. And we'll just There you go.
 
 decision: 
 
@@ -23547,15 +23556,6 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: See that right here? That's the 9:30 opening price. So with that we have our key levels there and then we have the levels that are part of that daily buy side imbalance, sell side inefficiency. So there's two things that layer right there at that same level and I'll show you what I mean. We're looking at um this gray shaded box here from that candlestick's close, that candlestick's low.
-
-decision: 
-
-## The Inner Circle Trader - e2eab1b2504320aa
-- confidence: 0.25
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: And we went through it last week. So it's reasonable as I gave guidance in the pre-market session that I wanted to see it drop down, take sell side, and then run up there. And then I would have went short using this area up in here. But because it just started right out the gate at 9:30 right there, that's a Judas swing. It took out buy side.
 
 decision: 
 
@@ -35304,6 +35304,51 @@ decision:
 
 decision: 
 
+## 老冯交易 | Laofeng Trading - 4925265ac5591302
+- confidence: 0.75
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 15m
+- quote: 今天是21号 星期一 我们先来看一下盘钱的走距 今天在盘钱的价格已经拿掉了上周五的高点 2815.75已经拿掉了 那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱 在这个O盘拿到压盘高点以后 在每盘向下形成一个回调 那么这里目前形成一个看空的CSD 15分钟头呢 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 6040b680f22eb0b6
+- confidence: 0.75
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1h
+- quote: The midline position. Although the price is consolidating here , it still hasn't broken through the first FVG. If this were an entry point, if we're talking about a stop loss, generally for an entry like this, we'd enter here. We would need to place the stop loss at the high of this black candle right here . And the take profit would be lower, but the risk-reward ratio wouldn't be enough .
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 04e3f7d15194d032
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: 1m
+- quote: Stopping below the FVG, still need to wait and observe, see what it forms. It has formed a small area of liquidity below. This short-term one-minute liquidity hasn't been taken, and now it's an upward CSD, let's see if the price will...I want to go long at this position, ah. Wait. Retracing to the FVG is where I want to enter, 26508, with the stop loss at this low, the low right here
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 2cbef4b7de99db8e
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 15m
+- quote: 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 6c8f576d1bce10ea
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 15m
+- quote: 我们的目标位 这里达到一共是获得了我在FIRST-IFG区域的一共是获得了 一百一百二十个点 一百二十个点 我今天呢 第一笔交易就结束了 还是非常顺利 在这里呢 可以考虑啊 继续指引啊 继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - 83d7c49a03a66215
 - confidence: 0.7
 - testability: partly_testable
@@ -35313,12 +35358,57 @@ decision:
 
 decision: 
 
+## 老冯交易 | Laofeng Trading - 8ce77dee9ee9027e
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 5m
+- quote: 先关注一下这个位置 在这个5分钟的F1机价格被拒 但是下方采到了0.5的位置 这个时候我们需要等一个结构拷换 现在已经到了第一个 我想要去寻找空担的位置 这是5分钟的F1机 我也要看他们价 小直损的话 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 9570b903aac1675d
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 15m
+- quote: 继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - 9576eabd76acf7e2
+- confidence: 0.7
+- testability: partly_testable
+- assets: NQ
+- timeframe: 15m
+- quote: Then there was a quick long here, this was the third, the second trade after the open, a quick long. That quick long was stopped out. Now, we took a short position after the price showed a CSD at this 15-minute FVG . This short position was stopped out, a 29-point stop loss. Those are all the trades for today.
+
+decision: 
+
 ## 老冯交易 | Laofeng Trading - b5eda910edaf3475
 - confidence: 0.7
 - testability: partly_testable
 - assets: NQ
 - timeframe: 15m
 - quote: >> Wait, let me see how many points the stop loss is. The stop loss is, oh, also over 60 points. Short scalp, yes, short scalp, I'm short . Below is a 5-minute bullish FVG, right here. Oh, moved to BE, moved to breakeven.
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - c87ad8ef487d9291
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 5m
+- quote: 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些 如果这里形成一个first f1g 啊 看空的first f1g的话 我会看价格有没有可能回到这个f1g 然后在这里去做工 有位置 好我在这里进了一个空单 进了一个空单 现在我的直损还是得放在上方
+
+decision: 
+
+## 老冯交易 | Laofeng Trading - e22ae718f8c72ebd
+- confidence: 0.7
+- testability: partly_testable
+- assets: MNQ
+- timeframe: 15m
+- quote: 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG 所以目前我关注的位置是这个28分72 高点 如果开盘以后 价格拿到这个高点 到达上方50公里的F1G 这个位置 拿掉五页开盘价 那么在这个位置呢 这是我第一个想法去寻找 做空的位置 目标是压盘低点 这里的压盘低点 28187 开盘以后呢 我们首先要关注五页开盘价 这个位置 看看价格率先是上行还是下行 那么现在已经拿掉了28272 这个25分钟的高点 期待的是加格能下系 好 现在呢 刚刚开盘
 
 decision: 
 
@@ -35340,15 +35430,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 4925265ac5591302
-- confidence: 0.6
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: 今天是21号 星期一 我们先来看一下盘钱的走距 今天在盘钱的价格已经拿掉了上周五的高点 2815.75已经拿掉了 那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱 在这个O盘拿到压盘高点以后 在每盘向下形成一个回调 那么这里目前形成一个看空的CSD 15分钟头呢 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - 5e9fda4939137720
 - confidence: 0.6
 - testability: partly_testable
@@ -35364,15 +35445,6 @@ decision:
 - assets: NQ
 - timeframe: 1h
 - quote: Exactly at this spot. After the price formed a bullish structure here, retested to take out the low, and this candle closed—that was the best entry, but it was still in the premium zone. So, I didn't enter. And price is currently inside an hourly bearish FVG, so there might be a pullback, but the timing is off I entered too early, I should have waited .
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - 6040b680f22eb0b6
-- confidence: 0.6
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: The midline position. Although the price is consolidating here , it still hasn't broken through the first FVG. If this were an entry point, if we're talking about a stop loss, generally for an entry like this, we'd enter here. We would need to place the stop loss at the high of this black candle right here . And the take profit would be lower, but the risk-reward ratio wouldn't be enough .
 
 decision: 
 
@@ -35430,15 +35502,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 04e3f7d15194d032
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Stopping below the FVG, still need to wait and observe, see what it forms. It has formed a small area of liquidity below. This short-term one-minute liquidity hasn't been taken, and now it's an upward CSD, let's see if the price will...I want to go long at this position, ah. Wait. Retracing to the FVG is where I want to enter, 26508, with the stop loss at this low, the low right here
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - 077b0cf211bb0fb2
 - confidence: 0.55
 - testability: partly_testable
@@ -35493,15 +35556,6 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 2cbef4b7de99db8e
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - 2f04e9faa8d49ea7
 - confidence: 0.55
 - testability: partly_testable
@@ -35529,48 +35583,12 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - 6c8f576d1bce10ea
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: 我们的目标位 这里达到一共是获得了我在FIRST-IFG区域的一共是获得了 一百一百二十个点 一百二十个点 我今天呢 第一笔交易就结束了 还是非常顺利 在这里呢 可以考虑啊 继续指引啊 继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - 8ce77dee9ee9027e
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 5m
-- quote: 先关注一下这个位置 在这个5分钟的F1机价格被拒 但是下方采到了0.5的位置 这个时候我们需要等一个结构拷换 现在已经到了第一个 我想要去寻找空担的位置 这是5分钟的F1机 我也要看他们价 小直损的话 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - 8d1f3d091407a9ce
 - confidence: 0.55
 - testability: partly_testable
 - assets: NQ
 - timeframe: -
 - quote: If the price confirms a short-term rise , it might look to target this 152 level . Let’s see if this segment is tradable. Entry at this OB, stop loss at this level, take profit here. That’s the idea. Let’s see how many points the stop loss is.
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - 9570b903aac1675d
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: 继续指引啊 比方说你在这个第一目标位 指引了百分之五十 在第二目标位呢 再次 更余的再次指引百分之五十 然后呢 如果你还有啊 还可以采用 还可以继续你 能不能到达这个压盘低点 也就是27988 而如果已经全部指引了 现在呢就不是再次进攻的时间 现在呢没有再次进场的机会 因为现在价格到了一个稍微看长了一个 15分钟放长来一期 这个时候你就不能再去进攻做空了
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - 9576eabd76acf7e2
-- confidence: 0.55
-- testability: partly_testable
-- assets: NQ
-- timeframe: -
-- quote: Then there was a quick long here, this was the third, the second trade after the open, a quick long. That quick long was stopped out. Now, we took a short position after the price showed a CSD at this 15-minute FVG . This short position was stopped out, a 29-point stop loss. Those are all the trades for today.
 
 decision: 
 
@@ -35619,30 +35637,12 @@ decision:
 
 decision: 
 
-## 老冯交易 | Laofeng Trading - c87ad8ef487d9291
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 5m
-- quote: 可以从这个5分钟的F1机 去入场做一个空担直损 就放在这个317 R5也就是这样一个短期的一个 波头皮的一个位置 但是目前的结构往边没有破坏 所以呢 我想还在等一等啊 目标位呢 第一个目标位就是这里的地点 第二目标位下方 对 但是我们开盘以后呢 还是现在新的 等出现一个结构以后呢 再就可能比较更加靠谱一些 如果这里形成一个first f1g 啊 看空的first f1g的话 我会看价格有没有可能回到这个f1g 然后在这里去做工 有位置 好我在这里进了一个空单 进了一个空单 现在我的直损还是得放在上方
-
-decision: 
-
 ## 老冯交易 | Laofeng Trading - e1fef7fbde5331d1
 - confidence: 0.55
 - testability: partly_testable
 - assets: NQ
 - timeframe: 15m
 - quote: Oh, moved to BE, moved to breakeven. >> The first target is 541, 541. >> It has moved down, from my entry position, a total of over 60 points. That's 70, ah 80 points total, 80 points in total. If you wanted to take some profit, you could, but I haven't reached my first target yet, so I still want to wait a bit to see if it hits that first target .
-
-decision: 
-
-## 老冯交易 | Laofeng Trading - e22ae718f8c72ebd
-- confidence: 0.55
-- testability: partly_testable
-- assets: -
-- timeframe: 15m
-- quote: 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG 所以目前我关注的位置是这个28分72 高点 如果开盘以后 价格拿到这个高点 到达上方50公里的F1G 这个位置 拿掉五页开盘价 那么在这个位置呢 这是我第一个想法去寻找 做空的位置 目标是压盘低点 这里的压盘低点 28187 开盘以后呢 我们首先要关注五页开盘价 这个位置 看看价格率先是上行还是下行 那么现在已经拿掉了28272 这个25分钟的高点 期待的是加格能下系 好 现在呢 刚刚开盘
 
 decision: 
 

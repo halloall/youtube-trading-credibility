@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "An entry at the close of this hourly bar could have given a trade with a risk of 2%. The fourth is the pullback to a gap. Price tests or reclaims an unfilled gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
   "context": "An entry at the close of this hourly bar could have given a trade with a risk of 2%. The fourth is the pullback to a gap. SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high. Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "etf",
+  "assets": [
+    "SOXX"
+  ],
   "timeframe": "1h",
   "direction": null,
   "regime": null,
@@ -48,8 +50,8 @@
     "stop",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
+  "field_source": "stored_text",
+  "field_source_sentence": "SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
   "context_fill_quotes": {
     "entry_condition": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
     "stop": "Although a short trade that day hit a less than 1% stop loss, the ETF eventually went down 30% from the price.",
@@ -67,10 +69,19 @@
     "timeframe": {
       "source": "context",
       "quote": "An entry at the close of this hourly bar could have given a trade with a risk of 2%."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
+      "span": [
+        16113,
+        16253
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "SOXX",
     "timeframe": "1h",
     "direction": "short",
     "entry_blocks": [
@@ -97,10 +108,10 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
   "missing_field": "target/exit",
-  "short_reason": "No explicit target/exit statement in the quote or its two-sentence context; left short, nothing inferred.",
+  "short_reason": "Deterministic stored-text fill set assets; target/exit is still not stated for this rule.",
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.65,
+  "confidence": 0.8,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

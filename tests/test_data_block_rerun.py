@@ -113,13 +113,13 @@ def test_no_result_files_or_state_changes_for_missing_series_cards():
         assert not (ROOT / "data" / "backtest" / f"{cid}.json").exists()
     for cid in NO_SIGNAL_CARDS:
         assert by_id[cid]["status"] == "no_signal"
-    assert summary["count"] == 388
-    assert summary["done_count"] == 188
+    assert summary["count"] == 404
+    assert summary["done_count"] == 190
     assert summary["no_signal_count"] == 2
-    assert summary["blocked_count"] == 198
-    assert scorecards["multiple_testing_attempts"] == 188
+    assert summary["blocked_count"] == 212
+    assert scorecards["multiple_testing_attempts"] == 190
     index = (ROOT / "docs" / "strategies" / "index.md").read_text(encoding="utf-8")
     assert (
-        "Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, "
+        "Total cards: 290 (190 done, 0 ready/pending backtest, 98 blocked, "
         "2 no signal, 0 card only)." in index
     )

@@ -43173,7 +43173,7 @@
       "raw": []
     },
     "spec_path": "specs/f6f28751b9f7c62d.yaml",
-    "generated_at": "2026-12-31T05:41:59+00:00",
+    "generated_at": "2026-12-31T20:25:01+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "f6f28751b9f7c62d",
@@ -43184,6 +43184,14 @@
       "published_at": "2025-06-19T10:30:57Z",
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "exit_lookback": 5,
+        "position_sizing": "fixed_risk_1pct",
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "quoted",
       "asset": "QQQ",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -43198,9 +43206,9 @@
       "entry": [
         {
           "block": "momentum_cross",
-          "direction": "bullish",
           "lookback": 10,
           "value": 0.0,
+          "direction": "bullish",
           "basis": "Stated entry: go long when 10-day momentum (close minus close ten bars earlier) crosses above zero."
         }
       ],
@@ -43233,16 +43241,12 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/f6f28751b9f7c62d.md."
+        "Default interpretation: exit lookback 5 replaces placeholder X because the same Algomatic Strategy #5 is stated in stored follow-up article f93db0285d7a22e1 (ready card 9d140ae408cb2c8f) to exit when the close rises above the high of five days earlier.",
+        "Default interpretation: the post uses ATR-based dynamic sizing, which the engine does not implement; the documented fixed-risk 1% sizing default is used (same as ready card 9d140ae408cb2c8f).",
+        "Default interpretation: no stop is stated; the documented signal-bar extreme stop and next-open entry timing are used.",
+        "Cluster repeat_count: None; source videos: 0; latest date: unknown."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open",
-        "exit_lookback": 5,
-        "position_sizing": "fixed_risk_1pct"
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/f6f28751b9f7c62d.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/f6f28751b9f7c62d.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -43270,7 +43274,10 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/f6f28751b9f7c62d.md."
+      "Default interpretation: exit lookback 5 replaces placeholder X because the same Algomatic Strategy #5 is stated in stored follow-up article f93db0285d7a22e1 (ready card 9d140ae408cb2c8f) to exit when the close rises above the high of five days earlier.",
+      "Default interpretation: the post uses ATR-based dynamic sizing, which the engine does not implement; the documented fixed-risk 1% sizing default is used (same as ready card 9d140ae408cb2c8f).",
+      "Default interpretation: no stop is stated; the documented signal-bar extreme stop and next-open entry timing are used.",
+      "Cluster repeat_count: None; source videos: 0; latest date: unknown."
     ]
   },
   "metrics": {

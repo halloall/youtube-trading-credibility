@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="127">Scorecard computed on <strong>2026-12-31</strong> · <strong>127</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="129">Scorecard computed on <strong>2026-12-31</strong> · <strong>129</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/8779212a84a2c555.html">Claim page</a> · <a href="../specs/8779212a84a2c555.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 142 trades; profit factor 2.61 at 5 bp per side and 2.81 at 2 bp per side.</li><li><strong>Average return:</strong> 114.94% per trade at 5 bp per side (total return 292.16% at 5 bp, 318.78% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 1578.49%, max drawdown 56.48%, annualised 8.67%; strategy annualised 4.11% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>ma_period = 200</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>ma_type = sma</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>ma_period = 200</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>ma_type = sma</code> — named default <code>PLAIN_MOVING_AVERAGE_TYPE = sma</code> in <code>src/backtest/defaults.py</code>.</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Buy when the S&amp;P 500 is above its moving average (documented default 200-day SMA because the quote gives no period).</li><li>Default interpretation: stop at the signal bar low when the claim gives no numeric stop.</li><li>Quote gives “above the average / falls below” without a period; documented default 200-day SMA is used.</li></ul>
 <h2>Data and links</h2>

@@ -18,7 +18,7 @@
   "direction": "long",
   "regime": null,
   "entry_rule": "That's not the outcome we'd want, but it represents roughly 10 percentage points less loss than a buy and hold approach.",
-  "exit_rule": null,
+  "exit_rule": "We exit as soon as an hourly candle closes below the slow EMA.",
   "stop_rule": null,
   "target_rule": null,
   "risk_rule": null,
@@ -39,8 +39,8 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "We exit as soon as an hourly candle closes below the slow EMA.",
   "context_fill_quotes": {},
   "field_sources": {
     "assets": {
@@ -50,6 +50,15 @@
     "timeframe": {
       "source": "post_header",
       "quote": null
+    },
+    "exit_rule": {
+      "source": "stored_text",
+      "quote": "We exit as soon as an hourly candle closes below the slow EMA.",
+      "span": [
+        5363,
+        5425
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
@@ -58,15 +67,24 @@
     "direction": "long",
     "entry_blocks": null,
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "EMA",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We exit as soon as an hourly candle closes below the slow EMA."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
   "missing_field": null,
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 2,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

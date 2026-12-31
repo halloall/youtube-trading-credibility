@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Then here we wait for either a break of structure or we wait for the MSS around there for it to sell and then get to this buy level. Right. So so I'm watching for on BTC.",
   "context": "This is a possible sell key level from 4 hour. So we're waiting for we're definitely going to wait for MSS around there. Right. So so I'm watching for on BTC.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
   "timeframe": "4h",
   "direction": "both",
   "regime": null,
@@ -40,8 +42,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So we're waiting for we're definitely going to wait for MSS around there.",
+  "field_source": "stored_text",
+  "field_source_sentence": "So so I'm watching for on BTC.",
   "context_fill_quotes": {
     "entry_condition": "So we're waiting for we're definitely going to wait for MSS around there.",
     "timeframe": "This is a possible sell key level from 4 hour."
@@ -54,10 +56,19 @@
     "timeframe": {
       "source": "context",
       "quote": "This is a possible sell key level from 4 hour."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "So so I'm watching for on BTC.",
+      "span": [
+        52937,
+        52967
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "BTC",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
@@ -79,7 +90,7 @@
   "short_reason": null,
   "policy_reason": "own_position",
   "merged_count": 1,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

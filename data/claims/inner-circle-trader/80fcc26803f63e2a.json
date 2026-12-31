@@ -14,7 +14,7 @@
     "ES",
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "short",
   "regime": null,
   "entry_rule": "So, anyone that's already short in here that has a stop loss there, they might get they're going to get banged.",
@@ -43,11 +43,11 @@
   "context_fill_parts": [
     "asset"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "That high here on the 15-minute time frame last I posted this is the old high.",
   "rules_normalised": {
     "asset": "ES",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
@@ -74,8 +74,19 @@
   "testability_reason": "Missing: stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.45,
+  "confidence": 0.6,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "That high here on the 15-minute time frame last I posted this is the old high.",
+      "span": [
+        206,
+        284
+      ],
+      "span_source": "source_text"
+    }
+  }
 }

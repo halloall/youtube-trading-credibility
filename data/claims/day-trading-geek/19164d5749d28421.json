@@ -20,7 +20,7 @@
   "entry_rule": "This that was where that's why I had this very possible move on BTC for possible buy because of this weekly and then the daily time frame key level around here.",
   "exit_rule": null,
   "stop_rule": null,
-  "target_rule": null,
+  "target_rule": "So initial target can be for price taking out this high which is a daily high.",
   "risk_rule": null,
   "filters": [],
   "costs_mentioned": false,
@@ -36,10 +36,20 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "So initial target can be for price taking out this high which is a daily high.",
   "context_fill_quotes": {},
-  "field_sources": {},
+  "field_sources": {
+    "target_rule": {
+      "source": "stored_text",
+      "quote": "So initial target can be for price taking out this high which is a daily high.",
+      "span": [
+        52131,
+        52209
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
     "asset": "BTC",
     "timeframe": "weekly",
@@ -55,15 +65,24 @@
       }
     ],
     "stop_rule": null,
-    "target_rule": null
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "high",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So initial target can be for price taking out this high which is a daily high."
+    }
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: stop/invalidation, target/exit.",
-  "missing_field": null,
-  "short_reason": null,
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "Deterministic stored-text fill set target_rule; stop/invalidation is still not stated for this rule.",
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

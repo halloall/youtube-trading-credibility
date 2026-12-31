@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "15m",
   "direction": "both",
   "regime": null,
   "entry_rule": "Now, we took a short position after the price showed a CSD at this 15-minute FVG .",
@@ -41,8 +41,8 @@
   "context_fill_parts": [
     "stop"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "This short position was stopped out, a 29-point stop loss.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Now, we took a short position after the price showed a CSD at this 15-minute FVG .",
   "context_fill_quotes": {
     "stop": "This short position was stopped out, a 29-point stop loss."
   },
@@ -54,11 +54,20 @@
     "stop_rule": {
       "source": "context",
       "quote": "This short position was stopped out, a 29-point stop loss."
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Now, we took a short position after the price showed a CSD at this 15-minute FVG .",
+      "span": [
+        15045,
+        15127
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "15m",
     "direction": "short",
     "entry_blocks": [
       {
@@ -83,11 +92,11 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "target/exit",
+  "short_reason": "Deterministic stored-text fill set timeframe; target/exit is still not stated for this rule.",
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.55,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

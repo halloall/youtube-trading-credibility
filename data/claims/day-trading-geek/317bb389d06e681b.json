@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "Right? Does did this little rejection, so we can expect more buys. But same weekly time frame, we're having a key level for sell at the top right here. So we're having this sell key level and then price already go to this buy key level. Then we're having another one below around here.",
   "context": "Right? Does did this little rejection, so we can expect more buys. So we're having this sell key level and then price already go to this buy key level. Then we're having another one below around here.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "weekly",
   "direction": "both",
   "regime": null,
@@ -39,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So we're having this sell key level and then price already go to this buy key level.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Now, directly on gold, we're having a sell key level around here on the monthly view.",
   "context_fill_quotes": {
     "entry_condition": "So we're having this sell key level and then price already go to this buy key level."
   },
@@ -48,10 +50,19 @@
     "entry_rule": {
       "source": "context",
       "quote": "So we're having this sell key level and then price already go to this buy key level."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Now, directly on gold, we're having a sell key level around here on the monthly view.",
+      "span": [
+        28483,
+        28568
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -73,7 +84,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

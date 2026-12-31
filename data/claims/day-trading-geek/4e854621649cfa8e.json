@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "Then on Friday, we had this very setup. So notice what I did. When I saw that price has not got to this my level, this my level that I marked out, this weekly key level, I was still looking for sell. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.",
   "context": "Then on Friday, we had this very setup. So notice what I did. Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying. So for that reason, I had this sell.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "weekly",
   "direction": "both",
   "regime": null,
@@ -39,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "context",
-  "field_source_sentence": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying.",
+  "field_source": "stored_text",
+  "field_source_sentence": "I got this sell on gold.",
   "context_fill_quotes": {
     "entry_condition": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying."
   },
@@ -48,10 +50,19 @@
     "entry_rule": {
       "source": "context",
       "quote": "Though it was given buy movement, we are seeing break of structure around here, break of structure around here for buys, but it didn't get to any buyer level, so I was not interested in buying."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "I got this sell on gold.",
+      "span": [
+        30815,
+        30839
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -73,7 +84,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 2,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

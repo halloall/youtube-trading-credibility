@@ -8051,7 +8051,7 @@
       "raw": []
     },
     "spec_path": "specs/77c49dd516ddb9d9.yaml",
-    "generated_at": "2026-12-31T05:41:56+00:00",
+    "generated_at": "2026-12-31T20:22:03+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "77c49dd516ddb9d9",
@@ -8062,6 +8062,16 @@
       "published_at": "2026-08-25T08:03:16Z",
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "quoted",
       "asset": "MSFT",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -8076,20 +8086,20 @@
       "entry": [
         {
           "block": "ma_cross",
-          "direction": "bullish",
-          "fast_period": 50,
           "ma_type": "sma",
+          "fast_period": 50,
           "slow_period": 200,
+          "direction": "bullish",
           "basis": "Default interpretation: the example states a short-term/long-term simple moving-average crossover with no numbers; the documented 50/200 SMA spec default (ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used."
         }
       ],
       "exit": [
         {
           "block": "ma_cross_exit",
-          "direction": "bearish",
-          "fast_period": 50,
           "ma_type": "sma",
+          "fast_period": 50,
           "slow_period": 200,
+          "direction": "bearish",
           "basis": "Quote says the reverse cross is the sell signal; same 50/200 default SMA periods."
         }
       ],
@@ -8115,18 +8125,9 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/77c49dd516ddb9d9.md."
+        "Default interpretation: short-term/long-term SMA periods 50/200 come from the documented spec default used by ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1; no stop is stated, so the default signal-bar extreme stop applies; entry fills at the next open by default."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open",
-        "ma_periods": [
-          50,
-          200
-        ]
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/77c49dd516ddb9d9.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/77c49dd516ddb9d9.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -8154,7 +8155,7 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/77c49dd516ddb9d9.md."
+      "Default interpretation: short-term/long-term SMA periods 50/200 come from the documented spec default used by ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1; no stop is stated, so the default signal-bar extreme stop applies; entry fills at the next open by default."
     ]
   },
   "metrics": {

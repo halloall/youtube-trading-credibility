@@ -1,0 +1,56 @@
+claim_id: 38ed21c7199c673e
+channel: 已泰
+title: 'Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog'
+source_url: https://chartmini.com/blog/forex-trading-strategies-beginners
+source_type: blog
+published_at: '2026-05-04T00:00:00Z'
+status: ready
+rule_source: mixed
+direction_source: quoted
+asset: EURUSD
+venue: nasdaq_intraday
+timeframe: 4h
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: support_resistance
+  basis: 'Cluster representative rule: On a 100-pip range, the target from a buy at support would be 50-80 pips above entry,
+    depending on where resistance has formed. Plain default 20-bar swing-pivot lookback.'
+  lookback: 20
+  level: resistance
+  mode: bounce
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit stop.
+    Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+target:
+  block: r_ladder
+  basis: 'Cluster representative target rule: On a 100-pip range, the target from a buy at support would be 50-80 pips above
+    entry, depending on where resistance has formed. Plain default target: 2R because the claim gives a relative price level,
+    not an executable fixed target.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- 'Cluster repeat_count: 2.'
+- 'Source videos: 1; latest claim date: 2026-05-04.'
+- Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.

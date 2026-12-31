@@ -14,7 +14,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": null,
   "regime": null,
   "entry_rule": "If this were an entry point, if we're talking about a stop loss, generally for an entry like this, we'd enter here.",
@@ -36,18 +36,27 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "On the hourly chart, it has already reached the midline of the hourly FVG above.",
   "context_fill_quotes": {},
   "field_sources": {
     "assets": {
       "source": "post_header",
       "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "On the hourly chart, it has already reached the midline of the hourly FVG above.",
+      "span": [
+        6609,
+        6689
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": null,
     "entry_blocks": [
       {
@@ -72,11 +81,11 @@
   },
   "testability": "partly_testable",
   "testability_reason": "Missing: target/exit.",
-  "missing_field": null,
-  "short_reason": null,
+  "missing_field": "target/exit",
+  "short_reason": "Deterministic stored-text fill set timeframe; target/exit is still not stated for this rule.",
   "policy_reason": null,
   "merged_count": 8,
-  "confidence": 0.6,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

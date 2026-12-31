@@ -14,7 +14,7 @@
   "assets": [
     "QQQ"
   ],
-  "timeframe": null,
+  "timeframe": "daily",
   "direction": "both",
   "regime": null,
   "entry_rule": "When QQQ's price crosses above its 225-day moving average, you buy.",
@@ -46,8 +46,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "post_header",
-  "field_source_sentence": "When QQQ's price crosses above its 225-day moving average, you buy.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Strategy One: The 225-Day Moving Average System This couldn't be more straightforward.",
   "context_fill_quotes": {
     "entry_condition": "When QQQ's price crosses above its 225-day moving average, you buy."
   },
@@ -69,11 +69,20 @@
       "quote": "When QQQ's price crosses above its 225-day moving average, you buy.",
       "window": "paragraph",
       "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Strategy One: The 225-Day Moving Average System This couldn't be more straightforward.",
+      "span": [
+        5536,
+        5622
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
     "asset": "QQQ",
-    "timeframe": null,
+    "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
       {
@@ -89,12 +98,12 @@
     "target_rule": null
   },
   "testability": "partly_testable",
-  "testability_reason": "Missing: timeframe, exit or stop.",
-  "missing_field": null,
-  "short_reason": null,
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": "exit or stop",
+  "short_reason": "Deterministic stored-text fill set timeframe; exit or stop is still not stated for this rule.",
   "policy_reason": null,
   "merged_count": 3,
-  "confidence": 0.55,
+  "confidence": 0.7,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human",

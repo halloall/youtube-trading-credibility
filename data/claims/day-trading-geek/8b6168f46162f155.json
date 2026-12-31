@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "There's this sell key level right here on a daily time frame. So we can expect price to maybe come up to somewhere here and then sell from here. And then sell there's another buy key level around here on a daily. It can get here to this weekly buy buy key level before buying, but there's also another key level on a daily right somewhere here. So we have to also mark it up.",
   "context": "There's this sell key level right here on a daily time frame. So we can expect price to maybe come up to somewhere here and then sell from here. It can get here to this weekly buy buy key level before buying, but there's also another key level on a daily right somewhere here. So we have to also mark it up.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "daily",
   "direction": "both",
   "regime": null,
@@ -34,12 +36,22 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "Now on gold, like I was marking now, we have our possible buy key level from a weekly right here.",
   "context_fill_quotes": {},
-  "field_sources": {},
+  "field_sources": {
+    "assets": {
+      "source": "stored_text",
+      "quote": "Now on gold, like I was marking now, we have our possible buy key level from a weekly right here.",
+      "span": [
+        28068,
+        28165
+      ],
+      "span_source": "source_text"
+    }
+  },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
@@ -61,7 +73,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 3,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

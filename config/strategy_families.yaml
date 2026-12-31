@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 388
-  done: 188
+  specs: 404
+  done: 190
   no_signal: 2
-  blocked: 198
-  families: 104
-  rule_families: 100
+  blocked: 212
+  families: 106
+  rule_families: 102
   blocked_families: 4
-  rule_cards_read: 288
-  rule_cards_matched: 288
-  variable_entries: 842
-  numeric_variables: 387
+  rule_cards_read: 290
+  rule_cards_matched: 290
+  variable_entries: 856
+  numeric_variables: 392
   free_variables: 58
   numeric_free_variables: 12
 families:
@@ -13942,6 +13942,119 @@ families:
     - 5
     members:
       c89b981149f808b9: 5
+- id: price-action-none-signal-bar-extreme-r-ladder-1d-both-8d8de81b
+  kind: rule
+  name: Price-action pattern with no separate exit block (1d, both)
+  rule: Trade long and short on 1d bars when price-action pattern fires; there is no separate exit signal; stop at the signal-bar
+    extreme; take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: price_action
+    filters: []
+    entry_blocks:
+    - price_action
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 1d
+    direction: both
+  members:
+  - 72533a1d14ffc6a9
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: 72533a1d14ffc6a9
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: price_action
+      basis: 'Cluster representative rule: 条件 确保只有在K线收盘后才确认买卖信号 这样可以尽量避免出现重绘的现象 策略会在满足做多条件的k线下方绘制绿色的三角形'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: unknown.'
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    rule_source: mixed
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=dupK4CXT7tU
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: 我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 Plain default: signal-bar
+        extreme stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: 可以自己设置 止盈也有三种设置 第一种是Larry的PHL前高前低止盈 多单的止盈就是外包线的最高价 Plain default target:
+        2R because the claim gives a relative price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 1d
+    title: '极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统'
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: XRP
+    values:
+    - XRP
+    members:
+      72533a1d14ffc6a9: XRP
+  - name: entry.price_action.pattern
+    default: close_beyond_range
+    values:
+    - close_beyond_range
+    members:
+      72533a1d14ffc6a9: close_beyond_range
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      72533a1d14ffc6a9: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      72533a1d14ffc6a9: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      72533a1d14ffc6a9: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      72533a1d14ffc6a9: 2.0
 - id: price-action-plus-breakout-none-signal-bar-extreme-r-ladder-5m-short-4cc73f41
   kind: rule
   name: Price-action pattern + 1 extra condition with no separate exit block (5m, short)
@@ -16007,6 +16120,138 @@ families:
     - 0.025
     members:
       9f0f91ea1eff81ac: 0.025
+- id: support-resistance-none-signal-bar-extreme-r-ladder-4h-long-49d34132
+  kind: rule
+  name: Support/resistance bounce with no separate exit block (4h, long)
+  rule: Go long on 4h bars when support/resistance bounce fires; there is no separate exit signal; stop at the signal-bar
+    extreme; take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: support_resistance
+    filters: []
+    entry_blocks:
+    - support_resistance
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 4h
+    direction: long
+  members:
+  - 38ed21c7199c673e
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 已泰
+    claim_id: 38ed21c7199c673e
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: support_resistance
+      basis: 'Cluster representative rule: On a 100-pip range, the target from a buy at support would be 50-80 pips above
+        entry, depending on where resistance has formed. Plain default 20-bar swing-pivot lookback.'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: 2026-05-04.'
+    - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    published_at: '2026-05-04T00:00:00Z'
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://chartmini.com/blog/forex-trading-strategies-beginners
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit
+        stop. Plain default: signal-bar extreme stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: On a 100-pip range, the target from a buy at support would be 50-80 pips
+        above entry, depending on where resistance has formed. Plain default target: 2R because the claim gives a relative
+        price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 4h
+    title: 'Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog'
+    venue: nasdaq_intraday
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: EURUSD
+    values:
+    - EURUSD
+    members:
+      38ed21c7199c673e: EURUSD
+  - name: entry.support_resistance.level
+    default: resistance
+    values:
+    - resistance
+    members:
+      38ed21c7199c673e: resistance
+  - name: entry.support_resistance.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      38ed21c7199c673e: 20
+  - name: entry.support_resistance.mode
+    default: bounce
+    values:
+    - bounce
+    members:
+      38ed21c7199c673e: bounce
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      38ed21c7199c673e: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      38ed21c7199c673e: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      38ed21c7199c673e: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      38ed21c7199c673e: 2.0
 - id: trendline-none-signal-bar-extreme-range-midpoint-4h-long-d47e1fff
   kind: rule
   name: Trendline touch with no separate exit block (4h, long)
@@ -16741,13 +16986,18 @@ families:
   members:
   - 00858751e26b8a58
   - 019f11cf75bc2bfb
+  - 06510f62dace7168
   - 0665fe0baeeda459
+  - 068316c27a5d07b9
   - 075f5b1c6a06b2ba
+  - 0a40d9d2b2e36534
   - 0ad769c4e05ddc45
   - 0d1e7f02ea4e3a74
   - 0e1ebac63e564586
   - 10c6937ce7652fcf
   - 10dabebb808a5f7a
+  - 110c63a2b1dcee31
+  - 1188e08f8f00aec1
   - '1247869344578033'
   - 15a0e1be6d4ee4e7
   - 15bd8e1514196cba
@@ -16805,7 +17055,10 @@ families:
   - 5f20080ff1a1c2b7
   - 60e8393e10c8a7b1
   - 62fabcf407558fbb
+  - 656a5c6645cfa930
+  - 663af584c0b6862d
   - 6a22e371a10acab1
+  - 6bcc23ad2e3b959c
   - 6bfc9527805424f0
   - 6d22629753820372
   - 6f2ddea4590cc7e6
@@ -16839,6 +17092,7 @@ families:
   - 94780e4715620af5
   - 95529c23f5a1bc19
   - 977cced420f866c0
+  - 97b185bb14f4d296
   - 981f993b53252bfe
   - 9ba4ba09b0d19c74
   - 9cf3bd72ebe969ea
@@ -16852,9 +17106,11 @@ families:
   - ad8736b53615f2f4
   - adb89b74dde7ac7e
   - ae4dc0b24e53887c
+  - b0edc5923d4820c4
   - b149452a848ff79c
   - b1f968b86724dcfb
   - b20b3bed1dd401f8
+  - b37308f83e9507e0
   - b5ef2243a76d7b93
   - b6c033757dba3b7f
   - b971e4fa09ce47ef
@@ -16893,6 +17149,7 @@ families:
   - e94db514f94d59e6
   - eabf8a3475c19c76
   - edc44f6043dcd743
+  - efd22f7a0fe6a899
   - f0d296ec90d2c781
   - f16903b942f2cf3a
   - f23b2e4713493d16
@@ -16907,7 +17164,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 165
+    blocked: 177
   fixed:
     blocker: rule
     status: blocked
@@ -16938,6 +17195,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=l0j1irTKIUw
       title: The ONLY INDICATOR I Use Everyday
+    06510f62dace7168:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 已泰
+      claim_id: 06510f62dace7168
+      notes:
+      - 'Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop:
+        Place your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the
+        base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying
+        and executing wedge patterns using ChartMini:'
+      published_at: '2026-11-03T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://chartmini.com/blog/wedge-pattern-trading-guide
+      title: 'Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog'
     0665fe0baeeda459:
       blocked_reason: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger,
         stop distance or target.
@@ -16952,6 +17223,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=pIc7mHp7kUk
       title: 12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？
+    068316c27a5d07b9:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 罗尼交易指南
+      claim_id: 068316c27a5d07b9
+      direction_source: quoted
+      notes:
+      - 我们昨天在小初期 也给了大家横盘调整的一个预期 这个地方如果你把布林带打开 非常标准 布林带的调整 然后再法律突破上去 四小时一样 现在出轨的状态突破上去 目前还走了一个回彩上轨的动作 然后日线图一样一直在轨外 对不对 我们昨天说了
+        如果你日线图继续看多的话 那就是直接日线图开盘 进场就行了 包括在这一天的时候 我们就说过了 这一根启动的时候 815这根 对吧 去看看我们最近几天的黄金 如果新朋友你刚刷到我 把前几天的黄金都看一下 看我们怎么预判的这一波 然后从日向图现在有一个小小的问题
+        日向图这几根阳线的力度现在有一点点的衰减
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=doz72-I2LKM
+      title: 8月11日-黄金4400破了，接下来是加速还是回踩？
     075f5b1c6a06b2ba:
       blocked_reason: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists,
         the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored
@@ -16967,6 +17251,21 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=71ZqpbXvN9E
       title: 12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？
+    0a40d9d2b2e36534:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 已泰
+      claim_id: 0a40d9d2b2e36534
+      direction_source: quoted
+      notes:
+      - Support and resistance levels work because they represent price memory. Traders who bought at that level before and
+        saw it work are inclined to buy there again. Institutional limit orders cluster at well-defined levels. This concentration
+        of buying interest at support (or selling at resistance) creates predictable reaction zones. It breaks when a level
+        fails. Support levels don't hold forever.
+      published_at: '2026-05-04T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://chartmini.com/blog/forex-trading-strategies-beginners
+      title: 'Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog'
     0ad769c4e05ddc45:
       blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
       channel: The Rumers
@@ -17034,6 +17333,32 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/five-algorithmic-trading-strategies
       title: Five Algorithmic Trading Strategies for the Stock Market
+    110c63a2b1dcee31:
+      blocked_reason: Percentage target is not anchored to entry price in a reproducible way in the claim.
+      channel: 投机实验室
+      claim_id: 110c63a2b1dcee31
+      direction_source: quoted
+      notes:
+      - 下降趋势中 价格跌破前一个波段低点 并收盘在下方 就表示趋势延续 第二步是划定波段趋势 在大级别突表 标记出最近一次的波段 用费波纳气工具 从低点划到新高点 只留下50%的中线 和ICT中常用的OTE趋势 0.618和0.705
+        50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注区间里的 三个位置 OTE区的最好 一是引发结构突破的那个定单快 优先级最高 二是被反向打破 往往会被回测的突破快 三是位移墙 缺口大的供应价值缺口
+        FVG 这是大资金在推动价格的表现
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=3Xfb-U-E5iQ
+      title: '从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略'
+    1188e08f8f00aec1:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 罗尼交易指南
+      claim_id: 1188e08f8f00aec1
+      direction_source: quoted
+      notes:
+      - 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 来到小试图级别 你会看到这样的一个相像趋势线 在这里非常明确 对吧 其实有很多次做空的机会 我们好久没讲这个产品了 大多数的做空集中在这几个位置
+        对吧 前面这个趋势线确定之后 我们集中在这几个位置 最近一次就在这 线接段就是小试图级别也是 断线区看多 看这个三角形区域内的一个小震荡 然后将来他往哪边突破 打阳线担任一线 这就去追 也没问题 回了吧 来继续再看一下黄金 这个就不用说了
+        简直太舒服了
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=doz72-I2LKM
+      title: 8月11日-黄金4400破了，接下来是加速还是回踩？
     '1247869344578033':
       blocked_reason: The post states the boundary inputs (average move from the open over the past 14 days, adjusted for
         overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly
@@ -17838,6 +18163,32 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=Zn4M5oPyy-U
       title: '20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率'
+    656a5c6645cfa930:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 已泰
+      claim_id: 656a5c6645cfa930
+      direction_source: quoted
+      notes:
+      - 'Add 2-3 pips of buffer below that low. First target: the most recent swing high (before the pullback started). This
+        is a conservative target that gives you a known reference point. If reached, you can close the full position or close
+        half and trail the remainder.'
+      published_at: '2026-05-04T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://chartmini.com/blog/forex-trading-strategies-beginners
+      title: 'Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog'
+    663af584c0b6862d:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 投机实验室
+      claim_id: 663af584c0b6862d
+      direction_source: quoted
+      notes:
+      - 价格一块六左右 比两块的下限要低一点 差的不多也可以算通过 五条过了四条 这种可以入 但仓位要小一些 这次他看的是十秒图 在一个很小的回调后进场 公开的部分成交记录里 买入价在一点五五到一点六二美元附近 买入后 价格很快冲到接近二点八
+        随后 他观察到逐笔卖方成交增加、大卖单和冲高回落 大卖单出现时 他已经开始卖了 几批卖出价分别在二点六、二点三、二点二三和二点一二美元附近 七点半之前 账户里的
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=UD4XwSs_0r8
+      title: '我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易'
     6a22e371a10acab1:
       blocked_reason: Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only
         leader-pivot entry block is not implemented.
@@ -17852,6 +18203,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
       title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
+    6bcc23ad2e3b959c:
+      blocked_reason: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
+      channel: 投机实验室
+      claim_id: 6bcc23ad2e3b959c
+      direction_source: quoted
+      notes:
+      - 他会放的大一些 大概是百分之零点五到一点五 一只股票一般买账户的一成到两成 隔夜最多三成 十万美元以下的小账户 每只最多买账户的四分之一 同时最多拿四只 不用杠杆 按这几条规则 股数可以倒着算 比如十万美元的账户 一笔最多亏百分之一
+        就是一千 买入价二十 止损十九 每股亏一美元 那就买一千股 一千股一共两万美元 正好是账户的两成 算出来的仓位要是超过了上限 就按上限买 他的第一种策略是突破 大牛股大多是一段一段往上走的 先涨一波 回调 横一阵 再涨下一波 突破买的就是横完以后重新启动的那一下
+        他至少每周用选股软件把全市场扫一遍
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=8xEw0IlH5O8
+      title: 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！
     6bfc9527805424f0:
       blocked_reason: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the
         documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
@@ -18340,6 +18704,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=PqveSaOuVXg
       title: '美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离'
+    97b185bb14f4d296:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 投机实验室
+      claim_id: 97b185bb14f4d296
+      direction_source: inferred
+      notes:
+      - 这时候我们可以画出EMA九 EMA二一和AVWAP的区间作为关键区 第二步是切换到周线图 确保股价在周线的EMA九和EMA二一上方 并且EMA九必须是倾斜向上 周线和日线趋势指向一致再切换到小时间周期找入场点 比如15分钟5分钟图表
+        当看到股价快速突破AVWAP线后 不要着急入场 等价格回到支撑区完成一次流动性清扫 又迅速拉回形成V型反转时 就可以判定这个支撑位有效 只要价格再突破反转K线的最高点 就可以直接市价入场多单 这里的反转一定要快 最好是开盘后不长时间
+        下跌后出现快速拉升的暴力反转 如果是到美东时间中午才缓慢的震荡上行 这类温和的行情就直接放弃
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=cUUIyhTKUsg
+      title: '22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk'
     981f993b53252bfe:
       blocked_reason: The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days,
         but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.
@@ -18520,6 +18897,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=V5Y43HLmJT0
       title: The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)
+    b0edc5923d4820c4:
+      blocked_reason: No existing backtest exit condition matches the claim target rule (price).
+      channel: 投机实验室
+      claim_id: b0edc5923d4820c4
+      direction_source: quoted
+      notes:
+      - 以15分钟级别的比特币美元交易队为例 对于15分钟内的日内交易 诸州时间框架可以设置为一天 当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置
+        顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 表示短期趋势向下 当价格回到P点 就可以入场空担 止损放在SE或短期高点附近 指营同样放在盈亏比2比1以上的位置 输牛点指标适用于股票、外汇、加密货币市场
+        并且适用于任何周期 我们只需要根据这些汇值的位置分析价格行为
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=yQplEJEKBJk
+      title: '这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto'
     b149452a848ff79c:
       blocked_reason: The target is "10% of the day's decline", which is not anchored to the entry price, and the small-cap
         rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching
@@ -18565,6 +18955,19 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
       title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+    b37308f83e9507e0:
+      blocked_reason: ADX entry condition has no numeric threshold in the claim.
+      channel: 投机实验室
+      claim_id: b37308f83e9507e0
+      direction_source: quoted
+      notes:
+      - 也就是回调了一下 两条线一金叉 就在这根收盘进场 止损放在画面上那条止损线下面 止盈跟 Vegas 一样分两批 ADX 要用画面上这个社区版 自带的那个算法不一样 数值低一截 经常过不了五十 这样的做多机会在比特币上平均一个月一两次
+        二零二五年五月有一次 价格十万三千二 ADX 冲到了七十 进场以后先到一比一 后来又到了一比二 十月底也有一次三个条件都满足 进场后离一比一只差六百多 又掉头打了止损 以前那期还有一笔空单 二零二一年五月中 四万九千六进场 两个小时就到了一比一
+      published_at: '2026-12-08T04:09:25Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+      title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
     b5ef2243a76d7b93:
       blocked_reason: 'The same article rule as 1247869344578033: the boundary formula and width are deferred to code, and
         the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.'
@@ -19152,6 +19555,20 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=HRCwZPlBATQ
       title: '以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略'
+    efd22f7a0fe6a899:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 已泰
+      claim_id: efd22f7a0fe6a899
+      direction_source: quoted
+      notes:
+      - 'Setup trigger: Pullback to 20 EMA in established uptrend bullish pin bar at the level Entry: 1.0847 | Stop: 1.0821
+        (below swing low) | Target: 1.0895 (prior resistance) Outcome: Hit target. R:R = 1.8:1 Rule adherence: Yes — waited
+        for candle close before entering Note: Felt urge to enter early when price first touched the EMA.'
+      published_at: '2026-06-05T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://chartmini.com/blog/how-to-practice-trading-with-historical-charts
+      title: How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog
     f0d296ec90d2c781:
       blocked_reason: The quote is only an example about Bitcoin daily close timing around a hypothetical $70,000 level, and
         the stored text provides no strategy entry, exit or band parameters.
@@ -19337,13 +19754,18 @@ families:
     members:
       00858751e26b8a58: not stated
       019f11cf75bc2bfb: QQQ
+      06510f62dace7168: SPY
       0665fe0baeeda459: GOLD
+      068316c27a5d07b9: GOLD
       075f5b1c6a06b2ba: CL
+      0a40d9d2b2e36534: EURUSD
       0ad769c4e05ddc45: ES
       0d1e7f02ea4e3a74: YM
       0e1ebac63e564586: ES
       10c6937ce7652fcf: QQQ
       10dabebb808a5f7a: SPY
+      110c63a2b1dcee31: BTC
+      1188e08f8f00aec1: GOLD
       '1247869344578033': SPY
       15a0e1be6d4ee4e7: ETH
       15bd8e1514196cba: SPY
@@ -19401,7 +19823,10 @@ families:
       5f20080ff1a1c2b7: QQQ
       60e8393e10c8a7b1: not stated
       62fabcf407558fbb: not stated
+      656a5c6645cfa930: EURUSD
+      663af584c0b6862d: not stated
       6a22e371a10acab1: BTC
+      6bcc23ad2e3b959c: TSLA
       6bfc9527805424f0: GOLD
       6d22629753820372: not stated
       6f2ddea4590cc7e6: BTC
@@ -19435,6 +19860,7 @@ families:
       94780e4715620af5: BTC
       95529c23f5a1bc19: GLD
       977cced420f866c0: QQQ
+      97b185bb14f4d296: not stated
       981f993b53252bfe: QQQ
       9ba4ba09b0d19c74: QQQ
       9cf3bd72ebe969ea: not stated
@@ -19448,9 +19874,11 @@ families:
       ad8736b53615f2f4: BTC
       adb89b74dde7ac7e: QQQ
       ae4dc0b24e53887c: GOLD
+      b0edc5923d4820c4: BTC
       b149452a848ff79c: QQQ
       b1f968b86724dcfb: BTC
       b20b3bed1dd401f8: SPY
+      b37308f83e9507e0: BTC
       b5ef2243a76d7b93: SPY
       b6c033757dba3b7f: CL
       b971e4fa09ce47ef: NQ
@@ -19489,6 +19917,7 @@ families:
       e94db514f94d59e6: IWM
       eabf8a3475c19c76: not stated
       edc44f6043dcd743: not stated
+      efd22f7a0fe6a899: EURUSD
       f0d296ec90d2c781: BTC-USD
       f16903b942f2cf3a: GOLD
       f23b2e4713493d16: BTC
@@ -19512,9 +19941,11 @@ families:
       4137deae1b4465da: absent
       60e8393e10c8a7b1: absent
       62fabcf407558fbb: 'null'
+      663af584c0b6862d: 'null'
       6d22629753820372: 'null'
       7265874122edaca4: 'null'
       8df7d38883a68b5d: 'null'
+      97b185bb14f4d296: 'null'
       9cf3bd72ebe969ea: 'null'
       aaa1f0e18e509eea: 'null'
       b998bd3bfdc8412c: 'null'
@@ -19537,13 +19968,18 @@ families:
     members:
       00858751e26b8a58: short
       019f11cf75bc2bfb: long
+      06510f62dace7168: not stated
       0665fe0baeeda459: not stated
+      068316c27a5d07b9: not stated
       075f5b1c6a06b2ba: not stated
+      0a40d9d2b2e36534: not stated
       0ad769c4e05ddc45: not stated
       0d1e7f02ea4e3a74: not stated
       0e1ebac63e564586: not stated
       10c6937ce7652fcf: not stated
       10dabebb808a5f7a: long
+      110c63a2b1dcee31: not stated
+      1188e08f8f00aec1: not stated
       '1247869344578033': both
       15a0e1be6d4ee4e7: not stated
       15bd8e1514196cba: long
@@ -19601,7 +20037,10 @@ families:
       5f20080ff1a1c2b7: not stated
       60e8393e10c8a7b1: short
       62fabcf407558fbb: not stated
+      656a5c6645cfa930: not stated
+      663af584c0b6862d: not stated
       6a22e371a10acab1: not stated
+      6bcc23ad2e3b959c: not stated
       6bfc9527805424f0: not stated
       6d22629753820372: not stated
       6f2ddea4590cc7e6: short
@@ -19635,6 +20074,7 @@ families:
       94780e4715620af5: not stated
       95529c23f5a1bc19: not stated
       977cced420f866c0: not stated
+      97b185bb14f4d296: not stated
       981f993b53252bfe: not stated
       9ba4ba09b0d19c74: not stated
       9cf3bd72ebe969ea: not stated
@@ -19648,9 +20088,11 @@ families:
       ad8736b53615f2f4: not stated
       adb89b74dde7ac7e: not stated
       ae4dc0b24e53887c: both
+      b0edc5923d4820c4: not stated
       b149452a848ff79c: not stated
       b1f968b86724dcfb: not stated
       b20b3bed1dd401f8: not stated
+      b37308f83e9507e0: not stated
       b5ef2243a76d7b93: both
       b6c033757dba3b7f: not stated
       b971e4fa09ce47ef: short
@@ -19689,6 +20131,7 @@ families:
       e94db514f94d59e6: not stated
       eabf8a3475c19c76: not stated
       edc44f6043dcd743: short
+      efd22f7a0fe6a899: not stated
       f0d296ec90d2c781: not stated
       f16903b942f2cf3a: long
       f23b2e4713493d16: not stated
@@ -19703,13 +20146,18 @@ families:
     field_states:
       00858751e26b8a58: absent
       019f11cf75bc2bfb: absent
+      06510f62dace7168: absent
       0665fe0baeeda459: absent
+      068316c27a5d07b9: absent
       075f5b1c6a06b2ba: absent
+      0a40d9d2b2e36534: absent
       0ad769c4e05ddc45: absent
       0d1e7f02ea4e3a74: absent
       0e1ebac63e564586: absent
       10c6937ce7652fcf: absent
       10dabebb808a5f7a: absent
+      110c63a2b1dcee31: absent
+      1188e08f8f00aec1: absent
       '1247869344578033': absent
       15a0e1be6d4ee4e7: absent
       15bd8e1514196cba: absent
@@ -19767,7 +20215,10 @@ families:
       5f20080ff1a1c2b7: absent
       60e8393e10c8a7b1: absent
       62fabcf407558fbb: absent
+      656a5c6645cfa930: absent
+      663af584c0b6862d: absent
       6a22e371a10acab1: absent
+      6bcc23ad2e3b959c: absent
       6bfc9527805424f0: absent
       6d22629753820372: absent
       6f2ddea4590cc7e6: absent
@@ -19800,6 +20251,7 @@ families:
       94780e4715620af5: absent
       95529c23f5a1bc19: absent
       977cced420f866c0: absent
+      97b185bb14f4d296: absent
       981f993b53252bfe: absent
       9ba4ba09b0d19c74: absent
       9cf3bd72ebe969ea: absent
@@ -19813,9 +20265,11 @@ families:
       ad8736b53615f2f4: absent
       adb89b74dde7ac7e: absent
       ae4dc0b24e53887c: absent
+      b0edc5923d4820c4: absent
       b149452a848ff79c: absent
       b1f968b86724dcfb: absent
       b20b3bed1dd401f8: absent
+      b37308f83e9507e0: absent
       b5ef2243a76d7b93: absent
       b6c033757dba3b7f: absent
       b971e4fa09ce47ef: absent
@@ -19852,6 +20306,7 @@ families:
       e94db514f94d59e6: absent
       eabf8a3475c19c76: absent
       edc44f6043dcd743: absent
+      efd22f7a0fe6a899: absent
       f0d296ec90d2c781: absent
       f16903b942f2cf3a: absent
       f23b2e4713493d16: absent
@@ -19877,13 +20332,18 @@ families:
     members:
       00858751e26b8a58: 1h
       019f11cf75bc2bfb: not stated
+      06510f62dace7168: 1h
       0665fe0baeeda459: 1d
+      068316c27a5d07b9: 1d
       075f5b1c6a06b2ba: 1d
+      0a40d9d2b2e36534: 15m
       0ad769c4e05ddc45: not stated
       0d1e7f02ea4e3a74: 5m
       0e1ebac63e564586: 1d
       10c6937ce7652fcf: 1d
       10dabebb808a5f7a: 1d
+      110c63a2b1dcee31: 1d
+      1188e08f8f00aec1: not stated
       '1247869344578033': 1d
       15a0e1be6d4ee4e7: 4h
       15bd8e1514196cba: 1d
@@ -19941,7 +20401,10 @@ families:
       5f20080ff1a1c2b7: 1d
       60e8393e10c8a7b1: 1h
       62fabcf407558fbb: 1d
+      656a5c6645cfa930: 1h
+      663af584c0b6862d: 1d
       6a22e371a10acab1: 15m
+      6bcc23ad2e3b959c: weekly
       6bfc9527805424f0: 1d
       6d22629753820372: 15m
       6f2ddea4590cc7e6: 1d
@@ -19975,6 +20438,7 @@ families:
       94780e4715620af5: 4h
       95529c23f5a1bc19: 1d
       977cced420f866c0: 5m
+      97b185bb14f4d296: weekly
       981f993b53252bfe: 1d
       9ba4ba09b0d19c74: 1d
       9cf3bd72ebe969ea: 1m
@@ -19988,9 +20452,11 @@ families:
       ad8736b53615f2f4: 1d
       adb89b74dde7ac7e: 5m
       ae4dc0b24e53887c: 1h
+      b0edc5923d4820c4: 15m
       b149452a848ff79c: 1d
       b1f968b86724dcfb: 1d
       b20b3bed1dd401f8: 1d
+      b37308f83e9507e0: 4h
       b5ef2243a76d7b93: 1d
       b6c033757dba3b7f: weekly
       b971e4fa09ce47ef: 15m
@@ -20029,6 +20495,7 @@ families:
       e94db514f94d59e6: 1h
       eabf8a3475c19c76: 1d
       edc44f6043dcd743: 5m
+      efd22f7a0fe6a899: 1h
       f0d296ec90d2c781: 1d
       f16903b942f2cf3a: 1d
       f23b2e4713493d16: 4h
@@ -20043,6 +20510,7 @@ families:
     field_states:
       019f11cf75bc2bfb: absent
       0ad769c4e05ddc45: 'null'
+      1188e08f8f00aec1: 'null'
       16883c57d299fbed: 'null'
       1b1af4bfa1be32fb: absent
       31bdaa43a8acdbaf: absent
@@ -20399,10 +20867,12 @@ families:
     blocker: indicator
   members:
   - 3122c5dca91047d0
+  - 32a21c6012053ed2
   - 6048d8676eb68e39
   - 6e4d703c654981c1
   - 7505c4d8eb0901e0
   - 7c65c9220b6d7f42
+  - 9d3c02db643496d5
   - ab029c390a2674bd
   - b1277aff0ab481be
   - e6f037e942fc87b0
@@ -20411,10 +20881,9 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 10
+    blocked: 12
   fixed:
     blocker: indicator
-    direction_source: quoted
     rule_source: quoted
     status: blocked
   member_fixed:
@@ -20423,6 +20892,7 @@ families:
         ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
       channel: Algomatic Trading Database
       claim_id: 3122c5dca91047d0
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'No complicated indicators or advanced calculations. If you are like me and don’t want overcomplicated strategies,
@@ -20434,11 +20904,25 @@ families:
       source_type: blog
       source_url: https://algomatictrading.substack.com/p/trading-strategy-3-beat-the-ftse
       title: 'Strategy #3: Beat the FTSE 100 with 4 Simple Rules?'
+    32a21c6012053ed2:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
+      channel: 投机实验室
+      claim_id: 32a21c6012053ed2
+      direction_source: quoted
+      indicator: VWAP
+      notes:
+      - 去抢它的反弹 但这种机会非常少 最后是什么时候不能买 他只看纳指的两条均线 十日和二十日 十日线在二十日线上面 而且两条都向上 就放手做 有一条开始走平或者拐头 就要小心 十日线掉到二十日线下面 或者两条都在往下走 突破就很容易失败
+        这时候再好的形态也不要买 EP 在这种时候也会失败 要做就少做 小做 他说这个办法能让你赶上八成的好行情 躲开大部分的坏行情 二二年和二三年突破不好做 他说自己基本没碰突破 主要做 EP 这条规则他自己就栽过 二零二一年底大盘见顶
+        他没管这两条线 还加着杠杆做多 到第二年年中 账户从一亿零五百万美元的高点亏掉了大约六千万
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=8xEw0IlH5O8
+      title: 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！
     6048d8676eb68e39:
       blocked_reason: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5% stops,
         but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
       channel: Algomatic Trading Database
       claim_id: 6048d8676eb68e39
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'This means long exits will be a -1 and short exits will be a 1 on the RSI Divergence indicator. Stop-Loss: 5% stop-loss
@@ -20454,6 +20938,7 @@ families:
         daily; QQQ 5m bars exist, so the missing piece is the block and mapping, not data.'
       channel: 投机实验室
       claim_id: 6e4d703c654981c1
+      direction_source: quoted
       indicator: VWAP
       notes:
       - 头三到五天趁涨先卖一部分 剩下的用十日线或者二十日线跟 第三种策略是抛物线做空 一只股票短时间里涨得太多太快 回落也会又快又狠 他做的就是见顶以后的这一段 条件有两个 一是涨幅 大盘股几天到几周涨了百分之五十到一百以上 小盘股涨了三倍到十倍以上
@@ -20468,6 +20953,7 @@ families:
         exit is not an existing block.
       channel: 投机实验室
       claim_id: 7505c4d8eb0901e0
+      direction_source: quoted
       indicator: Vegas tunnel (EMA 12/144/169/576/676)
       notes:
       - 回测也都是按那条算的 碰到不带止损的指标 再照这个分档放 进场和止损都有了 接下来几个看的都是趋势 第三个是 Vegas 隧道 一百四十四和一百六十九两条均线夹出来的通道 就叫隧道 我们又加了五百七十六和 六百七十六两条线看大方向
@@ -20484,6 +20970,7 @@ families:
         is structural only and defaults.py has no EMA-distance default.
       channel: The Rumers
       claim_id: 7c65c9220b6d7f42
+      direction_source: quoted
       indicator: EMA
       notes:
       - Now, when you get that extension, that's the probabilities that will rekiss that 9 EMA. But in this case, if you guessed
@@ -20492,12 +20979,27 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=xtN0U-j_4Jc
       title: The One Line Indicator That Flat Out Delivers
+    9d3c02db643496d5:
+      blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: EMA.'
+      channel: 已泰
+      claim_id: 9d3c02db643496d5
+      indicator: EMA
+      notes:
+      - 'Is the histogram building or flat? Trend Day Rules (SPY moving with conviction): Enter in the trend direction on
+        a pullback to the 9 or 21 EMA on the 5-minute chart. Stop loss: Below the pullback low. Target: Hold until the 9 EMA
+        is broken on a closing basis, or until the end of day. Do NOT counter-trend trade on a trend day. Chop Day Rules (SPY
+        moving sideways):'
+      published_at: '2026-06-05T00:00:00Z'
+      source_type: blog
+      source_url: https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide
+      title: 'ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog'
     ab029c390a2674bd:
       blocked_reason: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5%
         stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured
         (and the article is about FTSE 100, not QQQ).
       channel: Algomatic Trading Database
       claim_id: ab029c390a2674bd
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-05-16.'
@@ -20510,6 +21012,7 @@ families:
         stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.
       channel: Quantified Strategies
       claim_id: b1277aff0ab481be
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'From our archive: what one basis point did to a one-minute RSI strategy We tested a familiar mean-reversion idea
@@ -20526,6 +21029,7 @@ families:
         (and the article is about FTSE 100, not QQQ).
       channel: Algomatic Trading Database
       claim_id: e6f037e942fc87b0
+      direction_source: quoted
       indicator: RSI divergence
       notes:
       - 'A bullish RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]). Short Entry:
@@ -20541,6 +21045,7 @@ families:
         stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
       channel: Algomatic Trading Database
       claim_id: ea5f0ca4c3070e77
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'An opposing RSI Divergence signal appears. This means long exits will be a -1 and short exits will be a 1 on the
@@ -20555,6 +21060,7 @@ families:
         confirmation trigger undefined; defaults.py has no confirmation default.
       channel: Quantified Strategies
       claim_id: f3a68dbb70375802
+      direction_source: quoted
       indicator: RSI
       notes:
       - 'Once you get confirmation, enter long. 5. When To Sell When the RSI reaches 50, sell. I used a 5-day value (lookback
@@ -20574,10 +21080,12 @@ families:
     - SPY
     members:
       3122c5dca91047d0: QQQ
+      32a21c6012053ed2: QQQ
       6048d8676eb68e39: FTSE
       6e4d703c654981c1: QQQ
       7505c4d8eb0901e0: BTC
       7c65c9220b6d7f42: RKLB
+      9d3c02db643496d5: SPY
       ab029c390a2674bd: QQQ
       b1277aff0ab481be: BTC
       e6f037e942fc87b0: QQQ
@@ -20589,10 +21097,12 @@ families:
     - not stated
     members:
       3122c5dca91047d0: not stated
+      32a21c6012053ed2: not stated
       6048d8676eb68e39: not stated
       6e4d703c654981c1: not stated
       7505c4d8eb0901e0: not stated
       7c65c9220b6d7f42: not stated
+      9d3c02db643496d5: not stated
       ab029c390a2674bd: not stated
       b1277aff0ab481be: not stated
       e6f037e942fc87b0: not stated
@@ -20600,10 +21110,12 @@ families:
       f3a68dbb70375802: not stated
     field_states:
       3122c5dca91047d0: absent
+      32a21c6012053ed2: absent
       6048d8676eb68e39: absent
       6e4d703c654981c1: absent
       7505c4d8eb0901e0: absent
       7c65c9220b6d7f42: absent
+      9d3c02db643496d5: absent
       ab029c390a2674bd: absent
       b1277aff0ab481be: absent
       e6f037e942fc87b0: absent
@@ -20614,13 +21126,16 @@ families:
     values:
     - 1d
     - 1m
+    - 5m
     - n/a
     members:
       3122c5dca91047d0: 1d
+      32a21c6012053ed2: 1d
       6048d8676eb68e39: 1d
       6e4d703c654981c1: 1d
       7505c4d8eb0901e0: 1d
       7c65c9220b6d7f42: n/a
+      9d3c02db643496d5: 5m
       ab029c390a2674bd: 1d
       b1277aff0ab481be: 1m
       e6f037e942fc87b0: 1d

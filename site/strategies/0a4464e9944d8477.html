@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="127">Scorecard computed on <strong>2026-12-31</strong> · <strong>127</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="129">Scorecard computed on <strong>2026-12-31</strong> · <strong>129</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/0a4464e9944d8477.html">Claim page</a> · <a href="../specs/0a4464e9944d8477.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 361 trades; profit factor 0.52 at 5 bp per side and 0.66 at 2 bp per side.</li><li><strong>Average return:</strong> -15.31% per trade at 5 bp per side (total return -42.89% at 5 bp, -29.16% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 7.57%, max drawdown 20.21%, annualised 6.45%; strategy annualised -38.12% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>asset = QQQ</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>timeframe = 15m</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>asset = QQQ</code> — named default <code>DEFAULT_ASSET = SPY</code> in <code>src/backtest/defaults.py</code>.</li><li><code>default_target_r = 2.0</code> — named default <code>DEFAULT_TARGET_R = 2.0</code> in <code>src/backtest/defaults.py</code>.</li><li><code>timeframe = 15m</code> — named default <code>DEFAULT_TIMEFRAME = 1d</code> in <code>src/backtest/defaults.py</code>.</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Default interpretation of the one-candle long: a green candle engulfs the prior red candle; enter at the next open.</li><li>Plain default signal-bar extreme stop below the signal bar low, as the claim places the stop between the candle lows (no named constant in src/backtest/defaults.py).</li></ul>
 <h2>Data and links</h2>

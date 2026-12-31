@@ -1,0 +1,17 @@
+claim_id: 9d3c02db643496d5
+channel: 已泰
+title: 'ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog'
+source_url: https://chartmini.com/blog/etf-trading-exchange-traded-funds-guide
+source_type: blog
+published_at: '2026-06-05T00:00:00Z'
+status: blocked
+rule_source: quoted
+asset: SPY
+timeframe: 5m
+blocker: indicator
+blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: EMA.'
+indicator: EMA
+notes:
+- 'Is the histogram building or flat? Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback
+  to the 9 or 21 EMA on the 5-minute chart. Stop loss: Below the pullback low. Target: Hold until the 9 EMA is broken on a
+  closing basis, or until the end of day. Do NOT counter-trend trade on a trend day. Chop Day Rules (SPY moving sideways):'

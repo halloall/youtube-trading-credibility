@@ -13,7 +13,7 @@
   "assets": [
     "NQ"
   ],
-  "timeframe": null,
+  "timeframe": "1h",
   "direction": "both",
   "regime": null,
   "entry_rule": "It took out buy side.",
@@ -35,11 +35,11 @@
   "filled_from_context": false,
   "context_fill_range": null,
   "context_fill_parts": [],
-  "field_source": "post_header",
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "So it's it's the hourly chart.",
   "rules_normalised": {
     "asset": "NQ",
-    "timeframe": null,
+    "timeframe": "1h",
     "direction": "both",
     "entry_blocks": null,
     "stop_rule": null,
@@ -49,8 +49,19 @@
   "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
   "missing_field": null,
   "short_reason": null,
-  "confidence": 0.25,
+  "confidence": 0.4,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "So it's it's the hourly chart.",
+      "span": [
+        2615,
+        2645
+      ],
+      "span_source": "source_text"
+    }
+  }
 }

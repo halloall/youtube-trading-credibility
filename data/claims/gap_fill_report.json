@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:25:59Z",
+  "generated_at": "2026-12-31T20:13:59Z",
   "scope": {
     "channels": [
       "algorithmic-advantage",
@@ -28,9 +28,9 @@
       "field_names": [
         "timeframe"
       ],
-      "before": 298,
-      "filled": 52,
-      "stayed_incomplete": 295,
+      "before": 255,
+      "filled": 13,
+      "stayed_incomplete": 255,
       "rule": "Fill timeframe only when a stored sentence names one trading timeframe tied to a chart/timeframe/candle/EMA/rule phrase, has no example or promotion marker, and either names a claim asset or (for video) the source only names claim assets; multiple distinct timeframes stay incomplete."
     },
     {
@@ -38,9 +38,9 @@
       "field_names": [
         "assets"
       ],
-      "before": 234,
-      "filled": 7,
-      "stayed_incomplete": 230,
+      "before": 227,
+      "filled": 21,
+      "stayed_incomplete": 227,
       "rule": "Fill assets only from the claim title/quote/context/description or the nearest preceding explicit labelled asset line (Pair:, Symbol:, Instrument:, Asset:, Market:) before the claim quote in stored source; the sentence must pass same-asset/other-trade guards and multiple assets stay incomplete."
     },
     {
@@ -50,45 +50,46 @@
         "stop_rule",
         "target_rule"
       ],
-      "before": 142,
-      "filled": 0,
-      "stayed_incomplete": 142,
+      "before": 145,
+      "filled": 3,
+      "stayed_incomplete": 145,
       "rule": "Fill exit/stop/target only when the claim's own quote/context has one strictly normalised plausible stop or exit/target sentence; never from a distant section or a title/description mention; otherwise stay incomplete."
     }
   ],
   "before": {
-    "one_field_short_claims": 674,
+    "one_field_short_claims": 627,
     "groups": {
-      "timeframe": 298,
-      "assets": 234,
-      "exit_rule, stop_rule, target_rule": 142
+      "timeframe": 255,
+      "assets": 227,
+      "exit_rule, stop_rule, target_rule": 145
     },
-    "testable": 10
+    "testable": 17
   },
   "after": {
-    "filled_claims": 59,
-    "fills": 59,
+    "filled_claims": 37,
+    "fills": 37,
     "fills_by_group": {
-      "timeframe": 52,
-      "assets": 7,
-      "exit_rule, stop_rule, target_rule": 0
+      "timeframe": 13,
+      "assets": 21,
+      "exit_rule, stop_rule, target_rule": 3
     },
     "fills_by_field": {
-      "assets": 7,
-      "timeframe": 52
+      "assets": 21,
+      "exit_rule": 1,
+      "stop_rule": 1,
+      "target_rule": 1,
+      "timeframe": 13
     },
-    "became_testable": 7,
+    "became_testable": 0,
     "became_testable_by_group": {
-      "timeframe": 3,
-      "assets": 4,
+      "timeframe": 0,
+      "assets": 0,
       "exit_rule, stop_rule, target_rule": 0
     },
-    "became_testable_by_field": {
-      "assets": 4,
-      "timeframe": 3
-    },
+    "became_testable_by_field": {},
     "testable": 17,
-    "stayed_incomplete": 667
+    "stayed_incomplete": 627,
+    "one_field_short_after": 590
   },
   "per_channel": [
     {
@@ -105,55 +106,56 @@
     {
       "channel": "已泰",
       "channel_slug": "yitalks",
-      "before_one_field_short": 169,
-      "before_testable": 2,
+      "before_one_field_short": 157,
+      "before_testable": 9,
       "after_testable": 9,
-      "gained_testable": 7,
-      "filled_by_field": {
-        "timeframe": 6,
-        "assets": 6
-      },
-      "filled_claims": 12,
-      "stayed_incomplete": 162
+      "gained_testable": 0,
+      "filled_by_field": {},
+      "filled_claims": 0,
+      "stayed_incomplete": 157
     },
     {
       "channel": "Laofeng Trading",
       "channel_slug": "laofeng-trading",
-      "before_one_field_short": 46,
+      "before_one_field_short": 38,
       "before_testable": 0,
       "after_testable": 0,
       "gained_testable": 0,
       "filled_by_field": {
-        "timeframe": 8
+        "timeframe": 3,
+        "assets": 7
       },
-      "filled_claims": 8,
-      "stayed_incomplete": 46
+      "filled_claims": 10,
+      "stayed_incomplete": 38
     },
     {
       "channel": "Financial Wisdom",
       "channel_slug": "financial-wisdom",
-      "before_one_field_short": 12,
+      "before_one_field_short": 16,
       "before_testable": 2,
       "after_testable": 2,
       "gained_testable": 0,
       "filled_by_field": {
-        "timeframe": 1
+        "timeframe": 1,
+        "assets": 1,
+        "exit_rule": 1
       },
-      "filled_claims": 1,
-      "stayed_incomplete": 12
+      "filled_claims": 3,
+      "stayed_incomplete": 16
     },
     {
       "channel": "The Inner Circle Trader",
       "channel_slug": "inner-circle-trader",
-      "before_one_field_short": 332,
+      "before_one_field_short": 304,
       "before_testable": 3,
       "after_testable": 3,
       "gained_testable": 0,
       "filled_by_field": {
-        "timeframe": 31
+        "timeframe": 7,
+        "stop_rule": 1
       },
-      "filled_claims": 31,
-      "stayed_incomplete": 332
+      "filled_claims": 8,
+      "stayed_incomplete": 304
     },
     {
       "channel": "HangukQuant Research",
@@ -191,16 +193,17 @@
     {
       "channel": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
-      "before_one_field_short": 54,
+      "before_one_field_short": 47,
       "before_testable": 0,
       "after_testable": 0,
       "gained_testable": 0,
       "filled_by_field": {
-        "timeframe": 6,
-        "assets": 1
+        "timeframe": 2,
+        "assets": 13,
+        "target_rule": 1
       },
-      "filled_claims": 7,
-      "stayed_incomplete": 54
+      "filled_claims": 16,
+      "stayed_incomplete": 47
     },
     {
       "channel": "Simple Swing Trading",
@@ -227,6 +230,17 @@
     {
       "channel": "美股大数据",
       "channel_slug": "stockwe",
+      "before_one_field_short": 6,
+      "before_testable": 0,
+      "after_testable": 0,
+      "gained_testable": 0,
+      "filled_by_field": {},
+      "filled_claims": 0,
+      "stayed_incomplete": 6
+    },
+    {
+      "channel": "Data Trader",
+      "channel_slug": "data-trader",
       "before_one_field_short": 3,
       "before_testable": 0,
       "after_testable": 0,
@@ -234,17 +248,6 @@
       "filled_by_field": {},
       "filled_claims": 0,
       "stayed_incomplete": 3
-    },
-    {
-      "channel": "Data Trader",
-      "channel_slug": "data-trader",
-      "before_one_field_short": 2,
-      "before_testable": 0,
-      "after_testable": 0,
-      "gained_testable": 0,
-      "filled_by_field": {},
-      "filled_claims": 0,
-      "stayed_incomplete": 2
     },
     {
       "channel": "罗尼的图表",
@@ -259,1115 +262,1014 @@
     }
   ],
   "unfilled_rule_reasons": {
-    "ambiguous_asset": 2,
-    "ambiguous_timeframe": 12,
-    "no_asset_stated": 225,
-    "no_exit_or_stop_stated": 142,
-    "no_timeframe_stated": 234
+    "ambiguous_asset": 7,
+    "ambiguous_exit_or_stop": 3,
+    "ambiguous_timeframe": 6,
+    "no_asset_stated": 199,
+    "no_exit_or_stop_stated": 139,
+    "no_timeframe_stated": 236
   },
   "stayed_incomplete_reasons": {
-    "Missing: stop/invalidation, target/exit.": 238,
-    "Missing: entry condition, stop/invalidation, target/exit.": 134,
-    "Missing: timeframe, entry condition, exit or stop.": 36,
-    "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.": 29,
+    "Missing: stop/invalidation, target/exit.": 224,
+    "Missing: entry condition, stop/invalidation, target/exit.": 119,
+    "Missing: timeframe, entry condition, exit or stop.": 37,
+    "Missing: timeframe, entry condition.": 28,
     "Missing: asset, entry condition, exit or stop.": 26,
-    "Missing: target/exit.": 25,
-    "Missing: timeframe, entry condition.": 25,
-    "Missing: exit or stop.": 24,
-    "Missing: stop/invalidation.": 23,
+    "Missing: exit or stop.": 26,
+    "Missing: target/exit.": 23,
+    "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.": 22,
     "Missing: asset, entry condition.": 21,
     "Missing: asset.": 21,
+    "Missing: stop/invalidation.": 20,
     "Missing: timeframe.": 18,
-    "Missing: entry condition, exit or stop.": 11,
     "Missing: timeframe, exit or stop.": 11,
+    "Missing: entry condition, exit or stop.": 10,
     "Missing: asset, exit or stop.": 9,
-    "Missing: entry condition, target/exit.": 6,
-    "Missing: entry condition, stop/invalidation.": 5,
-    "Missing: entry condition.": 3,
-    "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.": 2
+    "Missing: entry condition, target/exit.": 5,
+    "Missing: entry condition, stop/invalidation.": 4,
+    "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.": 2,
+    "Missing: entry condition.": 1
   },
   "fills": [
     {
-      "claim_id": "3f7d79ef632fec7f",
-      "channel": "Day Trading Geek",
-      "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "4h",
-      "quote": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
-      "span": [
-        14794,
-        14875
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "48c1cf11a14b1245",
-      "channel": "Day Trading Geek",
-      "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "4h",
-      "quote": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
-      "span": [
-        14794,
-        14875
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "6b3e63ebe3e15896",
-      "channel": "Day Trading Geek",
-      "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "4h",
-      "quote": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
-      "span": [
-        14794,
-        14875
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "ccce7e8a71e800b5",
-      "channel": "Day Trading Geek",
-      "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "4h",
-      "quote": "Now, if gold market is still bearish on a 4-hour time frame, it's the same thing.",
-      "span": [
-        14794,
-        14875
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "9d465992cb35d25d",
+      "claim_id": "302366e4e54a6f16",
       "channel": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
       "group": "assets",
       "field": "assets",
       "value": [
-        "GBPUSD"
+        "BTC"
       ],
-      "quote": "More sell on GBP USD, but let me give you guys some Let me give you the the move how it's going to happen.",
+      "quote": "So so I'm watching for on BTC.",
       "span": [
-        53166,
-        53272
+        52937,
+        52967
       ],
       "span_source": "source_text",
       "scope": "quote",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "c02ca5a02531a9cf",
-      "channel": "Day Trading Geek",
-      "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "1m",
-      "quote": "I got this sell on gold on the 1 minute time frame, which I'm going to show you guys if I if I'm able to see it.",
-      "span": [
-        30847,
-        30959
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 5,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
       "before_testability": "partly_testable",
       "after_testability": "partly_testable",
       "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
     },
     {
-      "claim_id": "d23310816f9d16a0",
+      "claim_id": "5ad6f1fd1e3e5e3e",
       "channel": "Day Trading Geek",
       "channel_slug": "day-trading-geek",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "On a 15 minutes timeframe, on this gold chart, it's not an opposite candle right here.",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "The sell same sell key level we are having on gold.",
       "span": [
-        17322,
-        17408
+        44562,
+        44613
       ],
       "span_source": "source_text",
       "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 5,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
       "before_testability": "partly_testable",
       "after_testability": "partly_testable",
       "testability_reason": "Missing: stop/invalidation, target/exit."
     },
     {
-      "claim_id": "71dfc38b4eccf408",
+      "claim_id": "731e7219e3586631",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "But for now I would say there's a there's no clear setup on gold because what I am expecting is for the break to happen first before we start getting sells.",
+      "span": [
+        33372,
+        33528
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 5,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "c1c2cc3b3774c356",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "BTC"
+      ],
+      "quote": "I also have 12 months time frame on BTC, the CROT setup.",
+      "span": [
+        46891,
+        46947
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 5,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
+    },
+    {
+      "claim_id": "dbddc50f07018e3c",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "Had this sell on XAUUSD.",
+      "span": [
+        28638,
+        28662
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 5,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "77173593f610e38f",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "BTC"
+      ],
+      "quote": "Then on BTC let's see what we having right here.",
+      "span": [
+        14930,
+        14978
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 6,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "d28465f288db7665",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "BTC"
+      ],
+      "quote": "Then on BTC let's see what we having right here.",
+      "span": [
+        14930,
+        14978
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 6,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "19164d5749d28421",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "exit_rule, stop_rule, target_rule",
+      "field": "target_rule",
+      "value": {
+        "block": "price_level",
+        "indicator": "high",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "unit": "price",
+        "fraction": null,
+        "text": "So initial target can be for price taking out this high which is a daily high."
+      },
+      "quote": "So initial target can be for price taking out this high which is a daily high.",
+      "span": [
+        52131,
+        52209
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 7,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "3b978ec779350acc",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "15m",
+      "quote": "On a 15 minutes time frame, the POI has been mitigated already.",
+      "span": [
+        22445,
+        22508
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 7,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "4e854621649cfa8e",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "I got this sell on gold.",
+      "span": [
+        30815,
+        30839
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 7,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "2176a72d3efdafe2",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "So this is the only possible on support level that price can buy from, which is around $3,500 per ounce on gold.",
+      "span": [
+        3023,
+        3135
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-11.jsonl",
+      "source_line": 8,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "8b6168f46162f155",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "Now on gold, like I was marking now, we have our possible buy key level from a weekly right here.",
+      "span": [
+        28068,
+        28165
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-12.jsonl",
+      "source_line": 1,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "317bb389d06e681b",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "Now, directly on gold, we're having a sell key level around here on the monthly view.",
+      "span": [
+        28483,
+        28568
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-12.jsonl",
+      "source_line": 3,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "a10269b7ad2c9b18",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "So from a no clear setup, but this is a possible move we can expect on gold.",
+      "span": [
+        30880,
+        30956
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-12.jsonl",
+      "source_line": 3,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
+    },
+    {
+      "claim_id": "bae63eda74d880fc",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "GOLD"
+      ],
+      "quote": "Now, directly on gold, we're having a sell key level around here on the monthly view.",
+      "span": [
+        28483,
+        28568
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-12.jsonl",
+      "source_line": 3,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "2d02aa9d696528c5",
+      "channel": "Day Trading Geek",
+      "channel_slug": "day-trading-geek",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "5m",
+      "quote": "Now, from on gold, directly from the five minutes time frame, there's this five minutes time frame order block which the possible buy or possible sell zone for us.",
+      "span": [
+        10736,
+        10899
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UC0kZJEdb71gpMuJ9q04WyYg/2026-12.jsonl",
+      "source_line": 4,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "dd0fe6dffbd5a52e",
       "channel": "Financial Wisdom",
       "channel_slug": "financial-wisdom",
       "group": "timeframe",
       "field": "timeframe",
-      "value": "15m",
-      "quote": "He first bought it here when the commodity took support at the 150 EMA on the 15-minute chart.",
+      "value": "daily",
+      "quote": "Strategy One: The 225-Day Moving Average System This couldn't be more straightforward.",
       "span": [
-        15033,
+        5536,
+        5622
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/blog/financial-wisdom/96d2785c35a696d8.json",
+      "source_line": 15,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: exit or stop."
+    },
+    {
+      "claim_id": "c8ace4d648b39eb1",
+      "channel": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "group": "exit_rule, stop_rule, target_rule",
+      "field": "exit_rule",
+      "value": {
+        "block": "exit_condition",
+        "indicator": "EMA",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "unit": "price",
+        "fraction": null,
+        "text": "We exit as soon as an hourly candle closes below the slow EMA."
+      },
+      "quote": "We exit as soon as an hourly candle closes below the slow EMA.",
+      "span": [
+        5363,
+        5425
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC3z9dDPBBClk-9IJJlXuMQg/2026-12.jsonl",
+      "source_line": 1,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation."
+    },
+    {
+      "claim_id": "b1f55c61ac82ef8f",
+      "channel": "Financial Wisdom",
+      "channel_slug": "financial-wisdom",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "SOXX"
+      ],
+      "quote": "SOXX on 28th of October 2026 ran into an unfilled gap with the confluence of resistance at the 21 EMA and AVWAP anchored at this swing high.",
+      "span": [
+        16113,
+        16253
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UC3z9dDPBBClk-9IJJlXuMQg/2026-12.jsonl",
+      "source_line": 2,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: target/exit."
+    },
+    {
+      "claim_id": "03ecd333ebf44e7b",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "daily",
+      "quote": "While that was not requiring all the things that I talk about, it was just simply one thing, the Daily Sibbi.",
+      "span": [
+        7759,
+        7868
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 10,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "7c3947a001838740",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "daily",
+      "quote": "Now, the BIZY on the daily chart.",
+      "span": [
+        11077,
+        11110
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 73,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "80fcc26803f63e2a",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "15m",
+      "quote": "That high here on the 15-minute time frame last I posted this is the old high.",
+      "span": [
+        206,
+        284
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 61,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "9f205b49296218ef",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1m",
+      "quote": "I'm giving you this rough idea here because I want you to go into your one minute chart and flush it out.",
+      "span": [
+        4303,
+        4408
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 10,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "cd8553c2c44ff521",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "exit_rule, stop_rule, target_rule",
+      "field": "stop_rule",
+      "value": {
+        "block": "price_level",
+        "indicator": "imbalance",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "unit": "price",
+        "text": "And we'll put the stop loss just above the volume balance I right?"
+      },
+      "quote": "And we'll put the stop loss just above the volume balance I right?",
+      "span": [
+        182,
+        248
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 77,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: target/exit."
+    },
+    {
+      "claim_id": "e2eab1b2504320aa",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1h",
+      "quote": "So it's it's the hourly chart.",
+      "span": [
+        2615,
+        2645
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-12.jsonl",
+      "source_line": 8,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "30dc7a4ab36e523a",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1m",
+      "quote": "So, we open here on the very next 1-minute candle, and we trade up and go through it, but we're trading just to consequent encroachment of last Friday's first presented reflection fair value gap.",
+      "span": [
+        10561,
+        10756
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-09.jsonl",
+      "source_line": 2,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
+    },
+    {
+      "claim_id": "64ba8b0df44f8f2a",
+      "channel": "The Inner Circle Trader",
+      "channel_slug": "inner-circle-trader",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1m",
+      "quote": "The very first gap that formed here at 9:38 a.m., 1-minute time frame, it's a sibi.",
+      "span": [
+        6527,
+        6610
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UCtjxa77NqamhVC8atV85Rog/2026-10.jsonl",
+      "source_line": 2,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
+    },
+    {
+      "claim_id": "04e3f7d15194d032",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1m",
+      "quote": "This short-term one-minute liquidity hasn't been taken, and now it's an upward CSD, let's see if the price will...I want to go long at this position, ah.",
+      "span": [
+        3723,
+        3876
+      ],
+      "span_source": "source_text",
+      "scope": "quote",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 2,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: target/exit."
+    },
+    {
+      "claim_id": "6040b680f22eb0b6",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "1h",
+      "quote": "On the hourly chart, it has already reached the midline of the hourly FVG above.",
+      "span": [
+        6609,
+        6689
+      ],
+      "span_source": "source_text",
+      "scope": "source_text",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 4,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: target/exit."
+    },
+    {
+      "claim_id": "2cbef4b7de99db8e",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "4925265ac5591302",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "6c8f576d1bce10ea",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "8ce77dee9ee9027e",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "9570b903aac1675d",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "c87ad8ef487d9291",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
+    },
+    {
+      "claim_id": "e22ae718f8c72ebd",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "assets",
+      "field": "assets",
+      "value": [
+        "MNQ"
+      ],
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title",
+      "scope": "title",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 6,
+      "source_field": "title",
+      "review_file": "data/claims/gap_fill_review.md",
+      "before_testability": "partly_testable",
+      "after_testability": "partly_testable",
+      "testability_reason": "Missing: stop/invalidation."
+    },
+    {
+      "claim_id": "9576eabd76acf7e2",
+      "channel": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "group": "timeframe",
+      "field": "timeframe",
+      "value": "15m",
+      "quote": "Now, we took a short position after the price showed a CSD at this 15-minute FVG .",
+      "span": [
+        15045,
         15127
       ],
       "span_source": "source_text",
       "scope": "quote",
+      "source_file": "data/youtube/transcripts/UC6WClMPoj6kuZCG556SWnBg/2026-12.jsonl",
+      "source_line": 8,
+      "source_field": "text",
+      "review_file": "data/claims/gap_fill_review.md",
       "before_testability": "partly_testable",
       "after_testability": "partly_testable",
       "testability_reason": "Missing: target/exit."
-    },
-    {
-      "claim_id": "11f749927b132f5f",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "So, I mentioned we were bearish on NQ until we get to a certain degree of uh price movement on the daily chart.",
-      "span": [
-        16672,
-        16783
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "2d3c36772f3c9b67",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "3628387608ca78d7",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "461bc0951688e43b",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "Again, the left hand side is the daily chart.",
-      "span": [
-        1574,
-        1619
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "4da4aa02abf75d96",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "5693a67753798720",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "5ba3484f4a5b3751",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "6aa7571021f851c1",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "6ad1d9a34457766d",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "6fc4c14c71e8c94d",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: target/exit."
-    },
-    {
-      "claim_id": "7ed88295b794fbc1",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "954d68373425f844",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "9555163eaad7c5aa",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "9855f2f19ca4c326",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "So, I mentioned we were bearish on NQ until we get to a certain degree of uh price movement on the daily chart.",
-      "span": [
-        16672,
-        16783
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "9e6c586a142b1bbb",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation."
-    },
-    {
-      "claim_id": "a3ebc967ff73f7ff",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "a66145924cba950f",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "ab430db5de65e5bb",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "b4e3c4f2d6323db8",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "c27171f64b525f11",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "c4bab32ca144a005",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "c7a303bee195ca5e",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "d040e6864ac82533",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation."
-    },
-    {
-      "claim_id": "d434eb750d249991",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "dae03ba1683863dc",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "All right, so we're going to name the daily chart, the daily chart for NQ, Nasdaq Futures September delivery for 2026.",
-      "span": [
-        423,
-        541
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "e41614294a80e64f",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "If you go over to the daily chart, which I have upper right hand corner, okay, I'm going to talk about this just for a moment, and then we're going to take our attention down into a maximized view of the one minute time frame.",
-      "span": [
-        448,
-        674
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "ee24c1f07c55564f",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "So, I mentioned we were bearish on NQ until we get to a certain degree of uh price movement on the daily chart.",
-      "span": [
-        16672,
-        16783
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "f9a6e1152b79d25e",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "All right, so we're looking at the 15-minute time frame for NASDAQ September delivery contract for 2026.",
-      "span": [
-        32,
-        136
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "fc140d8058c9e11c",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "And the yellow line is that lower volume imbalance on the daily chart I was referring to.",
-      "span": [
-        381,
-        470
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "87322883d1009029",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "NQ continuous contract on a daily chart.",
-      "span": [
-        61663,
-        61703
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "b8c2a4163eae5882",
-      "channel": "The Inner Circle Trader",
-      "channel_slug": "inner-circle-trader",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "NQ continuous contract on a daily chart.",
-      "span": [
-        61663,
-        61703
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, target/exit."
-    },
-    {
-      "claim_id": "0a2d39fba06e94cd",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation, target/exit."
-    },
-    {
-      "claim_id": "0f11cfb225e36bc4",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: target/exit."
-    },
-    {
-      "claim_id": "46ba6b442cebddff",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "83d7c49a03a66215",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: stop/invalidation."
-    },
-    {
-      "claim_id": "9f713b33ebc82b5d",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, stop/invalidation."
-    },
-    {
-      "claim_id": "b5eda910edaf3475",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "e1fef7fbde5331d1",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "f78b7ddfdde7b7ee",
-      "channel": "Laofeng Trading",
-      "channel_slug": "laofeng-trading",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "Uh, price today in the pre-market, uh NQ , NQ took out liquidity in the pre-market, looking at the 15-minute chart now.",
-      "span": [
-        165,
-        284
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule."
-    },
-    {
-      "claim_id": "6348d586741aaddc",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "daily",
-      "quote": "DXY (Dollar Index) is declining: Below its 21 EMA on the daily chart.",
-      "span": [
-        3380,
-        3449
-      ],
-      "span_source": "source_text",
-      "scope": "quote",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition."
-    },
-    {
-      "claim_id": "0a40d9d2b2e36534",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD",
-      "span": [
-        2954,
-        2967
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "0b72dbb3fe2cf962",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD (works on other majors too, but learn it on EUR/USD first)",
-      "span": [
-        998,
-        1070
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, exit or stop."
-    },
-    {
-      "claim_id": "38ed21c7199c673e",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD",
-      "span": [
-        2954,
-        2967
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "656a5c6645cfa930",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD (works on other majors too, but learn it on EUR/USD first)",
-      "span": [
-        998,
-        1070
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "87532b9cd144c993",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD",
-      "span": [
-        2954,
-        2967
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "c8a17f1e9f8b0554",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "assets",
-      "field": "assets",
-      "value": [
-        "EURUSD"
-      ],
-      "quote": "Pair: EUR/USD (works on other majors too, but learn it on EUR/USD first)",
-      "span": [
-        998,
-        1070
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, exit or stop."
-    },
-    {
-      "claim_id": "9d3c02db643496d5",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "5m",
-      "quote": "Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart.",
-      "span": [
-        3339,
-        3469
-      ],
-      "span_source": "source_text",
-      "scope": "quote",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "efd22f7a0fe6a899",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "1h",
-      "quote": "Asset: EUR/USD, 1-hour chart",
-      "span": [
-        6683,
-        6711
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
-    },
-    {
-      "claim_id": "b2466d5a1edb780b",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "EUR/USD on the 15-minute chart",
-      "span": [
-        4976,
-        5006
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition, exit or stop."
-    },
-    {
-      "claim_id": "dd5f6b18330ed501",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "15m",
-      "quote": "EUR/USD on the 15-minute chart",
-      "span": [
-        4976,
-        5006
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "partly_testable",
-      "testability_reason": "Missing: entry condition."
-    },
-    {
-      "claim_id": "06510f62dace7168",
-      "channel": "已泰",
-      "channel_slug": "yitalks",
-      "group": "timeframe",
-      "field": "timeframe",
-      "value": "1h",
-      "quote": "Consider an hourly chart setup on the Invesco QQQ Trust:",
-      "span": [
-        2358,
-        2414
-      ],
-      "span_source": "source_text",
-      "scope": "source_text",
-      "before_testability": "partly_testable",
-      "after_testability": "testable",
-      "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe."
     }
   ],
+  "prior_pass": {
+    "generated_at": "2026-12-31T11:25:59Z",
+    "before": {
+      "one_field_short_claims": 674,
+      "groups": {
+        "timeframe": 298,
+        "assets": 234,
+        "exit_rule, stop_rule, target_rule": 142
+      },
+      "testable": 10
+    },
+    "after": {
+      "filled_claims": 59,
+      "fills": 59,
+      "fills_by_group": {
+        "timeframe": 52,
+        "assets": 7,
+        "exit_rule, stop_rule, target_rule": 0
+      },
+      "fills_by_field": {
+        "assets": 7,
+        "timeframe": 52
+      },
+      "became_testable": 7,
+      "became_testable_by_group": {
+        "timeframe": 3,
+        "assets": 4,
+        "exit_rule, stop_rule, target_rule": 0
+      },
+      "became_testable_by_field": {
+        "assets": 4,
+        "timeframe": 3
+      },
+      "testable": 17,
+      "stayed_incomplete": 667
+    }
+  },
   "parquet": {
-    "rows": 14066,
-    "path": "data/claims/parquet/claims.parquet",
-    "bytes": 3611403,
+    "rows": 14104,
+    "path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/data/claims/parquet/claims.parquet",
+    "bytes": 3626506,
     "compression": "zstd:17"
+  },
+  "review": {
+    "path": "data/claims/gap_fill_review.md",
+    "fills": 96,
+    "claims": 96,
+    "by_field": {
+      "assets": 28,
+      "exit_rule": 1,
+      "stop_rule": 1,
+      "target_rule": 1,
+      "timeframe": 65
+    },
+    "by_channel": {
+      "day-trading-geek": 23,
+      "financial-wisdom": 4,
+      "inner-circle-trader": 39,
+      "laofeng-trading": 18,
+      "yitalks": 12
+    },
+    "by_pass": {
+      "prior": 59,
+      "this pass": 37
+    },
+    "missing_source": 0
+  },
+  "target_674": {
+    "target_claims": 674,
+    "prior_pass_filled_claims": 59,
+    "prior_pass_by_field": {
+      "assets": 7,
+      "timeframe": 52
+    },
+    "this_pass_original_filled_claims": 34,
+    "this_pass_original_by_field": {
+      "assets": 21,
+      "exit_rule": 1,
+      "stop_rule": 1,
+      "target_rule": 1,
+      "timeframe": 10
+    },
+    "cumulative_filled_claims": 93,
+    "cumulative_by_field": {
+      "assets": 28,
+      "exit_rule": 1,
+      "stop_rule": 1,
+      "target_rule": 1,
+      "timeframe": 62
+    },
+    "remaining_unfilled_claims": 581,
+    "newer_claims_in_current_scope": 12,
+    "newer_claims_filled_this_pass": 3,
+    "newer_claims_by_field": {
+      "timeframe": 3
+    },
+    "newer_remaining_unfilled_claims": 9
   }
 }

@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "data" / "backtest" / "data_block_pass.json"
 BUILD_KEYS = (
@@ -49,7 +51,12 @@ def test_report_has_40_claims_and_none_runnable():
         assert claim["runnable"] is False
         assert claim["reason"].strip()
         cid = claim["claim_id"]
-        assert not (ROOT / "specs" / f"{cid}.yaml").exists()
+        spec_path = ROOT / "specs" / f"{cid}.yaml"
+        if spec_path.exists():
+            # A later cluster rebuild can expose a testable claim as a blocked spec;
+            # the claim is still not runnable and the historical report stays 0 of 40.
+            spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
+            assert spec.get("status") == "blocked", cid
         assert not (ROOT / "data" / "backtest" / f"{cid}.json").exists()
 
 

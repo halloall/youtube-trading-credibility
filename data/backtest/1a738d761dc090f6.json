@@ -6331,7 +6331,7 @@
       "raw": []
     },
     "spec_path": "specs/1a738d761dc090f6.yaml",
-    "generated_at": "2026-12-31T05:41:54+00:00",
+    "generated_at": "2026-12-31T20:19:07+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "1a738d761dc090f6",
@@ -6342,6 +6342,17 @@
       "published_at": "2025-12-10T09:53:00Z",
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_hold_bars": 5,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "quoted",
       "asset": "SPY",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -6356,10 +6367,10 @@
       "entry": [
         {
           "block": "ma_cross",
-          "direction": "bearish",
-          "fast_period": 50,
           "ma_type": "sma",
+          "fast_period": 50,
           "slow_period": 200,
+          "direction": "bearish",
           "basis": "Default interpretation: study 9 says \"Buy an SMA cross downward and exit after a fixed holding period\" but states no SMA periods; the documented 50/200 SMA spec default (ready cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used, buying when SMA(50) crosses down through SMA(200)."
         }
       ],
@@ -6392,19 +6403,10 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/1a738d761dc090f6.md."
+        "Default interpretation: SMA periods 50/200 come from the documented spec default for a generic SMA cross (ready cards 3ace55e26575b86a, da08cc56fd3b8ff1); holding length 5 is named DEFAULT_HOLD_BARS in src/backtest/defaults.py; entry fills at the next open by default.",
+        "Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_hold_bars": 5,
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open",
-        "ma_periods": [
-          50,
-          200
-        ]
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/1a738d761dc090f6.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/1a738d761dc090f6.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -6432,7 +6434,8 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/1a738d761dc090f6.md."
+      "Default interpretation: SMA periods 50/200 come from the documented spec default for a generic SMA cross (ready cards 3ace55e26575b86a, da08cc56fd3b8ff1); holding length 5 is named DEFAULT_HOLD_BARS in src/backtest/defaults.py; entry fills at the next open by default.",
+      "Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10."
     ]
   },
   "metrics": {

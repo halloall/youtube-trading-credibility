@@ -1,12 +1,18 @@
 # Testable claim clusters
 
-Generated: 2026-12-30T12:54:31+00:00
-Testable claims: 821; clusters: 411.
+Generated: 2026-12-31T20:16:54+00:00
+Testable claims: 854; clusters: 443.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
 Matched blog post and video links from `data/claims/blog_video_matches.json` may join one cluster; such clusters record `preferred_source` (post, video or equal).
 Representative = most complete `rules_normalised`, then longest quote.
+
+## Jonee de Leon (1minutemarketmastery) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_31f82de02c18 | 1 | 1 | 2025-11-20 | be9d4d7f6dda0615 | SPY | daily | long | Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA... |
 
 ## Algomatic Trading Database (algomatic-trading-database) - 17 clusters
 
@@ -37,6 +43,18 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_d02cbfe0ad4b | 1 | 1 | 2025-12-03 | 7388f86b6412614c | SPY | daily | short | If SPX 3-day RSI < 20 (strongly oversold) and VIX term-structure still in contango, initiate a small short VIX ETF position (or equivalent options spread). Exit when RSI crosses back above ~50, or when term-structure flips into backwarda... |
 | cl_268e11d67e9a | 1 | 1 | 2025-12-03 | b7a254a0e673c208 | SPY | daily | long | When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s early afternoon (pre-announcement). When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hol... |
 
+## Algorithmic Trading With Jeff Swanson (algotradingwithjeff) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_a8c6b5cf94a1 | 1 | 1 | - | d54d6563f0a2d75c | SPY | daily | long | Go long when the closing price is above the 200-bar simple moving average and the 2-period RSI falls below 20 (creator tests ES futures; litmustrade tests SPY daily). No stops: 'this doesn't have any stops' (creator's baseline Larry Conn... |
+
+## Critical Trading (criticaltrading) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_494fab330fe1 | 1 | 1 | 2021-04-04 | 8679c582a5e702c0 | SPY | daily | long | Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest o... |
+
 ## Financial Wisdom (financial-wisdom) - 2 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
@@ -51,7 +69,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_0340b04ffd50 | 2 | 1 | 2026-08-28 | 580589a7dfcb1b44 | NQ | - | long | That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. And that's that's the reason why I should have had my stop loss at that p... |
 | cl_59f72f053caf | 1 | 1 | 2026-07-20 | 775eef2485eeb021 | QQQ | - | short | [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at... |
 
-## 罗尼交易指南 (luoni-trading-guide) - 17 clusters
+## 罗尼交易指南 (luoni-trading-guide) - 19 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -65,6 +83,8 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_662d8721b34f | 2 | 1 | 2026-12-25 | 7eac43895cbb2a87 | BTC | 4h | - | 落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 |
 | cl_9c3dde74a6bf | 1 | 1 | 2026-12-25 | b6c033757dba3b7f | CL | weekly | long | 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 这里突破回踩还有再多然后这个水平的这个关键的目标位和进场位我昨天的视频已经讲了你可以去再看一遍我就不 对很轻松啊然后想要再去做多的话怎么看啊这一段我又给你拉了一个飞波的回调线等 50 % 吧 50 8 % 这两个位置如果能测试到再去做多它然后就是如果极限的回调再次跌下来再次测试这个水平支撑位我们在下面再多 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的... |
 | cl_88f446809dc0 | 1 | 1 | 2026-12-28 | 90d132fdb617a4eb | BTC | 4h | - | M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 |
+| cl_a3c3ea4ba3aa | 1 | 1 | - | 068316c27a5d07b9 | GOLD | daily | long | 对不对 我们昨天说了 如果你日线图继续看多的话 那就是直接日线图开盘 进场就行了 包括在这一天的时候 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 |
+| cl_6ad2b5999f07 | 1 | 1 | - | 1188e08f8f00aec1 | GOLD | - | short | 我们好久没讲这个产品了 大多数的做空集中在这几个位置 对吧 前面这个趋势线确定之后 我们集中在这几个位置 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 |
 | cl_86ae61ec95e2 | 1 | 1 | - | 8bbb9c03af4f2f80 | GOLD | daily | long | 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | cl_ca59dd8011fb | 1 | 1 | - | 7dd7a2e59fa9c354 | GOLD | daily | both | 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | cl_ac4693f4a735 | 1 | 1 | - | 06c9dd802ffd914c | GOLD | 15m | long | 就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置 |
@@ -72,6 +92,18 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_c9194d89a483 | 1 | 1 | 2026-12-25 | 828481f65ad47b1b | ETH | weekly | - | 落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 |
 | cl_2ded247d878b | 1 | 1 | 2026-12-28 | 075f5b1c6a06b2ba | CL | daily | both | 了前期高点去挂轮做空啊没挂到对吧提前掉下来然后现在也是一样现在在这个新的区间里面我们拉了飞波两个位置 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
 | cl_8b2a2e416377 | 1 | 1 | 2026-12-28 | 8cc20ee4a5e2223e | CL | daily | long | 的话你的目标就第一在这儿第二在这儿吧如果再掉下来前提再测试你就再去做多回了吧找到关键的位置就行了啊我 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
+
+## Project Trade (projecttrade365) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_e3eb8e552620 | 1 | 1 | - | 5775dbac22d9b230 | SPY | daily | both | Daily, both sides: price above the 200-period SMA -> longs only, price below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. No stop loss: 'larry connors di... |
+
+## Pursuit of Edge (pursuitofedge) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_a5e57b63226a | 1 | 1 | - | f2f52b2c779f8afa | TQQQ | daily | long | Buy TQQQ at the open when the open is 2% below the close 2 days prior, the prior close is below its 5-period simple moving average, SPY closed down the prior day, and the day is not Friday. No stop: the code uses only a same-day +4% limi... |
 
 ## PyQuant News (pyquant-news) - 19 clusters
 
@@ -175,7 +207,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_78c702895677 | 1 | 1 | 2026-12-22 | 5f20080ff1a1c2b7 | QQQ | daily | long | We buy delisted stocks N days before it gets included in Nasdaq-100 and sell after N days. |
 | cl_0fb1dad64282 | 1 | 1 | 2026-12-22 | 9ba4ba09b0d19c74 | QQQ | daily | long | Buy the stock at the opening price on the first trading day after official index inclusion. Buying and holding for 5 days returns the following equity curve: |
 
-## 投机实验室 (speculation-lab) - 244 clusters
+## 投机实验室 (speculation-lab) - 247 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -362,6 +394,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_2398dd4dd2d0 | 1 | 1 | 2026-11-27 | 5bdfd49a0688340d | BTC | daily | - | 这两种杠杆特别高的时候都不建议做 短线的止盈目标是开仓价的2%到6% 止盈价不要挂在支撑位下面或者阻力位上面 也要避开大的整数关口 止损尽量放在3%以内 因为短线的目标本来就不高 一扛单就是因小失大 行情要是跟开仓方向反着走 这两种杠杆特别高的时候都不建议做 短线的止盈目标是开仓价的2%到6% 止盈价不要挂在支撑位下面或者阻力位上面 |
 | cl_bbea5748d9d4 | 1 | 1 | 2026-10-14 | 075b8ec4d24d8624 | - | 1h | long | EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头 |
 | cl_43f363b2ee1f | 1 | 1 | - | c0509fc6cd0da26a | BTC | 15m | long | 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 |
+| cl_cf42791d462c | 1 | 1 | - | 9df88bdbef683fd1 | DIA | 5m | - | 并且突破了之前标记的高点 这时候应该触发了大多数散户的止损单 或者是突破进场单 但是突破后价格没能延续 迅速回落到高点下方 这就是很明显的流动性扫单信号 市场可能在扫出高点上方的止损后 形成了陷阱 指引设置在被尊重过且推动过价格的低点附近 或者是真正的流动性目标位置 内部或外部的流动性都可以 |
 | cl_a92a22bbdbbe | 1 | 1 | - | 01ba8ce820f971d1 | BTC | 1h | - | 小时间周期比如1小时15分钟或5分钟 就用来寻找内部关键区的入场点位 比如订单快、突破快、FVG这些 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点 |
 | cl_a7304e483c63 | 1 | 1 | - | f7716fb15b372458 | BTC | 1h | long | 只在打折区买入 在下跌行情中只在溢价区卖出 我们可以看到这些价格位置有多重要 这个指标涵盖了几乎所有聪明钱的概念 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置 顺势做空的规则正好相反 当输牛点指标的P点和R1点连续全部低于前一个P点 最后一个功能是溢价折扣区 也就是如果价格打折很便宜 有人就会在低点买入 当价格涨得过高 有人就会择机卖出 |
 | cl_e226052952f1 | 1 | 1 | 2026-04-30 | 2d522dd8f7f0cf61 | BTC | daily | - | 并且小资金对交易员的情绪触动也没有那么明显 第二种是 用成交量分布结合均线和量能 去判断价格是会突破还是遇阻 每天的开仓次数不要超过10次 单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元 或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七 |
@@ -374,6 +407,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_5ffd7d4c65bf | 1 | 1 | - | 0b3d06731f8c45b4 | - | weekly | short | 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点 我们就可以在跌破这根反转k线的最低价时候入场做空 止损可以放在入场k线的高点 或者是当日的高点 当价格涨幅达到盈亏比3到5倍的时候 可以先卖出三分之一保留部分利润 剩下的仓位就沿着日线的EMA九移动止损 |
 | cl_ab32b7102bb8 | 1 | 1 | 2026-05-07 | 588854c9349de5a0 | BTC | daily | - | 就必须要等价格跌破 前一日的收盘价之后再开单 整个策略的逻辑依赖于价格泛红 被压制在前一日k线的收盘价下方 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 |
 | cl_b9a8238f0863 | 1 | 1 | 2026-10-14 | c981ff29df0cef99 | - | daily | long | EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 EMA 升到买入价上面 一般就把止损挪到买入价 三是剩下的仓位用日线九 EMA 跟 原来的规则是第一次收盘跌破九 股价涨过了十一块 9 月 18 日他先卖一成 这一批赚了二十四个 R 9 月 24 日股价掉头 |
+| cl_07e6263bff16 | 1 | 1 | - | 816f28aeb8e30e83 | BTC | daily | short | 止损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 止损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
 | cl_42c3a5051a54 | 1 | 1 | 2026-10-14 | fe8b2ff5ec958bb9 | QQQ | 5m | long | K 线横住了 最高七块五毛三 下一根 K 线刚涨过七块五毛三 他就买入 这时候买入价离当天最低点已经超过百分之三 就太宽 所以止损改放在这根突破 K 线的最低点下面 距离百分之二点三八 买完以后股价再没碰过他的止损 R 9 月 29 日趁着上涨把剩下的全部卖掉 二十七个 R 卖完以后 |
 | cl_64e428ed410c | 1 | 1 | - | b33b12deed7215b4 | - | 1m | both | 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 止损要放得更大才能进的 这笔就不做 止盈先按两倍盈亏比放 再挪到最近的一个流动性池 过程中要是有一小时图的缺口 |
 | cl_8e2f4deb88fb | 1 | 1 | 2026-10-19 | a5d0e1f1529dea9a | QQQ | 1m | short | 做空要看到红色的 没有就不进 止损放在这批大单后面 目标是价格前进方向上 之前横盘过的那片区域的 就一路移动止损跟着走 盈亏比最低要一比二点五 进场后价格再创一次新高 做空就是新低 就把止损挪到保本 POC 到了就全部平掉 很多时候价格都会在那里掉头 前面已经没有横盘过的区域 价格在创新高 |
@@ -396,6 +430,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_39fd0176635e | 1 | 1 | 2026-08-04 | 57ab74e28c82b750 | BTC | 4h | both | 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 000美金 甚至达到最终目标156 |
 | cl_7ef4e30cd784 | 1 | 1 | 2026-11-20 | 6d46d028cdaa5653 | NQ | daily | both | 价格涨出前一天的价值区 一直涨到的最高点就是结构高点 后面做多最远只看到这里 结构低点要从涨出价值区的那根 最低点就是结构低点 价格跌破前一天价值区的下沿不要紧 但跌破结构低点 这一轮就作废了 因为他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 |
 | cl_989629809502 | 1 | 1 | 2026-08-04 | 36444a90ee9339fe | BTC | 4h | short | 放量突破4小时或 日线Vegas通道的时候 可以入场 这通常是一段新趋势 这套方法就叫做滚仓 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 000美金 甚至达到最终目标156 |
+| cl_9bac2f51e0ae | 1 | 1 | - | b49703c40981e19c | BTC | daily | long | 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
 | cl_19dcd6e9d717 | 1 | 1 | - | 008213b7553d59f9 | - | daily | short | 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 所对应的K线的收盘价 就是我们入场做空的位置 止损就设置在形成该贝勒的最高点上方附近 指营同样可以选择固定比例指营 因为大周期动量不支持 当快速的930指标下跌至20超卖区后 要获利了结部分仓位 |
 | cl_bfa0ed9dda94 | 1 | 1 | 2026-10-16 | b3d9bc6b69b8e83f | QQQ | daily | - | 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 离止损只差一块五 第五天收在一百六十四点五九 先卖掉一部分 赚了百分之七 剩下的止损挪到一百五十三点七二 |
 | cl_7437783dc33b | 1 | 1 | 2026-12-03 | b839d6fef988adb2 | BTC | 4h | - | 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 我把半神 MACD 的源码和进出场规则 一起交给它 信号确认以后 下一根 K 线开盘进场 止损放在指标自带的 |
@@ -423,6 +458,12 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_ca91573223d1 | 1 | 1 | 2026-10-24 | 084bdad74d8da868 | QQQ | 1m | - | 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 |
 | cl_8d2a5a817c85 | 1 | 1 | 2026-10-14 | 88a2d0f9296b6ac3 | - | 5m | long | 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
 | cl_45b18c06eb9e | 1 | 1 | - | e401bca843663e6b | BTC | - | - | 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 也就是假如你计划在6万开多 5万9止损 那你的预期盈利至少是3 以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈 |
+
+## Ali Casey | StatOasis (statoasis) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_c8debc6cfe36 | 1 | 1 | 2024-12-06 | c4faf257803f5181 | SPY | daily | long | SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days (current day included, ties count); buy at the next morning's open. No stop: 'The rule has no price target and no stop.' No... |
 
 ## The Rumers (the-rumers) - 32 clusters
 
@@ -467,9 +508,45 @@ Representative = most complete `rules_normalised`, then longest quote.
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
 | cl_eada2c3dfce5 | 1 | 1 | 2026-12-18 | c1b5c8050ffccf71 | EURAUD | - | long | Buy Limit Order @ 1.65160 Stop Loss @ 1.64611 Target Profit @ 1.65707 |
 
-## 已泰 (yitalks) - 2 clusters
+## Trading to Freedom (tradingtofreedom7717) - 1 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_4169194d70db | 1 | 1 | 2021-07-18 | 721e05b319af70e5 | BTC-USD | 4h | both | BTC 4-hour: go long when price is above the 200 EMA, Parabolic SAR is below price, and MACD has crossed up, with one of the conditions newly changing; enter at the candle close. Short is the exact opposite (below 200 EMA, SAR above price... |
+
+## Rayner Teo (tradingwithrayner) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_e7e312a35cc2 | 1 | 1 | 2022-04-20 | 72aa7f42e88b0d5f | SPY | daily | long | SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. Exit when... |
+
+## Algorithmic Trading With Jeff Swanson (unknown) - 13 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_21324fb6921b | 1 | 1 | - | ecace388b036140c | SPY | daily | both | Daily, both sides: price above the 200-period SMA -> longs only, price below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. No stop loss: 'larry connors di... |
+| cl_d761fdff38f1 | 1 | 1 | - | 128491786134f905 | SPY | daily | long | Go long when the closing price is above the 200-bar simple moving average and the 2-period RSI falls below 20 (creator tests ES futures; litmustrade tests SPY daily). No stops: 'this doesn't have any stops' (creator's baseline Larry Conn... |
+| cl_ba33b6aa6bab | 1 | 1 | 2025-11-20 | f63879c3060fa6dc | SPY | daily | long | Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA... |
+| cl_01fdec0a8961 | 1 | 1 | 2023-01-06 | 8ad83e7c782e7928 | SPY | monthly | long | Buy the S&P 500 index when the monthly close crosses back above its 10-month simple moving average; the article says they re-enter when price closes back over the moving average. No stop-loss stated; the exit is a monthly close below the... |
+| cl_4b71236f2b18 | 1 | 1 | 2021-04-04 | 34b1ea3fa606385d | SPY | daily | long | Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest o... |
+| cl_095937735d89 | 1 | 1 | 2022-04-20 | fb76e13f78f9c2d1 | SPY | daily | long | SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. Exit when... |
+| cl_9f363912897c | 1 | 1 | - | 2f6c44fc5d85c6f8 | TQQQ | daily | long | Buy TQQQ at the open when the open is 2% below the close 2 days prior, the prior close is below its 5-period simple moving average, SPY closed down the prior day, and the day is not Friday. No stop: the code uses only a same-day +4% limi... |
+| cl_4a2cec3de961 | 1 | 1 | 2024-12-06 | 38c80ce026a62fdb | SPY | daily | long | SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days (current day included, ties count); buy at the next morning's open. No stop: 'The rule has no price target and no stop.' No... |
+| cl_f83235ddbefe | 1 | 1 | 2025-09-15 | 21707058d8bcabd0 | QQQ | daily | long | Litmustrade's Nasdaq 100 row applies the creator's 200-day SMA rule to QQQ: buy when the close is greater than the 200-day SMA of the close. No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0,... |
+| cl_c792da05f408 | 1 | 1 | 2025-09-15 | c6a81367529614d3 | SPY | daily | long | Buy SPY when the close is greater than the 200-day simple moving average of the close. No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). No price target... |
+| cl_fb1761a72a44 | 1 | 1 | 2025-08-17 | 69ac61a8e11be71d | QQQ | daily | long | Litmustrade's Nasdaq 100 row applies the creator's 200-day switch to QQQ: hold QQQ while its close is above its 200-day SMA. No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. No price target... |
+| cl_634fea290882 | 1 | 1 | 2025-08-17 | df2e8e96840537ea | SPY | daily | long | Hold SPY while its daily close is above its 200-day simple moving average; enter at the next open after a close above the average. No stop-loss stated; the rule moves to cash on a close below the 200-day simple moving average. No price t... |
+| cl_dfad6f2a129c | 1 | 1 | 2023-01-06 | 981c07f15210dfa6 | QQQ | monthly | long | Litmustrade's Nasdaq 100 row applies the creator's 10-month moving average timing rule to QQQ: re-enter when the monthly close is back over the 10-month SMA. No stop-loss stated; the exit is a monthly close below the 10-month moving aver... |
+
+## 已泰 (yitalks) - 8 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_98b8e9f885a9 | 2 | 1 | 2026-05-04 | 38ed21c7199c673e | EURUSD | 4h | long | On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resistance has formed. On a 100-pip range, the target from a buy at support would be 50-80 pips above entry, depending on where resi... |
+| cl_a404a2c1d120 | 1 | 1 | 2026-06-05 | 9d3c02db643496d5 | SPY | 5m | - | Enter in the trend direction on a pullback to the 9 or 21 EMA on the 5-minute chart. Stop loss: Below the pullback low. Target: Hold until the 9 EMA is broken on a closing basis, or until the end of day. |
 | cl_a666b7d805d4 | 1 | 1 | 2026-06-05 | 44a07b0f0ce0f294 | SPY | daily | long | Entry: On a pullback to the 50 EMA or a Fibonacci retracement level. Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
 | cl_14ebb8f2b80b | 1 | 1 | 2026-06-05 | 1685cf36fe43c450 | QQQ | daily | long | Exit: When the sector ETF breaks below its 21 EMA on the daily chart. Exit: When the sector ETF breaks below its 21 EMA on the daily chart. |
+| cl_2097b79f6dcb | 1 | 1 | 2026-06-05 | efd22f7a0fe6a899 | EURUSD | 1h | long | Rule adherence: Yes — waited for candle close before entering Entry: 1.0847 / Stop: 1.0821 (below swing low) / Target: 1.0895 (prior resistance) |
+| cl_f13eb78c0984 | 1 | 1 | 2026-05-04 | 656a5c6645cfa930 | EURUSD | 1h | long | This strategy works because trends persist more often than they reverse, and pullbacks to a moving average are a natural pause in a trend where new buyers enter. First target: the most recent swing high (before the pullback started). |
+| cl_3b86b6b567bd | 1 | 1 | 2026-11-03 | 06510f62dace7168 | SPY | 1h | - | Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. |
+| cl_8547d8602049 | 1 | 1 | 2026-05-04 | 0a40d9d2b2e36534 | EURUSD | 15m | long | This concentration of buying interest at support (or selling at resistance) creates predictable reaction zones. selling at resistance) creates predictable reaction zones. |

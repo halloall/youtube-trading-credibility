@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? Then from our weekly view, we're having a sell key level. So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?",
   "context": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy. Right? So, we're having a weekly sell key level at the top around here, which if price comes back here, we can expect a reversal to happen and then more sales. Right?",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "weekly",
   "direction": "both",
   "regime": null,
@@ -39,8 +41,8 @@
   "context_fill_parts": [
     "entry_condition"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Had this sell on XAUUSD.",
   "context_fill_quotes": {
     "entry_condition": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy."
   },
@@ -48,10 +50,19 @@
     "entry_rule": {
       "source": "context",
       "quote": "So, this monthly high is the level I marked out that price can possibly still sell and then get to before maybe giving a change of character to buy."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Had this sell on XAUUSD.",
+      "span": [
+        28638,
+        28662
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "weekly",
     "direction": "long",
     "entry_blocks": [
@@ -73,7 +84,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 4,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"

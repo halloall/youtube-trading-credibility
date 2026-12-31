@@ -964,107 +964,127 @@ def build_evidence_gaps_markdown(report: dict[str, Any]) -> str:
     if isinstance(gap, dict) and gap.get("before") and gap.get("after"):
         gap_before = gap.get("before") or {}
         gap_after = gap.get("after") or {}
+        target = gap.get("target_674") or {}
+        review = gap.get("review") or {}
         became = int(gap_after.get("became_testable") or 0)
         after_total_testable = int(summary.get("testable_claims") or 0)
-        before_total_testable = after_total_testable - became
-        current_testable = {
-            str(row.get("channel") or ""): int(row.get("testable_claims") or 0)
-            for row in report.get("channels") or []
-        }
-        gap_channel_names = {
-            str(item.get("channel") or "") for item in gap.get("per_channel") or []
-        }
-        current_one_field_14 = sum(
-            int(row.get("one_field_short_claims") or 0)
-            for row in report.get("channels") or []
-            if str(row.get("channel") or "") in gap_channel_names
-        )
-        unfilled_target = int(gap_before.get("one_field_short_claims") or 0) - int(
-            gap_after.get("filled_claims") or 0
-        )
-        newer_near_complete = max(0, current_one_field_14 - unfilled_target)
+        extracted_claims = int(summary.get("extracted_claims") or 0)
+        review_by_pass = review.get("by_pass") or {}
         lines.extend(
             [
                 "## One-field gap fill pass (2026-12-31)",
                 "",
-                "Deterministic fill of the one missing field in the **674** one-field-short claims "
-                "of the 14 Too-little channels, using stored text only. Every fill keeps its "
-                "exact quote, character span and span source in `field_sources[field]`; claim "
-                "IDs stay unchanged. No rule card, spec, backtest, fetch or threshold change was "
-                "made. Full per-claim evidence is in `data/claims/gap_fill_report.json`.",
+                "Deterministic fills of the one missing field in 14 Too-little channels, using "
+                "stored text only. Every fill keeps its exact quote, character span and span "
+                "source in `field_sources[field]`; claim IDs stay unchanged. No rule card, "
+                "spec, backtest, fetch or threshold change was made for a fill. Full per-claim "
+                "evidence is in `data/claims/gap_fill_report.json`; every stored-text fill has "
+                "its exact quote, source file and source line in "
+                "`data/claims/gap_fill_review.md` "
+                f"({int(review.get('fills') or 0)} fills: "
+                f"{int(review_by_pass.get('prior') or 0)} prior + "
+                f"{int(review_by_pass.get('this pass') or 0)} this pass).",
                 "",
-                "| Missing field group (schema names) | Before | Filled | Became testable | Stayed incomplete |",
+            ]
+        )
+        if target:
+            cumulative = target.get("cumulative_by_field") or {}
+            prior = target.get("prior_pass_by_field") or {}
+            original_this = target.get("this_pass_original_by_field") or {}
+            newer_this = target.get("newer_claims_by_field") or {}
+            lines.extend(
+                [
+                    "### Original 674-claim target (two passes)",
+                    "",
+                    f"Original target: **{int(target.get('target_claims') or 0)}** one-field-short claims. "
+                    f"Filled across the two passes: **{int(target.get('cumulative_filled_claims') or 0)}** "
+                    f"({int(target.get('prior_pass_filled_claims') or 0)} prior + "
+                    f"{int(target.get('this_pass_original_filled_claims') or 0)} this pass); "
+                    f"**{int(target.get('remaining_unfilled_claims') or 0)}** remain unfilled.",
+                    "",
+                    "| Field | Original 674 filled | Prior pass | This pass (original 674) | This pass (12 newer claims) |",
+                    "| --- | ---: | ---: | ---: | ---: |",
+                ]
+            )
+            for field in ("timeframe", "assets", "stop_rule", "target_rule", "exit_rule"):
+                lines.append(
+                    f"| {field} | {int(cumulative.get(field) or 0)} | "
+                    f"{int(prior.get(field) or 0)} | {int(original_this.get(field) or 0)} | "
+                    f"{int(newer_this.get(field) or 0)} |"
+                )
+            lines.append(
+                f"| **Total** | **{sum(int(value or 0) for value in cumulative.values())}** | "
+                f"**{sum(int(value or 0) for value in prior.values())}** | "
+                f"**{sum(int(value or 0) for value in original_this.values())}** | "
+                f"**{sum(int(value or 0) for value in newer_this.values())}** |"
+            )
+            lines.append("")
+        lines.extend(
+            [
+                "### This pass (current 627 one-field-short claims)",
+                "",
+                f"**Testable claims (all tracked channels): {after_total_testable} -> {after_total_testable}** "
+                f"(+{became} this pass; the prior pass added 7, taking 847 -> 854); extracted claims stay "
+                f"**{extracted_claims}**. Current pass scope: **{int(gap_before.get('one_field_short_claims') or 0)}** "
+                f"one-field-short claims in these 14 channels; filled **{int(gap_after.get('filled_claims') or 0)}**; "
+                f"one-field-short left **{int(gap_after.get('one_field_short_after') or max(0, int(gap_before.get('one_field_short_claims') or 0) - int(gap_after.get('filled_claims') or 0)))}** "
+                f"(581 original unfilled + {int(target.get('newer_remaining_unfilled_claims') or 0)} newer).",
+                "",
+                "| Missing field group (schema names) | Before | Filled | Became testable | One-field-short after |",
                 "| --- | ---: | ---: | ---: | ---: |",
             ]
         )
         for item in gap.get("groups") or []:
             group = str(item.get("group") or "")
+            before = int(item.get("before") or 0)
+            filled = int(item.get("filled") or 0)
             lines.append(
-                f"| {_md(group)} | {int(item.get('before') or 0)} | "
-                f"{int(item.get('filled') or 0)} | "
+                f"| {_md(group)} | {before} | {filled} | "
                 f"{int((gap_after.get('became_testable_by_group') or {}).get(group, 0))} | "
-                f"{int(item.get('stayed_incomplete') or 0)} |"
+                f"{max(0, before - filled)} |"
             )
+        groups_before = int(gap_before.get("one_field_short_claims") or 0)
+        groups_filled = int(gap_after.get("filled_claims") or 0)
         lines.append(
-            f"| **Total** | **{int(gap_before.get('one_field_short_claims') or 0)}** | "
-            f"**{int(gap_after.get('filled_claims') or 0)}** | **{became}** | "
-            f"**{int(gap_after.get('stayed_incomplete') or 0)}** |"
+            f"| **Total** | **{groups_before}** | **{groups_filled}** | **{became}** | "
+            f"**{max(0, groups_before - groups_filled)}** |"
         )
+        fills_by_field = gap_after.get("fills_by_field") or {}
         lines.extend(
             [
                 "",
-                f"**Testable claims (all tracked channels): {before_total_testable} -> {after_total_testable}** "
-                f"(+{became}); extracted claims stay **{int(summary.get('extracted_claims') or 0)}**. "
-                "Pass baseline before the concurrent 2026-12-31 daily extract was 821 testable; "
-                "this pass made 7 testable (821 -> 828). The current-main comparison above includes "
-                "the daily extract and litmustrade cross-check already merged on main; the same "
-                f"+{became} fills give {before_total_testable} -> {after_total_testable}. "
-                f"One-field-short claims in these 14 channels: **{int(gap_before.get('one_field_short_claims') or 0)}** "
-                f"targeted at pass start, {unfilled_target} unfilled targets left; current main shows "
-                f"**{current_one_field_14}** ({unfilled_target} unfilled targets + "
-                f"{newer_near_complete} newer near-complete claims added by the concurrent daily extract).",
-                "",
-                "| Channel | Before one-field-short | Filled | Became testable | Before testable | After testable | Stayed incomplete |",
-                "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-            ]
-        )
-        for item in gap.get("per_channel") or []:
-            channel_name = str(item.get("channel") or "")
-            gained = int(item.get("gained_testable") or 0)
-            after_ch = current_testable.get(channel_name, int(item.get("after_testable") or 0))
-            before_ch = after_ch - gained
-            lines.append(
-                f"| {_md(channel_name)} | {int(item.get('before_one_field_short') or 0)} | "
-                f"{int(item.get('filled_claims') or 0)} | {gained} | "
-                f"{before_ch} | {after_ch} | "
-                f"{int(item.get('stayed_incomplete') or 0)} |"
-            )
-        stayed_reasons = gap.get("stayed_incomplete_reasons") or {}
-        top_reasons = sorted(
-            stayed_reasons.items(), key=lambda item: (-int(item[1]), str(item[0]))
-        )[:5]
-        other = sum(int(value) for _key, value in stayed_reasons.items()) - sum(
-            int(value) for _key, value in top_reasons
-        )
-        lines.extend(
-            [
-                "",
-                "| Stayed incomplete reason (top 5) | Claims |",
+                "| Field filled (this pass) | Fills |",
                 "| --- | ---: |",
             ]
         )
-        for reason, count in top_reasons:
-            lines.append(f"| {_md(reason)} | {int(count)} |")
-        if other:
-            lines.append(f"| Other reasons (full list in report JSON) | {other} |")
+        for field in ("timeframe", "assets", "stop_rule", "target_rule", "exit_rule"):
+            if fills_by_field.get(field):
+                lines.append(f"| {field} | {int(fills_by_field.get(field) or 0)} |")
         lines.extend(
             [
-                f"| **Total stayed incomplete** | **{int(gap_after.get('stayed_incomplete') or 0)}** |",
                 "",
-                "Unfilled rule reasons (615 claims with no safe fill): `no_timeframe_stated` 234, "
-                "`no_asset_stated` 225, `no_exit_or_stop_stated` 142, `ambiguous_timeframe` 12, "
-                "`ambiguous_asset` 2. The `exit_rule, stop_rule, target_rule` group has 0 fills: "
-                "no claim-local quote/context sentence gives one plausible explicit exit or stop.",
+                "| Channel | Before one-field-short | Filled | Became testable | Unfilled after |",
+                "| --- | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for item in gap.get("per_channel") or []:
+            before = int(item.get("before_one_field_short") or 0)
+            filled = int(item.get("filled_claims") or 0)
+            lines.append(
+                f"| {_md(str(item.get('channel') or ''))} | {before} | {filled} | "
+                f"{int(item.get('gained_testable') or 0)} | {max(0, before - filled)} |"
+            )
+        unfilled_reasons = gap.get("unfilled_rule_reasons") or {}
+        reason_text = ", ".join(
+            f"`{key}` {int(value)}"
+            for key, value in sorted(
+                unfilled_reasons.items(), key=lambda pair: (-int(pair[1]), str(pair[0]))
+            )
+        ) or "none"
+        lines.extend(
+            [
+                "",
+                f"Unfilled rule reasons ({sum(int(value) for value in unfilled_reasons.values())} claims with no safe fill): {reason_text}.",
                 "",
             ]
         )

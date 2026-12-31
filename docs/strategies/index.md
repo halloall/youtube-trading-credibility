@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0 card only).
+Total cards: 290 (190 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0 card only).
 
 ## Algomatic Trading Database (7)
 
@@ -247,7 +247,7 @@ Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0
 - [The ONLY INDICATOR I Use Everyday](538ead36075ff718.md) — `538ead36075ff718` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](5d9cc4dbed92f7bf.md) — `5d9cc4dbed92f7bf` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](527e1c9108ec4a42.md) — `527e1c9108ec4a42` — QQQ 1h — 104 trades, profit factor 0.68 (5 bp) / 0.80 (2 bp)
-- [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](f5f88f2fee09ca7b.md) — `f5f88f2fee09ca7b` — QQQ 1h — 131 trades, profit factor 0.66 (5 bp) / 0.79 (2 bp)
+- [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](f5f88f2fee09ca7b.md) — `f5f88f2fee09ca7b` — QQQ 1h — 104 trades, profit factor 0.68 (5 bp) / 0.80 (2 bp)
 - [The Only Trading Indicator I’ve Used For 20 Years](0d1e7f02ea4e3a74.md) — `0d1e7f02ea4e3a74` — YM 5m — blocked: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.
 - [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](962a2382a8d74440.md) — `962a2382a8d74440` — QQQ 1h — 128 trades, profit factor 0.92 (5 bp) / 1.07 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](09596bba17a1f4d2.md) — `09596bba17a1f4d2` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
@@ -263,11 +263,12 @@ Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0
 
 - [AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners](721e05b319af70e5.md) — `721e05b319af70e5` — BTC-USD 4h — 369 trades, profit factor 1.28 (5 bp) / 1.33 (2 bp)
 
-## 已泰 (1)
+## 已泰 (2)
 
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](44a07b0f0ce0f294.md) — `44a07b0f0ce0f294` — SPY 1d — 454 trades, profit factor 1.15 (5 bp) / 1.30 (2 bp)
+- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](38ed21c7199c673e.md) — `38ed21c7199c673e` — EURUSD 4h — 131 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
 
-## 投机实验室 (72)
+## 投机实验室 (73)
 
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](248187a69d902636.md) — `248187a69d902636` — AMD 1d — 228 trades, profit factor 1.15 (5 bp) / 1.18 (2 bp)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](67fe9990807db390.md) — `67fe9990807db390` — SPY 1d — 450 trades, profit factor 0.97 (5 bp) / 1.05 (2 bp)
@@ -312,6 +313,7 @@ Total cards: 288 (188 done, 0 ready/pending backtest, 98 blocked, 2 no signal, 0
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](60e8393e10c8a7b1.md) — `60e8393e10c8a7b1` — n/a 1h — blocked: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](4848ec3bd05ff6d4.md) — `4848ec3bd05ff6d4` — XRP 1d — 45 trades, profit factor 0.09 (5 bp) / 0.09 (2 bp)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](5cf193d69d7f4b2e.md) — `5cf193d69d7f4b2e` — BTC-USD 1d — 48 trades, profit factor 1.27 (5 bp) / 1.51 (2 bp)
+- [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](72533a1d14ffc6a9.md) — `72533a1d14ffc6a9` — XRP 1d — 194 trades, profit factor 0.69 (5 bp) / 0.70 (2 bp)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](d89b7d7bba9ece1c.md) — `d89b7d7bba9ece1c` — XRP 1d — blocked: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](fa9e99ee378c2918.md) — `fa9e99ee378c2918` — XRP 1d — blocked: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 - [炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto](095734a56b55dcf5.md) — `095734a56b55dcf5` — BTC-USD 1d — 166 trades, profit factor 0.71 (5 bp) / 0.74 (2 bp)

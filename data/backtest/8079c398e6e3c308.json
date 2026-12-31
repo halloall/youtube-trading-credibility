@@ -99034,7 +99034,7 @@
       ]
     },
     "spec_path": "specs/8079c398e6e3c308.yaml",
-    "generated_at": "2026-12-31T05:41:58+00:00",
+    "generated_at": "2026-12-31T20:22:08+00:00",
     "engine": "general_backtest_engine_phase4",
     "spec": {
       "claim_id": "8079c398e6e3c308",
@@ -99045,6 +99045,15 @@
       "published_at": "2026-01-01T09:40:00Z",
       "status": "ready",
       "rule_source": "mixed",
+      "interpretation": "default",
+      "defaults": {
+        "pullback_depth_pct": 3.0,
+        "pullback_lookback": 20,
+        "default_hold_bars": 5,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "direction_source": "quoted",
       "asset": "SPY",
       "venue": "yahoo",
       "timeframe": "1d",
@@ -99059,8 +99068,8 @@
       "entry": [
         {
           "block": "pullback_depth",
-          "depth_pct": 3.0,
           "lookback": 20,
+          "depth_pct": 3.0,
           "basis": "Default interpretation: the post says SPY makes a new high then pulls back but gives no lookback, depth or trigger; PULLBACK_DEPTH_PCT=3.0 (3% retrace of the prior 20-bar high with an up close) and the 20-bar lookback default used by ready card 67fe9990807db390 are applied."
         }
       ],
@@ -99093,17 +99102,9 @@
         "cost_bps_side": 5.0
       },
       "notes": [
-        "Built by the claims batch runner from rule card docs/strategies/8079c398e6e3c308.md."
+        "Default interpretation: pullback_depth uses PULLBACK_DEPTH_PCT=3.0 from src/backtest/defaults.py and a 20-bar high lookback (same 20-bar pullback lookback as ready card 67fe9990807db390); DEFAULT_HOLD_BARS=5 sets the exit, signal-bar extreme the stop, and next_open the entry fill."
       ],
-      "interpretation": "default",
-      "defaults": {
-        "default_hold_bars": 5,
-        "default_stop": "signal_bar_extreme",
-        "entry_timing": "next_open",
-        "pullback_depth_pct": 3.0,
-        "pullback_lookback": 20
-      },
-      "spec_path": "/home/runner/work/youtube-trading-credibility/youtube-trading-credibility/specs/8079c398e6e3c308.yaml"
+      "spec_path": "/workspace/chats/3b55cebd78ad7f9b515c2cb3/specs/8079c398e6e3c308.yaml"
     },
     "cost_bps_side": 5.0,
     "low_cost_bps_side": 2.0,
@@ -99131,7 +99132,7 @@
     "random_runs": 200,
     "random_seed": 20261229,
     "notes": [
-      "Built by the claims batch runner from rule card docs/strategies/8079c398e6e3c308.md."
+      "Default interpretation: pullback_depth uses PULLBACK_DEPTH_PCT=3.0 from src/backtest/defaults.py and a 20-bar high lookback (same 20-bar pullback lookback as ready card 67fe9990807db390); DEFAULT_HOLD_BARS=5 sets the exit, signal-bar extreme the stop, and next_open the entry fill."
     ]
   },
   "metrics": {

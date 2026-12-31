@@ -9,8 +9,10 @@
   "title": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
   "language": "zh-Hans",
   "quoted_text": "今天是21号 星期一 我们先来看一下盘钱的走距 今天在盘钱的价格已经拿掉了上周五的高点 2815.75已经拿掉了 那么目前我们看 对于做多的来说 拿掉前一天的高点做多的任务 也就算完成了 那么我们现在看小字谱 在这个O盘拿到压盘高点以后 在每盘向下形成一个回调 那么这里目前形成一个看空的CSD 15分钟头呢 现在还是处于一个比较偏向看空的一个状态 那么开盘以后价格比较大的概率 会回到这个下方 15分钟看打的SGG",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
   "timeframe": "15m",
   "direction": "both",
   "regime": null,
@@ -41,10 +43,10 @@
     "target",
     "target_or_exit"
   ],
-  "field_source": null,
-  "field_source_sentence": null,
+  "field_source": "stored_text",
+  "field_source_sentence": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
   "rules_normalised": {
-    "asset": null,
+    "asset": "MNQ",
     "timeframe": "15m",
     "direction": "long",
     "entry_blocks": [
@@ -72,9 +74,20 @@
   "testability": "partly_testable",
   "testability_reason": "Missing: stop/invalidation.",
   "missing_field": "stop/invalidation",
-  "short_reason": "No explicit stop/invalidation statement in the quote or checked context; left short, nothing inferred.",
-  "confidence": 0.6,
+  "short_reason": "Deterministic stored-text fill set assets; stop/invalidation is still not stated for this rule.",
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
-  "review": "needs_human"
+  "review": "needs_human",
+  "field_sources": {
+    "assets": {
+      "source": "stored_text",
+      "quote": "12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈",
+      "span": [
+        0,
+        26
+      ],
+      "span_source": "title"
+    }
+  }
 }

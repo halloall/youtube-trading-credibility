@@ -27,19 +27,19 @@
 
 | Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 bp (headline) | 131 | 0.66 | -12.84% | -15.89% | 20.04% | 35.0% |
-| 2 bp (optimistic) | 131 | 0.79 | -6.95% | -9.14% | 14.29% | 35.0% |
+| 5 bp (headline) | 104 | 0.68 | -13.52% | -13.57% | 21.31% | 28.0% |
+| 2 bp (optimistic) | 104 | 0.80 | -7.63% | -8.10% | 17.98% | 28.0% |
 
-- **Trade count:** 131 trades; profit factor 0.66 at 5 bp per side and 0.79 at 2 bp per side.
-- **Average return:** -12.84% per trade at 5 bp per side (total return -15.89% at 5 bp, -9.14% at 2 bp).
-- **Buy-and-hold comparison (same window):** total return 7.57%, max drawdown 19.96%, annualised 6.45%; strategy annualised -13.78% at 5 bp.
+- **Trade count:** 104 trades; profit factor 0.68 at 5 bp per side and 0.80 at 2 bp per side.
+- **Average return:** -13.52% per trade at 5 bp per side (total return -13.57% at 5 bp, -8.10% at 2 bp).
+- **Buy-and-hold comparison (same window):** total return 7.51%, max drawdown 19.96%, annualised 6.40%; strategy annualised -11.75% at 5 bp.
 
 ## Ambiguity
 
 Unclear parts were settled with these documented defaults (`interpretation: default`):
 
-- `asset = QQQ` — spec default (no named constant in `src/backtest/defaults.py`).
-- `swing_pivot_length = 3` — spec default (no named constant in `src/backtest/defaults.py`).
+- `asset = QQQ` — named default `DEFAULT_ASSET = SPY` in `src/backtest/defaults.py`.
+- `swing_pivot_length = 3` — named default `SWING_PIVOT_LENGTH = 3` in `src/backtest/defaults.py`.
 - `target_lookback = 20` — spec default (no named constant in `src/backtest/defaults.py`).
 
 Other plain-default notes:
@@ -52,6 +52,6 @@ Other plain-default notes:
 
 ## Data and links
 
-- **Window:** 2025-10-28T13:00:00+00:00 .. 2026-12-28T21:00:00+00:00; bars used 2039.
+- **Window:** 2025-10-28T14:00:00+00:00 .. 2026-12-28T21:00:00+00:00; bars used 1746.
 - **Spec:** [specs/f5f88f2fee09ca7b.yaml](../../specs/f5f88f2fee09ca7b.yaml)
 - **Machine-readable result:** [data/backtest/f5f88f2fee09ca7b.json](../../data/backtest/f5f88f2fee09ca7b.json)

@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="127">Scorecard computed on <strong>2026-12-31</strong> · <strong>127</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="129">Scorecard computed on <strong>2026-12-31</strong> · <strong>129</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/6c1dc7bcac0e9d74.html">Claim page</a> · <a href="../specs/6c1dc7bcac0e9d74.html">Spec page</a></p>
@@ -33,7 +33,7 @@
 <ul><li><strong>Trade count:</strong> 470 trades; profit factor 0.82 at 5 bp per side and 0.94 at 2 bp per side.</li><li><strong>Average return:</strong> -8.05% per trade at 5 bp per side (total return -33.00% at 5 bp, -12.17% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 36.92%, max drawdown 29.14%, annualised 11.41%; strategy annualised -12.86% at 5 bp.</li></ul>
 <h2>Ambiguity</h2>
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
-<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
+<ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>default_target_r = 2.0</code> — named default <code>DEFAULT_TARGET_R = 2.0</code> in <code>src/backtest/defaults.py</code>.</li></ul>
 <p>Other plain-default notes:</p>
 <ul><li>Plain default signal-bar extreme stop because the claim places the stop slightly above without an exact executable level (no named constant in src/backtest/defaults.py).</li><li>The claim targets the previous low as a support zone, a relative level rather than a fixed price; plain default target uses 2R.</li></ul>
 <h2>Data and links</h2>

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -116,19 +117,31 @@ class SourceTextCache:
     def __init__(self, data_dir: Path, root: Path):
         self.data_dir = data_dir
         self.root = root
-        self._transcripts: dict[str, tuple[str, str, str]] = {}
-        self._blog: dict[str, tuple[str, str, str]] = {}
+        self._transcripts: dict[str, tuple[str, str, str, str, int]] = {}
+        self._blog: dict[
+            str, tuple[str, str, str, str, dict[str, int]]
+        ] = {}
         self._loaded = False
+
+    def _relative(self, path: Path) -> str:
+        try:
+            return path.resolve().relative_to(self.root.resolve()).as_posix()
+        except ValueError:
+            return path.as_posix()
 
     def _load_transcripts(self) -> None:
         if self._loaded:
             return
-        for path in glob.glob(
-            str(self.data_dir / "youtube" / "transcripts" / "*" / "*.jsonl")
-        ):
+        paths = sorted(
+            glob.glob(
+                str(self.data_dir / "youtube" / "transcripts" / "*" / "*.jsonl")
+            )
+        )
+        for path_text in paths:
+            path = Path(path_text)
             try:
                 with open(path, encoding="utf-8") as handle:
-                    for line in handle:
+                    for line_no, line in enumerate(handle, 1):
                         line = line.strip()
                         if not line:
                             continue
@@ -142,10 +155,45 @@ class SourceTextCache:
                                 str(row.get("text") or ""),
                                 str(row.get("title") or ""),
                                 str(row.get("description") or ""),
+                                self._relative(path),
+                                line_no,
                             )
             except OSError:
                 continue
         self._loaded = True
+
+    def _load_blog(self, channel_slug: str, source_id: str) -> None:
+        key = f"{channel_slug}/{source_id}"
+        if key in self._blog:
+            return
+        path = self.data_dir / "blog" / channel_slug / f"{source_id}.json"
+        if path.is_file():
+            try:
+                raw = path.read_text(encoding="utf-8")
+            except OSError:
+                raw = ""
+            try:
+                item = json.loads(raw) if raw else {}
+            except ValueError:
+                item = {}
+            if not isinstance(item, dict):
+                item = {}
+            field_lines: dict[str, int] = {}
+            for line_no, text_line in enumerate(raw.splitlines(), 1):
+                for field in ("title", "description", "text"):
+                    if field in field_lines:
+                        continue
+                    if re.match(rf'^\s*"{field}"\s*:', text_line):
+                        field_lines[field] = line_no
+            self._blog[key] = (
+                str(item.get("text") or ""),
+                str(item.get("title") or "") or title_fallback,
+                str(item.get("description") or ""),
+                self._relative(path),
+                field_lines,
+            )
+        else:
+            self._blog[key] = ("", "", "", self._relative(path), {})
 
     def get(
         self, claim: dict[str, Any], channel_slug: str
@@ -155,28 +203,62 @@ class SourceTextCache:
         title_fallback = str(claim.get("title") or "")
         if source_type == "video":
             self._load_transcripts()
-            text, title, description = self._transcripts.get(
-                source_id, ("", "", "")
-            )
+            item = self._transcripts.get(source_id)
+            if item is None:
+                return "", title_fallback, ""
+            text, title, description, _file, _line = item
             return text, title or title_fallback, description
-        key = f"{channel_slug}/{source_id}"
-        if key not in self._blog:
-            path = self.data_dir / "blog" / channel_slug / f"{source_id}.json"
-            if path.is_file():
-                try:
-                    item = json.loads(path.read_text(encoding="utf-8"))
-                except (OSError, ValueError):
-                    item = {}
-                if not isinstance(item, dict):
-                    item = {}
-                self._blog[key] = (
-                    str(item.get("text") or ""),
-                    str(item.get("title") or "") or title_fallback,
-                    str(item.get("description") or ""),
-                )
+        self._load_blog(channel_slug, source_id)
+        text, title, description, _file, _lines = self._blog[
+            f"{channel_slug}/{source_id}"
+        ]
+        return text, title or title_fallback, description
+
+    def provenance(
+        self,
+        claim: dict[str, Any],
+        channel_slug: str,
+        quote: str,
+        span_source: str = "",
+        scope: str = "",
+    ) -> dict[str, Any]:
+        """Return stored source file, physical line and field holding the quote."""
+        del quote, scope
+        source_type = str(claim.get("source_type") or "")
+        source_id = str(claim.get("source_id") or "")
+        if source_type == "video":
+            self._load_transcripts()
+            item = self._transcripts.get(source_id)
+            if item is None:
+                return {}
+            if span_source == "title":
+                field = "title"
+            elif span_source == "description":
+                field = "description"
             else:
-                self._blog[key] = ("", title_fallback, "")
-        return self._blog[key]
+                field = "text"
+            return {
+                "source_file": item[3],
+                "source_line": int(item[4]),
+                "source_field": field,
+            }
+        self._load_blog(channel_slug, source_id)
+        entry = self._blog.get(f"{channel_slug}/{source_id}")
+        if entry is None:
+            return {}
+        _text, _title, _description, rel_file, field_lines = entry
+        if span_source == "title":
+            field = "title"
+        elif span_source == "description":
+            field = "description"
+        else:
+            field = "text"
+        line = int(field_lines.get(field) or field_lines.get("text") or 1)
+        return {
+            "source_file": rel_file,
+            "source_line": line,
+            "source_field": field,
+        }
 
 
 def _after_fill_status(
@@ -231,6 +313,162 @@ def _after_fill_status(
     }
 
 
+_FIELD_ORDER = ("timeframe", "assets", "stop_rule", "target_rule", "exit_rule")
+
+
+def _format_review_value(value: Any) -> str:
+    if isinstance(value, list):
+        return ", ".join(str(item) for item in value)
+    if isinstance(value, dict):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return str(value if value is not None else "")
+
+
+def _write_gap_fill_review(
+    root: Path,
+    data_dir: Path,
+    cache: SourceTextCache,
+    channels: tuple[str, ...],
+    prior_report: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Write the human-checkable quote review for every stored-text fill."""
+    rows = load_index(data_dir)
+    channel_set = set(channels)
+    names = _canonical_channel_names(root)
+    channel_order = {slug: index for index, slug in enumerate(channels)}
+    prior_keys: set[tuple[str, str]] = set()
+    if isinstance(prior_report, dict):
+        for item in prior_report.get("fills") or []:
+            if isinstance(item, dict):
+                prior_keys.add(
+                    (str(item.get("claim_id") or ""), str(item.get("field") or ""))
+                )
+    entries: list[dict[str, Any]] = []
+    for row in rows:
+        slug = str(row.get("channel_slug") or "")
+        if slug not in channel_set:
+            continue
+        claim_id = str(row.get("claim_id") or "")
+        claim_path = data_dir / "claims" / slug / f"{claim_id}.json"
+        if not claim_path.is_file():
+            continue
+        try:
+            claim = json.loads(claim_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(claim, dict):
+            continue
+        field_sources = claim.get("field_sources")
+        if not isinstance(field_sources, dict):
+            continue
+        ordered_fields = [field for field in _FIELD_ORDER if field in field_sources]
+        ordered_fields += sorted(
+            field for field in field_sources if field not in _FIELD_ORDER
+        )
+        for field in ordered_fields:
+            source = field_sources.get(field)
+            if not isinstance(source, dict):
+                continue
+            if source.get("source") != "stored_text":
+                continue
+            quote = str(source.get("quote") or "")
+            span_source = str(source.get("span_source") or "")
+            scope = str(source.get("scope") or "")
+            prov = cache.provenance(claim, slug, quote, span_source, scope)
+            entries.append(
+                {
+                    "claim_id": claim_id,
+                    "channel": names.get(slug) or slug,
+                    "channel_slug": slug,
+                    "claim_path": f"data/claims/{slug}/{claim_id}.json",
+                    "field": field,
+                    "value": _format_review_value(claim.get(field)),
+                    "quote": quote,
+                    "span_source": span_source,
+                    "scope": scope,
+                    "source_file": prov.get("source_file"),
+                    "source_line": prov.get("source_line"),
+                    "source_field": prov.get("source_field"),
+                    "pass": (
+                        "prior" if (claim_id, field) in prior_keys else "this pass"
+                    ),
+                }
+            )
+    field_rank = {field: index for index, field in enumerate(_FIELD_ORDER)}
+    entries.sort(
+        key=lambda item: (
+            field_rank.get(item["field"], 99),
+            channel_order.get(item["channel_slug"], 999),
+            item["channel_slug"],
+            item["claim_id"],
+            item["field"],
+        )
+    )
+    by_field = Counter(item["field"] for item in entries)
+    by_channel = Counter(item["channel_slug"] for item in entries)
+    by_pass = Counter(item["pass"] for item in entries)
+    missing_source = sum(1 for item in entries if not item.get("source_file"))
+    lines: list[str] = [
+        "# Gap-fill review: stored-text fills",
+        "",
+        "Every field below has `field_sources[field].source == \"stored_text\"` in its claim file.",
+        "Each entry shows the filled value, the exact stored sentence, and the stored source file and physical line.",
+        "For video sources, `source_line` is the JSONL record line; for blog sources it is the JSON field line.",
+        "Paths are relative to the repository root.",
+        "",
+        f"Total: **{len(entries)} fills** in **{len({item['claim_id'] for item in entries})} claims** "
+        f"({by_pass.get('prior', 0)} from the prior pass, {by_pass.get('this pass', 0)} from this pass).",
+        "",
+        "| Field | Fills | Claims |",
+        "| --- | ---: | ---: |",
+    ]
+    for field in _FIELD_ORDER:
+        field_entries = [item for item in entries if item["field"] == field]
+        if not field_entries:
+            continue
+        lines.append(
+            f"| {field} | {len(field_entries)} | {len({item['claim_id'] for item in field_entries})} |"
+        )
+    lines.extend(["", "## Fills by field", ""])
+    for field in _FIELD_ORDER:
+        field_entries = [item for item in entries if item["field"] == field]
+        if not field_entries:
+            continue
+        lines.extend([f"### {field} ({len(field_entries)})", ""])
+        for item in field_entries:
+            source_file = item.get("source_file") or "(source file not found)"
+            source_line = item.get("source_line")
+            source_field = item.get("source_field") or ""
+            location = f"{source_file}:{source_line}" if source_line else str(source_file)
+            lines.append(
+                f"#### `{item['claim_id']}` — {item['channel']} — `{field}`"
+            )
+            lines.append("")
+            lines.append(f"- Value: `{item['value']}`")
+            lines.append(f"- Claim file: `{item['claim_path']}`")
+            lines.append(f"- Source: `{location}` (field `{source_field}`)")
+            lines.append(f"- Pass: {item['pass']}")
+            lines.append("")
+            lines.append("Quote:")
+            lines.append("")
+            quote = item.get("quote") or "(no quote)"
+            for quote_line in quote.splitlines() or [""]:
+                lines.append(f"> {quote_line}" if quote_line else ">")
+            lines.append("")
+    review_rel = "data/claims/gap_fill_review.md"
+    review_path = data_dir / "claims" / "gap_fill_review.md"
+    review_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    return {
+        "path": review_rel,
+        "fills": len(entries),
+        "claims": len({item["claim_id"] for item in entries}),
+        "by_field": dict(sorted(by_field.items())),
+        "by_channel": dict(sorted(by_channel.items())),
+        "by_pass": dict(sorted(by_pass.items())),
+        "missing_source": missing_source,
+    }
+
+
 def run_pass(
     root: Path,
     *,
@@ -240,6 +478,16 @@ def run_pass(
 ) -> dict[str, Any]:
     root = root.resolve()
     data_dir = root / "data"
+    if report_path is None:
+        report_path = data_dir / "claims" / "gap_fill_report.json"
+    prior_report: dict[str, Any] | None = None
+    if report_path.is_file():
+        try:
+            loaded_report = json.loads(report_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_report, dict):
+                prior_report = loaded_report
+        except (OSError, ValueError):
+            prior_report = None
     channel_set = set(channels)
     names = _canonical_channel_names(root)
     rows = load_index(data_dir)
@@ -335,6 +583,13 @@ def run_pass(
             fills_by_field[field] += 1
             fills_by_channel[slug] += 1
             fills_by_channel_field[(slug, field)] += 1
+            prov = cache.provenance(
+                claim,
+                slug,
+                str(fill.get("quote") or ""),
+                str(fill.get("span_source") or ""),
+                str(fill.get("scope") or ""),
+            )
             fills_log.append(
                 {
                     "claim_id": claim_id,
@@ -347,6 +602,10 @@ def run_pass(
                     "span": fill.get("span"),
                     "span_source": fill.get("span_source"),
                     "scope": fill.get("scope"),
+                    "source_file": prov.get("source_file"),
+                    "source_line": prov.get("source_line"),
+                    "source_field": prov.get("source_field"),
+                    "review_file": "data/claims/gap_fill_review.md",
                     "before_testability": status.get("before_testability"),
                     "after_testability": after_testability,
                     "testability_reason": status.get("testability_reason"),
@@ -486,13 +745,19 @@ def run_pass(
         ),
         "fills": fills_log,
     }
-    if report_path is None:
-        report_path = data_dir / "claims" / "gap_fill_report.json"
+    if isinstance(prior_report, dict):
+        report["prior_pass"] = {
+            "generated_at": prior_report.get("generated_at"),
+            "before": prior_report.get("before"),
+            "after": prior_report.get("after"),
+        }
     if not dry_run:
-        atomic_write_json(report_path, report)
         if changed_ids:
             report["parquet"] = export_claims_parquet(data_dir)
-            atomic_write_json(report_path, report)
+        report["review"] = _write_gap_fill_review(
+            root, data_dir, cache, channels, prior_report
+        )
+        atomic_write_json(report_path, report)
     return report
 
 

@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="127">Scorecard computed on <strong>2026-12-31</strong> · <strong>127</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="129">Scorecard computed on <strong>2026-12-31</strong> · <strong>129</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/77c49dd516ddb9d9.html">Claim page</a> · <a href="../specs/77c49dd516ddb9d9.html">Spec page</a></p>
@@ -35,7 +35,7 @@
 <p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
 <ul><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>ma_periods = 50, 200</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li></ul>
 <p>Other plain-default notes:</p>
-<ul><li>Default interpretation: the example states a short-term/long-term simple moving-average crossover with no numbers; the documented 50/200 SMA spec default (ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used.</li><li>Default interpretation: stop at the signal bar low when the claim gives no numeric stop.</li><li>Quote says the reverse cross is the sell signal; same 50/200 default SMA periods.</li></ul>
+<ul><li>Default interpretation: the example states a short-term/long-term simple moving-average crossover with no numbers; the documented 50/200 SMA spec default (ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used.</li><li>Default interpretation: stop at the signal bar low when the claim gives no numeric stop.</li><li>Quote says the reverse cross is the sell signal; same 50/200 default SMA periods.</li><li>Default interpretation: short-term/long-term SMA periods 50/200 come from the documented spec default used by ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1; no stop is stated, so the default signal-bar extreme stop applies; entry fills at the next open by default.</li></ul>
 <h2>Data and links</h2>
 <ul><li><strong>Window:</strong> 1986-03-13T00:00:00+00:00 .. 2026-12-29T00:00:00+00:00; bars used 10277.</li><li><strong>Spec:</strong> <a href="../../specs/77c49dd516ddb9d9.yaml">specs/77c49dd516ddb9d9.yaml</a></li><li><strong>Machine-readable result:</strong> <a href="../../data/backtest/77c49dd516ddb9d9.json">data/backtest/77c49dd516ddb9d9.json</a></li></ul>
 </main>

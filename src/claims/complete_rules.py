@@ -87,6 +87,9 @@ PRICE_TERM_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("level", re.compile(r"\blevel\b|位置|价位", re.I)),
     ("value_area", re.compile(r"价值区|value\s+area|公允价|fair\s+value|POC", re.I)),
     ("order_block", re.compile(r"订单块|order\s*block|\bOB\b", re.I)),
+    ("consequent_encroachment", re.compile(r"\bconsequent\s+encroachment\b", re.I)),
+    ("fvg", re.compile(r"\b(?:fair\s+value\s+gap|fvg|fairway\s+gap)\b", re.I)),
+    ("imbalance", re.compile(r"\b(?:volume\s+(?:imbalance|balance)|imbalance|inefficiency|buy[-\s]?side\s+(?:imbalance|liquidity)|sell[-\s]?side\s+(?:imbalance|liquidity)|siby|bizy)\b", re.I)),
     ("price", re.compile(r"\bprice\b|价格|股价|币价|价位", re.I)),
 ]
 
@@ -177,7 +180,10 @@ STOP_LEVEL_RE = re.compile(
     r"均线|均价线|VWAP|前高|前低|高点|低点|最高|最低|收盘|开盘|\bclose\b|\bhigh\b|\blow\b|"
     r"support|resistance|支撑|阻力|斐波那契|fibonacci|开盘区间|opening\s+range|"
     r"价值区|公允价|订单块|order\s*block|entry|进场价|买入价|开仓价|入场价|"
-    r"跌破|站上|收在|突破|回踩|打掉|扫掉|保本",
+    r"跌破|站上|收在|突破|回踩|打掉|扫掉|保本|"
+    r"\b(?:consequent\s+encroachment|volume\s+(?:imbalance|balance)|"
+    r"fair\s+value\s+gap|fvg|imbalance|inefficiency|liquidity(?:\s+pool)?|"
+    r"daily\s+(?:high|low)|weekly\s+(?:high|low)|monthly\s+(?:high|low))\b",
     re.I,
 )
 
@@ -189,6 +195,8 @@ PROSE_TARGET_LEVEL_RE = re.compile(
     r"\b(?:sell\s+signal|exit\s+signal|cross(?:es)?\s+(?:above|below|over|under))\b|"
     r"\b(?:\d+|N)\s*(?:trading\s+)?(?:days?|weeks?|bars?|months?)\b|"
     r"\b(?:bounces?\s+back|rebounds?)\b|"
+    r"\b(?:daily|weekly|monthly|nearest)\s+(?:high|low)\b|"
+    r"\b(?:last\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|yesterday|today)['’]?s?\s+(?:high|low)\b|"
     r"一半|半|收盘|收在|前高|前低|新高|新低|最高|最低|高点|低点|均线|均价线|支撑|阻力|斐波那契|"
     r"开盘|趋势|跌破|站上|守住|失守",
     re.I,
@@ -200,6 +208,8 @@ TARGET_LEVEL_RE = re.compile(
     r"(?:prior|previous|swing|day|session|weekly|monthly|range)\s+(?:high|low))\b|"
     r"\b(?:\d+|N)\s*(?:trading\s+)?(?:days?|weeks?|bars?|months?)\b|"
     r"\b(?:bounces?\s+back|rebounds?)\b|"
+    r"\b(?:daily|weekly|monthly|nearest)\s+(?:high|low)\b|"
+    r"\b(?:last\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|yesterday|today)['’]?s?\s+(?:high|low)\b|"
     r"一半|半|收盘|收在|前高|前低|新高|新低|最高|最低|高点|低点|均线|均价线|支撑|阻力|斐波那契|"
     r"开盘|趋势|跌破|站上|守住|失守",
     re.I,
@@ -719,6 +729,18 @@ def _normalise_stop(sentences: list[str], stop_sentences: list[str]) -> dict[str
             "unit": "atr",
             "text": sentence[:500],
         }
+    # Named ICT price levels take precedence over the generic volume word.
+    price_term = _nearest_price_term(sentence)
+    if price_term in {"consequent_encroachment", "fvg", "imbalance"}:
+        return {
+            "block": "price_level",
+            "indicator": price_term,
+            "operator": op,
+            "period": None,
+            "value": None,
+            "unit": "price",
+            "text": sentence[:500],
+        }
     # Indicator stop (moving average, VWAP, etc.).
     ind_name, period = _nearest_indicator(sentence)
     if ind_name is not None and ind_name not in ("MACD", "RSI", "ADX", "STOCH_RSI", "KDJ", "BOLLINGER"):
@@ -851,6 +873,10 @@ def _normalise_target(
     # Price level / indicator target.
     ind_name, period = _nearest_indicator(sentence)
     term = _nearest_price_term(sentence)
+    if term in (None, "price", "level"):
+        hl = re.search(r"\b(?:daily\s+)?(high|low)\b", sentence, re.I)
+        if hl:
+            term = hl.group(1).lower()
     if re.search(
         r"\bclose\s+above\s+(?:the\s+)?(?:preceding|previous|prior)\s+close\b",
         sentence,

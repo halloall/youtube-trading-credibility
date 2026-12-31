@@ -12,6 +12,12 @@ from claims.gap_fill import (
     missing_field_group,
 )
 from claims.schema import load_schema, validate_claim
+import importlib.util
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _claim(**overrides):
@@ -217,6 +223,148 @@ def test_exit_stop_fill_stays_empty_without_explicit_exit_or_stop():
     decision = evaluate_gap_fill(claim, meta, claim["quoted_text"], prose=True)
     assert decision["fills"] == []
     assert decision["reason"] == "no_exit_or_stop_stated"
+
+
+def test_timeframe_fill_accepts_word_number_in_quote_and_rejects_transition():
+    claim = _claim(
+        timeframe=None,
+        quoted_text=(
+            "I want you to go into your one minute chart and flush it out. "
+            "Buy QQQ when the RSI crosses above 30."
+        ),
+        rules_normalised={"asset": "QQQ", "timeframe": None},
+    )
+    decision = evaluate_gap_fill(
+        claim,
+        {"source_type": "video", "title": "QQQ setup", "description": ""},
+        claim["quoted_text"],
+        prose=False,
+    )
+    assert decision["fills"]
+    assert decision["fills"][0]["value"] == "1m"
+    assert "one minute chart" in decision["fills"][0]["quote"]
+
+    claim = _claim(
+        timeframe=None,
+        quoted_text="Buy QQQ when the RSI crosses above 30.",
+        rules_normalised={"asset": "QQQ", "timeframe": None},
+    )
+    source = (
+        "We're going to go right on into the 1-minute time frame. "
+        "Buy QQQ when the RSI crosses above 30."
+    )
+    decision = evaluate_gap_fill(
+        claim,
+        {"source_type": "video", "title": "QQQ setup", "description": ""},
+        source,
+        prose=False,
+    )
+    assert decision["fills"] == []
+
+
+def test_timeframe_fill_rejects_distant_source_and_other_paragraph():
+    claim = _claim(
+        timeframe=None,
+        quoted_text="Buy QQQ when the RSI crosses above 30.",
+        rules_normalised={"asset": "QQQ", "timeframe": None},
+    )
+    source = "Filler commentary. " * 120 + "QQQ is on the daily chart."
+    meta = {"source_type": "video", "title": "QQQ setup", "description": ""}
+    decision = evaluate_gap_fill(claim, meta, source, prose=False)
+    assert decision["fills"] == []
+
+    prose_source = (
+        "Buy QQQ when the RSI crosses above 30.\n\n"
+        "Background paragraph.\n\n"
+        "QQQ is on the daily chart."
+    )
+    meta = {"source_type": "blog", "title": "QQQ setup", "description": ""}
+    decision = evaluate_gap_fill(
+        _claim(
+            timeframe=None,
+            quoted_text="Buy QQQ when the RSI crosses above 30.",
+            rules_normalised={"asset": "QQQ", "timeframe": None},
+        ),
+        meta,
+        prose_source,
+        prose=True,
+    )
+    assert decision["fills"] == []
+
+
+def test_stop_and_target_named_level_normalisation():
+    quoted = (
+        "Buy QQQ when the RSI crosses above 30. "
+        "Place the stop loss just above the volume imbalance. "
+        "Initial target is the daily high."
+    )
+    claim = _claim(
+        quoted_text=quoted,
+        entry_rule="Buy QQQ when the RSI crosses above 30.",
+        exit_rule=None,
+        stop_rule=None,
+        target_rule=None,
+        rules_normalised={"asset": "QQQ", "timeframe": "daily"},
+    )
+    meta = {"source_type": "blog", "title": "QQQ setup", "description": ""}
+    decision = evaluate_gap_fill(claim, meta, quoted, prose=True)
+    fields = {item["field"]: item for item in decision["fills"]}
+    assert fields["stop_rule"]["value"]["block"] == "price_level"
+    assert fields["stop_rule"]["value"]["indicator"] == "imbalance"
+    assert fields["stop_rule"]["value"]["operator"] == "above"
+    assert fields["target_rule"]["value"]["indicator"] == "high"
+
+
+def test_source_cache_records_file_line_for_video_and_blog(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "apply_gap_fills", ROOT / "scripts" / "claims" / "apply_gap_fills.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    transcript = tmp_path / "data" / "youtube" / "transcripts" / "UC1" / "2026-01.jsonl"
+    transcript.parent.mkdir(parents=True)
+    transcript.write_text(
+        json.dumps({"video_id": "other", "text": "x", "title": "x", "description": ""})
+        + "\n"
+        + json.dumps(
+            {
+                "video_id": "vid1",
+                "text": "We exit when price closes below the slow EMA.",
+                "title": "Strategy",
+                "description": "",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    blog = tmp_path / "data" / "blog" / "chan" / "post1.json"
+    blog.parent.mkdir(parents=True)
+    blog.write_text(
+        "{\n  \"title\": \"Post\",\n  \"description\": \"Desc\",\n  \"text\": \"Body quote.\"\n}\n",
+        encoding="utf-8",
+    )
+    cache = module.SourceTextCache(tmp_path / "data", tmp_path)
+    video_prov = cache.provenance(
+        {"source_type": "video", "source_id": "vid1"},
+        "chan",
+        "We exit when price closes below the slow EMA.",
+        "source_text",
+        "source_text",
+    )
+    assert video_prov == {
+        "source_file": "data/youtube/transcripts/UC1/2026-01.jsonl",
+        "source_line": 2,
+        "source_field": "text",
+    }
+    blog_prov = cache.provenance(
+        {"source_type": "blog", "source_id": "post1"}, "chan", "Body quote.", "source_text", "source_text"
+    )
+    assert blog_prov == {
+        "source_file": "data/blog/chan/post1.json",
+        "source_line": 4,
+        "source_field": "text",
+    }
 
 
 def test_extractor_applies_timeframe_gap_fill_and_validates_schema():

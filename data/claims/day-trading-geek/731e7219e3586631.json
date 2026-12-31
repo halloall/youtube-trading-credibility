@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "And if you pay attention closely, it has not been able to do a new break of structure to the downside. So it has not been able to clear this low as a BS to the downside right there. So meaning this buy sorry this sell has not become more bearish. It didn't take out our low. So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.",
   "context": "And if you pay attention closely, it has not been able to do a new break of structure to the downside. So it has not been able to clear this low as a BS to the downside right there. It didn't take out our low. So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
   "timeframe": "4h",
   "direction": "both",
   "regime": null,
@@ -40,8 +42,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.",
+  "field_source": "stored_text",
+  "field_source_sentence": "But for now I would say there's a there's no clear setup on gold because what I am expecting is for the break to happen first before we start getting sells.",
   "context_fill_quotes": {
     "entry_condition": "So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here.",
     "timeframe": "So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here."
@@ -54,10 +56,19 @@
     "timeframe": {
       "source": "context",
       "quote": "So we might see the buy happening since it's already at this buy this 4 hour time frame buy key level around here."
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "But for now I would say there's a there's no clear setup on gold because what I am expecting is for the break to happen first before we start getting sells.",
+      "span": [
+        33372,
+        33528
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "GOLD",
     "timeframe": "4h",
     "direction": "long",
     "entry_blocks": [
@@ -79,7 +90,7 @@
   "short_reason": null,
   "policy_reason": null,
   "merged_count": 4,
-  "confidence": 0.4,
+  "confidence": 0.55,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human"
