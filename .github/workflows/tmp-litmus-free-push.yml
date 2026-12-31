@@ -57,7 +57,8 @@ jobs:
           uv run --frozen python scripts/litmustrade/proof_audit.py --check
           uv run --frozen python -m pytest -q
           uv run --frozen python scripts/validate.py --samples
-          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip | head -3
+          uv run --frozen python scripts/build_strategy_families.py --check-roundtrip > /tmp/roundtrip.log
+          head -3 /tmp/roundtrip.log
 
       - name: Commit task changes and push
         run: |
