@@ -254,6 +254,39 @@ Code changes this pass: new proxy sources with licence/test-frequency notes and 
 - Proxy-type verdict: the residential/mobile label is **not** the main blocker. New lists gave 2 of 5 audio-capable at 03:11:11Z (mobile + datacenter) and 1 of 5 fresh plus 1 recheck (residential + datacenter) at 04:08:07Z; residential itself gave 0 then 1. All 7 transcripts used new-source proxies, so the new sources help, but every proxy still fails after a few videos and a wide refresh yields only ~5 audio-capable proxies per 5,000+ probes. The cap remains free-proxy lifetime and yield, not the proxy type label.
 - Temp probe and push workflows removed; `data/youtube/freeapi_probe.json` is the only retained probe record.
 
+### Proxy audio yield, scored pool and drain rerun (2026-12-31, 0 spend)
+
+Baseline from the last five scheduled whisper drain runs (run logs and `whisper_status.json` in git history). Proxy tries = successful audio downloads (`[proxy] ok`) + failed proxy tries (`[proxy:failed]`); effective minutes gained = drop in `remaining_effective_minutes` across the run.
+
+| Run (UTC) | Videos done | Audio min | Effective min gained | Proxy tries | Successes | Failures by reason |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 52765549151 (2026-12-30 14:11Z) | 3 | 74.7 | 74.7 | 3 | 3 | 0 |
+| 52767283024 (14:34Z) | 1 | 27.0 | 27.0 | 34 | 1 | 30 masked player API, 3 interrupted download |
+| 52823541118 (19:57Z) | 10 | 62.2 | 67.6 | 15 | 10 | 5 masked player API |
+| 52875234685 (2026-12-31 01:29Z) | 8 | 85.2 | 75.8 | 9 | 9 | 0 (1 silent row, 9.5 min, stayed queued) |
+| 52962963288 (12:48Z) | 6 | 70.3 | 70.4 | 16 | 6 | 10 masked player API |
+| **Mean** | **5.6** | **63.9** | **63.1** | **15.4** | **5.8** | 48 failed tries; try success **29/77 = 37.7%** |
+
+Old code kept the last stdout line, so the stored logs record **0 explicit 403, 0 age-restricted, 0 no audio stream and 0 slow download** failures; 45 failures were masked as `Downloading visionos/initial data player API JSON` (proxy dead or bot check, unknown) and 3 as `[download] Destination:` (download interrupted). The new `classify_error_reason` extracts the real stderr `ERROR:` line and labels `proxy_dead`, `bot_blocked`, `http_403`, `age_restricted`, `no_audio_stream`, `members_only`, `rate_limited`, `slow_download`, `video_unavailable` or `other`.
+
+Scored pool and short check: 9 more auto-tested public lists were added to `PROXY_SOURCES` (29 total: stormsia, proxy-monster, hproxy, vmheaven, bond2bill, proxygenerator Stable/MostStable, thordata top-http, proxyscrape socks5; licence and test-frequency notes in `src/youtube/constants.py` and `docs/youtube-download-sources.md`). The committed refresh (2026-12-31T14:25:05Z, probe limit 120, 7 s watch probe, 25 s audio try on `4a_80du_GCg`, 16 workers) tested **2,979 proxies, 4 reached YouTube, 1 delivered audio**; audio failure reasons: **bot_blocked 2, slow_download 1**. Wide refreshes in the same hour gave 2,982/37/2 at 13:49:42Z, 7,913/16/1 at 13:58:59Z and 7,567/15/0 at 14:21:10Z: about **1 audio-capable proxy per 3,000 tested**. `scripts/youtube/check_proxy_pool.py` checks each saved pool proxy once at 25 s (8 workers default), keeps working proxies, drops failed ones unless `--keep-failed`, writes `last_check` and prints JSON; a successful check clears `last_failed` so the proxy leaves the one-hour bench. The saved pool keeps the working proxy `http://102.244.78.61:8080` (solproxy-mobile, score 84.98, 4 downloads; check 12.26 s at 15:32:40Z) and a backup entry `http://103.195.65.199:8080` (solproxy-residential, 5 downloads, failed 25 s check at 14:19:36Z, `audio_ok: false`, benched). Scores are 0-100 from reliability 40, proven downloads 25, audio speed 15 and recency 20, minus failure penalties; stored in `score`, sorted high to low and stamped with `scored_at`.
+
+Drain code: every proxy gets one retry on a fresh connection/workdir before it is dropped; proxies rotate per video in score order; a row's download deadline comes from the batch wall cap so one slow proxy cannot eat the run (the 90 min audio and 30 min wall caps stay); terminal `members_only` and `age_restricted` errors mark captions_blocked rows `unavailable` with that reason; tests cover retry, rotation, wall guard, error text extraction, classification, scoring, check script and bench clearing.
+
+Free fallbacks tried (none worked, none wired): 7 direct yt-dlp player clients (`tv_embedded`, `android_vr`, `ios`, `web_embedded`, `mweb`, `web_safari`, `tv_simply`) 0/7, all `Sign in to confirm you're not a bot`; 18 Piped/Invidious endpoints 0/18 usable (401/403/410/500/521/timeouts/bot check). Alternate-client checks on queue rows: `RbveGHH6h7s` members-only, `3qYVKTvvDjY` premieres in 17 hours, `epGwfERnvx0` timed out at 30 s through a proxy.
+
+Drain rerun (local one-video batches, `--whisper-max-wall-minutes 8 --whisper-max-videos 1`, webdl off, 0 paid):
+
+| Run (UTC) | Video | Result | Audio min | Effective min gained | Wall min | Realtime | Proxy |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| 14:05 | `RbveGHH6h7s` | terminal `unavailable/members_only` | 0.0 | 11.6 (terminal row removed) | 0.2 | — | `103.195.65.199:8080` (video-level stop) |
+| 14:05 | `tduXCtjLxMI` | transcript, 3,620 chars | 12.5 | 12.5 | 2.0 | 0.161x | `103.195.65.199:8080` |
+| 14:07 | `T1FHIQjgGnU` | transcript, 3,902 chars | 12.5 | 12.6 | 2.5 | 0.196x | `103.195.65.199:8080` (HTTP 403, retry succeeded) |
+| 14:10 | `edoxODS5ykc` | skipped, `audio_routes_failed` | 0.0 | 0.0 | 2.5 | — | `103.195.65.199:8080` (90 s timeout then 403; benched, row queued) |
+| 15:34 | `edoxODS5ykc` | transcript, 3,656 chars | 12.6 | 12.6 | 1.7 | 0.136x | `102.244.78.61:8080` |
+
+Before: last five scheduled runs averaged **5.6 videos**, **63.9 audio min**, **63.1 effective min gained** per run, with 37.7% proxy-try success. After: these local batches were capped at one video and 8 min wall, so totals per run are not directly comparable; they delivered 3 transcripts in 5 completed batches (0.6 videos and 7.5 audio min per batch, 3/5 rows transcribed = 60%), and proxy tries succeeded **3/7 (42.9%; 3/6 = 50% excluding the permanent members-only stop)**. The final one-video drain with `102.244.78.61:8080` did **1 video (`edoxODS5ykc`), 12.6 audio min and 12.6 effective min gained**, queue 96 -> 95 and remaining effective minutes 2,049.7 -> 2,037.1. One batch at 14:13 was cut while the runner started a full refresh because a successful check did not clear the bench mark; fixed in `check_pool` and `mark_ok` with a test.
+
 ### webdl + whisper (`src/youtube/webdl.py`, first audio option when enabled)
 
 - Discovery (new): `scripts/youtube/discover.py` + `src/youtube/discovery.py` find trading creators from YouTube channel/video search, related channels, RSS/channel pages, blog/Substack feeds and bio X links. It writes `discovery.json`, `x_accounts.yaml` and merges top candidates into `candidates.yaml` with a `source` field (candidate only; no promotion into `channels.yaml`). One live run found 186 new channels, enriched 36, ranked 36, and added 17 candidates (33 total); X list 19 accounts; 0 budget spend (Apify 699/1800, Supadata 98/100, TubeAlfred 0/50, savenow 83/500 unchanged). Captions on live pages were `null` (bot check) and are reported as unknown. See `docs/youtube-download-sources.md`.

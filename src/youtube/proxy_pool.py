@@ -30,6 +30,7 @@ data through them.  Probes and list fetches use an honest bot user-agent.
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import shutil
@@ -40,6 +41,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,6 +49,7 @@ from typing import Any, Callable
 
 from .constants import (
     PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
+    PROXY_AUDIO_CHECK_TIMEOUT_SECONDS,
     PROXY_AUDIO_MAX_AGE_SECONDS,
     PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
     PROXY_AUDIO_TEST_VIDEO_ID,
@@ -78,12 +81,141 @@ from .util import atomic_write_json, parse_utc, to_utc_iso, utcnow, utcnow_iso
 Logger = Callable[[str], None]
 
 POOL_SCHEMA = (
-    "Free proxy pool: health per proxy (last_ok, last_checked, last_download, last_failed, "
-    "successes, downloads, failures, consecutive_failures, source, audio_ok, audio_checked, "
-    "audio_test_seconds, audio_test_bytes, audio_error). At most 200 entries; refresh at "
-    "least every 4 hours. With verify_audio the saved pool keeps only proxies that "
-    "delivered a real yt-dlp audio file."
+    "Scored free proxy pool: health per proxy (last_ok, last_checked, last_download, last_failed, "
+    "successes, downloads, failures, consecutive_failures, source, score, last_reason, audio_ok, "
+    "audio_checked, audio_test_seconds, audio_test_bytes, audio_error), sorted by score descending. "
+    "At most 200 entries; refresh at least every 4 hours. With verify_audio the saved pool keeps "
+    "only proxies that delivered a real yt-dlp audio file."
 )
+
+# Audio download errors that are about the video, not the proxy.  A proxy that got
+# one of these answers worked; the drain stops instead of burning more proxies.
+VIDEO_LEVEL_REASONS = ("members_only", "age_restricted", "video_unavailable", "no_audio_stream")
+TERMINAL_VIDEO_REASONS = ("members_only", "age_restricted")
+
+
+def classify_error_reason(message: str) -> str:
+    """Map a yt-dlp/proxy error message to a short failure reason.
+
+    Reasons used by the pool, check script and drain logs: ``proxy_dead``,
+    ``bot_blocked``, ``http_403``, ``age_restricted``, ``no_audio_stream``,
+    ``members_only``, ``video_unavailable``, ``rate_limited``, ``slow_download``,
+    ``other``.
+    """
+    low = str(message or "").lower()
+    if any(
+        token in low
+        for token in (
+            "unable to connect to proxy",
+            "proxyerror",
+            "proxy error",
+            "connection refused",
+            "failed to establish a new connection",
+            "newconnectionerror",
+            "connecttimeouterror",
+            "temporary failure in name resolution",
+            "name or service not known",
+            "could not resolve proxy",
+            "connection reset",
+            "connection aborted",
+            "remote end closed",
+            "remote disconnected",
+        )
+    ):
+        return "proxy_dead"
+    if any(
+        token in low
+        for token in (
+            "sign in to confirm you're not a bot",
+            "sign in to confirm you’re not a bot",
+            "confirm you're not a bot",
+            "confirm you’re not a bot",
+            "not a bot",
+            "login_required",
+            "use --cookies",
+        )
+    ):
+        return "bot_blocked"
+    if any(token in low for token in ("confirm your age", "age-restricted", "age restricted", "age_restricted")):
+        return "age_restricted"
+    if any(token in low for token in ("join this channel", "members-only", "members only", "member-only")):
+        return "members_only"
+    if any(
+        token in low
+        for token in (
+            "requested format is not available",
+            "no video formats found",
+            "no audio stream",
+            "no audio formats",
+            "does not have any audio",
+            "no audio found",
+        )
+    ):
+        return "no_audio_stream"
+    if any(token in low for token in ("http error 403", "403: forbidden", "403 forbidden", "status code 403")):
+        return "http_403"
+    if any(token in low for token in ("http error 429", "too many requests", "rate limit", "rate-limit")):
+        return "rate_limited"
+    if any(
+        token in low
+        for token in (
+            "video unavailable",
+            "this video is unavailable",
+            "this video is not available",
+            "private video",
+            "premieres in",
+            "upcoming",
+            "removed by the uploader",
+            "has been terminated",
+            "live event will begin",
+            "sign in if you've been granted access",
+        )
+    ):
+        return "video_unavailable"
+    if any(
+        token in low
+        for token in (
+            "timed out after",
+            "timed out",
+            "timeout",
+            "read timed out",
+            "incomplete read",
+            "read error",
+        )
+    ):
+        return "slow_download"
+    return "other"
+
+
+def proxy_score(entry: dict, now: datetime) -> float:
+    """Deterministic 0-100 score: reliability, proven downloads, speed, recency."""
+    moment = _utc(now)
+    downloads = int(entry.get("downloads") or 0)
+    successes = int(entry.get("successes") or 0)
+    failures = int(entry.get("failures") or 0)
+    consecutive = int(entry.get("consecutive_failures") or 0)
+    reliability = (2.0 * downloads + successes + 1.0) / (2.0 * downloads + successes + failures + 2.0)
+    score = 40.0 * reliability
+    score += 5.0 * min(downloads, 5)
+    seconds = entry.get("audio_test_seconds")
+    if seconds is not None:
+        try:
+            speed = max(0.0, 25.0 - float(seconds)) / 25.0
+        except (TypeError, ValueError):
+            speed = 0.0
+        score += 15.0 * speed
+    ok_age = _age_seconds(entry.get("last_ok"), moment)
+    if ok_age is not None and 0 <= ok_age <= PROXY_AUDIO_MAX_AGE_SECONDS:
+        score += 10.0 * max(0.0, 1.0 - ok_age / PROXY_AUDIO_MAX_AGE_SECONDS)
+    download_age = _age_seconds(entry.get("last_download"), moment)
+    if download_age is not None and 0 <= download_age <= PROXY_AUDIO_MAX_AGE_SECONDS:
+        score += 10.0 * max(0.0, 1.0 - download_age / PROXY_AUDIO_MAX_AGE_SECONDS)
+    score -= 8.0 * min(consecutive, 3)
+    if entry.get("audio_ok") is False:
+        score -= 15.0
+    if classify_error_reason(str(entry.get("last_error") or "")) in VIDEO_LEVEL_REASONS:
+        score -= 5.0
+    return round(max(0.0, min(100.0, score)), 2)
 
 
 def proxy_pool_path(data_dir: str | Path) -> Path:
@@ -130,7 +262,15 @@ def _normalize_entry(raw: dict | None) -> dict:
         "failures": failures,
         "consecutive_failures": int(consecutive or 0),
     }
-    for key in ("last_download", "last_failed", "source", "last_error", "audio_checked", "audio_error"):
+    for key in (
+        "last_download",
+        "last_failed",
+        "source",
+        "last_error",
+        "last_reason",
+        "audio_checked",
+        "audio_error",
+    ):
         value = data.get(key)
         if value:
             entry[key] = value
@@ -140,6 +280,8 @@ def _normalize_entry(raw: dict | None) -> dict:
         entry["audio_test_seconds"] = data.get("audio_test_seconds")
     if data.get("audio_test_bytes") is not None:
         entry["audio_test_bytes"] = int(data.get("audio_test_bytes") or 0)
+    if data.get("score") is not None:
+        entry["score"] = float(data.get("score") or 0.0)
     return entry
 
 
@@ -168,6 +310,10 @@ def load_pool(data_dir: str | Path) -> dict:
     pool["updated_at"] = raw.get("updated_at")
     if isinstance(raw.get("last_refresh"), dict):
         pool["last_refresh"] = raw["last_refresh"]
+    if isinstance(raw.get("last_check"), dict):
+        pool["last_check"] = raw["last_check"]
+    if raw.get("scored_at"):
+        pool["scored_at"] = raw["scored_at"]
     if raw.get("audio_verified"):
         pool["audio_verified"] = True
         if raw.get("audio_verified_at"):
@@ -199,7 +345,7 @@ def usable_proxies(
     limit: int | None = None,
     max_age_seconds: float = PROXY_AUDIO_MAX_AGE_SECONDS,
 ) -> list[str]:
-    """Fresh, not benched proxies; verified downloads first, then successes and recency."""
+    """Fresh, not benched proxies, highest score first."""
     moment = _utc(now)
     entries = pool.get("proxies") or {}
     rows: list[tuple[str, dict]] = []
@@ -213,11 +359,9 @@ def usable_proxies(
 
     def rank(item: tuple[str, dict]) -> tuple:
         proxy, entry = item
-        download_age = _age_seconds(entry.get("last_download"), moment)
-        recent_download = 0 if (download_age is not None and download_age <= PROXY_AUDIO_MAX_AGE_SECONDS) else 1
         ok_age = _age_seconds(entry.get("last_ok"), moment)
         return (
-            recent_download,
+            -proxy_score(entry, moment),
             -int(entry.get("downloads") or 0),
             -int(entry.get("successes") or 0),
             int(entry.get("failures") or 0),
@@ -295,12 +439,20 @@ def save_pool(
     now: datetime | None = None,
     max_entries: int = PROXY_POOL_MAX_ENTRIES,
 ) -> Path:
-    """Write the pool JSON (compact), enforcing the max entry count."""
+    """Write the scored pool JSON (compact), sorted by score descending."""
+    moment = _utc(now)
     if len(pool.get("proxies") or {}) > int(max_entries):
-        prune_pool(pool, _utc(now), max_entries=max_entries)
+        prune_pool(pool, moment, max_entries=max_entries)
     pool.setdefault("schema", POOL_SCHEMA)
     pool.setdefault("last_refresh", None)
-    pool["proxies"] = {str(k): _normalize_entry(v) for k, v in (pool.get("proxies") or {}).items()}
+    scored: list[tuple[str, dict]] = []
+    for key, value in (pool.get("proxies") or {}).items():
+        entry = _normalize_entry(value)
+        entry["score"] = proxy_score(entry, moment)
+        scored.append((str(key), entry))
+    scored.sort(key=lambda item: (-item[1]["score"], item[0]))
+    pool["proxies"] = dict(scored)
+    pool["scored_at"] = _stamp(moment)
     pool["updated_at"] = utcnow_iso()
     path = proxy_pool_path(data_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -610,7 +762,9 @@ def refresh_pool(
             if value.get("bytes") is not None:
                 result["bytes"] = int(value["bytes"] or 0)
             if not ok:
-                result["error"] = str(value.get("error") or "audio test failed")[:200]
+                error = str(value.get("error") or "audio test failed")
+                result["error"] = error[:200]
+                result["reason"] = str(value.get("reason") or classify_error_reason(error))
             return proxy, source, result
 
         if audio_targets:
@@ -638,6 +792,7 @@ def refresh_pool(
             if ok:
                 entry.pop("audio_error", None)
                 entry.pop("last_failed", None)
+                entry.pop("last_reason", None)
                 entry["last_ok"] = stamp
                 entry["last_download"] = stamp
                 entry["downloads"] = int(entry.get("downloads") or 0) + 1
@@ -645,9 +800,13 @@ def refresh_pool(
                 entry["consecutive_failures"] = 0
             else:
                 error = str(result.get("error") or "audio test failed")[:200]
+                reason = str(result.get("reason") or classify_error_reason(error))
                 entry["audio_error"] = error
                 entry["last_error"] = f"audio test: {error}"[:200]
+                entry["last_reason"] = reason
+                entry["last_failed"] = stamp
                 entry["failures"] = int(entry.get("failures") or 0) + 1
+                entry["consecutive_failures"] = int(entry.get("consecutive_failures") or 0) + 1
             entries[proxy] = entry
         audio_ok_proxies = {proxy for proxy, result in audio_results.items() if result.get("ok")}
         before = len(entries)
@@ -680,8 +839,19 @@ def refresh_pool(
         stats_out["audio_video_id"] = audio_video_id
         stats_out["audio_tested"] = len(audio_results)
         stats_out["audio_capable"] = sum(1 for result in audio_results.values() if result.get("ok"))
+        stats_out["audio_reasons"] = dict(
+            Counter(
+                str(result.get("reason") or classify_error_reason(str(result.get("error") or "")))
+                for result in audio_results.values()
+                if not result.get("ok")
+            )
+        )
         stats_out["audio_results"] = audio_results
         stats_out["dropped_not_audio"] = dropped_not_audio
+        logger(
+            "[proxy] audio test failure reasons: "
+            + (", ".join(f"{key} {value}" for key, value in sorted(stats_out["audio_reasons"].items())) or "none")
+        )
     pool["last_refresh"] = stats_out
     save_pool(data_dir, pool, now=moment, max_entries=max_entries)
     logger(
@@ -791,6 +961,7 @@ def test_proxy_audio(
         }
         if not ok:
             result["error"] = reason[:200]
+            result["reason"] = "other"
         return result
     except ProxyPoolError as exc:
         return {
@@ -798,6 +969,7 @@ def test_proxy_audio(
             "seconds": round(time.monotonic() - started, 2),
             "bytes": 0,
             "error": exc.message[:200],
+            "reason": classify_error_reason(exc.message) if exc.kind not in ("other",) else exc.kind,
         }
     except Exception as exc:  # noqa: BLE001 - a broken proxy must never crash the run
         return {
@@ -805,15 +977,146 @@ def test_proxy_audio(
             "seconds": round(time.monotonic() - started, 2),
             "bytes": 0,
             "error": str(exc)[:200],
+            "reason": classify_error_reason(str(exc)),
         }
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+
+
+def check_pool(
+    data_dir: str | Path,
+    *,
+    proxies: list[str] | None = None,
+    timeout: float = PROXY_AUDIO_CHECK_TIMEOUT_SECONDS,
+    workers: int = PROXY_AUDIO_TEST_WORKERS,
+    video_id: str = PROXY_AUDIO_TEST_VIDEO_ID,
+    test_fn: Callable[[str, str], dict] | None = None,
+    now: Callable[[], datetime] | datetime | None = None,
+    log: Logger | None = None,
+    keep_failed: bool = False,
+    max_entries: int = PROXY_POOL_MAX_ENTRIES,
+) -> dict:
+    """Check pool proxies against YouTube's audio endpoint and save the scored pool.
+
+    Every checked proxy gets one real yt-dlp audio try with ``timeout`` seconds.
+    Proxies that deliver a valid audio file are kept (with fresh health and a new
+    score); failed proxies are dropped unless ``keep_failed`` is true.
+    """
+    logger = log or (lambda msg: None)
+    moment = _utc(now() if callable(now) else now)
+    stamp = _stamp(moment)
+    pool = load_pool(data_dir)
+    entries: dict = pool.setdefault("proxies", {})
+    targets = [str(p) for p in (proxies if proxies is not None else list(entries))]
+    if not targets:
+        return {"at": stamp, "checked": 0, "working": 0, "failed": 0, "by_reason": {}, "results": {}}
+    fn = test_fn or (lambda proxy, vid: test_proxy_audio(proxy, vid, timeout=timeout))
+
+    def _safe(proxy: str) -> tuple[str, dict]:
+        try:
+            value = fn(proxy, video_id)
+        except Exception as exc:  # noqa: BLE001 - one broken proxy must never stop the check
+            value = {"ok": False, "error": str(exc)[:200]}
+        if not isinstance(value, dict):
+            value = {"ok": bool(value)}
+        ok = bool(value.get("ok"))
+        result: dict[str, Any] = {"ok": ok}
+        if value.get("seconds") is not None:
+            result["seconds"] = value["seconds"]
+        if value.get("bytes") is not None:
+            result["bytes"] = int(value["bytes"] or 0)
+        if not ok:
+            error = str(value.get("error") or "audio check failed")
+            result["error"] = error[:200]
+            result["reason"] = str(value.get("reason") or classify_error_reason(error))
+        return proxy, result
+
+    with ThreadPoolExecutor(max_workers=min(max(1, int(workers)), len(targets))) as apool:
+        rows = list(apool.map(_safe, targets))
+    results: dict[str, dict] = {}
+    for proxy, result in rows:
+        results[proxy] = result
+        entry = _normalize_entry(entries.get(proxy) or {"source": "pool-check"})
+        entry["audio_checked"] = stamp
+        entry["audio_ok"] = bool(result["ok"])
+        if result.get("seconds") is not None:
+            entry["audio_test_seconds"] = result["seconds"]
+        if result.get("bytes") is not None:
+            entry["audio_test_bytes"] = int(result["bytes"] or 0)
+        if result["ok"]:
+            entry["last_ok"] = stamp
+            entry["last_download"] = stamp
+            entry["downloads"] = int(entry.get("downloads") or 0) + 1
+            entry["successes"] = int(entry.get("successes") or 0) + 1
+            entry["consecutive_failures"] = 0
+            entry.pop("last_failed", None)
+            entry.pop("last_error", None)
+            entry.pop("audio_error", None)
+            entry.pop("last_reason", None)
+            logger(
+                f"[proxy-check] ok {proxy} ({result.get('seconds', 0)}s, {result.get('bytes', 0)} bytes)"
+            )
+        else:
+            error = str(result.get("error") or "audio check failed")
+            reason = str(result.get("reason") or classify_error_reason(error))
+            entry["last_failed"] = stamp
+            entry["last_error"] = f"audio check: {error}"[:200]
+            entry["last_reason"] = reason
+            entry["audio_error"] = error[:200]
+            entry["failures"] = int(entry.get("failures") or 0) + 1
+            entry["consecutive_failures"] = int(entry.get("consecutive_failures") or 0) + 1
+            logger(f"[proxy-check] fail {proxy} ({reason}): {error[:160]}")
+        entries[proxy] = entry
+    failed = {proxy for proxy, result in results.items() if not result["ok"]}
+    working = {proxy for proxy, result in results.items() if result["ok"]}
+    if not keep_failed:
+        entries = {proxy: entry for proxy, entry in entries.items() if proxy not in failed}
+    pool["proxies"] = entries
+    pool["audio_verified"] = True
+    pool["audio_verified_at"] = stamp
+    by_reason = dict(
+        Counter(
+            str(result.get("reason") or classify_error_reason(str(result.get("error") or "")))
+            for result in results.values()
+            if not result["ok"]
+        )
+    )
+    stats: dict[str, Any] = {
+        "at": stamp,
+        "checked": len(targets),
+        "working": len(working),
+        "failed": len(failed),
+        "timeout_seconds": float(timeout),
+        "video_id": video_id,
+        "by_reason": by_reason,
+        "results": results,
+    }
+    pool["last_check"] = stats
+    save_pool(data_dir, pool, now=moment, max_entries=max_entries)
+    logger(
+        f"[proxy-check] checked {len(targets)} proxies against YouTube audio "
+        f"({video_id}, {timeout:.0f}s): {len(working)} working, {len(failed)} failed"
+        + (f"; reasons {by_reason}" if by_reason else "")
+    )
+    return stats
 
 
 def _ytdlp_command() -> list[str]:
     from .ytdlp import resolve_ytdlp_command
 
     return resolve_ytdlp_command()
+
+
+def _error_line(stdout: str, stderr: str) -> str:
+    """Return the real ERROR line (stderr first), not the last stdout progress line."""
+    for text in (stderr, stdout):
+        lines = [line.strip() for line in str(text or "").splitlines() if line.strip()]
+        important = [line for line in lines if "ERROR" in line or "error" in line.lower()]
+        if important:
+            return important[-1]
+    text = "\n".join(part for part in (stderr, stdout) if part).strip()
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return lines[-1] if lines else ""
 
 
 def _run_ytdlp_proxy(
@@ -834,11 +1137,11 @@ def _run_ytdlp_proxy(
         "--no-progress",
         "--no-playlist",
         "--socket-timeout",
-        "30",
+        "20",
         "--extractor-retries",
         "0",
         "--retries",
-        "3",
+        "2",
         "--fragment-retries",
         "2",
         "--proxy",
@@ -862,21 +1165,21 @@ def _run_ytdlp_proxy(
             check=False,
         )
     except subprocess.TimeoutExpired as exc:
-        raise ProxyPoolError("timeout", f"yt-dlp through proxy timed out after {timeout:.0f}s") from exc
+        raise ProxyPoolError("slow_download", f"yt-dlp through proxy timed out after {timeout:.0f}s") from exc
     except OSError as exc:
-        raise ProxyPoolError("client", f"yt-dlp failed to start: {exc}") from exc
+        raise ProxyPoolError("proxy_dead", f"yt-dlp failed to start: {exc}") from exc
     files = [
         p
         for p in sorted(wd.glob(f"{video_id}*"))
         if p.is_file() and p.suffix not in (".part", ".ytdl", ".vtt", ".json")
     ]
     if proc.returncode != 0 or not files:
-        text = "\n".join(part for part in (proc.stderr, proc.stdout) if part).strip()
-        lines = [line.strip() for line in text.splitlines() if line.strip()]
-        message = lines[-1] if lines else f"yt-dlp exit {proc.returncode}"
-        raise ProxyPoolError("failed", message[:300])
+        message = _error_line(proc.stdout, proc.stderr)
+        if not message:
+            message = f"yt-dlp exit {proc.returncode}"
+        reason = classify_error_reason(message)
+        raise ProxyPoolError(reason, message[:300])
     return files[0]
-
 
 class ProxyPool:
     """Use the saved free proxy pool as the yt-dlp audio fallback; refresh it when stale."""
@@ -899,6 +1202,7 @@ class ProxyPool:
         attempt_fn: Callable[[str, str, Path], Path] | None = None,
         duration_probe: Callable[[str | Path], float | None] | None = None,
         attempts_per_proxy: int = PROXY_ATTEMPTS_PER_PROXY_DEFAULT,
+        attempt_timeout: float = PROXY_YTDLP_TIMEOUT_SECONDS,
         verify_audio: bool = False,
         audio_test_fn: Callable[[str, str], dict] | None = None,
         audio_test_workers: int = PROXY_AUDIO_TEST_WORKERS,
@@ -929,8 +1233,9 @@ class ProxyPool:
         self.probe_fn = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=self.probe_timeout))
         self.attempt_fn = attempt_fn or _run_ytdlp_proxy
         self.duration_probe = duration_probe
-        # Initial attempt + one retry per proxy before it is benched.
+        # Initial attempt + one retry on a fresh connection per proxy before it is benched.
         self.attempts_per_proxy = max(1, int(attempts_per_proxy))
+        self.attempt_timeout = float(attempt_timeout)
         self.verify_audio = bool(verify_audio)
         self.audio_test_fn = audio_test_fn
         self.audio_test_workers = max(1, int(audio_test_workers))
@@ -944,6 +1249,9 @@ class ProxyPool:
         self.exhausted = False
         self.last_attempts = 0
         self.last_error = ""
+        self.last_error_kind = ""
+        self.wall_guard_stopped = False
+        self.rotation_index = 0
         self.last_refresh: dict = {}
         self._pool: dict = load_pool(self.data_dir)
 
@@ -975,8 +1283,10 @@ class ProxyPool:
             entry["downloads"] = int(entry.get("downloads") or 0) + 1
         entry["successes"] = int(entry.get("successes") or 0) + 1
         entry["consecutive_failures"] = 0
+        entry.pop("last_failed", None)
         entry.pop("last_error", None)
         entry.pop("audio_error", None)
+        entry.pop("last_reason", None)
         entries[proxy] = entry
         save_pool(self.data_dir, self._pool, now=self._moment(), max_entries=self.max_entries)
 
@@ -990,6 +1300,7 @@ class ProxyPool:
         entry["consecutive_failures"] = int(entry.get("consecutive_failures") or 0) + 1
         if reason:
             entry["last_error"] = str(reason)[:200]
+            entry["last_reason"] = classify_error_reason(reason)
         entries[proxy] = entry
         prune_pool(self._pool, self._moment(), max_entries=self.max_entries)
         save_pool(self.data_dir, self._pool, now=self._moment(), max_entries=self.max_entries)
@@ -1042,6 +1353,29 @@ class ProxyPool:
         entries = self._pool.get("proxies") or {}
         return int(_normalize_entry(entries.get(proxy)).get("downloads") or 0)
 
+    def _call_attempt(self, proxy: str, video_id: str, workdir: Path, timeout: float) -> Path:
+        """Call the attempt function with a timeout when it accepts one."""
+        fn = self.attempt_fn
+        try:
+            params = inspect.signature(fn).parameters
+            accepts_timeout = "timeout" in params or any(
+                p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
+            )
+        except (TypeError, ValueError):
+            accepts_timeout = False
+        if accepts_timeout:
+            return fn(proxy, video_id, workdir, timeout=timeout)  # type: ignore[call-arg]
+        return fn(proxy, video_id, workdir)
+
+    def rotated_candidates(self, video_id: str) -> list[str]:
+        """Score-ordered candidates, starting at the next proxy for each video."""
+        candidates = self.candidates(video_id)
+        if not candidates:
+            return []
+        start = self.rotation_index % len(candidates)
+        self.rotation_index += 1
+        return candidates[start:] + candidates[:start]
+
     def download_audio(
         self,
         video_id: str,
@@ -1049,38 +1383,63 @@ class ProxyPool:
         *,
         expected_duration: float | None = None,
         max_tries: int | None = None,
+        deadline: float | None = None,
     ) -> Path | None:
-        """Try up to max_tries pooled proxies.
+        """Try up to max_tries pooled proxies in score order, rotating per video.
 
-        A proxy with no successful download yet gets the configured attempts
-        (initial try + retry).  A proxy that already delivered a full audio file
-        gets one try per video: on failure it is recorded, benched and the next
-        proxy is tried instead of retrying the same proxy.
+        Every proxy gets the configured attempts (initial try + one retry on a fresh
+        connection and fresh workdir) before it is benched.  The list starts at the
+        next proxy in score order for each video so one proxy is not reused for the
+        whole run.  When ``deadline`` (time.monotonic) is set, no attempt runs past it.
         """
         self.last_attempts = 0
         self.last_error = ""
+        self.last_error_kind = ""
+        self.wall_guard_stopped = False
         if self.max_tries <= 0:
             return None
         tries = max(1, self.max_tries if max_tries is None else int(max_tries))
-        candidates = self.candidates(video_id)
+        candidates = self.rotated_candidates(video_id)
         if not candidates:
             return None
         directory = Path(dest)
         directory.mkdir(parents=True, exist_ok=True)
         attempted = 0
         last_proxy_error = ""
+        last_proxy_kind = ""
+
+        def time_left() -> float | None:
+            if deadline is None:
+                return None
+            return float(deadline) - time.monotonic()
+
         for proxy in candidates:
             if attempted >= tries:
                 break
+            left = time_left()
+            if left is not None and left <= 0.5:
+                self.wall_guard_stopped = True
+                self.log(f"[proxy] wall-clock guard hit before proxy {proxy} for {video_id}")
+                break
             attempted += 1
             proxy_error = ""
-            proven = self.entry_downloads(proxy) >= 1
-            proxy_attempts = 1 if proven else self.attempts_per_proxy
+            proxy_kind = ""
+            completed_failure = False
+            stop_video = False
+            proxy_attempts = self.attempts_per_proxy
             for attempt_index in range(1, proxy_attempts + 1):
+                left = time_left()
+                if left is not None and left <= 0.5:
+                    self.wall_guard_stopped = True
+                    self.log(
+                        f"[proxy] wall-clock guard hit before retry {attempt_index} for {video_id} via {proxy}"
+                    )
+                    break
+                attempt_timeout = self.attempt_timeout if left is None else min(self.attempt_timeout, max(1.0, left))
                 self.tried += 1
                 workdir = Path(tempfile.mkdtemp(prefix="yt-proxy-", dir=str(directory)))
                 try:
-                    path = self.attempt_fn(proxy, video_id, workdir)
+                    path = self._call_attempt(proxy, video_id, workdir, attempt_timeout)
                     ok, reason = verify_audio_file(
                         path,
                         expected_duration=expected_duration,
@@ -1088,6 +1447,8 @@ class ProxyPool:
                     )
                     if not ok:
                         proxy_error = reason
+                        proxy_kind = classify_error_reason(reason)
+                        completed_failure = True
                         self.log(
                             f"[proxy] {proxy} download rejected for {video_id} "
                             f"(try {attempt_index}/{proxy_attempts}): {reason}"
@@ -1098,26 +1459,60 @@ class ProxyPool:
                     self.downloads += 1
                     self.last_attempts = attempted
                     self.last_error = ""
+                    self.last_error_kind = ""
                     self.log(f"[proxy] ok {video_id} via {proxy} ({Path(path).stat().st_size} bytes)")
                     return Path(path)
                 except ProxyPoolError as exc:
                     proxy_error = exc.message
+                    proxy_kind = exc.kind if exc.kind in VIDEO_LEVEL_REASONS or exc.kind in (
+                        "proxy_dead", "bot_blocked", "http_403", "rate_limited", "slow_download", "other"
+                    ) else classify_error_reason(exc.message)
+                    left_after = time_left()
+                    clipped = left is not None and left < self.attempt_timeout
+                    if proxy_kind == "slow_download" and left_after is not None and left_after <= 0.5 and clipped:
+                        self.wall_guard_stopped = True
+                        self.log(
+                            f"[proxy] wall-clock guard stopped slow proxy {proxy} for {video_id} "
+                            f"(try {attempt_index}/{proxy_attempts}): {exc.message[:160]}"
+                        )
+                        shutil.rmtree(workdir, ignore_errors=True)
+                        break
                     self.log(
-                        f"[proxy:{exc.kind}] {proxy} failed for {video_id} "
+                        f"[proxy:{proxy_kind}] {proxy} failed for {video_id} "
                         f"(try {attempt_index}/{proxy_attempts}): {exc.message[:160]}"
                     )
+                    if proxy_kind in VIDEO_LEVEL_REASONS and proxy_kind != "no_audio_stream":
+                        stop_video = True
+                        break
+                    completed_failure = True
                 except Exception as exc:  # noqa: BLE001
                     proxy_error = str(exc)
+                    proxy_kind = classify_error_reason(proxy_error)
+                    completed_failure = True
                     self.log(
-                        f"[proxy] {proxy} failed for {video_id} "
+                        f"[proxy:{proxy_kind}] {proxy} failed for {video_id} "
                         f"(try {attempt_index}/{proxy_attempts}): {str(exc)[:160]}"
                     )
                 shutil.rmtree(workdir, ignore_errors=True)
-            last_proxy_error = proxy_error or "download failed"
-            self.mark_failed(proxy, last_proxy_error)
-            self.failures += 1
+                if self.wall_guard_stopped:
+                    break
+            if proxy_error:
+                last_proxy_error = proxy_error
+                last_proxy_kind = proxy_kind
+            if completed_failure:
+                self.mark_failed(proxy, proxy_error or "download failed")
+                self.failures += 1
+            if self.wall_guard_stopped or stop_video:
+                break
         self.last_attempts = attempted
         self.last_error = last_proxy_error
+        self.last_error_kind = last_proxy_kind
+        if self.wall_guard_stopped:
+            self.log(
+                f"[proxy] wall-clock guard stopped {video_id} after {attempted} proxies "
+                f"(last: {last_proxy_error[:120] or 'time window used'})"
+            )
+            return None
         self.log(
             f"[proxy] no working proxy after {attempted} proxies "
             f"x {self.attempts_per_proxy} tries for {video_id}"
@@ -1130,6 +1525,7 @@ class ProxyPool:
             "enabled": self.max_tries > 0,
             "max_tries": self.max_tries,
             "attempts_per_proxy": self.attempts_per_proxy,
+            "attempt_timeout": self.attempt_timeout,
             "pool_size": self.pool_size,
             "max_entries": self.max_entries,
             "pool_entries": len(self._pool.get("proxies") or {}),
@@ -1139,5 +1535,7 @@ class ProxyPool:
             "tried": self.tried,
             "downloads": self.downloads,
             "failures": self.failures,
+            "rotation_index": self.rotation_index,
+            "wall_guard_stopped": self.wall_guard_stopped,
             "exhausted": self.exhausted,
         }

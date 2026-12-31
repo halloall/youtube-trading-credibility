@@ -194,6 +194,40 @@ PROXY_SOURCES = (
         "?request=display_proxies&protocol=http&proxy_format=protocolipport&format=text&timeout=5000",
         "http",
     ),
+    ("stormsia-http", "https://raw.githubusercontent.com/stormsia/proxy-list/main/http.txt", "http"),
+    (
+        "proxy-monster-http",
+        "https://raw.githubusercontent.com/proxy-monster/free-proxy-list/main/protocols/http.txt",
+        "http",
+    ),
+    ("hproxy-http", "https://raw.githubusercontent.com/hproxy-com/free-proxy-list/main/http.txt", "http"),
+    (
+        "vmheaven-http",
+        "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/main/verified/http.txt",
+        "http",
+    ),
+    ("bond2bill-http", "https://raw.githubusercontent.com/bond2bill/free-proxies/main/http.txt", "http"),
+    (
+        "proxygenerator-http",
+        "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/main/Stable/http.txt",
+        "http",
+    ),
+    (
+        "proxygenerator-top-http",
+        "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/main/MostStable/http.txt",
+        "http",
+    ),
+    (
+        "thordata-top-http",
+        "https://raw.githubusercontent.com/Thordata/awesome-free-proxy-list/main/proxies/top-http.txt",
+        "http",
+    ),
+    (
+        "proxyscrape-socks5",
+        "https://api.proxyscrape.com/v4/free-proxy-list/get"
+        "?request=display_proxies&protocol=socks5&proxy_format=protocolipport&format=text&timeout=5000",
+        "socks5",
+    ),
 )
 # Licence note for every source list (shown in the pool file by_source entries and docs).
 PROXY_SOURCE_LICENSES = {
@@ -217,6 +251,15 @@ PROXY_SOURCE_LICENSES = {
     "monosans-socks5": "MIT (monosans/proxy-list)",
     "proxifly-http": "GPL-3.0 (proxifly/free-proxy-list)",
     "proxyscrape-http": "ProxyScrape free API (ProxyScrape/free-proxy-list repo MIT)",
+    "stormsia-http": "MIT (stormsia/proxy-list; re-tested every minute by its Hydra checker)",
+    "proxy-monster-http": "MIT (proxy-monster/free-proxy-list; tested by proxy.monster and updated every minute)",
+    "hproxy-http": "MIT (hproxy-com/free-proxy-list; tested around the clock, each entry labelled)",
+    "vmheaven-http": "No licence file (vmheaven/VMHeaven.io-Free-Proxy-List; public list, link only; rebuilt every 15 minutes from live test servers)",
+    "bond2bill-http": "CC0-1.0 (bond2bill/free-proxies; hourly-verified proxycheck.app pool)",
+    "proxygenerator-http": "MIT (proxygenerator1/ProxyGenerator; Stable tier, deeply verified and auto-updated)",
+    "proxygenerator-top-http": "MIT (proxygenerator1/ProxyGenerator; MostStable tier, TLS-verified and auto-updated)",
+    "thordata-top-http": "MIT (Thordata/awesome-free-proxy-list; daily-verified top HTTP proxies)",
+    "proxyscrape-socks5": "ProxyScrape free API (ProxyScrape/free-proxy-list repo MIT; auto-refreshed every 5 minutes)",
 }
 PROXY_LIST_URL = PROXY_SOURCES[-1][1]
 PROXY_POOL_FILENAME = "proxy_pool.json"
@@ -224,13 +267,16 @@ PROXY_PROBE_URL = "https://www.youtube.com/watch?v={video_id}"
 PROXY_PROBE_TIMEOUT_SECONDS = 7.0
 PROXY_PROBE_WORKERS = 30
 PROXY_MAX_TRIES_DEFAULT = 8
-# Each proxy gets the download attempt plus one retry before it is benched and the
-# next proxy is tried; a row becomes audio_unavailable only after all tries fail.
+# Each proxy gets the download attempt plus one retry on a fresh connection before it
+# is benched and the next proxy is tried; a row becomes audio_unavailable only after
+# all tries fail.
 PROXY_ATTEMPTS_PER_PROXY_DEFAULT = 2
 PROXY_POOL_SIZE_DEFAULT = 120
 PROXY_MIN_AUDIO_BYTES = 100 * 1024
 PROXY_AUDIO_MAX_AGE_SECONDS = 3600.0
-PROXY_YTDLP_TIMEOUT_SECONDS = 180.0
+PROXY_YTDLP_TIMEOUT_SECONDS = 90.0
+# Short timeout for the scored-pool check script (one audio try per proxy).
+PROXY_AUDIO_CHECK_TIMEOUT_SECONDS = 25.0
 PROXY_DURATION_MARGIN_SECONDS = 30.0
 PROXY_DURATION_MARGIN_RATIO = 0.15
 # Pool is saved in data/youtube/proxy_pool.json; hard cap 200 entries.

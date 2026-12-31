@@ -6,14 +6,19 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 from youtube.proxy_pool import (
     ProxyPool,
+    check_pool,
+    classify_error_reason,
     is_benched,
     is_fresh,
     load_pool,
     parse_proxy_list,
     pool_stale,
     prune_pool,
+    proxy_score,
     refresh_pool,
     save_pool,
     usable_proxies,
@@ -439,7 +444,7 @@ def test_usable_proxies_ranks_more_successful_downloads_first(tmp_path):
     ]
 
 
-def test_proven_proxy_fails_once_then_next_proxy_is_tried_without_retry(tmp_path):
+def test_proven_proxy_gets_retry_on_fresh_connection_before_next(tmp_path):
     pool = {
         "last_refresh": {"at": STAMP},
         "proxies": {
@@ -464,9 +469,11 @@ def test_proven_proxy_fails_once_then_next_proxy_is_tried_without_retry(tmp_path
     }
     save_pool(tmp_path, pool, now=NOW)
     attempted: list[str] = []
+    workdirs: list[Path] = []
 
     def attempt_fn(proxy, video_id, workdir):
         attempted.append(proxy)
+        workdirs.append(Path(workdir))
         if proxy == "http://proven:1":
             raise RuntimeError("second download failed")
         return make_audio(workdir / f"{video_id}.m4a")
@@ -481,9 +488,270 @@ def test_proven_proxy_fails_once_then_next_proxy_is_tried_without_retry(tmp_path
     )
     path = pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34)
     assert path is not None
-    # The proven proxy gets one try only; the failure is recorded and the next proxy runs.
-    assert attempted == ["http://proven:1", "http://fresh:2"]
+    # Every proxy gets the initial try plus one retry on a fresh workdir/connection.
+    assert attempted == ["http://proven:1", "http://proven:1", "http://fresh:2"]
+    assert workdirs[0] != workdirs[1]
     saved = load_pool(tmp_path)["proxies"]
     assert saved["http://proven:1"]["failures"] == 1
     assert saved["http://proven:1"]["last_failed"] == STAMP
     assert saved["http://fresh:2"]["downloads"] == 1
+
+
+def test_classify_error_reason_categories():
+    assert classify_error_reason("Unable to connect to proxy: Connection refused") == "proxy_dead"
+    assert classify_error_reason("RemoteDisconnected('Remote end closed connection without response')") == "proxy_dead"
+    assert classify_error_reason("Sign in to confirm you're not a bot") == "bot_blocked"
+    assert classify_error_reason("HTTP Error 403: Forbidden") == "http_403"
+    assert classify_error_reason("Sign in to confirm your age") == "age_restricted"
+    assert classify_error_reason("Requested format is not available") == "no_audio_stream"
+    assert classify_error_reason("Join this channel to get access to members-only content") == "members_only"
+    assert classify_error_reason("yt-dlp through proxy timed out after 25s") == "slow_download"
+    assert classify_error_reason("HTTP Error 429: Too Many Requests") == "rate_limited"
+    assert classify_error_reason("Premieres in 17 hours") == "video_unavailable"
+    assert classify_error_reason("something odd") == "other"
+
+
+def test_save_pool_writes_scores_and_sorts_descending(tmp_path):
+    pool = {
+        "proxies": {
+            "http://slow:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": STAMP,
+                "successes": 1,
+                "downloads": 1,
+                "failures": 2,
+                "consecutive_failures": 2,
+                "audio_test_seconds": 70.0,
+            },
+            "http://fast:2": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_download": STAMP,
+                "successes": 4,
+                "downloads": 3,
+                "failures": 0,
+                "consecutive_failures": 0,
+                "audio_test_seconds": 4.0,
+            },
+        }
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    saved = json.loads(proxy_pool_path(tmp_path).read_text())
+    assert saved["scored_at"] == STAMP
+    keys = list(saved["proxies"])
+    assert keys == ["http://fast:2", "http://slow:1"]
+    assert saved["proxies"]["http://fast:2"]["score"] > saved["proxies"]["http://slow:1"]["score"]
+    assert 0 <= saved["proxies"]["http://slow:1"]["score"] <= 100
+    assert proxy_score(saved["proxies"]["http://fast:2"], NOW) == saved["proxies"]["http://fast:2"]["score"]
+
+
+def test_check_pool_keeps_working_drops_failed_and_records_reason(tmp_path):
+    pool = {
+        "last_refresh": {"at": STAMP},
+        "proxies": {
+            "http://ok1:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 1, "failures": 0},
+            "http://bad:2": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+            "http://ok3:3": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+        },
+    }
+    save_pool(tmp_path, pool, now=NOW)
+
+    def fake_test(proxy, vid):
+        if proxy == "http://bad:2":
+            return {"ok": False, "seconds": 1.0, "error": "ERROR: HTTP Error 403: Forbidden"}
+        return {"ok": True, "seconds": 2.5, "bytes": 548362}
+
+    stats = check_pool(tmp_path, timeout=25, workers=2, test_fn=fake_test, now=lambda: NOW)
+    assert stats["checked"] == 3
+    assert stats["working"] == 2
+    assert stats["failed"] == 1
+    assert stats["by_reason"] == {"http_403": 1}
+    assert stats["results"]["http://bad:2"]["reason"] == "http_403"
+    saved = load_pool(tmp_path)
+    assert set(saved["proxies"]) == {"http://ok1:1", "http://ok3:3"}
+    assert saved["last_check"]["checked"] == 3
+    assert saved["proxies"]["http://ok1:1"]["downloads"] == 2
+    assert saved["proxies"]["http://ok1:1"]["last_download"] == STAMP
+    assert "score" in saved["proxies"]["http://ok1:1"]
+
+
+def test_check_pool_success_unbenches_proxy_for_next_drain(tmp_path):
+    pool = {
+        "proxies": {
+            "http://ok:1": {
+                "last_ok": STAMP,
+                "last_checked": STAMP,
+                "last_failed": "2026-12-29T11:30:00Z",
+                "successes": 1,
+                "downloads": 1,
+                "failures": 1,
+                "consecutive_failures": 1,
+            }
+        }
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    assert usable_proxies(load_pool(tmp_path), NOW) == []
+
+    def fake_test(proxy, vid):
+        return {"ok": True, "seconds": 10.0, "bytes": 548362}
+
+    check_pool(tmp_path, timeout=25, workers=1, test_fn=fake_test, now=lambda: NOW)
+    checked = load_pool(tmp_path)
+    assert "last_failed" not in checked["proxies"]["http://ok:1"]
+    assert checked["proxies"]["http://ok:1"]["consecutive_failures"] == 0
+    assert usable_proxies(checked, NOW) == ["http://ok:1"]
+
+
+def test_check_pool_keep_failed_keeps_benched_entry_with_reason(tmp_path):
+    pool = {"proxies": {"http://ok:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1}}}
+    save_pool(tmp_path, pool, now=NOW)
+
+    def fake_test(proxy, vid):
+        return {"ok": False, "seconds": 25.0, "error": "yt-dlp through proxy timed out after 25s"}
+
+    stats = check_pool(tmp_path, timeout=25, workers=1, test_fn=fake_test, now=lambda: NOW, keep_failed=True)
+    assert stats["by_reason"] == {"slow_download": 1}
+    saved = load_pool(tmp_path)
+    assert "http://ok:1" in saved["proxies"]
+    assert saved["proxies"]["http://ok:1"]["audio_ok"] is False
+    assert saved["proxies"]["http://ok:1"]["last_reason"] == "slow_download"
+    assert saved["proxies"]["http://ok:1"]["consecutive_failures"] == 1
+
+
+def test_proxy_rotation_starts_next_proxy_per_video(tmp_path):
+    pool = {
+        "last_refresh": {"at": STAMP},
+        "proxies": {
+            "http://a:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+            "http://b:2": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+            "http://c:3": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "downloads": 0, "failures": 0},
+        },
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    attempted: list[str] = []
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=3,
+        pool_size=10,
+        attempt_fn=attempt_fn,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    for vid in ("v1", "v2", "v3"):
+        assert pool_obj.download_audio(vid, tmp_path / "work", expected_duration=34) is not None
+    assert attempted[:2] == ["http://a:1", "http://b:2"]
+    assert attempted[2] == "http://c:3"
+    assert pool_obj.rotation_index == 3
+
+
+def test_download_wall_guard_stops_before_slow_proxy_eats_run(monkeypatch, tmp_path):
+    import youtube.proxy_pool as pool_mod
+
+    pool = {
+        "last_refresh": {"at": STAMP},
+        "proxies": {"http://a:1": {"last_ok": STAMP, "last_checked": STAMP, "successes": 1, "failures": 0}},
+    }
+    save_pool(tmp_path, pool, now=NOW)
+    clock = {"now": 100.0}
+    monkeypatch.setattr(pool_mod.time, "monotonic", lambda: clock["now"])
+    called: list[str] = []
+
+    def attempt_fn_before(proxy, video_id, workdir):
+        called.append(proxy)
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        attempt_fn=attempt_fn_before,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    assert pool_obj.download_audio("v1", tmp_path / "work", deadline=100.0) is None
+    assert called == []
+    assert pool_obj.wall_guard_stopped is True
+    assert load_pool(tmp_path)["proxies"]["http://a:1"]["failures"] == 0
+
+    seen_timeouts: list[float] = []
+
+    def attempt_fn_slow(proxy, video_id, workdir, timeout=None):
+        called.append(proxy)
+        seen_timeouts.append(float(timeout or 0))
+        clock["now"] += 10.0
+        raise pool_mod.ProxyPoolError("slow_download", "yt-dlp through proxy timed out after 5s")
+
+    pool_obj2 = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        attempt_fn=attempt_fn_slow,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    assert pool_obj2.download_audio("v2", tmp_path / "work2", deadline=105.0) is None
+    assert seen_timeouts == [5.0]
+    assert pool_obj2.wall_guard_stopped is True
+    assert pool_obj2.failures == 0
+    assert load_pool(tmp_path)["proxies"]["http://a:1"]["failures"] == 0
+
+
+def test_run_ytdlp_proxy_prefers_stderr_error_over_stdout_last_line(monkeypatch, tmp_path):
+    import subprocess
+    import youtube.proxy_pool as pool_mod
+
+    def fake_run(cmd, **kwargs):
+        return subprocess.CompletedProcess(
+            cmd,
+            1,
+            stdout="[youtube] vid: Downloading visionos player API JSON\n",
+            stderr="ERROR: [youtube] vid: HTTP Error 403: Forbidden\n",
+        )
+
+    monkeypatch.setattr(pool_mod.subprocess, "run", fake_run)
+    with pytest.raises(pool_mod.ProxyPoolError) as exc:
+        pool_mod._run_ytdlp_proxy("http://p:1", "vid", tmp_path / "w", timeout=5)
+    assert exc.value.kind == "http_403"
+    assert "403" in exc.value.message
+
+
+def test_check_proxy_pool_script_main(monkeypatch, tmp_path, capsys):
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[2]
+    script = root / "scripts" / "youtube" / "check_proxy_pool.py"
+    spec = importlib.util.spec_from_file_location("check_proxy_pool_script", script)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    seen: dict = {}
+
+    def fake_check(data_dir, **kwargs):
+        seen["data_dir"] = Path(data_dir)
+        seen.update(kwargs)
+        return {
+            "at": STAMP,
+            "checked": 2,
+            "working": 1,
+            "failed": 1,
+            "by_reason": {"http_403": 1},
+            "results": {},
+        }
+
+    monkeypatch.setattr(mod, "check_pool", fake_check)
+    rc = mod.main(["--data-dir", str(tmp_path), "--timeout", "20", "--workers", "2"])
+    assert rc == 0
+    assert seen["data_dir"] == tmp_path
+    assert seen["timeout"] == 20.0
+    assert seen["workers"] == 2
+    assert seen["keep_failed"] is False
+    out = json.loads(capsys.readouterr().out)
+    assert out["checked"] == 2
+    assert out["working"] == 1
+    assert out["path"].endswith("proxy_pool.json")

@@ -78,7 +78,19 @@ def test_multi_source_probes_first_n_of_each_in_order(tmp_path):
 
     names = [name for name, _url, _scheme in PROXY_SOURCES]
     assert names[:4] == ["solproxy-mobile", "solproxy-residential", "proxmint-all", "solproxy-datacenter"]
-    assert names[-3:] == ["monosans-socks5", "proxifly-http", "proxyscrape-http"]
+    assert names.index("monosans-socks5") < names.index("proxifly-http") < names.index("proxyscrape-http")
+    for extra_source in (
+        "stormsia-http",
+        "proxy-monster-http",
+        "hproxy-http",
+        "vmheaven-http",
+        "bond2bill-http",
+        "proxygenerator-http",
+        "proxygenerator-top-http",
+        "thordata-top-http",
+        "proxyscrape-socks5",
+    ):
+        assert extra_source in names
     for kept_source in ("monosans-http", "aliilapro-http", "roosterkid-https"):
         assert kept_source in names
     for new_source in (
@@ -138,6 +150,34 @@ def test_residential_and_mobile_sources_have_source_and_test_frequency_notes():
         assert "every minute" in PROXY_SOURCE_LICENSES[name]
     assert "CC-BY-4.0" in PROXY_SOURCE_LICENSES["proxmint-all"]
     assert "every 30 minutes" in PROXY_SOURCE_LICENSES["proxmint-all"]
+
+
+def test_new_auto_tested_sources_have_urls_and_licence_notes():
+    from youtube.webdl import PROXY_SOURCE_LICENSES, PROXY_SOURCES
+
+    by_name = {name: (url, scheme) for name, url, scheme in PROXY_SOURCES}
+    assert by_name["stormsia-http"][0].endswith("/stormsia/proxy-list/main/http.txt")
+    assert by_name["proxy-monster-http"][0].endswith("/proxy-monster/free-proxy-list/main/protocols/http.txt")
+    assert by_name["hproxy-http"][0].endswith("/hproxy-com/free-proxy-list/main/http.txt")
+    assert by_name["vmheaven-http"][0].endswith("/VMHeaven.io-Free-Proxy-List/main/verified/http.txt")
+    assert by_name["bond2bill-http"][0].endswith("/bond2bill/free-proxies/main/http.txt")
+    assert by_name["proxygenerator-http"][0].endswith("/ProxyGenerator/main/Stable/http.txt")
+    assert by_name["proxygenerator-top-http"][0].endswith("/ProxyGenerator/main/MostStable/http.txt")
+    assert by_name["thordata-top-http"][0].endswith("/awesome-free-proxy-list/main/proxies/top-http.txt")
+    assert by_name["proxyscrape-socks5"][0].startswith("https://api.proxyscrape.com/v4/")
+    assert by_name["proxyscrape-socks5"][1] == "socks5"
+    for name, needle in (
+        ("stormsia-http", "every minute"),
+        ("proxy-monster-http", "every minute"),
+        ("hproxy-http", "around the clock"),
+        ("vmheaven-http", "every 15 minutes"),
+        ("bond2bill-http", "hourly"),
+        ("proxygenerator-http", "auto-updated"),
+        ("proxygenerator-top-http", "TLS"),
+        ("thordata-top-http", "daily-verified"),
+        ("proxyscrape-socks5", "every 5 minutes"),
+    ):
+        assert needle in PROXY_SOURCE_LICENSES[name]
 
 
 def test_source_fetch_failure_falls_through_to_next_source(tmp_path):
@@ -767,6 +807,63 @@ def test_silent_whisper_audio_marks_row_terminal_and_clears_cache(tmp_path, monk
     assert kept["route"] is None
     assert "no speech" in kept["transcript_error"]
     assert not (data_dir / "audio_cache" / "4a_80du_GCg").exists()
+
+
+def test_members_only_proxy_error_marks_captions_blocked_row_terminal(tmp_path, monkeypatch):
+    from youtube.proxy_pool import ProxyPoolError
+
+    transcribe_calls = _fake_transcribe(monkeypatch)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    proxy_pool = make_pool(
+        data_dir,
+        max_tries=2,
+        list_fetcher=lambda url: ["http://a:1"],
+        probe_fn=lambda proxy, vid: True,
+        attempt_fn=lambda proxy, vid, workdir: (_ for _ in ()).throw(
+            ProxyPoolError("members_only", "ERROR: Join this channel to get access to members-only content")
+        ),
+    )
+    fetcher, channel = _make_fetcher(data_dir, monkeypatch, proxy_pool=proxy_pool)
+    fetcher.catalog["4a_80du_GCg"].update(
+        {"transcript_status": "failed", "transcript_reason": "captions_blocked", "route": "whisper"}
+    )
+    outcome = fetcher.process_video("4a_80du_GCg", channel)
+    assert outcome == "unavailable"
+    assert transcribe_calls == []
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "unavailable"
+    assert kept["transcript_reason"] == "members_only"
+    assert kept["route"] is None
+    assert "members-only" in kept["transcript_error"]
+
+
+def test_whisper_video_passes_wall_deadline_to_proxy_download(tmp_path, monkeypatch):
+    transcribe_calls = _fake_transcribe(monkeypatch)
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    deadlines = []
+
+    class FakeProxyPool:
+        max_tries = 2
+        attempts_per_proxy = 2
+        exhausted = False
+        failures = 0
+        last_attempts = 0
+        last_error = ""
+        last_error_kind = ""
+
+        def download_audio(self, video_id, dest, *, expected_duration=None, deadline=None):
+            deadlines.append(deadline)
+            return make_audio(Path(dest) / f"{video_id}.m4a")
+
+    fetcher, channel = _make_fetcher(data_dir, monkeypatch, proxy_pool=FakeProxyPool())
+    fetcher.whisper_download_deadline = 1234.0
+    row = fetcher.catalog["4a_80du_GCg"]
+    outcome = fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False)
+    assert outcome == "transcript"
+    assert deadlines == [1234.0]
+    assert len(transcribe_calls) == 1
 
 
 def test_captions_blocked_row_stays_queued_when_proxy_pool_exhausted(tmp_path, monkeypatch):

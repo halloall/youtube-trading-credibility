@@ -191,7 +191,7 @@ Working rules for every agent
 - [x] Queued last-12-month uploads for the 8 zero-transcript channels as `route: whisper` using cached `/videos` + RSS (no caption retry, no paid spend)
 - [x] Added persistent `data/youtube/audio_cache/<video_id>/` reuse, `--whisper-max-videos`, and `unavailable/audio_unavailable` only after 3 exhausted proxy attempts for whisper rows
 - [x] First batch: 3 transcripts stored (布欧 2, AI賦能 1), 8.3 audio min transcribed, 8 rows unavailable after 3 tries, 523 rows left in the whisper queue overall (99 in these 8 channels); no leftover audio cache
-- [ ] Drain remaining queue. Blocker: free proxy pool yielded 3 successes in 30 queued-video attempts; refresh before each batch and keep audio cache for slow whisper runs
+- [ ] Drain remaining queue. Blocker: free proxy audio route yields about 1 audio-capable proxy per 3,000 tested (2,979 tested / 4 watch-alive / 1 audio-capable on 2026-12-31) and cannot carry the queue; free alternatives list in `docs/youtube-proxy-captions.md` is waiting on an owner decision (do not run them until the owner picks one).
 - [x] Rebuilt claims, clusters, specs (217 = 82 ready, 130 blocked, 5 no-signal), backtests, scorecards, forward bands and site from the new text (rerun after the merged Chinese precision guards)
 
 ## Next up (in order)

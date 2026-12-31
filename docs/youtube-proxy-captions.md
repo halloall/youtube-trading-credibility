@@ -345,6 +345,22 @@ Whisper audio route measurements (no paid spend; webdl off):
 | Saved-audio measured batches (back-to-back, one video per background command) | 3 transcripts: `oZKiAfWfQso` 18.89 min / 6.52 wall min / 0.345x, `D24jFFyBJCE` 19.03 / 5.83 / 0.306x, `Gaz0j4idCZo` 19.87 / 9.27 / 0.466x; total 57.79 audio min, 21.62 wall min, aggregate 0.374x, 19,379 chars; route `cache`; queue 15 -> 12 |
 | Concurrent scheduled run 52743963038 (old main, proxy route) | 4 transcripts (`oZKiAfWfQso`, `D24jFFyBJCE`, `Gaz0j4idCZo`, `5kL2vTdHqk0`): 77.54 audio min, 18.35 wall min, 0.237x, 25,845 chars; merged main: catalog 1,559 rows, 886 transcripts, 93 whisper, 12 pending whisper queue rows, 2 terminal excluded |
 
+## Free proxy audio yield and owner decision (2026-12-31)
+
+Free proxies cannot carry the whisper audio queue. The latest short refresh (probe limit 120, 25 s audio try) tested **2,979 proxies, 4 reached YouTube and 1 delivered audio** (failure reasons: bot_blocked 2, slow_download 1); wide rounds gave 0-1 audio proxy out of 7,500-7,900 tested. Yield is about **1 audio-capable proxy per 3,000 tested**, and one working proxy delivers only 1-3 videos before it fails. The queue holds 95 rows / 2,037.1 effective audio minutes. The free proxy route stays for opportunistic single videos only. **Status: waiting on an owner decision; do not run any alternative below until the owner picks one.**
+
+Free alternatives, in order of promise:
+
+1. **Apify captions actor (already wired, off).** Needs `APIFY_TOKEN` and the free-plan reset/credits; costs $0.00276 per successful transcript and the free plan covers about 1,800 transcripts/month, then paid.
+2. **Supadata generate (already wired).** Needs `SUPADATA_API_KEY`; costs 2 credits per audio minute, free plan 100 credits/month (about 50 minutes), then paid.
+3. **TubeAlfred API (already wired, off).** Needs `TUBEALFRED_API_KEY`; costs 1 credit per available transcript, free plan 50 credits/month, Creator plan $5/month for 3,500 credits.
+4. **loader.to / savenow audio (already wired, off).** Needs `VIDEODOWNLOADAPI_KEY` and `--webdl-max-requests > 0`; costs $0 for the first 25 requests on the free key, then pay-as-you-go (crypto).
+5. **YouTube Data API `captions.download` (not wired).** Needs owner OAuth and a Google Cloud project; costs $0 within the free 10,000 units/day quota, but third-party captions often need the uploader's permission.
+6. **Freebuff session on the owner's computer (residential IP, not automated).** Needs the owner to run the fetch on their machine; costs the owner's Freebuff hours, $0 cash.
+7. **Manifold MCP (evaluated, not wired).** Needs owner signup and an API key; costs 1+ credit per transcript, free plan 250 credits/month, then paid.
+
+Ruled out this pass: direct yt-dlp player clients 0/7 (bot check), Piped/Invidious endpoints 0/18 usable, and freeapi.pro (HTTP 502/401).
+
 ## Dependencies and tests
 
 - `youtube-transcript-api==1.2.6` is pinned in `pyproject.toml`, `uv.lock` and
