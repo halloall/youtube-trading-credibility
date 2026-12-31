@@ -240,6 +240,7 @@ def test_market_classes_for_daily_and_intraday():
     assert daily_market("AAPL") == "equity"
     assert intraday_market("ETH-USD") == "crypto"
     assert intraday_market("NQ") == "futures"
+    assert intraday_market("NIFTY 50") == "index"
     assert intraday_market("IWM") == "equity"
 
 
@@ -269,6 +270,17 @@ def test_futures_grid_skips_nyse_calendar():
     ts = pd.date_range("2026-12-28 15:00", periods=5, freq="5min", tz="UTC")
     rep = expected_intraday_grid(ts, "5m", market="futures")
     assert rep["calendar_skipped"] is True
+    assert rep["expected_bars"] is None
+    assert rep["missing_bars"] is None
+    assert rep["off_grid_bars"] == 0
+
+
+def test_index_grid_skips_nyse_calendar():
+    ts = pd.date_range("2026-01-05 03:45", periods=5, freq="1min", tz="UTC")
+    rep = expected_intraday_grid(ts, "1m", market="index")
+    assert rep["market"] == "index"
+    assert rep["calendar_skipped"] is True
+    assert "NSE index" in rep["calendar_note"]
     assert rep["expected_bars"] is None
     assert rep["missing_bars"] is None
     assert rep["off_grid_bars"] == 0

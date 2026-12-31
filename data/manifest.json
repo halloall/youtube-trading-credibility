@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T01:42:51+00:00",
+  "generated_at": "2026-12-31T07:37:40+00:00",
   "constituents": {
     "file": "data/universe.json",
     "retrieved_at": "2026-12-28T22:57:01+00:00",
@@ -35,10 +35,10 @@
       "interval": "1d",
       "source": "Yahoo Finance via yfinance for stored daily equities/ETFs and XRP-USD (stored as XRP); VIX index daily OHLC from Hugging Face thillsss/SPX-MES-VIX-data (VIX_daily.txt; derived OHLC bars only); BTC-USD daily: Yahoo Finance for history before 2017-08-17 and Binance BTCUSDT 1d klines (data-api.binance.vision, UTC 00:00-23:59) from 2017-08-17.",
       "pull_time": "2026-12-30T03:56:12+00:00",
-      "rows": 4550447,
+      "rows": 4554694,
       "date_range": [
         "1962-01-02",
-        "2026-12-29"
+        "2026-12-30"
       ],
       "symbols": [
         "A",
@@ -508,6 +508,7 @@
         "TMUS",
         "TPL",
         "TPR",
+        "TQQQ",
         "TRGP",
         "TRI",
         "TRMB",
@@ -579,8 +580,8 @@
         "ZBRA",
         "ZTS"
       ],
-      "symbol_count": 537,
-      "requested_symbol_count": 537,
+      "symbol_count": 538,
+      "requested_symbol_count": 538,
       "missing_requested_symbols": [],
       "failed_symbols": [],
       "partial": false,
@@ -636,7 +637,8 @@
         "repaired 14 daily rows on 2026-12-28 where Yahoo open/close fell outside high/low: high/low widened to contain open/close; open/close unchanged (full-build count; a fresh Yahoo pull on 2026-12-30 no longer shows the violation)",
         "Close-only rows (open == high == low == close) stay in the daily files unchanged. They are valid for close-to-close and adj_close rules only. Rules that use open, high, low, intraday range or volume must treat close-only rows as unusable and skip them. No open/high/low values are invented.",
         "HUBB and NVR pre-split periods are excluded from backtests through manifest datasets.daily_us_stocks.exclusions (HUBB start_date/split_date 1994-10-31, NVR 1993-10-01); both symbols stay in the daily files unchanged.",
-        "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md)."
+        "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md).",
+        "Added 2026-12-31: TQQQ daily bars, full history from Yahoo Finance via yfinance (split-adjusted OHLC, Yahoo Adj Close split and dividend adjusted; same method as the other daily series); 4247 rows, 2010-02-11..2026-12-30, Parquet zstd 17."
       ],
       "close_only_rule": {
         "definition": "open == high == low == close",
@@ -697,11 +699,6 @@
         "specs_touching_before_2000_rows": 5,
         "specs_touching_before_2000_rows_detail": "AAPL 28 rows x 3 specs, MLM 33 rows x 1 spec, ES 4 rows x 1 spec; all 5 are ready and use signal_bar_extreme (needs signal-bar high/low for the stop). 8 more blocked specs reference those tickers but have no executable blocks. docs/data-quality.md"
       },
-      "venue_notes": {
-        "BTC-USD": "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md).",
-        "primary_daily_venue_BTC-USD": "Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo only before 2017-08-17"
-      },
-      "updated_at": "2026-12-30T03:56:12+00:00",
       "exclusions": {
         "HUBB": {
           "start_date": "1994-10-31",
@@ -713,7 +710,12 @@
           "split_date": "1993-10-01",
           "reason": "Exclude pre-1993-10-01 rows: 27.33x jump from NVR L.P. to NVR, Inc.; earlier unit prices are not comparable."
         }
-      }
+      },
+      "venue_notes": {
+        "BTC-USD": "BTC-USD daily primary series is Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo Finance BTC-USD is kept only for history before 2017-08-17 (2014-09-17..2017-08-16). Reason: the old Yahoo daily series differed >1% from Binance 5m on 224/3,421 common days (max 10.52%); the rebuilt daily series differs >1% on 0/3,421 days (max 0.5062%). Binance 1d matches the 5m/1m venue (see docs/data-quality.md).",
+        "primary_daily_venue_BTC-USD": "Binance BTCUSDT 1d klines (UTC 00:00-23:59) from 2017-08-17; Yahoo only before 2017-08-17"
+      },
+      "updated_at": "2026-12-31T07:35:34+00:00"
     },
     "intraday_5m_SPY": {
       "path": "data/intraday/interval=5m/symbol=SPY/part.parquet",
@@ -9271,6 +9273,553 @@
         "symbol": "ANET"
       },
       "updated_at": "2026-12-31T01:42:51+00:00"
+    },
+    "intraday_4h_BTC-USD": {
+      "path": "data/intraday/interval=4h/symbol=BTC-USD/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "4h",
+      "symbol": "BTC-USD",
+      "sources": [
+        {
+          "name": "Binance public REST API klines (BTCUSDT interval=4h)",
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "symbol": "BTCUSDT",
+          "interval": "4h",
+          "license": "Binance public market data (free, no key)",
+          "rows": 20522,
+          "range": [
+            "2017-08-17T04:00:00+00:00",
+            "2026-12-31T00:00:00+00:00"
+          ]
+        }
+      ],
+      "pull_time": "2026-12-31T07:35:34+00:00",
+      "rows": 20522,
+      "date_range": [
+        "2017-08-17T04:00:00+00:00",
+        "2026-12-31T00:00:00+00:00"
+      ],
+      "symbols": [
+        "BTC-USD"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "Full Binance BTCUSDT 4h history from the first kline (2017-08-17T04:00Z); 24/7 bars; the still-open current bar is dropped; missing bars are exchange gaps and no bars are filled or invented.",
+        "Snapshot end requested at 2026-12-31T04:00:00+00:00; the bar at the end boundary is included only when it is complete at pull time."
+      ],
+      "utc": true,
+      "volume_dtype": "float64",
+      "gaps_noted": {
+        "method": "24/7 grid, one bar per interval",
+        "expected_bars": 20538,
+        "missing_bars": 16,
+        "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled."
+      },
+      "validation": {
+        "grid": "24/7, one 4h bar per interval, UTC epoch aligned",
+        "expected_bars": 20538,
+        "missing_bars": 16,
+        "missing_examples": [
+          "2018-02-08T04:00:00+00:00",
+          "2018-02-08T08:00:00+00:00",
+          "2018-02-08T12:00:00+00:00",
+          "2018-02-08T16:00:00+00:00",
+          "2018-02-08T20:00:00+00:00"
+        ],
+        "off_grid_bars": 0,
+        "off_grid_examples": [],
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 1,
+        "problems": []
+      },
+      "fetch": {
+        "pass": "market_data_additions_2026_12_31",
+        "source": "binance_public_klines",
+        "binance_symbol": "BTCUSDT",
+        "interval": "4h",
+        "rows": 20522,
+        "first_bar": "2017-08-17T04:00:00+00:00",
+        "last_bar": "2026-12-31T00:00:00+00:00",
+        "requested_end_utc": "2026-12-31T04:00:00+00:00",
+        "incomplete_bar_rule": "drop bars where open_time + 4h > pull time"
+      },
+      "updated_at": "2026-12-31T07:35:38+00:00"
+    },
+    "intraday_1m_NIFTY 50": {
+      "path": "data/intraday/interval=1m/symbol=NIFTY 50/part.parquet",
+      "layout": "data/intraday/interval=XX/symbol=XXX/part.parquet",
+      "interval": "1m",
+      "symbol": "NIFTY 50",
+      "sources": [
+        {
+          "name": "Hugging Face Juhimishra/msx-india-nifty50 NIFTY 50 1-minute bars (CC0 1.0, public, no key)",
+          "url": "https://huggingface.co/datasets/Juhimishra/msx-india-nifty50",
+          "files": "days/YYYY/YYYY-MM-DD.csv.gz (NIFTY 50 index rows only)",
+          "license": "CC0 1.0 (public domain)",
+          "upstream_source": "Kaggle debashis74017 1-minute NSE data (CC0), adjusted for splits and bonuses",
+          "rows": 1048734,
+          "range": [
+            "2015-01-09T03:45:00+00:00",
+            "2026-05-15T07:50:00+00:00"
+          ],
+          "day_files": 2809
+        }
+      ],
+      "pull_time": "2026-12-31T07:35:38+00:00",
+      "rows": 1048734,
+      "date_range": [
+        "2015-01-09T03:45:00+00:00",
+        "2026-05-15T07:50:00+00:00"
+      ],
+      "symbols": [
+        "NIFTY 50"
+      ],
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "symbol"
+      ],
+      "compression": {
+        "codec": "zstd",
+        "level": 17
+      },
+      "failed_sources": [],
+      "partial": false,
+      "notes": [
+        "NIFTY 50 index 1-minute bars from Hugging Face Juhimishra/msx-india-nifty50 (2809 day files, 2015-01-09..2026-05-15); CC0 1.0, public, no key.",
+        "Source prices are paise (integer): divided by 100 to index points. Source time is the minute start in IST: converted to UTC. Volume is 0 for the index. Only NIFTY 50 index rows are kept; other symbols in the day files are not copied.",
+        "Source duplicate NIFTY 50 timestamps were dropped (keep last row) by the shared normaliser: 4 row(s) dropped.",
+        "Short sessions and gaps are kept as stored (no fill, no interpolation): 33 day(s) below the day's expected bars, 1177 bars vs 375 bars per regular NSE session. Muhurat/special sessions kept (11): 2015-11-11 17:30-18:44 IST (72 bars), 2016-10-30 18:30-19:15 IST (46 bars), 2017-10-19 18:30-19:29 IST (60 bars), 2018-11-07 17:30-18:29 IST (60 bars), 2019-10-27 18:15-19:14 IST (60 bars), 2020-11-14 18:15-19:14 IST (60 bars), 2021-11-04 18:15-19:14 IST (60 bars), 2022-10-24 18:15-19:14 IST (60 bars), 2023-11-12 18:15-19:14 IST (60 bars), 2024-11-01 18:00-18:59 IST (60 bars), 2025-10-21 13:45-14:44 IST (60 bars). The source dataset ends 2026-05-15."
+      ],
+      "utc": true,
+      "volume_dtype": "int64",
+      "gaps_noted": {
+        "method": "NSE regular session (09:15-15:30 IST), 375 bars per full day; known Muhurat/special sessions use their own local bar windows",
+        "trading_days": 2809,
+        "regular_expected_bars_per_day": 375,
+        "special_sessions": [
+          {
+            "date": "2015-11-11",
+            "bars": 72,
+            "expected_bars": 75
+          },
+          {
+            "date": "2016-10-30",
+            "bars": 46,
+            "expected_bars": 46
+          },
+          {
+            "date": "2017-10-19",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2018-11-07",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2019-10-27",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2020-11-14",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2021-11-04",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2022-10-24",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2023-11-12",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2024-11-01",
+            "bars": 60,
+            "expected_bars": 60
+          },
+          {
+            "date": "2025-10-21",
+            "bars": 60,
+            "expected_bars": 60
+          }
+        ],
+        "special_session_days": 11,
+        "short_days": 33,
+        "short_day_examples": {
+          "2015-01-19": 364,
+          "2015-03-13": 355,
+          "2015-03-16": 355,
+          "2015-07-20": 370,
+          "2015-08-24": 371,
+          "2015-09-02": 367,
+          "2015-09-07": 367,
+          "2015-09-16": 374
+        },
+        "missing_bars_vs_full_days": 1177,
+        "note": "Short days include exchange early closes, special sessions (Muhurat/Saturday) and upstream gaps. Index volume is 0. Bars are never filled or invented."
+      },
+      "validation": {
+        "rows": 1048734,
+        "first_bar": "2015-01-09T03:45:00+00:00",
+        "last_bar": "2026-05-15T07:50:00+00:00",
+        "first_session": "2015-01-09",
+        "last_session": "2026-05-15",
+        "trading_days": 2809,
+        "expected_bars_per_full_day": 375,
+        "special_session_days": [
+          {
+            "date": "2015-11-11",
+            "bars": 72,
+            "expected_bars": 75,
+            "missing_bars": 3,
+            "first_local": "17:30",
+            "last_local": "18:44",
+            "window_local": "17:30-18:44"
+          },
+          {
+            "date": "2016-10-30",
+            "bars": 46,
+            "expected_bars": 46,
+            "missing_bars": 0,
+            "first_local": "18:30",
+            "last_local": "19:15",
+            "window_local": "18:30-19:15"
+          },
+          {
+            "date": "2017-10-19",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:30",
+            "last_local": "19:29",
+            "window_local": "18:30-19:29"
+          },
+          {
+            "date": "2018-11-07",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "17:30",
+            "last_local": "18:29",
+            "window_local": "17:30-18:29"
+          },
+          {
+            "date": "2019-10-27",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2020-11-14",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2021-11-04",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2022-10-24",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2023-11-12",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2024-11-01",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:00",
+            "last_local": "18:59",
+            "window_local": "18:00-18:59"
+          },
+          {
+            "date": "2025-10-21",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "13:45",
+            "last_local": "14:44",
+            "window_local": "13:45-14:44"
+          }
+        ],
+        "special_session_count": 11,
+        "special_session_missing_bars": 3,
+        "short_days": [
+          {
+            "date": "2015-01-19",
+            "bars": 364,
+            "expected_bars": 375,
+            "missing_bars": 11
+          },
+          {
+            "date": "2015-03-13",
+            "bars": 355,
+            "expected_bars": 375,
+            "missing_bars": 20
+          },
+          {
+            "date": "2015-03-16",
+            "bars": 355,
+            "expected_bars": 375,
+            "missing_bars": 20
+          },
+          {
+            "date": "2015-07-20",
+            "bars": 370,
+            "expected_bars": 375,
+            "missing_bars": 5
+          },
+          {
+            "date": "2015-08-24",
+            "bars": 371,
+            "expected_bars": 375,
+            "missing_bars": 4
+          },
+          {
+            "date": "2015-09-02",
+            "bars": 367,
+            "expected_bars": 375,
+            "missing_bars": 8
+          },
+          {
+            "date": "2015-09-07",
+            "bars": 367,
+            "expected_bars": 375,
+            "missing_bars": 8
+          },
+          {
+            "date": "2015-09-16",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2015-09-18",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2015-09-23",
+            "bars": 373,
+            "expected_bars": 375,
+            "missing_bars": 2
+          },
+          {
+            "date": "2015-11-11",
+            "bars": 72,
+            "expected_bars": 75,
+            "missing_bars": 3
+          },
+          {
+            "date": "2015-12-22",
+            "bars": 357,
+            "expected_bars": 375,
+            "missing_bars": 18
+          },
+          {
+            "date": "2017-02-21",
+            "bars": 336,
+            "expected_bars": 375,
+            "missing_bars": 39
+          },
+          {
+            "date": "2019-04-18",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2019-08-02",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2019-09-18",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2019-09-23",
+            "bars": 361,
+            "expected_bars": 375,
+            "missing_bars": 14
+          },
+          {
+            "date": "2020-02-13",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2020-03-04",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2020-08-27",
+            "bars": 373,
+            "expected_bars": 375,
+            "missing_bars": 2
+          },
+          {
+            "date": "2020-11-02",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2021-02-24",
+            "bars": 54,
+            "expected_bars": 375,
+            "missing_bars": 321
+          },
+          {
+            "date": "2021-12-20",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2022-03-07",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2023-06-05",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2023-06-14",
+            "bars": 368,
+            "expected_bars": 375,
+            "missing_bars": 7
+          },
+          {
+            "date": "2023-07-12",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2023-07-24",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2023-08-07",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2024-03-02",
+            "bars": 105,
+            "expected_bars": 375,
+            "missing_bars": 270
+          },
+          {
+            "date": "2024-04-23",
+            "bars": 369,
+            "expected_bars": 375,
+            "missing_bars": 6
+          },
+          {
+            "date": "2024-05-18",
+            "bars": 105,
+            "expected_bars": 375,
+            "missing_bars": 270
+          },
+          {
+            "date": "2026-05-15",
+            "bars": 246,
+            "expected_bars": 375,
+            "missing_bars": 129
+          }
+        ],
+        "short_day_count": 33,
+        "missing_bars_vs_full_days": 1177,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 1048734,
+        "high_equals_low_bars": 317,
+        "problems": []
+      },
+      "fetch": {
+        "pass": "market_data_additions_2026_12_31",
+        "source": "hf_juhimishra_msx_india_nifty50",
+        "dataset": "Juhimishra/msx-india-nifty50",
+        "license": "CC0 1.0 (public domain)",
+        "day_files": 2809,
+        "days_with_nifty_rows": 2809,
+        "duplicates_dropped": 4,
+        "price_unit_conversion": "paise / 100",
+        "timezone_conversion": "Asia/Kolkata (IST) -> UTC",
+        "index_volume_zero": true,
+        "symbol_filter": "NIFTY 50",
+        "special_sessions": "NSE Muhurat/special local bar windows kept as stored; see validation.special_session_days"
+      },
+      "updated_at": "2026-12-31T07:37:40+00:00"
     }
   },
   "samples": {
@@ -9408,7 +9957,10 @@
     "intraday.4h.ETH-USD": "Binance ETHUSDT klines (data-api.binance.vision)",
     "daily.us_equities": "Yahoo Finance via yfinance",
     "daily.VIX": "Hugging Face thillsss/SPX-MES-VIX-data VIX_daily.txt",
-    "daily.BTC-USD.history_before_2017_08": "Yahoo Finance BTC-USD (UTC day close), 2014-09-17..2017-08-16"
+    "daily.BTC-USD.history_before_2017_08": "Yahoo Finance BTC-USD (UTC day close), 2014-09-17..2017-08-16",
+    "daily.TQQQ": "Yahoo Finance via yfinance (daily; split-adjusted OHLC, Adj Close split and dividend adjusted)",
+    "intraday.4h.BTC-USD": "Binance BTCUSDT 4h klines (data-api.binance.vision)",
+    "intraday.1m.NIFTY 50": "Hugging Face Juhimishra/msx-india-nifty50 (CC0 1.0), NIFTY 50 index 1-minute bars"
   },
   "quality_pass_2026_12_30": {
     "script": "scripts/data/fix_quality_flags.py",
@@ -12191,5 +12743,392 @@
       "TSLA"
     ],
     "doc": "docs/equity-backtest.md"
+  },
+  "market_data_additions_2026_12_31": {
+    "TQQQ_daily": {
+      "symbol": "TQQQ",
+      "path": "data/daily/ticker=TQQQ/part.parquet",
+      "rows": 4247,
+      "first": "2010-02-11",
+      "last": "2026-12-30",
+      "size_bytes": 132739,
+      "source": "Yahoo Finance via yfinance, period=max, auto_adjust=False; Yahoo Adj Close",
+      "license": "Yahoo Finance public data (unofficial, free)",
+      "adjustment": "Yahoo split-adjusted OHLC; Adj Close split and dividend adjusted",
+      "validation": {
+        "problems": []
+      }
+    },
+    "BTC-USD_4h": {
+      "symbol": "BTC-USD",
+      "interval": "4h",
+      "path": "data/intraday/interval=4h/symbol=BTC-USD/part.parquet",
+      "rows": 20522,
+      "first": "2017-08-17T04:00:00+00:00",
+      "last": "2026-12-31T00:00:00+00:00",
+      "size_bytes": 683673,
+      "source": "Binance public REST API klines (BTCUSDT interval=4h)",
+      "source_url": "https://data-api.binance.vision/api/v3/klines",
+      "license": "Binance public market data (free, no key)",
+      "validation": {
+        "grid": "24/7, one 4h bar per interval, UTC epoch aligned",
+        "expected_bars": 20538,
+        "missing_bars": 16,
+        "missing_examples": [
+          "2018-02-08T04:00:00+00:00",
+          "2018-02-08T08:00:00+00:00",
+          "2018-02-08T12:00:00+00:00",
+          "2018-02-08T16:00:00+00:00",
+          "2018-02-08T20:00:00+00:00"
+        ],
+        "off_grid_bars": 0,
+        "off_grid_examples": [],
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 1,
+        "problems": []
+      }
+    },
+    "NIFTY_50_1m": {
+      "symbol": "NIFTY 50",
+      "interval": "1m",
+      "path": "data/intraday/interval=1m/symbol=NIFTY 50/part.parquet",
+      "rows": 1048734,
+      "first": "2015-01-09T03:45:00+00:00",
+      "last": "2026-05-15T07:50:00+00:00",
+      "size_bytes": 13226386,
+      "source": "Hugging Face Juhimishra/msx-india-nifty50 NIFTY 50 1-minute bars (CC0 1.0, public, no key)",
+      "source_url": "https://huggingface.co/datasets/Juhimishra/msx-india-nifty50",
+      "license": "CC0 1.0 (public domain)",
+      "day_files": 2809,
+      "validation": {
+        "rows": 1048734,
+        "first_bar": "2015-01-09T03:45:00+00:00",
+        "last_bar": "2026-05-15T07:50:00+00:00",
+        "first_session": "2015-01-09",
+        "last_session": "2026-05-15",
+        "trading_days": 2809,
+        "expected_bars_per_full_day": 375,
+        "special_session_days": [
+          {
+            "date": "2015-11-11",
+            "bars": 72,
+            "expected_bars": 75,
+            "missing_bars": 3,
+            "first_local": "17:30",
+            "last_local": "18:44",
+            "window_local": "17:30-18:44"
+          },
+          {
+            "date": "2016-10-30",
+            "bars": 46,
+            "expected_bars": 46,
+            "missing_bars": 0,
+            "first_local": "18:30",
+            "last_local": "19:15",
+            "window_local": "18:30-19:15"
+          },
+          {
+            "date": "2017-10-19",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:30",
+            "last_local": "19:29",
+            "window_local": "18:30-19:29"
+          },
+          {
+            "date": "2018-11-07",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "17:30",
+            "last_local": "18:29",
+            "window_local": "17:30-18:29"
+          },
+          {
+            "date": "2019-10-27",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2020-11-14",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2021-11-04",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2022-10-24",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2023-11-12",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:15",
+            "last_local": "19:14",
+            "window_local": "18:15-19:14"
+          },
+          {
+            "date": "2024-11-01",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "18:00",
+            "last_local": "18:59",
+            "window_local": "18:00-18:59"
+          },
+          {
+            "date": "2025-10-21",
+            "bars": 60,
+            "expected_bars": 60,
+            "missing_bars": 0,
+            "first_local": "13:45",
+            "last_local": "14:44",
+            "window_local": "13:45-14:44"
+          }
+        ],
+        "special_session_count": 11,
+        "special_session_missing_bars": 3,
+        "short_days": [
+          {
+            "date": "2015-01-19",
+            "bars": 364,
+            "expected_bars": 375,
+            "missing_bars": 11
+          },
+          {
+            "date": "2015-03-13",
+            "bars": 355,
+            "expected_bars": 375,
+            "missing_bars": 20
+          },
+          {
+            "date": "2015-03-16",
+            "bars": 355,
+            "expected_bars": 375,
+            "missing_bars": 20
+          },
+          {
+            "date": "2015-07-20",
+            "bars": 370,
+            "expected_bars": 375,
+            "missing_bars": 5
+          },
+          {
+            "date": "2015-08-24",
+            "bars": 371,
+            "expected_bars": 375,
+            "missing_bars": 4
+          },
+          {
+            "date": "2015-09-02",
+            "bars": 367,
+            "expected_bars": 375,
+            "missing_bars": 8
+          },
+          {
+            "date": "2015-09-07",
+            "bars": 367,
+            "expected_bars": 375,
+            "missing_bars": 8
+          },
+          {
+            "date": "2015-09-16",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2015-09-18",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2015-09-23",
+            "bars": 373,
+            "expected_bars": 375,
+            "missing_bars": 2
+          },
+          {
+            "date": "2015-11-11",
+            "bars": 72,
+            "expected_bars": 75,
+            "missing_bars": 3
+          },
+          {
+            "date": "2015-12-22",
+            "bars": 357,
+            "expected_bars": 375,
+            "missing_bars": 18
+          },
+          {
+            "date": "2017-02-21",
+            "bars": 336,
+            "expected_bars": 375,
+            "missing_bars": 39
+          },
+          {
+            "date": "2019-04-18",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2019-08-02",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2019-09-18",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2019-09-23",
+            "bars": 361,
+            "expected_bars": 375,
+            "missing_bars": 14
+          },
+          {
+            "date": "2020-02-13",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2020-03-04",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2020-08-27",
+            "bars": 373,
+            "expected_bars": 375,
+            "missing_bars": 2
+          },
+          {
+            "date": "2020-11-02",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2021-02-24",
+            "bars": 54,
+            "expected_bars": 375,
+            "missing_bars": 321
+          },
+          {
+            "date": "2021-12-20",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2022-03-07",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2023-06-05",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2023-06-14",
+            "bars": 368,
+            "expected_bars": 375,
+            "missing_bars": 7
+          },
+          {
+            "date": "2023-07-12",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2023-07-24",
+            "bars": 372,
+            "expected_bars": 375,
+            "missing_bars": 3
+          },
+          {
+            "date": "2023-08-07",
+            "bars": 374,
+            "expected_bars": 375,
+            "missing_bars": 1
+          },
+          {
+            "date": "2024-03-02",
+            "bars": 105,
+            "expected_bars": 375,
+            "missing_bars": 270
+          },
+          {
+            "date": "2024-04-23",
+            "bars": 369,
+            "expected_bars": 375,
+            "missing_bars": 6
+          },
+          {
+            "date": "2024-05-18",
+            "bars": 105,
+            "expected_bars": 375,
+            "missing_bars": 270
+          },
+          {
+            "date": "2026-05-15",
+            "bars": 246,
+            "expected_bars": 375,
+            "missing_bars": 129
+          }
+        ],
+        "short_day_count": 33,
+        "missing_bars_vs_full_days": 1177,
+        "duplicate_timestamps": 0,
+        "zero_volume_bars": 1048734,
+        "high_equals_low_bars": 317,
+        "problems": []
+      }
+    },
+    "pass": "market_data_additions_2026_12_31",
+    "script": "scripts/data/build_market_data_additions.py",
+    "free_only": true,
+    "paid_spend_usd": 0,
+    "login_required": false,
+    "sources": {
+      "TQQQ_daily": "Yahoo Finance via yfinance (free, no key); Hugging Face checked first, no permissive public full-history TQQQ file found",
+      "BTC-USD_4h": "Binance public klines BTCUSDT 4h via data-api.binance.vision (free, no key)",
+      "NIFTY_50_1m": "Hugging Face Juhimishra/msx-india-nifty50 (CC0 1.0, public, no key), NIFTY 50 index rows from day CSV.gz files"
+    },
+    "updated_at": "2026-12-31T07:37:40+00:00"
   }
 }

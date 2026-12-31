@@ -106,6 +106,11 @@ def evaluate_intraday(df: pd.DataFrame, interval: str, symbol: str, calendar_nam
         checks["grid_alignment"] = "n/a"
         checks["session_coverage"] = "n/a"
         checks["gaps"] = "n/a"
+    elif market == "index":
+        checks["calendar_anomalies"] = "n/a"
+        checks["grid_alignment"] = status(grid["off_grid_bars"] == 0)
+        checks["session_coverage"] = "n/a"
+        checks["gaps"] = "n/a"
     else:
         checks["calendar_anomalies"] = status(grid["outside_session_bars"] == 0 and grid["holiday_bars"] == 0 and grid["off_grid_bars"] == 0) if market == "equity" else "PASS"
         checks["grid_alignment"] = status(grid["off_grid_bars"] == 0)
@@ -270,6 +275,8 @@ def run(root: Path, calendar_name: str = "XNYS") -> dict:
             notes = []
             if entry["market"] == "futures":
                 notes.append("futures series (CME hours): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied")
+            elif entry["market"] == "index":
+                notes.append("NSE index series (09:15-15:30 IST): NYSE calendar, session-grid and gap checks not applied; schema, duplicates, timezone, OHLC, volume and jump checks applied; zero volume is expected for an index (WARN only)")
             elif entry["market"] == "equity":
                 notes.append(f"calendar={calendar_name}; sessions expected={g['trading_days_expected']} covered={g['trading_days_covered']} missing={g['trading_days_missing']}")
                 notes.append(f"bars expected={g['expected_bars']} in grid={g['bars_in_grid']} outside session={g['outside_session_bars']} holiday={g['holiday_bars']} off-grid={g['off_grid_bars']}")

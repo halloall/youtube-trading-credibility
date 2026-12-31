@@ -375,12 +375,23 @@ def render_sections(audit: dict[str, Any]) -> str:
         "win rate, profit factor or return at 5 bp or 2 bp, no agree/disagree count and no top three by our profit factor."
     )
     lines.append("")
-    lines.append(
-        f"Our data: {audit['total'] - audit['our_data_missing']} of {audit['total']} tests use a series we store "
-        f"(SPY daily, QQQ daily or BTC-USD daily); {audit['our_data_missing']} use a series we do not store "
-        f"({', '.join(audit['our_data_missing_labels'])}). Even if litmustrade stated those rules, those tests "
-        "could not be compared on our data without a new data pull."
+    stored_series = (
+        "SPY daily, QQQ daily and BTC-USD daily; plus TQQQ daily, BTC-USD 4-hour and "
+        "NIFTY 50 1-minute added 2026-12-31"
     )
+    if audit["our_data_missing"]:
+        lines.append(
+            f"Our data: {audit['total'] - audit['our_data_missing']} of {audit['total']} tests use a series we store "
+            f"({stored_series}); {audit['our_data_missing']} use a series we do not store "
+            f"({', '.join(audit['our_data_missing_labels'])}). Even if litmustrade stated those rules, those tests "
+            "could not be compared on our data without a new data pull."
+        )
+    else:
+        lines.append(
+            f"Our data: all {audit['total']} of {audit['total']} tests use a series we store "
+            f"({stored_series}). Even if litmustrade stated those rules, the tests would still need the "
+            "exact entry, exit and stop rules (paid report only) before they could be run."
+        )
     lines.append("")
     comparison_rows: list[list[str]] = []
     for row in audit["tests"]:

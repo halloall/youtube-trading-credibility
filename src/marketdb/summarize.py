@@ -10,6 +10,49 @@ from .manifest import now_utc
 
 INTERVAL_MINUTES = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240}
 EXPECTED_EQUITY_BARS = {"1m": 390, "5m": 78, "15m": 26, "1h": 7, "4h": 2}
+EXPECTED_NSE_BARS = {"1m": 375}
+# NSE index series use the 09:15-15:30 IST session, not the NYSE calendar.
+NSE_INDEX_SYMBOLS = frozenset({"NIFTY 50"})
+NSE_REGULAR_START_MIN = 9 * 60 + 15
+NSE_REGULAR_END_MIN = 15 * 60 + 30  # exclusive: last regular 1m bar starts 15:29
+NSE_FULL_DAY_BARS = 375
+# NSE Muhurat / special sessions present in the NIFTY 50 source. Values are the
+# inclusive local (Asia/Kolkata) bar windows seen in the source; bars are never filled.
+NSE_SPECIAL_SESSIONS = {
+    "2015-11-11": ("17:30", "18:44"),
+    "2016-10-30": ("18:30", "19:15"),
+    "2017-10-19": ("18:30", "19:29"),
+    "2018-11-07": ("17:30", "18:29"),
+    "2019-10-27": ("18:15", "19:14"),
+    "2020-11-14": ("18:15", "19:14"),
+    "2021-11-04": ("18:15", "19:14"),
+    "2022-10-24": ("18:15", "19:14"),
+    "2023-11-12": ("18:15", "19:14"),
+    "2024-11-01": ("18:00", "18:59"),
+    "2025-10-21": ("13:45", "14:44"),
+}
+
+
+def hhmm_to_minutes(value: str) -> int:
+    hour, minute = value.split(":")
+    return int(hour) * 60 + int(minute)
+
+
+def nse_session_window(day: str) -> tuple[int, int]:
+    """Inclusive local minute window for an NSE index day (special session or regular)."""
+    if day in NSE_SPECIAL_SESSIONS:
+        start, end = NSE_SPECIAL_SESSIONS[day]
+        return hhmm_to_minutes(start), hhmm_to_minutes(end)
+    return NSE_REGULAR_START_MIN, NSE_REGULAR_END_MIN - 1
+
+
+def nse_expected_bars_for_day(day: str, interval: str = "1m") -> int:
+    if interval != "1m":
+        return EXPECTED_NSE_BARS.get(interval, NSE_FULL_DAY_BARS)
+    if day in NSE_SPECIAL_SESSIONS:
+        start, end = nse_session_window(day)
+        return end - start + 1
+    return NSE_FULL_DAY_BARS
 
 
 def _iso(value) -> str | None:
@@ -154,6 +197,52 @@ def scan_intraday(
             "expected_bars": expected,
             "missing_bars": int(missing),
             "note": "Crypto trades 24/7. Missing bars come from exchange downtime or upstream gaps; none are filled.",
+        }
+    elif symbol in NSE_INDEX_SYMBOLS:
+        expected_per_day = (
+            int(expected_bars_per_day)
+            if expected_bars_per_day is not None
+            else EXPECTED_NSE_BARS.get(interval, NSE_FULL_DAY_BARS)
+        )
+        local_dates = ts.dt.tz_convert("Asia/Kolkata").dt.date.astype(str)
+        by_day = local_dates.value_counts().sort_index()
+        expected_map = {
+            str(day): (
+                expected_per_day
+                if interval != "1m"
+                else nse_expected_bars_for_day(str(day), interval)
+            )
+            for day in by_day.index
+        }
+        short = {
+            str(day): int(count)
+            for day, count in by_day.items()
+            if int(count) < expected_map[str(day)]
+        }
+        special = [
+            {
+                "date": day,
+                "bars": int(by_day.get(day, 0)),
+                "expected_bars": nse_expected_bars_for_day(day, interval),
+            }
+            for day in sorted(NSE_SPECIAL_SESSIONS)
+            if int(by_day.get(day, 0)) > 0
+        ]
+        entry["gaps_noted"] = {
+            "method": (
+                f"NSE regular session (09:15-15:30 IST), {expected_per_day} bars per full day; "
+                "known Muhurat/special sessions use their own local bar windows"
+            ),
+            "trading_days": int(len(by_day)),
+            "regular_expected_bars_per_day": expected_per_day,
+            "special_sessions": special,
+            "special_session_days": len(special),
+            "short_days": len(short),
+            "short_day_examples": dict(list(short.items())[:8]),
+            "missing_bars_vs_full_days": int(
+                sum(expected_map[str(day)] - int(count) for day, count in by_day.items() if int(count) < expected_map[str(day)])
+            ),
+            "note": "Short days include exchange early closes, special sessions (Muhurat/Saturday) and upstream gaps. Index volume is 0. Bars are never filled or invented.",
         }
     else:
         expected_per_day = (

@@ -175,8 +175,10 @@ def test_proof_rule_audit_covers_all_25_unique_proof_tests():
     assert audit["compared"] == 0
     assert audit["agree"] == 0 and audit["disagree"] == 0 and audit["different_data"] == 0
     assert audit["not_runnable"] == 25
-    assert audit["our_data_missing"] == 5
-    assert audit["our_data_missing_labels"] == ["BTC-USD 4-hour", "Nifty 50 1-min", "TQQQ daily"]
+    assert audit["our_data_missing"] == 0
+    assert audit["our_data_missing_labels"] == []
+    assert all(t["our_data"] == "stored" for t in audit["tests"])
+    assert all(t["our_data_label"] in {"SPY daily", "QQQ daily", "BTC-USD daily", "BTC-USD 4-hour", "TQQQ daily", "Nifty 50 1-min"} for t in audit["tests"])
     assert audit["top3_5bp"] == [] and audit["top3_2bp"] == []
     assert [t["lead_slug"] for t in audit["tests"]][:3] == ["tradingwithfyers", "marvin3209", "pursuitofedge"]
     assert all(t["status"] == "not runnable as stated" for t in audit["tests"])
@@ -209,6 +211,8 @@ def test_proof_rule_audit_renders_not_runnable_comparison():
     assert "## Proof tests: our result against litmustrade" in section
     assert "**Runnable as stated: 0 of 25.**" in section
     assert "**Compared: 0 of 25 — agree 0, disagree 0, different data 0, not runnable 25.**" in section
+    assert "Our data: all 25 of 25 tests use a series we store" in section
+    assert "TQQQ daily, BTC-USD 4-hour and NIFTY 50 1-minute" in section
     assert "| 25 | Turtle / Donchian |" in section
     assert "Buy the open 2% under the close 2 days ago" in section
     assert "not runnable as stated" in section

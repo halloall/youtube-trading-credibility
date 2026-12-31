@@ -31,6 +31,8 @@ CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "BTCUSD", "ETHUSD"}
 NON_NYSE_DAILY = {"DXY", "EURUSD", "VIX"}
 # Intraday futures series (CME hours, not the NYSE regular session).
 FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
+# Intraday NSE index series (09:15-15:30 IST, not the NYSE regular session).
+INDEX_SYMBOLS = {"NIFTY 50"}
 # Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
 CLOSE_ONLY_END = "2000-01-01"
 
@@ -45,11 +47,13 @@ def daily_market(ticker: str) -> str:
 
 
 def intraday_market(symbol: str) -> str:
-    """Market class for an intraday symbol: crypto (24/7), futures or equity (NYSE)."""
+    """Market class for an intraday symbol: crypto (24/7), futures, NSE index or equity (NYSE)."""
     if symbol in CRYPTO_SYMBOLS:
         return "crypto"
     if symbol in FUTURES_SYMBOLS:
         return "futures"
+    if symbol in INDEX_SYMBOLS:
+        return "index"
     return "equity"
 
 
@@ -206,11 +210,16 @@ def expected_intraday_grid(ts_utc: pd.DatetimeIndex, interval: str, market: str 
     """
     step = FREQ[interval]
     ts = pd.DatetimeIndex(ts_utc)
-    if market == "futures":
+    if market in ("futures", "index"):
+        note = (
+            "futures use CME hours, not the NYSE regular session; calendar and session-grid checks are not applied"
+            if market == "futures"
+            else "NSE index uses 09:15-15:30 IST, not the NYSE calendar; calendar and session-grid checks are not applied"
+        )
         return {
-            "market": "futures",
+            "market": market,
             "calendar_skipped": True,
-            "calendar_note": "futures use CME hours, not the NYSE regular session; calendar and session-grid checks are not applied",
+            "calendar_note": note,
             "expected_bars": None,
             "present_bars": int(len(ts)),
             "bars_in_grid": None,

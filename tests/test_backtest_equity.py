@@ -230,7 +230,7 @@ def test_equity_one_hour_real_data_and_missing_symbols():
     assert "IWM" not in coverage["missing"]
     assert "QQQ" not in coverage["missing"] and "SPY" not in coverage["missing"]
     assert coverage["missing_count"] == coverage["daily_equity_count"] - 43
-    assert coverage["missing_count"] == 484
+    assert coverage["missing_count"] == 485
 
     # QQQ and SPY 1-hour files were built from stored 5m/1m files by
     # marketdb.resample_intraday; they load with the same schema as IWM.

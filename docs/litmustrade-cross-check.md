@@ -197,14 +197,14 @@ Snapshot 2026-12-31. These are the **25 unique Proof tests** (30 Proof channels;
 
 **Compared: 0 of 25 — agree 0, disagree 0, different data 0, not runnable 25.** We could not compare any Proof test because litmustrade does not state the entry, exit and stop rules on its free pages (paid report only) and we did not guess them. No spec ran, so there are no trades, win rate, profit factor or return at 5 bp or 2 bp, no agree/disagree count and no top three by our profit factor.
 
-Our data: 20 of 25 tests use a series we store (SPY daily, QQQ daily or BTC-USD daily); 5 use a series we do not store (BTC-USD 4-hour, Nifty 50 1-min, TQQQ daily). Even if litmustrade stated those rules, those tests could not be compared on our data without a new data pull.
+Our data: all 25 of 25 tests use a series we store (SPY daily, QQQ daily and BTC-USD daily; plus TQQQ daily, BTC-USD 4-hour and NIFTY 50 1-minute added 2026-12-31). Even if litmustrade stated those rules, the tests would still need the exact entry, exit and stop rules (paid report only) before they could be run.
 
 | # | Test | Channel(s) | Their win rate | Their after-cost result (as stated) | Our trades | Our win rate | Our PF 5 bp | Our return 5 bp | Our PF 2 bp | Our return 2 bp | Our data | Comparison | Why not compared |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | range breakout | Trading with FYERS (`tradingwithfyers`) | 53% | +204R | — | — | — | — | — | — | not stored (Nifty 50 1-min) | not runnable | the exact entry, exit and stop rules (paid report) |
+| 1 | range breakout | Trading with FYERS (`tradingwithfyers`) | 53% | +204R | — | — | — | — | — | — | stored (Nifty 50 1-min) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 2 | RSI crosses | Marvin (`marvin3209`) | 75% | +1,636% compounded | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
-| 3 | Buy the open 2% under the close 2 days ago | Pursuit of Edge (`pursuitofedge`) | 60% | +200% sum of trades | — | — | — | — | — | — | not stored (TQQQ daily) | not runnable | the exact exit and stop-loss rules (paid report) |
-| 4 | Price above the 200 EMA + Parabolic SAR below… | Trading to Freedom (`tradingtofreedom7717`) | 56% | +36.5R | — | — | — | — | — | — | not stored (BTC-USD 4-hour) | not runnable | the exact complete entry trigger, exit and stop rules (paid report) |
+| 3 | Buy the open 2% under the close 2 days ago | Pursuit of Edge (`pursuitofedge`) | 60% | +200% sum of trades | — | — | — | — | — | — | stored (TQQQ daily) | not runnable | the exact exit and stop-loss rules (paid report) |
+| 4 | Price above the 200 EMA + Parabolic SAR below… | Trading to Freedom (`tradingtofreedom7717`) | 56% | +36.5R | — | — | — | — | — | — | stored (BTC-USD 4-hour) | not runnable | the exact complete entry trigger, exit and stop rules (paid report) |
 | 5 | Connors RSI | Algorithmic Trading With Jeff Swanson (`algotradingwithjeff`) | 75% | profitable | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact modified entry, exit and stop rules (paid report) |
 | 6 | Turn of the month | Quantified Strategies (`quantifiedstrategies`) | 63% | profitable | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry and exit days and the stop-loss rule (paid report) |
 | 7 | Close under EMA10 | Jonee de Leon (`1minutemarketmastery`) | 45% | +284% compounded | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
@@ -214,7 +214,7 @@ Our data: 20 of 25 tests use a series we store (SPY daily, QQQ daily or BTC-USD 
 | 11 | Buy RSI | Mastering TQQQ Trading (`masteringtqqqtrading`) | 70% | +119% sum of trades | — | — | — | — | — | — | stored (QQQ daily) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 12 | Williams VixFix spike | Relaxed Trader (`relaxedtrader`) | 77% | +159% sum of trades | — | — | — | — | — | — | stored (SPY daily) | not runnable | the VixFix period and threshold, the exit and the stop-loss rules (paid report) |
 | 13 | RSI | Project Trade (`projecttrade365`) | 76% | +117% sum of trades | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
-| 14 | Turtle breakout | Nhuga (`nhugaofficial`) | 39% | +113R | — | — | — | — | — | — | not stored (BTC-USD 4-hour) | not runnable | the exact entry, exit and stop rules (paid report) |
+| 14 | Turtle breakout | Nhuga (`nhugaofficial`) | 39% | +113R | — | — | — | — | — | — | stored (BTC-USD 4-hour) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 15 | RSI | Curtis Daniel Jr (`curtis_daniel_jr`) | 75% | profitable | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 16 | 3 lower highs | TradingMarkets (`tradingmarkets7835`) | 75% | +88% sum of trades | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 17 | Swing pullback to 50 MA | Adam Khoo (`adamkhoo`) | 47% | +39.9R | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
@@ -224,7 +224,7 @@ Our data: 20 of 25 tests use a series we store (SPY daily, QQQ daily or BTC-USD 
 | 21 | Close back | TheJourneymanInvestor (`thejourneymaninvestor6087`) | 85% | +218% sum of trades | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 22 | RSI pullback | Rayner Teo (`tradingwithrayner`) | 80% | profitable | — | — | — | — | — | — | stored (SPY daily) | not runnable | the RSI period and threshold, the exit and the stop-loss rules (paid report) |
 | 23 | Double 7s | Ali Casey \| StatOasis (`statoasis`)<br>Shaun Overton (`shaunoverton`) | 74% | +199% sum of trades | — | — | — | — | — | — | stored (SPY daily) | not runnable | the exact entry, exit and stop rules (paid report) |
-| 24 | Ichimoku | Learn To Trade Group (`learntotradeofficial`)<br>Kevin Cortese (`kevincortese7751`) | 32% | +79.5R | — | — | — | — | — | — | not stored (BTC-USD 4-hour) | not runnable | the exact entry, exit and stop rules (paid report) |
+| 24 | Ichimoku | Learn To Trade Group (`learntotradeofficial`)<br>Kevin Cortese (`kevincortese7751`) | 32% | +79.5R | — | — | — | — | — | — | stored (BTC-USD 4-hour) | not runnable | the exact entry, exit and stop rules (paid report) |
 | 25 | Turtle / Donchian | Trading Psychology Stick (`tradingpsychologystick`)<br>ThinkMarkets (`thinkmarketsglobal`)<br>Tradingade (`tradingadeofficial`)<br>Financial Strategist (`financialstrategist04`) | 44% | +108R | — | — | — | — | — | — | stored (BTC-USD daily) | not runnable | the exact entry, exit and stop rules (paid report) |
 
 Tests we could not compare: all 25. Each row says what is missing; in every case the exact entry, exit and stop settings sit in litmustrade's paid report. If Just wants a true comparison, the options are a paid report (not done: no paid spend), or a public rule statement from the creator's own video or post that we can quote and test as our own claim.

@@ -1,5 +1,31 @@
 # Data notes
 
+## Free market-series pass (2026-12-31)
+
+Added three new free series through `scripts/data/build_market_data_additions.py` (manifest
+`market_data_additions_2026_12_31`, details in [docs/market-data.md](market-data.md)):
+TQQQ daily (Yahoo Finance via yfinance, full history 2010-02-11..2026-12-30, 4,247 rows,
+132,773 bytes, split-adjusted OHLC and Yahoo Adj Close split+dividend adjusted; Hugging
+Face checked first with no usable public file); BTC-USD 4h (Binance public klines BTCUSDT
+4h via data-api.binance.vision, 2017-08-17 04:00Z..2026-12-31 00:00Z, 20,522 rows,
+683,673 bytes, 16 grid gaps kept, 1 zero-volume bar); NIFTY 50 1m (Hugging Face
+`Juhimishra/msx-india-nifty50`, CC0 1.0, public, no key; 2,809 day CSV.gz files, NIFTY 50
+index rows only, 1,048,734 rows, 2015-01-09 03:45Z..2026-05-15 07:50Z, 13,226,386 bytes,
+paise/100, IST->UTC, volume 0, 4 source duplicate timestamps dropped, 11 Muhurat/special
+sessions kept, 33 short days / 1,177 missing bars vs session windows kept, no fill). All
+three files use Parquet zstd 17 and stay in the git tree (no file above 100 MB, no
+Release); sources cost $0 with no login or key and NIFTY downloads used at most 8
+parallel jobs. These are new standalone series and do not change the 40-symbol 1h cap.
+
+`scripts/validate.py --samples` after the pass: samples 3/620/0; daily 538 files /
+4,554,694 rows / 0 problems; intraday 56 files / 6,831,534 rows / 0 problems; OK. Current
+totals: daily 538 files / 109,021,171 bytes; intraday 56 files / 99,101,876 bytes; 594
+files / 11,386,228 rows / 208,123,047 bytes (208.1 MB); largest file still NQ 1m
+(39,129,411 bytes). The 5 litmustrade Proof tests that named these series now find stored
+data (`proof_audit.py` `our_data_missing` 5 -> 0); rules still stay not runnable because
+the exact rules are in their paid report. No `specs/`, `docs/strategies/`,
+`data/litmustrade/`, `config/strategy_families.yaml` or `src/families/` files were edited.
+
 ## Owner-decisions pass (2026-12-30)
 
 The five owner decisions are applied (`scripts/data/apply_owner_decisions.py`, manifest
@@ -48,17 +74,19 @@ Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Ad
 
 ## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 549 files, 190.1 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`.
+All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 594 files, 208.1 MB; largest file 39.1 MB). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 additions are detailed in [docs/market-data.md](market-data.md).
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP` (537 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below) | 4,550,447 | 1962-01-02 .. 2026-12-29 | zstd 17 | 108.9 MB |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ` (538 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ daily added 2026-12-31) | 4,554,694 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.0 MB (109,021,171 B) |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
 | 1m SPY | `data/intraday/interval=1m/symbol=SPY/part.parquet` | yfinance (~8 days) | 2,536 | 2026-12-17 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 60 KB |
 | 1m QQQ | `data/intraday/interval=1m/symbol=QQQ/part.parquet` | fork 1m (from 2026-01-12) + yfinance 1m | 93,219 | 2026-01-12 14:30Z .. 2026-12-28 20:59Z | zstd 17 | 1.9 MB |
 | 1m BTC-USD | `data/intraday/interval=1m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; rebuilt 2026-12-29 (was Yahoo/fork 1m) | 501,082 | 2026-01-15 00:00Z .. 2026-12-28 23:21Z | zstd 17 | 11 MB |
+| 1m NIFTY 50 | `data/intraday/interval=1m/symbol=NIFTY 50/part.parquet` | Hugging Face `Juhimishra/msx-india-nifty50` (CC0 1.0, public, no key); NIFTY 50 index rows, paise/100, IST->UTC, volume 0; 11 Muhurat sessions, 33 short days kept | 1,048,734 | 2015-01-09 03:45Z .. 2026-05-15 07:50Z | zstd 17 | 12.6 MiB |
+| 4h BTC-USD | `data/intraday/interval=4h/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history, 16 grid gaps kept | 20,522 | 2017-08-17 04:00Z .. 2026-12-31 00:00Z | zstd 17 | 668 KiB |
 | 4h ETH-USD | `data/intraday/interval=4h/symbol=ETH-USD/part.parquet` | Binance public klines ETHUSDT via data-api.binance.vision, no key | 20,513 | 2017-08-17 04:00Z .. 2026-12-29 12:00Z | zstd 17 | 623 KB |
 | 1m NQ | `data/intraday/interval=1m/symbol=NQ/part.parquet` | Hugging Face `mdelcristo/NQ-F_1min_OHLCV_Parquet` (MIT) | 3,666,547 | 2015-01-01 23:00Z .. 2025-07-25 02:14Z | zstd 17 | 39.1 MB |
 | 1h CL | `data/intraday/interval=1h/symbol=CL/part.parquet` | Yahoo Finance via yfinance (`CL=F`, interval=1h, 730 days) | 13,501 | 2024-08-07 04:00Z .. 2026-12-29 18:00Z | zstd 17 | 242 KB |
@@ -183,6 +211,9 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 | 1m / 5m snapshots | halloall/download fork `history/` | 1m from Jan 2026, 5m from Oct 2025 | actual fork contents differ from the earlier Oct 2026 note |
 | VIX daily | Hugging Face `thillsss/SPX-MES-VIX-data/VIX_daily.txt` | from 1990-01-02 | public, no key; ends 2026-12-22 |
 | VIXY / VIX3M daily | yfinance | VIXY from 2011-01-04; VIX3M from 2006-07-17 | Yahoo fallback; public source used first where available |
+| TQQQ daily | Yahoo Finance via yfinance (`period=max`); HF checked first, no usable public file | 2010-02-11..2026-12-30, 4,247 rows | split-adjusted OHLC, Yahoo Adj Close split and dividend adjusted; same as other daily series; free, no key |
+| BTC-USD 4h | Binance public klines BTCUSDT 4h (data-api.binance.vision) | 2017-08-17..2026-12-31, 20,522 rows | full history, 16 24/7 grid gaps kept, 1 zero-volume bar; free, no key |
+| NIFTY 50 1m | Hugging Face `Juhimishra/msx-india-nifty50` (CC0 1.0) | 2015-01-09..2026-05-15, 2,809 sessions, 1,048,734 rows | index rows only, paise/100, IST->UTC, volume 0, 11 Muhurat sessions kept, source ends 2026-05-15; free, no key |
 | IWM 1h | yfinance + derived syncster IWM 1m | 2024-02-01..2026-12-29 | Yahoo fallback; 33 missing bars filled from derived syncster 1m (license other); 2 remain |
 | YM 5m | yfinance (`YM=F`) | 2026-10-19..2026-12-29 | futures, CME hours; calendar/gap checks n/a |
 | FOMC decision dates | Federal Reserve Board FOMC calendars (`config/fomc_decision_dates.json`) | 2021-2026, 48 dates | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29 |
@@ -202,7 +233,7 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 549 files, 190.1 MB, largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 594 files, 208.1 MB (208,123,047 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 
