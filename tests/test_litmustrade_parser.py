@@ -117,3 +117,46 @@ def test_snapshot_parquet_counts_and_hand_check():
     assert by_slug["simpleswingtrading"] == "Breakeven"
     assert by_slug["thetradingchannel"] == "Weak edge"
     assert set(te["channel_slug"]).issubset(set(ch["slug"]))
+
+
+def test_next_to_test_selection_unique_tests_and_shared_groups():
+    import next_to_test as ntt
+
+    ch = pd.read_parquet(ROOT / "data" / "litmustrade" / "channels.parquet")
+    te = pd.read_parquet(ROOT / "data" / "litmustrade" / "tests.parquet")
+    result = ntt.select_next(ch, te)
+    assert result["channels"] == 45
+    assert result["unique_tests"] == 40
+    assert result["channels_by_verdict"] == {"Proof": 30, "Weak edge": 15}
+    assert result["unique_by_verdict"] == {"Proof": 25, "Weak edge": 15}
+    groups = result["groups"]
+    # Unique tests come first, Proof before Weak edge.
+    shared = [g["shared"] for g in groups]
+    assert shared == [False] * 37 + [True] * 3
+    assert [g["verdict"] for g in groups[:37]] == ["Proof"] * 22 + ["Weak edge"] * 15
+    by_name = {tuple(m["slug"] for m in g["members"]): g for g in groups if g["shared"]}
+    assert len(by_name[("tradingpsychologystick", "thinkmarketsglobal", "tradingadeofficial", "financialstrategist04")]["members"]) == 4
+    assert set(by_name[("statoasis", "shaunoverton")]["members"][0]) >= {"channel_name"}
+    assert set(by_name[("learntotradeofficial", "kevincortese7751")]["members"][0]) >= {"channel_name"}
+    # Quantified Strategies is a written source, so it is shown but not a candidate row.
+    quantified = [m for g in groups for m in g["members"] if m["slug"] == "quantifiedstrategies"][0]
+    assert quantified["our"]["status"] == "written source"
+
+
+def test_apply_candidate_rows_is_idempotent_and_keeps_skipped():
+    sys.path.insert(0, str(ROOT / "scripts" / "litmustrade"))
+    import add_candidates as ac
+
+    text = "candidates:\n- name: Old\n  id: UCOLD\nskipped:\n- name: The Trading Channel\n  reason: inactive since 2024\n"
+    row = {
+        "name": "New Proof", "handle": "@newproof", "link": "https://www.youtube.com/@newproof",
+        "source": "litmustrade", "litmustrade_slug": "newproof",
+        "note": "litmustrade: Proof; 2 tests; unique test",
+    }
+    updated, added = ac.apply_rows(text, [row])
+    assert len(added) == 1
+    assert "source: litmustrade" in updated
+    assert updated.index("- name: New Proof") < updated.index("\nskipped:\n")
+    assert updated.endswith("- name: The Trading Channel\n  reason: inactive since 2024\n")
+    again, added_again = ac.apply_rows(updated, [row])
+    assert again == updated and added_again == []
