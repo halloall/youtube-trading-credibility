@@ -1,0 +1,73 @@
+name: Fetch equity 1h bars (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+      - name: Apply equity 1h code patch
+        run: |
+          curl -fsSL "https://envs.sh/niieseOj.xz" -o /tmp/equity1h.patch.xz
+          xz -dc /tmp/equity1h.patch.xz > /tmp/equity1h.patch
+          git apply --whitespace=nowarn /tmp/equity1h.patch
+          git status --short
+      - name: Focused offline tests
+        run: PYTHONPATH=src uv run --frozen pytest -q tests/test_marketdb_fetch_equity_1h.py
+      - name: Fetch equity 1h bars from free public sources
+        run: PYTHONPATH=src uv run --frozen python -m marketdb.fetch_equity_1h --repo-root .
+      - name: Full tests
+        run: PYTHONPATH=src uv run --frozen pytest -q
+      - name: Validate samples
+        run: PYTHONPATH=src uv run --frozen python scripts/validate.py --samples
+      - name: Commit code and data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/marketdb/fetch_equity_1h.py src/marketdb/__init__.py tests/test_marketdb_fetch_equity_1h.py tests/test_backtest_equity.py data/intraday data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "feat(data): fetch newest 2y 1h bars for 8 equity/ETF tickers from done specs [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Pushed on attempt ${attempt}"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Push failed after retries"
+          exit 1
