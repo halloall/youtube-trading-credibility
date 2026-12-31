@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "date": "2026-12-31",
+  "updated_at": "2026-12-31T22:30:27Z",
+  "order": [
+    "transcribeyoutube",
+    "socialtap",
+    "powerfetch"
+  ],
+  "sources": {
+    "transcribeyoutube": {
+      "date": "2026-12-31",
+      "counters": {
+        "minute": 0,
+        "hour": 1,
+        "day": 1
+      },
+      "windows": {
+        "minute_start": "2026-12-31T22:30:00Z",
+        "hour_start": "2026-12-31T22:00:00Z"
+      },
+      "limits": {
+        "minute": 5,
+        "hour": 30,
+        "day": 100
+      },
+      "blocked_until": null,
+      "last_error": null,
+      "last_error_at": null,
+      "last_attempt_at": "2026-12-31T22:15:00Z",
+      "last_success_at": "2026-12-31T22:15:00Z",
+      "last_status": "ok"
+    },
+    "socialtap": {
+      "date": "2026-12-31",
+      "counters": {
+        "minute": 0,
+        "hour": 1,
+        "day": 1
+      },
+      "windows": {
+        "minute_start": "2026-12-31T22:30:00Z",
+        "hour_start": "2026-12-31T22:00:00Z"
+      },
+      "limits": {
+        "day": 25
+      },
+      "blocked_until": null,
+      "last_error": null,
+      "last_error_at": null,
+      "last_attempt_at": "2026-12-31T22:15:00Z",
+      "last_success_at": "2026-12-31T22:15:00Z",
+      "last_status": "ok"
+    },
+    "powerfetch": {
+      "date": "2026-12-31",
+      "counters": {
+        "minute": 0,
+        "hour": 1,
+        "day": 4
+      },
+      "windows": {
+        "minute_start": "2026-12-31T22:30:00Z",
+        "hour_start": "2026-12-31T22:00:00Z"
+      },
+      "limits": {
+        "minute": 90,
+        "day": 100
+      },
+      "blocked_until": null,
+      "last_error": "Tool youtube.transcript not found (direct tools/call probe; use_tool works)",
+      "last_error_at": "2026-12-31T22:15:00Z",
+      "last_attempt_at": "2026-12-31T22:15:00Z",
+      "last_success_at": "2026-12-31T22:15:00Z",
+      "last_status": "ok"
+    }
+  }
+}

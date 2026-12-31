@@ -40,7 +40,18 @@ TRANSCRIPT_SOURCES = ("manual", "auto", "whisper")
 #   ytdlp_proxy - transcript fetched through the free yt-dlp proxy captions route
 #   paid_captions - transcript fetched through the optional paid Apify captions route (config switch, off by default)
 #   proxy_captions - transcript fetched through the free captions-through-proxy route (youtube-transcript-api)
-TRANSCRIPT_ROUTES = ("captions", "supadata", "whisper", "ytdlp_proxy", "paid_captions", "proxy_captions")
+#   transcribeyoutube / socialtap / powerfetch - keyless free caption APIs (fixed order, first three)
+TRANSCRIPT_ROUTES = (
+    "transcribeyoutube",
+    "socialtap",
+    "powerfetch",
+    "captions",
+    "supadata",
+    "whisper",
+    "ytdlp_proxy",
+    "paid_captions",
+    "proxy_captions",
+)
 
 _METADATA_FIELDS = (
     "channel_id",
