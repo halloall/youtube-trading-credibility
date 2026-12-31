@@ -13,7 +13,7 @@ no GitHub Release is used.
 
 | Series | Path in git | Rows | Date range (UTC) | File size | Compression | Volume type |
 | --- | --- | ---: | --- | ---: | --- | --- |
-| TQQQ daily | `data/daily/ticker=TQQQ/part.parquet` | 4,247 | 2010-02-11 .. 2026-12-30 | 132,773 bytes (129.7 KiB) | zstd 17 | `int64` |
+| TQQQ daily | `data/daily/ticker=TQQQ/part.parquet` | 4,247 | 2010-02-11 .. 2026-12-30 | 132,739 bytes (129.6 KiB) | zstd 17 | `int64` |
 | BTC-USD 4h | `data/intraday/interval=4h/symbol=BTC-USD/part.parquet` | 20,522 | 2017-08-17 04:00Z .. 2026-12-31 00:00Z | 683,673 bytes (667.6 KiB) | zstd 17 | `float64` |
 | NIFTY 50 1m | `data/intraday/interval=1m/symbol=NIFTY 50/part.parquet` | 1,048,734 | 2015-01-09 03:45Z .. 2026-05-15 07:50Z | 13,226,386 bytes (12.6 MiB) | zstd 17 | `int64` (always 0) |
 
@@ -130,9 +130,9 @@ python3 scripts/data/build_market_data_additions.py --btc-end-utc 2026-12-31T04:
 
 | Group | Files | Rows | Bytes |
 | --- | ---: | ---: | ---: |
-| Daily (`data/daily`) | 538 | 4,554,694 | 109,021,171 |
+| Daily (`data/daily`) | 538 | 4,554,694 | 109,021,137 |
 | Intraday (`data/intraday`) | 56 | 6,831,534 | 99,101,876 |
-| **Total (data)** | **594** | **11,386,228** | **208,123,047** (208.1 MB) |
+| **Total (data)** | **594** | **11,386,228** | **208,123,013** (208.1 MB) |
 
 Largest file is still `data/intraday/interval=1m/symbol=NQ/part.parquet` (39,129,411
 bytes). No file is above 100 MB, so no GitHub Release is needed. The full inventory is in

@@ -5,7 +5,7 @@
 Added three new free series through `scripts/data/build_market_data_additions.py` (manifest
 `market_data_additions_2026_12_31`, details in [docs/market-data.md](market-data.md)):
 TQQQ daily (Yahoo Finance via yfinance, full history 2010-02-11..2026-12-30, 4,247 rows,
-132,773 bytes, split-adjusted OHLC and Yahoo Adj Close split+dividend adjusted; Hugging
+132,739 bytes, split-adjusted OHLC and Yahoo Adj Close split+dividend adjusted; Hugging
 Face checked first with no usable public file); BTC-USD 4h (Binance public klines BTCUSDT
 4h via data-api.binance.vision, 2017-08-17 04:00Z..2026-12-31 00:00Z, 20,522 rows,
 683,673 bytes, 16 grid gaps kept, 1 zero-volume bar); NIFTY 50 1m (Hugging Face
@@ -19,8 +19,8 @@ parallel jobs. These are new standalone series and do not change the 40-symbol 1
 
 `scripts/validate.py --samples` after the pass: samples 3/620/0; daily 538 files /
 4,554,694 rows / 0 problems; intraday 56 files / 6,831,534 rows / 0 problems; OK. Current
-totals: daily 538 files / 109,021,171 bytes; intraday 56 files / 99,101,876 bytes; 594
-files / 11,386,228 rows / 208,123,047 bytes (208.1 MB); largest file still NQ 1m
+totals: daily 538 files / 109,021,137 bytes; intraday 56 files / 99,101,876 bytes; 594
+files / 11,386,228 rows / 208,123,013 bytes (208.1 MB); largest file still NQ 1m
 (39,129,411 bytes). The 5 litmustrade Proof tests that named these series now find stored
 data (`proof_audit.py` `our_data_missing` 5 -> 0); rules still stay not runnable because
 the exact rules are in their paid report. No `specs/`, `docs/strategies/`,
@@ -78,7 +78,7 @@ All timestamps are UTC and timezone-aware. Full data is tracked in git under `da
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ` (538 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ daily added 2026-12-31) | 4,554,694 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.0 MB (109,021,171 B) |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ` (538 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ daily added 2026-12-31) | 4,554,694 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.0 MB (109,021,137 B) |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -233,7 +233,7 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 594 files, 208.1 MB (208,123,047 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 594 files, 208.1 MB (208,123,013 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 
