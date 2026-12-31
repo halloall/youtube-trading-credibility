@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec b149452a848ff79c — 他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易</h1>
@@ -23,7 +23,7 @@
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/b149452a848ff79c.html">b149452a848ff79c claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/b149452a848ff79c.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: b149452a848ff79c
 channel: 投机实验室
@@ -35,8 +35,9 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: Percentage target is not anchored to entry price in a reproducible
-  way in the claim.
+blocked_reason: The target is &quot;10% of the day&#x27;s decline&quot;, which is not anchored to
+  the entry price, and the small-cap rally thresholds (80-100% run, record volume,
+  prior-close break) are not defined for QQQ; defaults.py has no matching default.
 direction_source: quoted
 notes:
 - 冒很小的风险博取一段下跌空间 右侧确认点是等暴跌已经发生 等价格第一次反弹的时候 在距离绝对防守线附近 预阻的时候入场 或者等价格 跌破前一日的收盘价时入场 也就是说

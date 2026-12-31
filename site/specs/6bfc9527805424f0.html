@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 6bfc9527805424f0 — Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins</h1>
@@ -23,7 +23,7 @@
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/6bfc9527805424f0.html">6bfc9527805424f0 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/6bfc9527805424f0.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 6bfc9527805424f0
 channel: Algomatic Trading Database
@@ -37,9 +37,9 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: The post states the MACD-above-zero/histogram-hook/Hull MA entry and
-  3-day-or-10-day exits, but gives no MACD fast/slow/signal periods, histogram pullback
-  length or Hull MA period, and the code block is absent.
+blocked_reason: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days
+  exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those
+  gaps.
 notes:
 - &#x27;Here&#x27;&#x27;s the key: We&#x27;&#x27;re using the MACD indicator to find momentum upticks in gold.
   The strategy buys when: The MACD line is above 0 The MACD histogram forms a &quot;hook&quot;

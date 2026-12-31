@@ -11,19 +11,19 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 1a738d761dc090f6 — 50 Moving Average Trading Strategies for Entries and Exits</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>1a738d761dc090f6</dd></div>
 <div><dt>Channel</dt><dd>Quantified Strategies</dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
 <div><dt>Asset</dt><dd>SPY</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/1a738d761dc090f6.html">1a738d761dc090f6 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/1a738d761dc090f6.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 1a738d761dc090f6
 channel: Quantified Strategies
@@ -31,16 +31,63 @@ title: 50 Moving Average Trading Strategies for Entries and Exits
 source_url: https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies
 source_type: blog
 published_at: &#x27;2025-12-10T09:53:00Z&#x27;
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: The stored text describes a SPY 20-day EMA study and downward/upward
-  SMA crosses with a fixed hold but states no SMA periods, holding length, EMA-study
-  direction or which study the rule uses.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_hold_bars: 5
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: &#x27;Default interpretation: study 9 says &quot;Buy an SMA cross downward and exit
+    after a fixed holding period&quot; but states no SMA periods; the documented 50/200
+    SMA spec default (ready cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used,
+    buying when SMA(50) crosses down through SMA(200).&#x27;
+exit:
+- block: time_exit
+  bars: 5
+  basis: &#x27;Default interpretation: the post states a fixed holding period with no length;
+    DEFAULT_HOLD_BARS=5 in src/backtest/defaults.py closes the trade five bars after
+    entry whatever the price does.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated fixed holding period; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
+- &#x27;Default interpretation: SMA periods 50/200 come from the documented spec default
+  for a generic SMA cross (ready cards 3ace55e26575b86a, da08cc56fd3b8ff1); holding
+  length 5 is named DEFAULT_HOLD_BARS in src/backtest/defaults.py; entry fills at
+  the next open by default.&#x27;
 - &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10.&#x27;
 </code></pre>
 </main>

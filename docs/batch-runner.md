@@ -73,11 +73,12 @@ Use `run_status` to filter; blocked rows have no metrics. `data/backtest/summary
 
 ## Current coverage (2026-12-31)
 
-- Cards-only pass (2026-12-31): wrote **28 blocked** rule cards: the 4 credible-creator claims in the 3 incomplete clusters left from the first pass (Quantified Strategies 3, PyQuant News 1) and 24 `投机实验室` claims in the 8 top waiting clusters of `docs/test-priority.md` (per-channel cap 8 for a non-credible creator; black-band repeats stay held back). No claim was carded twice and no backtest ran. The normal run before it tested all 34 `spec_ready` cards: 34 done, 0 error, 0 no signal, 0 deferred.
-- Specs: **366** = 147 `done`, 2 `no_signal`, 217 `blocked`, 0 `not_run`.
-- Rule cards: **236** = 147 done, 87 blocked, 2 no signal, 0 ready or pending backtest (228 cards are on testable claims; 8 are on other claims).
-- Testable claims: **821**. **228** have a rule card and **465** are still missing a rule card (`missing_rule_card` in the report): `投机实验室` 434, Algomatic Trading Database 20, 罗尼交易指南 11. No credible-creator testable claim is left without a card.
-- The next normal run is a no-op: `pending_before` is 0; it skips 34 `already_done`, 113 `already_has_result`, 215 `already_blocked`, 2 `already_no_signal` and 465 `missing_rule_card`.
+- Numeric-rule default pass (2026-12-31): reviewed the 30 numeric-rule blocked specs; **8 moved to ready and ran** (`scripts/backtest/apply_stated_defaults.py` writes the defaults and the 22 blocked reasons; list in `docs/backtest-status.md`). The 7 claims with a claim record were tested by the normal claims batch runner (7 done, 0 error, 0 no signal, 0 deferred, 19.6 s). `9d27f260b2d41899` has no claim record in `data/claims/index.jsonl`, so the batch runner skips it as `claim_not_found`; it ran through `scripts/backtest/run.py` on the same engine. No threshold, cap, cost, engine or data change.
+- Specs: **366** = 155 `done`, 2 `no_signal`, 209 `blocked`, 0 `not_run` (before: 147 / 2 / 217 / 0).
+- Rule cards: **266** = 155 done, 109 blocked, 2 no signal, 0 ready or pending backtest (257 cards are on testable claims; 9 are on other or retired claims).
+- Testable claims: **821**. **257** have a rule card and **564** have no rule card. In the runner report **465** testable claims skip as `missing_rule_card` (`投机实验室` 434, Algomatic Trading Database 20, 罗尼交易指南 11); the other 99 without cards already have blocked specs or results.
+- The next normal run is a no-op: `pending_before` is 0; it skips 41 `already_done`, 114 `already_has_result`, 208 `already_blocked`, 2 `already_no_signal` and 465 `missing_rule_card`.
+- Scorecards (12 channels): N = 155, 99 counted claims, 79,302 counted trades; median counted-claim profit factor / total return 0.854 / -13.57% at 5 bp and 0.968 / -2.14% at 2 bp; bands **6 black / 6 gray / 0 red** at both cost levels.
 
 ## Workflow
 

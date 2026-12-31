@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule card 9d27f260b2d41899 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../index.html">← Back to the red and black list</a></p>
+<p class="card-links"><a href="../claims/9d27f260b2d41899.html">Claim page</a> · <a href="../specs/9d27f260b2d41899.html">Spec page</a></p>
+<p class="costs-note"><strong>Cost check:</strong> 5 bp headline: return 32.93%, profit factor 1.18, random percentile 96.5% · 2 bp optimistic: return 77.30%, profit factor 1.42, random percentile 96.5%. A rule that only works at 2 bp is not a good rule.</p>
+<p><span class="badge badge-default">default interpretation</span></p>
+<p class="defaults-note">Default interpretations: 6 of 8 tested claims on this channel use defaults.</p>
+<p class="cluster-note">1 rule, said in 1 video.</p>
+<h1>Rule card: 9d27f260b2d41899 — This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</h1>
+<ul><li><strong>Rule (one line):</strong> Long SPY 1h: Entry: Video step 1: "When the RSI is oversold at 30 or below, we buy." Period default 14 is the standard TradingView RSI setting, which the video says to leave "as they are the standard way" without stating the number; threshold 30 is quoted.; Stop: Default interpretation: the RSI rule gives no numeric stop; the documented signal-bar extreme stop is used.; Target: none; Exit: Video step 1: "When the RSI is overbought at 70 or above, we sell." Same 14-period default RSI; threshold 70 is quoted.</li><li><strong>Channel:</strong> The Rumers</li><li><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=TksyFwpNQ1g">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> (video), published 2025-09-06</li></ul>
+<h2>Rule detail</h2>
+<ul><li><strong>Asset:</strong> SPY</li><li><strong>Timeframe:</strong> 1h</li><li><strong>Side:</strong> long</li><li><strong>Venue:</strong> nasdaq_intraday</li><li><strong>Entry timing:</strong> next_open</li><li><strong>Rule source:</strong> mixed</li></ul>
+<ul><li><strong>Entry:</strong> <code>rsi_threshold</code> (op=&lt;=, period=14, value=30.0) — basis: Video step 1: "When the RSI is oversold at 30 or below, we buy." Period default 14 is the standard TradingView RSI setting, which the video says to leave "as they are the standard way" without stating the number; threshold 30 is quoted.</li><li><strong>Stop:</strong> <code>signal_bar_extreme</code> — basis: Default interpretation: the RSI rule gives no numeric stop; the documented signal-bar extreme stop is used.</li><li><strong>Target:</strong> <code>none</code> — basis: Exit is set by the stated RSI 70 exit; no fixed price target.</li><li><strong>Exit:</strong> <code>rsi_exit</code> (op=&gt;=, period=14, value=70.0) — basis: Video step 1: "When the RSI is overbought at 70 or above, we sell." Same 14-period default RSI; threshold 70 is quoted.</li></ul>
+<h2>Costs and results</h2>
+<ul><li><strong>Costs at 5 bp per side (headline):</strong> 5 bp commission/fee per side + 1.0 tick(s) of 0.01 adverse slippage per fill.</li><li><strong>Costs at 2 bp per side (optimistic):</strong> 2 bp commission/fee per side + the same 1.0 tick(s) of 0.01 adverse slippage per fill.</li><li><strong>Sizing:</strong> fixed_risk, 1.0% equity risk per trade, notional cap 1.0.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Cost (fee per side)</th><th class="num">Trades</th><th class="num">Profit factor</th><th class="num">Average return per trade</th><th class="num">Total return</th><th class="num">Max drawdown</th><th class="num">Random percentile</th></tr></thead><tbody><tr><td>5 bp (headline)</td><td class="num">491</td><td class="num">1.18</td><td class="num">7.24%</td><td class="num">32.93%</td><td class="num">17.77%</td><td class="num">96.5%</td></tr><tr><td>2 bp (optimistic)</td><td class="num">491</td><td class="num">1.42</td><td class="num">13.11%</td><td class="num">77.30%</td><td class="num">14.50%</td><td class="num">96.5%</td></tr></tbody></table></div>
+<ul><li><strong>Trade count:</strong> 491 trades; profit factor 1.18 at 5 bp per side and 1.42 at 2 bp per side.</li><li><strong>Average return:</strong> 7.24% per trade at 5 bp per side (total return 32.93% at 5 bp, 77.30% at 2 bp).</li><li><strong>Buy-and-hold comparison (same window):</strong> total return 268.66%, max drawdown 34.95%, annualised 12.61%; strategy annualised 2.63% at 5 bp.</li></ul>
+<h2>Ambiguity</h2>
+<p>Unclear parts were settled with these documented defaults (<code>interpretation: default</code>):</p>
+<ul><li><code>asset = SPY</code> — named default <code>DEFAULT_ASSET = SPY</code> in <code>src/backtest/defaults.py</code>.</li><li><code>default_stop = signal_bar_extreme</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>entry_timing = next_open</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>rsi_period = 14</code> — spec default (no named constant in <code>src/backtest/defaults.py</code>).</li><li><code>timeframe = 1h</code> — named default <code>DEFAULT_TIMEFRAME = 1d</code> in <code>src/backtest/defaults.py</code>.</li></ul>
+<p>Other plain-default notes:</p>
+<ul><li>Video step 1: "When the RSI is oversold at 30 or below, we buy." Period default 14 is the standard TradingView RSI setting, which the video says to leave "as they are the standard way" without stating the number; threshold 30 is quoted.</li><li>Default interpretation: the RSI rule gives no numeric stop; the documented signal-bar extreme stop is used.</li><li>Video step 1: "When the RSI is overbought at 70 or above, we sell." Same 14-period default RSI; threshold 70 is quoted.</li><li>Default interpretation: the video says to leave the RSI settings "as they are the standard way" and never states the period; RSI period 14 is the standard TradingView RSI default (spec default recorded in defaults). The quoted ES one-hour chart timeframe and 30/70 thresholds come from stored video TksyFwpNQ1g.</li><li>Default interpretation: the original spec named ES (S&amp;P 500 futures), but no ES futures 1h bars are stored (the stored symbol ES is Eversource Energy stock, prices about 57-69); DEFAULT_ASSET=SPY in src/backtest/defaults.py is used with the stated 1h timeframe. No claim record exists in data/claims/index.jsonl for this spec; the rule is taken from the stored video transcript. Support/resistance and red/green candlestick entries described later in the video are optional filters already tested by ready cards 76c09414158d2a6f and c6efdd89a6679b01.</li></ul>
+<h2>Data and links</h2>
+<ul><li><strong>Window:</strong> 2016-01-04T15:00:00+00:00 .. 2026-12-28T21:00:00+00:00; bars used 16498.</li><li><strong>Spec:</strong> <a href="../../specs/9d27f260b2d41899.yaml">specs/9d27f260b2d41899.yaml</a></li><li><strong>Machine-readable result:</strong> <a href="../../data/backtest/9d27f260b2d41899.json">data/backtest/9d27f260b2d41899.json</a></li></ul>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

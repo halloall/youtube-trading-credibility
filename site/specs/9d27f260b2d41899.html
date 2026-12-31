@@ -11,33 +11,87 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 9d27f260b2d41899 — This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>9d27f260b2d41899</dd></div>
 <div><dt>Channel</dt><dd>The Rumers</dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
-<div><dt>Asset</dt><dd>ES</dd></div>
-<div><dt>Timeframe</dt><dd>—</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>SPY</dd></div>
+<div><dt>Timeframe</dt><dd>1h</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/9d27f260b2d41899.html">9d27f260b2d41899 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/9d27f260b2d41899.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 9d27f260b2d41899
 channel: The Rumers
 title: This One Indicator Spots Every Big Reversal (Simple &amp; Proven)
 source_url: https://www.youtube.com/watch?v=TksyFwpNQ1g
 source_type: video
-status: blocked
-rule_source: quoted
-asset: ES
-blocker: rule
-blocked_reason: The transcript never states a numeric RSI period (only &#x27;standard settings&#x27;),
-  so the RSI entry block cannot be parameterized; the rest of the rule is explicit.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  asset: SPY
+  timeframe: 1h
+  rsi_period: 14
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: nasdaq_intraday
+timeframe: 1h
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: rsi_threshold
+  period: 14
+  op: &lt;=
+  value: 30.0
+  basis: &#x27;Video step 1: &quot;When the RSI is oversold at 30 or below, we buy.&quot; Period
+    default 14 is the standard TradingView RSI setting, which the video says to leave
+    &quot;as they are the standard way&quot; without stating the number; threshold 30 is quoted.&#x27;
+exit:
+- block: rsi_exit
+  period: 14
+  op: &#x27;&gt;=&#x27;
+  value: 70.0
+  basis: &#x27;Video step 1: &quot;When the RSI is overbought at 70 or above, we sell.&quot; Same
+    14-period default RSI; threshold 70 is quoted.&#x27;
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: the RSI rule gives no numeric stop; the documented
+    signal-bar extreme stop is used.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated RSI 70 exit; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
+- &#x27;Default interpretation: the video says to leave the RSI settings &quot;as they are the
+  standard way&quot; and never states the period; RSI period 14 is the standard TradingView
+  RSI default (spec default recorded in defaults). The quoted ES one-hour chart timeframe
+  and 30/70 thresholds come from stored video TksyFwpNQ1g.&#x27;
+- &#x27;Default interpretation: the original spec named ES (S&amp;P 500 futures), but no ES
+  futures 1h bars are stored (the stored symbol ES is Eversource Energy stock, prices
+  about 57-69); DEFAULT_ASSET=SPY in src/backtest/defaults.py is used with the stated
+  1h timeframe. No claim record exists in data/claims/index.jsonl for this spec; the
+  rule is taken from the stored video transcript. Support/resistance and red/green
+  candlestick entries described later in the video are optional filters already tested
+  by ready cards 76c09414158d2a6f and c6efdd89a6679b01.&#x27;
 - &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-09-06.&#x27;
 </code></pre>
 </main>

@@ -4,16 +4,53 @@ title: 83 Price Action Trading Strategies for Breakouts and Reversals
 source_url: https://quantifiedstrategies.substack.com/p/price-action-trading-strategies
 source_type: blog
 published_at: '2026-01-01T09:40:00Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: The SPY new-high-then-pullback entry describes only the sequence and gives no numeric
-  new-high or pullback trigger, N-day lookback or exit rule.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  pullback_depth_pct: 3.0
+  pullback_lookback: 20
+  default_hold_bars: 5
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback_depth
+  lookback: 20
+  depth_pct: 3.0
+  basis: 'Default interpretation: the post says SPY makes a new high then pulls back but gives no lookback, depth
+    or trigger; PULLBACK_DEPTH_PCT=3.0 (3% retrace of the prior 20-bar high with an up close) and the 20-bar lookback
+    default used by ready card 67fe9990807db390 are applied.'
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Default interpretation: the post states no exit; DEFAULT_HOLD_BARS=5 in src/backtest/defaults.py closes
+    the trade five bars after entry.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the default 5-bar hold; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- Its 3,194 trades averaged 0.65%, and many companies can hit lows on the same selloff. Individual stocks
-  hitting an N-day low study. 25. SPY pullback after making a new high SPY first makes a new high, then
-  pulls back. That sequence distinguishes buying weakness after recent strength from buying every market
-  decline. SPY pullback after making a new high study.
+- 'Default interpretation: pullback_depth uses PULLBACK_DEPTH_PCT=3.0 from src/backtest/defaults.py and a 20-bar
+  high lookback (same 20-bar pullback lookback as ready card 67fe9990807db390); DEFAULT_HOLD_BARS=5 sets the exit,
+  signal-bar extreme the stop, and next_open the entry fill.'

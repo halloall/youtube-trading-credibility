@@ -11,40 +11,76 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 66fbcf8c11e589a2 — What You Never Learn About Candlesticks Until It&#x27;s Too Late</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>66fbcf8c11e589a2</dd></div>
 <div><dt>Channel</dt><dd>The Rumers</dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
 <div><dt>Asset</dt><dd>TSLA</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/66fbcf8c11e589a2.html">66fbcf8c11e589a2 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/66fbcf8c11e589a2.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 66fbcf8c11e589a2
 channel: The Rumers
 title: What You Never Learn About Candlesticks Until It&#x27;s Too Late
 source_url: https://www.youtube.com/watch?v=I3V94DfU4CY
 source_type: video
-status: blocked
-rule_source: quoted
-asset: TSLA
-timeframe: 1d
-blocker: rule
-blocked_reason: The target “back to the high” has no stated lookback, and the quote
-  example is on 5m while the spec is set to 1d.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_target_r: 2.0
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: TSLA
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  pattern: close_beyond_range
+  basis: Quote says &quot;buying on the break&quot;; modeled as a daily close above the prior
+    bar high (price_action close_beyond_range).
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: Quote says the stop goes below the low; modeled as the default signal-bar
+    extreme (entry signal bar low).
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+  basis: &#x27;Default interpretation: &quot;target back to the high&quot; has no stated lookback
+    and a daily high-of-day target is not known at entry; DEFAULT_TARGET_R=2.0 is
+    the documented plain 2R default.&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- And the key when you see this, the wick actually shows the intent, but the end result
-  is these tend to go back to where they started from. So, that&#x27;s all the way back
-  up here towards the high. That&#x27;s the trade that I look for is buying on the break,
-  stop goes below the low, and I look to target back to the high. Now, I&#x27;ve done a
-  ton of manipulation videos here on this channel.
-- &#x27;Context review 2026-12-30: field_source quote — That&#x27;&#x27;s the trade that I look for
+- &#x27;Default interpretation: the quote gives &quot;buying on the break, stop goes below the
+  low, target back to the high&quot;; the break is modeled as price_action close_beyond_range,
+  the stop as the default signal-bar extreme, the non-executable high target as the
+  documented 2R default (DEFAULT_TARGET_R=2.0), and entry at the next open by default.&#x27;
+- &#x27;Context review 2026-12-30: field_source quote - That&#x27;&#x27;s the trade that I look for
   is buying on the break, stop goes below the low, and I look to target back to the
   high.&#x27;
 </code></pre>

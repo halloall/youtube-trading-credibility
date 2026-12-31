@@ -1,4 +1,82 @@
-# Backtest status and blocked-spec reports (2026-12-30; second blocked-spec review)
+# Backtest status and blocked-spec reports (2026-12-31; numeric-rule default pass)
+
+## Numeric-rule default pass (2026-12-31): 366 specs = 155 done, 2 no signal, 209 blocked; 8 specs moved out of blocked
+
+All **30** specs in the "Mechanical rule missing a numeric threshold, period, stop or target" group were reviewed against `src/backtest/defaults.py`, `docs/backtest-methods.md` and ready rule cards from the same creator or stored source. **8 specs moved to ready and ran**; **22 stay blocked** with a one-line reason that names the missing number, block or dataset. The rewrite logic is `scripts/backtest/apply_stated_defaults.py`: it writes the ready specs, rewrites the 22 blocked reasons and writes their blocked rule cards. Every choice is recorded in the spec's `defaults` map (`interpretation: default`), block `basis` and `notes`, and each rule card shows it under `## Ambiguity`. No fee, cost, cap, threshold, engine block or data file changed; no paid spend; `src/marketdb/`, `docs/equity-backtest.md`, `data/litmustrade/`, `docs/litmustrade-cross-check.md` and `data/forward` were not touched.
+
+- `data/backtest/summary.json`: **366 specs = 155 done, 2 no signal, 209 blocked, 0 not run** (before: 147 done, 2 no signal, 217 blocked, 0 not run). Results index: **366 rows / 29,526 bytes** (zstd 17).
+- Multiple-testing attempts N = **155** (before 147). Counted claims **99** (before 92); counted trades **79,302** (before 76,515). Median counted-claim profit factor / total return: **0.854 / -13.57%** at 5 bp per side and **0.968 / -2.14%** at 2 bp per side. Band counts stay **6 black / 6 gray / 0 red** at both cost levels; only scores moved (below).
+- Rule cards: **266** = 155 done, 109 blocked, 2 no signal, 0 ready/pending (before 236 = 147 done, 87 blocked, 2 no signal). 257 cards are on testable claims; 9 are on claims with no current testable index row.
+- Runner: the 7 claims with a claim record ran through the normal `scripts/incremental/run_batch.py`; `9d27f260b2d41899` has no claim record in `data/claims/index.jsonl`, so it ran through `scripts/backtest/run.py` on the same engine after its rule card was written. Both use `backtest.runner.build_result`, the same 200 random runs and seed 20261229, and store both 5 bp and 2 bp per side.
+- Next normal batch run is a no-op: `pending_before` 0; it skips 41 `already_done`, 114 `already_has_result`, 208 `already_blocked`, 2 `already_no_signal` and 465 `missing_rule_card`.
+
+### Specs moved out of blocked (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe / side | Stated rule and source of default | Trades | Return 5 bp / 2 bp | PF 5 bp / 2 bp | Random pctl | Counted? |
+| --- | --- | --- | --- | ---: | --- | --- | ---: | --- |
+| `1a738d761dc090f6` | Quantified Strategies | SPY / 1d / long | Study 9: buy a downward SMA cross, exit after a fixed hold. `ma_cross` SMA 50/200 bearish (50/200 spec default used by ready `3ace55e26575b86a` and `da08cc56fd3b8ff1`); `time_exit` 5 bars (`DEFAULT_HOLD_BARS=5`); `signal_bar_extreme` stop; `next_open` fill. | 15 | 7.55% / 8.28% | 1.923 / 2.059 | 89.0% | No — 15 trades (<20 minimum) |
+| `77c49dd516ddb9d9` | PyQuant News | MSFT / 1d / long | Short/long SMA cross with reverse-cross exit. `ma_cross` SMA 50/200 bullish (same ready-PyQuant 50/200 default); `ma_cross_exit` SMA 50/200 bearish; `signal_bar_extreme` stop; `next_open` fill. | 24 | 208.92% / 211.98% | 8.360 / 8.803 | 69.0% | Yes |
+| `f6f28751b9f7c62d` | Algomatic Trading Database | QQQ / 1d / long | Quoted 10-day momentum > 0 entry; `prev_high_exit` lookback 5 fills placeholder X from the same creator's stored follow-up article `f93db0285d7a22e1` and ready card `9d140ae408cb2c8f`; `position_sizing` fixed-risk 1% default (ATR sizing not implemented); `signal_bar_extreme` stop; `next_open` fill. | 434 | -25.96% / -10.76% | 0.804 / 0.919 | 57.0% | Yes |
+| `8079c398e6e3c308` | Quantified Strategies | SPY / 1d / long | New high then pullback. `pullback_depth` lookback 20, `depth_pct` 3.0 (`PULLBACK_DEPTH_PCT=3.0`, 20-bar lookback as in ready `67fe9990807db390`); `time_exit` 5 bars (`DEFAULT_HOLD_BARS=5`); `signal_bar_extreme` stop; `next_open` fill. | 1045 | -69.11% / -46.10% | 0.787 / 0.878 | 6.0% | Yes |
+| `248187a69d902636` | 投机实验室 | AMD / 1d / long | Same video and rule as ready `67fe9990807db390`: `pullback_depth` lookback 20 / 3.0, `price_vs_ma` SMA 20 above, `signal_bar_extreme` stop, `r_ladder` 4R (lower bound of the quoted 20-25% gain vs 5% stop). Asset AMD is stated by the claim. | 228 | 30.65% / 38.24% | 1.146 / 1.181 | 79.0% | Yes |
+| `66fbcf8c11e589a2` | The Rumers | TSLA / 1d / long | Quoted buy-the-break = `price_action close_beyond_range`; quote stop below the low = `signal_bar_extreme`; quote target back to the high has no lookback, so `DEFAULT_TARGET_R=2.0`; `next_open` fill. | 437 | -9.35% / -1.38% | 0.966 / 0.995 | 17.0% | Yes |
+| `962a2382a8d74440` | The Rumers | QQQ / 1h / short | Quoted: wait for one red candle and short below its low = `price_action close_beyond_range` with `prev_color: red`; stop slightly above = `signal_bar_extreme`; discretionary support-zone target = `DEFAULT_TARGET_R=2.0`; `next_open` fill. | 128 | -4.00% / 3.31% | 0.923 / 1.067 | 82.5% | Yes |
+| `9d27f260b2d41899` | The Rumers | SPY / 1h / long | Quoted RSI <=30 buy and >=70 sell; RSI period 14 is the standard TradingView setting after the video says to leave the settings "as they are the standard way"; `rsi_threshold` / `rsi_exit` period 14; `signal_bar_extreme` stop; `next_open` fill. No ES futures 1h bars are stored (stored symbol ES is Eversource Energy stock), so `DEFAULT_ASSET=SPY` with the quoted 1h timeframe is used. | 491 | 32.93% / 77.30% | 1.177 / 1.423 | 96.5% | Yes (no claim record; result card/channel from spec) |
+
+The 8 new specs total **2,802 trades** (2,787 counted; `1a738d761dc090f6` has 15 trades and is below the 20-trade minimum). Median across the 8 new specs: PF **1.056** / return **1.77%** at 5 bp per side; PF **1.124** / return **5.80%** at 2 bp per side. All 8 have `status: done`. The random-control percentiles are not evidence of an edge.
+
+### 22 specs that stay blocked (one line each)
+
+| Spec | Channel | Asset / timeframe | Reason it stays blocked |
+| --- | --- | --- | --- |
+| `0d1e7f02ea4e3a74` | The Rumers | YM / 5m | No engine block for VWAP distance in daily-ATR units (percent-only block); no ATR period; two targets in the text. |
+| `0e1ebac63e564586` | Quantified Strategies | ES / 1d | Article gives only counts for the gap-down reversal; no gap size, entry time, stop or exit; no gap default. |
+| `10c6937ce7652fcf` | Quantified Strategies | QQQ / 1d | No numeric gap-down threshold; first-hour rebound study names NQ futures, not QQQ daily. |
+| `1964df721b64778a` | Quantified Strategies | TLT / 1d | No eligible weekday, IBS threshold, entry timing or previous-high lookback; no IBS-weekday default. |
+| `34eea1e183ebc253` | 投机实验室 | QQQ / 1d | No stored earnings dates or PEAD block; box length, contractions, exit day, partial, trailing MA and move lookback all open. |
+| `34886288fa24e0e4` | Quantified Strategies | SPY / 1d | No VIX breakout threshold or lookback; no VIX-breakout entry block; no VIX default. |
+| `368b44bc7323a92d` | Quantified Strategies | QQQ / weekly | 52-week-high distance has no entry threshold, holding period, exit or rebalance rule. |
+| `3752d7c70de0ed63` | Quantified Strategies | SPY / 1d | No VIX breakout threshold or lookback for the short signal; no VIX-breakout entry block. |
+| `50d350904572417b` | Quantified Strategies | SPY / 1d | Excerpt contrasts buying above and below an average without choosing a rule, period, direction or exit. |
+| `6bfc9527805424f0` | Algomatic Trading Database | GOLD / 1d | No Hull MA period; no three-consecutive-bullish-days exit block; MACD 12/26/9 and one-bar hook defaults cannot fill these. |
+| `7c1be617e41ab824` | Quantified Strategies | SPY / 1d | Only the SPY afternoon-momentum study title; no entry trigger, distance threshold, average period or exit. |
+| `7c65c9220b6d7f42` | The Rumers | RKLB / None | No numeric separation threshold or timeframe for the 9 EMA extension; no EMA-distance default. |
+| `82b09a70151586df` | Quantified Strategies | BTC / 1d | No Bollinger period or width and no exit rule; no Bollinger default (block 20/2.0 are engine fallbacks, not documented claim defaults). |
+| `9ff1a89390a267ad` | Quantified Strategies | GOLD / 1d | Two alternative SMA crosses with no chosen study, and no stored GOLD daily bars (only GLD). |
+| `aabf672662394194` | Quantified Strategies | BTC-USD / 1d | No Bollinger period or width and no middle-average exit threshold; no Bollinger or middle-band default. |
+| `b149452a848ff79c` | 投机实验室 | QQQ / 1d | Target "10% of the day's decline" is not anchored to entry; small-cap thresholds are not defined for QQQ. |
+| `b20b3bed1dd401f8` | Quantified Strategies | SPY / 1d | No RSI lookback or oversold threshold ("sharply oversold"); no RSI period or threshold default. |
+| `d107a6244f95cd06` | Quantified Strategies | BTC-USD / 1d | No Bollinger period or width and no recovery exit threshold; no Bollinger default. |
+| `d66ee8fb44a53a92` | Quantified Strategies | BTC-USD / 1d | No Bollinger period or width and no recovery exit threshold; no Bollinger default. |
+| `d984144ef4209d2f` | Quantified Strategies | SPY / 1d | No oversold threshold or recovery exit level for the 3-day RSI; no RSI threshold default. |
+| `f3a68dbb70375802` | Quantified Strategies | SPY / 1d | 5-day RSI, 30 entry, 50 exit and 200-day filter stated, but the entry confirmation trigger is undefined. |
+| `f7b257ac02d48bb2` | Quantified Strategies | BTC / 1d | 200-day trend filter stated, but no Turtle breakout lookback and no exit rule. |
+
+Blocked rule cards for these 22 are written in `docs/strategies/<id>.md`. No default in `src/backtest/defaults.py` or ready card supplies the missing value. For `9ff1a89390a267ad` the missing GOLD daily dataset was also checked; for `9d27f260b2d41899` the missing ES futures 1h dataset was replaced by the documented SPY default, so it is unblocked above.
+
+### Per-channel change: done specs, trades, score and band at 5 bp / 2 bp
+
+`Done specs` and `done trades` count every done spec row; `counted` columns and `score`/`band` are the unchanged scorecard view.
+
+| Channel | Done specs before -> after | Done trades before -> after | Counted claims before -> after | Counted trades before -> after | Score 5 bp before -> after | Band 5 bp before -> after | Score 2 bp before -> after | Band 2 bp before -> after |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Algomatic Trading Database | 5 -> 6 | 1,661 -> 2,095 | 4 -> 5 | 1,288 -> 1,722 | 12.39 -> 13.67 | black -> black | 20.44 -> 22.02 | black -> black |
+| Financial Wisdom | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| HangukQuant Research | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| PyQuant News | 24 -> 25 | 8,200 -> 8,224 | 8 -> 9 | 3,510 -> 3,534 | 15.40 -> 15.38 | black -> black | 19.86 -> 19.82 | black -> black |
+| Quantified Strategies | 64 -> 66 | 52,147 -> 53,207 | 43 -> 44 | 39,712 -> 40,757 | 0.00 -> 0.00 | black -> black | 0.14 -> 0.06 | black -> black |
+| The Algorithmic Advantage | 2 -> 2 | 207 -> 207 | 1 -> 1 | 196 -> 196 | 58.13 -> 58.13 | gray -> gray | 60.56 -> 60.56 | gray -> gray |
+| The Inner Circle Trader | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| The Rumers | 10 -> 13 | 3,268 -> 4,324 | 5 -> 8 | 1,459 -> 2,515 | 1.31 -> 9.63 | black -> black | 9.89 -> 17.15 | black -> black |
+| Trade with Pat | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | — -> — | gray -> gray | — -> — | gray -> gray |
+| 已泰 | 1 -> 1 | 454 -> 454 | 1 -> 1 | 454 -> 454 | 48.51 -> 48.51 | gray -> gray | 55.94 -> 55.94 | gray -> gray |
+| 投机实验室 | 37 -> 38 | 32,836 -> 33,064 | 27 -> 28 | 27,543 -> 27,771 | 0.00 -> 0.00 | black -> black | 0.00 -> 0.00 | black -> black |
+| 罗尼交易指南 | 4 -> 4 | 2,364 -> 2,364 | 3 -> 3 | 2,353 -> 2,353 | 6.95 -> 6.95 | black -> black | 9.17 -> 9.17 | black -> black |
+| **Total** | **147 -> 155** | **101,137 -> 103,939** | **92 -> 99** | **76,515 -> 79,302** | | **6 black / 6 gray / 0 red -> 6 black / 6 gray / 0 red** | | **6 black / 6 gray / 0 red -> 6 black / 6 gray / 0 red** |
+
+**No band or red/black label changed at 5 bp or 2 bp.** Score changes come from the new counted rows and from multiple-testing N rising 147 -> 155. `9d27f260b2d41899` has no claim record; its result carries channel The Rumers from its spec and is counted as a The Rumers row in the scorecard view.
+
+**Note on the older blocked-spec table below:** the 12-30 tables are historical. The current total is 209 blocked specs: 22 from the numeric-rule group above plus 187 from the earlier groups. The 22 remaining numeric-rule specs were not re-grouped into other groups.
 
 ## Second blocked-spec review (2026-12-30): 245 specs = 113 done, 2 no signal, 130 blocked; 5 specs moved out of blocked
 

@@ -9,11 +9,11 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: The VIX-breakout section says only that a breakout can flag a change in conditions and
-  gives no breakout threshold or lookback window.
+blocked_reason: The VIX-breakout section states no breakout threshold or lookback window and the engine has no VIX-breakout
+  entry block; defaults.py has no VIX default.
 notes:
-- The setup is a simple way to compare early-session reversals following late buying or selling. Original
-  long and short equity curve 50. VIX breakout as a SPY signal The VIX measures expected volatility, and
-  a breakout can flag a change in market conditions. This strategy uses that move to time a trade in SPY.
+- The setup is a simple way to compare early-session reversals following late buying or selling. Original long and
+  short equity curve 50. VIX breakout as a SPY signal The VIX measures expected volatility, and a breakout can flag
+  a change in market conditions. This strategy uses that move to time a trade in SPY.
 - 'Cluster repeat_count: None; source videos: 0; latest date: unknown.'
 direction_source: quoted

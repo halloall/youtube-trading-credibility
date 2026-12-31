@@ -8,9 +8,11 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: 'Needs values the quote leaves open: consolidation box length (only at least a week), volatility/volume contraction thresholds, which exit day in 3-5, partial fraction between 1/3 and 1/2, which 10/20/50-day MA drives the trailing exit, and the usual-daily-move lookback; no existing block covers the PEAD gap/volume/consolidation entry.'
+blocked_reason: No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box
+  length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move
+  lookback open; defaults.py covers none of these.
 direction_source: quoted
 notes:
-- 成交量很大 一天跌很多的那种都不行 每天的涨跌都要比平时小 三是收盘不能跌破五十日均线 也就是过去五十天收盘价的平均线 强的股票会一直贴着十日线或者二十日线走 四是至少要横一个星期 五是越往后 每天涨跌的幅度越小 成交量也越小 第三步是进出场
-  价格涨过整理区间的最高点就买 止损放在突破前最后几天的最低点下面 跌到这里就认赔卖掉 买完马上挂上 买之前算一下 买入价离止损最好不超过它平时一天的波动 比如平时一天上下动百分之五 止损就别超过百分之五 太远了就先不做 等它再缩紧一点 出场是突破以后三到五天
-  先卖掉三分之一到一半
+- 成交量很大 一天跌很多的那种都不行 每天的涨跌都要比平时小 三是收盘不能跌破五十日均线 也就是过去五十天收盘价的平均线 强的股票会一直贴着十日线或者二十日线走 四是至少要横一个星期 五是越往后 每天涨跌的幅度越小 成交量也越小
+  第三步是进出场 价格涨过整理区间的最高点就买 止损放在突破前最后几天的最低点下面 跌到这里就认赔卖掉 买完马上挂上 买之前算一下 买入价离止损最好不超过它平时一天的波动 比如平时一天上下动百分之五 止损就别超过百分之五
+  太远了就先不做 等它再缩紧一点 出场是突破以后三到五天 先卖掉三分之一到一半

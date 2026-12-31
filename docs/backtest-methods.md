@@ -1,5 +1,29 @@
 # Backtest methods and honest limits
 
+## Numeric-rule default pass (2026-12-31)
+
+The 30 specs in the "Mechanical rule missing a numeric threshold, period, stop or target" group of `docs/backtest-status.md` were reviewed against `src/backtest/defaults.py`, this file and ready rule cards from the same creator or stored source. **8 specs moved to ready and ran**; **22 stay blocked** with a one-line reason. The rewrite logic is `scripts/backtest/apply_stated_defaults.py`. It writes the ready specs, rewrites the 22 blocked reasons and writes their blocked rule cards. No fee, cost, cap, threshold, engine block, band rule or data file changed; no paid data was used; `src/marketdb/`, `docs/equity-backtest.md` and the litmustrade files were not touched.
+
+Defaults used, each shown in the spec `defaults` map, block `basis`/`notes` and the rule card `## Ambiguity`:
+
+- Named constants in `src/backtest/defaults.py`: `PULLBACK_DEPTH_PCT = 3.0`, `DEFAULT_HOLD_BARS = 5`, `DEFAULT_TARGET_R = 2.0`, `DEFAULT_ASSET = SPY`, `DEFAULT_TIMEFRAME = 1d`.
+- Plain spec defaults already used by ready cards and recorded as `spec default`: SMA 50/200 for a generic SMA cross (ready `3ace55e26575b86a`, `da08cc56fd3b8ff1`), 20-bar pullback lookback (ready `67fe9990807db390`), 20-day SMA support (same card), `signal_bar_extreme` stop, `next_open` entry timing, fixed-risk 1% sizing (ready `9d140ae408cb2c8f`).
+- Same creator, stored follow-up article `f93db0285d7a22e1` (ready card `9d140ae408cb2c8f`): Algomatic Strategy #5 exits when the close rises above the high of five days earlier, which fills placeholder X in `f6f28751b9f7c62d`.
+- Video statement "leave the settings as they are the standard way": RSI period 14 (standard TradingView default) for The Rumers `9d27f260b2d41899`; the 30/70 thresholds and 1h chart are quoted.
+
+Per-spec choices (details in each rule card):
+
+- `77c49dd516ddb9d9` MSFT 1d: SMA 50/200 bullish cross, bearish reverse-cross exit.
+- `1a738d761dc090f6` SPY 1d: buy the 50/200 bearish cross, exit after 5 bars.
+- `f6f28751b9f7c62d` QQQ 1d: quoted 10-day momentum entry; 5-day high exit; fixed-risk 1% sizing.
+- `8079c398e6e3c308` SPY 1d: pullback within 3% of the 20-bar high with an up close; 5-bar hold.
+- `248187a69d902636` AMD 1d: same rule as ready `67fe9990807db390` for the same video (pullback 20/3%, SMA 20 above, 4R target, signal-bar stop); asset AMD is stated by the claim.
+- `66fbcf8c11e589a2` TSLA 1d: close beyond the prior bar as the break; signal-bar stop; 2R target (the quoted "back to the high" has no lookback).
+- `962a2382a8d74440` QQQ 1h short: close below a red candle low; signal-bar stop; 2R target for the discretionary support zone.
+- `9d27f260b2d41899` SPY 1h long: RSI <= 30 entry, RSI >= 70 exit, period 14. The original spec named ES (S&P 500 futures), but no ES futures 1h bars are stored (the stored symbol ES is Eversource Energy stock at about $53-76); `DEFAULT_ASSET = SPY` is used with the quoted 1h timeframe. This spec has no claim record in `data/claims/index.jsonl`, so it ran through `scripts/backtest/run.py`; the other 7 ran through `scripts/incremental/run_batch.py`.
+
+Result: **366 specs = 155 done, 2 no signal, 209 blocked, 0 not run** (before 147 / 2 / 217 / 0). N = 155 (before 147); counted claims 99 (before 92); counted trades 79,302 (before 76,515). Median counted-claim profit factor / total return: 0.854 / -13.57% at 5 bp per side and 0.968 / -2.14% at 2 bp per side. Median across the 8 new specs: PF 1.056 / return 1.77% at 5 bp and PF 1.124 / return 5.80% at 2 bp. Bands stay **6 black / 6 gray / 0 red** at both cost levels. The 22 specs that stay blocked and the per-channel before/after table are in `docs/backtest-status.md`.
+
 ## Second blocked-spec review (2026-12-30)
 
 All 135 blocked specs were re-read and grouped by reason in `docs/backtest-status.md` (table totals 135). **5 specs moved to ready and ran** as same-source or same-cluster duplicate tests of rules already in the repo, copying only existing blocks, exits and documented defaults from the ready twin: `da08cc56fd3b8ff1` (Backtrader SMA 50/200 cross, duplicate of `99f40652e5f09068`), `87b1d8fd9b58ec79` (Fund flows TLT/SPY `pair_flip`, duplicate of `60ed419f58f29bf4`, reusing the existing owner-decided 7-trading-day/cash-between-legs schedule), `58ab545adf0dfe81` (stocks-in-play 5m opening-range breakout, duplicate of `709048237771f867`, reusing its documented ATR(14) x 1.0 default), `b6303b2784f99fa5` (Bit浪浪 pullback cluster duplicate of `934503589fb9492a`) and `22b65b03c9dadd2f` (Brando trendline duplicate of `6d2989961b8af214`). No new engine block or default constant was added; no cap, threshold, band definition, dedup rule or cost setting changed; no price data or paid data was added; `data/forward`, `src/forward`, `docs/forward-returns.md`, `src/claims` and `data/youtube` were not touched. Blocked reasons on 13 specs with stale messages were corrected to name the actual missing number or block. Tests: `tests/test_backtest_unblocked_specs.py` (8 tests). Summary: **245 specs = 113 done, 2 no signal, 130 blocked, 0 not run**; multiple-testing N = 113; counted claims/trades stay 84 / 71,534. Per-channel scores/bands are in `docs/backtest-status.md`; bands stay 6 black / 6 gray / 0 red at both 5 bp and 2 bp (PyQuant News score 21.53 -> 16.39 at 5 bp and 26.00 -> 20.85 at 2 bp from N 108 -> 113 and duplicate penalty 15 -> 20; band black). `docs/claims.md` now states the current 2026-12-30 counts (13,625 = 821 / 5,639 / 7,165; 6,477 written = 202 / 2,260 / 4,015) and marks the old 13,603 / 6,472 figures as historical; no re-extraction was run.

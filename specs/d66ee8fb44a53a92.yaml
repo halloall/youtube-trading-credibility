@@ -9,8 +9,8 @@ rule_source: quoted
 asset: BTC-USD
 timeframe: 1d
 blocker: rule
-blocked_reason: The post only says the lower-band short sells after a downside break and buys back as
-  price recovers, without a band period/width or recovery exit threshold.
+blocked_reason: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger
+  default.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-08-19.'

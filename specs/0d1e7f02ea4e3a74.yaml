@@ -8,10 +8,11 @@ rule_source: quoted
 asset: YM
 timeframe: 5m
 blocker: rule
-blocked_reason: The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target
-  are ambiguous between examples.
+blocked_reason: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent),
+  and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing
+  entry block.
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.'
-- 'Context review 2026-12-30: field_source quote — If the if the instrument is extended above or below
-  the VWAP by 20% of that number, that''s adequate enough.'
+- 'Context review 2026-12-30: field_source quote — If the if the instrument is extended above or below the VWAP
+  by 20% of that number, that''s adequate enough.'

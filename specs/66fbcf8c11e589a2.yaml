@@ -3,18 +3,51 @@ channel: The Rumers
 title: What You Never Learn About Candlesticks Until It's Too Late
 source_url: https://www.youtube.com/watch?v=I3V94DfU4CY
 source_type: video
-status: blocked
-rule_source: quoted
-asset: TSLA
-timeframe: 1d
-blocker: rule
-blocked_reason: The target “back to the high” has no stated lookback, and the quote example is on 5m while
-  the spec is set to 1d.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_target_r: 2.0
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: TSLA
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: price_action
+  pattern: close_beyond_range
+  basis: Quote says "buying on the break"; modeled as a daily close above the prior bar high (price_action close_beyond_range).
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: Quote says the stop goes below the low; modeled as the default signal-bar extreme (entry signal bar low).
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+  basis: 'Default interpretation: "target back to the high" has no stated lookback and a daily high-of-day target
+    is not known at entry; DEFAULT_TARGET_R=2.0 is the documented plain 2R default.'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- And the key when you see this, the wick actually shows the intent, but the end result is these tend
-  to go back to where they started from. So, that's all the way back up here towards the high. That's
-  the trade that I look for is buying on the break, stop goes below the low, and I look to target back
-  to the high. Now, I've done a ton of manipulation videos here on this channel.
-- 'Context review 2026-12-30: field_source quote — That''s the trade that I look for is buying on the
-  break, stop goes below the low, and I look to target back to the high.'
+- 'Default interpretation: the quote gives "buying on the break, stop goes below the low, target back to the high";
+  the break is modeled as price_action close_beyond_range, the stop as the default signal-bar extreme, the non-executable
+  high target as the documented 2R default (DEFAULT_TARGET_R=2.0), and entry at the next open by default.'
+- 'Context review 2026-12-30: field_source quote - That''s the trade that I look for is buying on the break, stop
+  goes below the low, and I look to target back to the high.'

@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 0d1e7f02ea4e3a74 — The Only Trading Indicator I’ve Used For 20 Years</h1>
@@ -23,7 +23,7 @@
 <div><dt>Timeframe</dt><dd>5m</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/0d1e7f02ea4e3a74.html">0d1e7f02ea4e3a74 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/0d1e7f02ea4e3a74.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 0d1e7f02ea4e3a74
 channel: The Rumers
@@ -35,8 +35,9 @@ rule_source: quoted
 asset: YM
 timeframe: 5m
 blocker: rule
-blocked_reason: The ATR period for the 20%-of-daily-ATR VWAP extension is not stated
-  and the YM stop/target are ambiguous between examples.
+blocked_reason: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount
+  uses percent), and the video gives no ATR period or single target; the ATR(14) default
+  and 2:1 target do not fix the missing entry block.
 direction_source: quoted
 notes:
 - &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.&#x27;

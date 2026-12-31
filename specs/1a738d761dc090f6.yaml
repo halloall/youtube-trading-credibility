@@ -4,14 +4,57 @@ title: 50 Moving Average Trading Strategies for Entries and Exits
 source_url: https://quantifiedstrategies.substack.com/p/moving-average-trading-strategies
 source_type: blog
 published_at: '2025-12-10T09:53:00Z'
-status: blocked
-rule_source: quoted
-asset: SPY
-timeframe: 1d
-blocker: rule
-blocked_reason: The stored text describes a SPY 20-day EMA study and downward/upward SMA crosses with
-  a fixed hold but states no SMA periods, holding length, EMA-study direction or which study the rule
-  uses.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_hold_bars: 5
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: SPY
+venue: yahoo
+timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: 'Default interpretation: study 9 says "Buy an SMA cross downward and exit after a fixed holding period"
+    but states no SMA periods; the documented 50/200 SMA spec default (ready cards 3ace55e26575b86a and da08cc56fd3b8ff1)
+    is used, buying when SMA(50) crosses down through SMA(200).'
+exit:
+- block: time_exit
+  bars: 5
+  basis: 'Default interpretation: the post states a fixed holding period with no length; DEFAULT_HOLD_BARS=5 in
+    src/backtest/defaults.py closes the trade five bars after entry whatever the price does.'
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop at the signal bar low when the claim gives no numeric stop.'
+target:
+  block: none
+  basis: Exit is set by the stated fixed holding period; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
+- 'Default interpretation: SMA periods 50/200 come from the documented spec default for a generic SMA cross (ready
+  cards 3ace55e26575b86a, da08cc56fd3b8ff1); holding length 5 is named DEFAULT_HOLD_BARS in src/backtest/defaults.py;
+  entry fills at the next open by default.'
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2025-12-10.'

@@ -3,13 +3,61 @@ channel: 投机实验室
 title: 100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！
 source_url: https://www.youtube.com/watch?v=lEraW1ntbag
 source_type: video
-status: blocked
-rule_source: quoted
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  pullback_depth_pct: 3.0
+  pullback_lookback: 20
+  trend_ma_period: 20
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
+direction_source: inferred
 asset: AMD
+venue: yahoo
 timeframe: 1d
-blocker: rule
-blocked_reason: 'The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade.'
-direction_source: quoted
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback_depth
+  lookback: 20
+  depth_pct: 3.0
+  basis: 'Default interpretation: VCP breakout-with-volume detail is reduced to a 3% pullback within 20 bars of
+    a 20-bar high close breakout with an up close, matching ready card 67fe9990807db390 for the same video.'
+- block: price_vs_ma
+  ma_type: sma
+  period: 20
+  relation: above
+  basis: 'Default interpretation: 20-day SMA support is the stated 10/20-day support default (same as ready card
+    67fe9990807db390).'
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Default interpretation: stop below the signal bar low when the base low is not fixed.'
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 4.0
+    fraction: 1.0
+  basis: Quote states a 20-25% gain against a 5% stop; 4R takes the lower end of that quoted reward-to-risk range
+    (same as ready card 67fe9990807db390).
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- 正好是亏损的五倍 被止损了也不用急 形态没坏就按计划买回来 比赛那个账户他做得就激进一些 会用杠杆加大仓位 为的是回报率高一些 但他说自己平时一年能赚三四成 就已经很好了 而且就算再激进 也只拿赚来的钱去加大风险 比如年初先赚了百分之三 新开的仓加起来最多就只亏这百分之三
-  本金不动 要是做得不顺 他就马上把仓位减小 刚入门的更应该从小仓位做起 少冒险 多攒经验 第五步是卖出 涨了一段以后 先把止损挪到买入价的上面 比如涨了一成多就挪 这样这一笔就不会再亏钱了 卖法有两种 一种叫趁强卖 涨到前面的阻力位 也就是以前涨到这里就掉头的价位
+- 'Default interpretation: same video and same default rule as ready card 67fe9990807db390; the documented pullback_depth
+  20-bar/3% default, 20-day SMA filter, signal-bar extreme stop and next-open timing are reused. Asset AMD is stated
+  by the claim.'
+- 'Default interpretation: the quote gives two alternative sells (prior resistance or 4R-5R) and no chosen fraction;
+  4R lower bound is quoted and full exit follows ready card 67fe9990807db390.'

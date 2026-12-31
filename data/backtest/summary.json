@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:39:58+00:00",
+  "generated_at": "2026-12-31T05:42:26+00:00",
   "columns": [
     "claim_id",
     "channel",
@@ -31,9 +31,9 @@
   ],
   "sorted_by": "random_control_percentile descending; done rows without a percentile, not_run rows and blocked rows last",
   "count": 366,
-  "done_count": 147,
+  "done_count": 155,
   "no_signal_count": 2,
-  "blocked_count": 217,
+  "blocked_count": 209,
   "not_run_count": 0,
   "specs": [
     {
@@ -645,6 +645,64 @@
       "result_json": "data/backtest/7be39b3ee9ba48ff.json",
       "result_md": "docs/strategies/7be39b3ee9ba48ff.md",
       "generated_at": "2026-12-30T07:53:18+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "9d27f260b2d41899",
+      "channel": "The Rumers",
+      "asset": "SPY",
+      "timeframe": "1h",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 753,
+      "signals_rejected": 31,
+      "trades": 491,
+      "win_rate": 0.10183299389002037,
+      "profit_factor": 1.176738784533732,
+      "total_return": 0.3292843963374452,
+      "max_drawdown": 0.17774415004123686,
+      "random_control_percentile": 0.965,
+      "in_sample_return": 0.26358184111716687,
+      "out_of_sample_return": 0.0519970714063025,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 491,
+      "low_cost_profit_factor": 1.4226796728939652,
+      "low_cost_total_return": 0.7730290780946052,
+      "low_cost_max_drawdown": 0.14498372490822994,
+      "low_cost_random_control_percentile": 0.965,
+      "low_cost_in_sample_return": 0.5370548635526955,
+      "low_cost_out_of_sample_return": 0.15352361203066311,
+      "defaults": {
+        "asset": "SPY",
+        "timeframe": "1h",
+        "rsi_period": 14,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
+      "spec_path": "specs/9d27f260b2d41899.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 50,
+      "expectancy_R": 0.4441245082329309,
+      "avg_hold_bars": 8.162932790224033,
+      "exposure": 0.24293853800460663,
+      "benchmark_return": 2.6866133416663605,
+      "benchmark_max_drawdown": 0.3494510573470056,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.23435578105263716,
+      "walk_forward_is_trades": 334,
+      "walk_forward_oos_trades": 157,
+      "result_json": "data/backtest/9d27f260b2d41899.json",
+      "result_md": "docs/strategies/9d27f260b2d41899.md",
+      "generated_at": "2026-12-31T05:42:08+00:00",
       "rerun_reason": null
     },
     {
@@ -1673,6 +1731,66 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "1a738d761dc090f6",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 15,
+      "signals_rejected": 0,
+      "trades": 15,
+      "win_rate": 0.4666666666666667,
+      "profit_factor": 1.9231407034563417,
+      "total_return": 0.07548744125128004,
+      "max_drawdown": 0.055252917673642106,
+      "random_control_percentile": 0.89,
+      "in_sample_return": 0.043175793504602655,
+      "out_of_sample_return": 0.030974307444505467,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 15,
+      "low_cost_profit_factor": 2.059212107574628,
+      "low_cost_total_return": 0.08284275610777603,
+      "low_cost_max_drawdown": 0.05345473684269596,
+      "low_cost_random_control_percentile": 0.89,
+      "low_cost_in_sample_return": 0.048250573314439604,
+      "low_cost_out_of_sample_return": 0.03299991783830869,
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_hold_bars": 5,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "50 Moving Average Trading Strategies for Entries and Exits",
+      "spec_path": "specs/1a738d761dc090f6.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 7,
+      "expectancy_R": 0.24579501585369293,
+      "avg_hold_bars": 3.933333333333333,
+      "exposure": 0.006911902530459231,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.0006032648858805834,
+      "walk_forward_is_trades": 11,
+      "walk_forward_oos_trades": 4,
+      "result_json": "data/backtest/1a738d761dc090f6.json",
+      "result_md": "docs/strategies/1a738d761dc090f6.md",
+      "generated_at": "2026-12-31T05:41:54+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "09596bba17a1f4d2",
       "channel": "The Rumers",
       "asset": "IWM",
@@ -2201,6 +2319,62 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "962a2382a8d74440",
+      "channel": "The Rumers",
+      "asset": "QQQ",
+      "timeframe": "1h",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 270,
+      "signals_rejected": 11,
+      "trades": 128,
+      "win_rate": 0.3515625,
+      "profit_factor": 0.9225160918492512,
+      "total_return": -0.040049338106027066,
+      "max_drawdown": 0.17809962630900014,
+      "random_control_percentile": 0.825,
+      "in_sample_return": -0.10564279402492227,
+      "out_of_sample_return": 0.07334145180546936,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 128,
+      "low_cost_profit_factor": 1.0674522317563435,
+      "low_cost_total_return": 0.033103535008505824,
+      "low_cost_max_drawdown": 0.14431490860202859,
+      "low_cost_random_control_percentile": 0.825,
+      "low_cost_in_sample_return": -0.05587076845114969,
+      "low_cost_out_of_sample_return": 0.09423953891745529,
+      "defaults": {
+        "default_target_r": 2.0,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)",
+      "spec_path": "specs/962a2382a8d74440.yaml",
+      "venue": "nasdaq_intraday",
+      "side": "short",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 45,
+      "expectancy_R": -0.5222052053871538,
+      "avg_hold_bars": 5.796875,
+      "exposure": 0.424971363115693,
+      "benchmark_return": 0.07510324113523237,
+      "benchmark_max_drawdown": 0.19961219071670555,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.14243323482149844,
+      "walk_forward_is_trades": 93,
+      "walk_forward_oos_trades": 35,
+      "result_json": "data/backtest/962a2382a8d74440.json",
+      "result_md": "docs/strategies/962a2382a8d74440.md",
+      "generated_at": "2026-12-31T05:41:59+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "070a4f933a35ffed",
       "channel": "Quantified Strategies",
       "asset": "SPY",
@@ -2357,6 +2531,64 @@
       "result_json": "data/backtest/ffafe4ed690112d8.json",
       "result_md": "docs/strategies/ffafe4ed690112d8.md",
       "generated_at": "2026-12-30T23:52:19+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "248187a69d902636",
+      "channel": "投机实验室",
+      "asset": "AMD",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "inferred",
+      "signal_count": 569,
+      "signals_rejected": 19,
+      "trades": 228,
+      "win_rate": 0.2675438596491228,
+      "profit_factor": 1.1459408420562067,
+      "total_return": 0.3064720614740406,
+      "max_drawdown": 0.339951064060375,
+      "random_control_percentile": 0.79,
+      "in_sample_return": 0.10452913469825864,
+      "out_of_sample_return": 0.1828316885737462,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 228,
+      "low_cost_profit_factor": 1.1810397580022902,
+      "low_cost_total_return": 0.3824271782019961,
+      "low_cost_max_drawdown": 0.33054411171132053,
+      "low_cost_random_control_percentile": 0.79,
+      "low_cost_in_sample_return": 0.14285072881776362,
+      "low_cost_out_of_sample_return": 0.2096305697175913,
+      "defaults": {
+        "pullback_depth_pct": 3.0,
+        "pullback_lookback": 20,
+        "trend_ma_period": 20,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
+      "spec_path": "specs/248187a69d902636.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 61,
+      "expectancy_R": 0.11043113566659114,
+      "avg_hold_bars": 7.780701754385965,
+      "exposure": 0.26138205392662445,
+      "benchmark_return": 31.30379407529808,
+      "benchmark_max_drawdown": 0.9660470543976769,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.05077259804185741,
+      "walk_forward_is_trades": 142,
+      "walk_forward_oos_trades": 86,
+      "result_json": "data/backtest/248187a69d902636.json",
+      "result_md": "docs/strategies/248187a69d902636.md",
+      "generated_at": "2026-12-31T05:41:55+00:00",
       "rerun_reason": null
     },
     {
@@ -3116,6 +3348,65 @@
       "result_json": "data/backtest/5cf193d69d7f4b2e.json",
       "result_md": "docs/strategies/5cf193d69d7f4b2e.md",
       "generated_at": "2026-12-30T17:12:59+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "77c49dd516ddb9d9",
+      "channel": "PyQuant News",
+      "asset": "MSFT",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 29,
+      "signals_rejected": 5,
+      "trades": 24,
+      "win_rate": 0.125,
+      "profit_factor": 8.360087700611937,
+      "total_return": 2.0891940502529884,
+      "max_drawdown": 0.23838658715327524,
+      "random_control_percentile": 0.69,
+      "in_sample_return": 0.10475234353248042,
+      "out_of_sample_return": 1.7962774356967577,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 24,
+      "low_cost_profit_factor": 8.802952772623659,
+      "low_cost_total_return": 2.1198287824326085,
+      "low_cost_max_drawdown": 0.23835007041263373,
+      "low_cost_random_control_percentile": 0.69,
+      "low_cost_in_sample_return": 0.11144071651019738,
+      "low_cost_out_of_sample_return": 1.8070132181485414,
+      "defaults": {
+        "ma_periods": [
+          50,
+          200
+        ],
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "PyQuant News: Alpaca stock trading with Python from setup to strategy",
+      "spec_path": "specs/77c49dd516ddb9d9.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 3,
+      "expectancy_R": 6.425999074492233,
+      "avg_hold_bars": 76.375,
+      "exposure": 0.1783594434173397,
+      "benchmark_return": 4702.457452184363,
+      "benchmark_max_drawdown": 0.745645953749277,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 1.424646998518029,
+      "walk_forward_is_trades": 16,
+      "walk_forward_oos_trades": 8,
+      "result_json": "data/backtest/77c49dd516ddb9d9.json",
+      "result_md": "docs/strategies/77c49dd516ddb9d9.md",
+      "generated_at": "2026-12-31T05:41:56+00:00",
       "rerun_reason": null
     },
     {
@@ -4312,6 +4603,63 @@
       "result_json": "data/backtest/9d140ae408cb2c8f.json",
       "result_md": "docs/strategies/9d140ae408cb2c8f.md",
       "generated_at": "2026-12-30T07:54:09+00:00",
+      "rerun_reason": null
+    },
+    {
+      "claim_id": "f6f28751b9f7c62d",
+      "channel": "Algomatic Trading Database",
+      "asset": "QQQ",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 478,
+      "signals_rejected": 38,
+      "trades": 434,
+      "win_rate": 0.4377880184331797,
+      "profit_factor": 0.8040918403056037,
+      "total_return": -0.2595651131847848,
+      "max_drawdown": 0.28577091898737456,
+      "random_control_percentile": 0.57,
+      "in_sample_return": -0.1907120574747434,
+      "out_of_sample_return": -0.08835220129492749,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 434,
+      "low_cost_profit_factor": 0.9193355664393833,
+      "low_cost_total_return": -0.10756126870143345,
+      "low_cost_max_drawdown": 0.14960542732444831,
+      "low_cost_random_control_percentile": 0.57,
+      "low_cost_in_sample_return": -0.07158057466700907,
+      "low_cost_out_of_sample_return": -0.0427075014940681,
+      "defaults": {
+        "exit_lookback": 5,
+        "position_sizing": "fixed_risk_1pct",
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)",
+      "spec_path": "specs/f6f28751b9f7c62d.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 190,
+      "expectancy_R": -0.16139450273784436,
+      "avg_hold_bars": 1.3709677419354838,
+      "exposure": 0.08507291964541035,
+      "benchmark_return": 12.264790953724477,
+      "benchmark_max_drawdown": 0.8298192521255741,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.29363773004793453,
+      "walk_forward_is_trades": 318,
+      "walk_forward_oos_trades": 115,
+      "result_json": "data/backtest/f6f28751b9f7c62d.json",
+      "result_md": "docs/strategies/f6f28751b9f7c62d.md",
+      "generated_at": "2026-12-31T05:41:59+00:00",
       "rerun_reason": null
     },
     {
@@ -6876,6 +7224,62 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "66fbcf8c11e589a2",
+      "channel": "The Rumers",
+      "asset": "TSLA",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 1182,
+      "signals_rejected": 8,
+      "trades": 437,
+      "win_rate": 0.36613272311212813,
+      "profit_factor": 0.966477433197224,
+      "total_return": -0.09347322015390058,
+      "max_drawdown": 0.2948599023391578,
+      "random_control_percentile": 0.17,
+      "in_sample_return": -0.01322634204615536,
+      "out_of_sample_return": -0.08132247700464867,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 437,
+      "low_cost_profit_factor": 0.995174631572681,
+      "low_cost_total_return": -0.013779619609190163,
+      "low_cost_max_drawdown": 0.2636936279031814,
+      "low_cost_random_control_percentile": 0.17,
+      "low_cost_in_sample_return": 0.052685333933400136,
+      "low_cost_out_of_sample_return": -0.06313848155767632,
+      "defaults": {
+        "default_target_r": 2.0,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "What You Never Learn About Candlesticks Until It's Too Late",
+      "spec_path": "specs/66fbcf8c11e589a2.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 160,
+      "expectancy_R": -0.0745394705402505,
+      "avg_hold_bars": 6.592677345537758,
+      "exposure": 0.6942168674698795,
+      "benchmark_return": 301.05718147974846,
+      "benchmark_max_drawdown": 0.7363233208956644,
+      "random_control_runs": 200,
+      "random_control_total_return_median": 0.3563303778839837,
+      "walk_forward_is_trades": 329,
+      "walk_forward_oos_trades": 108,
+      "result_json": "data/backtest/66fbcf8c11e589a2.json",
+      "result_md": "docs/strategies/66fbcf8c11e589a2.md",
+      "generated_at": "2026-12-31T05:41:56+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "acac1e17008be39c",
       "channel": "Algomatic Trading Database",
       "asset": "ES",
@@ -7705,6 +8109,64 @@
       "rerun_reason": null
     },
     {
+      "claim_id": "8079c398e6e3c308",
+      "channel": "Quantified Strategies",
+      "asset": "SPY",
+      "timeframe": "1d",
+      "rule_source": "mixed",
+      "direction_source": "quoted",
+      "signal_count": 2767,
+      "signals_rejected": 84,
+      "trades": 1045,
+      "win_rate": 0.32248803827751193,
+      "profit_factor": 0.7866977864284808,
+      "total_return": -0.6910618926963796,
+      "max_drawdown": 0.6910618926963796,
+      "random_control_percentile": 0.06,
+      "in_sample_return": -0.5644638207493398,
+      "out_of_sample_return": -0.290671769598687,
+      "status": "done",
+      "interpretation": "default",
+      "cost_bps_side": 5.0,
+      "low_cost_bps_side": 2.0,
+      "low_cost_trades": 1045,
+      "low_cost_profit_factor": 0.8783792205122913,
+      "low_cost_total_return": -0.4610092846452617,
+      "low_cost_max_drawdown": 0.5034475703785356,
+      "low_cost_random_control_percentile": 0.06,
+      "low_cost_in_sample_return": -0.36996748072806007,
+      "low_cost_out_of_sample_return": -0.14450334091073458,
+      "defaults": {
+        "pullback_depth_pct": 3.0,
+        "pullback_lookback": 20,
+        "default_hold_bars": 5,
+        "default_stop": "signal_bar_extreme",
+        "entry_timing": "next_open"
+      },
+      "blocker": null,
+      "needed_data": null,
+      "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
+      "spec_path": "specs/8079c398e6e3c308.yaml",
+      "venue": "yahoo",
+      "side": "long",
+      "blocked_reason": null,
+      "spec_status": "ready",
+      "wins": 337,
+      "expectancy_R": -0.23299825358522944,
+      "avg_hold_bars": 3.644976076555024,
+      "exposure": 0.4462277413308341,
+      "benchmark_return": 15.78489594875477,
+      "benchmark_max_drawdown": 0.5648160626441052,
+      "random_control_runs": 200,
+      "random_control_total_return_median": -0.29344342732160633,
+      "walk_forward_is_trades": 698,
+      "walk_forward_oos_trades": 347,
+      "result_json": "data/backtest/8079c398e6e3c308.json",
+      "result_md": "docs/strategies/8079c398e6e3c308.md",
+      "generated_at": "2026-12-31T05:41:58+00:00",
+      "rerun_reason": null
+    },
+    {
       "claim_id": "f96f6f1403e3a74a",
       "channel": "Quantified Strategies",
       "asset": "SPY",
@@ -8439,7 +8901,7 @@
       "spec_path": "specs/0d1e7f02ea4e3a74.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target are ambiguous between examples."
+      "blocked_reason": "No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block."
     },
     {
       "claim_id": "0dade134e3b77712",
@@ -8515,7 +8977,7 @@
       "spec_path": "specs/0e1ebac63e564586.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Section 1 gives only trade counts and results for the ES intraday gap-down reversal; the stored text does not state the qualifying gap, entry time, stop or exit."
+      "blocked_reason": "The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default."
     },
     {
       "claim_id": "10c6937ce7652fcf",
@@ -8552,7 +9014,7 @@
       "spec_path": "specs/10c6937ce7652fcf.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The text does not state a numeric gap-down threshold, and it names NQ rather than QQQ daily."
+      "blocked_reason": "The article gives no numeric gap-down threshold and the first-hour rebound study names NQ futures, not QQQ daily; no default supplies the missing gap size, asset or intraday timeframe."
     },
     {
       "claim_id": "10dabebb808a5f7a",
@@ -8931,7 +9393,7 @@
       "spec_path": "specs/1964df721b64778a.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback."
+      "blocked_reason": "The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented)."
     },
     {
       "claim_id": "19a6d57dc7b6d92e",
@@ -8969,43 +9431,6 @@
       "venue": null,
       "side": null,
       "blocked_reason": "The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires a close below the prior low, which is a different rule."
-    },
-    {
-      "claim_id": "1a738d761dc090f6",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "50 Moving Average Trading Strategies for Entries and Exits",
-      "spec_path": "specs/1a738d761dc090f6.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The stored text describes a SPY 20-day EMA study and downward/upward SMA crosses with a fixed hold but states no SMA periods, holding length, EMA-study direction or which study the rule uses."
     },
     {
       "claim_id": "1b1af4bfa1be32fb",
@@ -9528,43 +9953,6 @@
       "blocked_reason": "The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy."
     },
     {
-      "claim_id": "248187a69d902636",
-      "channel": "投机实验室",
-      "asset": "AMD",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！",
-      "spec_path": "specs/248187a69d902636.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade."
-    },
-    {
       "claim_id": "2898e44b7bd296ec",
       "channel": "投机实验室",
       "asset": "NQ",
@@ -9935,7 +10323,7 @@
       "spec_path": "specs/34886288fa24e0e4.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The VIX-breakout section says only that a breakout can flag a change in conditions and gives no breakout threshold or lookback window."
+      "blocked_reason": "The VIX-breakout section states no breakout threshold or lookback window and the engine has no VIX-breakout entry block; defaults.py has no VIX default."
     },
     {
       "claim_id": "34eea1e183ebc253",
@@ -9972,7 +10360,7 @@
       "spec_path": "specs/34eea1e183ebc253.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Needs values the quote leaves open: consolidation box length (only at least a week), volatility/volume contraction thresholds, which exit day in 3-5, partial fraction between 1/3 and 1/2, which 10/20/50-day MA drives the trailing exit, and the usual-daily-move lookback; no existing block covers the PEAD gap/volume/consolidation entry."
+      "blocked_reason": "No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback open; defaults.py covers none of these."
     },
     {
       "claim_id": "351e9054b38ecd7c",
@@ -10046,7 +10434,7 @@
       "spec_path": "specs/368b44bc7323a92d.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The article defines distance from the 52-week high but gives no entry threshold, holding period, exit rule or rebalance rule for the study."
+      "blocked_reason": "The article defines distance from the 52-week high but gives no entry threshold, holding period, exit or rebalance rule; defaults.py has no ranking or threshold default that fills these."
     },
     {
       "claim_id": "3752d7c70de0ed63",
@@ -10083,7 +10471,7 @@
       "spec_path": "specs/3752d7c70de0ed63.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The VIX-breakout section gives no breakout threshold or lookback window for the SPY short entry."
+      "blocked_reason": "The VIX-breakout section states no breakout threshold or lookback window for the SPY short and the engine has no VIX-breakout entry block; defaults.py has no VIX default."
     },
     {
       "claim_id": "379ba5de8f0d8d81",
@@ -10871,7 +11259,7 @@
       "spec_path": "specs/50d350904572417b.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The excerpt contrasts traders buying above and below an average but gives no specific average period, direction or exit rule tied to the claim."
+      "blocked_reason": "The excerpt contrasts buying above and buying below an average without choosing one rule, period, direction or exit; no default selects between the two opposing strategies."
     },
     {
       "claim_id": "50d7f47efbca0cd0",
@@ -11433,43 +11821,6 @@
       "blocked_reason": "No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked."
     },
     {
-      "claim_id": "66fbcf8c11e589a2",
-      "channel": "The Rumers",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "What You Never Learn About Candlesticks Until It's Too Late",
-      "spec_path": "specs/66fbcf8c11e589a2.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The target “back to the high” has no stated lookback, and the quote example is on 5m while the spec is set to 1d."
-    },
-    {
       "claim_id": "69995e3a5f9e4241",
       "channel": "PyQuant News",
       "asset": "SPY",
@@ -11580,7 +11931,7 @@
       "spec_path": "specs/6bfc9527805424f0.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post states the MACD-above-zero/histogram-hook/Hull MA entry and 3-day-or-10-day exits, but gives no MACD fast/slow/signal periods, histogram pullback length or Hull MA period, and the code block is absent."
+      "blocked_reason": "The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps."
     },
     {
       "claim_id": "6d22629753820372",
@@ -11993,43 +12344,6 @@
       "blocked_reason": "The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ."
     },
     {
-      "claim_id": "77c49dd516ddb9d9",
-      "channel": "PyQuant News",
-      "asset": "MSFT",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "PyQuant News: Alpaca stock trading with Python from setup to strategy",
-      "spec_path": "specs/77c49dd516ddb9d9.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The stored article gives a short/long SMA crossover rule with reverse-cross exit but states neither SMA period in the text or code."
-    },
-    {
       "claim_id": "786efa8876e61b8d",
       "channel": "投机实验室",
       "asset": "BTC",
@@ -12101,7 +12415,7 @@
       "spec_path": "specs/7c1be617e41ab824.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The text moves from the SPY afternoon-momentum study title straight to Bitcoin and states no entry trigger, distance threshold, average period or exit rule for SPY."
+      "blocked_reason": "The stored text gives only the SPY afternoon-momentum study title and no entry trigger, distance threshold, average period or exit; defaults.py has no matching default."
     },
     {
       "claim_id": "7c516c7303459e38",
@@ -12215,7 +12529,7 @@
       "spec_path": "specs/7c65c9220b6d7f42.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized."
+      "blocked_reason": "The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default."
     },
     {
       "claim_id": "7c68c6a3e599114b",
@@ -12366,43 +12680,6 @@
       "blocked_reason": "The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target."
     },
     {
-      "claim_id": "8079c398e6e3c308",
-      "channel": "Quantified Strategies",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "83 Price Action Trading Strategies for Breakouts and Reversals",
-      "spec_path": "specs/8079c398e6e3c308.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The SPY new-high-then-pullback entry describes only the sequence and gives no numeric new-high or pullback trigger, N-day lookback or exit rule."
-    },
-    {
       "claim_id": "828481f65ad47b1b",
       "channel": "罗尼交易指南",
       "asset": "ETH",
@@ -12474,7 +12751,7 @@
       "spec_path": "specs/82b09a70151586df.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post calls the trigger a move above Bitcoin's upper Bollinger band around a moving average but states no band period, width/multiplier, middle-average period or exit rule."
+      "blocked_reason": "The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults)."
     },
     {
       "claim_id": "838a3f34c4da7379",
@@ -13110,43 +13387,6 @@
       "blocked_reason": "The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross."
     },
     {
-      "claim_id": "962a2382a8d74440",
-      "channel": "The Rumers",
-      "asset": "QQQ",
-      "timeframe": "1h",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)",
-      "spec_path": "specs/962a2382a8d74440.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The text gives only a discretionary previously marked support zone as the take-profit target (no numeric level or lookback), so no reproducible target block exists."
-    },
-    {
       "claim_id": "977cced420f866c0",
       "channel": "投机实验室",
       "asset": "QQQ",
@@ -13332,43 +13572,6 @@
       "blocked_reason": "The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing."
     },
     {
-      "claim_id": "9d27f260b2d41899",
-      "channel": "The Rumers",
-      "asset": "ES",
-      "timeframe": null,
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "This One Indicator Spots Every Big Reversal (Simple & Proven)",
-      "spec_path": "specs/9d27f260b2d41899.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The transcript never states a numeric RSI period (only 'standard settings'), so the RSI entry block cannot be parameterized; the rest of the rule is explicit."
-    },
-    {
       "claim_id": "9de8c230f77bfd60",
       "channel": "投机实验室",
       "asset": "NQ",
@@ -13516,7 +13719,7 @@
       "spec_path": "specs/9ff1a89390a267ad.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post describes buying either an SMA downward cross or upward cross and exiting after a fixed holding period, but states neither the SMA period nor the holding-period length."
+      "blocked_reason": "The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no stored GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset."
     },
     {
       "claim_id": "a35d814ba5f974b0",
@@ -13664,7 +13867,7 @@
       "spec_path": "specs/aabf672662394194.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post describes only a Bitcoin upper-band breakout with a central-average exit reference and gives no band period/width, middle-average period or exit threshold."
+      "blocked_reason": "The post gives no Bollinger period or width and no middle-average exit threshold; defaults.py has no Bollinger or middle-band default."
     },
     {
       "claim_id": "ab029c390a2674bd",
@@ -13886,7 +14089,7 @@
       "spec_path": "specs/b149452a848ff79c.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "Percentage target is not anchored to entry price in a reproducible way in the claim."
+      "blocked_reason": "The target is \"10% of the day's decline\", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default."
     },
     {
       "claim_id": "b1f968b86724dcfb",
@@ -13960,7 +14163,7 @@
       "spec_path": "specs/b20b3bed1dd401f8.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post names an RSI-pullback setup that buys weakness and exits above the previous session's high, but states neither the RSI lookback nor the oversold threshold."
+      "blocked_reason": "The post states neither the RSI lookback nor the oversold threshold (\"sharply oversold\"); defaults.py has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default stop exist."
     },
     {
       "claim_id": "b5ef2243a76d7b93",
@@ -14815,7 +15018,7 @@
       "spec_path": "specs/d107a6244f95cd06.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post describes only qualitative upper-band long and lower-band short Bitcoin breakouts and states no band period/width or recovery exit threshold."
+      "blocked_reason": "The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default."
     },
     {
       "claim_id": "d2f04387456e14c4",
@@ -14963,7 +15166,7 @@
       "spec_path": "specs/d66ee8fb44a53a92.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post only says the lower-band short sells after a downside break and buys back as price recovers, without a band period/width or recovery exit threshold."
+      "blocked_reason": "The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default."
     },
     {
       "claim_id": "d8091ed6c11e830d",
@@ -15185,7 +15388,7 @@
       "spec_path": "specs/d984144ef4209d2f.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post states the 3-day RSI, next-open entry and close-based recovery exit, but gives neither the oversold threshold nor the recovery exit level."
+      "blocked_reason": "The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold or recovery exit level; defaults.py has no RSI threshold default."
     },
     {
       "claim_id": "daa6bc9c8d34da4d",
@@ -15927,7 +16130,7 @@
       "spec_path": "specs/f3a68dbb70375802.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The post gives the 5-day RSI, an RSI below 30 pullback and an RSI 50 exit, but does not define the confirmation trigger required to enter or fix the trend moving-average period."
+      "blocked_reason": "The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default."
     },
     {
       "claim_id": "f63337e73d146b44",
@@ -15967,43 +16170,6 @@
       "blocked_reason": "The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail."
     },
     {
-      "claim_id": "f6f28751b9f7c62d",
-      "channel": "Algomatic Trading Database",
-      "asset": "QQQ",
-      "timeframe": "1d",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "signal_count": null,
-      "signals_rejected": null,
-      "trades": null,
-      "win_rate": null,
-      "profit_factor": null,
-      "total_return": null,
-      "max_drawdown": null,
-      "random_control_percentile": null,
-      "in_sample_return": null,
-      "out_of_sample_return": null,
-      "status": "blocked",
-      "interpretation": "literal",
-      "cost_bps_side": null,
-      "low_cost_bps_side": null,
-      "low_cost_trades": null,
-      "low_cost_profit_factor": null,
-      "low_cost_total_return": null,
-      "low_cost_max_drawdown": null,
-      "low_cost_random_control_percentile": null,
-      "low_cost_in_sample_return": null,
-      "low_cost_out_of_sample_return": null,
-      "defaults": {},
-      "blocker": "rule",
-      "needed_data": null,
-      "title": "Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)",
-      "spec_path": "specs/f6f28751b9f7c62d.yaml",
-      "venue": null,
-      "side": null,
-      "blocked_reason": "The post leaves the exit high lookback as placeholder X with no numeric value, while the stated 10-day period applies only to the momentum entry."
-    },
-    {
       "claim_id": "f7b257ac02d48bb2",
       "channel": "Quantified Strategies",
       "asset": "BTC",
@@ -16038,7 +16204,7 @@
       "spec_path": "specs/f7b257ac02d48bb2.yaml",
       "venue": null,
       "side": null,
-      "blocked_reason": "The quote states the 200-day trend filter and says price must be above the long average before a breakout, but gives no breakout lookback and no exit rule."
+      "blocked_reason": "The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry."
     },
     {
       "claim_id": "f7b2d7db13ae8827",
@@ -16314,7 +16480,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The ATR period for the 20%-of-daily-ATR VWAP extension is not stated and the YM stop/target are ambiguous between examples.",
+      "blocked_reason": "No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.",
       "needed_data": null
     },
     {
@@ -16338,7 +16504,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "Section 1 gives only trade counts and results for the ES intraday gap-down reversal; the stored text does not state the qualifying gap, entry time, stop or exit.",
+      "blocked_reason": "The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.",
       "needed_data": null
     },
     {
@@ -16349,7 +16515,7 @@
       "rule_source": "quoted",
       "direction_source": null,
       "blocker": "rule",
-      "blocked_reason": "The text does not state a numeric gap-down threshold, and it names NQ rather than QQQ daily.",
+      "blocked_reason": "The article gives no numeric gap-down threshold and the first-hour rebound study names NQ futures, not QQQ daily; no default supplies the missing gap size, asset or intraday timeframe.",
       "needed_data": null
     },
     {
@@ -16468,7 +16634,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.",
+      "blocked_reason": "The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).",
       "needed_data": null
     },
     {
@@ -16480,17 +16646,6 @@
       "direction_source": null,
       "blocker": "rule",
       "blocked_reason": "The quote gives the Monday close entry after two lower closes and the previous-high exit, but the engine has no entry block for two consecutive lower daily closes ending on Monday. The existing weekday_pullback block requires a close below the prior low, which is a different rule.",
-      "needed_data": null
-    },
-    {
-      "claim_id": "1a738d761dc090f6",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/1a738d761dc090f6.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The stored text describes a SPY 20-day EMA study and downward/upward SMA crosses with a fixed hold but states no SMA periods, holding length, EMA-study direction or which study the rule uses.",
       "needed_data": null
     },
     {
@@ -16650,17 +16805,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "248187a69d902636",
-      "asset": "AMD",
-      "timeframe": "1d",
-      "spec_path": "specs/248187a69d902636.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The quote gives two alternative sells (at prior resistance or at several R, e.g. 4R-5R), all or part, with no chosen method, exact R within 4-5R or partial fraction fixed; this excerpt states no entry, and the video names no AMD trade.",
-      "needed_data": null
-    },
-    {
       "claim_id": "2898e44b7bd296ec",
       "asset": "NQ",
       "timeframe": "15m",
@@ -16770,7 +16914,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The VIX-breakout section says only that a breakout can flag a change in conditions and gives no breakout threshold or lookback window.",
+      "blocked_reason": "The VIX-breakout section states no breakout threshold or lookback window and the engine has no VIX-breakout entry block; defaults.py has no VIX default.",
       "needed_data": null
     },
     {
@@ -16781,7 +16925,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "Needs values the quote leaves open: consolidation box length (only at least a week), volatility/volume contraction thresholds, which exit day in 3-5, partial fraction between 1/3 and 1/2, which 10/20/50-day MA drives the trailing exit, and the usual-daily-move lookback; no existing block covers the PEAD gap/volume/consolidation entry.",
+      "blocked_reason": "No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback open; defaults.py covers none of these.",
       "needed_data": null
     },
     {
@@ -16803,7 +16947,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The article defines distance from the 52-week high but gives no entry threshold, holding period, exit rule or rebalance rule for the study.",
+      "blocked_reason": "The article defines distance from the 52-week high but gives no entry threshold, holding period, exit or rebalance rule; defaults.py has no ranking or threshold default that fills these.",
       "needed_data": null
     },
     {
@@ -16814,7 +16958,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The VIX-breakout section gives no breakout threshold or lookback window for the SPY short entry.",
+      "blocked_reason": "The VIX-breakout section states no breakout threshold or lookback window for the SPY short and the engine has no VIX-breakout entry block; defaults.py has no VIX default.",
       "needed_data": null
     },
     {
@@ -17056,7 +17200,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The excerpt contrasts traders buying above and below an average but gives no specific average period, direction or exit rule tied to the claim.",
+      "blocked_reason": "The excerpt contrasts buying above and buying below an average without choosing one rule, period, direction or exit; no default selects between the two opposing strategies.",
       "needed_data": null
     },
     {
@@ -17229,17 +17373,6 @@
       ]
     },
     {
-      "claim_id": "66fbcf8c11e589a2",
-      "asset": "TSLA",
-      "timeframe": "1d",
-      "spec_path": "specs/66fbcf8c11e589a2.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The target “back to the high” has no stated lookback, and the quote example is on 5m while the spec is set to 1d.",
-      "needed_data": null
-    },
-    {
       "claim_id": "69995e3a5f9e4241",
       "asset": "SPY",
       "timeframe": "1d",
@@ -17271,7 +17404,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post states the MACD-above-zero/histogram-hook/Hull MA entry and 3-day-or-10-day exits, but gives no MACD fast/slow/signal periods, histogram pullback length or Hull MA period, and the code block is absent.",
+      "blocked_reason": "The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.",
       "needed_data": null
     },
     {
@@ -17399,17 +17532,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "77c49dd516ddb9d9",
-      "asset": "MSFT",
-      "timeframe": "1d",
-      "spec_path": "specs/77c49dd516ddb9d9.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The stored article gives a short/long SMA crossover rule with reverse-cross exit but states neither SMA period in the text or code.",
-      "needed_data": null
-    },
-    {
       "claim_id": "786efa8876e61b8d",
       "asset": "BTC",
       "timeframe": "4h",
@@ -17428,7 +17550,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The text moves from the SPY afternoon-momentum study title straight to Bitcoin and states no entry trigger, distance threshold, average period or exit rule for SPY.",
+      "blocked_reason": "The stored text gives only the SPY afternoon-momentum study title and no entry trigger, distance threshold, average period or exit; defaults.py has no matching default.",
       "needed_data": null
     },
     {
@@ -17464,7 +17586,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "indicator",
-      "blocked_reason": "The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.",
+      "blocked_reason": "The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.",
       "needed_data": null
     },
     {
@@ -17512,17 +17634,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "8079c398e6e3c308",
-      "asset": "SPY",
-      "timeframe": "1d",
-      "spec_path": "specs/8079c398e6e3c308.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The SPY new-high-then-pullback entry describes only the sequence and gives no numeric new-high or pullback trigger, N-day lookback or exit rule.",
-      "needed_data": null
-    },
-    {
       "claim_id": "828481f65ad47b1b",
       "asset": "ETH",
       "timeframe": "weekly",
@@ -17541,7 +17652,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post calls the trigger a move above Bitcoin's upper Bollinger band around a moving average but states no band period, width/multiplier, middle-average period or exit rule.",
+      "blocked_reason": "The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).",
       "needed_data": null
     },
     {
@@ -17736,17 +17847,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "962a2382a8d74440",
-      "asset": "QQQ",
-      "timeframe": "1h",
-      "spec_path": "specs/962a2382a8d74440.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The text gives only a discretionary previously marked support zone as the take-profit target (no numeric level or lookback), so no reproducible target block exists.",
-      "needed_data": null
-    },
-    {
       "claim_id": "977cced420f866c0",
       "asset": "QQQ",
       "timeframe": "5m",
@@ -17802,17 +17902,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "9d27f260b2d41899",
-      "asset": "ES",
-      "timeframe": null,
-      "spec_path": "specs/9d27f260b2d41899.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The transcript never states a numeric RSI period (only 'standard settings'), so the RSI entry block cannot be parameterized; the rest of the rule is explicit.",
-      "needed_data": null
-    },
-    {
       "claim_id": "9de8c230f77bfd60",
       "asset": "NQ",
       "timeframe": "1d",
@@ -17855,7 +17944,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post describes buying either an SMA downward cross or upward cross and exiting after a fixed holding period, but states neither the SMA period nor the holding-period length.",
+      "blocked_reason": "The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no stored GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset.",
       "needed_data": null
     },
     {
@@ -17899,7 +17988,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post describes only a Bitcoin upper-band breakout with a central-average exit reference and gives no band period/width, middle-average period or exit threshold.",
+      "blocked_reason": "The post gives no Bollinger period or width and no middle-average exit threshold; defaults.py has no Bollinger or middle-band default.",
       "needed_data": null
     },
     {
@@ -17965,7 +18054,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "Percentage target is not anchored to entry price in a reproducible way in the claim.",
+      "blocked_reason": "The target is \"10% of the day's decline\", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default.",
       "needed_data": null
     },
     {
@@ -17987,7 +18076,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post names an RSI-pullback setup that buys weakness and exits above the previous session's high, but states neither the RSI lookback nor the oversold threshold.",
+      "blocked_reason": "The post states neither the RSI lookback nor the oversold threshold (\"sharply oversold\"); defaults.py has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default stop exist.",
       "needed_data": null
     },
     {
@@ -18244,7 +18333,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post describes only qualitative upper-band long and lower-band short Bitcoin breakouts and states no band period/width or recovery exit threshold.",
+      "blocked_reason": "The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.",
       "needed_data": null
     },
     {
@@ -18288,7 +18377,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post only says the lower-band short sells after a downside break and buys back as price recovers, without a band period/width or recovery exit threshold.",
+      "blocked_reason": "The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.",
       "needed_data": null
     },
     {
@@ -18354,7 +18443,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The post states the 3-day RSI, next-open entry and close-based recovery exit, but gives neither the oversold threshold nor the recovery exit level.",
+      "blocked_reason": "The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold or recovery exit level; defaults.py has no RSI threshold default.",
       "needed_data": null
     },
     {
@@ -18576,7 +18665,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "indicator",
-      "blocked_reason": "The post gives the 5-day RSI, an RSI below 30 pullback and an RSI 50 exit, but does not define the confirmation trigger required to enter or fix the trend moving-average period.",
+      "blocked_reason": "The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default.",
       "needed_data": null
     },
     {
@@ -18591,17 +18680,6 @@
       "needed_data": null
     },
     {
-      "claim_id": "f6f28751b9f7c62d",
-      "asset": "QQQ",
-      "timeframe": "1d",
-      "spec_path": "specs/f6f28751b9f7c62d.yaml",
-      "rule_source": "quoted",
-      "direction_source": "quoted",
-      "blocker": "rule",
-      "blocked_reason": "The post leaves the exit high lookback as placeholder X with no numeric value, while the stated 10-day period applies only to the momentum entry.",
-      "needed_data": null
-    },
-    {
       "claim_id": "f7b257ac02d48bb2",
       "asset": "BTC",
       "timeframe": "1d",
@@ -18609,7 +18687,7 @@
       "rule_source": "quoted",
       "direction_source": "quoted",
       "blocker": "rule",
-      "blocked_reason": "The quote states the 200-day trend filter and says price must be above the long average before a breakout, but gives no breakout lookback and no exit rule.",
+      "blocked_reason": "The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.",
       "needed_data": null
     },
     {

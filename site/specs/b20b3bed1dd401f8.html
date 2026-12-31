@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec b20b3bed1dd401f8 — 65 SPY Trading Strategies (Settings, Rules And Backtests)</h1>
@@ -23,7 +23,7 @@
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/b20b3bed1dd401f8.html">b20b3bed1dd401f8 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/b20b3bed1dd401f8.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: b20b3bed1dd401f8
 channel: Quantified Strategies
@@ -36,9 +36,9 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: The post names an RSI-pullback setup that buys weakness and exits
-  above the previous session&#x27;s high, but states neither the RSI lookback nor the oversold
-  threshold.
+blocked_reason: The post states neither the RSI lookback nor the oversold threshold
+  (&quot;sharply oversold&quot;); defaults.py has no RSI period or threshold default, so the
+  entry cannot be set even though the prev-high exit and default stop exist.
 notes:
 - A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you
   when the rebound has run its course. This setup buys weakness and waits for SPY

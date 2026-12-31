@@ -11,40 +11,76 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 962a2382a8d74440 — The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>962a2382a8d74440</dd></div>
 <div><dt>Channel</dt><dd>The Rumers</dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
 <div><dt>Asset</dt><dd>QQQ</dd></div>
 <div><dt>Timeframe</dt><dd>1h</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/962a2382a8d74440.html">962a2382a8d74440 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/962a2382a8d74440.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 962a2382a8d74440
 channel: The Rumers
 title: The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)
 source_url: https://www.youtube.com/watch?v=GeHohxHjhkc
 source_type: video
-status: blocked
-rule_source: quoted
-asset: QQQ
-timeframe: 1h
-blocker: rule
-blocked_reason: The text gives only a discretionary previously marked support zone
-  as the take-profit target (no numeric level or lookback), so no reproducible target
-  block exists.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  default_target_r: 2.0
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: QQQ
+venue: nasdaq_intraday
+timeframe: 1h
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: price_action
+  pattern: close_beyond_range
+  prev_color: red
+  basis: &#x27;Quote: wait for one red candlestick and enter short when price goes below
+    its low; modeled as a close below the prior red candle low, next bar open (same
+    as ready Rumers cards 6c1dc7bcac0e9d74 and 76c09414158d2a6f).&#x27;
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop slightly above the first red candlestick; modeled
+    as the short signal bar high (same as ready Rumers cards from this channel).&#x27;
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+  basis: &#x27;Default interpretation: the video gives only a discretionary previously
+    marked support zone as take-profit; DEFAULT_TARGET_R=2.0 is the documented plain
+    2R default (same choice as ready Rumers card 6c1dc7bcac0e9d74).&#x27;
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- In reverse, if we&#x27;re looking to sell around the upper lines that we drew, I want
-  to see a few green candlesticks in a row in a perfect world followed by one red
-  candlestick. And once the price starts getting below the low of that first red candlestick,
-  this is my short sell entry and the stop-loss can be placed slightly above our first
-  red candlestick.
+- &#x27;Default interpretation: the support-zone target has no numeric level or lookback,
+  so DEFAULT_TARGET_R=2.0 is used; stop slightly above the red candle uses the documented
+  signal-bar extreme default; next_open is the default fill timing.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

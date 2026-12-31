@@ -9,10 +9,10 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: The post calls the trigger a move above Bitcoin's upper Bollinger band around a moving
-  average but states no band period, width/multiplier, middle-average period or exit rule.
+blocked_reason: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no
+  Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).
 direction_source: quoted
 notes:
-- Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of
-  its value from peak to trough in the backtest. The rule buys a market already moving fast enough to
-  break its upper price band. A brief holding period can still include a large loss.
+- Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of its value
+  from peak to trough in the backtest. The rule buys a market already moving fast enough to break its upper price
+  band. A brief holding period can still include a large loss.

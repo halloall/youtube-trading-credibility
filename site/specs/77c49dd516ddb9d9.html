@@ -11,19 +11,19 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="92">Scorecard computed on <strong>2026-12-31</strong> · <strong>92</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../index.html">← Back to the red and black list</a></p>
 <h1>Spec 77c49dd516ddb9d9 — PyQuant News: Alpaca stock trading with Python from setup to strategy</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>77c49dd516ddb9d9</dd></div>
 <div><dt>Channel</dt><dd>PyQuant News</dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
 <div><dt>Asset</dt><dd>MSFT</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/77c49dd516ddb9d9.html">77c49dd516ddb9d9 claim</a></p>
-<p><strong>Rule card:</strong> <span class="muted">No rule card</span></p>
+<p><strong>Rule card:</strong> <a href="../strategies/77c49dd516ddb9d9.html">Rule card</a></p>
 <h2>Spec file</h2>
 <pre><code>claim_id: 77c49dd516ddb9d9
 channel: PyQuant News
@@ -31,20 +31,63 @@ title: &#x27;PyQuant News: Alpaca stock trading with Python from setup to strate
 source_url: https://www.pyquantnews.com/free-python-resources/alpaca-stock-trading-python-setup-strategy
 source_type: blog
 published_at: &#x27;2026-08-25T08:03:16Z&#x27;
-status: blocked
-rule_source: quoted
-asset: MSFT
-timeframe: 1d
-blocker: rule
-blocked_reason: The stored article gives a short/long SMA crossover rule with reverse-cross
-  exit but states neither SMA period in the text or code.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  ma_periods:
+  - 50
+  - 200
+  default_stop: signal_bar_extreme
+  entry_timing: next_open
 direction_source: quoted
+asset: MSFT
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: ma_cross
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bullish
+  basis: &#x27;Default interpretation: the example states a short-term/long-term simple
+    moving-average crossover with no numbers; the documented 50/200 SMA spec default
+    (ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1) is used.&#x27;
+exit:
+- block: ma_cross_exit
+  ma_type: sma
+  fast_period: 50
+  slow_period: 200
+  direction: bearish
+  basis: Quote says the reverse cross is the sell signal; same 50/200 default SMA
+    periods.
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Default interpretation: stop at the signal bar low when the claim gives
+    no numeric stop.&#x27;
+target:
+  block: none
+  basis: Exit is set by the stated reverse-cross rule; no fixed price target.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- Here&#x27;s a working example that ties everything together. This strategy uses a simple
-  moving average crossover. It calculates two averages of recent closing prices (one
-  short-term, one long-term) and buys when the short-term average crosses above the
-  long-term average. That crossover suggests recent prices are rising faster than
-  the longer trend.
+- &#x27;Default interpretation: short-term/long-term SMA periods 50/200 come from the documented
+  spec default used by ready PyQuant cards 3ace55e26575b86a and da08cc56fd3b8ff1;
+  no stop is stated, so the default signal-bar extreme stop applies; entry fills at
+  the next open by default.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
