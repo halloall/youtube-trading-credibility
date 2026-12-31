@@ -38,7 +38,7 @@ jobs:
           uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
       - name: Apply pass 2 code patch
         run: |
-          curl -fsSL "https://envs.sh/2HfdCz0A.xz" -o /tmp/pass2_code.patch.xz
+          curl -fsSL "https://envs.sh/uAslaURN.xz" -o /tmp/pass2_code.patch.xz
           xz -dc /tmp/pass2_code.patch.xz > /tmp/pass2_code.patch
           git apply --whitespace=nowarn /tmp/pass2_code.patch
           git status --short
@@ -75,7 +75,7 @@ jobs:
             echo "No staged changes"
             exit 1
           fi
-          git commit -m "feat(data): fetch pass 2 ranked equity/ETF 1h bars (30 new, 2 dropped) [skip ci]"
+          git commit -m "feat(data): fetch all 32 ranked equity/ETF 1h symbols (pass 2) [skip ci]"
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
