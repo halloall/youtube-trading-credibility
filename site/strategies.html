@@ -16,6 +16,7 @@
 <p class="back"><a href="index.html">← Home</a></p>
 <h1>Strategies and ideas: what tested well</h1>
 <p>Part 2: the strategy and the idea. One row per tested strategy, ordered by evidence strength, best first. Each row shows the rule, its family, the numbers that can be changed and the values used, the result at 5 bp and 2 bp per side, the trade count, and the creator names that said it (each links to the creator page).</p>
+<p class="family-summary"><strong>The site tests 155 different rules grouped into 89 families.</strong></p>
 <p class="muted">Evidence strength is the claim score from 0 to 100 (higher is better): profit factor 25%, total return 20%, max drawdown 15%, adjusted random-control percentile 25%, out-of-sample return 15%. A strategy is counted when it has at least 20 trades and is not a later duplicate of the same test set; only counted strategies feed the creator label.</p>
 <p class="muted">Family names come from <code>config/strategy_families.yaml</code> when that file exists. Until then, each strategy is grouped by its engine block fields (the first entry block).</p>
 <div class="table-wrap"><table class="strategy-table">
@@ -178,19 +179,19 @@
 </tbody></table></div>
 <h2>Strategies by family</h2>
 <p class="muted">Families are ordered by their best evidence score; strategies in each family keep the same best-first order. Family names come from <code>config/strategy_families.yaml</code> when that file exists. Until then, each strategy is grouped by its engine block fields (the first entry block).</p>
-<section class="family-block"><h3>Month-flow schedule with the month-flow exit day (1d, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/month-flow-schedule-month-flow-exit-signal-bar-extreme-none-1d-both-dfeef081.html">Month-flow schedule with the month-flow exit day (1d, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 70.95 · engine blocks (best row): entry: month_flow_schedule; exit: month_flow_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/3bd74b2975beb647.html">PyQuant News: How to exploit the month-end flow effect for a 502% return</a> <span class="muted">— score 70.95, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Bollinger band breakout with the Bollinger band exit (1d, long) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/bollinger-breakout-bollinger-exit-signal-bar-extreme-none-1d-long-c61e36fb.html">Bollinger band breakout with the Bollinger band exit (1d, long)</a> (3)</h3>
 <p class="muted">Best evidence score: 69.61 · engine blocks (best row): entry: bollinger_breakout; exit: bollinger_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/5e817a871edc2d92.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 69.61, counted</span></li>
 <li><a href="strategies/7d2de03051f4a2d0.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 69.61, not counted (duplicate of 5e817a871edc2d92)</span></li>
 <li><a href="strategies/84c78c47223708f7.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 63.67, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price vs moving average with a move through the moving average (1d, long) (6)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-vs-ma-ema-exit-signal-bar-extreme-none-1d-long-3d848f9f.html">Price vs moving average with a move through the moving average (1d, long)</a> (6)</h3>
 <p class="muted">Best evidence score: 68.28 · engine blocks (best row): entry: price_vs_ma; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/35303c03c0d6376b.html">This Simple Trading Rule Can Make You Money</a> <span class="muted">— score 68.28, counted</span></li>
@@ -200,7 +201,7 @@
 <li><a href="strategies/1f8dcaf0f4b7d1c0.html">PyQuant News: Guide to Quantitative Trading Strategies and Backtesting</a> <span class="muted">— score 23.45, not counted (duplicate of 1258b86e0c657bf6)</span></li>
 <li><a href="strategies/c41f24d6be0f8d32.html">PyQuant News: Guide to Quantitative Trading Strategies and Backtesting</a> <span class="muted">— score 23.45, not counted (duplicate of 1258b86e0c657bf6)</span></li>
 </ul></section>
-<section class="family-block"><h3>Moving-average cross with the opposite moving-average cross (1d, long) (7)</h3>
+<section class="family-block"><h3><a href="strategies/families/ma-cross-ma-cross-exit-signal-bar-extreme-none-1d-long-5c37cbde.html">Moving-average cross with the opposite moving-average cross (1d, long)</a> (7)</h3>
 <p class="muted">Best evidence score: 67.85 · engine blocks (best row): entry: ma_cross; exit: ma_cross_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/77c49dd516ddb9d9.html">PyQuant News: Alpaca stock trading with Python from setup to strategy</a> <span class="muted">— score 67.85, counted</span></li>
@@ -211,23 +212,23 @@
 <li><a href="strategies/318537e983c70a24.html">PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data</a> <span class="muted">— score 27.50, not counted (fewer than 20 trades)</span></li>
 <li><a href="strategies/4f30b1fca4af0e6b.html">PyQuant News: Guide to Analyzing and Modeling Cryptocurrency Data</a> <span class="muted">— score 27.50, not counted (duplicate of 318537e983c70a24)</span></li>
 </ul></section>
-<section class="family-block"><h3>Price vs moving average with a move through the moving average (monthly, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-vs-ma-ema-exit-signal-bar-extreme-none-monthly-long-3bafc267.html">Price vs moving average with a move through the moving average (monthly, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 65.97 · engine blocks (best row): entry: price_vs_ma; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/6402cb3dff051450.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 65.97, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Moving-average cross with the opposite moving-average cross (1h, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/ma-cross-ma-cross-exit-signal-bar-extreme-none-1h-long-a5645315.html">Moving-average cross with the opposite moving-average cross (1h, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 60.97 · engine blocks (best row): entry: ma_cross; exit: ma_cross_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/2d7fd8dac1e3bcf9.html">PyQuant News: Python for Cryptocurrency Trading Algorithms</a> <span class="muted">— score 60.97, counted</span></li>
 <li><a href="strategies/7be39b3ee9ba48ff.html">PyQuant News: Python for Cryptocurrency Trading Algorithms</a> <span class="muted">— score 60.97, not counted (duplicate of 2d7fd8dac1e3bcf9)</span></li>
 </ul></section>
-<section class="family-block"><h3>Calendar date entry with the same-day close (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/calendar-entry-same-bar-close-exit-signal-bar-extreme-none-1d-short-bb24c000.html">Calendar date entry with the same-day close (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 58.98 · engine blocks (best row): entry: calendar_entry; exit: same_bar_close_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/d0fecb79ec7e47f5.html">146 ETF Trading Strategies (Settings And Rules)</a> <span class="muted">— score 58.98, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Calendar date entry with the calendar exit date (1d, long) (7)</h3>
+<section class="family-block"><h3><a href="strategies/families/calendar-entry-calendar-exit-signal-bar-extreme-none-1d-long-ad2c2314.html">Calendar date entry with the calendar exit date (1d, long)</a> (7)</h3>
 <p class="muted">Best evidence score: 58.55 · engine blocks (best row): entry: calendar_entry; exit: calendar_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/526f7564a50744c0.html">Gold’s December–January Rally: What the Backtest Shows</a> <span class="muted">— score 58.55, counted</span></li>
@@ -238,48 +239,48 @@
 <li><a href="strategies/9c5f8d684510157a.html">The Ultimo Effect In Stocks</a> <span class="muted">— score 27.08, counted</span></li>
 <li><a href="strategies/5ee894fef00f3bb8.html">Last Trading Day Of The Month Trading Strategy (Seasonality)</a> <span class="muted">— score 16.95, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>VIX term-structure entry with the VIX term-structure exit (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/vix-term-entry-vix-term-exit-signal-bar-extreme-none-1d-short-46307ff3.html">VIX term-structure entry with the VIX term-structure exit (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 58.13 · engine blocks (best row): entry: vix_term_entry; exit: vix_term_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/7388f86b6412614c.html">045 - Rob Hanna - Trading the VIX in a Diversified Portfolio</a> <span class="muted">— score 58.13, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Qullamaggie breakout with the partial-profit and trailing rules (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/qullamaggie-breakout-qullamaggie-manage-signal-bar-extreme-none-1d-long-642cd8d1.html">Qullamaggie breakout with the partial-profit and trailing rules (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 58.01 · engine blocks (best row): entry: qullamaggie_breakout; exit: qullamaggie_manage; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/242f92a1d357b3f2.html">胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！</a> <span class="muted">— score 58.01, counted</span></li>
 <li><a href="strategies/447493867ff60685.html">胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！</a> <span class="muted">— score 58.01, not counted (duplicate of 242f92a1d357b3f2)</span></li>
 </ul></section>
-<section class="family-block"><h3>FOMC calendar entry with the set time of day (5m, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/fomc-entry-time-of-day-exit-signal-bar-extreme-none-5m-long-25e9b134.html">FOMC calendar entry with the set time of day (5m, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 57.93 · engine blocks (best row): entry: fomc_entry; exit: time_of_day_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/b7a254a0e673c208.html">045 - Rob Hanna - Trading the VIX in a Diversified Portfolio</a> <span class="muted">— score 57.93, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-short-96ace33f.html">MACD triple divergence with no separate exit block (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 57.87 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/36b0616e442cdbe1.html">西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</a> <span class="muted">— score 57.87, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout + 1 extra condition with no separate exit block (4h, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-plus-macd-triple-divergence-none-signal-bar-extreme-r-ladder-d2a34fd5.html">Breakout + 1 extra condition with no separate exit block (4h, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 57.75 · engine blocks (best row): entry: breakout, macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/44180427e6edbc57.html">交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini</a> <span class="muted">— score 57.75, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout + 1 extra condition with no separate exit block (4h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-plus-macd-triple-divergence-none-signal-bar-extreme-r-ladder-61e08dab.html">Breakout + 1 extra condition with no separate exit block (4h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 57.75 · engine blocks (best row): entry: breakout, macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/6c1d84ff8f2ff1fb.html">神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白</a> <span class="muted">— score 57.75, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (4h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-atr-r-ladder-4h-long-1b71bc5b.html">MACD triple divergence with no separate exit block (4h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 57.67 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme_atr; target: r_ladder</p>
 <ul>
 <li><a href="strategies/c46f294ab4230d8a.html">真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</a> <span class="muted">— score 57.67, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Moving-average cross with the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/ma-cross-time-exit-signal-bar-extreme-none-1d-long-69454f22.html">Moving-average cross with the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 56.86 · engine blocks (best row): entry: ma_cross; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/1a738d761dc090f6.html">50 Moving Average Trading Strategies for Entries and Exits</a> <span class="muted">— score 56.86, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD cross with the opposite MACD cross (1d, long) (5)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-cross-macd-cross-exit-signal-bar-extreme-none-1d-long-6755cbaf.html">MACD cross with the opposite MACD cross (1d, long)</a> (5)</h3>
 <p class="muted">Best evidence score: 54.77 · engine blocks (best row): entry: macd_cross; exit: macd_cross_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/00ceae5d241dc51e.html">PyQuant News: Creating and Backtesting Trading Strategies with Backtrader</a> <span class="muted">— score 54.77, counted</span></li>
@@ -288,108 +289,108 @@
 <li><a href="strategies/dd86fa11422fb209.html">PyQuant News: Creating and Backtesting Trading Strategies with Backtrader</a> <span class="muted">— score 54.77, not counted (duplicate of 00ceae5d241dc51e)</span></li>
 <li><a href="strategies/f830ecc7dd9af48c.html">PyQuant News: Creating and Backtesting Trading Strategies with Backtrader</a> <span class="muted">— score 54.77, not counted (duplicate of 00ceae5d241dc51e)</span></li>
 </ul></section>
-<section class="family-block"><h3>Outside-bar reversal + 2 extra conditions with a profitable close (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/outside-bar-plus-body-multiple-plus-close-beyond-prev-extreme-close-in-55a1c9a9.html">Outside-bar reversal + 2 extra conditions with a profitable close (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 54.56 · engine blocks (best row): entry: outside_bar, body_multiple, close_beyond_prev_extreme; exit: close_in_profit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/6f4f37933ef256a3.html">11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！</a> <span class="muted">— score 54.56, counted</span></li>
 <li><a href="strategies/ffafe4ed690112d8.html">11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！</a> <span class="muted">— score 54.56, not counted (duplicate of 6f4f37933ef256a3)</span></li>
 </ul></section>
-<section class="family-block"><h3>Outside-bar reversal + 2 extra conditions with a profitable close (1d, both) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/outside-bar-plus-body-multiple-plus-close-beyond-prev-extreme-close-in-fe142241.html">Outside-bar reversal + 2 extra conditions with a profitable close (1d, both)</a> (2)</h3>
 <p class="muted">Best evidence score: 54.38 · engine blocks (best row): entry: outside_bar, body_multiple, close_beyond_prev_extreme; exit: close_in_profit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/9081addfaa6f0a08.html">11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！</a> <span class="muted">— score 54.38, counted</span></li>
 <li><a href="strategies/93f4fb89a10d5b58.html">11376%收益率的交易冠军！！... Larry 外包线策略</a> <span class="muted">— score 54.38, not counted (duplicate of 9081addfaa6f0a08)</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI level cross with the RSI exit level (weekly, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-cross-rsi-exit-signal-bar-extreme-none-weekly-long-5702eaa8.html">RSI level cross with the RSI exit level (weekly, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 53.20 · engine blocks (best row): entry: rsi_cross; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/fd12780896a2a9cc.html">Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly</a> <span class="muted">— score 53.20, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Outside-bar reversal + 2 extra conditions with a profitable close (1d, short) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/outside-bar-plus-body-multiple-plus-close-beyond-prev-extreme-close-in-a78ee104.html">Outside-bar reversal + 2 extra conditions with a profitable close (1d, short)</a> (3)</h3>
 <p class="muted">Best evidence score: 51.67 · engine blocks (best row): entry: outside_bar, body_multiple, close_beyond_prev_extreme; exit: close_in_profit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/07b8469b56487fe6.html">11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！</a> <span class="muted">— score 51.67, counted</span></li>
 <li><a href="strategies/5b8a2bbde9a8f985.html">11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！</a> <span class="muted">— score 51.67, counted</span></li>
 <li><a href="strategies/7b79a7e9e74ee172.html">11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！</a> <span class="muted">— score 51.67, not counted (duplicate of 07b8469b56487fe6)</span></li>
 </ul></section>
-<section class="family-block"><h3>Trendline touch with no separate exit block (4h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/trendline-none-signal-bar-extreme-range-midpoint-4h-long-d47e1fff.html">Trendline touch with no separate exit block (4h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 50.23 · engine blocks (best row): entry: trendline; stop: signal_bar_extreme; target: range_midpoint</p>
 <ul>
 <li><a href="strategies/38c841fa9b3a680e.html">12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？</a> <span class="muted">— score 50.23, not counted (fewer than 20 trades)</span></li>
 </ul></section>
-<section class="family-block"><h3>Williams %R threshold with a close above the prior high or the Williams %R exit level (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/williams-r-prev-high-exit-plus-williams-r-exit-signal-bar-extreme-none-ddc81e55.html">Williams %R threshold with a close above the prior high or the Williams %R exit level (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 49.84 · engine blocks (best row): entry: williams_r; exit: prev_high_exit, williams_r_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/02c4ae01b95ce445.html">We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best</a> <span class="muted">— score 49.84, counted</span></li>
 <li><a href="strategies/d80724427ae8b260.html">Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator &amp; Systems)</a> <span class="muted">— score 36.69, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold with the RSI exit level (1h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-rsi-exit-signal-bar-extreme-none-1h-long-dd1c19e0.html">RSI threshold with the RSI exit level (1h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 49.24 · engine blocks (best row): entry: rsi_threshold; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/9d27f260b2d41899.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 49.24, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (1d, both) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-both-7cf58921.html">MACD triple divergence with no separate exit block (1d, both)</a> (2)</h3>
 <p class="muted">Best evidence score: 48.75 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/a705487a122f33fb.html">西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</a> <span class="muted">— score 48.75, not counted (fewer than 20 trades)</span></li>
 <li><a href="strategies/f4e64b9a6d77dce8.html">神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白</a> <span class="muted">— score 42.37, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Outside-bar reversal + 2 extra conditions with the first profitable open (1d, both) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/outside-bar-plus-body-multiple-plus-close-beyond-prev-extreme-fpo-exit-0dc921ef.html">Outside-bar reversal + 2 extra conditions with the first profitable open (1d, both)</a> (2)</h3>
 <p class="muted">Best evidence score: 48.54 · engine blocks (best row): entry: outside_bar, body_multiple, close_beyond_prev_extreme; exit: fpo_exit; stop: prev_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/5cf193d69d7f4b2e.html">极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统</a> <span class="muted">— score 48.54, counted</span></li>
 <li><a href="strategies/4848ec3bd05ff6d4.html">极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统</a> <span class="muted">— score 8.97, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Pullback entry with a move through the moving average (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-ema-exit-signal-bar-extreme-none-1d-long-8130c264.html">Pullback entry with a move through the moving average (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 48.51 · engine blocks (best row): entry: pullback; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/44a07b0f0ce0f294.html">ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog</a> <span class="muted">— score 48.51, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Futures-expiration entry with the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/futures-expiration-entry-time-exit-signal-bar-extreme-none-1d-long-e5ae87f4.html">Futures-expiration entry with the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 46.51 · engine blocks (best row): entry: futures_expiration_entry; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/943188fcdb64b070.html">A 24-Hour Trading Strategy in USO (#CL - WTI)</a> <span class="muted">— score 46.51, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Always-in-market entry with a profitable close (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/always-close-in-profit-signal-bar-extreme-atr-none-1d-long-d2631eaf.html">Always-in-market entry with a profitable close (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 46.08 · engine blocks (best row): entry: always; exit: close_in_profit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/df5415f05762e4e7.html">11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）</a> <span class="muted">— score 46.08, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout-then-pullback + 1 extra condition with no separate exit block (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-depth-plus-price-vs-ma-none-signal-bar-extreme-r-ladder-1d-long-a46a1611.html">Breakout-then-pullback + 1 extra condition with no separate exit block (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 45.50 · engine blocks (best row): entry: pullback_depth, price_vs_ma; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/248187a69d902636.html">100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！</a> <span class="muted">— score 45.50, counted</span></li>
 <li><a href="strategies/67fe9990807db390.html">100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！</a> <span class="muted">— score 34.02, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout with no separate exit block (4h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-none-signal-bar-extreme-r-ladder-4h-long-89fb5622.html">Breakout with no separate exit block (4h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 45.29 · engine blocks (best row): entry: breakout; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/16de0bd7621a1d1e.html">神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白</a> <span class="muted">— score 45.29, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout with no separate exit block (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-none-signal-bar-extreme-r-ladder-1d-short-ce97eb1c.html">Breakout with no separate exit block (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 44.96 · engine blocks (best row): entry: breakout; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/c2b4d90956af2376.html">真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</a> <span class="muted">— score 44.96, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Range-band IBS entry with a close above the prior high (1d, long) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/range-band-ibs-prev-high-exit-signal-bar-extreme-none-1d-long-06f59f24.html">Range-band IBS entry with a close above the prior high (1d, long)</a> (3)</h3>
 <p class="muted">Best evidence score: 43.28 · engine blocks (best row): entry: range_band_ibs; exit: prev_high_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/2b23a9779cc6bb15.html">5 Swing Trading Strategies for Beginners</a> <span class="muted">— score 43.28, counted</span></li>
 <li><a href="strategies/a007832cdf55d720.html">5 Swing Trading Strategies for Beginners</a> <span class="muted">— score 43.28, not counted (duplicate of 2b23a9779cc6bb15)</span></li>
 <li><a href="strategies/bb8e73c94fe6a31c.html">5 Swing Trading Strategies for Beginners</a> <span class="muted">— score 43.28, not counted (duplicate of 2b23a9779cc6bb15)</span></li>
 </ul></section>
-<section class="family-block"><h3>DeMarker threshold with a close above the prior high (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/demarker-prev-high-exit-signal-bar-extreme-none-1d-long-ecff2653.html">DeMarker threshold with a close above the prior high (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 41.11 · engine blocks (best row): entry: demarker; exit: prev_high_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/bc70096a4b6f2493.html">Five Algorithmic Trading Strategies for the Stock Market</a> <span class="muted">— score 41.11, not counted (fewer than 20 trades)</span></li>
 <li><a href="strategies/e64e69f71fef67a9.html">Five Algorithmic Trading Strategies for the Stock Market</a> <span class="muted">— score 41.11, not counted (duplicate of bc70096a4b6f2493)</span></li>
 </ul></section>
-<section class="family-block"><h3>Keltner channel breakout with a close through the typical price (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/keltner-breakout-typical-price-exit-signal-bar-extreme-none-1d-long-3cfb7051.html">Keltner channel breakout with a close through the typical price (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 40.34 · engine blocks (best row): entry: keltner_breakout; exit: typical_price_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/740e62e5d7ea3d59.html">Keltner Channel Strategy</a> <span class="muted">— score 40.34, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern with no separate exit block (1h, short) — the signal-bar extreme / the R-multiple target ladder (4)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-none-signal-bar-extreme-r-ladder-1h-short-731c9a66.html">Price-action pattern with no separate exit block (1h, short) — the signal-bar extreme / the R-multiple target ladder</a> (4)</h3>
 <p class="muted">Best evidence score: 38.99 · engine blocks (best row): entry: price_action; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/962a2382a8d74440.html">The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)</a> <span class="muted">— score 38.99, counted</span></li>
@@ -397,46 +398,46 @@
 <li><a href="strategies/6c1dc7bcac0e9d74.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 20.99, not counted (duplicate of 09596bba17a1f4d2)</span></li>
 <li><a href="strategies/d214beb0af74c2c3.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 20.99, not counted (duplicate of 09596bba17a1f4d2)</span></li>
 </ul></section>
-<section class="family-block"><h3>Two-leg sequential schedule with the two-leg schedule exit (1d, both) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/sequential-legs-sequential-legs-exit-sequence-none-none-1d-both-9d4b6c2a.html">Two-leg sequential schedule with the two-leg schedule exit (1d, both)</a> (3)</h3>
 <p class="muted">Best evidence score: 38.62 · engine blocks (best row): entry: sequential_legs; exit: sequential_legs_exit; stop: sequence_none; target: none</p>
 <ul>
 <li><a href="strategies/4285d4e62ac719ae.html">A Crude Oil Trading Strategy: Weakness And Rebound</a> <span class="muted">— score 38.62, counted</span></li>
 <li><a href="strategies/b873eff3008be97c.html">A Crude Oil Trading Strategy: Weakness And Rebound</a> <span class="muted">— score 38.62, not counted (duplicate of 4285d4e62ac719ae)</span></li>
 <li><a href="strategies/ccef35102b853e9f.html">A Crude Oil Trading Strategy: Weakness And Rebound</a> <span class="muted">— score 38.62, not counted (duplicate of 4285d4e62ac719ae)</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI level cross with the RSI exit level (1d, long) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-cross-rsi-exit-signal-bar-extreme-none-1d-long-e7ffe50e.html">RSI level cross with the RSI exit level (1d, long)</a> (3)</h3>
 <p class="muted">Best evidence score: 38.47 · engine blocks (best row): entry: rsi_cross; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/55609cfcf04cb1ca.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 38.47, counted</span></li>
 <li><a href="strategies/bb98d46fa212b651.html">Trading Strategies: 10 Types, How They Work, and When They Fail</a> <span class="muted">— score 25.83, counted</span></li>
 <li><a href="strategies/fd06d3e616e2bb2a.html">Best Timeframe for RSI: We Backtested 9 Timeframes From 1-Minute to Monthly</a> <span class="muted">— score 25.08, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Pullback entry with a profitable close (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-close-in-profit-signal-bar-extreme-none-1d-long-0125272b.html">Pullback entry with a profitable close (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 37.85 · engine blocks (best row): entry: pullback; exit: close_in_profit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/59e8a56be6858dfd.html">If I Started Algo Trading From Zero in 2027</a> <span class="muted">— score 37.85, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Weekday pullback with a close above the prior high or the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/weekday-pullback-prev-high-exit-plus-time-exit-signal-bar-extreme-none-419a86a2.html">Weekday pullback with a close above the prior high or the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 36.02 · engine blocks (best row): entry: weekday_pullback; exit: prev_high_exit, time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/5e4f11c7bcf7390a.html">The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies</a> <span class="muted">— score 36.02, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold + 1 extra condition with the RSI exit level (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-plus-price-vs-ma-rsi-exit-signal-bar-extreme-none-1d-long-e156f2d8.html">RSI threshold + 1 extra condition with the RSI exit level (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 35.37 · engine blocks (best row): entry: rsi_threshold, price_vs_ma; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/070a4f933a35ffed.html">What Is the Best RSI Oversold Level? We Tested 1 Through 50</a> <span class="muted">— score 35.37, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-long-b5139b87.html">MACD triple divergence with no separate exit block (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 34.54 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/e51a061daccde2a2.html">西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</a> <span class="muted">— score 34.54, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (4h, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-r-ladder-4h-both-5358109a.html">MACD triple divergence with no separate exit block (4h, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 34.48 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/a5db66a995619ea6.html">真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)</a> <span class="muted">— score 34.48, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold with the prior-close rule (1d, long) (7)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-prev-close-exit-signal-bar-extreme-none-1d-long-ec98de2e.html">RSI threshold with the prior-close rule (1d, long)</a> (7)</h3>
 <p class="muted">Best evidence score: 34.38 · engine blocks (best row): entry: rsi_threshold; exit: prev_close_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/24375b97a8c7b7d7.html">4 QQQ trading strategies (Backtested with Settings)</a> <span class="muted">— score 34.38, counted</span></li>
@@ -447,39 +448,39 @@
 <li><a href="strategies/992699b95352972a.html">146 ETF Trading Strategies (Settings And Rules)</a> <span class="muted">— score 34.38, not counted (duplicate of 3e5764b3d4ffed5d)</span></li>
 <li><a href="strategies/ed1eb955eaef95ce.html">4 QQQ trading strategies (Backtested with Settings)</a> <span class="muted">— score 34.38, not counted (duplicate of 24375b97a8c7b7d7)</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout with no separate exit block (4h, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-none-signal-bar-extreme-r-ladder-4h-short-26acf02b.html">Breakout with no separate exit block (4h, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 33.57 · engine blocks (best row): entry: breakout; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/90d132fdb617a4eb.html">12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？</a> <span class="muted">— score 33.57, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern with no separate exit block (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-none-signal-bar-extreme-r-ladder-1d-long-982bb064.html">Price-action pattern with no separate exit block (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 32.65 · engine blocks (best row): entry: price_action; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/66fbcf8c11e589a2.html">What You Never Learn About Candlesticks Until It&#x27;s Too Late</a> <span class="muted">— score 32.65, counted</span></li>
 <li><a href="strategies/03f9535c9f3f7d33.html">西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</a> <span class="muted">— score 26.71, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Higher-timeframe EMA filter + 2 extra conditions with no separate exit block (1h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/htf-ema-plus-adx-plus-stoch-rsi-cross-none-signal-bar-extreme-r-ladder-b63ee9b4.html">Higher-timeframe EMA filter + 2 extra conditions with no separate exit block (1h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 32.57 · engine blocks (best row): entry: htf_ema, adx, stoch_rsi_cross; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/2aa9e63198d017e3.html">真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉</a> <span class="muted">— score 32.57, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout with no separate exit block (1h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-none-signal-bar-extreme-r-ladder-1h-long-864baddf.html">Breakout with no separate exit block (1h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 32.41 · engine blocks (best row): entry: breakout; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/ce2bc9c136c8978f.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 32.41, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern with no separate exit block (1h, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-none-signal-bar-extreme-swing-level-1h-long-0f625262.html">Price-action pattern with no separate exit block (1h, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 32.22 · engine blocks (best row): entry: price_action; stop: signal_bar_extreme; target: swing_level</p>
 <ul>
 <li><a href="strategies/527e1c9108ec4a42.html">The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)</a> <span class="muted">— score 32.22, counted</span></li>
 <li><a href="strategies/f5f88f2fee09ca7b.html">The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)</a> <span class="muted">— score 30.98, not counted (duplicate of 527e1c9108ec4a42)</span></li>
 </ul></section>
-<section class="family-block"><h3>Volume-confirmed support/resistance + 1 extra condition with no separate exit block (1h, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/volume-support-resistance-plus-macd-cross-none-signal-bar-extreme-swing-27478d11.html">Volume-confirmed support/resistance + 1 extra condition with no separate exit block (1h, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 32.18 · engine blocks (best row): entry: volume_support_resistance, macd_cross; stop: signal_bar_extreme; target: swing_level</p>
 <ul>
 <li><a href="strategies/46fa43b22ad6b20d.html">真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</a> <span class="muted">— score 32.18, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold + 2 extra conditions with the RSI exit level (1d, long) (4)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-plus-ema-vs-past-plus-rolling-vwap-discount-rsi-exit-35867dc6.html">RSI threshold + 2 extra conditions with the RSI exit level (1d, long)</a> (4)</h3>
 <p class="muted">Best evidence score: 31.63 · engine blocks (best row): entry: rsi_threshold, ema_vs_past, rolling_vwap_discount; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/12dbe5d5ce9a591c.html">4 QQQ trading strategies (Backtested with Settings)</a> <span class="muted">— score 31.63, counted</span></li>
@@ -487,23 +488,23 @@
 <li><a href="strategies/42afae44046413c2.html">4 QQQ trading strategies (Backtested with Settings)</a> <span class="muted">— score 31.63, not counted (duplicate of 12dbe5d5ce9a591c)</span></li>
 <li><a href="strategies/9fd477726b3fa164.html">4 QQQ trading strategies (Backtested with Settings)</a> <span class="muted">— score 31.63, not counted (duplicate of 12dbe5d5ce9a591c)</span></li>
 </ul></section>
-<section class="family-block"><h3>OPEX-week entry with the OPEX-day exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/opex-week-entry-opex-day-exit-signal-bar-extreme-none-1d-long-817e9392.html">OPEX-week entry with the OPEX-day exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 31.31 · engine blocks (best row): entry: opex_week_entry; exit: opex_day_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/41af7ed9e8b73882.html">The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas</a> <span class="muted">— score 31.31, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price vs moving average + 1 extra condition with the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-vs-ma-plus-close-lowest-time-exit-signal-bar-extreme-none-1d-long-dfb311a5.html">Price vs moving average + 1 extra condition with the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 27.70 · engine blocks (best row): entry: price_vs_ma, close_lowest; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/c495056adf96b2e5.html">57 Pullback Trading Strategies for Buying Weakness</a> <span class="muted">— score 27.70, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Momentum cross with a close above the prior high (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/momentum-cross-prev-high-exit-signal-bar-extreme-none-1d-long-146d6581.html">Momentum cross with a close above the prior high (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 27.46 · engine blocks (best row): entry: momentum_cross; exit: prev_high_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/9d140ae408cb2c8f.html">Your Filter Probably Isn’t Working</a> <span class="muted">— score 27.46, counted</span></li>
 <li><a href="strategies/f6f28751b9f7c62d.html">Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)</a> <span class="muted">— score 27.46, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Long/short pair flip with the monthly pair-flip exit (1d, both) (6)</h3>
+<section class="family-block"><h3><a href="strategies/families/pair-flip-pair-flip-exit-pair-none-none-1d-both-aa5efa67.html">Long/short pair flip with the monthly pair-flip exit (1d, both)</a> (6)</h3>
 <p class="muted">Best evidence score: 26.92 · engine blocks (best row): entry: pair_flip; exit: pair_flip_exit; stop: pair_none; target: none</p>
 <ul>
 <li><a href="strategies/3036b5f78d82e0a8.html">PyQuant News: Trading the Monthly Window Dressing Effect: The TLT/SPY Long-Short Swap Explained</a> <span class="muted">— score 26.92, counted</span></li>
@@ -513,154 +514,154 @@
 <li><a href="strategies/87b1d8fd9b58ec79.html">PyQuant News: Fund flows: A powerful strategy that (actually) profits</a> <span class="muted">— score 11.66, not counted (duplicate of 60ed419f58f29bf4)</span></li>
 <li><a href="strategies/e7c0dd3354c26112.html">PyQuant News: Fund flows: A powerful strategy that (actually) profits</a> <span class="muted">— score 11.66, not counted (duplicate of 60ed419f58f29bf4)</span></li>
 </ul></section>
-<section class="family-block"><h3>Large down day on huge volume with the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/large-down-day-volume-time-exit-signal-bar-extreme-none-1d-long-d0751643.html">Large down day on huge volume with the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 23.89 · engine blocks (best row): entry: large_down_day_volume; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/095734a56b55dcf5.html">炒币圣经！！韩国论坛上最火的交易员Flight，用370赚到750万美金的三套超绝策略曝光，逆势刀锋策略，高倍播种策略，成交量和RSI背离策略，完完整整全公开！#专业炒币策略 #crypto</a> <span class="muted">— score 23.89, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold with the RSI exit level (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-rsi-exit-signal-bar-extreme-none-1d-long-c74473f9.html">RSI threshold with the RSI exit level (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 22.82 · engine blocks (best row): entry: rsi_threshold; exit: rsi_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/26d5c0d8ef27f1b8.html">The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies</a> <span class="muted">— score 22.82, counted</span></li>
 <li><a href="strategies/1d1923f7bbd3860d.html">The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies</a> <span class="muted">— score 18.14, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout + 1 extra condition with no separate exit block (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-plus-ema-ribbon-none-signal-bar-extreme-r-ladder-1d-long-8a96e39e.html">Breakout + 1 extra condition with no separate exit block (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 22.52 · engine blocks (best row): entry: breakout, ema_ribbon; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/ac6a588f1f217c38.html">交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini</a> <span class="muted">— score 22.52, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Linear-regression hook with a move through the moving average (1d, long) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/linreg-hook-ema-exit-signal-bar-extreme-none-1d-long-4407e042.html">Linear-regression hook with a move through the moving average (1d, long)</a> (3)</h3>
 <p class="muted">Best evidence score: 20.82 · engine blocks (best row): entry: linreg_hook; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/4bf8aad438234c1b.html">Strategy #4: A Mean-Reversion Strategy Using Linear Regression</a> <span class="muted">— score 20.82, counted</span></li>
 <li><a href="strategies/72f7f1619a73a26d.html">Strategy #4: A Mean-Reversion Strategy Using Linear Regression</a> <span class="muted">— score 20.82, not counted (duplicate of 4bf8aad438234c1b)</span></li>
 <li><a href="strategies/acac1e17008be39c.html">Strategy #4: A Mean-Reversion Strategy Using Linear Regression</a> <span class="muted">— score 12.86, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern with no separate exit block (1h, short) — the signal-bar extreme / the swing-level target (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-none-signal-bar-extreme-swing-level-1h-short-fd74ade3.html">Price-action pattern with no separate exit block (1h, short) — the signal-bar extreme / the swing-level target</a> (2)</h3>
 <p class="muted">Best evidence score: 20.49 · engine blocks (best row): entry: price_action; stop: signal_bar_extreme; target: swing_level</p>
 <ul>
 <li><a href="strategies/76c09414158d2a6f.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 20.49, counted</span></li>
 <li><a href="strategies/c6efdd89a6679b01.html">This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</a> <span class="muted">— score 20.49, not counted (duplicate of 76c09414158d2a6f)</span></li>
 </ul></section>
-<section class="family-block"><h3>Keltner channel breakout with a close through the typical price (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/keltner-breakout-typical-price-exit-signal-bar-extreme-none-1d-short-5c7c34e0.html">Keltner channel breakout with a close through the typical price (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 16.70 · engine blocks (best row): entry: keltner_breakout; exit: typical_price_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/a517953ce6d62767.html">Keltner Channel Strategy</a> <span class="muted">— score 16.70, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>RSI threshold with a close above the prior high (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/rsi-threshold-prev-high-exit-signal-bar-extreme-none-1d-long-59357d78.html">RSI threshold with a close above the prior high (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 15.61 · engine blocks (best row): entry: rsi_threshold; exit: prev_high_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/cbc040232b8f111b.html">The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies</a> <span class="muted">— score 15.61, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Z-score threshold with the z-score exit level (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/zscore-zscore-exit-signal-bar-extreme-none-1d-long-4a557894.html">Z-score threshold with the z-score exit level (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 15.29 · engine blocks (best row): entry: zscore; exit: zscore_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/9b3a1574f91f43b8.html">PyQuant News: Quant trader jobs require these Python skills and coding exercises</a> <span class="muted">— score 15.29, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern with no separate exit block (15m, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-none-signal-bar-extreme-r-ladder-15m-long-cd497775.html">Price-action pattern with no separate exit block (15m, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 14.90 · engine blocks (best row): entry: price_action; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/0a4464e9944d8477.html">The &quot; ONE CANDLE &quot; Scalping Strategy I Will Use For Life</a> <span class="muted">— score 14.90, counted</span></li>
 <li><a href="strategies/c00eaa4cf140ac2b.html">The &quot; ONE CANDLE &quot; Scalping Strategy I Will Use For Life</a> <span class="muted">— score 14.90, not counted (duplicate of 0a4464e9944d8477)</span></li>
 </ul></section>
-<section class="family-block"><h3>Futures-expiration entry with the futures-expiration date (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/futures-expiration-entry-futures-expiration-exit-signal-bar-extreme-e0ca0aa6.html">Futures-expiration entry with the futures-expiration date (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 13.96 · engine blocks (best row): entry: futures_expiration_entry; exit: futures_expiration_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/f96f6f1403e3a74a.html">A 24-Hour Trading Strategy in USO (#CL - WTI)</a> <span class="muted">— score 13.96, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout-then-pullback with the fixed-bar time exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-depth-time-exit-signal-bar-extreme-none-1d-long-5dd50685.html">Breakout-then-pullback with the fixed-bar time exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 12.97 · engine blocks (best row): entry: pullback_depth; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/8079c398e6e3c308.html">83 Price Action Trading Strategies for Breakouts and Reversals</a> <span class="muted">— score 12.97, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Trendline touch with no separate exit block (1d, both) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/trendline-none-signal-bar-extreme-swing-level-1d-both-ce5a9370.html">Trendline touch with no separate exit block (1d, both)</a> (2)</h3>
 <p class="muted">Best evidence score: 12.72 · engine blocks (best row): entry: trendline; stop: signal_bar_extreme; target: swing_level</p>
 <ul>
 <li><a href="strategies/22b65b03c9dadd2f.html">传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！</a> <span class="muted">— score 12.72, counted</span></li>
 <li><a href="strategies/6d2989961b8af214.html">传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！</a> <span class="muted">— score 12.72, not counted (duplicate of 22b65b03c9dadd2f)</span></li>
 </ul></section>
-<section class="family-block"><h3>Price vs moving average with the fixed-bar time exit (1d, short) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-vs-ma-time-exit-signal-bar-extreme-none-1d-short-a28f2fb1.html">Price vs moving average with the fixed-bar time exit (1d, short)</a> (2)</h3>
 <p class="muted">Best evidence score: 11.94 · engine blocks (best row): entry: price_vs_ma; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/0be711e1056ed281.html">Does Short Selling Work Better in Bear Markets? A Backtest</a> <span class="muted">— score 11.94, counted</span></li>
 <li><a href="strategies/1162491b1c5cf85a.html">Does Short Selling Work Better in Bear Markets? A Backtest</a> <span class="muted">— score 11.94, not counted (duplicate of 0be711e1056ed281)</span></li>
 </ul></section>
-<section class="family-block"><h3>Opening-range breakout with the session close (5m, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/opening-range-breakout-session-end-exit-signal-bar-extreme-atr-none-5m-0b00c918.html">Opening-range breakout with the session close (5m, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 11.71 · engine blocks (best row): entry: opening_range_breakout; exit: session_end_exit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/06844373f85010dc.html">How To Trade Stocks In Play (Strategy And Rules)</a> <span class="muted">— score 11.71, counted</span></li>
 <li><a href="strategies/499226753e4b4dd2.html">How To Trade Stocks In Play (Strategy And Rules)</a> <span class="muted">— score 11.71, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price-action pattern + 1 extra condition with no separate exit block (5m, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-action-plus-breakout-none-signal-bar-extreme-r-ladder-5m-short-4cc73f41.html">Price-action pattern + 1 extra condition with no separate exit block (5m, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 10.83 · engine blocks (best row): entry: price_action, breakout; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/be1aea9a1e1d6fef.html">180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！</a> <span class="muted">— score 10.83, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Price vs moving average with a move through the moving average (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/price-vs-ma-ema-exit-signal-bar-extreme-none-1d-short-a8c5b287.html">Price vs moving average with a move through the moving average (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 10.64 · engine blocks (best row): entry: price_vs_ma; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/066299cf3dc5d91d.html">This Simple Trading Rule Can Make You Money</a> <span class="muted">— score 10.64, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout + 1 extra condition with a move through the moving average (5m, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/breakout-plus-price-action-ema-exit-signal-bar-extreme-none-5m-long-3e813132.html">Breakout + 1 extra condition with a move through the moving average (5m, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 10.23 · engine blocks (best row): entry: breakout, price_action; exit: ema_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/cab3112311184766.html">969%的收益率破了交易纪录，23岁香港交易员 Martin 拿下美国投资锦标赛年度冠军，他用的三种策略在圈内疯传。⚠️（这是真强，2025年拿完冠军2026年账户又翻8倍 ！！）</a> <span class="muted">— score 10.23, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Pullback entry with no separate exit block (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-none-signal-bar-extreme-r-ladder-1d-long-57901224.html">Pullback entry with no separate exit block (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 10.08 · engine blocks (best row): entry: pullback; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/45e03c54e4d4f62c.html">12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？</a> <span class="muted">— score 10.08, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Always-in-market entry with the next open (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/always-next-open-exit-signal-bar-extreme-none-1d-long-2d421057.html">Always-in-market entry with the next open (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 9.49 · engine blocks (best row): entry: always; exit: next_open_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/a3b91fc14c0c9bbe.html">A Quantitative Look at the Gold Overnight Strategy</a> <span class="muted">— score 9.49, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Prior-close break with the fixed-bar time exit (1d, short) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/prev-close-break-time-exit-signal-bar-extreme-none-1d-short-4778be20.html">Prior-close break with the fixed-bar time exit (1d, short)</a> (1)</h3>
 <p class="muted">Best evidence score: 8.45 · engine blocks (best row): entry: prev_close_break; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/c89b981149f808b9.html">交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini</a> <span class="muted">— score 8.45, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>OPEX-day entry + 1 extra condition with the OPEX-day exit (1d, long) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/opex-day-entry-plus-price-vs-ma-opex-day-exit-signal-bar-extreme-none-00197541.html">OPEX-day entry + 1 extra condition with the OPEX-day exit (1d, long)</a> (1)</h3>
 <p class="muted">Best evidence score: 8.31 · engine blocks (best row): entry: opex_day_entry, price_vs_ma; exit: opex_day_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/d2d9bf1272112636.html">The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas</a> <span class="muted">— score 8.31, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Always-in-market entry with the same-day close (1d, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/always-same-bar-close-exit-signal-bar-extreme-none-1d-long-bff9bd15.html">Always-in-market entry with the same-day close (1d, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 8.29 · engine blocks (best row): entry: always; exit: same_bar_close_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/930afb32a1e0d7f1.html">A Quantitative Look at the Gold Overnight Strategy</a> <span class="muted">— score 8.29, counted</span></li>
 <li><a href="strategies/d379d4356341c598.html">A Quantitative Look at the Gold Overnight Strategy</a> <span class="muted">— score 8.29, not counted (duplicate of 930afb32a1e0d7f1)</span></li>
 </ul></section>
-<section class="family-block"><h3>Opening-range breakout with the session close (5m, both) (3)</h3>
+<section class="family-block"><h3><a href="strategies/families/opening-range-breakout-session-end-exit-signal-bar-extreme-atr-none-5m-4caa29a7.html">Opening-range breakout with the session close (5m, both)</a> (3)</h3>
 <p class="muted">Best evidence score: 7.94 · engine blocks (best row): entry: opening_range_breakout; exit: session_end_exit; stop: signal_bar_extreme_atr; target: none</p>
 <ul>
 <li><a href="strategies/0efe8ed8e231fb7e.html">How To Trade Stocks In Play (Strategy And Rules)</a> <span class="muted">— score 7.94, counted</span></li>
 <li><a href="strategies/58ab545adf0dfe81.html">How To Trade Stocks In Play (Strategy And Rules)</a> <span class="muted">— score 7.94, counted</span></li>
 <li><a href="strategies/709048237771f867.html">How To Trade Stocks In Play (Strategy And Rules)</a> <span class="muted">— score 7.94, not counted (duplicate of 58ab545adf0dfe81)</span></li>
 </ul></section>
-<section class="family-block"><h3>Order block + 1 extra condition with no separate exit block (15m, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/order-block-plus-range-midpoint-none-signal-bar-extreme-swing-level-15m-d44f9589.html">Order block + 1 extra condition with no separate exit block (15m, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 7.72 · engine blocks (best row): entry: order_block, range_midpoint; stop: signal_bar_extreme; target: swing_level</p>
 <ul>
 <li><a href="strategies/609b561528766b13.html">真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</a> <span class="muted">— score 7.72, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>MACD triple divergence with no separate exit block (15m, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/macd-triple-divergence-none-signal-bar-extreme-r-ladder-15m-both-49899822.html">MACD triple divergence with no separate exit block (15m, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 7.52 · engine blocks (best row): entry: macd_triple_divergence; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/0ea51420353dde27.html">真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (15m)</a> <span class="muted">— score 7.52, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Breakout-then-pullback + 1 extra condition with no separate exit block (5m, long) (2)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-depth-plus-pullback-none-signal-bar-extreme-r-ladder-5m-long-22b9bbd5.html">Breakout-then-pullback + 1 extra condition with no separate exit block (5m, long)</a> (2)</h3>
 <p class="muted">Best evidence score: 6.77 · engine blocks (best row): entry: pullback_depth, pullback; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/934503589fb9492a.html">全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！</a> <span class="muted">— score 6.77, counted</span></li>
 <li><a href="strategies/b6303b2784f99fa5.html">全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！</a> <span class="muted">— score 6.77, not counted (duplicate of 934503589fb9492a)</span></li>
 </ul></section>
-<section class="family-block"><h3>Pullback entry with no separate exit block (1d, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/pullback-none-signal-bar-extreme-r-ladder-1d-both-e1763a5f.html">Pullback entry with no separate exit block (1d, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 6.09 · engine blocks (best row): entry: pullback; stop: signal_bar_extreme; target: r_ladder</p>
 <ul>
 <li><a href="strategies/0ab8021fcb04eb4d.html">12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？</a> <span class="muted">— score 6.09, counted</span></li>
 </ul></section>
-<section class="family-block"><h3>Fair-value gap with the fixed-bar time exit (5m, both) (1)</h3>
+<section class="family-block"><h3><a href="strategies/families/fair-value-gap-time-exit-signal-bar-extreme-none-5m-both-ed94a92f.html">Fair-value gap with the fixed-bar time exit (5m, both)</a> (1)</h3>
 <p class="muted">Best evidence score: 1.50 · engine blocks (best row): entry: fair_value_gap; exit: time_exit; stop: signal_bar_extreme; target: none</p>
 <ul>
 <li><a href="strategies/5964ba0d8dcba120.html">Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?</a> <span class="muted">— score 1.50, counted</span></li>

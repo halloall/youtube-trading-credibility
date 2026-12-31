@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Williams %R threshold with a close above the prior high or the Williams %R exit level (1d, long) — family — Red and black list</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../../index.html">Home</a><a href="../../creators.html">Creators</a><a href="../../strategies.html">Strategies and ideas</a><a href="../../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2026-12-31" data-tested-claims="99">Scorecard computed on <strong>2026-12-31</strong> · <strong>99</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Williams %R threshold with a close above the prior high or the Williams %R exit level (1d, long)</h1>
+<p class="family-rule">Go long on 1d bars when Williams %R threshold fires; exit on a close above the prior high or the Williams %R exit level; stop at the signal-bar extreme; no fixed target.</p>
+<dl class="stats family-stats">
+<div><dt>Family id</dt><dd><code>williams-r-prev-high-exit-plus-williams-r-exit-signal-bar-extreme-none-ddc81e55</code></dd></div>
+<div><dt>Kind</dt><dd>Rule family</dd></div>
+<div><dt>Members</dt><dd>2</dd></div>
+<div><dt>Done</dt><dd>2</dd></div>
+<div><dt>No signal</dt><dd>0</dd></div>
+<div><dt>Blocked</dt><dd>0</dd></div>
+</dl>
+<h2>Numbers that can be changed</h2>
+<p class="muted">One row per number that can be changed. “Value used” is the value most members use (the default). The other columns show the other values seen in this family and the member specs that use each value. Each member spec links to its strategy page, or to its spec page when it has no rule card.</p>
+<div class="table-wrap"><table class="family-vars"><thead><tr><th>Number that can be changed</th><th>Value used</th><th>Other values seen in the family</th><th>Member specs that use each value</th></tr></thead><tbody><tr><td><code>asset</code></td><td><code>QQQ</code></td><td><code>SPY</code></td><td><div><code>QQQ</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a></div><div><code>SPY</code>: <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>entry.williams_r.op</code></td><td><code>&lt;</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>&lt;</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>entry.williams_r.period</code></td><td><code>14</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>14</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>entry.williams_r.value</code></td><td><code>-90</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>-90</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>entry_timing</code></td><td><code>close_of_bar</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>close_of_bar</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>exit.prev_high_exit.lookback</code></td><td><code>1</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>1</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>exit.williams_r_exit.op</code></td><td><code>&gt;</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>&gt;</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>exit.williams_r_exit.period</code></td><td><code>14</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>14</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr><tr><td><code>exit.williams_r_exit.value</code></td><td><code>-30</code></td><td><span class="muted">None: all members use the same value.</span></td><td><div><code>-30</code>: <a href="../02c4ae01b95ce445.html">02c4ae01b95ce445</a>, <a href="../d80724427ae8b260.html">d80724427ae8b260</a></div></td></tr></tbody></table></div>
+<h2>Member specs and results</h2>
+<p class="muted">Members with a result come first, best evidence score first. Results are shown at 5 bp and 2 bp per side as profit factor / total return. Blocked and no-signal members have no result.</p>
+<div class="table-wrap"><table class="family-members"><thead><tr><th>Member strategy</th><th>Status</th><th class="num">Trades</th><th class="num">5 bp result (PF / return)</th><th class="num">2 bp result (PF / return)</th><th class="num">Evidence score</th><th>Creator</th></tr></thead><tbody>
+<tr><td><a href="../02c4ae01b95ce445.html">We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best</a><br><span class="muted">02c4ae01b95ce445 · QQQ 1d</span></td><td>Done</td><td class="num">542</td><td class="num">1.15 / +53.59%</td><td class="num">1.28 / +111.00%</td><td class="num">49.84</td><td><a href="../../channels/web-quantifiedstrategies.html">Quantified Strategies</a></td></tr>
+<tr><td><a href="../d80724427ae8b260.html">Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator &amp; Systems)</a><br><span class="muted">d80724427ae8b260 · SPY 1d</span></td><td>Done</td><td class="num">544</td><td class="num">1.00 / +0.15%</td><td class="num">1.16 / +38.70%</td><td class="num">36.69</td><td><a href="../../channels/web-quantifiedstrategies.html">Quantified Strategies</a></td></tr>
+</tbody></table></div>
+<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

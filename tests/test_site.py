@@ -362,6 +362,7 @@ def test_build_site_on_small_fixture(tmp_path: Path, capsys):
         "total_trades": 620,
         "tested_rule_rows": 4,
         "rule_cards": 5,
+        "family_pages": 0,
         "part1_pages": 4,
         "part2_pages": 7,
         "pages": 25,
@@ -711,16 +712,74 @@ def test_family_config_names_are_used_when_present(tmp_path: Path):
         "  - id: test-family\n"
         "    kind: rule\n"
         "    name: Test family name\n"
+        "    rule: Go long when the test signal fires; exit on the test exit.\n"
+        "    status_counts: {done: 2, no_signal: 0, blocked: 1}\n"
         "    members:\n"
         "      - g111111111111111\n"
-        "      - g222222222222222\n",
+        "      - g222222222222222\n"
+        "      - c111111111111111\n"
+        "    variables:\n"
+        "      - name: asset\n"
+        "        default: TSLA\n"
+        "        values: [BTC-USD, TSLA]\n"
+        "        members:\n"
+        "          g111111111111111: BTC-USD\n"
+        "          g222222222222222: TSLA\n"
+        "      - name: entry.fast_period\n"
+        "        default: 14\n"
+        "        values: [14]\n"
+        "        members:\n"
+        "          g111111111111111: 14\n"
+        "          g222222222222222: 14\n",
         encoding="utf-8",
     )
-    build_site(root)
-    part2 = (root / "site" / "strategies.html").read_text(encoding="utf-8")
+    counts = build_site(root)
+    out = root / "site"
+    assert counts["family_pages"] == 1
+    assert counts["part2_pages"] == 8
+    assert counts["pages"] == 26
+    part2 = (out / "strategies.html").read_text(encoding="utf-8")
     assert "Test family name" in part2
-    assert "<h3>Test family name (2)</h3>" in part2
+    assert "The site tests 4 different rules grouped into 1 family." in part2
+    assert '<a href="strategies/families/test-family.html">Test family name</a> (2)' in part2
     assert "Other or mixed" in part2  # claims not in the config keep the fallback family
+
+    family_page = out / "strategies" / "families" / "test-family.html"
+    assert family_page.is_file()
+    page = family_page.read_text(encoding="utf-8")
+    assert "Test family name" in page
+    assert "Go long when the test signal fires; exit on the test exit." in page
+    assert "<code>test-family</code>" in page
+    assert "<dt>Members</dt><dd>3</dd>" in page
+    assert "<dt>Done</dt><dd>2</dd>" in page
+    assert "<dt>No signal</dt><dd>0</dd>" in page
+    assert "<dt>Blocked</dt><dd>1</dd>" in page
+    # Variable table: one row per variable, value used, other values, member links.
+    assert "<code>asset</code>" in page and "<code>entry.fast_period</code>" in page
+    assert "<td><code>TSLA</code></td>" in page
+    assert "<code>BTC-USD</code>" in page
+    assert '<a href="../g111111111111111.html">g111111111111111</a>' in page
+    assert '<a href="../g222222222222222.html">g222222222222222</a>' in page
+    assert "None: all members use the same value." in page
+    # Member table links strategy pages, creator pages and spec pages for blocked members.
+    assert '<a href="../g111111111111111.html">Good winning rule</a>' in page
+    assert '<a href="../../channels/UCgood.html">Good Channel</a>' in page
+    assert '<a href="../../specs/c111111111111111.html">Blocked rule</a>' in page
+    assert "Blocked" in page and "1.53 / +14.89%" in page and "1.97 / +28.30%" in page
+    # Back link, header links and relative assets work from the nested folder.
+    assert 'href="../../strategies.html"' in page
+    assert 'href="../../creators.html"' in page and 'href="../../index.html"' in page
+    assert 'href="../../style.css"' in page
+
+
+def test_family_pages_absent_without_config(tmp_path: Path):
+    root = _make_root(tmp_path)
+    counts = build_site(root)
+    assert counts["family_pages"] == 0
+    assert not (root / "site" / "strategies" / "families").exists()
+    part2 = (root / "site" / "strategies.html").read_text(encoding="utf-8")
+    assert "The site tests 4 different rules grouped into 1 family." in part2
+    assert "strategies/families/" not in part2
 
 
 def test_default_interpretation_badge_and_counts(tmp_path: Path):

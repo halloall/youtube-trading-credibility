@@ -927,15 +927,18 @@ def _blocks(value: Any) -> list[dict[str, Any]]:
     return []
 
 
-def load_family_plugins(root: Path) -> dict[str, dict[str, str]]:
+def load_family_plugins(root: Path) -> dict[str, Any]:
     """Read optional config/strategy_families.yaml when present (read-only plug point).
 
     Accepted shapes: a top-level ``families`` list or mapping, each entry with a
     ``name`` and optional ``claims``/``claim_ids``/``members`` (claim ids) or
-    ``blocks``/``entry_blocks`` (engine entry block names). When the file is
-    absent, Part 2 falls back to the engine entry block of each spec.
+    ``blocks``/``entry_blocks`` (engine entry block names). Entries with an
+    ``id`` also become family pages: ``families`` keeps id, name, kind, rule,
+    members, status counts and variables, and ``by_claim`` maps each member
+    spec id to its family entry. When the file is absent, Part 2 falls back to
+    the engine entry block of each spec and no family pages are built.
     """
-    plugins: dict[str, dict[str, str]] = {"claims": {}, "blocks": {}}
+    plugins: dict[str, Any] = {"claims": {}, "blocks": {}, "families": [], "by_claim": {}}
     path = root / "config" / "strategy_families.yaml"
     if not path.is_file():
         return plugins
@@ -958,6 +961,7 @@ def load_family_plugins(root: Path) -> dict[str, dict[str, str]]:
         name = str(item.get("name") or item.get("label") or item.get("id") or "").strip()
         if not name:
             continue
+        member_ids: list[str] = []
         for key in ("claim_ids", "claims", "members"):
             values = item.get(key) or []
             if isinstance(values, dict):
@@ -965,6 +969,8 @@ def load_family_plugins(root: Path) -> dict[str, dict[str, str]]:
             for cid in values:
                 if isinstance(cid, str):
                     plugins["claims"][cid] = name
+                    if cid not in member_ids:
+                        member_ids.append(cid)
         for key in ("blocks", "entry_blocks", "block"):
             values = item.get(key) or []
             if isinstance(values, str):
@@ -972,6 +978,38 @@ def load_family_plugins(root: Path) -> dict[str, dict[str, str]]:
             for block in values:
                 if isinstance(block, str):
                     plugins["blocks"][block] = name
+        fid = str(item.get("id") or "").strip()
+        if not fid:
+            continue
+        variables: list[dict[str, Any]] = []
+        raw_vars = item.get("variables") or []
+        if isinstance(raw_vars, list):
+            for var in raw_vars:
+                if not isinstance(var, dict) or var.get("name") is None:
+                    continue
+                raw_values = var.get("values")
+                raw_members = var.get("members")
+                variables.append(
+                    {
+                        "name": str(var.get("name")),
+                        "default": var.get("default"),
+                        "values": list(raw_values) if isinstance(raw_values, list) else [],
+                        "members": raw_members if isinstance(raw_members, dict) else {},
+                    }
+                )
+        raw_counts = item.get("status_counts")
+        entry = {
+            "id": fid,
+            "name": name,
+            "kind": str(item.get("kind") or "rule").strip() or "rule",
+            "rule": str(item.get("rule") or "").strip(),
+            "members": member_ids,
+            "status_counts": raw_counts if isinstance(raw_counts, dict) else {},
+            "variables": variables,
+        }
+        plugins["families"].append(entry)
+        for cid in member_ids:
+            plugins["by_claim"][cid] = entry
     return plugins
 
 
@@ -1349,10 +1387,26 @@ def render_creators_page(
     return "\n".join(parts)
 
 
+def family_filename(family_id: str) -> str:
+    base = re.sub(r"[^A-Za-z0-9._-]+", "-", str(family_id).strip()).strip("-._")
+    if not base:
+        base = "family-" + hashlib.sha1(str(family_id).encode("utf-8")).hexdigest()[:10]
+    return f"{base}.html"
+
+
 def render_strategies_page(
     counts: dict[str, int],
     strategy_rows: list[dict[str, Any]],
+    family_plugins: dict[str, Any] | None = None,
 ) -> str:
+    family_ids: dict[str, str] = {}
+    for family in (family_plugins or {}).get("families") or []:
+        if family.get("name") and family.get("id"):
+            family_ids.setdefault(str(family["name"]), str(family["id"]))
+    families_count = len((family_plugins or {}).get("families") or [])
+    if not families_count:
+        families_count = len({row["family"] for row in strategy_rows})
+    family_word = "family" if families_count == 1 else "families"
     parts = [
         '<p class="back"><a href="index.html">← Home</a></p>',
         f"<h1>{esc(PART2_TITLE)}</h1>",
@@ -1360,6 +1414,8 @@ def render_strategies_page(
         "best first. Each row shows the rule, its family, the numbers that can be changed and the values "
         "used, the result at 5 bp and 2 bp per side, the trade count, and the creator names that said it "
         "(each links to the creator page).</p>",
+        f'<p class="family-summary"><strong>The site tests {len(strategy_rows)} different rules '
+        f'grouped into {families_count} {family_word}.</strong></p>',
         f'<p class="muted">{STRENGTH_WORDING}</p>',
         f'<p class="muted">{FAMILY_PLUG_NOTE}</p>',
         '<div class="table-wrap"><table class="strategy-table">',
@@ -1412,7 +1468,12 @@ def render_strategies_page(
         "keep the same best-first order. " + FAMILY_PLUG_NOTE + "</p>"
     )
     for family, items in ordered:
-        parts.append(f'<section class="family-block"><h3>{esc(family)} ({len(items)})</h3>')
+        fid = family_ids.get(family)
+        if fid:
+            name_html = f'<a href="strategies/families/{esc(family_filename(fid))}">{esc(family)}</a>'
+            parts.append(f'<section class="family-block"><h3>{name_html} ({len(items)})</h3>')
+        else:
+            parts.append(f'<section class="family-block"><h3>{esc(family)} ({len(items)})</h3>')
         parts.append(
             f'<p class="muted">Best evidence score: {esc(fmt_score(items[0]["score"]))} · '
             f'engine blocks (best row): {esc(items[0]["engine_blocks"])}</p>'
@@ -1429,6 +1490,230 @@ def render_strategies_page(
         f'<p class="muted">Part 2: this index, {len(strategy_rows)} tested strategy pages, '
         f'and {counts["rule_cards"]} rule cards in total.</p>'
     )
+    return "\n".join(parts)
+
+
+def _var_key(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def _var_label(value: Any) -> str:
+    if value is None:
+        return "not set"
+    return _fmt_param(value)
+
+
+def _member_page_link(spec_id: str, cards: dict[str, str]) -> str:
+    if spec_id in cards:
+        return f'../{esc(spec_id)}.html'
+    return f'../../specs/{esc(spec_id)}.html'
+
+
+def collect_family_member_rows(
+    family: dict[str, Any],
+    strategy_by_id: dict[str, dict[str, Any]],
+    summary_by_id: dict[str, Any],
+    specs: dict[str, Any],
+    cards: dict[str, str],
+    lookup: dict[tuple[str, str], tuple[str, str]],
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for raw_id in family.get("members") or []:
+        spec_id = str(raw_id)
+        summary = summary_by_id.get(spec_id) or {}
+        spec = specs.get(spec_id) or {}
+        done = strategy_by_id.get(spec_id)
+        status = str(summary.get("status") or spec.get("status") or "").strip().lower()
+        if status == "ready":
+            status = "done"
+        if not status:
+            status = "blocked" if (spec.get("blocked_reason") or spec.get("blocker")) else "unknown"
+        title = str(pick(done.get("title") if done else None, summary.get("title"), spec.get("title"), spec_id))
+        asset = pick(done.get("asset") if done else None, summary.get("asset"), spec.get("asset"), "—")
+        timeframe = pick(done.get("timeframe") if done else None, summary.get("timeframe"), spec.get("timeframe"), "—")
+        creator_name = pick(done.get("creator_name") if done else None, spec.get("channel"), summary.get("channel"), "—")
+        creator_id = pick(spec.get("channel_id"), summary.get("channel_id"))
+        if creator_name not in ("—", None) or creator_id:
+            creator_html = channel_link_html(lookup, "../../", channel_id=creator_id, channel_name=creator_name)
+        else:
+            creator_html = "—"
+        score: float | None = None
+        pf5 = pf2 = ret5 = ret2 = None
+        trades: Any = summary.get("trades")
+        if status == "done" and done is not None:
+            score = done["score"]
+            pf5 = done["profit_factor_5bp"]
+            pf2 = done["profit_factor_2bp"]
+            ret5 = done["total_return_5bp"]
+            ret2 = done["total_return_2bp"]
+            trades = done["trades"]
+        elif status == "done":
+            pf5 = summary.get("profit_factor")
+            ret5 = summary.get("total_return")
+            pf2 = pick(summary.get("low_cost_profit_factor"), pf5)
+            ret2 = pick(summary.get("low_cost_total_return"), ret5)
+        rows.append(
+            {
+                "claim_id": spec_id,
+                "title": title,
+                "asset": str(asset),
+                "timeframe": str(timeframe),
+                "status": status,
+                "score": score,
+                "trades": trades,
+                "profit_factor_5bp": pf5,
+                "profit_factor_2bp": pf2,
+                "total_return_5bp": ret5,
+                "total_return_2bp": ret2,
+                "creator_html": creator_html,
+                "has_card": spec_id in cards,
+            }
+        )
+    order = {"done": 0, "no_signal": 1, "unknown": 2, "blocked": 3}
+    rows.sort(
+        key=lambda row: (
+            order.get(row["status"], 2),
+            -(row["score"] if row["score"] is not None else -1.0),
+            row["claim_id"],
+        )
+    )
+    return rows
+
+
+def _family_variables_table(family: dict[str, Any], cards: dict[str, str]) -> str:
+    variables = family.get("variables") or []
+    if not variables:
+        return '<p class="muted">No changeable numbers are recorded for this family.</p>'
+    parts = [
+        '<div class="table-wrap"><table class="family-vars"><thead><tr>'
+        "<th>Number that can be changed</th><th>Value used</th>"
+        "<th>Other values seen in the family</th><th>Member specs that use each value</th>"
+        "</tr></thead><tbody>"
+    ]
+    for var in variables:
+        name = str(var.get("name") or "")
+        default = var.get("default")
+        values = var.get("values") or []
+        members = var.get("members") or {}
+        samples: dict[str, Any] = {}
+        order: list[str] = []
+
+        def add_value(value: Any) -> str:
+            key = _var_key(value)
+            if key not in samples:
+                samples[key] = value
+                order.append(key)
+            return key
+
+        default_key = add_value(default)
+        for value in values:
+            add_value(value)
+        groups: dict[str, list[str]] = {key: [] for key in order}
+        for spec_id, value in members.items():
+            key = add_value(value)
+            groups.setdefault(key, []).append(str(spec_id))
+        others = [samples[key] for key in order if key != default_key]
+        if others:
+            others_html = ", ".join(f"<code>{esc(_var_label(value))}</code>" for value in others)
+        else:
+            others_html = '<span class="muted">None: all members use the same value.</span>'
+        group_bits: list[str] = []
+        for key in order:
+            ids = groups.get(key) or []
+            if not ids:
+                continue
+            links = ", ".join(
+                f'<a href="{_member_page_link(spec_id, cards)}">{esc(spec_id)}</a>'
+                for spec_id in sorted(ids)
+            )
+            group_bits.append(f"<div><code>{esc(_var_label(samples[key]))}</code>: {links}</div>")
+        members_html = "".join(group_bits) or '<span class="muted">No member uses this number.</span>'
+        parts.append(
+            "<tr>"
+            f"<td><code>{esc(name)}</code></td>"
+            f"<td><code>{esc(_var_label(default))}</code></td>"
+            f"<td>{others_html}</td>"
+            f"<td>{members_html}</td>"
+            "</tr>"
+        )
+    parts.append("</tbody></table></div>")
+    return "".join(parts)
+
+
+def render_family_page(
+    family: dict[str, Any],
+    member_rows: list[dict[str, Any]],
+    cards: dict[str, str],
+) -> str:
+    fid = str(family.get("id") or "")
+    name = str(family.get("name") or fid)
+    rule = str(family.get("rule") or "").strip() or "The rule is shown in the member strategies below."
+    status_counts = {"done": 0, "no_signal": 0, "blocked": 0}
+    for row in member_rows:
+        if row["status"] in status_counts:
+            status_counts[row["status"]] += 1
+    kind = str(family.get("kind") or "rule")
+    kind_text = "Blocked family" if kind == "blocked" else "Rule family"
+    parts = [
+        '<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>',
+        f"<h1>{esc(name)}</h1>",
+        f'<p class="family-rule">{esc(rule)}</p>',
+        '<dl class="stats family-stats">',
+        f'<div><dt>Family id</dt><dd><code>{esc(fid)}</code></dd></div>',
+        f'<div><dt>Kind</dt><dd>{esc(kind_text)}</dd></div>',
+        f'<div><dt>Members</dt><dd>{len(member_rows)}</dd></div>',
+        f'<div><dt>Done</dt><dd>{status_counts["done"]}</dd></div>',
+        f'<div><dt>No signal</dt><dd>{status_counts["no_signal"]}</dd></div>',
+        f'<div><dt>Blocked</dt><dd>{status_counts["blocked"]}</dd></div>',
+        "</dl>",
+        "<h2>Numbers that can be changed</h2>",
+        '<p class="muted">One row per number that can be changed. “Value used” is the value most '
+        "members use (the default). The other columns show the other values seen in this family and "
+        "the member specs that use each value. Each member spec links to its strategy page, or to its "
+        "spec page when it has no rule card.</p>",
+        _family_variables_table(family, cards),
+        "<h2>Member specs and results</h2>",
+        '<p class="muted">Members with a result come first, best evidence score first. Results are '
+        "shown at 5 bp and 2 bp per side as profit factor / total return. Blocked and no-signal "
+        "members have no result.</p>",
+    ]
+    if not member_rows:
+        parts.append('<p class="empty">No member specs are recorded for this family.</p>')
+    else:
+        parts.append(
+            '<div class="table-wrap"><table class="family-members"><thead><tr>'
+            "<th>Member strategy</th><th>Status</th><th class=\"num\">Trades</th>"
+            "<th class=\"num\">5 bp result (PF / return)</th>"
+            "<th class=\"num\">2 bp result (PF / return)</th>"
+            "<th class=\"num\">Evidence score</th><th>Creator</th>"
+            "</tr></thead><tbody>"
+        )
+        status_words = {"done": "Done", "no_signal": "No signal", "blocked": "Blocked"}
+        for row in member_rows:
+            link = _member_page_link(row["claim_id"], cards)
+            status_text = status_words.get(row["status"], str(row["status"]).capitalize())
+            if row["status"] == "done":
+                result5 = f'{esc(fmt_pf(row["profit_factor_5bp"]))} / {esc(fmt_signed_pct(row["total_return_5bp"]))}'
+                result2 = f'{esc(fmt_pf(row["profit_factor_2bp"]))} / {esc(fmt_signed_pct(row["total_return_2bp"]))}'
+                trades_text = esc(fmt_int(row["trades"])) if row["trades"] is not None else "—"
+                score_text = esc(fmt_score(row["score"])) if row["score"] is not None else "—"
+            else:
+                result5 = result2 = score_text = "—"
+                trades_text = esc(fmt_int(row["trades"])) if row["trades"] is not None else "—"
+            parts.append(
+                "<tr>"
+                f'<td><a href="{link}">{esc(row["title"])}</a>'
+                f'<br><span class="muted">{esc(row["claim_id"])} · {esc(row["asset"])} {esc(row["timeframe"])}</span></td>'
+                f"<td>{esc(status_text)}</td>"
+                f'<td class="num">{trades_text}</td>'
+                f'<td class="num">{result5}</td>'
+                f'<td class="num">{result2}</td>'
+                f'<td class="num">{score_text}</td>'
+                f'<td>{row["creator_html"]}</td>'
+                "</tr>"
+            )
+        parts.append("</tbody></table></div>")
+    parts.append('<p class="back"><a href="../../strategies.html">← Back to Strategies and ideas</a></p>')
     return "\n".join(parts)
 
 
@@ -1988,8 +2273,9 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         "total_trades": sum(int(ch.get("total_trades") or 0) for ch in channels),
         "tested_rule_rows": sum(len(ch.get("claims") or []) for ch in channels),
         "rule_cards": len(cards),
+        "family_pages": len(family_plugins.get("families") or []),
         "part1_pages": 1 + len(channels) + len(extra_channels),
-        "part2_pages": 2 + len(cards),
+        "part2_pages": 2 + len(cards) + len(family_plugins.get("families") or []),
         "pages": 0,
     }
 
@@ -2017,11 +2303,30 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
 
     strategies_html = render_page(
         title=f"{PART2_TITLE} — Red and black list",
-        body=render_strategies_page(counts, strategy_rows),
+        body=render_strategies_page(counts, strategy_rows, family_plugins),
         index=index,
     )
     (out_dir / PART2_FILE).write_text(strategies_html, encoding="utf-8")
     pages += 1
+
+    family_entries = family_plugins.get("families") or []
+    if family_entries:
+        strategy_by_id = {row["claim_id"]: row for row in strategy_rows}
+        (out_dir / "strategies" / "families").mkdir(parents=True, exist_ok=True)
+        for family in family_entries:
+            member_rows = collect_family_member_rows(
+                family, strategy_by_id, summary_by_id, specs, cards, channel_lookup_map
+            )
+            family_html = render_page(
+                title=f"{family.get('name') or family.get('id')} — family — Red and black list",
+                body=render_family_page(family, member_rows, cards),
+                index=index,
+                prefix="../../",
+            )
+            (out_dir / "strategies" / "families" / family_filename(str(family["id"]))).write_text(
+                family_html, encoding="utf-8"
+            )
+            pages += 1
 
     methods_html = render_page(
         title="Methods — Red and black list",
