@@ -4,11 +4,62 @@ title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitco
 source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
 source_type: video
 published_at: '2021-07-18T00:00:00Z'
-status: blocked
-rule_source: quoted
-blocker: rule
-blocked_reason: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the SAR stop can be expressed.
+status: ready
+rule_source: mixed
 asset: BTC-USD
+venue: binance_btc
 timeframe: 4h
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: price_vs_ma
+  ma_type: ema
+  period: 200
+  relation: auto
+  basis: above the 200 ema for a long entry; below the 200 ema for a short entry (exact opposite).
+- block: psar
+  step: 0.02
+  max_step: 0.2
+  relation: auto
+  basis: the parabolic sar has to be below the price for a long entry; above the price for a short entry (exact opposite).
+- block: macd_cross
+  fast: 12
+  slow: 26
+  signal: 9
+  direction: auto
+  basis: the macd has to be crossed up for a long entry; crossed down for a short entry (exact opposite).
+exit: []
+stop:
+  block: parabolic_sar
+  step: 0.02
+  max_step: 0.2
+  basis: your stop is going to be at the parallel block sar (Parabolic SAR).
+target:
+  block: r_ladder
+  legs:
+  - r_multiple: 1.0
+    fraction: 1.0
+  basis: your take profit will be a one-to-one risk reward ratio.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- Blocked by the claims batch runner from rule card docs/strategies/721e05b319af70e5.md.
+- Built by the claims batch runner from rule card docs/strategies/721e05b319af70e5.md.
+interpretation: default
+defaults:
+  psar_step: 0.02
+  psar_max_step: 0.2
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9

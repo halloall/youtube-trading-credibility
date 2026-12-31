@@ -1,6 +1,6 @@
 {
   "schema": "claims-batch-state-v1",
-  "updated_at": "2026-12-31T08:22:24+00:00",
+  "updated_at": "2026-12-31T09:18:06+00:00",
   "index_dirty": false,
   "claims": {
     "00858751e26b8a58": {
@@ -616,16 +616,16 @@
     },
     "5775dbac22d9b230": {
       "card_path": "docs/strategies/5775dbac22d9b230.md",
-      "card_sha256": "0985fbb1ce4de38f3c0d16947c23d0f67653c61853b924d7f26f0a716abbacfc",
+      "card_sha256": "abb3784674e3d64713540a4c814bf7666c7c9cf8632d686a1959ec586dea8d44",
       "spec_path": "specs/5775dbac22d9b230.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot be expressed.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/5775dbac22d9b230.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:49+00:00"
     },
     "5bef7ae008d5b9c5": {
       "card_path": "docs/strategies/5bef7ae008d5b9c5.md",
@@ -772,29 +772,29 @@
     },
     "721e05b319af70e5": {
       "card_path": "docs/strategies/721e05b319af70e5.md",
-      "card_sha256": "35b9c080cea406a9be4f97dc34640424c453d047b0cda505922109b06aaf1adf",
+      "card_sha256": "efff0883ecf16e878eeb41c497395d0b02b2c7b79949f49c42b9dd8a2d16819d",
       "spec_path": "specs/721e05b319af70e5.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the SAR stop can be expressed.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/721e05b319af70e5.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:51+00:00"
     },
     "72aa7f42e88b0d5f": {
       "card_path": "docs/strategies/72aa7f42e88b0d5f.md",
-      "card_sha256": "6d39235e1d73c8875b8ed51b616d5d5bdf03051b65b25fed06a20baa131cc8d3",
+      "card_sha256": "8b1688e54b9e1c666618f7cc952ec1f66c75c3c716614043f0625b0703b9051c",
       "spec_path": "specs/72aa7f42e88b0d5f.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based stop cannot be expressed.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/72aa7f42e88b0d5f.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:51+00:00"
     },
     "73e9d41f62ddd389": {
       "card_path": "docs/strategies/73e9d41f62ddd389.md",
@@ -941,16 +941,16 @@
     },
     "8679c582a5e702c0": {
       "card_path": "docs/strategies/8679c582a5e702c0.md",
-      "card_sha256": "dc4f94c304a155beb38d550d30e7b8ee8bca1c5234a73ccf5f33445c8c8c0ef9",
+      "card_sha256": "0b3811d2d3943869d56b027b64b4090ddc6ed96196e83500f6e2c8967a7d37ae",
       "spec_path": "specs/8679c582a5e702c0.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored to the signal-bar or prior-bar extreme.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/8679c582a5e702c0.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:52+00:00"
     },
     "87699d90fd0fb1e7": {
       "card_path": "docs/strategies/87699d90fd0fb1e7.md",
@@ -1253,16 +1253,16 @@
     },
     "be9d4d7f6dda0615": {
       "card_path": "docs/strategies/be9d4d7f6dda0615.md",
-      "card_sha256": "ec77b7b451f1784d54014d279cf6aad6ade7ad5e5e3b32a2b587a5f6a0ebcede",
+      "card_sha256": "4f6f634a1637def5c46cb4c1b60eac32ca3f210a5f4fd3c07e9584834bb347a4",
       "spec_path": "specs/be9d4d7f6dda0615.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing stop block.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/be9d4d7f6dda0615.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:54+00:00"
     },
     "bf41de2ae5001ed0": {
       "card_path": "docs/strategies/bf41de2ae5001ed0.md",
@@ -1318,16 +1318,16 @@
     },
     "c4faf257803f5181": {
       "card_path": "docs/strategies/c4faf257803f5181.md",
-      "card_sha256": "6d4abcb028be84d52286fafb58fd2f3046a22ae9f412ccccdc764c2b184786a7",
+      "card_sha256": "90b89396aee4af05feebf01b89eb47f7fdd5457e1c28285912929378691a2edc",
       "spec_path": "specs/c4faf257803f5181.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no rolling close-highest exit block (its close/high exits compare only a single bar N bars back) and no no-stop block.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/c4faf257803f5181.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:54+00:00"
     },
     "c6dd2378ce5e5807": {
       "card_path": "docs/strategies/c6dd2378ce5e5807.md",
@@ -1474,16 +1474,16 @@
     },
     "d54d6563f0a2d75c": {
       "card_path": "docs/strategies/d54d6563f0a2d75c.md",
-      "card_sha256": "d994ce5fb14097bd205992a34cd033873fdd9499154c979a606df78da66992e6",
+      "card_sha256": "0b619bb0c07e4138373fa03d78f2e22eb0690da4e15aa3676b961bd2c46e9766",
       "spec_path": "specs/d54d6563f0a2d75c.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot be expressed.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/d54d6563f0a2d75c.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:55+00:00"
     },
     "d8091ed6c11e830d": {
       "card_path": "docs/strategies/d8091ed6c11e830d.md",
@@ -1669,16 +1669,16 @@
     },
     "f2f52b2c779f8afa": {
       "card_path": "docs/strategies/f2f52b2c779f8afa.md",
-      "card_sha256": "317f9b39e0f2f3af41dbc4f3ec66b2cf51d226af6291a99ff96259720fa428f9",
+      "card_sha256": "7c5276b1e41cba67373179b04dca420d14862ba8db76a09e45847e3b16541387",
       "spec_path": "specs/f2f52b2c779f8afa.yaml",
       "cluster_id": null,
-      "status": "blocked",
-      "tested": false,
-      "reason": "Engine has no no-stop block (every spec needs a price stop), so a same-day exit with no stop cannot be expressed.",
-      "blocker": "rule",
-      "result_path": null,
-      "first_seen_at": "2026-12-31T08:22:16+00:00",
-      "last_run_at": "2026-12-31T08:22:17+00:00"
+      "status": "done",
+      "tested": true,
+      "reason": null,
+      "blocker": null,
+      "result_path": "data/backtest/f2f52b2c779f8afa.json",
+      "first_seen_at": "2026-12-31T09:17:47+00:00",
+      "last_run_at": "2026-12-31T09:17:57+00:00"
     },
     "f355067c5b299187": {
       "card_path": "docs/strategies/f355067c5b299187.md",
@@ -1773,13 +1773,11 @@
     }
   },
   "last_run": {
-    "run_at": "2026-12-31T08:22:16+00:00",
+    "run_at": "2026-12-31T09:17:47+00:00",
     "cards_only": false,
     "handled_claims": 8,
-    "claims_tested": 0,
-    "ran_claim_ids": [],
-    "no_signal_claim_ids": [],
-    "blocked_claim_ids": [
+    "claims_tested": 8,
+    "ran_claim_ids": [
       "5775dbac22d9b230",
       "721e05b319af70e5",
       "72aa7f42e88b0d5f",
@@ -1789,6 +1787,8 @@
       "d54d6563f0a2d75c",
       "f2f52b2c779f8afa"
     ],
+    "no_signal_claim_ids": [],
+    "blocked_claim_ids": [],
     "ready_spec_claim_ids": [],
     "error_claim_ids": [],
     "deferred_claim_ids": [],
@@ -1800,8 +1800,8 @@
       "missing_rule_card": 465
     },
     "results_index_rows": 374,
-    "results_index_bytes": 29861,
-    "wall_seconds": 8.23,
+    "results_index_bytes": 30704,
+    "wall_seconds": 18.89,
     "max_wall_minutes": 25.0
   }
 }

@@ -75,6 +75,9 @@ OHLC_ENTRY_BLOCKS = frozenset(
         "rsi_divergence",
         "fair_value_gap",
         "range_band_ibs",
+        "open_gap_below",
+        "body_majority",
+        "psar",
     }
 )
 OHLC_EXIT_BLOCKS = frozenset(
@@ -85,10 +88,18 @@ OHLC_EXIT_BLOCKS = frozenset(
         "rsi_divergence_exit",
         "next_open_exit",
         "fpo_exit",
+        "psar_exit",
     }
 )
 OHLC_STOP_BLOCKS = frozenset(
-    {"signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr"}
+    {
+        "signal_bar_extreme",
+        "signal_bar_extreme_atr",
+        "prev_bar_extreme_atr",
+        "entry_minus_atr",
+        "swing_trail",
+        "parabolic_sar",
+    }
 )
 OHLC_TARGET_BLOCKS = frozenset({"swing_level", "range_midpoint"})
 CLOSE_ONLY_TIMEFRAMES = frozenset({"1d", "weekly", "monthly"})
@@ -358,7 +369,14 @@ def _load_pair_data(spec: dict[str, Any], root: Path) -> tuple[pd.DataFrame, dic
 def _attach_aux_series(spec: dict[str, Any], bars: pd.DataFrame, root: Path) -> tuple[pd.DataFrame, list[str]]:
     wanted: list[str] = []
     for block in list(spec.get("entry") or []) + list(spec.get("exit") or []):
-        if not isinstance(block, dict) or block.get("block") not in ("vix_term_entry", "vix_term_exit"):
+        if not isinstance(block, dict):
+            continue
+        if block.get("block") == "aux_asset_down":
+            val = block.get("asset")
+            if isinstance(val, str) and val.strip():
+                wanted.append(val.strip().upper())
+            continue
+        if block.get("block") not in ("vix_term_entry", "vix_term_exit"):
             continue
         for key in ("rsi_asset", "vix_asset", "vix3m_asset"):
             val = block.get(key)
@@ -1465,6 +1483,23 @@ def _rsi_divergence_mask(block: dict[str, Any], ctx: dict[str, Any], direction: 
     return out
 
 
+def _psar_for(ctx: dict[str, Any], step: float, max_step: float) -> tuple[np.ndarray, np.ndarray]:
+    key = (float(step), float(max_step))
+    cache = ctx.setdefault("_psar_cache", {})
+    if key not in cache:
+        cache[key] = ind.parabolic_sar(ctx["high"], ctx["low"], step=key[0], max_step=key[1])
+    return cache[key]
+
+
+def _shift_mask_forward(mask: np.ndarray, offset: int) -> np.ndarray:
+    if offset <= 0:
+        return mask
+    out = np.zeros(len(mask), dtype=bool)
+    if offset < len(mask):
+        out[offset:] = mask[:-offset]
+    return out
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
@@ -1601,13 +1636,74 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         relation = block.get("relation", "auto")
         if relation == "auto":
             relation = "above" if side == "long" else "below"
-        return ind.price_vs_ma_signal(
+        base = ind.price_vs_ma_signal(
             c, int(block["period"]), str(block.get("ma_type", "sma")), str(relation)
         )
+        return _shift_mask_forward(base, int(block.get("offset", 0)))
     if kind == "rsi_threshold":
-        return ind.rsi_threshold_signal(
-            c, int(block["period"]), str(block["op"]), float(block["value"])
+        op = str(block["op"])
+        value = float(block["value"])
+        if side == "short":
+            op = str(block.get("short_op", op))
+            value = float(block.get("short_value", value))
+        return ind.rsi_threshold_signal(c, int(block["period"]), op, value)
+    if kind == "open_gap_below":
+        lookback = int(block.get("lookback", 2))
+        pct = float(block["pct"]) / 100.0
+        o = ctx["open"]
+        ref = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            ref[lookback:] = c[:-lookback]
+        finite = np.isfinite(o) & np.isfinite(ref) & (ref > 0)
+        if side == "long":
+            return finite & (o <= ref * (1.0 - pct))
+        return finite & (o >= ref * (1.0 + pct))
+    if kind == "weekday_filter":
+        weekday = int(block.get("weekday", 4))
+        op = str(block.get("op", "is_not"))
+        wd = pd.DatetimeIndex(ctx["index"]).tz_convert("UTC").day_of_week.to_numpy()
+        is_day = wd == weekday
+        return is_day if op == "is" else ~is_day
+    if kind == "aux_asset_down":
+        asset = str(block["asset"]).strip().upper()
+        col = f"aux_{asset}_close"
+        if col not in ctx["df"].columns:
+            raise ValueError(f"auxiliary series {col} is not attached")
+        aux = ctx["df"][col].to_numpy(dtype=np.float64)
+        lookback = int(block.get("lookback", 1))
+        prior = np.full(n, np.nan, dtype=np.float64)
+        prev = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            prior[lookback:] = aux[:-lookback]
+        if n > lookback + 1:
+            prev[lookback + 1 :] = aux[: -(lookback + 1)]
+        finite = np.isfinite(prior) & np.isfinite(prev)
+        return finite & (prior < prev)
+    if kind == "psar":
+        sar, _trend = _psar_for(
+            ctx,
+            float(block.get("step", dflt.PARABOLIC_SAR_STEP)),
+            float(block.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)),
         )
+        relation = str(block.get("relation", "auto"))
+        if relation == "auto":
+            relation = "below" if side == "long" else "above"
+        finite = np.isfinite(sar) & np.isfinite(c)
+        if relation == "below":
+            return finite & (sar < c)
+        return finite & (sar > c)
+    if kind == "body_majority":
+        body_mid = (ctx["open"] + c) / 2.0
+        ma = ind.ma_series(
+            c, int(block["period"]), str(block.get("ma_type", "ema"))
+        )
+        relation = str(block.get("relation", "auto"))
+        if relation == "auto":
+            relation = "below" if side == "long" else "above"
+        finite = np.isfinite(body_mid) & np.isfinite(ma)
+        if relation == "below":
+            return finite & (body_mid < ma)
+        return finite & (body_mid > ma)
     if kind == "rsi_cross":
         direction = block.get("direction", "auto")
         if direction == "auto":
@@ -1905,6 +2001,10 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
             prior[lookback:] = ctx["high"][:-lookback]
         finite = np.isfinite(c) & np.isfinite(prior)
         return finite & (c > prior)
+    if kind == "rolling_close_highest_exit":
+        lookback = int(block.get("lookback", 7))
+        rolling_max = pd.Series(c).rolling(lookback, min_periods=lookback).max().to_numpy(dtype=np.float64)
+        return np.isfinite(rolling_max) & np.isfinite(c) & (c >= rolling_max)
     if kind == "prev_close_exit":
         lookback = int(block.get("lookback", dflt.PREV_CLOSE_LOOKBACK))
         prior = np.full(n, np.nan, dtype=np.float64)
@@ -2033,7 +2133,20 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         "exit_close_in_profit": any(b.get("block") == "close_in_profit" for b in spec["exit"]),
         "exit_fpo": any(b.get("block") == "fpo_exit" for b in spec["exit"]),
         "exit_time_bars": next(
-            (int(b.get("bars", 1)) for b in spec["exit"] if b.get("block") == "time_exit"), None
+            (
+                int(b.get("bars", 1))
+                for b in spec["exit"]
+                if b.get("block") == "time_exit" and b.get("execution", "close") != "next_open"
+            ),
+            None,
+        ),
+        "exit_time_next_open_bars": next(
+            (
+                int(b.get("bars", 1))
+                for b in spec["exit"]
+                if b.get("block") == "time_exit" and b.get("execution", "close") == "next_open"
+            ),
+            None,
         ),
     }
     ctx["ohlc_blocks"] = _spec_uses_ohlc_blocks(spec)
@@ -2062,33 +2175,74 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     ctx["exit_event_masks"].extend(
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
-        if b.get("block") in (
-            "rsi_exit",
-            "macd_cross_exit",
-            "ma_cross_exit",
-            "prev_high_exit",
-            "williams_r_exit",
-            "bollinger_exit",
-            "typical_price_exit",
-            "zscore_exit",
-            "session_end_exit",
-            "pair_flip_exit",
-            "opex_day_exit",
-            "vix_term_exit",
-            "time_of_day_exit",
-            "hma_exit",
-            "macd_hist_hook_exit",
-            "rsi_divergence_exit",
-            "sequential_legs_exit",
-            "same_bar_close_exit",
+        if (
+            b.get("block") in (
+                "macd_cross_exit",
+                "ma_cross_exit",
+                "prev_high_exit",
+                "williams_r_exit",
+                "bollinger_exit",
+                "typical_price_exit",
+                "zscore_exit",
+                "session_end_exit",
+                "pair_flip_exit",
+                "opex_day_exit",
+                "vix_term_exit",
+                "time_of_day_exit",
+                "hma_exit",
+                "macd_hist_hook_exit",
+                "rsi_divergence_exit",
+                "sequential_legs_exit",
+                "same_bar_close_exit",
+            )
+            or (
+                b.get("block") == "rsi_exit"
+                and b.get("execution", "close") != "next_open"
+            )
+            or (
+                b.get("block") == "rolling_close_highest_exit"
+                and b.get("execution", "next_open") != "next_open"
+            )
         )
     )
     ctx["exit_next_open_masks"] = [
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
         if b.get("block") in ("prev_close_exit", "next_open_exit")
+        or (
+            b.get("block") == "rsi_exit"
+            and b.get("execution", "close") == "next_open"
+        )
+        or (
+            b.get("block") == "rolling_close_highest_exit"
+            and b.get("execution", "next_open") == "next_open"
+        )
     ]
     ctx["exit_side_masks"] = []
+    for b in spec["exit"]:
+        if b.get("block") == "close_vs_ma_exit":
+            ma = ind.ma_series(
+                c, int(b.get("period", 5)), str(b.get("ma_type", "sma"))
+            )
+            finite = np.isfinite(ma) & np.isfinite(c)
+            rel = str(b.get("relation", "auto"))
+            if rel == "auto":
+                masks = {"long": finite & (c > ma), "short": finite & (c < ma)}
+            elif rel == "above":
+                masks = {"long": finite & (c > ma), "short": finite & (c > ma)}
+            else:
+                masks = {"long": finite & (c < ma), "short": finite & (c < ma)}
+            ctx["exit_side_masks"].append(("close_vs_ma_exit", masks))
+        elif b.get("block") == "psar_exit":
+            sar, _trend = _psar_for(
+                ctx,
+                float(b.get("step", dflt.PARABOLIC_SAR_STEP)),
+                float(b.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)),
+            )
+            finite = np.isfinite(sar) & np.isfinite(c)
+            ctx["exit_side_masks"].append(
+                ("psar_exit", {"long": finite & (c < sar), "short": finite & (c > sar)})
+            )
     if any(b.get("block") == "month_flow_exit" for b in spec["exit"]):
         mf = _month_flow_masks(ctx)
         ctx["exit_side_masks"].append(
@@ -2097,7 +2251,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     seq_block = _sequential_block(spec)
     ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
     stop = spec["stop"]
-    if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr"):
+    if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr", "entry_minus_atr"):
         ctx["atr"] = ind.atr(
             h,
             l,
@@ -2107,6 +2261,27 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         ctx["atr"] = None
+    if stop["block"] == "swing_trail":
+        pivot = int(stop.get("pivot", dflt.SWING_PIVOT_LENGTH))
+        ph, pl = ind.swing_pivots(h, l, left=pivot, right=pivot)
+        last_hi = np.full(len(h), np.nan, dtype=np.float64)
+        last_lo = np.full(len(h), np.nan, dtype=np.float64)
+        cur_hi = np.nan
+        cur_lo = np.nan
+        for j in range(len(h)):
+            p = j - pivot
+            if p >= 0:
+                if ph[p]:
+                    cur_hi = float(h[p])
+                if pl[p]:
+                    cur_lo = float(l[p])
+            last_hi[j] = cur_hi
+            last_lo[j] = cur_lo
+        ctx["swing_last_high"] = last_hi
+        ctx["swing_last_low"] = last_lo
+    else:
+        ctx["swing_last_high"] = None
+        ctx["swing_last_low"] = None
     ctx["stop_adr"] = (
         ind.sma(h - l, int(stop.get("adr_period", 20))) if "adr_period" in stop else None
     )
@@ -2143,7 +2318,9 @@ def prepare_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     return _init_context(df, spec)
 
 
-def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
+def _stop_price(
+    ctx: dict[str, Any], side: str, sig_bar: int, entry_ref: float | None = None
+) -> float:
     stop = ctx["spec"]["stop"]
     kind = stop["block"]
     close_only = ctx.get("close_only")
@@ -2176,11 +2353,37 @@ def _stop_price(ctx: dict[str, Any], side: str, sig_bar: int) -> float:
         if side == "long":
             return float(ctx["low"][prev] - mult * a)
         return float(ctx["high"][prev] + mult * a)
+    if kind in ("percent_from_entry", "swing_trail"):
+        if entry_ref is None or not np.isfinite(entry_ref) or entry_ref <= 0:
+            return float("nan")
+        pct = float(stop["pct"]) / 100.0
+        if side == "long":
+            return float(entry_ref * (1.0 - pct))
+        return float(entry_ref * (1.0 + pct))
+    if kind == "entry_minus_atr":
+        if entry_ref is None or not np.isfinite(entry_ref) or not np.isfinite(entry_ref) or entry_ref <= 0:
+            return float("nan")
+        a = float(ctx["atr"][sig_bar]) if ctx.get("atr") is not None else float("nan")
+        if not np.isfinite(a):
+            return float("nan")
+        mult = float(stop.get("atr_mult", 1.0))
+        if side == "long":
+            return float(entry_ref - mult * a)
+        return float(entry_ref + mult * a)
+    if kind == "parabolic_sar":
+        sar, _trend = _psar_for(
+            ctx,
+            float(stop.get("step", dflt.PARABOLIC_SAR_STEP)),
+            float(stop.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)),
+        )
+        return float(sar[sig_bar]) if 0 <= sig_bar < len(sar) else float("nan")
+    if kind == "none":
+        return float("nan")
     raise ValueError(f"unknown stop block: {kind}")
 
 
 def _target_ladder(
-    ctx: dict[str, Any], side: str, entry_ref: float, stop_ref: float, sig_bar: int
+    ctx: dict[str, Any], side: str, entry_ref: float, stop_ref: float | None, sig_bar: int
 ) -> list[dict[str, Any]]:
     target = ctx["spec"]["target"]
     kind = target["block"]
@@ -2196,7 +2399,7 @@ def _target_ladder(
     ):
         return []
     sign = 1.0 if side == "long" else -1.0
-    risk = abs(entry_ref - stop_ref)
+    risk = 0.0 if stop_ref is None else abs(entry_ref - stop_ref)
     legs: list[dict[str, Any]] = []
     if kind == "swing_level":
         level = target.get("level", "auto")
@@ -2239,15 +2442,14 @@ def _target_ladder(
     if kind == "percent_target":
         pct = float(target["pct"])
         price = float(entry_ref * (1.0 + sign * pct / 100.0))
-        if risk > 0:
-            legs.append(
-                {
-                    "price": price,
-                    "r_multiple": float(abs(price - entry_ref) / risk),
-                    "fraction": 1.0,
-                    "filled": False,
-                }
-            )
+        legs.append(
+            {
+                "price": price,
+                "r_multiple": float(abs(price - entry_ref) / risk) if risk > 0 else None,
+                "fraction": 1.0,
+                "filled": False,
+            }
+        )
         return legs
     if kind == "range_midpoint":
         lookback = int(target.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))
@@ -2861,33 +3063,48 @@ def simulate_context(
             and bool(close_only[entry_bar])
         ):
             return None, "skipped_close_only"
-        stop_ref = _stop_price(ctx, side, sig_bar)
-        if not np.isfinite(stop_ref) or stop_ref <= 0:
-            return None, "skipped_invalid_stop"
+        stop_kind = spec["stop"]["block"]
         entry_fill = float(entry_raw) + sign * slip
         if not np.isfinite(entry_fill) or entry_fill <= 0 or not np.isfinite(entry_raw):
             return None, "skipped_invalid_stop"
-        # Stop validity is checked on the raw entry price (before slippage), matching
-        # the existing MACD rule card; slippage only shifts the fill against the trade.
-        if (sign > 0 and float(entry_raw) <= stop_ref) or (sign < 0 and float(entry_raw) >= stop_ref):
-            return None, "skipped_invalid_stop"
-        stop_adr = ctx.get("stop_adr")
-        if stop_adr is not None:
-            adr_val = float(stop_adr[sig_bar]) if 0 <= sig_bar < len(stop_adr) else float("nan")
-            adr_mult = float(ctx["spec"]["stop"].get("max_adr_multiple", 1.0))
-            if not np.isfinite(adr_val) or abs(float(entry_raw) - stop_ref) > adr_mult * adr_val:
-                return None, "skipped_stop_too_wide"
-        if equity_before <= 0:
-            return None, "skipped_no_equity"
-        risk_amount = ctx["risk_pct"] * equity_before
-        stop_dist_fill = abs(entry_fill - stop_ref)
-        if stop_dist_fill <= 0 or not np.isfinite(stop_dist_fill):
-            return None, "skipped_invalid_stop"
-        size_risk = risk_amount / stop_dist_fill
-        size_cap = ctx["max_leverage"] * equity_before / entry_fill
-        size = float(min(size_risk, size_cap))
-        if not np.isfinite(size) or size <= 0:
-            return None, "skipped_no_equity"
+        stop_ref: float | None
+        if stop_kind == "none":
+            stop_ref = None
+            if equity_before <= 0:
+                return None, "skipped_no_equity"
+            size_cap = ctx["max_leverage"] * equity_before / entry_fill
+            size = float(size_cap)
+            if not np.isfinite(size) or size <= 0:
+                return None, "skipped_no_equity"
+            risk_dollars = 0.0
+            stop_distance_frac = None
+        else:
+            stop_ref = _stop_price(ctx, side, sig_bar, float(entry_raw))
+            if not np.isfinite(stop_ref) or stop_ref <= 0:
+                return None, "skipped_invalid_stop"
+            # Stop validity is checked on the raw entry price (before slippage), matching
+            # the existing MACD rule card; slippage only shifts the fill against the trade.
+            if (sign > 0 and float(entry_raw) <= stop_ref) or (sign < 0 and float(entry_raw) >= stop_ref):
+                return None, "skipped_invalid_stop"
+            stop_adr = ctx.get("stop_adr")
+            if stop_adr is not None:
+                adr_val = float(stop_adr[sig_bar]) if 0 <= sig_bar < len(stop_adr) else float("nan")
+                adr_mult = float(ctx["spec"]["stop"].get("max_adr_multiple", 1.0))
+                if not np.isfinite(adr_val) or abs(float(entry_raw) - stop_ref) > adr_mult * adr_val:
+                    return None, "skipped_stop_too_wide"
+            if equity_before <= 0:
+                return None, "skipped_no_equity"
+            risk_amount = ctx["risk_pct"] * equity_before
+            stop_dist_fill = abs(entry_fill - stop_ref)
+            if stop_dist_fill <= 0 or not np.isfinite(stop_dist_fill):
+                return None, "skipped_invalid_stop"
+            size_risk = risk_amount / stop_dist_fill
+            size_cap = ctx["max_leverage"] * equity_before / entry_fill
+            size = float(min(size_risk, size_cap))
+            if not np.isfinite(size) or size <= 0:
+                return None, "skipped_no_equity"
+            risk_dollars = float(stop_dist_fill * size)
+            stop_distance_frac = float(stop_dist_fill / entry_fill)
         targets = _target_ladder(ctx, side, float(entry_raw), stop_ref, int(sig_bar))
         if spec["target"].get("block") == "swing_level":
             if not targets:
@@ -2895,6 +3112,13 @@ def simulate_context(
             tgt_price = float(targets[0]["price"])
             if (sign > 0 and tgt_price <= float(entry_raw)) or (sign < 0 and tgt_price >= float(entry_raw)):
                 return None, "skipped_invalid_target"
+        trail_trigger: float | None = None
+        if stop_kind == "swing_trail":
+            swing_src = ctx.get("swing_last_high") if side == "long" else ctx.get("swing_last_low")
+            if swing_src is not None and 0 <= sig_bar < len(swing_src):
+                val = float(swing_src[sig_bar])
+                if np.isfinite(val):
+                    trail_trigger = val
         target_spec = spec["target"]
         entry_fee = fee_rate * size * entry_fill
         return {
@@ -2905,9 +3129,12 @@ def simulate_context(
             "entry_ts": idx[entry_bar].isoformat(),
             "entry_ref": float(entry_raw),
             "entry_fill": float(entry_fill),
-            "stop_ref": float(stop_ref),
-            "stop_active": float(stop_ref),
+            "stop_ref": None if stop_ref is None else float(stop_ref),
+            "stop_active": None if stop_ref is None else float(stop_ref),
             "stop_moved": False,
+            "trail_trigger": trail_trigger,
+            "trail_extreme": None,
+            "trail_armed": False,
             "q_partial_done": False,
             "equity_before": float(equity_before),
             "orig_size": float(size),
@@ -2923,8 +3150,8 @@ def simulate_context(
             "last_exit_bar": None,
             "targets": targets,
             "breakeven_after_first": bool(target_spec.get("breakeven_after_first", False)),
-            "risk_dollars": float(stop_dist_fill * size),
-            "stop_distance_frac": float(stop_dist_fill / entry_fill),
+            "risk_dollars": risk_dollars,
+            "stop_distance_frac": stop_distance_frac,
         }, None
 
     def exit_leg(pos: dict[str, Any], bar: int, exit_size: float, raw_fill: float, reason: str) -> None:
@@ -2989,10 +3216,14 @@ def simulate_context(
             "entry_bar": entry_bar,
             "entry_ref": float(pos["entry_ref"]),
             "entry": float(pos["entry_fill"]),
-            "stop": float(pos["stop_ref"]),
-            "stop_initial": float(pos["stop_ref"]),
+            "stop": None if pos["stop_ref"] is None else float(pos["stop_ref"]),
+            "stop_initial": None if pos["stop_ref"] is None else float(pos["stop_ref"]),
             "targets": [
-                {"price": float(t["price"]), "r_multiple": float(t["r_multiple"]), "fraction": float(t["fraction"])}
+                {
+                    "price": float(t["price"]),
+                    "r_multiple": None if t["r_multiple"] is None else float(t["r_multiple"]),
+                    "fraction": float(t["fraction"]),
+                }
                 for t in pos["targets"]
             ],
             "exit_ts": idx[exit_bar].isoformat(),
@@ -3006,7 +3237,7 @@ def simulate_context(
             "size": float(pos["orig_size"]),
             "notional_entry": float(pos["orig_size"] * pos["entry_fill"]),
             "risk_dollars": risk_dollars,
-            "stop_distance_frac": float(pos["stop_distance_frac"]),
+            "stop_distance_frac": None if pos["stop_distance_frac"] is None else float(pos["stop_distance_frac"]),
             "fees": float(pos["fees"]),
             "borrow_cost": float(pos["borrow_cost"]),
             "pnl": pnl,
@@ -3026,6 +3257,27 @@ def simulate_context(
             and ctx.get("close_only") is not None
             and bool(ctx["close_only"][i])
         )
+        # 0) Open-of-bar entry when the rule enters at this bar's open.
+        if timing == "open_of_bar":
+            open_sides = [s for s in ctx["sides"] if bool(ctx["entry_signals"][s][i])]
+            for s in open_sides:
+                counts["signals_total"] += 1
+                counts[f"signals_{s}"] += 1
+            if open_sides:
+                if position is not None or pending is not None:
+                    for _ in open_sides:
+                        counts["skipped_position_open"] += 1
+                else:
+                    side = open_sides[0]
+                    pos, err = build_position(side, i, i, float(o[i]), equity)
+                    if pos is None:
+                        counts[err or "skipped_invalid_stop"] += 1
+                    else:
+                        position = pos
+                        active_bar = True
+                    for _ in open_sides[1:]:
+                        counts["skipped_position_open"] += 1
+
         # 1) Next-open entry from a signal on the previous bar.
         if position is None and pending is not None:
             side = pending["side"]
@@ -3055,6 +3307,13 @@ def simulate_context(
                     close_position(pos, i)
                     position = None
                     break
+            if position is not None:
+                time_open_bars = ctx.get("exit_time_next_open_bars")
+                if time_open_bars is not None and i - pos["entry_bar"] >= int(time_open_bars):
+                    active_bar = True
+                    exit_leg(pos, i, pos["remaining_size"], float(o[i]), "time_exit")
+                    close_position(pos, i)
+                    position = None
         if position is not None:
             active_bar = True
             pos = position
@@ -3067,20 +3326,59 @@ def simulate_context(
             active_bar = True
             pos = position
             sign = pos["sign"]
+            stop_kind = spec["stop"]["block"]
+            if stop_kind == "swing_trail":
+                if not pos["trail_armed"]:
+                    trigger = pos.get("trail_trigger")
+                    extreme = pos.get("trail_extreme")
+                    reached = bool(
+                        trigger is not None
+                        and extreme is not None
+                        and (extreme >= trigger if sign > 0 else extreme <= trigger)
+                    )
+                    if reached:
+                        pos["trail_armed"] = True
+                        pos["stop_moved"] = True
+                        if sign > 0:
+                            pos["stop_active"] = max(float(pos["stop_active"]), float(pos["entry_fill"]))
+                        else:
+                            pos["stop_active"] = min(float(pos["stop_active"]), float(pos["entry_fill"]))
+                if pos["trail_armed"] and i > 0:
+                    swing_src = ctx.get("swing_last_low") if sign > 0 else ctx.get("swing_last_high")
+                    if swing_src is not None:
+                        lvl = float(swing_src[i - 1])
+                        if np.isfinite(lvl):
+                            if sign > 0 and lvl > float(pos["stop_active"]):
+                                pos["stop_active"] = lvl
+                                pos["stop_moved"] = True
+                            elif sign < 0 and lvl < float(pos["stop_active"]):
+                                pos["stop_active"] = lvl
+                                pos["stop_moved"] = True
             stop_level = pos["stop_active"]
-            if sign > 0:
-                stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
-                raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
-            else:
-                stop_hit = bool(ohlc_bar_ok and h[i] >= stop_level)
-                raw_stop = max(float(o[i]), stop_level) if o[i] >= stop_level else stop_level
+            stop_hit = False
+            raw_stop = None
+            if stop_level is not None:
+                if sign > 0:
+                    stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
+                    raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
+                else:
+                    stop_hit = bool(ohlc_bar_ok and h[i] >= stop_level)
+                    raw_stop = max(float(o[i]), stop_level) if o[i] >= stop_level else stop_level
             if stop_hit:
-                reason = (
-                    "breakeven_stop"
-                    if pos["stop_moved"] and abs(stop_level - pos["entry_fill"]) <= 1e-12
-                    else "stop_loss"
-                )
-                exit_leg(pos, i, pos["remaining_size"], raw_stop, reason)
+                if pos["stop_moved"] and abs(float(stop_level) - pos["entry_fill"]) <= 1e-12:
+                    reason = "breakeven_stop"
+                elif (
+                    stop_kind == "swing_trail"
+                    and pos["stop_moved"]
+                    and (
+                        (sign > 0 and float(stop_level) > pos["entry_fill"])
+                        or (sign < 0 and float(stop_level) < pos["entry_fill"])
+                    )
+                ):
+                    reason = "swing_trail_stop"
+                else:
+                    reason = "stop_loss"
+                exit_leg(pos, i, pos["remaining_size"], float(raw_stop), reason)
                 close_position(pos, i)
                 position = None
             else:
@@ -3192,7 +3490,7 @@ def simulate_context(
                         position = None
 
         # 3) Signals at this bar's close (if flat after exits) for next open or close entry.
-        if position is None:
+        if timing != "open_of_bar" and position is None:
             sig_sides = [s for s in ctx["sides"] if bool(ctx["entry_signals"][s][i])]
             for s in sig_sides:
                 counts["signals_total"] += 1
@@ -3220,7 +3518,7 @@ def simulate_context(
                             active_bar = True
                         for _ in sig_sides[1:]:
                             counts["skipped_position_open"] += 1
-        else:
+        elif timing != "open_of_bar":
             for s in ctx["sides"]:
                 if bool(ctx["entry_signals"][s][i]):
                     counts["signals_total"] += 1
@@ -3233,6 +3531,16 @@ def simulate_context(
         if position is not None:
             close_exposure_bars += 1
             pos = position
+            if spec["stop"]["block"] == "swing_trail":
+                cur_ext = float(h[i]) if pos["sign"] > 0 else float(l[i])
+                if np.isfinite(cur_ext):
+                    prev_ext = pos.get("trail_extreme")
+                    if prev_ext is None:
+                        pos["trail_extreme"] = cur_ext
+                    elif pos["sign"] > 0:
+                        pos["trail_extreme"] = max(float(prev_ext), cur_ext)
+                    else:
+                        pos["trail_extreme"] = min(float(prev_ext), cur_ext)
             pending_borrow = 0.0
             if pos["sign"] < 0 and borrow_rate > 0.0 and pos["orig_size"] > 0.0:
                 pending_borrow = (
@@ -3372,7 +3680,10 @@ def random_entry_control(
 
     sides = [t["side"] for t in trades]
     holds = [int(t["bars_held"]) for t in trades]
-    stop_fracs = [float(t.get("stop_distance_frac", 0.01)) for t in trades]
+    stop_fracs = [
+        None if t.get("stop_distance_frac") is None else float(t.get("stop_distance_frac", 0.01))
+        for t in trades
+    ]
     n_trades = len(trades)
     description = (
         "Random entry bars drawn uniformly in the same window, same side mix and "
@@ -3410,7 +3721,7 @@ def random_entry_control(
             side = sides[k]
             hold = holds[k]
             stop_frac = stop_fracs[k]
-            if timing == "next_open":
+            if timing in ("next_open", "open_of_bar"):
                 lo = start_idx
                 hi = end_idx - hold
                 if hi < lo:
@@ -3450,12 +3761,16 @@ def random_entry_control(
             sign = 1.0 if tr["side"] == "long" else -1.0
             entry_fill = float(tr["entry_raw"]) + sign * slip
             exit_fill = float(tr["exit_raw"]) - sign * slip
-            stop_dist = abs(entry_fill) * float(tr["stop_frac"])
-            if stop_dist <= 0 or entry_fill <= 0 or equity <= 0:
+            stop_frac = tr["stop_frac"]
+            stop_dist = None if stop_frac is None else abs(entry_fill) * float(stop_frac)
+            if entry_fill <= 0 or equity <= 0 or (stop_dist is not None and stop_dist <= 0):
                 pnls.append(0.0)
                 rs.append(0.0)
                 continue
-            size = min(risk_pct * equity / stop_dist, max_leverage * equity / entry_fill)
+            if stop_dist is None:
+                size = max_leverage * equity / entry_fill
+            else:
+                size = min(risk_pct * equity / stop_dist, max_leverage * equity / entry_fill)
             if not np.isfinite(size) or size <= 0:
                 pnls.append(0.0)
                 rs.append(0.0)
@@ -3470,7 +3785,7 @@ def random_entry_control(
                     * (float(tr["hold"]) * bar_hours / (24.0 * 365.25))
                 )
             pnl = sign * size * (exit_fill - entry_fill) - fees - borrow_cost
-            risk_dollars = stop_dist * size
+            risk_dollars = 0.0 if stop_dist is None else stop_dist * size
             r_mult = pnl / risk_dollars if risk_dollars > 0 else 0.0
             pnls.append(float(pnl))
             rs.append(float(r_mult))

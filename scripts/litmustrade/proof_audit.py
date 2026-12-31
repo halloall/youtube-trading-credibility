@@ -58,6 +58,8 @@ CREATOR_FIELDS = (
     "comparison_reason",
 )
 CLAIM_ID_RE = re.compile(r"^[0-9a-f]{16}$")
+MIN_COMPARED_TRADES = 20
+ALLOWED_COMPARISONS = ("agree", "disagree", "too few trades", "different data", "not runnable")
 
 REQUIRED_FIELDS = (
     "lead_slug",
@@ -206,8 +208,10 @@ def validate_statements(
                 problems.append(f"{lead}: creator_free.{field} must be non-empty")
         if cf.get("status") not in ("runnable", "not runnable"):
             problems.append(f"{lead}: creator_free.status must be runnable or not runnable")
-        if cf.get("comparison") not in ("agree", "disagree", "different data", "not runnable"):
+        if cf.get("comparison") not in ALLOWED_COMPARISONS:
             problems.append(f"{lead}: creator_free.comparison has an invalid value")
+        if "creator_number_note" in cf and not str(cf.get("creator_number_note") or "").strip():
+            problems.append(f"{lead}: creator_free.creator_number_note must be non-empty when present")
         if cf.get("status") == "runnable":
             claim_id = str(cf.get("claim_id") or "")
             if not CLAIM_ID_RE.fullmatch(claim_id):
@@ -239,6 +243,33 @@ def validate_statements(
                         problems.append(f"{lead}: blocked spec {claim_id} must state the blocker")
                 if cf.get("comparison") != "not runnable" or not str(cf.get("comparison_reason") or "").startswith("spec blocked: "):
                     problems.append(f"{lead}: blocked spec must be not runnable with reason 'spec blocked: ...'")
+            elif cf.get("spec_status") == "run":
+                claim_id = str(cf.get("claim_id") or "")
+                card = REPO_ROOT / "docs" / "strategies" / f"{claim_id}.md"
+                spec = REPO_ROOT / "specs" / f"{claim_id}.yaml"
+                if card.is_file() and "- **Blocked:**" in card.read_text(encoding="utf-8"):
+                    problems.append(f"{lead}: run rule card {claim_id} must not carry a Blocked line")
+                if spec.is_file():
+                    try:
+                        spec_data = yaml.safe_load(spec.read_text(encoding="utf-8")) or {}
+                    except yaml.YAMLError:
+                        spec_data = {}
+                    if spec_data.get("status") == "blocked":
+                        problems.append(f"{lead}: run spec {claim_id} must not be blocked")
+                if str(cf.get("spec_blocker") or "").strip().lower() != "none":
+                    problems.append(f"{lead}: run creator rule must have spec_blocker 'none'")
+                if cf.get("comparison") not in ("agree", "disagree", "too few trades"):
+                    problems.append(f"{lead}: run creator rule needs comparison agree, disagree or too few trades")
+                our = load_our_result(claim_id)
+                if our is None:
+                    problems.append(f"{lead}: run creator rule needs our result at data/backtest/{claim_id}.json")
+                else:
+                    after = _first_test_after_costs(te_df, lead)
+                    expected, _reason = compare_our_result(our, after)
+                    if cf.get("comparison") != expected:
+                        problems.append(
+                            f"{lead}: creator_free.comparison {cf.get('comparison')!r} != derived {expected!r}"
+                        )
         else:
             if cf.get("claim_id") is not None:
                 problems.append(f"{lead}: not runnable creator rule must have claim_id null")
@@ -322,6 +353,76 @@ def _scenario_metrics(result: dict[str, Any], bps: int) -> dict[str, Any]:
     return {}
 
 
+def _first_test_after_costs(te_df: pd.DataFrame, lead_slug: str) -> str | None:
+    if "channel_slug" not in te_df.columns or "after_costs" not in te_df.columns:
+        return None
+    rows = te_df[te_df["channel_slug"] == lead_slug]
+    if rows.empty:
+        return None
+    value = rows.iloc[0].get("after_costs")
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    return str(value)
+
+
+def _their_after_costs_positive(text: str | None) -> bool | None:
+    if text is None:
+        return None
+    s = str(text).strip().lower()
+    if not s or s == "nan":
+        return None
+    if "not profitable" in s or "unprofitable" in s or s.startswith("-"):
+        return False
+    if s.startswith("+") or "profitab" in s:
+        return True
+    return None
+
+
+def _fmt_pf(value: Any) -> str:
+    if value is None:
+        return "n/a"
+    pf = float(value)
+    if pf < 0.01:
+        return f"{pf:.4f}"
+    return f"{pf:.2f}"
+
+
+def compare_our_result(our: dict[str, Any] | None, their_after_costs: str | None) -> tuple[str, str]:
+    """Derive agree / disagree / too few trades from our result and litmustrade's sign."""
+    if our is None or our.get("trades") is None:
+        return "not runnable", "No result in data/backtest for this claim."
+    trades = int(our.get("trades") or 0)
+    pf5 = our.get("profit_factor_5bp")
+    pf2 = our.get("profit_factor_2bp")
+    r5 = our.get("return_5bp")
+    r2 = our.get("return_2bp")
+    win = our.get("win_rate")
+    win_txt = "n/a" if win is None else f"{float(win):.1f}%"
+    r5_txt = "n/a" if r5 is None else f"{float(r5):+.2f}%"
+    r2_txt = "n/a" if r2 is None else f"{float(r2):+.2f}%"
+    metric_text = (
+        f"Our {trades} trades, {win_txt} win rate, PF {_fmt_pf(pf5)} at 5 bp and {_fmt_pf(pf2)} "
+        f"at 2 bp (total return {r5_txt} / {r2_txt})."
+    )
+    their_text = str(their_after_costs or "not stated")
+    if trades < MIN_COMPARED_TRADES:
+        return (
+            "too few trades",
+            f"{metric_text} Fewer than {MIN_COMPARED_TRADES} trades, so not compared to litmustrade's {their_text}.",
+        )
+    our_positive = pf5 is not None and float(pf5) > 1
+    their_positive = _their_after_costs_positive(their_after_costs)
+    agree = their_positive is not None and our_positive == their_positive
+    if agree:
+        tail = f"Agrees with litmustrade's after-cost result ({their_text}) on the 5 bp headline."
+    else:
+        side = "above" if our_positive else "at or below"
+        tail = (
+            f"Disagrees with litmustrade's after-cost result ({their_text}): our 5 bp profit factor is {side} 1."
+        )
+    return ("agree" if agree else "disagree"), f"{metric_text} {tail}"
+
+
 def load_our_result(claim_id: str, root: Path = REPO_ROOT) -> dict[str, Any] | None:
     """Load our result JSON for a claim; None when the claim has not been run."""
     path = root / "data" / "backtest" / f"{claim_id}.json"
@@ -383,6 +484,13 @@ def build_audit(
         cf = item.get("creator_free") or {}
         claim_id = cf.get("claim_id")
         our_result = load_our_result(str(claim_id)) if claim_id else None
+        if cf.get("spec_status") == "run" and our_result is not None:
+            comparison, base_reason = compare_our_result(our_result, after_costs)
+            note = str(cf.get("creator_number_note") or "").strip()
+            comparison_reason = base_reason + (f" {note}" if note else "")
+        else:
+            comparison = str(cf.get("comparison") or "not runnable")
+            comparison_reason = str(cf.get("comparison_reason") or "")
         records.append(
             {
                 "index": index,
@@ -413,15 +521,17 @@ def build_audit(
                 "creator_status": str(cf.get("status") or ""),
                 "spec_status": str(cf.get("spec_status") or ""),
                 "spec_blocker": cf.get("spec_blocker"),
-                "comparison_reason": str(cf.get("comparison_reason") or ""),
+                "comparison_reason": comparison_reason,
+                "creator_number_note": str(cf.get("creator_number_note") or ""),
                 "our": our_result,
-                "comparison": str(cf.get("comparison") or "not runnable"),
+                "comparison": comparison,
             }
         )
     runnable = [r for r in records if r["creator_status"] == "runnable"]
     litmustrade_runnable = [r for r in records if r["status"] != NOT_RUNNABLE]
     specs_run = [r for r in runnable if r["our"] is not None]
     compared = [r for r in records if r["comparison"] in ("agree", "disagree")]
+    too_few = [r for r in records if r["comparison"] == "too few trades"]
     data_missing = [r for r in records if r["our_data"] != "stored"]
 
     def top3(cost: str) -> list[dict[str, Any]]:
@@ -454,6 +564,7 @@ def build_audit(
         "compared": len(compared),
         "agree": sum(1 for r in records if r["comparison"] == "agree"),
         "disagree": sum(1 for r in records if r["comparison"] == "disagree"),
+        "too_few_trades": len(too_few),
         "different_data": sum(1 for r in records if r["comparison"] == "different data"),
         "not_runnable": sum(1 for r in records if r["comparison"] == "not runnable"),
         "our_data_missing": len(data_missing),
@@ -472,7 +583,7 @@ def _top3_text(audit: dict[str, Any], label: str, items: list[dict[str, Any]]) -
         win = "n/a" if item.get("win_rate") is None else _pct(round(float(item["win_rate"]), 2))
         ret = "n/a" if item.get("return_pct") is None else f"{float(item['return_pct']):.2f}%"
         parts.append(
-            f"{item['test']} (`{item['claim_id']}`, {item['lead_slug']}): PF {float(item['profit_factor']):.2f}, "
+            f"{item['test']} (`{item['claim_id']}`, {item['lead_slug']}): PF {_fmt_pf(item['profit_factor'])}, "
             f"{item.get('trades')} trades, win rate {win}, return {ret}"
         )
     return f"**Top three by our profit factor at {label}:** " + "; ".join(parts) + "."
@@ -556,7 +667,7 @@ def render_sections(audit: dict[str, Any]) -> str:
             continue
         cf = row["creator_free"]
         channel_text = "<br>".join(f"{c['name']} (`{c['slug']}`)" for c in row["channels"])
-        spec_text = f"{row['spec_status']}: {row['spec_blocker']}"
+        spec_text = "run" if row["spec_status"] == "run" else f"{row['spec_status']}: {row['spec_blocker']}"
         creator_rows.append(
             [
                 str(row["index"]),
@@ -627,11 +738,12 @@ def render_sections(audit: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         f"**Compared: {audit['compared']} of {audit['total']} — agree {audit['agree']}, disagree {audit['disagree']}, "
-        f"different data {audit['different_data']}, not runnable {audit['not_runnable']}.** "
-        f"The creators state {audit['runnable']} of the 25 rules fully for free; those rules got our claim and rule card, "
-        f"but {audit['specs_blocked']} specs are blocked on one engine block each and {audit['specs_run']} ran, so no test "
-        "has our trades, win rate, profit factor or return at 5 bp or 2 bp. The other 17 tests have no complete free "
-        "creator statement (exact missing item in the table)."
+        f"too few trades {audit['too_few_trades']}, different data {audit['different_data']}, not runnable {audit['not_runnable']}.** "
+        f"The creators state {audit['runnable']} of the 25 rules fully for free; {audit['specs_run']} of those ran through "
+        f"the normal batch runner at 5 bp and 2 bp ({audit['specs_blocked']} specs remain blocked on an engine block). "
+        "A rule agrees when our 5 bp profit factor is above 1 with at least 20 trades and litmustrade's after-cost "
+        "result is positive, disagrees when the signs differ, and has too few trades below 20 trades. The other 17 "
+        "tests have no complete free creator statement (exact missing item in the table)."
     )
     lines.append("")
     stored_series = (
@@ -664,11 +776,12 @@ def render_sections(audit: dict[str, Any]) -> str:
                 channel_text,
                 _pct(their["win_rate"]),
                 their["after_costs"],
+                row.get("creator_number_note") or "—",
                 "—" if our.get("trades") is None else str(our["trades"]),
                 "—" if our.get("win_rate") is None else _pct(our["win_rate"]),
-                "—" if our.get("profit_factor_5bp") is None else f"{our['profit_factor_5bp']:.2f}",
+                "—" if our.get("profit_factor_5bp") is None else _fmt_pf(our["profit_factor_5bp"]),
                 "—" if our.get("return_5bp") is None else f"{our['return_5bp']:.2f}%",
-                "—" if our.get("profit_factor_2bp") is None else f"{our['profit_factor_2bp']:.2f}",
+                "—" if our.get("profit_factor_2bp") is None else _fmt_pf(our["profit_factor_2bp"]),
                 "—" if our.get("return_2bp") is None else f"{our['return_2bp']:.2f}%",
                 f"{row['our_data']} ({row['our_data_label']})",
                 row["comparison"],
@@ -684,6 +797,7 @@ def render_sections(audit: dict[str, Any]) -> str:
                 "Channel(s)",
                 "Their win rate",
                 "Their after-cost result (as stated)",
+                "Creator's own number (why not comparable)",
                 "Our trades",
                 "Our win rate",
                 "Our PF 5 bp",
@@ -698,10 +812,10 @@ def render_sections(audit: dict[str, Any]) -> str:
     )
     lines.append("")
     lines.append(
-        "Tests we could not compare: all 25. 17 have no complete free creator statement (each row names the exact "
-        "missing item); 8 have a complete free creator statement, but our engine cannot express the rule (each blocked "
-        "spec names the one missing block). If Just wants a true comparison, the options are a paid litmustrade report "
-        "(not done: no paid spend), engine blocks for the 8 stated rules, or a free creator rule that our engine can express."
+        "Comparison rule: agree = our 5 bp profit factor above 1 with at least 20 trades when litmustrade reports a "
+        "positive after-cost result (or the reverse for a losing result); disagree = the signs differ; too few trades = "
+        "fewer than 20 trades. 17 tests have no complete free creator statement (each row names the exact missing item), "
+        "so they are not runnable without the paid litmustrade report (not accessed: no paid spend)."
     )
     lines.append("")
     return "\n".join(lines)
@@ -746,6 +860,7 @@ def main() -> int:
                 "compared",
                 "agree",
                 "disagree",
+                "too_few_trades",
                 "different_data",
                 "not_runnable",
                 "our_data_missing",

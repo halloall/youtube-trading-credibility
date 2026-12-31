@@ -175,20 +175,20 @@ def test_proof_rule_audit_covers_all_25_unique_proof_tests():
     assert audit["runnable"] == 8
     assert audit["not_stated"] == 17
     assert audit["specs_written"] == 8
-    assert audit["specs_blocked"] == 8
-    assert audit["specs_run"] == 0
-    assert audit["compared"] == 0
-    assert audit["agree"] == 0 and audit["disagree"] == 0 and audit["different_data"] == 0
-    assert audit["not_runnable"] == 25
+    assert audit["specs_blocked"] == 0
+    assert audit["specs_run"] == 8
+    assert audit["compared"] == 8
+    assert audit["agree"] == 6 and audit["disagree"] == 2 and audit["too_few_trades"] == 0
+    assert audit["different_data"] == 0
+    assert audit["not_runnable"] == 17
     assert audit["our_data_missing"] == 0
     assert audit["our_data_missing_labels"] == []
     assert all(t["our_data"] == "stored" for t in audit["tests"])
     assert all(t["our_data_label"] in {"SPY daily", "QQQ daily", "BTC-USD daily", "BTC-USD 4-hour", "TQQQ daily", "Nifty 50 1-min"} for t in audit["tests"])
-    assert audit["top3_5bp"] == [] and audit["top3_2bp"] == []
+    assert len(audit["top3_5bp"]) == 3 and len(audit["top3_2bp"]) == 3
+    assert audit["top3_5bp"][0]["lead_slug"] == "tradingwithrayner"
     assert [t["lead_slug"] for t in audit["tests"]][:3] == ["tradingwithfyers", "marvin3209", "pursuitofedge"]
     assert all(t["status"] == "not runnable as stated" for t in audit["tests"])
-    assert all(t["our"] is None for t in audit["tests"])
-    assert all(t["comparison"] == "not runnable" for t in audit["tests"])
     runnable = [t for t in audit["tests"] if t["creator_status"] == "runnable"]
     assert [t["lead_slug"] for t in runnable] == [
         "pursuitofedge",
@@ -200,10 +200,19 @@ def test_proof_rule_audit_covers_all_25_unique_proof_tests():
         "tradingwithrayner",
         "statoasis",
     ]
-    assert all(t["spec_status"] == "blocked" and t["spec_blocker"] for t in runnable)
-    assert all(t["creator_free"]["comparison_reason"].startswith("spec blocked: ") for t in runnable)
+    assert all(t["spec_status"] == "run" and t["spec_blocker"] == "none" for t in runnable)
+    assert all(t["our"] is not None and t["our"]["trades"] >= 20 for t in runnable)
+    assert all(t["comparison"] in ("agree", "disagree") for t in runnable)
+    assert all("PF" in t["comparison_reason"] and "5 bp" in t["comparison_reason"] for t in runnable)
+    assert all(t["creator_number_note"] for t in runnable)
+    by_lead = {t["lead_slug"]: t for t in audit["tests"]}
+    assert by_lead["pursuitofedge"]["comparison"] == "disagree"
+    assert by_lead["1minutemarketmastery"]["comparison"] == "disagree"
+    for lead in ("tradingtofreedom7717", "algotradingwithjeff", "criticaltrading", "projecttrade365", "tradingwithrayner", "statoasis"):
+        assert by_lead[lead]["comparison"] == "agree"
     blocked = [t for t in audit["tests"] if t["creator_status"] == "not runnable"]
     assert len(blocked) == 17
+    assert all(t["our"] is None and t["comparison"] == "not runnable" for t in blocked)
     assert all(t["creator_free"]["claim_id"] is None and t["creator_free"]["missing"] for t in blocked)
     assert all(t["creator_free"]["spec_status"] == "not written" for t in blocked)
     for t in audit["tests"]:
@@ -238,11 +247,13 @@ def test_proof_rule_audit_renders_not_runnable_comparison():
     assert "## Proof tests: our result against litmustrade" in section
     assert "**Runnable as litmustrade states them: 0 of 25.**" in section
     assert "**Creator states the rule fully for free: 8 of 25.**" in section
-    assert "**Compared: 0 of 25 — agree 0, disagree 0, different data 0, not runnable 25.**" in section
+    assert "**Compared: 8 of 25 — agree 6, disagree 2, too few trades 0, different data 0, not runnable 17.**" in section
     assert "Our data: all 25 of 25 tests use a series we store" in section
     assert "TQQQ daily, BTC-USD 4-hour and NIFTY 50 1-minute" in section
     assert "| 25 | Turtle / Donchian |" in section
     assert "Buy the open 2% under the close 2 days ago" in section
     assert "not runnable as stated" in section
+    assert "Creator's own number (why not comparable)" in section
+    assert "Our 572 trades, 42.8% win rate, PF 0.0037 at 5 bp" in section
     doc = (ROOT / "docs" / "litmustrade-cross-check.md").read_text(encoding="utf-8")
     assert section.strip() in doc

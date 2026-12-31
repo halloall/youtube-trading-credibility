@@ -125,3 +125,12 @@ CALENDAR_SIGNAL_ONE_BAR_BEFORE = 1
 
 PLAIN_MOVING_AVERAGE_TYPE = "sma"
 """A plain 'moving average' without a named type uses SMA; the period comes from the claim."""
+
+# Standard Parabolic SAR indicator settings (TradingView defaults). These are
+# indicator defaults, not claim thresholds: the claim supplies the indicator
+# name and the rules that use its value.
+PARABOLIC_SAR_STEP = 0.02
+"""Standard Parabolic SAR acceleration factor step (0.02)."""
+
+PARABOLIC_SAR_MAX_STEP = 0.2
+"""Standard Parabolic SAR acceleration factor maximum (0.2)."""

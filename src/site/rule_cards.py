@@ -38,6 +38,9 @@ DEFAULT_CONSTANTS: dict[str, str] = {
     "timeframe": "DEFAULT_TIMEFRAME",
     "exit_time_et": "FOMC_EXIT_TIME_ET",
     "keltner_atr_method": "KELTNER_ATR_METHOD",
+    "psar_step": "PARABOLIC_SAR_STEP",
+    "psar_max_step": "PARABOLIC_SAR_MAX_STEP",
+    "swing_pivot": "SWING_PIVOT_LENGTH",
     "ma_type": "PLAIN_MOVING_AVERAGE_TYPE",
     "exit_ma_type": "PLAIN_MOVING_AVERAGE_TYPE",
 }

@@ -578,6 +578,90 @@ def htf_ema(
     return aligned.to_numpy(dtype=np.float64)
 
 
+def parabolic_sar(
+    high: Any, low: Any, step: float = 0.02, max_step: float = 0.2
+) -> tuple[np.ndarray, np.ndarray]:
+    """Standard Wilder Parabolic SAR. Returns (sar, trend) with trend +1 long / -1 short.
+
+    Uses TradingView's default acceleration factor step 0.02 and maximum 0.2.
+    SAR at bar i is computed from bars up to and including i (causal). A reversal
+    on bar i sets SAR to the prior extreme point and flips the trend on the same bar.
+    """
+    h, l = _arr(high), _arr(low)
+    if len(h) != len(l):
+        raise ValueError("high and low must have the same length")
+    n = len(h)
+    sar = np.full(n, np.nan, dtype=np.float64)
+    trend = np.zeros(n, dtype=np.int8)
+    if n == 0:
+        return sar, trend
+    if n == 1:
+        sar[0] = l[0] if np.isfinite(l[0]) else np.nan
+        trend[0] = 1 if np.isfinite(l[0]) else 0
+        return sar, trend
+    s = float(step)
+    smax = float(max_step)
+    if not (np.isfinite(s) and s > 0 and np.isfinite(smax) and smax >= s):
+        raise ValueError("step must be > 0 and max_step must be >= step")
+    # Seed the initial trend from the first two closes-of-range proxies (high/low mids).
+    t = 1 if (h[1] + l[1]) >= (h[0] + l[0]) else -1
+    af = s
+    if t == 1:
+        ep = float(h[1]) if np.isfinite(h[1]) else float(h[0])
+        cur = float(l[0]) if np.isfinite(l[0]) else float(l[1])
+        if np.isfinite(l[1]):
+            cur = min(cur, float(l[1]))
+    else:
+        ep = float(l[1]) if np.isfinite(l[1]) else float(l[0])
+        cur = float(h[0]) if np.isfinite(h[0]) else float(h[1])
+        if np.isfinite(h[1]):
+            cur = max(cur, float(h[1]))
+    sar[0] = cur
+    trend[0] = t
+    sar[1] = cur
+    trend[1] = t
+    for i in range(2, n):
+        if not (np.isfinite(h[i]) and np.isfinite(l[i]) and np.isfinite(cur) and np.isfinite(ep)):
+            sar[i] = cur
+            trend[i] = t
+            continue
+        prev_cur = cur
+        if t == 1:
+            cur = prev_cur + af * (ep - prev_cur)
+            # SAR cannot be above the prior two bars' lows.
+            prior_low = float(np.nanmin(l[i - 2 : i]))
+            if np.isfinite(prior_low):
+                cur = min(cur, prior_low)
+            if float(l[i]) < cur:
+                # Reversal to short: SAR becomes the prior extreme high.
+                t = -1
+                cur = float(ep)
+                ep = float(l[i])
+                af = s
+            else:
+                if float(h[i]) > ep:
+                    ep = float(h[i])
+                    af = min(smax, af + s)
+        else:
+            cur = prev_cur + af * (ep - prev_cur)
+            prior_high = float(np.nanmax(h[i - 2 : i]))
+            if np.isfinite(prior_high):
+                cur = max(cur, prior_high)
+            if float(h[i]) > cur:
+                # Reversal to long: SAR becomes the prior extreme low.
+                t = 1
+                cur = float(ep)
+                ep = float(h[i])
+                af = s
+            else:
+                if float(l[i]) < ep:
+                    ep = float(l[i])
+                    af = min(smax, af + s)
+        sar[i] = cur
+        trend[i] = t
+    return sar, trend
+
+
 def linreg_slope(values: Any, period: int = 3) -> np.ndarray:
     """Rolling linear-regression slope over the last `period` values.
 

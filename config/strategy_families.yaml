@@ -4,16 +4,16 @@
 schema: strategy-families-v1
 counts:
   specs: 374
-  done: 155
+  done: 163
   no_signal: 2
-  blocked: 217
-  families: 89
-  rule_families: 85
+  blocked: 209
+  families: 97
+  rule_families: 93
   blocked_families: 4
   rule_cards_read: 274
   rule_cards_matched: 274
-  variable_entries: 697
-  numeric_variables: 324
+  variable_entries: 803
+  numeric_variables: 374
   free_variables: 49
   numeric_free_variables: 12
 families:
@@ -11384,6 +11384,182 @@ families:
     - close_of_bar
     members:
       3bd74b2975beb647: close_of_bar
+- id: open-gap-below-plus-price-vs-ma-plus-aux-asset-down-plus-weekday-filter-d79f2aae
+  kind: rule
+  name: Open gap below + 3 extra conditions with the same-day close (1d, long)
+  rule: 'Go long on 1d bars when open gap below fires with filters: price vs moving average, aux asset down, weekday filter;
+    exit on the same-day close; stop at no fixed target; take profit at the percent target.'
+  shape:
+    kind: rule
+    entry_signal: open_gap_below
+    filters:
+    - price_vs_ma
+    - aux_asset_down
+    - weekday_filter
+    entry_blocks:
+    - open_gap_below
+    - price_vs_ma
+    - aux_asset_down
+    - weekday_filter
+    exit_signal:
+    - same_bar_close_exit
+    stop: none
+    target: percent_target
+    timeframe: 1d
+    direction: long
+  members:
+  - f2f52b2c779f8afa
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Pursuit of Edge
+    claim_id: f2f52b2c779f8afa
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: open_gap_below
+      basis: if the open is 2% below the close 2 days prior.
+    - block: price_vs_ma
+      basis: the close of the prior day was below a 5 period simple moving average.
+    - block: aux_asset_down
+      basis: SPY was down the prior day.
+    - block: weekday_filter
+      basis: the day is not Friday (Monday=0, so Friday=4).
+    exit:
+    - block: same_bar_close_exit
+      basis: Exit at the close of the same day.
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/f2f52b2c779f8afa.md.
+    published_at: null
+    rule_source: quoted
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: post
+    source_url: https://raw.githubusercontent.com/PursuitOfEdge/youtube/main/lindq.rts
+    status: ready
+    stop:
+      block: none
+      basis: the code sets a same-day +4% limit and an at-close exit, with no stop.
+    target:
+      block: percent_target
+      basis: Exit at the close of the same day, or earlier if the trade gains 4% on the same day (FillPrice * 1.04 limit).
+    timeframe: 1d
+    title: LindQ TQQQ strategy code (lindq.rts)
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: TQQQ
+    values:
+    - TQQQ
+    members:
+      f2f52b2c779f8afa: TQQQ
+  - name: entry.aux_asset_down.asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      f2f52b2c779f8afa: SPY
+  - name: entry.aux_asset_down.lookback
+    default: 1
+    values:
+    - 1
+    range:
+    - 1
+    - 1
+    members:
+      f2f52b2c779f8afa: 1
+  - name: entry.open_gap_below.lookback
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      f2f52b2c779f8afa: 2
+  - name: entry.open_gap_below.pct
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      f2f52b2c779f8afa: 2
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      f2f52b2c779f8afa: sma
+  - name: entry.price_vs_ma.offset
+    default: 1
+    values:
+    - 1
+    range:
+    - 1
+    - 1
+    members:
+      f2f52b2c779f8afa: 1
+  - name: entry.price_vs_ma.period
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      f2f52b2c779f8afa: 5
+  - name: entry.price_vs_ma.relation
+    default: below
+    values:
+    - below
+    members:
+      f2f52b2c779f8afa: below
+  - name: entry.weekday_filter.op
+    default: is_not
+    values:
+    - is_not
+    members:
+      f2f52b2c779f8afa: is_not
+  - name: entry.weekday_filter.weekday
+    default: 4
+    values:
+    - 4
+    range:
+    - 4
+    - 4
+    members:
+      f2f52b2c779f8afa: 4
+  - name: entry_timing
+    default: open_of_bar
+    values:
+    - open_of_bar
+    members:
+      f2f52b2c779f8afa: open_of_bar
+  - name: target.percent_target.pct
+    default: 4
+    values:
+    - 4
+    range:
+    - 4
+    - 4
+    members:
+      f2f52b2c779f8afa: 4
 - id: opex-day-entry-plus-price-vs-ma-opex-day-exit-signal-bar-extreme-none-00197541
   kind: rule
   name: OPEX-day entry + 1 extra condition with the OPEX-day exit (1d, long)
@@ -12210,6 +12386,327 @@ families:
     - below
     members:
       6402cb3dff051450: below
+- id: price-vs-ma-plus-body-majority-plus-rsi-threshold-close-vs-ma-exit-ed044132
+  kind: rule
+  name: Price vs moving average + 2 extra conditions with close vs ma exit (1d, long)
+  rule: 'Go long on 1d bars when price vs moving average fires with filters: body majority, RSI threshold; exit on close vs
+    ma exit; stop at swing trail; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - body_majority
+    - rsi_threshold
+    entry_blocks:
+    - price_vs_ma
+    - body_majority
+    - rsi_threshold
+    exit_signal:
+    - close_vs_ma_exit
+    stop: swing_trail
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - be9d4d7f6dda0615
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Jonee de Leon
+    claim_id: be9d4d7f6dda0615
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    defaults:
+      entry_timing: next_open
+      swing_pivot: 3
+    entry:
+    - block: price_vs_ma
+      basis: price above the 200 EMA (creator's stated trend filter in the video).
+    - block: body_majority
+      basis: the candle or majority of the candle body closes below the 10 EMA.
+    - block: rsi_threshold
+      basis: look down to your RSI period 2 and the line should be below 15.
+    exit:
+    - block: close_vs_ma_exit
+      basis: you only exit when price closes back below the 10 EMA.
+    interpretation: default
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/be9d4d7f6dda0615.md.
+    published_at: '2025-11-20T00:00:00Z'
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
+    status: ready
+    stop:
+      block: swing_trail
+      basis: give it 5% stop-loss from the entry price; move the stop loss to break even at the prior swing high, and keep
+        on trailing your profits for every swing.
+    target:
+      block: none
+      basis: no price target stated; the exit is a close below the 10 EMA.
+    timeframe: 1d
+    title: RSI2 Mean Reversion Strategy
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      be9d4d7f6dda0615: SPY
+  - name: entry.body_majority.ma_type
+    default: ema
+    values:
+    - ema
+    members:
+      be9d4d7f6dda0615: ema
+  - name: entry.body_majority.period
+    default: 10
+    values:
+    - 10
+    range:
+    - 10
+    - 10
+    members:
+      be9d4d7f6dda0615: 10
+  - name: entry.body_majority.relation
+    default: below
+    values:
+    - below
+    members:
+      be9d4d7f6dda0615: below
+  - name: entry.price_vs_ma.ma_type
+    default: ema
+    values:
+    - ema
+    members:
+      be9d4d7f6dda0615: ema
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      be9d4d7f6dda0615: 200
+  - name: entry.price_vs_ma.relation
+    default: above
+    values:
+    - above
+    members:
+      be9d4d7f6dda0615: above
+  - name: entry.rsi_threshold.op
+    default: <
+    values:
+    - <
+    members:
+      be9d4d7f6dda0615: <
+  - name: entry.rsi_threshold.period
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      be9d4d7f6dda0615: 2
+  - name: entry.rsi_threshold.value
+    default: 15
+    values:
+    - 15
+    range:
+    - 15
+    - 15
+    members:
+      be9d4d7f6dda0615: 15
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      be9d4d7f6dda0615: next_open
+  - name: exit.close_vs_ma_exit.ma_type
+    default: ema
+    values:
+    - ema
+    members:
+      be9d4d7f6dda0615: ema
+  - name: exit.close_vs_ma_exit.period
+    default: 10
+    values:
+    - 10
+    range:
+    - 10
+    - 10
+    members:
+      be9d4d7f6dda0615: 10
+  - name: exit.close_vs_ma_exit.relation
+    default: below
+    values:
+    - below
+    members:
+      be9d4d7f6dda0615: below
+  - name: stop.swing_trail.pct
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      be9d4d7f6dda0615: 5
+  - name: stop.swing_trail.pivot
+    default: 3
+    values:
+    - 3
+    range:
+    - 3
+    - 3
+    members:
+      be9d4d7f6dda0615: 3
+- id: price-vs-ma-plus-close-lowest-rolling-close-highest-exit-none-none-1d-16c700b1
+  kind: rule
+  name: Price vs moving average + 1 extra condition with rolling close highest exit (1d, long)
+  rule: 'Go long on 1d bars when price vs moving average fires with filters: lowest close in lookback; exit on rolling close
+    highest exit; stop at no fixed target; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - close_lowest
+    entry_blocks:
+    - price_vs_ma
+    - close_lowest
+    exit_signal:
+    - rolling_close_highest_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - c4faf257803f5181
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Ali Casey | StatOasis
+    claim_id: c4faf257803f5181
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: price_vs_ma
+      basis: Buy only when the close is above its 200-day simple moving average.
+    - block: close_lowest
+      basis: Buy when the close is the lowest of the last 7 days (current day included, ties count).
+    exit:
+    - block: rolling_close_highest_exit
+      basis: sell at the next open after a close that is the highest close of the last 7 days (current day included).
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/c4faf257803f5181.md.
+    published_at: '2024-12-06T00:00:00Z'
+    rule_source: quoted
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
+    status: ready
+    stop:
+      block: none
+      basis: The rule has no price target and no stop.
+    target:
+      block: none
+      basis: 'basis: The rule has no price target and no stop.'
+    timeframe: 1d
+    title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data'
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      c4faf257803f5181: SPY
+  - name: entry.close_lowest.lookback
+    default: 7
+    values:
+    - 7
+    range:
+    - 7
+    - 7
+    members:
+      c4faf257803f5181: 7
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      c4faf257803f5181: sma
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      c4faf257803f5181: 200
+  - name: entry.price_vs_ma.relation
+    default: above
+    values:
+    - above
+    members:
+      c4faf257803f5181: above
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      c4faf257803f5181: next_open
+  - name: exit.rolling_close_highest_exit.execution
+    default: next_open
+    values:
+    - next_open
+    members:
+      c4faf257803f5181: next_open
+  - name: exit.rolling_close_highest_exit.lookback
+    default: 7
+    values:
+    - 7
+    range:
+    - 7
+    - 7
+    members:
+      c4faf257803f5181: 7
 - id: price-vs-ma-plus-close-lowest-time-exit-signal-bar-extreme-none-1d-long-dfb311a5
   kind: rule
   name: Price vs moving average + 1 extra condition with the fixed-bar time exit (1d, long)
@@ -12336,6 +12833,890 @@ families:
     - 5
     members:
       c495056adf96b2e5: 5
+- id: price-vs-ma-plus-psar-plus-macd-cross-none-parabolic-sar-r-ladder-4h-8c17656d
+  kind: rule
+  name: Price vs moving average + 2 extra conditions with no separate exit block (4h, both)
+  rule: 'Trade long and short on 4h bars when price vs moving average fires with filters: psar, MACD cross; there is no separate
+    exit signal; stop at parabolic sar; take profit at the R-multiple target ladder.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - psar
+    - macd_cross
+    entry_blocks:
+    - price_vs_ma
+    - psar
+    - macd_cross
+    exit_signal:
+    - none
+    stop: parabolic_sar
+    target: r_ladder
+    timeframe: 4h
+    direction: both
+  members:
+  - 721e05b319af70e5
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Trading to Freedom
+    claim_id: 721e05b319af70e5
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '2017-08-17T00:00:00Z'
+      end: null
+    defaults:
+      psar_step: 0.02
+      psar_max_step: 0.2
+      macd_fast: 12
+      macd_slow: 26
+      macd_signal: 9
+    entry:
+    - block: price_vs_ma
+      basis: above the 200 ema for a long entry; below the 200 ema for a short entry (exact opposite).
+    - block: psar
+      basis: the parabolic sar has to be below the price for a long entry; above the price for a short entry (exact opposite).
+    - block: macd_cross
+      basis: the macd has to be crossed up for a long entry; crossed down for a short entry (exact opposite).
+    exit: []
+    interpretation: default
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/721e05b319af70e5.md.
+    published_at: '2021-07-18T00:00:00Z'
+    rule_source: mixed
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: spot_1x
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
+    status: ready
+    stop:
+      block: parabolic_sar
+      basis: your stop is going to be at the parallel block sar (Parabolic SAR).
+    target:
+      block: r_ladder
+      legs:
+      - {}
+      basis: your take profit will be a one-to-one risk reward ratio.
+    timeframe: 4h
+    title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners
+    venue: binance_btc
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    members:
+      721e05b319af70e5: BTC-USD
+  - name: entry.macd_cross.direction
+    default: auto
+    values:
+    - auto
+    members:
+      721e05b319af70e5: auto
+  - name: entry.macd_cross.fast
+    default: 12
+    values:
+    - 12
+    range:
+    - 12
+    - 12
+    members:
+      721e05b319af70e5: 12
+  - name: entry.macd_cross.signal
+    default: 9
+    values:
+    - 9
+    range:
+    - 9
+    - 9
+    members:
+      721e05b319af70e5: 9
+  - name: entry.macd_cross.slow
+    default: 26
+    values:
+    - 26
+    range:
+    - 26
+    - 26
+    members:
+      721e05b319af70e5: 26
+  - name: entry.price_vs_ma.ma_type
+    default: ema
+    values:
+    - ema
+    members:
+      721e05b319af70e5: ema
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      721e05b319af70e5: 200
+  - name: entry.price_vs_ma.relation
+    default: auto
+    values:
+    - auto
+    members:
+      721e05b319af70e5: auto
+  - name: entry.psar.max_step
+    default: 0.2
+    values:
+    - 0.2
+    range:
+    - 0.2
+    - 0.2
+    members:
+      721e05b319af70e5: 0.2
+  - name: entry.psar.relation
+    default: auto
+    values:
+    - auto
+    members:
+      721e05b319af70e5: auto
+  - name: entry.psar.step
+    default: 0.02
+    values:
+    - 0.02
+    range:
+    - 0.02
+    - 0.02
+    members:
+      721e05b319af70e5: 0.02
+  - name: entry_timing
+    default: close_of_bar
+    values:
+    - close_of_bar
+    members:
+      721e05b319af70e5: close_of_bar
+  - name: stop.parabolic_sar.max_step
+    default: 0.2
+    values:
+    - 0.2
+    range:
+    - 0.2
+    - 0.2
+    members:
+      721e05b319af70e5: 0.2
+  - name: stop.parabolic_sar.step
+    default: 0.02
+    values:
+    - 0.02
+    range:
+    - 0.02
+    - 0.02
+    members:
+      721e05b319af70e5: 0.02
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      721e05b319af70e5: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      721e05b319af70e5: 1.0
+- id: price-vs-ma-plus-rsi-threshold-close-vs-ma-exit-none-none-1d-both-f98cd203
+  kind: rule
+  name: Price vs moving average + 1 extra condition with close vs ma exit (1d, both)
+  rule: 'Trade long and short on 1d bars when price vs moving average fires with filters: RSI threshold; exit on close vs
+    ma exit; stop at no fixed target; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - rsi_threshold
+    entry_blocks:
+    - price_vs_ma
+    - rsi_threshold
+    exit_signal:
+    - close_vs_ma_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: both
+  members:
+  - 5775dbac22d9b230
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Project Trade
+    claim_id: 5775dbac22d9b230
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    entry:
+    - block: price_vs_ma
+      basis: prices close above the 200 average gives buy entry signals only; prices close below the 200 gives sell signals
+        only.
+    - block: rsi_threshold
+      basis: only enter when the RSI value closes above 95 or below five.
+    exit:
+    - block: close_vs_ma_exit
+      basis: in a buy trade shut it off when price closes above the 5-period SMA; in a sell trade exit when price closes below
+        the 5-period SMA.
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/5775dbac22d9b230.md.
+    published_at: null
+    rule_source: quoted
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
+    status: ready
+    stop:
+      block: none
+      basis: larry connors did not recommend a stop loss on this strategy.
+    target:
+      block: none
+      basis: no price target stated; the exit is the close versus the 5-period SMA.
+    timeframe: 1d
+    title: Larry Connors RSI-2 D1 Strategy - Full
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      5775dbac22d9b230: SPY
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      5775dbac22d9b230: sma
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      5775dbac22d9b230: 200
+  - name: entry.price_vs_ma.relation
+    default: auto
+    values:
+    - auto
+    members:
+      5775dbac22d9b230: auto
+  - name: entry.rsi_threshold.op
+    default: <
+    values:
+    - <
+    members:
+      5775dbac22d9b230: <
+  - name: entry.rsi_threshold.period
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      5775dbac22d9b230: 2
+  - name: entry.rsi_threshold.short_op
+    default: '>'
+    values:
+    - '>'
+    members:
+      5775dbac22d9b230: '>'
+  - name: entry.rsi_threshold.short_value
+    default: 95
+    values:
+    - 95
+    range:
+    - 95
+    - 95
+    members:
+      5775dbac22d9b230: 95
+  - name: entry.rsi_threshold.value
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      5775dbac22d9b230: 5
+  - name: entry_timing
+    default: close_of_bar
+    values:
+    - close_of_bar
+    members:
+      5775dbac22d9b230: close_of_bar
+  - name: exit.close_vs_ma_exit.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      5775dbac22d9b230: sma
+  - name: exit.close_vs_ma_exit.period
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      5775dbac22d9b230: 5
+  - name: exit.close_vs_ma_exit.relation
+    default: auto
+    values:
+    - auto
+    members:
+      5775dbac22d9b230: auto
+- id: price-vs-ma-plus-rsi-threshold-rsi-exit-none-none-1d-long-4fa6bc75
+  kind: rule
+  name: Price vs moving average + 1 extra condition with the RSI exit level (1d, long)
+  rule: 'Go long on 1d bars when price vs moving average fires with filters: RSI threshold; exit on the RSI exit level; stop
+    at no fixed target; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - rsi_threshold
+    entry_blocks:
+    - price_vs_ma
+    - rsi_threshold
+    exit_signal:
+    - rsi_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - d54d6563f0a2d75c
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Algorithmic Trading With Jeff Swanson
+    claim_id: d54d6563f0a2d75c
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    defaults:
+      entry_timing: next_open
+    entry:
+    - block: price_vs_ma
+      basis: go long when the closing price is above that 200 bar simple moving average.
+    - block: rsi_threshold
+      basis: go long when the two period RSI falls below 20.
+    exit:
+    - block: rsi_exit
+      basis: close that trade when the two period RSI rises above 70.
+    interpretation: default
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/d54d6563f0a2d75c.md.
+    published_at: null
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
+    status: ready
+    stop:
+      block: none
+      basis: please notice this doesn't have any stops.
+    target:
+      block: none
+      basis: no price target stated; the trade closes on the RSI exit.
+    timeframe: 1d
+    title: Improving Larry Connors 2-Period RSI Strategy Without Coding!
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      d54d6563f0a2d75c: SPY
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      d54d6563f0a2d75c: sma
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      d54d6563f0a2d75c: 200
+  - name: entry.price_vs_ma.relation
+    default: above
+    values:
+    - above
+    members:
+      d54d6563f0a2d75c: above
+  - name: entry.rsi_threshold.op
+    default: <
+    values:
+    - <
+    members:
+      d54d6563f0a2d75c: <
+  - name: entry.rsi_threshold.period
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      d54d6563f0a2d75c: 2
+  - name: entry.rsi_threshold.value
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      d54d6563f0a2d75c: 20
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      d54d6563f0a2d75c: next_open
+  - name: exit.rsi_exit.execution
+    default: close
+    values:
+    - close
+    members:
+      d54d6563f0a2d75c: close
+  - name: exit.rsi_exit.op
+    default: '>'
+    values:
+    - '>'
+    members:
+      d54d6563f0a2d75c: '>'
+  - name: exit.rsi_exit.period
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      d54d6563f0a2d75c: 2
+  - name: exit.rsi_exit.value
+    default: 70
+    values:
+    - 70
+    range:
+    - 70
+    - 70
+    members:
+      d54d6563f0a2d75c: 70
+- id: price-vs-ma-plus-rsi-threshold-rsi-exit-plus-time-exit-none-none-1d-long-771c702a
+  kind: rule
+  name: Price vs moving average + 1 extra condition with the RSI exit level or the fixed-bar time exit (1d, long)
+  rule: 'Go long on 1d bars when price vs moving average fires with filters: RSI threshold; exit on the RSI exit level or
+    the fixed-bar time exit; stop at no fixed target; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - rsi_threshold
+    entry_blocks:
+    - price_vs_ma
+    - rsi_threshold
+    exit_signal:
+    - rsi_exit
+    - time_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - 72aa7f42e88b0d5f
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Rayner Teo
+    claim_id: 72aa7f42e88b0d5f
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    defaults:
+      ma_type: sma
+    entry:
+    - block: price_vs_ma
+      basis: the market is above the 200-day moving average.
+    - block: rsi_threshold
+      basis: 10-period RSI is below 30.
+    exit:
+    - block: rsi_exit
+      basis: exit when the 10-period RSI crosses above 40; the article's examples exit at the opening of the next day.
+    - block: time_exit
+      basis: if the RSI doesn't cross above 40 after 10 trading days, exit on the open of the 11th trading day.
+    interpretation: default
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/72aa7f42e88b0d5f.md.
+    published_at: '2022-04-20T00:00:00Z'
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
+    status: ready
+    stop:
+      block: none
+      basis: we use a time-based stop loss instead of a price-based stop loss; exit on the open of the 11th trading day.
+    target:
+      block: none
+      basis: no price target stated; the exit is RSI(10) above 40 or the 10-bar time stop.
+    timeframe: 1d
+    title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate)
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      72aa7f42e88b0d5f: SPY
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      72aa7f42e88b0d5f: sma
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      72aa7f42e88b0d5f: 200
+  - name: entry.price_vs_ma.relation
+    default: above
+    values:
+    - above
+    members:
+      72aa7f42e88b0d5f: above
+  - name: entry.rsi_threshold.op
+    default: <
+    values:
+    - <
+    members:
+      72aa7f42e88b0d5f: <
+  - name: entry.rsi_threshold.period
+    default: 10
+    values:
+    - 10
+    range:
+    - 10
+    - 10
+    members:
+      72aa7f42e88b0d5f: 10
+  - name: entry.rsi_threshold.value
+    default: 30
+    values:
+    - 30
+    range:
+    - 30
+    - 30
+    members:
+      72aa7f42e88b0d5f: 30
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      72aa7f42e88b0d5f: next_open
+  - name: exit.rsi_exit.execution
+    default: next_open
+    values:
+    - next_open
+    members:
+      72aa7f42e88b0d5f: next_open
+  - name: exit.rsi_exit.op
+    default: '>'
+    values:
+    - '>'
+    members:
+      72aa7f42e88b0d5f: '>'
+  - name: exit.rsi_exit.period
+    default: 10
+    values:
+    - 10
+    range:
+    - 10
+    - 10
+    members:
+      72aa7f42e88b0d5f: 10
+  - name: exit.rsi_exit.value
+    default: 40
+    values:
+    - 40
+    range:
+    - 40
+    - 40
+    members:
+      72aa7f42e88b0d5f: 40
+  - name: exit.time_exit.bars
+    default: 10
+    values:
+    - 10
+    range:
+    - 10
+    - 10
+    members:
+      72aa7f42e88b0d5f: 10
+  - name: exit.time_exit.execution
+    default: next_open
+    values:
+    - next_open
+    members:
+      72aa7f42e88b0d5f: next_open
+- id: price-vs-ma-plus-williams-r-williams-r-exit-entry-minus-atr-none-1d-long-27c57af9
+  kind: rule
+  name: Price vs moving average + 1 extra condition with the Williams %R exit level (1d, long)
+  rule: 'Go long on 1d bars when price vs moving average fires with filters: Williams %R threshold; exit on the Williams %R
+    exit level; stop at entry minus atr; no fixed target.'
+  shape:
+    kind: rule
+    entry_signal: price_vs_ma
+    filters:
+    - williams_r
+    entry_blocks:
+    - price_vs_ma
+    - williams_r
+    exit_signal:
+    - williams_r_exit
+    stop: entry_minus_atr
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - 8679c582a5e702c0
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Critical Trading
+    claim_id: 8679c582a5e702c0
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    defaults:
+      atr_method: sma
+      entry_timing: next_open
+    entry:
+    - block: price_vs_ma
+      basis: only takes trades when the market is above the 200 day moving average.
+    - block: williams_r
+      basis: buy the market when its readings get below minus 90; the period of the indicator is five bars.
+    exit:
+    - block: williams_r_exit
+      basis: I will use level minus 20 as an exit level.
+    interpretation: default
+    notes:
+    - Built by the claims batch runner from rule card docs/strategies/8679c582a5e702c0.md.
+    published_at: '2021-04-04T00:00:00Z'
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
+    status: ready
+    stop:
+      block: entry_minus_atr
+      basis: Basic stop loss of ATR 20 multiplied by two at the time of entry is used as well.
+    target:
+      block: none
+      basis: no price target stated; the exit is the Williams %R level.
+    timeframe: 1d
+    title: Williams R indicator & MACD - Best Indicators for 2021?
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      8679c582a5e702c0: SPY
+  - name: entry.price_vs_ma.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      8679c582a5e702c0: sma
+  - name: entry.price_vs_ma.period
+    default: 200
+    values:
+    - 200
+    range:
+    - 200
+    - 200
+    members:
+      8679c582a5e702c0: 200
+  - name: entry.price_vs_ma.relation
+    default: above
+    values:
+    - above
+    members:
+      8679c582a5e702c0: above
+  - name: entry.williams_r.op
+    default: <
+    values:
+    - <
+    members:
+      8679c582a5e702c0: <
+  - name: entry.williams_r.period
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      8679c582a5e702c0: 5
+  - name: entry.williams_r.value
+    default: -90
+    values:
+    - -90
+    range:
+    - -90
+    - -90
+    members:
+      8679c582a5e702c0: -90
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      8679c582a5e702c0: next_open
+  - name: exit.williams_r_exit.op
+    default: '>'
+    values:
+    - '>'
+    members:
+      8679c582a5e702c0: '>'
+  - name: exit.williams_r_exit.period
+    default: 5
+    values:
+    - 5
+    range:
+    - 5
+    - 5
+    members:
+      8679c582a5e702c0: 5
+  - name: exit.williams_r_exit.value
+    default: -20
+    values:
+    - -20
+    range:
+    - -20
+    - -20
+    members:
+      8679c582a5e702c0: -20
+  - name: stop.entry_minus_atr.atr_method
+    default: sma
+    values:
+    - sma
+    members:
+      8679c582a5e702c0: sma
+  - name: stop.entry_minus_atr.atr_mult
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      8679c582a5e702c0: 2
+  - name: stop.entry_minus_atr.atr_period
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      8679c582a5e702c0: 20
 - id: pullback-close-in-profit-signal-bar-extreme-none-1d-long-0125272b
   kind: rule
   name: Pullback entry with a profitable close (1d, long)
@@ -14340,7 +15721,6 @@ families:
   - 538ead36075ff718
   - 5480611e380b8a47
   - 55bcb5a8210b6a6d
-  - 5775dbac22d9b230
   - 580589a7dfcb1b44
   - 5bef7ae008d5b9c5
   - 5bf087cd95a9460e
@@ -14355,9 +15735,7 @@ families:
   - 6f2ddea4590cc7e6
   - 6ff48f234c17b473
   - 71a036839ceda9d3
-  - 721e05b319af70e5
   - 7265874122edaca4
-  - 72aa7f42e88b0d5f
   - 73e9d41f62ddd389
   - 76c51c27e9780e8c
   - 775eef2485eeb021
@@ -14373,7 +15751,6 @@ families:
   - 838a3f34c4da7379
   - 8477b0908b514df5
   - 860d1638fc9dc24e
-  - 8679c582a5e702c0
   - 87699d90fd0fb1e7
   - 87b46f83d5bd132c
   - 8b0afcdd280dfdaa
@@ -14410,12 +15787,10 @@ families:
   - b998bd3bfdc8412c
   - b9e4267e3ba95657
   - ba1d93ebe1fd19db
-  - be9d4d7f6dda0615
   - bf41de2ae5001ed0
   - c1b5c8050ffccf71
   - c3032ba381a1b763
   - c439e3fd426bb635
-  - c4faf257803f5181
   - c6dd2378ce5e5807
   - c7ea89b2802ed2b8
   - c7f82bf75c01585e
@@ -14429,7 +15804,6 @@ families:
   - d107a6244f95cd06
   - d2f04387456e14c4
   - d30d097c57720926
-  - d54d6563f0a2d75c
   - d5bd66e125fa8865
   - d66ee8fb44a53a92
   - d8091ed6c11e830d
@@ -14453,7 +15827,6 @@ families:
   - f0d296ec90d2c781
   - f16903b942f2cf3a
   - f23b2e4713493d16
-  - f2f52b2c779f8afa
   - f355067c5b299187
   - f63337e73d146b44
   - f7b257ac02d48bb2
@@ -14465,7 +15838,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 184
+    blocked: 176
   fixed:
     blocker: rule
     status: blocked
@@ -15332,18 +16705,6 @@ families:
       source_type: blog
       source_url: https://www.pyquantnews.com/free-python-resources/build-python-trading-algorithms-quantconnect-backtesting
       title: 'PyQuant News: How to build Python trading algorithms with QuantConnect backtesting'
-    5775dbac22d9b230:
-      blocked_reason: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule
-        cannot be expressed.
-      channel: Project Trade
-      claim_id: 5775dbac22d9b230
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/5775dbac22d9b230.md.
-      published_at: null
-      rule_source: quoted
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
-      title: Larry Connors RSI-2 D1 Strategy - Full
     580589a7dfcb1b44:
       blocked_reason: The stored context around the quote is discretionary trade-review commentary and states neither the
         chart timeframe nor a repeatable entry trigger.
@@ -15580,18 +16941,6 @@ families:
           fraction: 1.0
       title: 12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？
       venue: binance_btc
-    721e05b319af70e5:
-      blocked_reason: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the SAR stop can
-        be expressed.
-      channel: Trading to Freedom
-      claim_id: 721e05b319af70e5
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/721e05b319af70e5.md.
-      published_at: '2021-07-18T00:00:00Z'
-      rule_source: quoted
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=U7bjl7bI1ao
-      title: AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners
     7265874122edaca4:
       blocked_reason: 'Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank,
         and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
@@ -15612,18 +16961,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/shorts/VsUcC5kEQbo
       title: 'Do you trade these flag patterns? #trading #daytrading #futurestrading'
-    72aa7f42e88b0d5f:
-      blocked_reason: 'Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based stop cannot
-        be expressed.'
-      channel: Rayner Teo
-      claim_id: 72aa7f42e88b0d5f
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/72aa7f42e88b0d5f.md.
-      published_at: '2022-04-20T00:00:00Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://www.tradingwithrayner.com/mean-reversion-trading-strategy
-      title: Mean Reversion Trading Strategy That Works (86.84% Winning Rate)
     73e9d41f62ddd389:
       blocked_reason: The stored context around the quote is discretionary trade-review commentary and states neither a chart
         timeframe nor a repeatable entry trigger; stored NQ intraday data is 1m only, with no 15m series.
@@ -15822,18 +17159,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=ZGjR6tzCJa8
       title: 用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！
-    8679c582a5e702c0:
-      blocked_reason: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored to the signal-bar
-        or prior-bar extreme.
-      channel: Critical Trading
-      claim_id: 8679c582a5e702c0
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/8679c582a5e702c0.md.
-      published_at: '2021-04-04T00:00:00Z'
-      rule_source: quoted
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=OtTQWlGFMhU
-      title: Williams R indicator & MACD - Best Indicators for 2021?
     87699d90fd0fb1e7:
       blocked_reason: The stored quote is an article introduction; it names no entry trigger and gives no exit, stop or threshold.
       channel: Quantified Strategies
@@ -16333,17 +17658,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=BEyGeWTbK_Y
       title: '交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易'
-    be9d4d7f6dda0615:
-      blocked_reason: Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing stop block.
-      channel: Jonee de Leon
-      claim_id: be9d4d7f6dda0615
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/be9d4d7f6dda0615.md.
-      published_at: '2025-11-20T00:00:00Z'
-      rule_source: quoted
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=Y2EyofO7V1E
-      title: RSI2 Mean Reversion Strategy
     bf41de2ae5001ed0:
       blocked_reason: 'Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and
         no rank, and gives no max-holdings count or rebalance schedule.'
@@ -16393,18 +17707,6 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
-    c4faf257803f5181:
-      blocked_reason: Engine has no rolling close-highest exit block (its close/high exits compare only a single bar N bars
-        back) and no no-stop block.
-      channel: Ali Casey | StatOasis
-      claim_id: c4faf257803f5181
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/c4faf257803f5181.md.
-      published_at: '2024-12-06T00:00:00Z'
-      rule_source: quoted
-      source_type: blog
-      source_url: https://statoasis.com/overfit/research/connors-double-7-strategy-your-beginner-s-guide-to-algo-trading-success
-      title: 'Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data'
     c6dd2378ce5e5807:
       blocked_reason: The stored post gives no fast or slow SMA periods, the 20% trailing stop and the shared 1h/4h/1d portfolio
         allocation (5%/10%/20%) have no engine block, so the rule is not executable.
@@ -16569,18 +17871,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=tDKnmWCW0sc
       title: 资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！
-    d54d6563f0a2d75c:
-      blocked_reason: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule
-        cannot be expressed.
-      channel: Algorithmic Trading With Jeff Swanson
-      claim_id: d54d6563f0a2d75c
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/d54d6563f0a2d75c.md.
-      published_at: null
-      rule_source: quoted
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=gUeeddny_Dc
-      title: Improving Larry Connors 2-Period RSI Strategy Without Coding!
     d5bd66e125fa8865:
       blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
       channel: 投机实验室
@@ -16975,18 +18265,6 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=XGprSA41GNA
       title: 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！
-    f2f52b2c779f8afa:
-      blocked_reason: Engine has no no-stop block (every spec needs a price stop), so a same-day exit with no stop cannot
-        be expressed.
-      channel: Pursuit of Edge
-      claim_id: f2f52b2c779f8afa
-      notes:
-      - Blocked by the claims batch runner from rule card docs/strategies/f2f52b2c779f8afa.md.
-      published_at: null
-      rule_source: quoted
-      source_type: post
-      source_url: https://raw.githubusercontent.com/PursuitOfEdge/youtube/main/lindq.rts
-      title: LindQ TQQQ strategy code (lindq.rts)
     f355067c5b299187:
       blocked_reason: 'The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day
         box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric
@@ -17102,7 +18380,7 @@ families:
       title: The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)
   variables:
   - name: asset
-    default: SPY
+    default: QQQ
     values:
     - AAPL
     - AMD
@@ -17123,7 +18401,6 @@ families:
     - RKLB
     - SPY
     - TLT
-    - TQQQ
     - TSLA
     - XRP
     - YM
@@ -17191,7 +18468,6 @@ families:
       538ead36075ff718: QQQ
       5480611e380b8a47: QQQ
       55bcb5a8210b6a6d: AAPL
-      5775dbac22d9b230: SPY
       580589a7dfcb1b44: NQ
       5bef7ae008d5b9c5: BTC
       5bf087cd95a9460e: GLD
@@ -17206,9 +18482,7 @@ families:
       6f2ddea4590cc7e6: BTC
       6ff48f234c17b473: SPY
       71a036839ceda9d3: BTC-USD
-      721e05b319af70e5: BTC-USD
       7265874122edaca4: not stated
-      72aa7f42e88b0d5f: SPY
       73e9d41f62ddd389: NQ
       76c51c27e9780e8c: SPY
       775eef2485eeb021: QQQ
@@ -17224,7 +18498,6 @@ families:
       838a3f34c4da7379: ETH
       8477b0908b514df5: QQQ
       860d1638fc9dc24e: NQ
-      8679c582a5e702c0: SPY
       87699d90fd0fb1e7: SPY
       87b46f83d5bd132c: QQQ
       8b0afcdd280dfdaa: AMD
@@ -17261,12 +18534,10 @@ families:
       b998bd3bfdc8412c: not stated
       b9e4267e3ba95657: SPY
       ba1d93ebe1fd19db: not stated
-      be9d4d7f6dda0615: SPY
       bf41de2ae5001ed0: not stated
       c1b5c8050ffccf71: EURAUD
       c3032ba381a1b763: AMD
       c439e3fd426bb635: QQQ
-      c4faf257803f5181: SPY
       c6dd2378ce5e5807: TSLA
       c7ea89b2802ed2b8: not stated
       c7f82bf75c01585e: SPY
@@ -17280,7 +18551,6 @@ families:
       d107a6244f95cd06: BTC-USD
       d2f04387456e14c4: SPY
       d30d097c57720926: GOLD
-      d54d6563f0a2d75c: SPY
       d5bd66e125fa8865: not stated
       d66ee8fb44a53a92: BTC-USD
       d8091ed6c11e830d: SPY
@@ -17304,7 +18574,6 @@ families:
       f0d296ec90d2c781: BTC-USD
       f16903b942f2cf3a: GOLD
       f23b2e4713493d16: BTC
-      f2f52b2c779f8afa: TQQQ
       f355067c5b299187: ETH
       f63337e73d146b44: SPY
       f7b257ac02d48bb2: BTC
@@ -17410,7 +18679,6 @@ families:
       538ead36075ff718: long
       5480611e380b8a47: long
       55bcb5a8210b6a6d: not stated
-      5775dbac22d9b230: both
       580589a7dfcb1b44: not stated
       5bef7ae008d5b9c5: not stated
       5bf087cd95a9460e: not stated
@@ -17425,9 +18693,7 @@ families:
       6f2ddea4590cc7e6: short
       6ff48f234c17b473: not stated
       71a036839ceda9d3: long
-      721e05b319af70e5: both
       7265874122edaca4: not stated
-      72aa7f42e88b0d5f: long
       73e9d41f62ddd389: long
       76c51c27e9780e8c: short
       775eef2485eeb021: not stated
@@ -17443,7 +18709,6 @@ families:
       838a3f34c4da7379: not stated
       8477b0908b514df5: not stated
       860d1638fc9dc24e: short
-      8679c582a5e702c0: long
       87699d90fd0fb1e7: not stated
       87b46f83d5bd132c: not stated
       8b0afcdd280dfdaa: not stated
@@ -17480,12 +18745,10 @@ families:
       b998bd3bfdc8412c: not stated
       b9e4267e3ba95657: not stated
       ba1d93ebe1fd19db: not stated
-      be9d4d7f6dda0615: long
       bf41de2ae5001ed0: long
       c1b5c8050ffccf71: not stated
       c3032ba381a1b763: not stated
       c439e3fd426bb635: long
-      c4faf257803f5181: long
       c6dd2378ce5e5807: both
       c7ea89b2802ed2b8: not stated
       c7f82bf75c01585e: short
@@ -17499,7 +18762,6 @@ families:
       d107a6244f95cd06: not stated
       d2f04387456e14c4: long
       d30d097c57720926: long
-      d54d6563f0a2d75c: long
       d5bd66e125fa8865: not stated
       d66ee8fb44a53a92: not stated
       d8091ed6c11e830d: both
@@ -17523,7 +18785,6 @@ families:
       f0d296ec90d2c781: not stated
       f16903b942f2cf3a: long
       f23b2e4713493d16: not stated
-      f2f52b2c779f8afa: long
       f355067c5b299187: not stated
       f63337e73d146b44: short
       f7b257ac02d48bb2: not stated
@@ -17595,7 +18856,6 @@ families:
       538ead36075ff718: absent
       5480611e380b8a47: absent
       55bcb5a8210b6a6d: absent
-      5775dbac22d9b230: absent
       580589a7dfcb1b44: absent
       5bef7ae008d5b9c5: absent
       5bf087cd95a9460e: absent
@@ -17609,9 +18869,7 @@ families:
       6d22629753820372: absent
       6f2ddea4590cc7e6: absent
       6ff48f234c17b473: absent
-      721e05b319af70e5: absent
       7265874122edaca4: absent
-      72aa7f42e88b0d5f: absent
       73e9d41f62ddd389: absent
       76c51c27e9780e8c: absent
       775eef2485eeb021: absent
@@ -17627,7 +18885,6 @@ families:
       838a3f34c4da7379: absent
       8477b0908b514df5: absent
       860d1638fc9dc24e: absent
-      8679c582a5e702c0: absent
       87699d90fd0fb1e7: absent
       87b46f83d5bd132c: absent
       8b0afcdd280dfdaa: absent
@@ -17664,12 +18921,10 @@ families:
       b998bd3bfdc8412c: absent
       b9e4267e3ba95657: absent
       ba1d93ebe1fd19db: absent
-      be9d4d7f6dda0615: absent
       bf41de2ae5001ed0: absent
       c1b5c8050ffccf71: absent
       c3032ba381a1b763: absent
       c439e3fd426bb635: absent
-      c4faf257803f5181: absent
       c6dd2378ce5e5807: absent
       c7ea89b2802ed2b8: absent
       c7f82bf75c01585e: absent
@@ -17683,7 +18938,6 @@ families:
       d107a6244f95cd06: absent
       d2f04387456e14c4: absent
       d30d097c57720926: absent
-      d54d6563f0a2d75c: absent
       d5bd66e125fa8865: absent
       d66ee8fb44a53a92: absent
       d8091ed6c11e830d: absent
@@ -17705,7 +18959,6 @@ families:
       f0d296ec90d2c781: absent
       f16903b942f2cf3a: absent
       f23b2e4713493d16: absent
-      f2f52b2c779f8afa: absent
       f355067c5b299187: absent
       f63337e73d146b44: absent
       f7b257ac02d48bb2: absent
@@ -17788,7 +19041,6 @@ families:
       538ead36075ff718: not stated
       5480611e380b8a47: 1d
       55bcb5a8210b6a6d: 1d
-      5775dbac22d9b230: 1d
       580589a7dfcb1b44: not stated
       5bef7ae008d5b9c5: 1d
       5bf087cd95a9460e: 1d
@@ -17803,9 +19055,7 @@ families:
       6f2ddea4590cc7e6: 1d
       6ff48f234c17b473: 1d
       71a036839ceda9d3: 4h
-      721e05b319af70e5: 4h
       7265874122edaca4: 15m
-      72aa7f42e88b0d5f: 1d
       73e9d41f62ddd389: not stated
       76c51c27e9780e8c: 1d
       775eef2485eeb021: not stated
@@ -17821,7 +19071,6 @@ families:
       838a3f34c4da7379: 1d
       8477b0908b514df5: 5m
       860d1638fc9dc24e: 15m
-      8679c582a5e702c0: 1d
       87699d90fd0fb1e7: 1d
       87b46f83d5bd132c: 1d
       8b0afcdd280dfdaa: 1d
@@ -17858,12 +19107,10 @@ families:
       b998bd3bfdc8412c: 1d
       b9e4267e3ba95657: 1d
       ba1d93ebe1fd19db: 5m
-      be9d4d7f6dda0615: 1d
       bf41de2ae5001ed0: 15m
       c1b5c8050ffccf71: not stated
       c3032ba381a1b763: 1d
       c439e3fd426bb635: 1d
-      c4faf257803f5181: 1d
       c6dd2378ce5e5807: 1h
       c7ea89b2802ed2b8: 1m
       c7f82bf75c01585e: 1d
@@ -17877,7 +19124,6 @@ families:
       d107a6244f95cd06: 1d
       d2f04387456e14c4: 1d
       d30d097c57720926: 1d
-      d54d6563f0a2d75c: 1d
       d5bd66e125fa8865: 1d
       d66ee8fb44a53a92: 1d
       d8091ed6c11e830d: 5m
@@ -17901,7 +19147,6 @@ families:
       f0d296ec90d2c781: 1d
       f16903b942f2cf3a: 1d
       f23b2e4713493d16: 4h
-      f2f52b2c779f8afa: 1d
       f355067c5b299187: 1d
       f63337e73d146b44: 1d
       f7b257ac02d48bb2: 1d

@@ -321,3 +321,64 @@ the third-Friday open). The named timing constants are
 `PLAIN_MOVING_AVERAGE_TYPE = "sma"` and the claim's stated period (the 200-day
 filter claim states 200). No claim threshold, stop, target, asset or period was
 invented. Unit tests are in `tests/test_backtest_extra_blocks.py`.
+
+Proof engine blocks (2026-12-31): the 8 creator-stated Proof rules needed these
+blocks and helpers; all are covered in `tests/test_backtest_proof_blocks.py`:
+
+- **Stop `none`:** no price stop; the position holds until its exit block, target
+  or the end of the window. Sizing uses the 1x notional cap (`max_leverage`),
+  `risk_dollars` is 0, `stop_distance_frac` is null and R multiple is null. The
+  random-entry control draws the same hold times and sides with no stop and the
+  same 1x sizing.
+- **Stop `parabolic_sar` / entry `psar` / exit `psar_exit`:** standard Wilder
+  Parabolic SAR with the TradingView default acceleration step 0.02 and maximum
+  0.2 (`PARABOLIC_SAR_STEP`, `PARABOLIC_SAR_MAX_STEP` in
+  `src/backtest/defaults.py`), computed causally from high/low bars. The `psar`
+  entry checks SAR below close for longs or above close for shorts; the
+  `parabolic_sar` stop fixes the stop at the signal bar's SAR level; the
+  `psar_exit` exit closes at the bar close when price crosses to the other side
+  of SAR.
+- **Entry `body_majority` with stop `percent_from_entry`:** `body_majority`
+  compares the candle body midpoint `(open + close) / 2` with a named SMA/EMA
+  (below for longs / above for shorts, or explicit relation).
+  `percent_from_entry(pct)` places the stop at `entry_ref * (1 -/+ pct/100)`
+  from the raw entry price, so the stop distance in the fill is the stated
+  percentage plus slippage.
+- **Stop `swing_trail`:** initial stop = `pct` below (long) or above (short)
+  the entry price. Once a later bar's high (long) or low (short) reaches the
+  last confirmed prior swing high (long) or low (short) at the signal bar, the
+  stop moves to breakeven at the start of the next bar; after that it trails to
+  the latest confirmed swing low (long) or high (short) known before the current
+  bar. Swings use `ind.swing_pivots` with `pivot` bars each side (documented
+  default `SWING_PIVOT_LENGTH = 3` when not quoted). Pivots are confirmed only
+  after their right-side bars, so there is no look-ahead.
+- **Stop `entry_minus_atr(atr_period, atr_mult, atr_method)`:** stop at the raw
+  entry price minus (long) or plus (short) `atr_mult * ATR(atr_period)` computed
+  at the signal bar with SMA or Wilder ATR (default `sma`).
+- **Time-stop only:** `time_exit(bars, execution)` now accepts
+  `execution: next_open` in addition to the default close; with `next_open` the
+  trade exits at the open of bar `entry_bar + bars` (for a next-open entry this
+  is the open of the 11th trading day when `bars=10`). Combined with stop
+  `none`, it models a time-based stop with no price stop. `rsi_exit` also accepts
+  `execution: next_open` (signal checked on the close, filled at the next open).
+- **Exit `rolling_close_highest_exit(lookback, execution)`:** true when the
+  current close is at least the highest close of the last `lookback` bars
+  (current bar included, ties count); default `execution: next_open` sells at the
+  next bar's open, and `execution: close` sells at the signal close.
+- **Supporting blocks for the stated rules:** `open_of_bar` entry timing fills at
+  the current bar's open for causal open-of-bar rules (the spec must use only
+  information known at the open); `open_gap_below(lookback, pct)` compares the
+  open with `close[t - lookback]`; `price_vs_ma` takes an optional `offset` to
+  test the condition on an earlier bar; `weekday_filter(weekday, op)` filters a
+  weekday (Monday=0); `aux_asset_down(asset, lookback)` attaches a stored daily
+  auxiliary close series and tests it was lower `lookback` bars before the
+  signal bar (for example SPY down the prior day); `rsi_threshold` accepts
+  side-specific `short_op` / `short_value`; `close_vs_ma_exit(ma_type, period,
+  relation)` exits a long/short on a close above or below a named MA (`auto` =
+  long above / short below, or explicit `above`/`below`).
+
+The 8 Proof specs use only the creator-stated numbers; indicator settings that
+were not quoted are listed in each spec's `defaults` map and on its rule card.
+Stored TQQQ daily OHLC is split-adjusted, so the fixed 1-tick $0.01 slippage is a
+large fraction of early stored prices; this is visible in that rule's 5 bp and
+2 bp results and no cost assumption was changed.

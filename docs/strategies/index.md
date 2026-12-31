@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 266 (155 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 0 card only).
+Total cards: 274 (163 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 0 card only).
 
 ## Algomatic Trading Database (7)
 
@@ -13,6 +13,30 @@ Total cards: 266 (155 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](acac1e17008be39c.md) — `acac1e17008be39c` — ES 1d — 362 trades, profit factor 0.66 (5 bp) / 0.75 (2 bp)
 - [Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)](f6f28751b9f7c62d.md) — `f6f28751b9f7c62d` — QQQ 1d — 434 trades, profit factor 0.80 (5 bp) / 0.92 (2 bp)
 - [Your Filter Probably Isn’t Working](9d140ae408cb2c8f.md) — `9d140ae408cb2c8f` — QQQ 1d — 434 trades, profit factor 0.80 (5 bp) / 0.92 (2 bp)
+
+## Algorithmic Trading With Jeff Swanson (1)
+
+- [Improving Larry Connors 2-Period RSI Strategy Without Coding!](d54d6563f0a2d75c.md) — `d54d6563f0a2d75c` — SPY 1d — 424 trades, profit factor 1.71 (5 bp) / 1.89 (2 bp)
+
+## Ali Casey | StatOasis (1)
+
+- [Larry Connors Double 7 Strategy: The Exact Rules, Tested 4,320 Ways on 33 Years of S&P 500 Data](c4faf257803f5181.md) — `c4faf257803f5181` — SPY 1d — 329 trades, profit factor 1.78 (5 bp) / 1.90 (2 bp)
+
+## Critical Trading (1)
+
+- [Williams R indicator & MACD - Best Indicators for 2021?](8679c582a5e702c0.md) — `8679c582a5e702c0` — SPY 1d — 283 trades, profit factor 1.46 (5 bp) / 1.56 (2 bp)
+
+## Jonee de Leon (1)
+
+- [RSI2 Mean Reversion Strategy](be9d4d7f6dda0615.md) — `be9d4d7f6dda0615` — SPY 1d — 656 trades, profit factor 0.90 (5 bp) / 1.05 (2 bp)
+
+## Project Trade (1)
+
+- [Larry Connors RSI-2 D1 Strategy - Full](5775dbac22d9b230.md) — `5775dbac22d9b230` — SPY 1d — 168 trades, profit factor 2.70 (5 bp) / 2.95 (2 bp)
+
+## Pursuit of Edge (1)
+
+- [LindQ TQQQ strategy code (lindq.rts)](f2f52b2c779f8afa.md) — `f2f52b2c779f8afa` — TQQQ 1d — 572 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
 
 ## PyQuant News (26)
 
@@ -175,6 +199,10 @@ Total cards: 266 (155 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 
 - [What Is the Best RSI Oversold Level? We Tested 1 Through 50](070a4f933a35ffed.md) — `070a4f933a35ffed` — SPY 1d — 306 trades, profit factor 0.92 (5 bp) / 1.06 (2 bp)
 - [Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator & Systems)](d80724427ae8b260.md) — `d80724427ae8b260` — SPY 1d — 544 trades, profit factor 1.00 (5 bp) / 1.16 (2 bp)
 
+## Rayner Teo (1)
+
+- [Mean Reversion Trading Strategy That Works (86.84% Winning Rate)](72aa7f42e88b0d5f.md) — `72aa7f42e88b0d5f` — SPY 1d — 47 trades, profit factor 4.17 (5 bp) / 4.50 (2 bp)
+
 ## The Algorithmic Advantage (2)
 
 - [045 - Rob Hanna - Trading the VIX in a Diversified Portfolio](7388f86b6412614c.md) — `7388f86b6412614c` — VIXY 1d — 196 trades, profit factor 1.39 (5 bp) / 1.45 (2 bp)
@@ -211,6 +239,10 @@ Total cards: 266 (155 done, 0 ready/pending backtest, 109 blocked, 2 no signal, 
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](ce2bc9c136c8978f.md) — `ce2bc9c136c8978f` — IWM 1h — 147 trades, profit factor 0.80 (5 bp) / 0.89 (2 bp)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](d214beb0af74c2c3.md) — `d214beb0af74c2c3` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
 - [What You Never Learn About Candlesticks Until It's Too Late](66fbcf8c11e589a2.md) — `66fbcf8c11e589a2` — TSLA 1d — 437 trades, profit factor 0.97 (5 bp) / 1.00 (2 bp)
+
+## Trading to Freedom (1)
+
+- [AWESOME BITCOIN TRADING STRATEGY - MACD + Parabolic SAR + 200 EMA - Bitcoin Trading for Beginners](721e05b319af70e5.md) — `721e05b319af70e5` — BTC-USD 4h — 369 trades, profit factor 1.28 (5 bp) / 1.33 (2 bp)
 
 ## 已泰 (1)
 

@@ -196,3 +196,9 @@ Working rules for every agent
 4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).
 5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).
 6. Rebuild the list page from the new scores, then add the daily English brief.
+
+## 2026-12-31 Proof engine blocks
+- [x] Added 7 missing engine blocks (no stop, PSAR, body majority + percent stop, swing trail, entry minus ATR, time-only exit next open, rolling close-highest exit) with tests and docs
+- [x] Ran all 8 free-stated Proof rules at 5 bp and 2 bp; comparison table filled: 6 agree, 2 disagree, 0 too few trades, 17 not runnable
+- [x] Rebuilt strategy families (97 families) with roundtrip green
+- [ ] Decide whether to use split-adjusted TQQQ prices with a percentage tick for the Pursuit rule (cost assumptions were kept unchanged this pass)

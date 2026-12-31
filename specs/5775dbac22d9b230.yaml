@@ -4,12 +4,52 @@ title: Larry Connors RSI-2 D1 Strategy - Full
 source_url: https://www.youtube.com/watch?v=xCRHliGC_3g
 source_type: video
 published_at: null
-status: blocked
+status: ready
 rule_source: quoted
-blocker: rule
-blocked_reason: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot
-  be expressed.
 asset: SPY
+venue: yahoo
 timeframe: 1d
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: close_of_bar
+entry:
+- block: price_vs_ma
+  ma_type: sma
+  period: 200
+  relation: auto
+  basis: prices close above the 200 average gives buy entry signals only; prices close below the 200 gives sell signals only.
+- block: rsi_threshold
+  period: 2
+  op: <
+  value: 5
+  short_op: '>'
+  short_value: 95
+  basis: only enter when the RSI value closes above 95 or below five.
+exit:
+- block: close_vs_ma_exit
+  ma_type: sma
+  period: 5
+  relation: auto
+  basis: in a buy trade shut it off when price closes above the 5-period SMA; in a sell trade exit when price closes below
+    the 5-period SMA.
+stop:
+  block: none
+  basis: larry connors did not recommend a stop loss on this strategy.
+target:
+  block: none
+  basis: no price target stated; the exit is the close versus the 5-period SMA.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- Blocked by the claims batch runner from rule card docs/strategies/5775dbac22d9b230.md.
+- Built by the claims batch runner from rule card docs/strategies/5775dbac22d9b230.md.

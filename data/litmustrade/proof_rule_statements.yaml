@@ -111,11 +111,11 @@ tests:
     missing: none
     status: runnable
     claim_id: f2f52b2c779f8afa
-    spec_status: blocked
-    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so a same-day exit with no stop cannot be expressed.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so a same-day exit with
-      no stop cannot be expressed.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator gives public code only and states no numeric result, so litmustrade's TQQQ test is the only comparison."
+    comparison: disagree
+    comparison_reason: "Our 572 trades, 42.8% win rate, PF 0.0037 at 5 bp and 0.0047 at 2 bp (total return -99.92% / -99.89%). Disagrees with litmustrade's after-cost result (+200% sum of trades): our 5 bp profit factor is at or below 1. Creator gives public code only and states no numeric result, so litmustrade's TQQQ test is the only comparison."
 - lead_slug: tradingtofreedom7717
   strategy: Price above the 200 EMA + Parabolic SAR below…
   members:
@@ -151,11 +151,11 @@ tests:
     missing: none
     status: runnable
     claim_id: 721e05b319af70e5
-    spec_status: blocked
-    spec_blocker: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the SAR stop can be expressed.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no Parabolic SAR block, so neither the SAR-below-price entry filter nor the
-      SAR stop can be expressed.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator's own BTC 4h test (100 trades, 67% win, 28.4% net profit) uses a different sample, so it cannot be compared directly to our run or litmustrade's."
+    comparison: agree
+    comparison_reason: "Our 369 trades, 57.7% win rate, PF 1.28 at 5 bp and 1.33 at 2 bp (total return +57.19% / +66.90%). Agrees with litmustrade's after-cost result (+36.5R) on the 5 bp headline. Creator's own BTC 4h test (100 trades, 67% win, 28.4% net profit) uses a different sample, so it cannot be compared directly to our run or litmustrade's."
 - lead_slug: algotradingwithjeff
   strategy: Connors RSI
   members:
@@ -188,12 +188,11 @@ tests:
     missing: none
     status: runnable
     claim_id: d54d6563f0a2d75c
-    spec_status: blocked
-    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot
-      be expressed.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so the creator''s explicit
-      no-stop rule cannot be expressed.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator's own test uses ES futures 2000-2025 (~300 trades, 75% profitable, $134k), a different asset and sample from our SPY daily run."
+    comparison: agree
+    comparison_reason: "Our 424 trades, 73.3% win rate, PF 1.71 at 5 bp and 1.89 at 2 bp (total return +254.02% / +356.43%). Agrees with litmustrade's after-cost result (profitable) on the 5 bp headline. Creator's own test uses ES futures 2000-2025 (~300 trades, 75% profitable, $134k), a different asset and sample from our SPY daily run."
 - lead_slug: quantifiedstrategies
   strategy: Turn of the month
   members:
@@ -264,11 +263,11 @@ tests:
     missing: none
     status: runnable
     claim_id: be9d4d7f6dda0615
-    spec_status: blocked
-    spec_blocker: Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing stop block.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no body-majority-below-EMA entry block and no 5%-from-entry or swing-trailing
-      stop block.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator trades GER40 daily (and names NASDAQ, S&P, gold, silver, oil) without a full trade list, a different asset and sample from our SPY daily run."
+    comparison: disagree
+    comparison_reason: "Our 656 trades, 44.4% win rate, PF 0.90 at 5 bp and 1.05 at 2 bp (total return -5.24% / +2.51%). Disagrees with litmustrade's after-cost result (+284% compounded): our 5 bp profit factor is at or below 1. Creator trades GER40 daily (and names NASDAQ, S&P, gold, silver, oil) without a full trade list, a different asset and sample from our SPY daily run."
 - lead_slug: backtestedstrategieslab
   strategy: RSI
   members:
@@ -377,12 +376,11 @@ tests:
     missing: none
     status: runnable
     claim_id: 8679c582a5e702c0
-    spec_status: blocked
-    spec_blocker: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored to the signal-bar
-      or prior-bar extreme.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no stop block at entry price minus 2 x ATR(20); its ATR stops are anchored
-      to the signal-bar or prior-bar extreme.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator's own test is a basket of ETFs (1006 trades), a different universe from our SPY run."
+    comparison: agree
+    comparison_reason: "Our 283 trades, 70.0% win rate, PF 1.46 at 5 bp and 1.56 at 2 bp (total return +54.77% / +67.90%). Agrees with litmustrade's after-cost result (+178% sum of trades) on the 5 bp headline. Creator's own test is a basket of ETFs (1006 trades), a different universe from our SPY run."
 - lead_slug: masteringtqqqtrading
   strategy: Buy RSI
   members:
@@ -491,12 +489,11 @@ tests:
     missing: none
     status: runnable
     claim_id: 5775dbac22d9b230
-    spec_status: blocked
-    spec_blocker: Engine has no no-stop block (every spec needs a price stop), so the creator's explicit no-stop rule cannot
-      be expressed.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no no-stop block (every spec needs a price stop), so the creator''s explicit
-      no-stop rule cannot be expressed.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator tests 28 forex pairs daily, a different asset from our SPY run."
+    comparison: agree
+    comparison_reason: "Our 168 trades, 75.0% win rate, PF 2.70 at 5 bp and 2.95 at 2 bp (total return +177.76% / +207.09%). Agrees with litmustrade's after-cost result (+117% sum of trades) on the 5 bp headline. Creator tests 28 forex pairs daily, a different asset from our SPY run."
 - lead_slug: nhugaofficial
   strategy: Turtle breakout
   members:
@@ -820,12 +817,11 @@ tests:
     missing: none
     status: runnable
     claim_id: 72aa7f42e88b0d5f
-    spec_status: blocked
-    spec_blocker: 'Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based stop cannot be
-      expressed.'
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no time-stop-only rule: every spec needs a price stop block, so a time-based
-      stop cannot be expressed.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator's own SPY test has 38 trades, 86.84% win rate and 1.39% average profit on a different sample and trade count."
+    comparison: agree
+    comparison_reason: "Our 47 trades, 78.7% win rate, PF 4.17 at 5 bp and 4.50 at 2 bp (total return +61.45% / +66.05%). Agrees with litmustrade's after-cost result (profitable) on the 5 bp headline. Creator's own SPY test has 38 trades, 86.84% win rate and 1.39% average profit on a different sample and trade count."
 - lead_slug: statoasis
   strategy: Double 7s
   members:
@@ -860,12 +856,11 @@ tests:
     missing: none
     status: runnable
     claim_id: c4faf257803f5181
-    spec_status: blocked
-    spec_blocker: Engine has no rolling close-highest exit block (its close/high exits compare only a single bar N bars back)
-      and no no-stop block.
-    comparison: not runnable
-    comparison_reason: 'spec blocked: Engine has no rolling close-highest exit block (its close/high exits compare only a
-      single bar N bars back) and no no-stop block.'
+    spec_status: run
+    spec_blocker: none
+    creator_number_note: "Creator's own SPY test has 322 trades, 74.5% win rate and PF 2.33 over 1993-2026 with fixed $35k sizing, so it cannot be compared directly to our 1% risk sizing."
+    comparison: agree
+    comparison_reason: "Our 329 trades, 73.6% win rate, PF 1.78 at 5 bp and 1.90 at 2 bp (total return +442.58% / +560.69%). Agrees with litmustrade's after-cost result (+199% sum of trades) on the 5 bp headline. Creator's own SPY test has 322 trades, 74.5% win rate and PF 2.33 over 1993-2026 with fixed $35k sizing, so it cannot be compared directly to our 1% risk sizing."
 - lead_slug: learntotradeofficial
   strategy: Ichimoku
   members:

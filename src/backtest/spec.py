@@ -19,7 +19,7 @@ class SpecError(ValueError):
 ALLOWED_VENUES = ("binance_btc", "yahoo", "nasdaq_intraday")
 ALLOWED_TIMEFRAMES = ("5m", "15m", "1h", "4h", "1d", "weekly", "monthly")
 ALLOWED_SIDES = ("long", "short", "both")
-ALLOWED_ENTRY_TIMINGS = ("next_open", "close_of_bar")
+ALLOWED_ENTRY_TIMINGS = ("next_open", "close_of_bar", "open_of_bar")
 ALLOWED_ENTRY_BLOCKS = (
     "always",
     "htf_ema",
@@ -74,6 +74,11 @@ ALLOWED_ENTRY_BLOCKS = (
     "opex_week_entry",
     "opex_day_entry",
     "month_flow_schedule",
+    "open_gap_below",
+    "weekday_filter",
+    "aux_asset_down",
+    "psar",
+    "body_majority",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -104,10 +109,24 @@ ALLOWED_EXIT_BLOCKS = (
     "same_bar_close_exit",
     "opex_day_exit",
     "month_flow_exit",
+    "close_vs_ma_exit",
+    "rolling_close_highest_exit",
+    "psar_exit",
 )
 ALLOWED_RULE_SOURCES = ("quoted", "inferred", "mixed")
 ALLOWED_BLOCKERS = ("rule", "data", "both", "indicator")
-ALLOWED_STOP_BLOCKS = ("signal_bar_extreme", "signal_bar_extreme_atr", "prev_bar_extreme_atr", "pair_none", "sequence_none")
+ALLOWED_STOP_BLOCKS = (
+    "signal_bar_extreme",
+    "signal_bar_extreme_atr",
+    "prev_bar_extreme_atr",
+    "pair_none",
+    "sequence_none",
+    "none",
+    "percent_from_entry",
+    "swing_trail",
+    "entry_minus_atr",
+    "parabolic_sar",
+)
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
@@ -413,6 +432,29 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_number(block.get("range_mult")) and float(block.get("range_mult")) > 0, f"{prefix}.range_mult must be a positive number")
             ibs_max = block.get("ibs_max")
             _require(_is_number(ibs_max) and 0 < float(ibs_max) < 1, f"{prefix}.ibs_max must be between 0 and 1")
+        elif kind == "open_gap_below":
+            lookback = block.get("lookback", 2)
+            _require(_is_int(lookback) and lookback >= 1, f"{prefix}.lookback must be a positive integer")
+            pct = block.get("pct")
+            _require(_is_number(pct) and 0 < float(pct) < 100, f"{prefix}.pct must be between 0 and 100")
+        elif kind == "weekday_filter":
+            weekday = block.get("weekday", 4)
+            _require(_is_int(weekday) and 0 <= weekday <= 6, f"{prefix}.weekday must be an integer 0..6 (Monday=0)")
+            _require(block.get("op", "is_not") in ("is", "is_not"), f"{prefix}.op must be is or is_not")
+        elif kind == "aux_asset_down":
+            _require(isinstance(block.get("asset"), str) and bool(str(block.get("asset")).strip()), f"{prefix}.asset is required")
+            lookback = block.get("lookback", 1)
+            _require(_is_int(lookback) and lookback >= 1, f"{prefix}.lookback must be a positive integer")
+        elif kind == "psar":
+            step = block.get("step", dflt.PARABOLIC_SAR_STEP)
+            max_step = block.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)
+            _require(_is_number(step) and 0 < float(step) <= 1, f"{prefix}.step must be in (0, 1]")
+            _require(_is_number(max_step) and float(step) <= float(max_step) <= 1, f"{prefix}.max_step must be in [step, 1]")
+            _require(block.get("relation", "auto") in ("above", "below", "auto"), f"{prefix}.relation is invalid")
+        elif kind == "body_majority":
+            _require(block.get("ma_type", "ema") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
+            _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
+            _require(block.get("relation", "auto") in ("above", "below", "auto"), f"{prefix}.relation is invalid")
         elif kind in ("opex_week_entry", "opex_day_entry"):
             pass
         elif kind == "month_flow_schedule":
@@ -433,10 +475,16 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
                 _require(_is_int(block.get("period")) and block.get("period") >= 1, f"{prefix}.period must be a positive integer")
                 _require(block.get("relation", "auto") in ("above", "below", "cross_above", "cross_below", "auto"), f"{prefix}.relation is invalid")
+                offset = block.get("offset", 0)
+                _require(_is_int(offset) and 0 <= offset <= 20, f"{prefix}.offset must be an integer 0..20")
             elif kind == "rsi_threshold":
                 _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
                 _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
                 _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"{prefix}.value must be between 0 and 100")
+                if "short_op" in block:
+                    _require(block.get("short_op") in (">", ">=", "<", "<="), f"{prefix}.short_op must be >, >=, < or <=")
+                if "short_value" in block:
+                    _require(_is_number(block.get("short_value")) and 0 < float(block.get("short_value")) < 100, f"{prefix}.short_value must be between 0 and 100")
             elif kind == "rsi_cross":
                 _require(_is_int(block.get("period")) and block.get("period") >= 2, f"{prefix}.period must be >= 2")
                 _require(_is_number(block.get("level")) and 0 < float(block.get("level")) < 100, f"{prefix}.level must be between 0 and 100")
@@ -654,6 +702,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         if block.get("block") == "time_exit":
             bars = block.get("bars")
             _require(_is_int(bars) and 1 <= bars <= 250, f"exit[{idx}].bars must be an integer 1..250")
+            _require(block.get("execution", "close") in ("close", "next_open"), f"exit[{idx}].execution must be close or next_open")
         if block.get("block") == "calendar_exit":
             _validate_calendar_block(block, f"exit[{idx}]")
         if block.get("block") == "futures_expiration_exit":
@@ -666,6 +715,19 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_int(block.get("period")) and block.get("period") >= 2, f"exit[{idx}].period must be >= 2")
             _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
             _require(_is_number(block.get("value")) and 0 < float(block.get("value")) < 100, f"exit[{idx}].value must be between 0 and 100")
+            _require(block.get("execution", "close") in ("close", "next_open"), f"exit[{idx}].execution must be close or next_open")
+        if block.get("block") == "close_vs_ma_exit":
+            _require(block.get("ma_type", "sma") in ("sma", "ema"), f"exit[{idx}].ma_type must be sma or ema")
+            _require(_is_int(block.get("period")) and block.get("period") >= 1, f"exit[{idx}].period must be a positive integer")
+            _require(block.get("relation", "auto") in ("above", "below", "auto"), f"exit[{idx}].relation is invalid")
+        if block.get("block") == "rolling_close_highest_exit":
+            _require(_is_int(block.get("lookback", 7)) and 2 <= block.get("lookback", 7) <= 250, f"exit[{idx}].lookback must be an integer 2..250")
+            _require(block.get("execution", "next_open") in ("close", "next_open"), f"exit[{idx}].execution must be close or next_open")
+        if block.get("block") == "psar_exit":
+            step = block.get("step", dflt.PARABOLIC_SAR_STEP)
+            max_step = block.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)
+            _require(_is_number(step) and 0 < float(step) <= 1, f"exit[{idx}].step must be in (0, 1]")
+            _require(_is_number(max_step) and float(step) <= float(max_step) <= 1, f"exit[{idx}].max_step must be in [step, 1]")
         if block.get("block") == "williams_r_exit":
             _require(_is_int(block.get("period", 14)) and block.get("period", 14) >= 2, f"exit[{idx}].period must be >= 2")
             _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
@@ -752,13 +814,29 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(_is_int(adr_period) and adr_period >= 2, "stop.adr_period must be an integer >= 2")
         max_adr = stop.get("max_adr_multiple")
         _require(_is_number(max_adr) and max_adr > 0, "stop.max_adr_multiple must be a positive number when adr_period is set")
-    if stop_kind in ("signal_bar_extreme_atr", "prev_bar_extreme_atr"):
+    if stop_kind in ("signal_bar_extreme_atr", "prev_bar_extreme_atr", "entry_minus_atr"):
         atr_period = stop.get("atr_period", 14)
         _require(_is_int(atr_period) and atr_period >= 1, "stop.atr_period must be a positive integer")
         atr_mult = stop.get("atr_mult", 1.0)
-        _require(_is_number(atr_mult) and atr_mult >= 0, "stop.atr_mult must be a non-negative number")
+        _require(
+            _is_number(atr_mult)
+            and (float(atr_mult) > 0 if stop_kind == "entry_minus_atr" else float(atr_mult) >= 0),
+            "stop.atr_mult must be positive (non-negative for legacy stops)",
+        )
         atr_method = stop.get("atr_method", "sma")
         _require(atr_method in ALLOWED_ATR_METHODS, f"stop.atr_method must be one of {ALLOWED_ATR_METHODS}")
+    if stop_kind == "percent_from_entry":
+        pct = stop.get("pct")
+        _require(_is_number(pct) and 0 < float(pct) <= 100, "stop.pct must be a positive percent <= 100")
+    if stop_kind == "swing_trail":
+        pct = stop.get("pct")
+        _require(_is_number(pct) and 0 < float(pct) <= 100, "stop.pct must be a positive percent <= 100")
+        _require(_is_int(stop.get("pivot", dflt.SWING_PIVOT_LENGTH)) and stop.get("pivot", dflt.SWING_PIVOT_LENGTH) >= 1, "stop.pivot must be a positive integer")
+    if stop_kind == "parabolic_sar":
+        step = stop.get("step", dflt.PARABOLIC_SAR_STEP)
+        max_step = stop.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)
+        _require(_is_number(step) and 0 < float(step) <= 1, "stop.step must be in (0, 1]")
+        _require(_is_number(max_step) and float(step) <= float(max_step) <= 1, "stop.max_step must be in [step, 1]")
 
     target = spec["target"]
     _require(isinstance(target, dict), "target must be a mapping")
@@ -775,6 +853,8 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(_is_int(target.get("pivot", 2)) and target.get("pivot", 2) >= 1, "target.pivot must be a positive integer")
     if target_kind == "range_midpoint":
         _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 2, "target.lookback must be >= 2")
+    if stop_kind == "none" and target_kind in ("r_ladder", "swing_level", "range_midpoint"):
+        _require(False, f"target block {target_kind!r} requires a price stop")
     if target_kind == "r_ladder":
         legs = target.get("legs")
         _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")
