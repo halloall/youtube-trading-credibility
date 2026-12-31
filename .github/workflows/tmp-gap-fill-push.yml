@@ -21,13 +21,12 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Download task patch and apply
+      - name: Download task payload and extract
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 --max-time 600 -X POST -o /tmp/task.patch.gz https://temp.sh/zMmvB/gap_fill_task.patch.gz
-          echo "1a57a473012ced7fad89d778214de413461412ed925811ecf4e5b367fae0aecc  /tmp/task.patch.gz" | sha256sum -c -
-          gzip -dc /tmp/task.patch.gz > /tmp/task.patch
-          git apply --whitespace=nowarn /tmp/task.patch
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 600 -X POST -o /tmp/payload.tgz https://temp.sh/gEQsU/gap_fill_payload_3b55.tgz
+          echo "8b4de23fc38cdf5c543f61c5c485d257c784229eac4bbec4e80aa794153c2818  /tmp/payload.tgz" | sha256sum -c -
+          tar -xzf /tmp/payload.tgz
           git status --short | head -20
 
       - name: Verify and commit task changes
