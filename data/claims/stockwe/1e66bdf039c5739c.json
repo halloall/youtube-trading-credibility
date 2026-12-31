@@ -1,0 +1,79 @@
+{
+  "claim_id": "1e66bdf039c5739c",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "3f5469df69a97020",
+  "source_url": "https://www.stockwe.com/doc/dciobeab2ae9",
+  "published_at": "2026-12-30T17:12:15Z",
+  "title": "GTA-6卖爆仍难撑起股价，Take-Two(TTWO)2027年要靠什么续写下一章？",
+  "language": "zh-Hans",
+  "quoted_text": "最重要的问题是下一代 GTA Online 什么时候推出、能做到多大规模 这比 GTA 6 能卖出多少份更重要 \"他将 Take-Two 列为 2027 年首选股之一 维持\"买入\"评级与 284 美元目标价 据了解 2013 年发售的 GTA 5 其线上模式在主机版上线两周后即推出",
+  "context": "TD Cowen 分析师道格·克鲁茨(Doug Creutz)表示\"对这只股票而言 最重要的问题是下一代 GTA Online 什么时候推出、能做到多大规模 这比 GTA 6 能卖出多少份更重要 \"他将 Take-Two 列为 2027 年首选股之一",
+  "asset_class": "equity",
+  "assets": [
+    "TTWO"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "维持\"买入\"评级与 284 美元目标价",
+  "exit_rule": "维持\"买入\"评级与 284 美元目标价",
+  "stop_rule": null,
+  "target_rule": "维持\"买入\"评级与 284 美元目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "\"他将 Take-Two 列为 2027 年首选股之一",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027 年",
+    "raw": [
+      "2027 年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TTWO",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 284.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "维持\"买入\"评级与 284 美元目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

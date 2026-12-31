@@ -1,0 +1,79 @@
+{
+  "claim_id": "735d41bab2b2edf9",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "3f5469df69a97020",
+  "source_url": "https://www.stockwe.com/doc/dciobeab2ae9",
+  "published_at": "2026-12-30T17:12:15Z",
+  "title": "GTA-6卖爆仍难撑起股价，Take-Two(TTWO)2027年要靠什么续写下一章？",
+  "language": "zh-Hans",
+  "quoted_text": "华尔街分析师给出\"强力买入\"共识评级 而 华尔街 的量化评级与分析师评级则更为谨慎 落在\"持有\"——理由指向估值因子的低分 这种分歧在目标价上体现得更为立体15 个可追溯的独立目标价分布在 262 美元到 330 美元之间 最高与最低相差逾 25% 看多的一方 论据集中在 GTA Online 的长期变现潜力上",
+  "context": "表面上看 华尔街对 Take-Two 的看多几乎一边倒 华尔街分析师给出\"强力买入\"共识评级 而 华尔街 的量化评级与分析师评级则更为谨慎 落在\"持有\"——理由指向估值因子的低分 最高与最低相差逾 25%",
+  "asset_class": "equity",
+  "assets": [
+    "TTWO"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "这种分歧在目标价上体现得更为立体15 个可追溯的独立目标价分布在 262 美元到 330 美元之间",
+  "stop_rule": null,
+  "target_rule": "这种分歧在目标价上体现得更为立体15 个可追溯的独立目标价分布在 262 美元到 330 美元之间",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "25%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TTWO",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 262.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "这种分歧在目标价上体现得更为立体15 个可追溯的独立目标价分布在 262 美元到 330 美元之间"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

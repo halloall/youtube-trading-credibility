@@ -1,0 +1,86 @@
+{
+  "claim_id": "276814ef7fcec135",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "a_YWF3hWDCg",
+  "source_url": "https://www.youtube.com/watch?v=a_YWF3hWDCg",
+  "published_at": "2026-11-23T01:53:48Z",
+  "title": "🚨Market Reversal In Progress?🚨Watch These Levels Monday!",
+  "language": "en",
+  "quoted_text": "So I want to see the market give us confirmation and I'm okay paying extra. That's just part of the strategy here. You want to buy on momentum. Right now, the trend to the downside has not been broken. And people are going to try and guess what Bitcoin is worth, but you can't really do that.",
+  "context": "Now, going back to where we are right now, like I said, we have overhead resistance and if we can actually work our way through this, this is where I would, in my opinion, be more aggressive with a Bitcoin long. So you're going to say, well, that's like 5% by cheaper. But what could happen is we could get a bounce and then it begins ripping back down. So I want to see the market give us confirmation and I'm okay paying extra. That's just part of the strategy here. Right now, the trend to the downside has not been broken. And people are going to try and guess what Bitcoin is worth, but you can't really do that. And you know, not to irritate anybody, but it's just that crypto is not backed by anything. If it's backed by a currency, if it's backed by a hard asset, then there's something behind it. And right now it's just going to be based on supply and demand until we start seeing some regulatory oversight that allows this industry to flourish. But right now it's not looking good. So I would be inclined to take shorts maybe on micro strategy.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "You want to buy on momentum.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4143,
+    4354
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, going back to where we are right now, like I said, we have overhead resistance and if we can actually work our way through this, this is where I would, in my opinion, be more aggressive with a Bitcoin long.",
+  "context_fill_quotes": {
+    "asset": "Now, going back to where we are right now, like I said, we have overhead resistance and if we can actually work our way through this, this is where I would, in my opinion, be more aggressive with a Bitcoin long."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, going back to where we are right now, like I said, we have overhead resistance and if we can actually work our way through this, this is where I would, in my opinion, be more aggressive with a Bitcoin long.",
+      "window": "bounded_1500",
+      "distance_chars": 258
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, going back to where we are right now, like I said, we have overhead resistance and if we can actually work our way through this, this is where I would, in my opinion, be more aggressive with a Bitcoin long.",
+      "window": "bounded_1500",
+      "distance_chars": 258
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

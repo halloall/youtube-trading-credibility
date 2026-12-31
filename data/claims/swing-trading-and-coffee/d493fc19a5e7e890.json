@@ -1,0 +1,100 @@
+{
+  "claim_id": "d493fc19a5e7e890",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "a_YWF3hWDCg",
+  "source_url": "https://www.youtube.com/watch?v=a_YWF3hWDCg",
+  "published_at": "2026-11-23T01:53:48Z",
+  "title": "🚨Market Reversal In Progress?🚨Watch These Levels Monday!",
+  "language": "en",
+  "quoted_text": "We didn't make it all the way down here. The reason I marked this down is because crypto tends to really overreact and it tends to overshoot its targets. So we overshot one target here which is at about 57,500. Now we came down into this area and then we snapped back.",
+  "context": "The way I'm approaching this now is if there's a snapback and it's holding on volume, especially into the close, I might start getting in. Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short. And I do think that there is a possibility, I cannot rule it out that we come back down here to test this point of control down at about 6840. Now Bitcoin is starting to show a decent bounce here and there was an area that I had marked down roughly at about 53, 600. We didn't make it all the way down here. The reason I marked this down is because crypto tends to really overreact and it tends to overshoot its targets. Now we came down into this area and then we snapped back. So we might have a little bit of shorts trapped down here and if we start to see buyers continuing to push it up, I think that majority of the shorts are going to cover right in the middle here. And think of this not just as a line in the sand, think of it as a trading zone because this whole area here had decent trading volume. So we're approaching this area and depending on whether we bounce off of it or we manage to break through it, that's going to say a lot about this bounce. Now, I do want to remind everybody that Bitcoin is below the 200 day moving average and below the 200 day in general, you typically get weaker recoveries.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short.",
+  "exit_rule": "So we overshot one target here which is at about 57,500.",
+  "stop_rule": null,
+  "target_rule": "So we overshot one target here which is at about 57,500.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1829,
+    1987
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short.",
+  "context_fill_quotes": {
+    "entry_condition": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So we overshot one target here which is at about 57,500."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

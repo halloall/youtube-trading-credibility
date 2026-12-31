@@ -1,0 +1,72 @@
+{
+  "claim_id": "4551347219b4f347",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "d018dd41383e0c9a",
+  "source_url": "https://www.stockwe.com/doc/dciob3585379",
+  "published_at": "2026-12-30T15:40:48Z",
+  "title": "甲骨文(ORCL)再举债近160亿美元买AI芯片!融资规模持续膨胀-现金流考验升级",
+  "language": "zh-Hans",
+  "quoted_text": "明显高于此前预期 自由经营现金流缺口可能扩大至约420亿美元 与此同时 公司调整后杠杆率预计在2027财年升至4倍以上 标普还指出 甲骨文可能需要在未来两至三年继续筹集资金 以支持扩张计划",
+  "context": "标普预计 甲骨文2027财年资本开支将达到900亿至950亿美元 明显高于此前预期 自由经营现金流缺口可能扩大至约420亿美元 与此同时 标普还指出 甲骨文可能需要在未来两至三年继续筹集资金 以支持扩张计划",
+  "asset_class": "equity",
+  "assets": [
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "公司调整后杠杆率预计在2027财年升至4倍以上",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "公司调整后杠杆率预计在2027财年升至4倍以上",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": 4.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "ORCL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

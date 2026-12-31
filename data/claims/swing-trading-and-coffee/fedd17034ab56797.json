@@ -1,0 +1,93 @@
+{
+  "claim_id": "fedd17034ab56797",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "AFv2XSw4bpk",
+  "source_url": "https://www.youtube.com/watch?v=AFv2XSw4bpk",
+  "published_at": "2026-11-26T18:08:43Z",
+  "title": "🚨Tom Lee Says Buy, Citadel Says Wait 🚨Here's The Gameplan",
+  "language": "en",
+  "quoted_text": "Now my next pick is Moderna and Moderna came down to the 50 EMA, this purple line and it undercut it and then it snapped back. That is one of the type of plays that I look for. Usually when you come down here you trap a bit of shorts and then buyers push it back up. So my target's on Moderna R242 up 2283.",
+  "context": "The first one here is Micron and I attempted along on Micron previously. It went up and then it began fading again and I stopped out at break even. Now it came down much lower and we have a bit of a trend line going back here. What happened is we dipped below it and then buyers pushed it back up. So we might be in the final phase of this downtrend. You can also put another trend line up here and you can see that we are in the channel and this gives us a lot of upside. Now my next pick is Moderna and Moderna came down to the 50 EMA, this purple line and it undercut it and then it snapped back. That is one of the type of plays that I look for. So my target's on Moderna R242 up 2283. Next is PayPal and I have a position in PayPal and it got trapped on this gap down but then buyers stepped back in. Same story here, we undercut the EMAs and then we came back up and I think this has even more potential for a short squeeze to the upside. Next up is Walmart and here's the deal. We have this flag pattern happening, which is very bullish. This is the poll and this is the flag. This has been a consolidation pattern and we broke out of it. However, what happened is we got some kind of headline about tariffs and that began spooking people out. In these market conditions, I am very cautious and I really want to protect my capital.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So my target's on Moderna R242 up 2283.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6342,
+    6381
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So my target's on Moderna R242 up 2283.",
+  "context_fill_quotes": {
+    "target": "So my target's on Moderna R242 up 2283."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So my target's on Moderna R242 up 2283.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So my target's on Moderna R242 up 2283.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So my target's on Moderna R242 up 2283."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

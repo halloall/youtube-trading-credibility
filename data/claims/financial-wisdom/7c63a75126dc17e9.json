@@ -1,0 +1,88 @@
+{
+  "claim_id": "7c63a75126dc17e9",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "96d2785c35a696d8",
+  "source_url": "https://www.financialwisdomtv.com/post/qqq-trading-strategy-that-beats-the-market-proven-backtest-results",
+  "published_at": "2025-08-18T08:19:02Z",
+  "title": "QQQ Moving Average Strategy: Backtest Results",
+  "language": "en",
+  "quoted_text": "Further Reading Risk Management in Trading: The Foundation of Long-Term Profitability Put This Into Practice These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process. The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework. References and Further Reading",
+  "context": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10289,
+    10385
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+  "context_fill_quotes": {
+    "timeframe": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

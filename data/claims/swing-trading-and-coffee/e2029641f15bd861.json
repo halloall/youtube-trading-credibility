@@ -1,0 +1,93 @@
+{
+  "claim_id": "e2029641f15bd861",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "AFv2XSw4bpk",
+  "source_url": "https://www.youtube.com/watch?v=AFv2XSw4bpk",
+  "published_at": "2026-11-26T18:08:43Z",
+  "title": "🚨Tom Lee Says Buy, Citadel Says Wait 🚨Here's The Gameplan",
+  "language": "en",
+  "quoted_text": "Now, if we lose this area, that's going to be the major red flag for me. And what I'm playing right now is a snapback up to this trend line and then we'll see how the market acts. If it begins to roll over again, then it's time to short this market. Now the spy is nearly identical here. And what I want to point out is we got this zone here.",
+  "context": "We broke out of it once. We tried to come back up, we failed and we came back down. So right now We're testing this area down here, roughly at about 600. And here's why this area is so important. On the right hand side, you can see that we have a lot of volume down here, even more than we had here at the top. And this is the anchored volume profile, which shows you the volume by price. So this helps us spot at which prices we had the most trading volume. Now, if we lose this area, that's going to be the major red flag for me. And what I'm playing right now is a snapback up to this trend line and then we'll see how the market acts. Now the spy is nearly identical here. And what I want to point out is we got this zone here. And this is where we have kind of like a floor from previously up here. We would come down into this area. we would bounce once twice three times and then we finally broke down. So coming into this area you got to watch and see if the market can actually get some steam and push through 723 to 725. If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area. Now let's talk about some of the topics I have going into next week. The first one here is Micron and I attempted along on Micron previously.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5405,
+    5532
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area.",
+  "context_fill_quotes": {
+    "target": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area.",
+      "window": "bounded_1500",
+      "distance_chars": 393
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

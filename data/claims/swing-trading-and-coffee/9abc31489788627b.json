@@ -1,0 +1,95 @@
+{
+  "claim_id": "9abc31489788627b",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "a_YWF3hWDCg",
+  "source_url": "https://www.youtube.com/watch?v=a_YWF3hWDCg",
+  "published_at": "2026-11-23T01:53:48Z",
+  "title": "🚨Market Reversal In Progress?🚨Watch These Levels Monday!",
+  "language": "en",
+  "quoted_text": "So we're approaching this area and depending on whether we bounce off of it or we manage to break through it, that's going to say a lot about this bounce. Now, I do want to remind everybody that Bitcoin is below the 200 day moving average and below the 200 day in general, you typically get weaker recoveries. So there's gonna be quite a bit of work to do here before we get to the upside.",
+  "context": "So we overshot one target here which is at about 57,500. Now we came down into this area and then we snapped back. So we might have a little bit of shorts trapped down here and if we start to see buyers continuing to push it up, I think that majority of the shorts are going to cover right in the middle here. And think of this not just as a line in the sand, think of it as a trading zone because this whole area here had decent trading volume. So we're approaching this area and depending on whether we bounce off of it or we manage to break through it, that's going to say a lot about this bounce. So there's gonna be quite a bit of work to do here before we get to the upside. And that's if you have a long-term thesis on Bitcoin. Now I do have my long-term crypto bags and they're not doing so well. However, something I've learned in crypto is you need to only buy when there is absolute devastation. If you think it can go down to 60, it's going down to 50. So what I'm saying here is we likely have a short-term bottom in Bitcoin.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So we overshot one target here which is at about 57,500.",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2409,
+    2465
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we overshot one target here which is at about 57,500.",
+  "context_fill_quotes": {
+    "target": "So we overshot one target here which is at about 57,500."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So we overshot one target here which is at about 57,500.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So we overshot one target here which is at about 57,500.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So we overshot one target here which is at about 57,500."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

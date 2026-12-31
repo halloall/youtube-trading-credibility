@@ -1,0 +1,90 @@
+{
+  "claim_id": "a4206e5da8069ed5",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "blog",
+  "source_id": "96d2785c35a696d8",
+  "source_url": "https://www.financialwisdomtv.com/post/qqq-trading-strategy-that-beats-the-market-proven-backtest-results",
+  "published_at": "2025-08-18T08:19:02Z",
+  "title": "QQQ Moving Average Strategy: Backtest Results",
+  "language": "en",
+  "quoted_text": "The future belongs to those who can systematically capture the returns of innovation while managing the inevitable volatility. This book shows you exactly how to do both. For those interested in using my breakout method and bespoke scanner, why not join us: https://www.financialwisdomtv.com/service Finding quality stocks breaking out of consolidation: Further Reading",
+  "context": "The evidence is clear: systematic, rule-based strategies consistently outperform buy-and-hold by wide margins, all while significantly reducing risk. Their edge is even greater when compared to high-profile tech funds like ARKK. Instead of paying thousands in fees to underperform the index, investors would do far better learning from the principles in this book. The future belongs to those who can systematically capture the returns of innovation while managing the inevitable volatility. This book shows you exactly how to do both. Finding quality stocks breaking out of consolidation: Further Reading Risk Management in Trading: The Foundation of Long-Term Profitability Put This Into Practice These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process. The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework. References and Further Reading Educational information only. Trading and investing involve risk, including the possible loss of capital.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10289,
+    10385
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+  "context_fill_quotes": {
+    "timeframe": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

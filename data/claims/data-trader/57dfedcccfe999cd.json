@@ -1,0 +1,72 @@
+{
+  "claim_id": "57dfedcccfe999cd",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "bF2IR82aD9I",
+  "source_url": "https://www.youtube.com/watch?v=bF2IR82aD9I",
+  "published_at": "2025-04-21T12:00:27Z",
+  "title": "The BEST Moving Average Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "Here's how most traders do it. First, they'll apply two moving averages with different periods, like the 20 period and the 50 period. When the faster moving average crosses above the slower one, traders usually take it as a signal to buy. If it crosses below, they take it as a signal to sell.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "When the faster moving average crosses above the slower one, traders usually take it as a signal to buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "When the faster moving average crosses above the slower one, traders usually take it as a signal to buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

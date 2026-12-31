@@ -1,7 +1,13 @@
 # Testable claims by channel
 
-Generated: 2026-12-30T17:35:06Z
-Total testable claims: 821
+Generated: 2026-12-31T11:11:06Z
+Total testable claims: 834
+
+## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| be9d4d7f6dda0615 | SPY | daily | entry: Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA and then another close below it. / stop: 5% stop-loss from the entry pri... |
 
 ## Algomatic Trading Database (algomatic-trading-database, web-algomatictrading) - 34 testable
 
@@ -49,6 +55,18 @@ Total testable claims: 821
 | 7388f86b6412614c | SPY | daily | entry: If SPX 3-day RSI < 20 (strongly oversold) and VIX term-structure still in contango, initiate a small short VIX ETF position (or equivalent options spread). / target/exit: Exit when RSI crosses back above ~50, or when term-structure flips into backwardation.(quantifiableedges.com) |
 | b7a254a0e673c208 | SPY | daily | entry: When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s early afternoon (pre-announcement). / target/exit: When SPX closes at a multi-day low before a scheduled Fed meeting, buy SPY at close and hold until next day’s early afternoon (pre-announcement). |
 
+## Algorithmic Trading With Jeff Swanson (algotradingwithjeff, youtube-algotradingwithjeff) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| d54d6563f0a2d75c | SPY | daily | entry: Go long when the closing price is above the 200-bar simple moving average and the 2-period RSI falls below 20 (creator tests ES futures; litmustrade tests SPY daily). / stop: No stops: 'this doesn't have any stops' (creator's baseline Larry Connors version). / exit: Close the trade when the 2-period RSI rises... |
+
+## Critical Trading (criticaltrading, youtube-criticaltrading) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 8679c582a5e702c0 | SPY | daily | entry: Daily long only (creator trades a basket of ETFs; litmustrade tests SPY): Williams %R period 5 below -90 and price above the 200-day moving average. A modified version adds a filter that the MACD histogram (smoothed 5) is at its lowest of the last 5 values. / stop: Stop loss at entry price minus 2 x ATR(20) a... |
+
 ## Data Trader (data-trader, UCwIsRM8qBXobpAnzVJ0c4IQ) - 0 testable
 
 No testable claims.
@@ -88,11 +106,13 @@ No testable claims.
 
 No testable claims.
 
-## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGhVt4-fDDSNPw) - 28 testable
+## 罗尼交易指南 (luoni-trading-guide, UCWRAtzLosbGhVt4-fDDSNPw) - 30 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
+| 068316c27a5d07b9 | GOLD | daily | entry: 对不对 我们昨天说了 如果你日线图继续看多的话 那就是直接日线图开盘 进场就行了 包括在这一天的时候 / stop: 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 / target/exit: 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 |
 | 06c9dd802ffd914c | GOLD | 15m | entry: 就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 / stop: 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 / target/exit: 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置 |
+| 1188e08f8f00aec1 | GOLD | - | entry: 我们好久没讲这个产品了 大多数的做空集中在这几个位置 对吧 前面这个趋势线确定之后 我们集中在这几个位置 / stop: 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 / target/exit: 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 |
 | 7dd7a2e59fa9c354 | GOLD | daily | entry: 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 / stop: 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只 / target/exit: 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | 8bbb9c03af4f2f80 | GOLD | daily | entry: 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 / stop: 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 / target/exit: 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | d81a435260975a9d | GOLD | daily | entry: 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧 / stop: 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 / target/exit: 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式 |
@@ -120,6 +140,18 @@ No testable claims.
 | 7fbcd28d7060e30e | CL | 1h | entry: 关注好吧关注啊这个水平支撑差不多三千五百七附近啊这里是一个非常好去做多的位置极有可能在今天的亚盘欧盘 / stop: 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 / target/exit: 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
 | 8cc20ee4a5e2223e | CL | daily | entry: 的话你的目标就第一在这儿第二在这儿吧如果再掉下来前提再测试你就再去做多回了吧找到关键的位置就行了啊我 / stop: 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 / target/exit: 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
 | 90d132fdb617a4eb | BTC | 4h | entry: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 营的一个阶段等来到区间中部这一片其实是不进场的对吧我们要做的就是下面的多上面的空会了啊这个比特币现阶 / stop: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 / target/exit: M 2 颈线位跌破这根阴线进场那止损最少放这也可以继续持仓目标看到这空单直营多端进场回了吧这是小时候期的然后 |
+
+## Project Trade (projecttrade365, youtube-projecttrade365) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 5775dbac22d9b230 | SPY | daily | entry: Daily, both sides: price above the 200-period SMA -> longs only, price below -> shorts only; buy when RSI(2) closes below 5, sell short when RSI(2) closes above 95; enter at the close of the signal candle. / stop: No stop loss: 'larry connors did not recommend a stop loss on this strategy' and the creator fol... |
+
+## Pursuit of Edge (pursuitofedge, youtube-pursuitofedge) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| f2f52b2c779f8afa | TQQQ | daily | entry: Buy TQQQ at the open when the open is 2% below the close 2 days prior, the prior close is below its 5-period simple moving average, SPY closed down the prior day, and the day is not Friday. / stop: No stop: the code uses only a same-day +4% limit exit and an at-close exit. / target: +4% same-day limit (FillPr... |
 
 ## PyQuant News (pyquant-news, web-pyquantnews) - 28 testable
 
@@ -306,7 +338,7 @@ No testable claims.
 
 No testable claims.
 
-## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 541 testable
+## 投机实验室 (speculation-lab, UCjQfmtuNPsHXVMhK74hFpog) - 544 testable
 
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
@@ -543,6 +575,7 @@ No testable claims.
 | 7f0e337371e892c5 | BTC | daily | entry: 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 / stop: 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 / target/exit: 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点 |
 | 80bc5a02afde1d7a | SPY | daily | entry: 买入价离止损一美元 就买两百五十股 离两美元 就只买一百二十五股 止盈看的是上面的下一条线 / stop: 止损定好仓位也就跟着定了 先定好每笔最多亏多少钱 不管多有把握 这个数都不能改 再看买入价离止损有多远 / target/exit: 这个价要具体到数字 比如在一百美元的支撑上买 收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 |
 | 8108a2bd8c1ae68f | NQ | 1m | entry: 就可以做空 这个小低点被碰过好几次都没破 破了以后就更可靠 他觉得结构突破比位移 K 线更稳 / stop: 比如想赚三十八点 价格离公允价至少得有三十点 因为过了公允价 后面怎么走就全凭运气 止损他不放在图上的高点低点 / target/exit: 冬天晚一个小时 十一点以后 九点半的价格就不能当目标 十一点到下午两点基本没什么成交就不做 |
+| 816f28aeb8e30e83 | BTC | daily | entry: 止损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 / stop: 止损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 / target/exit: 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
 | 81cb57977e80724a | - | daily | entry: 只有跌破这条线才能入场 如果最后一天是高开 然后冲高产生一个高点 回落后跌破当日的开盘价 这时候也可以入场小部分仓位试仓 / stop: 如果价格重新站上前一日K线的收盘价并稳住 做空的逻辑就会失效 这时候必须立刻止损出局 关于什么是站上稳住 / target/exit: 止盈可以在当日收盘的时候先止盈一大部分仓位 剩余部分可以再持有一段博取更高的利润 首阴日的策略不难 |
 | 82db05c8241e1d2a | NQ | daily | entry: 五十 六十一点八 价格掉头往下 跌破二十三点六那条线一跳 就进场做空 一跳就是价格能动的最小一格 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳 / stop: 进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进 / target/exit: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 |
 | 838a3f34c4da7379 | ETH | daily | entry: PEOPLE放量冲过回调里的小平台 他直接进场 5倍杠杆 成交在零点零四七上下 他的解释是 / stop: 三条都满足 等针尖企稳 出了拐点就接 不要一路往下接 止损不能放在虚的位置 要放在实体支撑区再往下一点 / target/exit: 价格冲过了3月的前高零点零七 到零点零七二又砸回零点零六三 他在零点零六五上下减掉了一半 当晚10点 |
@@ -587,6 +620,7 @@ No testable claims.
 | 9c17bc462de14121 | - | weekly | entry: 区间里的三个位置 一是引发结构突破的那个订单块 优先级最高 二是被反向打破、 往往会被回测的突破 / stop: 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 最好同时 / target/exit: 50%以上的区域是溢价区 提供卖出机会 50%以下是折扣区 提供买入机会 交易机会主要关注 |
 | 9cf3bd72ebe969ea | - | 1m | entry: 买衣价格也在下移 一大片红 就可能是有人按买衣价甚至更低在砸盘 说明这次突破有可能是假的 四是价格冲高后明显回落 / stop: 因为下面最近的支撑还在这波起涨的地方 止损可能会放的很远 盈亏比就不合适 要等第一次回调 股价冲上去以后回落几根K线 / target/exit: 他已经开始卖了 几批卖出价分别在二点六、二点三、二点二三和二点一二美元附近 七点半之前 账户里的 |
 | 9de8c230f77bfd60 | NQ | daily | entry: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 / stop: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 / target/exit: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 |
+| 9df88bdbef683fd1 | DIA | 5m | entry: 并且突破了之前标记的高点 这时候应该触发了大多数散户的止损单 或者是突破进场单 但是突破后价格没能延续 / stop: 迅速回落到高点下方 这就是很明显的流动性扫单信号 市场可能在扫出高点上方的止损后 形成了陷阱 / target/exit: 指引设置在被尊重过且推动过价格的低点附近 或者是真正的流动性目标位置 内部或外部的流动性都可以 |
 | a07868e060daaf4b | QQQ | 5m | entry: 价格冲过区间顶 又回踩进这个框 他在框里标了一笔多单 进场两万六千零三十四 止损放在框下面两万六千零二十 / stop: 价格冲过区间顶 又回踩进这个框 他在框里标了一笔多单 进场两万六千零三十四 止损放在框下面两万六千零二十 / target/exit: 冒十四点 目标两万六千零六十二点五 正好一比二 回踩最低离止损只差一点二五点 之后价格涨过了目标 |
 | a0eabd10d2da25f0 | BTC | 15m | entry: 在第三天的时候 他就开始关注一些相关联的山寨 比如河马 那时候它刚启动 第一天翻了一倍 第二天回调十几个点的时候 / stop: 000 但是这堆订单最后一键全平亏了 但是方向没错 如果当时仓位放小一点就 不会那么快触及止损 / target/exit: 最后盈利的幅度还会很可观 止损止盈可以是涨40%止损 跌50%止盈 也就是盈亏比要在1:1以上 |
 | a0f91ce42571b27c | - | 15m | entry: 也按这三种情况说 出了方框的单 止损放在方框另一边的外面 做空放在上沿上面 做多放在下沿下面 / stop: 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 / target/exit: 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
@@ -624,6 +658,7 @@ No testable claims.
 | b3d9bc6b69b8e83f | QQQ | daily | entry: 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 / stop: 成交量也比平时小 整理这一步基本合格 3 月 16 日 股价涨过一百五十三点七二 就进场 止损放在前三天的最低 / target/exit: 离止损只差一块五 第五天收在一百六十四点五九 先卖掉一部分 赚了百分之七 剩下的止损挪到一百五十三点七二 |
 | b3fa448947898597 | - | daily | entry: 就认为要跌 又盲目去做空 可以用直线标记出前一日 k线的收盘价 只有跌破这条线才能入场 如果最后一天是高开 / stop: 如果价格重 新的占上前一日k线的收盘价 并稳住多空的逻辑就会失效 这时候我们必须立刻止损出局 / target/exit: 又占上了前一日k线的收盘价上方 又要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 |
 | b47a9c51044075a8 | - | 5m | entry: 扁平通道 对称三角形和下降三角形这些形态 当价格突破整理区间的时候 就是最理想的买入时机 就是围绕这种典型表现 可以使用5分钟 或一小时的收盘价入场 也可以直接关注日限级别的突破 当价格突破关键价位时立刻买入 / stop: 止损不超过3万 如果预期止损 超过这个数的交易机会 最好就不要参与 他的止损 通常设置在当日最低价附近 / target/exit: 启动就是阶 段一趋势行情启动之后 主声浪肯定要有一个目标位 目标位有可能是压力位 也有可能是整数位等关键位置 |
+| b49703c40981e19c | BTC | daily | entry: 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 / stop: 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 止损可以设置在波段低点附近 / target/exit: 或者关键支撑位下方 止损幅度和止盈幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 |
 | b55a5c670edcb182 | - | weekly | entry: 也按这三种情况说 出了方框的单 止损放在方框另一边的外面 做空放在上沿上面 做多放在下沿下面 / stop: 假突破的单 止损放在冲出去那一下的外面 可以很小 目标不用停在方框对边 可以接着拿 D 里来回做的单 / target/exit: 就看下一个区域 前面没有区域的 比如在历史新高 就把前面那段推动原样复制一份 然后量出目标 |
 | b6303b2784f99fa5 | BTC | 5m | entry: 并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 / stop: 并且严格执行 止损在开单之前就要想好 单子一开出去就挂上 止损没有固定的百分比 就放在进场那个拐点的低点下面 / target/exit: 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 |
 | b6e6ee40b658acfb | CL | 1m | entry: 就把它分成四份 在百分之二十五、五十、七十五各画一条线 开盘缺口不用手画 在 TradingView / stop: 便宜的位置不做空 第三步是找流动性池 也就是止损扎堆的地方 最好认的有两种 一种是两三个高点差不多一样高 / target/exit: 价格到了很容易出现掉头 这也是她经常放止盈的地方 第二步是看价格现在贵还是便宜 把当天的行情从最低点到最高点量一下 |
@@ -852,6 +887,12 @@ No testable claims.
 | 857750b35e730757 | BTC | 1m | entry: 这一点非常值得学 但是钱一抽走 强平价就会往上抬 现在比他的开仓价还高出十八块 十一月十五号清晨 / stop: 但是很多人的止损已经被扫掉了 所以大户的爆仓价在哪里 一定要提前知道 三是刚刚动了什么 加仓了 / target/exit: 下午平掉再接着做空 到了晚上十点 又翻回去做多 忙到十点半 前后开了六次仓 平掉的单子一共亏了四十万美元 |
 | f85a76f2d66ab8df | BTC | 1m | entry: 比特币这一轮大跌也是一样 九月二十三号比特币还在八万四 链上最大的那批大户就已经翻空了 后来价格一路砸到四万零八百 / stop: 两分钟以后价格又弹了回去 但是很多人的止损已经被扫掉了 所以大户的爆仓价在哪里 一定要提前知道 / target/exit: 账面就赚了两千九百万美元 非常的强 他连止盈单都挂好了 要等比特币跌破三万两千四才会触发 跟他对着干的是比特币抄底 |
 
+## Ali Casey | StatOasis (statoasis, web-statoasis) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| c4faf257803f5181 | SPY | daily | entry: SPY daily, long only: close above the 200-day simple moving average; close is the lowest close of the last 7 days (current day included, ties count); buy at the next morning's open. / stop: No stop: 'The rule has no price target and no stop.' / target: No price target. / exit: Sell at the next open after a cl... |
+
 ## 美股大数据 (stockwe, UCZrzu9pvaTEvxITTATBq2fQ) - 0 testable
 
 No testable claims.
@@ -915,6 +956,18 @@ No testable claims.
 | claim_id | asset | timeframe | one-line rule |
 | --- | --- | --- | --- |
 | c1b5c8050ffccf71 | EURAUD | - | entry: Buy Limit Order @ 1.65160 / stop: Stop Loss @ 1.64611 / target/exit: Target Profit @ 1.65707 |
+
+## Trading to Freedom (tradingtofreedom7717, youtube-tradingtofreedom7717) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 721e05b319af70e5 | BTC-USD | 4h | entry: BTC 4-hour: go long when price is above the 200 EMA, Parabolic SAR is below price, and MACD has crossed up, with one of the conditions newly changing; enter at the candle close. Short is the exact opposite (below 200 EMA, SAR above price, MACD crossed down). / stop: Stop at the Parabolic SAR level. / target:... |
+
+## Rayner Teo (tradingwithrayner, web-tradingwithrayner) - 1 testable
+
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 72aa7f42e88b0d5f | SPY | daily | entry: SPY daily, long only: price above the 200-day moving average and 10-period RSI below 30; buy at the next day's open. / stop: Time-based only: exit at the open of the 11th trading day if the RSI has not crossed above 40; no price stop. / exit: Exit when the 10-period RSI crosses above 40 (at the next day's ope... |
 
 ## 已泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 2 testable
 

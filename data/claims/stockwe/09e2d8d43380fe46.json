@@ -1,0 +1,80 @@
+{
+  "claim_id": "09e2d8d43380fe46",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "01f80a301ff55da6",
+  "source_url": "https://www.stockwe.com/doc/dcio196970eb",
+  "published_at": "2026-12-30T15:38:53Z",
+  "title": "瑞银维持Lululemon(LULU)“中性”评级：客户转化回升，但品牌创新与溢价感知下滑",
+  "language": "zh-Hans",
+  "quoted_text": "摊薄每股收益由 13.26 美元降至 8.53 美元、再降至 7.15 美元 其中 2027 财年 EPS 预测 8.53 美元低于市场共识的 9.53 美元 2028 财年 7.15 美元则略高于共识 6.96 美元 92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元 并以倍数分析为主、DCF 估值佐证 这一调查信号与公司近期的业绩轨迹相互印证 Lululemon 2026 财年第二财季(截至 8 月 2 日)净收入同比下降 4% 至",
+  "context": "24.2 亿美元、营业利润下降 13% 至 4.54 亿美元、净利润下滑 11.2% 至 3.29 亿美元 为其近十年来同期营收首次同比下降 临时联席首席执行官兼首席财务官 Meghan Frank 同时下调全年业绩展望 股价在财报后一度开盘暴跌近 20% 截至 12 月 28 日 该股 52 周区间为 89.94 至 215.88 美元 市值约 112 亿美元 已从高位明显回落 瑞银在风险提示中列举了宏观经济恶化、商品策略执行不力带来的时尚风险、天气、库存、来自“运动休闲”新锐 品牌与大型老牌企业的竞争加剧、采购成本上升、关键管理层流失、技术系统升级及汇率波动等下行因素 对投资者而言 短期折扣或许仍能托住销售 但调查所指向的创新与品牌溢价侵蚀 才是决定Lululemon能否重回增长轨道、以及当前估值是否具备吸引力的关键变量 专业的美股量化投研工具 推荐美股大数据 https://Stockwe.com/ 美股大数据 StockWe.com 是一个美国领先的金融和美股信息大数据提供商 紧盯华尔街金融市场和行情 2008年成立于美国硅谷 创始人是前纽约证券交易所资深分析师Ken 联合多位摩根斯坦利分析师 谷歌 Meta工程师利用AI和大数据 配合十多年美股实战经验和业内量化交易模型 每天处理海量股票数据：挖掘潜力大牛股 捕捉期权异动大单 实时主力资金流向、机构持仓变化、川普突发新闻 美股买卖信号第一时间发到您手机APP No Result Found.",
+  "asset_class": "equity",
+  "assets": [
+    "LULU"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元",
+  "stop_rule": null,
+  "target_rule": "92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "摊薄每股收益由 13.26 美元降至 8.53 美元、再降至 7.15 美元 92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "4%",
+      "12 倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "LULU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 92.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

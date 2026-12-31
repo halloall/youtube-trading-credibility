@@ -1,0 +1,101 @@
+{
+  "claim_id": "d27ac0a3b0efdebe",
+  "channel": "投机实验室 (Speculation Lab)",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "1WT2BJgjU54",
+  "source_url": "https://www.youtube.com/watch?v=1WT2BJgjU54",
+  "published_at": null,
+  "title": "邪修版 SpeculationONE 策略指标！！回补率90%的CME缺口有了，监控关键区的大单成交量有了，超好用的订单块和FVG有了！！ #ONE指标",
+  "language": "zh-Hans",
+  "quoted_text": "这就满足空头规则 P线上方就会显示红色三角形 同时信号公证表会亮红灯 第三个FVG公寓价值区和订单快 这两个标记的都是关键价格区 也是可能让价格产生停止行为的位置 FVG是一种价格形态 当价格突然朝一个方向猛冲 会在K线上留下缺口 之后价格通常会回到缺口附近 尝试重新测试或填补 我们可以在缺口附近寻找入场机会 FVG缺口和CME缺口有一些区别 FVG是一种价格行为理论 是技术面上的不平衡 CME缺口是芝加哥商品交易所 比特币期货的交易规则 当周末县货市场大幅波动 但是这时候CME修饰 周一开盘后CME价格就会直接跳空",
+  "context": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "会在K线上留下缺口 之后价格通常会回到缺口附近 尝试重新测试或填补 我们可以在缺口附近寻找入场机会",
+  "exit_rule": null,
+  "stop_rule": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2061,
+    2111
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可",
+  "context_fill_quotes": {
+    "stop": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可",
+      "window": "bounded_1500",
+      "distance_chars": 636
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "会在K线上留下缺口 之后价格通常会回到缺口附近 尝试重新测试或填补 我们可以在缺口附近寻找入场机会"
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

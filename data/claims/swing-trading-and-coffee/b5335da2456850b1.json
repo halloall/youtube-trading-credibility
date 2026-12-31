@@ -1,0 +1,109 @@
+{
+  "claim_id": "b5335da2456850b1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "a_YWF3hWDCg",
+  "source_url": "https://www.youtube.com/watch?v=a_YWF3hWDCg",
+  "published_at": "2026-11-23T01:53:48Z",
+  "title": "🚨Market Reversal In Progress?🚨Watch These Levels Monday!",
+  "language": "en",
+  "quoted_text": "Now we came down into this area and then we snapped back. So we might have a little bit of shorts trapped down here and if we start to see buyers continuing to push it up, I think that majority of the shorts are going to cover right in the middle here. And think of this not just as a line in the sand, think of it as a trading zone because this whole area here had decent trading volume.",
+  "context": "And I do think that there is a possibility, I cannot rule it out that we come back down here to test this point of control down at about 6840. Now Bitcoin is starting to show a decent bounce here and there was an area that I had marked down roughly at about 53, 600. We didn't make it all the way down here. The reason I marked this down is because crypto tends to really overreact and it tends to overshoot its targets. So we overshot one target here which is at about 57,500. Now we came down into this area and then we snapped back. And think of this not just as a line in the sand, think of it as a trading zone because this whole area here had decent trading volume. So we're approaching this area and depending on whether we bounce off of it or we manage to break through it, that's going to say a lot about this bounce. Now, I do want to remind everybody that Bitcoin is below the 200 day moving average and below the 200 day in general, you typically get weaker recoveries. So there's gonna be quite a bit of work to do here before we get to the upside. And that's if you have a long-term thesis on Bitcoin. Now I do have my long-term crypto bags and they're not doing so well.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So we overshot one target here which is at about 57,500.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2409,
+    3298
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So we overshot one target here which is at about 57,500.",
+  "context_fill_quotes": {
+    "target": "So we overshot one target here which is at about 57,500.",
+    "asset": "And that's if you have a long-term thesis on Bitcoin."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So we overshot one target here which is at about 57,500.",
+      "window": "bounded_1500",
+      "distance_chars": 59
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "And that's if you have a long-term thesis on Bitcoin.",
+      "window": "bounded_1500",
+      "distance_chars": 527
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So we overshot one target here which is at about 57,500.",
+      "window": "bounded_1500",
+      "distance_chars": 59
+    },
+    "assets": {
+      "source": "context",
+      "quote": "And that's if you have a long-term thesis on Bitcoin.",
+      "window": "bounded_1500",
+      "distance_chars": 527
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So we overshot one target here which is at about 57,500."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

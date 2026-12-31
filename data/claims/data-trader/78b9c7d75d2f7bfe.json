@@ -1,0 +1,84 @@
+{
+  "claim_id": "78b9c7d75d2f7bfe",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "wbhudlPUNy4",
+  "source_url": "https://www.youtube.com/watch?v=wbhudlPUNy4",
+  "published_at": "2025-02-07T10:00:06Z",
+  "title": "This Indicator PREDICTS Market Bottoms with HIGH Accuracy",
+  "language": "en",
+  "quoted_text": "If we let the chart play out, what happens? The price reverses upwards, as signaled by the indicator. If we had taken a buy position here, that trade would have been very profitable. Let's look at another example. Here we're looking at Tesla stock, and again, the price dips and the indicator flashes green, signaling that this is likely the bottom.",
+  "context": "This indicator could show the exact bottom of every dip with incredible accuracy. Best part? It's completely free to use. Let's see how it works. Here on the Bitcoin chart, the price is seen dipping. Then, the indicator flashes green, signaling that this is likely the bottom and that the price will start to reverse. If we let the chart play out, what happens? The price reverses upwards, as signaled by the indicator.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If we had taken a buy position here, that trade would have been very profitable.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    146,
+    199
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Here on the Bitcoin chart, the price is seen dipping.",
+  "context_fill_quotes": {
+    "asset": "Here on the Bitcoin chart, the price is seen dipping."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Here on the Bitcoin chart, the price is seen dipping.",
+      "window": "bounded_1500",
+      "distance_chars": 221
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Here on the Bitcoin chart, the price is seen dipping.",
+      "window": "bounded_1500",
+      "distance_chars": 221
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

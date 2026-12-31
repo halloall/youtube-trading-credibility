@@ -1,0 +1,82 @@
+{
+  "claim_id": "d6328af31488ebe4",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "556404240abd6c90",
+  "source_url": "https://www.stockwe.com/doc/dcio9a721b09",
+  "published_at": "2026-12-30T15:42:43Z",
+  "title": "花旗：波士顿科学(BSX)WATCHMAN-FLX召回“料无重大财务影响”，维持“中性”评级",
+  "language": "zh-Hans",
+  "quoted_text": "该股周二收跌2.2% 延续年内跌超50%的弱势 花旗估值以2027年预期每股收益14—15倍市盈率推导 给出47美元目标价、区间44—47美元 真正压制股价的不是召回 而是2027“谷底年” 把这次召回放回基本面",
+  "context": "市场反应相对克制但方向偏空 12月29日 FDA预警发布后 波士顿科学午后股价跌1.7%至46.25美元 数据显示 该股周二收跌2.2% 延续年内跌超50%的弱势 花旗估值以2027年预期每股收益14—15倍市盈率推导",
+  "asset_class": "equity",
+  "assets": [
+    "BSX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "区间",
+  "entry_rule": null,
+  "exit_rule": "给出47美元目标价、区间44—47美元",
+  "stop_rule": null,
+  "target_rule": "给出47美元目标价、区间44—47美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "该股周二收跌2.2% 延续年内跌超50%的弱势",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.2,
+    "multiple": 15.0,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "2.2%",
+      "50%",
+      "15倍",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BSX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": 47.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "给出47美元目标价、区间44—47美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

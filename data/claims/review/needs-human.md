@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2026-12-30T17:35:06Z
-Total needs_human claims: 12804
+Generated: 2026-12-31T11:11:06Z
+Total needs_human claims: 13150
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -6666,12 +6666,30 @@ decision:
 
 decision: 
 
+## Data Trader - 1bd296fde8cb42b5
+- confidence: 0.25
+- testability: partly_testable
+- assets: COIN
+- timeframe: -
+- quote: Once you join, just search for Stochastic settings and you'll find it there. Inside I also share trade signals to the members. For example, in one trade, I told the members to buy a coin called Fetch. And just one week later, it shot up 25%.
+
+decision: 
+
 ## Data Trader - 231140f9089d1aad
 - confidence: 0.25
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: 🟢 Gold BUY +59 Pips 🟢 Gold BUY +42 Pips 🟢 Gold BUY +143 Pips Total Gain: +288 Pips = $2,880 per lot traded
+
+decision: 
+
+## Data Trader - 2bbcacdd8b25a6c6
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: People think we only trade Gold inside Prestige. Meanwhile, our Bitcoin SELL from last night ran 🟢+42 pips and closed in PROFIT. Members get the EXACT entry, SL, and TP sent straight to their phones. 🔗 CLICK HERE TO ENTER PRESTIGE FOR FREE
 
 decision: 
 
@@ -6693,12 +6711,30 @@ decision:
 
 decision: 
 
+## Data Trader - 78b9c7d75d2f7bfe
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: If we let the chart play out, what happens? The price reverses upwards, as signaled by the indicator. If we had taken a buy position here, that trade would have been very profitable. Let's look at another example. Here we're looking at Tesla stock, and again, the price dips and the indicator flashes green, signaling that this is likely the bottom.
+
+decision: 
+
 ## Data Trader - 7c9e9f1710315bb9
 - confidence: 0.25
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: GOLD SIGNAL JUST WENT LIVE. 🔗 CLICK HERE TO ENTER PRESTIGE
+
+decision: 
+
+## Data Trader - 9a2628f39a195bc0
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: People think we only trade Gold inside Prestige. Meanwhile, our Bitcoin SELL from last night ran 🟢+42 pips and closed in PROFIT. Members get the EXACT entry, SL, and TP sent straight to their phones. 🔗 CLICK HERE TO ENTER PRESTIGE FOR FREE
 
 decision: 
 
@@ -6783,12 +6819,39 @@ decision:
 
 decision: 
 
+## Data Trader - 2f030158384c229c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This confirms your entry. Once you've got the confirmation, you can place a short trade here. Set your stop loss slightly above the swing high of your entry and aim for a take profit at twice the size of your stop loss. After that, price began to reverse and hits our profit target. Now, here's the thing.
+
+decision: 
+
 ## Data Trader - 373df6fc151932f8
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: First, price broke significantly outside of the value area. Then it formed a pullback but still managed to hold around the level and finally it formed a break of structure in the breakout direction. Once all three conditions are met, we have a valid setup so we can take a buy position. Stop loss goes slightly below the break of structure and take profit is set at 2 R.
+
+decision: 
+
+## Data Trader - 3ebeb551a5e6b265
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And here, we get an upwards crossover, so we enter a long trade. Besides the entry point, the placement of the stop loss is also equally important. We don't want to place it too close where it gets easily triggered, but not too far where we risk taking a big loss.
+
+decision: 
+
+## Data Trader - 3f9b3fe824310821
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, we wait. After a couple more green flashes, the blue line of the stochastic finally hits oversold and crosses above the orange line, confirming our entry. We can take a buy position, place the stop loss near this swing low, and set the take profit at two times the stop loss. As you can see, this is another profitable trade.
 
 decision: 
 
@@ -6801,12 +6864,39 @@ decision:
 
 decision: 
 
+## Data Trader - 476b602b4befed05
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Now since both of the last two crossovers were a success, we can confidently trade the next signal, and right here we get a downwards crossover so we enter a short trade. For our stop loss, place it at an ideal level. In this case, there's a nearby resistance level that we can use as our stop loss placement. For the take profit target, set it at 2 times the size of our stock loss.
+
+decision: 
+
 ## Data Trader - 4b282f4baef43cae
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Since this is a bearish setup, we're looking for price to form lower lows like this. Once all conditions are met, we can take a short position. Stop loss goes slightly above the break of structure and take profit is set at 2 R. And as you can see, price made a sharp move downwards and smashes through our profit target. So notice just how powerful the breakout setup can be.
+
+decision: 
+
+## Data Trader - 577e65c1d99af9a0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Once both signals align, you can enter a by position. Before your stop loss, place it slightly below the last swing low. Set your take profit at 2 times your stop loss. As you can see, the price bounced and hit our profit target. Let's look at another example.
+
+decision: 
+
+## Data Trader - 57dfedcccfe999cd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Here's how most traders do it. First, they'll apply two moving averages with different periods, like the 20 period and the 50 period. When the faster moving average crosses above the slower one, traders usually take it as a signal to buy. If it crosses below, they take it as a signal to sell.
 
 decision: 
 
@@ -6825,6 +6915,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This is the exact same strategy that's generated me consistent and profitable results after day trading for over 7 years. The best part about the strategy is that it's built around a simple three-step framework that anyone can follow before entering a trade. Now, I'm not here to make bold claims without showing you proof.
+
+decision: 
+
+## Data Trader - 6d18c1484e490660
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If all signals are aligned, you can enter a buy position. Next, set your stop loss at the middle line of the order block and aim for a take profit that's twice the size of your stop loss, or you can target another order block above. As you can see, this setup results in a nice profit.
 
 decision: 
 
@@ -6891,6 +6990,15 @@ decision:
 
 decision: 
 
+## Data Trader - aa25cbd39a42e191
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But make sure the candle has closed when the crossover happens. Once both signals align, you can enter a by position. Before your stop loss, place it slightly below the last swing low. Set your take profit at 2 times your stop loss. As you can see, the price bounced and hit our profit target.
+
+decision: 
+
 ## Data Trader - bc8e529b13f27519
 - confidence: 0.2
 - testability: not_testable
@@ -6909,12 +7017,39 @@ decision:
 
 decision: 
 
+## Data Trader - ca3ca60a0ffb9578
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But look at where the crossover happened. Price had already gone up a lot. And if you bought at that point just because you followed the crossover signal, it's not a good risk to reward trade. And right after that, price drops. So trading the moving average this way will result in many bad trades.
+
+decision: 
+
 ## Data Trader - cf2bebef62249064
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Now, once we've determined the high time frame structure, we move to the next step of the SLC system, which is marking the levels. To mark the levels, I'm going to drop back to the 5-minute time frame, because that's where I'll actually enter my trades. Now, the key to marking levels is you want to mark strong levels where price is the highest chance of reacting to.
+
+decision: 
+
+## Data Trader - d9ae33788c9b2a63
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The best way to place a stop loss, in my case, is to find a support or resistance level that's close to our entry price. In this example, there's a clear resistance level here, which makes it a reasonable spot to place our stop-loss. For our take profit target, we could set it at 2 times the size of our stop-loss.
+
+decision: 
+
+## Data Trader - db142adcdb5e068f
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The best way to place a stop loss, in my case, is to find a support or resistance level that's close to our entry price. In this example, there's a clear resistance level here, which makes it a reasonable spot to place our stop-loss. For our take profit target, we could set it at 2 times the size of our stop-loss. And as you can see, price hits our profit target.
 
 decision: 
 
@@ -6945,12 +7080,30 @@ decision:
 
 decision: 
 
+## Data Trader - ec8279c683c4a0e6
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: We don't want to place it too close where it gets easily triggered, but not too far where we risk taking a big loss. The best way to place a stop loss, in my case, is to find a support or resistance level that's close to our entry price. In this example, there's a clear resistance level here, which makes it a reasonable spot to place our stop-loss.
+
+decision: 
+
 ## Data Trader - edc5282a5c225b1d
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: And this small difference alone can drastically improve the accuracy of your trades. And once everything is aligned, we open a long position. The stop loss goes slightly below the demand level, and we can set a take profit target of 2R. And in this example, price moved up and hit our take profit level perfectly. So, you can see just how powerful the SLC trading system is.
+
+decision: 
+
+## Data Trader - f6eecf22435de8a5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now let's check the second one, which is a downwards crossover. If we had entered a short trade here, it also would have been a successful trade since the price went down significantly. Currently, the last two crossovers have been a success, which tells us that in this specific chart and timeframe, crossover signals are reliable, so we can look to trade the next signal.
 
 decision: 
 
@@ -6990,12 +7143,30 @@ decision:
 
 decision: 
 
+## Data Trader - 443219bcc6fd85db
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Like in this example, price broke out above the moving average, making traders think a trend reversal is coming, only for it to reject and come back downwards. So, while a breakout could show early signs of a trend reversal, it's not a good idea to use it as an entry trigger. there are better ways to trade it.
+
+decision: 
+
 ## Data Trader - 4df3c07e204ca1d9
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: So we just let the price run and look for another setup. Later price crosses below the value area low. then forms another pullback, but this time it managed to hold there, which means this is a potential bearish setup. So now we move to the final step, which is to look for a break of structure. Since this is a bearish setup, we're looking for price to form lower lows like this.
+
+decision: 
+
+## Data Trader - 58db9b51b5c38c58
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Shortly after, the orange line crosses above the blue line, confirming a possible bounce at this point, and right after that happens, price bounced back upwards, continuing the trend. So as long as you spot a downwards movement, whether it's a pure downtrend or just pullback in an uptrend, the strategy is still effective.
 
 decision: 
 
@@ -7014,6 +7185,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Now, some of you might ask, "What makes manipulation so unique? Why do we use this concept as our strategy?" The reason is because manipulation often signals that price has bottomed out and is usually followed by a strong reversal after, which means if we can properly time our entry during a manipulation move, we could potentially capture a large price move, giving us a good risk to reward trade.
+
+decision: 
+
+## Data Trader - 700c10f915eacd60
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This helps you get a sense of where price might go next over the long term. A lower setting, like the 20-period moving average, helps you identify the short-term trend, which gives an idea of where price might move next in the short term. Now, something in the middle, like the 50-period, could be used to identify medium term trend.
 
 decision: 
 
@@ -7053,6 +7233,15 @@ decision:
 
 decision: 
 
+## Data Trader - ac1b164d8f6265dc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When the faster moving average crosses above the slower one, traders usually take it as a signal to buy. If it crosses below, they take it as a signal to sell. While that sounds simple, trading it this way will almost guarantee you lose money fast, because in real market conditions, the signals won't be accurate.
+
+decision: 
+
 ## Data Trader - dad9adcc3fd38236
 - confidence: 0.15
 - testability: partly_testable
@@ -7062,12 +7251,57 @@ decision:
 
 decision: 
 
+## Data Trader - f06ea8456db12f60
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What it does is smooth out price movement, making it easier for us to read the overall trend. Now, depending on its settings, moving averages can help you identify different types of trends. For example, a higher setting, like the 200-period moving average, is used to identify the long-term trend of the asset. This helps you get a sense of where price might go next over the long term.
+
+decision: 
+
+## Data Trader - f50e6cae4c6a5940
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But that doesn't mean it's limited to finding reversals. You can also use it for trend continuations as well. For example, here we can see the price was in an uptrend before forming a minor pullback. Looking at the VIX fix, it flashes green, and the blue stochastic line is in the oversold zone.
+
+decision: 
+
+## Data Trader - 022f808ba687ae0a
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Let's look at another example. Here, we see the price moving down, and the indicator gives the first green signal. However, the stochastic isn't in the oversold zone yet, meaning no entry. So, we wait. After a couple more green flashes, the blue line of the stochastic finally hits oversold and crosses above the orange line, confirming our entry.
+
+decision: 
+
+## Data Trader - 189eeb18b13245ec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Then you want to check how those two crossovers would have performed if you had traded the signal. Would you have made a profit or had taken a loss? Let's start with the first crossover here, which was an upwards crossover, meaning we would have taken a buy or a long trade. But look at what happened after. Price instead reversed and dropped hard.
+
+decision: 
+
 ## Data Trader - 1e7e936216f3691d
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Now, the reason we must determine the structure early on is because it will determine the direction of our trades. If the structure is in an uptrend, then we only look for long trades. And if the structure is in a downtrend, then we only look for short trades. An analogy for this is like swimming in a river.
+
+decision: 
+
+## Data Trader - 228906c3147849b6
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This first one is a downwards crossover, meaning we would have entered a short trade. And eventually, price dropped significantly, but if we look at our original entry, you'll notice that the price did went up briefly before the actual drop happened.
 
 decision: 
 
@@ -7098,6 +7332,42 @@ decision:
 
 decision: 
 
+## Data Trader - 7ef7c90c3c3fc502
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Now looking at the second signal, it was an upwards crossover so we would have entered long, and eventually price rallied higher, so this counts as a successful crossover. Now since both of the last two crossovers were a success, we can confidently trade the next signal, and right here we get a downwards crossover so we enter a short trade. For our stop loss, place it at an ideal level.
+
+decision: 
+
+## Data Trader - 820098ea720b0850
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: First, we want to wait for the VIX fix to show a green signal, like in this example. Next, look at the Stelcastic Oscillator and make sure that the blue line crosses into the oversold levels, which is marked by this line here. Now, for your entry point, wait for the blue Stelcastic line to cross above the orange line, like this. But make sure the candle has closed when the crossover happens.
+
+decision: 
+
+## Data Trader - 835e4499926c88c5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Second problem is, when you're trading it live, you might notice the indicator has a tendency to display multiple green flashes, signaling that the market is bottoming. Eventually, the price does bounce. But how are we supposed to know exactly when to buy if the indicator displays multiple flashes? To solve these problems, you have to combine the VIX fix with another indicator. Here's how.
+
+decision: 
+
+## Data Trader - 8a05d7a49285ff5f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Once you've got the confirmation, you can place a short trade here. Set your stop loss slightly above the swing high of your entry and aim for a take profit at twice the size of your stop loss. After that, price began to reverse and hits our profit target. Now, here's the thing.
+
+decision: 
+
 ## Data Trader - 95a284157fadfac7
 - confidence: 0.1
 - testability: not_testable
@@ -7116,12 +7386,30 @@ decision:
 
 decision: 
 
+## Data Trader - d65a374602347c15
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: However, the stochastic isn't in the oversold zone yet, meaning no entry. So, we wait. After a couple more green flashes, the blue line of the stochastic finally hits oversold and crosses above the orange line, confirming our entry. We can take a buy position, place the stop loss near this swing low, and set the take profit at two times the stop loss.
+
+decision: 
+
 ## Data Trader - d6a27be2f590ee96
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: ‼️Join Members making $50~$100 a DAY copying our trades inside Prestige. Only takes 10 minutes from registering to joining us and making money. 🔗 CLICK HERE TO ENTER PRESTIGE FOR FREE
+
+decision: 
+
+## Data Trader - db3d8390bdd727bf
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Once it's applied, you can also choose to customize the settings, but I found that the default settings work best anyway, so just leave it as they are. So, what exactly is this indicator and how does it work? In short, the Vix-Vix is an indicator designed identify potential market bottoms by analyzing volatility in the market. It works on any asset, whether it's stocks, crypto, or forex.
 
 decision: 
 
@@ -11202,6 +11490,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f92f0934721a4fc0
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: Let me walk you through three powerful strategies from the book, starting with the simplest and most elegant approach: Strategy One: The 225-Day Moving Average System This couldn't be more straightforward. When QQQ's price crosses above its 225-day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025?
+
+decision: 
+
 ## Financial Wisdom - a82ae384e9242102
 - confidence: 0.55
 - testability: partly_testable
@@ -11211,12 +11508,39 @@ decision:
 
 decision: 
 
+## Financial Wisdom - dc82d6625bc68d10
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: This could be one of the most beneficial videos for anyone serious about systematic investing in tech stocks. A simple 200-day moving average strategy on QQQ delivered 791% returns versus just 428% for buy-and-hold over a 24-year period from 2000 to 2024. That's nearly double the performance, with only a 28.6% maximum drawdown compared to a devastating 83% drawdown for passive investors.
+
+decision: 
+
+## Financial Wisdom - dd0fe6dffbd5a52e
+- confidence: 0.55
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Strategy One: The 225-Day Moving Average System This couldn't be more straightforward. When QQQ's price crosses above its 225-day moving average, you buy. When it crosses below, you sell and move to cash. That's it. The results over 25 years from January 2000 to February 2025? This simple system delivered 1,061% returns versus 628% for buy-and-hold.
+
+decision: 
+
 ## Financial Wisdom - 1bc550f09ec78ed4
 - confidence: 0.5
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: That distinction matters: an extreme reading can persist or become more extreme, and a stock that has fallen sharply is not automatically cheap or ready to bounce. Counter-trend trading requires a defined invalidation level, conservative sizing and an exit plan suited to a faster move. Position Sizing: The Difference Between Exposure and Risk
+
+decision: 
+
+## Financial Wisdom - 3ccfd64d6c400835
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The range then narrowed considerably, eventually creating a very tight area before the breakout. Entry near the breakout allowed a stop loss of approximately 2%. Because the stock’s ADR exceeded 10%, the 10-day EMA was used as the trailing exit. The eventual return produced a reward-to-risk ratio of approximately 85:1. This is the type of trade that can transform an entire year’s performance.
 
 decision: 
 
@@ -11247,6 +11571,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - af61d162e6209b60
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Price tightened directly around the rising 10-day EMA and produced an inside candle immediately before the breakout. The trade offered approximately 1.5% initial risk. Because ADR remained below 10%, the 20-day EMA was used as the trailing stop. The stock advanced around 135%, producing approximately 90 times the initial risk. Case Study: NESR
+
+decision: 
+
 ## Financial Wisdom - b0485d5356391544
 - confidence: 0.5
 - testability: partly_testable
@@ -11274,12 +11607,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - f31dfb9e5a1b0744
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It then formed an orderly base while surfing the 10-day EMA. Price became progressively tighter, eventually creating an inside candle immediately before the breakout. The initial risk was approximately 2.5%. Using a close below the 20-day EMA as the exit, the trade would have generated approximately 103%. That represents around 41 times the initial risk. Historical Five-Star Example: CVNA
+
+decision: 
+
 ## Financial Wisdom - 1bc242705e813b82
 - confidence: 0.45
 - testability: partly_testable
 - assets: QQQ
 - timeframe: 1h
 - quote: As always, the collective results across many trades matter more than the outcome of any single trade. Remember too that this strategy is part of a broader collective approach. Although the hourly strategy missed this period, it's highly likely that our breakout or longer term trades would have benefited. Now let's look at a more recent period and the benefits of reducing losses.
+
+decision: 
+
+## Financial Wisdom - 2407fa3aaa18f4b0
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Can a simple moving average beat buying and holding QQQ? Here are the rules and backtest results from Leslie Masonson's book, plus two other strategies he tests. Discover a Powerful QQQ Trading Strategy That Consistently Outperforms the Market Introduction to QQQ Trading
 
 decision: 
 
@@ -11325,6 +11676,24 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: When momentum stalls and a stock loses its daily nine or 21 EMA, it drops to the mediocre list. And when it breaks the 50 EMA or the weekly nine EMA and prints lower highs, it falls to the lagging list, which is where his short candidates live.
+
+decision: 
+
+## Financial Wisdom - 7c63a75126dc17e9
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: weekly
+- quote: Further Reading Risk Management in Trading: The Foundation of Long-Term Profitability Put This Into Practice These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process. The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework. References and Further Reading
+
+decision: 
+
+## Financial Wisdom - a4206e5da8069ed5
+- confidence: 0.45
+- testability: partly_testable
+- assets: QQQ
+- timeframe: weekly
+- quote: The future belongs to those who can systematically capture the returns of innovation while managing the inevitable volatility. This book shows you exactly how to do both. For those interested in using my breakout method and bespoke scanner, why not join us: https://www.financialwisdomtv.com/service Finding quality stocks breaking out of consolidation: Further Reading
 
 decision: 
 
@@ -11400,12 +11769,39 @@ decision:
 
 decision: 
 
+## Financial Wisdom - cf2a1e478df9e41e
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Monte Rosa Therapeutics had already gained close to 80% before forming a short, tight consolidation. The pattern did not fully satisfy the standard two-week duration, but the stock showed unusual reluctance to decline. Price tightened directly around the rising 10-day EMA and produced an inside candle immediately before the breakout. The trade offered approximately 1.5% initial risk.
+
+decision: 
+
 ## Financial Wisdom - e21b631a90d8e5d6
 - confidence: 0.4
 - testability: partly_testable
 - assets: QQQ
 - timeframe: weekly
 - quote: Why Timely Action Matters on a One-Hour Strategy The strategy is built and evaluated on the one-hour NASDAQ-100 chart. That makes execution timing more important than it would be for a weekly or monthly process: waiting several hourly bars can materially change the price received at both entry and exit. Applying equal delays to every entry and exit shows how rapidly that timing cost can compound.
+
+decision: 
+
+## Financial Wisdom - 0594ffee01dd1957
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The stock advanced around 135%, producing approximately 90 times the initial risk. Case Study: NESR National Energy Services Reunited advanced roughly 100% before forming an orderly consolidation. The price surfed the 20-day EMA before compressing into a narrow range. The breakout initially offered approximately 1% risk. Allowing for slippage, the study assumed around 2%.
+
+decision: 
+
+## Financial Wisdom - 1a653e1bece83bfa
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The price surfed the 20-day EMA before compressing into a narrow range. The breakout initially offered approximately 1% risk. Allowing for slippage, the study assumed around 2%. The stock eventually gained approximately 110% before closing below the 20-day EMA. That created a reward-to-risk ratio near 55:1. Market Conditions Still Matter
 
 decision: 
 
@@ -11436,6 +11832,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 7a501a51b67e5a08
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Volume confirms supply exhaustion Risk must always be defined first My Brokerage Account (Interactive Brokers) - Low cost trading broker My Breakout Scanner - Find stocks contracting and breaking out My FREE Strategy Blueprint - https://www.financialwisdomtv.com/service Put This Into Practice
+
+decision: 
+
+## Financial Wisdom - 9101a6ff337b120b
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Over the 14-year period from 2011 to 2025, it produced 4,067% returns with a 69.9% maximum drawdown, compared to buy-and-hold's 10,806% return but devastating 81.7% drawdown. The strategy gave you 38% of buy-and-hold's return while reducing maximum loss by 12 percentage points, which is not much on a risk-adjusted basis. Strategy Two: The Seasonal Switching System
+
+decision: 
+
 ## Financial Wisdom - bed0637ba52acbe0
 - confidence: 0.35
 - testability: partly_testable
@@ -11463,6 +11877,42 @@ decision:
 
 decision: 
 
+## Financial Wisdom - c9e75c2783a505a1
+- confidence: 0.35
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Since its inception in March 1999, QQQ has delivered 1,233% returns through February 2025, dramatically outperforming the S&P 500's 377% and the Dow's 359% over the same 26-year period. The ProShares UltraPro QQQ, known as TQQQ, provides triple leverage to the Nasdaq-100 Index. This means when QQQ rises 1%, TQQQ typically gains 3%.
+
+decision: 
+
+## Financial Wisdom - ca03ec385103b6a9
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Yes. The same principle applies to position sizing, exposure concentration, and risk scaling. Published by FinancialWisdomTV.com Leverage | Volatility Regimes | Rules-Based Risk Management FW Breakout Scanner: Risk Management in Trading: The Foundation of Long-Term Profitability Trading Psychology & Realistic Expectations Time-Tested Trading Strategies: What Actually Works
+
+decision: 
+
+## Financial Wisdom - 3c89761d9345b776
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The Standard Exit Framework Qullamaggie often recommends selling between one-third and one-half of the position within three to five days. The remaining shares can then be trailed using a close below the 10-day EMA. This approach allows traders to realise some profit quickly while still retaining exposure to a potentially significant trend.
+
+decision: 
+
+## Financial Wisdom - 3dfc361d369bb620
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Focus on Risk Management What separates Masonson's work from typical trading books is the relentless focus on risk management and systematic execution. Every strategy includes specific entry rules, exit criteria, position sizing guidelines, and maximum drawdown parameters. This isn't gambling it's engineering superior risk-adjusted returns through disciplined methodology.
+
+decision: 
+
 ## Financial Wisdom - 451af3ee532ddf97
 - confidence: 0.3
 - testability: partly_testable
@@ -11481,12 +11931,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4b03d8ab297b6526
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: You never know for certain. Look for a higher low followed by a higher high, improving momentum and more stocks in the group taking part. Set the level that would prove you wrong in advance. Should I buy the strongest theme or the most beaten down? They are different styles with different risks. Breakout and trend-following methods usually favour strength.
+
+decision: 
+
 ## Financial Wisdom - 50b81b387391add6
 - confidence: 0.3
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: He describes consolidations commonly lasting two weeks to two months, with price supported by rising 10-, 20- or sometimes 50-day moving averages. These are framework characteristics, not a guarantee that any qualifying chart will work. Entry can be taken through the daily breakout level or an opening-range high. His published examples discuss one-, five- and sixty-minute opening ranges
+
+decision: 
+
+## Financial Wisdom - 556a154508895f12
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: Published by FinancialWisdomTV.com Trading Education | Risk Management | Trading Psychology Put This Into Practice These ideas become more useful when selection, entry, stop placement, position sizing and trade management form one repeatable process. The Financial Wisdom Trading Blueprint connects those decisions in a practical weekly framework. Further Reading
 
 decision: 
 
@@ -11532,6 +12000,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: The transferable ideas are broader: scan a defined universe, organise candidates by strength, identify the price that invalidates the idea, size the position from that risk and review the result. Those steps can also be adapted to a weekly-chart approach with fewer decisions and different entry and stop rules.
+
+decision: 
+
+## Financial Wisdom - 9806ae5f43379648
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: He competes in the United States Investing Championship, creates award-winning trading content and has been featured in Technical Analysis of Stocks & Commodities. Further resources: Our FREE Breakout Trading Strategy E-Book The Ultimate Trading Guide – Complete Trading Guide for All Skill Levels VWAP Indicator – Maximum Trading Gains Using Price, Time & Volume
 
 decision: 
 
@@ -11589,6 +12066,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - d0955bef7e555794
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: His backtesting reveals that when QQQ's price remains above these moving averages in proper alignment, the trend is solidly bullish. MACD Indicator: This identifies momentum shifts and trend changes. Masonson emphasises that the most reliable MACD signals occur far from the zero line, not during the frequent whipsaws near neutral territory.
+
+decision: 
+
 ## Financial Wisdom - daff10499749cbfd
 - confidence: 0.3
 - testability: partly_testable
@@ -11622,6 +12108,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: Buy the stock and sell exactly one year later. This produced a reported CAGR of approximately 13.5%. Buy when a stock jumps into a 90+ StockRank. Sell on the first weekly reading below 80. This improved performance significantly. The basic 90/80 framework reportedly generated around 16.5% net, while the optimised 20-stock portfolio achieved approximately 18.3% net CAGR.
+
+decision: 
+
+## Financial Wisdom - a7ac47dd07a630cb
+- confidence: 0.25
+- testability: partly_testable
+- assets: EURUSD
+- timeframe: -
+- quote: Example: EUR/USD - EUR = base currency - USD = quote currency When you buy EUR/USD, you are: Buying euros Selling U.S. dollars
 
 decision: 
 
@@ -11685,6 +12180,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Does Qullamaggie buy before a breakout? His published guide discusses anticipation but prefers the breakout or opening-range trigger. Anticipation is a different entry rule and should be evaluated separately. Does Martin Luk buy every dip into a moving average? The approach discussed here looks for strength, a planned support area and recovery. A moving-average touch alone is not confirmation.
+
+decision: 
+
+## Financial Wisdom - 0f73770b0b3ab41e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The stock then tightened again between the 10-day and 20-day EMAs, formed higher lows and eventually broke out on strong volume. The second entry carried approximately 2% risk. Using the adapted exit method from the study, the trade would have produced an approximate 87% return. This example perfectly illustrates the mathematics behind the strategy. The first failure was small.
 
 decision: 
 
@@ -11769,6 +12273,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 30389289c0414c08
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The theme rose about 147% at its peak, then made a lower high, then fell sharply. From the peak to the recent low it lost more than 40% of its value, even though it is still up about 49% over 52 weeks. It has now bounced about 7% from the low and climbed back above the short falling trendline. The long line from the start of the period is still holding.
+
+decision: 
+
 ## Financial Wisdom - 32c7d84274b56d62
 - confidence: 0.2
 - testability: not_testable
@@ -11820,6 +12333,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Analysts adjusted forecasts upward incrementally. The market slowly absorbed the new reality. Eventually, the rising share price reduced the Value component enough for the overall StockRank to fall below 80. Under the 90/80 Rule, that would have triggered the exit after an extraordinary gain. Case Study: Rolls-Royce Rolls-Royce provides a useful large-cap example.
+
+decision: 
+
+## Financial Wisdom - 39ac995ef158d8bf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In these circumstances, the structure may still provide a favourable opportunity even if it does not satisfy the full two-week requirement. The quality of the price action matters more than following an arbitrary timeframe perfectly. How to Enter the Breakout The standard entry occurs as price crosses the descending trendline or resistance level formed during the consolidation.
 
 decision: 
 
@@ -11886,6 +12408,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 4dac30f1a52643f9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Scan for tight consolidations with momentum FW Stock scanner identifies reduced volatility contractions: By stacking quality + momentum + structure, probability shifts meaningfully in your favour. This is also why we built our bespoke breakout scanner — to systematically surface VCP-style setups without hours of manual charting. Risk Management Comes First No pattern guarantees success.
+
+decision: 
+
 ## Financial Wisdom - 52101e5a9de6beb4
 - confidence: 0.2
 - testability: not_testable
@@ -11931,6 +12462,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 5e12a667b5a352ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Ignoring Volume Price without volume context is incomplete information. Buying Too Early Entering before the final contraction completes often leads to unnecessary drawdowns. Oversizing Even high-quality setups fail. Risk management is non-negotiable.
+
+decision: 
+
 ## Financial Wisdom - 5feaadd5b00d5dc2
 - confidence: 0.2
 - testability: not_testable
@@ -11967,12 +12507,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 6a7a08dd7dcf6ab1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Note that a high score does not mean a good entry today. In the same screener view their entry scores were low and their risk scores were close to zero, which is a warning that prices may be extended. Waiting for a new base or an orderly pullback is a reasonable response. The guide to finding strong stocks before they break out explains that process. Semiconductors: a possible turnaround
+
+decision: 
+
 ## Financial Wisdom - 6cec58f29712c074
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Rather than chasing extended stocks, VCPs allow traders to identify periods where volatility contracts before expanding into a new trend. This naturally creates: Practical Checkpoint Define the setup, entry and invalidation level before acting. Compare the potential payoff with risk-reward planning. Set the trade size using consistent position-sizing rules. Lower-risk entries
+
+decision: 
+
+## Financial Wisdom - 6ebea8cb0786449a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From Analysis to Execution: Using Technical Analysis Once directional bias is established through fundamentals, technical analysis helps traders time entries and manage risk. Support and Resistance These are key price levels where buying or selling pressure historically emerges. Broken levels often reverse roles, creating tradeable opportunities. Trend Structure (Dow Theory)
 
 decision: 
 
@@ -11991,6 +12549,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Risk management remained central throughout the study. Ideally: Standard stop = handle low However, if the handle exceeded approximately 10% risk, the stop was tightened to the low of the breakout candle. This maintained logical protection whilst preventing excessively wide stop losses. Winning positions were managed objectively using exponential moving averages. Fast-moving stocks (ADR ≥10%)
+
+decision: 
+
+## Financial Wisdom - 76d47903fb35c1a9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: During the base, price repeatedly found support around the 20-day EMA. The range then narrowed considerably, eventually creating a very tight area before the breakout. Entry near the breakout allowed a stop loss of approximately 2%. Because the stock’s ADR exceeded 10%, the 10-day EMA was used as the trailing exit. The eventual return produced a reward-to-risk ratio of approximately 85:1.
 
 decision: 
 
@@ -12057,6 +12624,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 83ef1cf6616b0721
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All four have relative strength readings of 88 or more. Note that a high score does not mean a good entry today. In the same screener view their entry scores were low and their risk scores were close to zero, which is a warning that prices may be extended. Waiting for a new base or an orderly pullback is a reasonable response.
+
+decision: 
+
 ## Financial Wisdom - 849db3999bf6157e
 - confidence: 0.2
 - testability: not_testable
@@ -12072,6 +12648,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Calculate position size only after entry and stop are known. If account risk is £500 and the planned risk per share is £5, the theoretical maximum is 100 shares before considering gaps, slippage, currency and portfolio exposure. The guides to stop-loss placement and position sizing explain those controls in greater depth. Why High Tight Flag Breakouts Fail
+
+decision: 
+
+## Financial Wisdom - 8778326686d7b82d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The useful part is what happened on the way. After a high around 99% above its starting point, the theme pulled back about 14% to roughly 72%. It held near the rising trendline, then broke the short falling line and went on to a new high. That sequence is what a continuation looks like: trend, pause, then expansion. It does not mean the theme is cheap or safe.
 
 decision: 
 
@@ -12111,6 +12696,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 9526d0abfe2c2689
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Volatility Contraction Pattern (VCP) solves that problem. Popularised by Mark Minervini, the VCP is a price-based structure that identifies periods where volatility tightens, selling pressure dries up, and institutions quietly accumulate shares before a powerful breakout. When executed correctly, it offers exceptional reward-to-risk opportunities with clearly defined invalidation points.
+
+decision: 
+
 ## Financial Wisdom - 965b1243d3fdb9cd
 - confidence: 0.2
 - testability: not_testable
@@ -12147,12 +12741,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 9f9b546365d140d6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One of the greatest strengths of Qullamaggie’s approach is the small amount of risk required when entries are executed precisely. Many failed trades are stopped within approximately 1% to 5% of the entry price. For example, a trader using a 25% portfolio position with a 2% stop is risking approximately 0.5% of the overall account. That controlled downside creates considerable room for error.
+
+decision: 
+
 ## Financial Wisdom - a55b575a82e9a5df
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Managing Risk with Entry Tactics Entry tactics are about managing risk. Every setup should have a clearly defined entry point and a logical stop loss. The book details tactics like the Key Support Level Reclaim, which can be executed using trendlines as well as moving averages, Consolidation Pivot Breakout, which allows entry before the traditional pivot is taken out, and Moving Average Pullback,
+
+decision: 
+
+## Financial Wisdom - a7564eaf0afa0902
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Before the consolidation, the stock had already advanced more than 200%. It then formed an orderly base while surfing the 10-day EMA. Price became progressively tighter, eventually creating an inside candle immediately before the breakout. The initial risk was approximately 2.5%. Using a close below the 20-day EMA as the exit, the trade would have generated approximately 103%.
 
 decision: 
 
@@ -12291,6 +12903,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - d1cf4b71af07a995
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Identify the primary trend on higher timeframes. Use trendlines to define structure. Wait for pullbacks or secondary trend breaks. Enter with defined risk. Manage trades systematically. This approach emphasises structure, confirmation, and discipline, not constant activity. Platform Setup and Execution
+
+decision: 
+
+## Financial Wisdom - d1f93cecccc1216f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Set the level that would prove you wrong in advance. Should I buy the strongest theme or the most beaten down? They are different styles with different risks. Breakout and trend-following methods usually favour strength. Buying weak themes means acting before the trend has changed, which calls for smaller positions and more patience. How often should I review themes?
+
+decision: 
+
 ## Financial Wisdom - d213c995c34f0851
 - confidence: 0.2
 - testability: not_testable
@@ -12399,6 +13029,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - dfba330362b813cd
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: When a major industry theme attracts capital, several related companies may produce similar breakout structures. Case Study: ANRO Alto Neuroscience advanced close to 100% before entering its consolidation. During the base, price repeatedly found support around the 20-day EMA. The range then narrowed considerably, eventually creating a very tight area before the breakout.
+
+decision: 
+
 ## Financial Wisdom - dfe72ffdbb23f07b
 - confidence: 0.2
 - testability: not_testable
@@ -12432,6 +13071,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: in reality however, the opposite often happens. When these failed trades happen several times consecutively in a short period, the trader becomes disillusioned, and realisation confirms a psychological gap, from assuming they accepted the risk, to disbelief when a series of failed trades occur.
+
+decision: 
+
+## Financial Wisdom - e77f8b9535cd2071
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: This is the type of trade that can transform an entire year’s performance. Case Study: GLUE Monte Rosa Therapeutics had already gained close to 80% before forming a short, tight consolidation. The pattern did not fully satisfy the standard two-week duration, but the stock showed unusual reluctance to decline.
 
 decision: 
 
@@ -12498,6 +13146,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - fce1496b8daa77eb
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Case Study: NESR National Energy Services Reunited advanced roughly 100% before forming an orderly consolidation. The price surfed the 20-day EMA before compressing into a narrow range. The breakout initially offered approximately 1% risk. Allowing for slippage, the study assumed around 2%. The stock eventually gained approximately 110% before closing below the 20-day EMA.
+
+decision: 
+
 ## Financial Wisdom - 0317045cd07cf2ee
 - confidence: 0.15
 - testability: not_testable
@@ -12507,12 +13164,39 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 03823bc7ac162e84
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Moving Average as a Volatility Filter Rather than using moving averages as entry signals, the research uses them as regime filters. Specifically: When the market is above its moving average, forward volatility is lower When the market is below its moving average, forward volatility is higher This relationship holds across: Different time periods
+
+decision: 
+
+## Financial Wisdom - 04b4adf96a9a8506
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: At the same time, the trading range should contract. This tightening represents decreasing volatility and reduced selling pressure. Many high-quality setups produce one or more inside days immediately before the breakout, showing that price has become compressed into an exceptionally narrow range.
+
+decision: 
+
 ## Financial Wisdom - 05ea2aba642b411a
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Stocks already in extended trends often produce weaker setups. The best EPs occur after long consolidations followed by explosive news. The entry method is simple. Wait for the opening range breakout. Traders typically use: 1-minute chart highs 5-minute chart highs
+
+decision: 
+
+## Financial Wisdom - 0781765ff7c6e62e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Leverage Rotation Strategy (LRS) The Leverage Rotation Strategy applies leverage only when conditions are favourable. The rules are intentionally simple: When the market closes above its long-term moving average: Rotate into a leveraged exposure (e.g. 1.25×, 2×, or 3×) When the market closes below the moving average:
 
 decision: 
 
@@ -12531,6 +13215,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Breakout levels can often be prepared in advance with a watchlist and alerts, although an opening-range entry may still require live execution. Intraday pullback reclaims can demand closer attention to the order of events. Match the version you intend to trade to your available time, rather than assuming either method is automatically suitable for a full-time job.
+
+decision: 
+
+## Financial Wisdom - 0c717b225c4873fa
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Understanding session behaviour helps traders align strategies with liquidity and volatility conditions. Trading Costs: Spread, Pips, and Position Size Bid–Ask Spread The spread is the difference between the buy (ask) and sell (bid) price. This is your immediate transaction cost. Major pairs often have spreads as low as 1–3 pips. Pips
+
+decision: 
+
+## Financial Wisdom - 1ba68159f11da914
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Alto Neuroscience advanced close to 100% before entering its consolidation. During the base, price repeatedly found support around the 20-day EMA. The range then narrowed considerably, eventually creating a very tight area before the breakout. Entry near the breakout allowed a stop loss of approximately 2%. Because the stock’s ADR exceeded 10%, the 10-day EMA was used as the trailing exit.
 
 decision: 
 
@@ -12597,6 +13299,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 3555f8eda775f75a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Several stocks from one theme often fall together, so treat them as related positions when you set your size. Our risk management and position sizing hub covers this in more detail. This article is for education. It is not a recommendation to buy or sell any security. Frequently Asked Questions What is the difference between theme rotation and sector rotation?
+
+decision: 
+
 ## Financial Wisdom - 3e6252a8b5d5caf1
 - confidence: 0.15
 - testability: not_testable
@@ -12612,6 +13323,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Mental rehearsal makes the adverse scenario familiar before money is at risk. The trader decides what will happen if the planned exit is reached, if the market opens beyond it or if the position becomes a rapid winner. Rehearsal should remain practical.
+
+decision: 
+
+## Financial Wisdom - 4ac3db39c77a4a4a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Risk-adjusted returns Maximum drawdown Recovery time In the worst historical bear markets — including 1929, 1973, 2000, and 2008 — the leverage rotation approach reduced draw downs materially compared to buy-and-hold. Shorter recovery times are critical. Investors who recover faster stay invested longer. Those who stay invested longer compound more effectively.
 
 decision: 
 
@@ -12651,6 +13371,24 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 57c8a3b42463c6fc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Broad market support Breakouts that occur on low volume or in weak markets are more prone to failure. Why Institutions Love VCPs Institutions cannot buy large positions in one go. Doing so would drive price against them. Instead, they: Accumulate during low-volatility consolidations
+
+decision: 
+
+## Financial Wisdom - 58bb49fe3d2ac892
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When markets are unstable, sharp reversals dominate, which harms leveraged positions Understanding regime matters more than predicting direction. The Moving Average as a Volatility Filter Rather than using moving averages as entry signals, the research uses them as regime filters. Specifically: When the market is above its moving average, forward volatility is lower
+
+decision: 
+
 ## Financial Wisdom - 5cf19911470b52cb
 - confidence: 0.15
 - testability: not_testable
@@ -12669,12 +13407,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 683221d7d07bc2dc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Only then look at individual stocks, their entries and their stops. Buying a theme does not remove risk. Several stocks from one theme often fall together, so treat them as related positions when you set your size. Our risk management and position sizing hub covers this in more detail. This article is for education. It is not a recommendation to buy or sell any security. Frequently Asked Questions
+
+decision: 
+
 ## Financial Wisdom - 7d17cc91dddc60f0
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: The distance between them is 1R. Calculate position size from the amount of account capital you are prepared to risk, then project +1R, +2R and later milestones from the fixed original risk. In the Financial Wisdom process, a completed candle close through a new milestone triggers a stop review beneath that candle’s lower wick for a long trade.
+
+decision: 
+
+## Financial Wisdom - 818113754290a8de
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How is the breakout entry determined? Entry normally occurs as price crosses the consolidation trendline. On gap-ups, the opening range high on a one-, five- or 60-minute chart may be used. Where is the stop loss placed? How are winning trades managed? Qullamaggie often sells part of the position after three to five days and trails the remainder using the 10-day EMA.
 
 decision: 
 
@@ -12741,6 +13497,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - a87bca40685bc77c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Industry statistics show that 80–90% of retail forex traders lose money. This is not because the market is unfair, but because many lack a foundational understanding and a structured approach. This guide covers the essential knowledge required before trading forex. It includes market mechanics, currency dynamics, technical and fundamental analysis, trade execution, and risk control.
+
+decision: 
+
 ## Financial Wisdom - a8d76c3e79728759
 - confidence: 0.15
 - testability: not_testable
@@ -12774,6 +13539,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: No systematic strategy should be judged only by its winners. Carillion demonstrates why risk management matters. In January 2017, the company experienced a 12-point StockRank jump to 81. Because the researchers were also examining jumps into the 80s, the systematic framework would have generated a buy. The company later collapsed. The stock ultimately lost approximately 94%.
+
+decision: 
+
+## Financial Wisdom - b03488214502725b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If contractions aren’t clearly tightening, skip it. Ignoring Volume Price without volume context is incomplete information. Buying Too Early Entering before the final contraction completes often leads to unnecessary drawdowns. Oversizing Even high-quality setups fail.
+
+decision: 
+
+## Financial Wisdom - b91c12356e66c221
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A bounce is one week or a few weeks of better prices. A turnaround is a change in structure. What would help confirm it: a pullback that stops above the recent low, followed by a move above the high of this bounce. Clearing the lower high would be much stronger evidence, but that is still a long way off. What would cancel it: a weekly close below the recent low.
 
 decision: 
 
@@ -12813,6 +13596,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - debe59b9729c3d0c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Mini lot: 10,000 units Micro lot: 1,000 units Modern brokers allow precise sizing. This enables traders to match risk exactly to stop-loss distance. This is a cornerstone of professional risk management. Leverage and Margin: A Double-Edged Tool Forex markets typically move in smaller increments than individual stocks.
+
+decision: 
+
 ## Financial Wisdom - e0b7ff09adf00e7d
 - confidence: 0.15
 - testability: not_testable
@@ -12840,12 +13632,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - e99e2cde7b271aa3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Tighter in price range Less volatile This visual tightening is critical. It signals diminishing selling pressure. Popular cup handle pattern demonstrating reduced volatility at the breakout: 3. Volume Dry-Up
+
+decision: 
+
 ## Financial Wisdom - f1d195348db69eae
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Horizontal Support Levels Previous highs, lows and unfilled gaps often become important areas where buyers may step back into a stock. Step 1: Find Strong Stocks Martin does not buy pullbacks in weak stocks. He specifically looks for: Strong momentum stocks Stocks up at least 30% over 1, 3 or 6 months
+
+decision: 
+
+## Financial Wisdom - f2819c95a164016b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Write down what would confirm and cancel that view. Only then look at individual stocks, their entries and their stops. Buying a theme does not remove risk. Several stocks from one theme often fall together, so treat them as related positions when you set your size. Our risk management and position sizing hub covers this in more detail.
 
 decision: 
 
@@ -12858,12 +13668,30 @@ decision:
 
 decision: 
 
+## Financial Wisdom - fcec4a0ffdf4aaab
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Semiconductors. This supports another consistent feature of momentum trading: The biggest winners often emerge in clusters. When a major industry theme attracts capital, several related companies may produce similar breakout structures. Case Study: ANRO Alto Neuroscience advanced close to 100% before entering its consolidation. During the base, price repeatedly found support around the 20-day EMA.
+
+decision: 
+
 ## Financial Wisdom - 0b49452220e7e855
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Valuations become euphoric He begins looking for the exit. That philosophy can be summarised simply: Buy the emerging story. Sell the popular story. How Could Traders Apply the Four Corners Today? Replicating Neumann’s exact strategy requires considerably more work than most swing trading systems.
+
+decision: 
+
+## Financial Wisdom - 1f175b68a90eff0f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: - USD = quote currency When you buy EUR/USD, you are: Buying euros Selling U.S. dollars Expecting the euro to strengthen relative to the dollar Types of Currency Pairs
 
 decision: 
 
@@ -13008,6 +13836,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 7. Monitor the Story The catalyst can evolve. Continue researching after buying. How Neumann’s Strategy Differs From My Own There are aspects of Jeffrey Neumann’s approach that I find fascinating, particularly the focus on emerging themes and technical inflection points. However, his methodology requires substantial research, frequent monitoring, and often aggressive concentration.
+
+decision: 
+
+## Financial Wisdom - ebea7d5b07a09d94
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: - EUR = base currency - USD = quote currency When you buy EUR/USD, you are: Buying euros Selling U.S. dollars Expecting the euro to strengthen relative to the dollar
 
 decision: 
 
@@ -15612,6 +16449,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 63ad270aba94a962
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So the real event is tomorrow. So this is just them setting the stage and getting people trapped. Buying a breakout above here, that's what this is. Okay, so fading that idea and then inversion of fairway gap here, building a short end of that, then a sell side imbalance, buy side inefficiency, standard classic ICT, fairway gap trades up into that with a small little rally above that stop hunt.
+
+decision: 
+
 ## The Inner Circle Trader - 6536926799e50f8e
 - confidence: 0.45
 - testability: partly_testable
@@ -16053,6 +16899,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - a852bb3d6b8a8671
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Rips lower comes back up in easy for a very gap. The cell short in there rips lower below these relative equal lows down to daily Sibylow. So it rallies back up into half of the Siby.
+
+decision: 
+
 ## The Inner Circle Trader - a9c5ff0b7730894e
 - confidence: 0.45
 - testability: partly_testable
@@ -16077,6 +16932,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Intraday, you'll see shorts in here. You'll see a short there. And but now when we are no longer bullish because it's showing willingness to stay off any drive lower to get into this volume imbalance and then we're here, that means we have to change gears and go likely higher.
+
+decision: 
+
+## The Inner Circle Trader - add2afeafb183f92
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So it rallies back up into half of the Siby. So consequent encouragement building in shorts building in shorts building in shorts breaks lower fair value gap fair value gap in there as well breaks lower fair value gap there rips lower takes out the cell side there and below the previous. days relative equal lows.
 
 decision: 
 
@@ -16815,6 +17679,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: in reference to uh equilibrium or the high end of the the run and it's close to your target, you rarely get the gaps fill in before it goes to target because it's in a hurry to get to the liquidity or the objective. And you can see eventually even though it was slow drawing out, it was just not allowing it to go lower because they were going to go after those stops above here.
+
+decision: 
+
+## The Inner Circle Trader - 1e9afa7affa4695c
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: That's not complicated, is it? So I want you to take a look at what I did on X this morning. I was trading London session and I shorted near the high of the London session and banked on a obvious draw on liquidity. I could have held for lower, but I was content with what I showed. And I tried to get some sleep, but I got an unction.
 
 decision: 
 
@@ -17619,6 +18492,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9f205b49296218ef
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Up close candle. I'm giving you this rough idea here because I want you to go into your one minute chart and flush it out. But this up close candle here is a bear shorter block and when it went up in that, that's a sell, short. And aiming for the liquidity resting below here. And then the market went back and forth in here.
+
+decision: 
+
 ## The Inner Circle Trader - 9f2d454573461877
 - confidence: 0.4
 - testability: partly_testable
@@ -17898,6 +18780,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ca66643dd616df88
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Looking to get short in here and trying to actually get the actual high or the swing high in here, it can be frustrating. And it can force you out of the trade or stop you out. And then you'd have to look for another short entry if you're going to be trying to trade the extreme outside of the SIVI. Now you may be asking, why would you want to do that if you're primarily bullish?
+
+decision: 
+
 ## The Inner Circle Trader - cc876de21f2e6266
 - confidence: 0.4
 - testability: partly_testable
@@ -17994,6 +18885,15 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: All right, so now what I'm going to do is I'm going to layer. I like that. So, let me sell one right there. Oops, I'm sorry. I don't have the execution showing.
+
+decision: 
+
+## The Inner Circle Trader - d8a1bb4db053dfff
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Okay. And you can see these levels here, daily, Sibbi high, consequence encouragement, and the daily Sibbi low. This line here is just the sell side of the Cody pool. Before I move this slide, rewind it again, you'll see it. Inefficiency from yesterday on Wednesday and the same thing here.
 
 decision: 
 
@@ -18336,6 +19236,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And you'll remember the day because you'll read the little annotations and it's like a little time machine. You'll be able to say I remember that day I did that. I remember I learned the understanding of the fair value gap that forms in the hours and and how to run to the short-term high or the short-term low for sell side. I knew how to figure it out on this particular day.
+
+decision: 
+
+## The Inner Circle Trader - 03ecd333ebf44e7b
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: And then right back up to the low of the inefficiency here and closing in that new day opening gap. So I want you to study this, okay? I shared a chart with price swings annotated where buying and selling, utilizing the things I teach. While that was not requiring all the things that I talk about, it was just simply one thing, the Daily Sibbi.
 
 decision: 
 
@@ -19056,6 +19965,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: It came by way of a charter member asking me a question about the first presented fair value gap, for instance, like this is a buy-side imbalance, sell-side inefficiency. Now, the characteristic is it's a buy-side delivery inefficiency on sell-side. In other words, an up closed candle.
+
+decision: 
+
+## The Inner Circle Trader - 64c5cf9992240c09
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Buying a breakout above here, that's what this is. Okay, so fading that idea and then inversion of fairway gap here, building a short end of that, then a sell side imbalance, buy side inefficiency, standard classic ICT, fairway gap trades up into that with a small little rally above that stop hunt. Rips lower comes back up in easy for a very gap.
 
 decision: 
 
@@ -37680,6 +38598,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 1d4fa0b2661cb267
+- confidence: 0.75
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 一小时周期有人说 这个高点啊这个小小的转捍位能不能认为 啊突破回彩做多可以啊 但是由于他出现在整个4小时正当曲线中部啊 这个地方确实挺随机的 你认为他能踩上去也行 你认为他跌破往下走也行 所以这比较随机 啊像这种随机行情我们尽量是多看少动 听明白了没做交易不一定每天在往里干啊 那什么时候做呢 这就是你高概率进场的位置吧 对吧 在这些关键的位置 真正只有一个方向去看的时候 才是你进场的位置 那所以我们目前我们在这儿进场的空担 继续持藏就行了 那先持有吧 前期低点第一目标 如果跌破 继续往下看 再看一下妞儿 这个产品呢 我们今天群里有人来点播
+
+decision: 
+
 ## 罗尼交易指南 - 219ef40f973ed5aa
 - confidence: 0.75
 - testability: partly_testable
@@ -37758,6 +38685,15 @@ decision:
 - assets: ETR
 - timeframe: 4h
 - quote: 你还会有更大的波动 下一波 这个遗习会议的时候 我们再去讲怎么样去操作 目前的一个状态之一根之后 当时我们晚上在直播 给了小试图上的一个下降趋势线 如果你单纯去依据下降趋势 去做交易 就是一个非常好的进场 就是只有一个方向就是做空 不用考虑基本面 任何的东西 不用考虑数据 只需要考虑做空就行了 然后这个地方有很多人在这根阴陷之后再问我能不能去追 然后当时我们回去参考了一下ETR 当时直播间说过了 这一根的力度 其实把当天的空间基本上已经打完了 所以在这追是一个蛮危险的事情 然后紧接着就看到了回调 对吧 现在就是大概就在这震荡 甚至说本周的周三之前可能都会在这震荡
+
+decision: 
+
+## 罗尼交易指南 - 2d6b684b3b175b8a
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 我们继续持舱就行了 在这个四小时级别 昨天又是连续三根打阳线冲上去 典型的法力 调整在法力上的一个动作 我们昨天在小初期 也给了大家横盘调整的一个预期 这个地方如果你把布林带打开 非常标准 布林带的调整 然后再法律突破上去 四小时一样 现在出轨的状态突破上去 目前还走了一个回彩上轨的动作 然后日线图一样一直在轨外 对不对 我们昨天说了 如果你日线图继续看多的话 那就是直接日线图开盘 进场就行了 包括在这一天的时候 我们就说过了 这一根启动的时候 815这根 对吧 去看看我们最近几天的黄金 如果新朋友你刚刷到我
 
 decision: 
 
@@ -37884,6 +38820,15 @@ decision:
 - assets: GOLD, BTC
 - timeframe: daily
 - quote: 在这一周的时候就说过了 然后没有看突破 这一周没突破 要等下周突破 现在突破了 突破了怎么办 继续看跟阳线往上冲就好了 上面的目标在4700-4800 本周看看能不能到吧 有多单聚持仓 对吧 还是那个道理 你要是看阳线的话 那周一就应该开饭进去 周五修盘出场 对吧 那周一你开饭进场的话 目前就已经浮赢很多了 这里已经浮赢400多点了 快500点了 非常轻松 黄金最近就是看多就行了 然后咱们罗音销一直的这个账号呢 主要我把比特币都会放在前面 黄金元有什么的可能会放在最后奖
+
+decision: 
+
+## 罗尼交易指南 - 4df0ff78963c089d
+- confidence: 0.75
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 虽然都在鬼外 现在还是在多头没问题 不过这几根力度一点点的减弱 尤其是今天收陷 如果还收成像当前这个样子 有一点点减弱 有点点危险的 因为刚好周线图他会踩到中轨这里 到时候有可能在周线图中轨这里 又会重新被压制一下 明白了 但是本周还有好几天 好几天 即便是这里收音线会调下来 也有可能在日线图去踩布林上轨 会调一下 然后再重新发力上去 看看后面几天 我们最重要关注的是 周线图能否一根大阳线 去穿到布林中轨上面去 如果这个动作出现 下一周基本上是8%-90% 该对继续收羊奔向商贵了 好吧 还是建议有多单的朋友们服营的
 
 decision: 
 
@@ -38661,6 +39606,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 0cf5581f18f5c8d5
+- confidence: 0.65
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 来到小试图级别 你会看到这样的一个相像趋势线 在这里非常明确 对吧 其实有很多次做空的机会 我们好久没讲这个产品了 大多数的做空集中在这几个位置 对吧 前面这个趋势线确定之后 我们集中在这几个位置 最近一次就在这 线接段就是小试图级别也是 断线区看多 看这个三角形区域内的一个小震荡 然后将来他往哪边突破 打阳线担任一线 这就去追 也没问题 回了吧 来继续再看一下黄金 这个就不用说了 简直太舒服了 我们继续持舱就行了 在这个四小时级别 昨天又是连续三根打阳线冲上去 典型的法力 调整在法力上的一个动作
+
+decision: 
+
 ## 罗尼交易指南 - 1221c66e8b632e9d
 - confidence: 0.65
 - testability: partly_testable
@@ -38751,12 +39705,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 49b3033b7f2f0615
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 一个长上引线的一个小音线 这种K线也是不影响前期这根多头的发力的 只不过在小级别 有人可能追多追到这里 然后一个回调 这也有个级别 从4300最低来到4200左右 拿什么已经800点的行情 你仓我一块管理不好 800点回调也可能把你干掉了 所有的作多 我们昨天说过了 所有的作多一定是日线图级别的 日线图级别的作多 你的资损都最少是在这里 能接受再去参与 好吧 或者说4小时级别最少是在这里 对吧 这个阻力带下风 能接受再去参与 你接受不了你就做不了这件事情 仓位管理不好你也做不了 一个回调你就没了 对不对
+
+decision: 
+
 ## 罗尼交易指南 - 5f1019e7fd8c2d66
 - confidence: 0.65
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 4h
 - quote: 这就是前提啊 所以说直损不可怕 明白了 损了就损了 下一个地方找位置继续做就行了 把之前亏损的再转回来就可以了 再看一下srep啊 这个产品呢 整体方向目前还是非常偏多啊 非常强硬 就继续看多就行了啊 要做的就是回调继续找位置做多啊 目前来讲最近的回调位 就是38.2%这里 也是前高转换位 如果跌破将来再测试趋势线 那也是一样去做 对我们在下面已经做了五十次了 然后4小时级别和1小时级别 那暂时在走这样的一个正当下行的次序 是那就是非常健康的一件事情 来到这儿 对吧 去做 然后1小时级别 那有人说这里能不能去看一个正当下行通道
+
+decision: 
+
+## 罗尼交易指南 - 638769db4eb4aa1c
+- confidence: 0.65
+- testability: partly_testable
+- assets: BNB
+- timeframe: 4h
+- quote: 然后下方测试接到了 你就继续做多就行了 4小时级别 如果出现深回调的话 看看如果我们在这拉一个飞波 深回调回调下来 可能到50% 61.8%这些位置 4200-4200-3200这些位置 如果再出现 极端情况出现这种回调 这里也是一个保护座多的位置 听明白了 但现阶段我们还是尽量不去 着急看这么深的回调 小周期每一个小地点 复竟其实支撑都还蛮强的 黄泽欣现在主动还是在多头回调 只是一个次趋势的回调 所以没有不要看那么远 好 再看一下 原有没有太多交易机会 原有我们在这的一次做空 如果等下一次就来到这
 
 decision: 
 
@@ -38784,6 +39756,15 @@ decision:
 - assets: BTC
 - timeframe: 4h
 - quote: 再看一下一拽B 水平支撑Depo 这也是我们上次说过 第一次可以接多 后面这根音线出来的时候 其实力度比较强了 38.2又可能就撑不住了 现在接到来到50% 继续等 继续等 等它测试61.8 好吧 这是一个双重支撑 上升趋势线以及飞波回调位 这个位置去做都是非常合适的 然后这个时候呢 在四小时级别 你就可以认为上面是个投简顶的形成 在这根跌破的时候 投简顶的形成 它一倍的一个距离基本上就是来到这 那来到这的话 怎么来呢 为什么这能撑住怎么来 影线扎一下 对吧 一根K线就搞定了 所以你在这做多指损最少在这
+
+decision: 
+
+## 罗尼交易指南 - 761e079f8395d773
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 对于你长期买入 长期定投的话 现在是97 对吧 你到底是90买的 还是110买的 没有任何的影响 对你未来看到2300 5000没有影响 听明白了 所以想要去买它就耐心长期定投 持仓就行了 日常就变交易了 明白了 非要去做的话 日常最近的4小时还是正当上系 回调依然是你做多的机会 4小时的话 这里有个上上趋日限 知道你去参考一下 好吧 再看一下X2P 日常品前几天刚说过 整体方向还是依然正当下行 虽然趋日限被突破 但是是一个横向的状态 而且在这样的区间内去震荡调整
 
 decision: 
 
@@ -38877,12 +39858,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - a295ca81796a5bde
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 这个回彩动作有可能会引发 它二次下地 但是现阶段还是一样 远游最近有点腰 不是那么的标准 这个地方说不定给你重上去都有可能 好吧 我们尽量还是在等关键一点的 如果它掉下来 在这里去做多是一个非常好的位置 然后这个地方想要去尝试的 在这个关键阻力位做空的话 小级别完全可以去做 没问题 一小时级别的做空 没问题 在这里这损就行了 小级别的这损基本上吃个一比一比二 是很轻松的 好了 以上就是今天卢音教义指南的全部内容 感谢大家的关注 支持有任何问题 欢迎随时来找我沟通交流 我是罗内 我们明天见 拜拜
+
+decision: 
+
 ## 罗尼交易指南 - a77ea52433f022ce
 - confidence: 0.65
 - testability: partly_testable
 - assets: BTC
 - timeframe: 4h
 - quote: 你就继续做多 听明白了吗 现阶段还是继续看正当调整 然后这个地方 我们拉了一个非帮他系的回调现阶段 从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办 建议来到最少50% 或者说再往下来到61.8% 两个位置 再去考虑解读 好吧其他就不用管他了 然后网上突破是最好的 这是我们最想看到的突破完成直接追 如果回彩继续往上上车就行了 再看一代网同样的道理 水平之声还在这震荡 你看这里昨天又搞了一下 对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过
+
+decision: 
+
+## 罗尼交易指南 - ab20ac4ccb736869
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 来先看比特币 4L级别趋势键压制依旧 没有太大变化 前期高点之类无论一小时二十四小时都是在这做空 小试图级别有三次做空机会 目前来讲空担有附赢的继续持舱就行了 然后从整体的结构上来看 比特币很可能继续这么去震荡 最近整个币权其实都是在震荡 我们还是需要去等待大饼什么时候能够这样的一个法例 或者这样的法律都行 总之现阶段还是相对偏震荡
 
 decision: 
 
@@ -39138,6 +40137,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 18e23c7f4db26a74
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 这些更深的挥条位 测试了再去考虑进场 或者就是这根趋势线作为参考 看看他有没有机会给到更深的回调 明白了 总之现在这根阳线已经破了关键水平阻力位了 整体我们还是去看正当上系 然后价格来到 趋势线的支撑位 来到飞波的回调位 都是我们做多的位置 再看一下狗币 狗币最近有一点点空头方法的意思 然后就感受一下这一波空投的力度 这一波的力度 再来看看最近的力度 再来看看最近的力度 是一个标准的力度方法 空投力度方法 然后在四小时级别这里开始发力 局部的水平支撑还撑住了 对吧 在这调整 然后从了一个局部的小恩情出现 现在有一点点四小时想要去转多的那个意思在这里
+
+decision: 
+
 ## 罗尼交易指南 - 19b615e4a5b78085
 - confidence: 0.6
 - testability: partly_testable
@@ -39162,6 +40170,15 @@ decision:
 - assets: BTC
 - timeframe: 4h
 - quote: 看到没集体的方向还是有空转多了 四小时已经是走了这个格局了 然后日线图更不用说了 依然还是比较偏多的 日线图去看的话 其实这几根阴线什么也不是 对吧 根本就丝毫不影响方向啊 啊 也就是在小石头那一根啊 一个小时干了1000点的行情 把很多这个仓位管理不合适的朋友们啊 直接全部扫出场了 对吧 呃 所以还是中中之中啊 以后碰到中基本面事件的行情 要么你就归比啊 要么你就把你的仓位管理好 呃 就说这么多吧 红金其实重点看的还是未来有没有一根弹扬下重新冲回去 就两个机会 冲回去 继续看多
+
+decision: 
+
+## 罗尼交易指南 - 223d5414cf315995
+- confidence: 0.6
+- testability: partly_testable
+- assets: BNB
+- timeframe: daily
+- quote: 就是大概率的 好 做消息 就是找这些大概率的地方去进场 而不是在雾开的地方去拆掌地 听明白了 再看一下BnB 日线图BnB正在测试这根相向曲直线 前一天一根大阳线冲上来 我们昨天说了 测试的时候这里有做空的计划 对吧 不知道你没有抓到 小周期非常明显的一个测试回调 然后这一段价格是回调到了 我看看在这拉个飞波纳西的回调线 来到50%的回调位 在这多次测试 然后小反弹 总之这根趋势线目前来讲是依然的压制 没有大阳线完成这种突破动作 你就不要考虑去做多了 这个位置就是频繁去做空的位置 然后小试图级别 这个地方的趋势线可以延长过来
 
 decision: 
 
@@ -39219,6 +40236,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 3574a2faf3a2dc18
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 我们还是需要去等待大饼什么时候能够这样的一个法例 或者这样的法律都行 总之现阶段还是相对偏震荡 然后打几别的趋势线压制 我们尽量还是看震荡偏空的一个奏示 再来看一胎 没有太大变化 继续报时水平相机整理 看到没 你能参与的点只有这里的做多 以及这里的做空 现阶段非常随机 可上可下 没得做 然后一小时周期也一样 一小时周期有人说 这个高点啊这个小小的转捍位能不能认为 啊突破回彩做多可以啊 但是由于他出现在整个4小时正当曲线中部啊 这个地方确实挺随机的 你认为他能踩上去也行 你认为他跌破往下走也行 所以这比较随机 啊像这种随机行情我们尽量是多看少动
+
+decision: 
+
 ## 罗尼交易指南 - 36756310ad557a4a
 - confidence: 0.6
 - testability: partly_testable
@@ -39255,6 +40281,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 383941c451d3845f
+- confidence: 0.6
+- testability: partly_testable
+- assets: BNB
+- timeframe: 4h
+- quote: 你只需要去提高自己的执行力就行 然后整体方向依然是在多桶 前期高点这个位置再次测试的时候 在这有一些空的机会 对吧 怎么全力很多人也空进去了 但你要知道你在做的是什么 对不对 就是逆势的短线空 该指引就指引 然后下方测试接到了 你就继续做多就行了 4小时级别 如果出现深回调的话 看看如果我们在这拉一个飞波 深回调回调下来 可能到50% 61.8%这些位置 4200-4200-3200这些位置 如果再出现 极端情况出现这种回调 这里也是一个保护座多的位置 听明白了 但现阶段我们还是尽量不去 着急看这么深的回调
+
+decision: 
+
 ## 罗尼交易指南 - 3954d5e44be0e178
 - confidence: 0.6
 - testability: partly_testable
@@ -39270,6 +40305,15 @@ decision:
 - assets: DOGE, GOLD, CL
 - timeframe: daily
 - quote: 价格其实是在反复的测试这个趋势线的反压位啊 那这个位置就又是一个做空的好机会嘛 对不对啊 如果早上有人进场的话 现在这两根一线都已经服营了 至于持仓啊 然后这里的空也是一样建议最多啊 你花个飞波最多看到就是五十六十一点八这种状态啊 即便是后面往下跌 后面不是你要抓的东西啊 后面如果再次测试趋势线 你就再做多就行了 你只抓这里的一个短期的回调就行了 听明白了 行了 那以上就是今天龙仪的策略全部的内容 感谢大家的关注 支持 有任何问题 欢迎随时来找我沟通交流 我是Rony 我们明天见 拜拜
+
+decision: 
+
+## 罗尼交易指南 - 3a23781dc4f7f7f3
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 前期高链这压制 价格现在回落 这个地方你可以换一个上升趋势线 目前来讲价格测试趋势线 看到没有 又是一个强线 走的还蛮标准 今天的日内非常明确了 价格就是在这个区域内去正当调整 如果向上突破 你就继续去追多 测试趋势线 就继续做多就行了 听明白了 然后如果答应线往下跌 不太建议去追空了 这个下方空间是有限的 如果答应线跌破 我们去看下面这个支撑阻力转换位 等他来到这 我们可以再去做多 回了吧 再看一下专普
 
 decision: 
 
@@ -39327,12 +40371,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 4b4000127759b20f
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 打阳线担任一线 这就去追 也没问题 回了吧 来继续再看一下黄金 这个就不用说了 简直太舒服了 我们继续持舱就行了 在这个四小时级别 昨天又是连续三根打阳线冲上去 典型的法力 调整在法力上的一个动作 我们昨天在小初期 也给了大家横盘调整的一个预期 这个地方如果你把布林带打开 非常标准 布林带的调整 然后再法律突破上去 四小时一样 现在出轨的状态突破上去 目前还走了一个回彩上轨的动作 然后日线图一样一直在轨外 对不对 我们昨天说了 如果你日线图继续看多的话 那就是直接日线图开盘 进场就行了 包括在这一天的时候
+
+decision: 
+
 ## 罗尼交易指南 - 4c3a14c97a440296
 - confidence: 0.6
 - testability: partly_testable
 - assets: BTC
 - timeframe: 1h
 - quote: 1小时呢 依然是在这样的一个区间内去正当调整 你要做的永远都是区间的下轨 只成为去做多 上轨 阻力位做空 昨天我们这里的机会呢 继续持藏 又转钱了 那现在看来比特币 好像又要回调的意思 不用管他怎么回调 你要做的就是来了 你就继续做多 听明白了吗? 现阶段还是继续看正当调整 然后这个地方我们拉了一个非关单系的回调线 记得吗?从下面到上面 如果这个水平支撑带被打破了
+
+decision: 
+
+## 罗尼交易指南 - 4c5bd2a84d0ff128
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 机会是等出来的 千万别着急 来到这些关键的地方 你再动手 现在就是随机阵道 下一根是阳险 是阴险 不知道 明白了 最近B圈整个B圈都死气沉沉的 没有特别明显的那些动能释放 所以还是需要更耐心一点的 来我们继续再看一下duty 热产品在水平支撑跌破之后 就一路往下发力 马上快到我们要进场的位置了 对吧 就是前提水平支撑 这里也是一个百分百 进场可以去做多的一个位置 耐心等待一下 很可能就在本周 今天已经是周五了 对吧 周六日就是几天时间了 这个地方能撑住的话 会有一些小反弹 但你不要期盼这种东西
 
 decision: 
 
@@ -39417,6 +40479,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 62de9e652384b96d
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 黄金又开始发力了 现阶段来讲周线图 在上周就收出一根大阳线 本周是极有可能继续收阳的 不过目前是面临一个阻力带 第一个关卡就是把它先突破掉 可能前半周吧 周三之前突破掉周四周五才发发力 然后本周依然会收出一根弹杨线 大概率这样的一个杨线会延续 如果你这样去认为的话 既然周一开盘进场 周五修盘了一场 基本上你就迟到一个杨线 而且目前还是一根阴线 也就是这根弹杨线的下影线阶段 你的进场位可能比直接在开盘进场还要好一点 总之相对偏多一点 日线图依然是一个正当上行 一根一个往上走90度的行情 4小时1小时就正当上行
+
+decision: 
+
 ## 罗尼交易指南 - 65bea83349044751
 - confidence: 0.6
 - testability: partly_testable
@@ -39459,6 +40530,15 @@ decision:
 - assets: GOLD
 - timeframe: daily
 - quote: 往下走一点 如果斜率再稍微放缓一点 可能就是测试61.8这样的一个位置 等一等 到位置了 再去动手 再看一下 黄金非常标志了 这个就吃得太爽了 小石头级别前期地点这的多单 对不对 然后昨天晚上我们还直播间跟大家讲了 这个地方要去指引立场 然后这里我们修正的曲折线 其实价格给了两次 经常做空的机会 非常标志 现在有空担浮应 继续持舱 那你下一个目标就又是底部之城 到这之后继续空担指引 短期继续可以去做多 回了吧 传送 黄金这就是太标准了 只要你稍微提高一点执行力 就其他的就做说了 再看一下原有这一波有反弹上去
+
+decision: 
+
+## 罗尼交易指南 - 6ae6de191ac3a6cb
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 依然重量关注前期这个地点 短期内如果它能撑住还是有继续反弹的预期 我们短期内是需要看这个地方的水平相提成立的 总之XRP底部现在在整理 目前正在测试前提 这里是一个小短空的小短多的位置 看明白了 然后你的多一定是在逆势的 虽然是支撑位 但是你也一定是要清仓的 对吧 然后带好支撑 放在支撑带下方 这个位置可止损才可以 来到小试图级别 你会看到这样的一个相像趋势线 在这里非常明确 对吧 其实有很多次做空的机会 我们好久没讲这个产品了 大多数的做空集中在这几个位置 对吧 前面这个趋势线确定之后 我们集中在这几个位置
 
 decision: 
 
@@ -39507,6 +40587,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 74279724751d5a5b
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 当然依然都是仅限于短线的做多 包括整体的歌剧来看 也是非常偏空的 所以你要知道你做的是逆势 就是倾倉短线快跑 直播直接掉下来了吧 对吧 今天早上一根大银线直接完成跌破 4小时的这一根大概率收陷也是一个破位 那对于你要去看突破的左侧交易者来讲 这根收陷就直接看空就行了 如果你把布林带加上 这里是非常标准的一个四小时级别布林开口 对吧 加上破位 就是一个空担持续持舱 我们持续看空的一个走势 好再看一下黄金 黄金这一波还是蛮标准的 我们昨天晚上小套群直播的时候 给了大家前期高点这个做空的机会 当时在这我们还参考了斯道士指标
+
+decision: 
+
+## 罗尼交易指南 - 77e4fb859abc0430
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 趋势线在这 你这一片你要考虑到万一回调怎么办 所以你想要去做空可以 你个直损最少往这放 听明白了 能接受这个直损 你再去考虑这个空 我讲的够清楚了吧 来我们再看下一个 川普目前来讲整体结构还是在空头 水平支撑依然跌破横盘
+
+decision: 
+
 ## 罗尼交易指南 - 789ca463ef11caae
 - confidence: 0.6
 - testability: partly_testable
@@ -39522,6 +40620,15 @@ decision:
 - assets: BTC, GOLD
 - timeframe: 4h
 - quote: 对不对 很多人说假突破假突破实际上他就没有突破 4小时去看他 这里就是收了一个影线 这里简简叫做价格经过 网上扎了一下 你如果是关注的收盘价 你就会看到这根完整的形态 而不是在它运行过程当中看到一根打烊线 就认为它突破重进去 这是一个非常危险的行为 一定要等收线 你看收成这个样子 其实是相对利空的 明白了 也就是说阻力位这里 这个通道 这个正当横盘的通道上归 你在这依然是可以考虑做空的 然后重点关注一下 在小一点周期你们看着可能明确一点 最近这几个小低点的关系看到没 其实是有一路往上爬的这个意思在这里
+
+decision: 
+
+## 罗尼交易指南 - 7f1c394bcb5eb87b
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 来今天先看黄金爸爸 这一波黄金昨天晚上开始持续的发力 把4小时级别将了一个正当区间完成了一个破尾 整体的这一波的4小时正当下行 有可能在这一刻开始 慢慢的转多了 这波空转多 已经完成了关键的位置的突破 后面就两种情况 要不就直接拉 要不就回彩拉 看明白了 从4小时的角度来看 目前就是一个相对偏多的情况 然后我们要去看一下日线图 这个时候需要把布林带打开 OK 你会看到一个非常非常夸张的一个正当
 
 decision: 
 
@@ -39576,6 +40683,15 @@ decision:
 - assets: CL
 - timeframe: daily
 - quote: 还是相对偏空一点 昨天这一根可以认为是跌破 如果重新再下来 比如说再一次把这个影线都补掉了 掉下来 那这种动作出现 基本上就极大该绿生 才可要持续往下走了 要来到我们最希望看到的底部制成为了 来到这之后我们再去做多大 明白了 好 最后看下原油 原油最近就在这整档调整 沿着这个曲直线也是整档下吸引 你要做的就是测试曲直线做空 我们昨天已经说过了 这影线已经扎到了 对了 今天还可以再来一次 如果再给你
+
+decision: 
+
+## 罗尼交易指南 - 8f3eda2a166ef527
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 听明白了 不要做这种愚蠢的事情 没必教育 都要有资损 都要控制好参为 你在这儿的空单没问题 在这儿资损对吧 亏损也就亏你账户的最多5% 不要因为某一笔交易盲目自信 导致自己严重的亏算 现在的黄金 你看4小时的布林带也是非常的偏多 所以还是那句话 建议大家如果你有多担的 福音就继续持仓 像参与的日前图级别 可能去看延续两三天 听明白了 不要盲目的去拆顶 即便是这里回调 也不是你拆顶的理由 我们就要做的是回调 那我就等它回调 回调下来我们再去做多 懂了吧 线阶段已经四小时比较转多了
 
 decision: 
 
@@ -39687,6 +40803,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - b4348817ee1e0294
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 不知道 明白了 最近B圈整个B圈都死气沉沉的 没有特别明显的那些动能释放 所以还是需要更耐心一点的 来我们继续再看一下duty 热产品在水平支撑跌破之后 就一路往下发力 马上快到我们要进场的位置了 对吧 就是前提水平支撑 这里也是一个百分百 进场可以去做多的一个位置 耐心等待一下 很可能就在本周 今天已经是周五了 对吧 周六日就是几天时间了 这个地方能撑住的话 会有一些小反弹 但你不要期盼这种东西 这里的小反弹就吃一个一比一最多一比二零亏比就可以走了 整体方向其实还是偏空一点的 继续看下一个用爱
+
+decision: 
+
 ## 罗尼交易指南 - b516b8ac9ce2de51
 - confidence: 0.6
 - testability: partly_testable
@@ -39714,6 +40839,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - b8faaf14c629d795
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 回了吧 然后线阶段目前应该是一个关键的位置 我们从这里去拉一个 飞马去的回调线 你不断发现我们这个影像回避掉 从这里拉正好测试到61.8的绘条位 正好是在关键的支撑带附近 这里现在出现一个阳线 看看今天日内到时候能不能出现一些相对大一点的阳线 我想在这个地方做多没问题 你的止损最少需要放在这位置 好吧放在这如果向下再跌破 少损损了就算了 那你再底下继续找地方做多就行了 下一个最优的位置在这里 好吧 就等这个行了 这个地方想要参与的话 待会直损就好了 来
+
+decision: 
+
 ## 罗尼交易指南 - be470bf28e3073fc
 - confidence: 0.6
 - testability: partly_testable
@@ -39729,6 +40863,15 @@ decision:
 - assets: CL
 - timeframe: 1h
 - quote: 啊这种地方小空一下 也是可以的啊 我再看一下这个原油啊 还是一直没到啊 小石头我们等了很久 对吧 昨天在这法理差一丢丢就到 测试这儿掉下来 现在来看 可能还会有第二次的 再测试 你就继续控这里 好吧 等一等 关键的位置是等出来的 不要忙目着急进场 好吧 虽然你看到说 哎呀 我如果在这着急进场 你就能吃到这个 这些情况 这不是你能够意想到的 那你在这儿 就是能够预料到的大概率压制 所以我们要做一些高概率的事情 而不是去做一些 财产跌抛硬币的事情 听明白了 你是在做交易啊 你不是来赌的 懂了吧 好 再看一下BWB
+
+decision: 
+
+## 罗尼交易指南 - c0e3a5210b4d4675
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 继续做空的一个思路就行了 这个趋势线你看不看无所谓 总体方向上来讲依然是往下走 这里就是一个非常平缓的回调一个状态 还是相对偏空一些的 继续再看一下DOT 这个产品在小石图最近比较调皮 价格测试潜高之后 调下来测试这个趋势线 并没有法理 对吧 我们在这考虑去做多的 你一定是要备制损材型 然后测试水平支撑阻力转换 同样一根大硬线测试 没有任何的反弹直接蹦 再一根跌破 你看到这根跌破的时候 价格就不在上面这个区间调整了 会来到下面这个区间 看到没 我们把行情已经切成豆腐块了 比如说这个地方再向下跌破 你要看的就是在下面这个区间 去看调整了
 
 decision: 
 
@@ -39804,6 +40947,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - d417499095703528
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 整体的这一波的4小时正当下行 有可能在这一刻开始 慢慢的转多了 这波空转多 已经完成了关键的位置的突破 后面就两种情况 要不就直接拉 要不就回彩拉 看明白了 从4小时的角度来看 目前就是一个相对偏多的情况 然后我们要去看一下日线图 这个时候需要把布林带打开 OK 你会看到一个非常非常夸张的一个正当 然后布林带的收口 一击组成这个大阳线 把日线图带的一个布林带的开口 而且目前都在鬼外 这是一个非常利多延续的一个信号 所以在昨天这根大阳线之后 你看看历史很久没有出现这么大的阳线了 在这根大阳线之后极有可能今天会延续
+
+decision: 
+
 ## 罗尼交易指南 - d4325e3f6f68bc30
 - confidence: 0.6
 - testability: partly_testable
@@ -39876,6 +41028,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - e2a9181dfed00000
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 像参与的日前图级别 可能去看延续两三天 听明白了 不要盲目的去拆顶 即便是这里回调 也不是你拆顶的理由 我们就要做的是回调 那我就等它回调 回调下来我们再去做多 懂了吧 线阶段已经四小时比较转多了 来再看一下这个比特币 给币小制度 或者说四小时这个相当屈膝线就是被突破了 突破不代表来到多头 再次强调 因为更大尺度上的这根屈膝线还是压着的 对吧 而且现在价格就是来测试的 而且四小时级别同时也在测试前期的这个高点 这里我已经昨天都标记过了 100%做空位 对吧 非常舒服的一臂进场 现在复营 你就继续持藏就好了
+
+decision: 
+
+## 罗尼交易指南 - e6c2ef99f70a2e3f
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 现在的黄金 你看4小时的布林带也是非常的偏多 所以还是那句话 建议大家如果你有多担的 福音就继续持仓 像参与的日前图级别 可能去看延续两三天 听明白了 不要盲目的去拆顶 即便是这里回调 也不是你拆顶的理由 我们就要做的是回调 那我就等它回调 回调下来我们再去做多 懂了吧 线阶段已经四小时比较转多了 来再看一下这个比特币 给币小制度 或者说四小时这个相当屈膝线就是被突破了 突破不代表来到多头 再次强调 因为更大尺度上的这根屈膝线还是压着的 对吧 而且现在价格就是来测试的 而且四小时级别同时也在测试前期的这个高点
+
+decision: 
+
 ## 罗尼交易指南 - ebacb006b36479a7
 - confidence: 0.6
 - testability: partly_testable
@@ -39894,12 +41064,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - ee11dee1428fa665
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 我们不太适合去追空 重点去关注什么 就是4小时级别下方水平支撑位 很有可能就在本周会去测试到 测试到之后这里有一个小短多的交易机会 能明白吧 这个地方先不要给大家 等一等这个地方不要着急去进场 无论多空现在不要着急 等一等这个地方有个小短洞 然后一旦跌破我们就看下方这个指神带 这一片区的指神尾 在这也是有一些小短洞的 视野稍微再放大一点 其实没有太大的一个变化 价格依然还是在这样的一个相体当中 去做一个震荡调整 目前曲件中部其实偏随机震荡
+
+decision: 
+
 ## 罗尼交易指南 - ee301435545b17e6
 - confidence: 0.6
 - testability: partly_testable
 - assets: BTC
 - timeframe: 4h
 - quote: 看看这个商场的力度 再看看这个下跌的力度 非常缓 这也是对于多头来讲非常有力的一个走势 目前来讲 依然是重点关注4小时上升趋势线 以及大的水平支撑位双重支撑指令 所以我们是非常想看到PDPG继续这么调整 来到这 是一个超级无敌好的做多的位置 重点关注一下 然后你们至于底部的多单以及突破后的多单 就耐心吃仓就行了 然后线阶段就是给一个右侧的建场机会 如果到了 该执行执行 总体方向没什么变化 不过话说回来
+
+decision: 
+
+## 罗尼交易指南 - f0a1c873c53b8451
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这个地方确实挺随机的 你认为他能踩上去也行 你认为他跌破往下走也行 所以这比较随机 啊像这种随机行情我们尽量是多看少动 听明白了没做交易不一定每天在往里干啊 那什么时候做呢 这就是你高概率进场的位置吧 对吧 在这些关键的位置 真正只有一个方向去看的时候 才是你进场的位置 那所以我们目前我们在这儿进场的空担 继续持藏就行了 那先持有吧 前期低点第一目标 如果跌破 继续往下看 再看一下妞儿 这个产品呢 我们今天群里有人来点播 整理方向不变 还是沿着趋势线正当上行 最近的主动能就是这一波的发力 代表的
 
 decision: 
 
@@ -39966,6 +41154,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - ff7e55aa482edbaf
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 会采财发力 对吧 然后再走了一个小试图的空转度 所以目前究竟来讲 日内交易是一个相对看多的一个状态 前期高链这压制 价格现在回落 这个地方你可以换一个上升趋势线 目前来讲价格测试趋势线 看到没有 又是一个强线 走的还蛮标准 今天的日内非常明确了 价格就是在这个区域内去正当调整 如果向上突破 你就继续去追多 测试趋势线 就继续做多就行了 听明白了 然后如果答应线往下跌 不太建议去追空了 这个下方空间是有限的 如果答应线跌破 我们去看下面这个支撑阻力转换位 等他来到这 我们可以再去做多
+
+decision: 
+
 ## 罗尼交易指南 - ff7f5423eef0ac51
 - confidence: 0.6
 - testability: partly_testable
@@ -39981,6 +41178,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 上轨 阻力位做空 昨天我们这里的机会呢 继续持藏 又转钱了 那现在看来比特币 好像又要回调的意思 不用管他怎么回调 你要做的就是来了 你就继续做多 听明白了吗? 现阶段还是继续看正当调整 然后这个地方我们拉了一个非关单系的回调线 记得吗?从下面到上面 如果这个水平支撑带被打破了 往下跌破 怎么办?
+
+decision: 
+
+## 罗尼交易指南 - 19a194666b8e7275
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 高也是一样 你的多大要走 这个地方依然有一些小断孔的机会 好吧 最近控制好座位 去断线操作 没有特别长的一个交易机会 然后一台房也是中间看到没 非常随即 但是马上快要到一些确定性的地方了 就是前期高点 是要做空的操作 以及如果再回来 地步做多的操作 没有别的 一台房现在就是等位置 到了再动手 没到之前千万别着急 好吧 很多行手投资者亏钱最主要的原因就是没有耐心 等不到关键的位置 然后好不容易等到了 然后又怕得要死 对吧 执行力又跟不上 你把这两点改了 以后你的交易才有可能会赚钱
 
 decision: 
 
@@ -40110,12 +41316,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 12b4059c1c461abb
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 方向还是在多头 打击比还是在多头 我们只是看上方的整理 这个空也仅仅是前期高点 一次两次三次四次 这样高点的回落 黄金还是蛮准的 该有的位置他会给到 然后你的持仓时间 如果在小石徒也是一两根 4小时也是建议一两根 这一波到中轨就可以先走了 当然如果你看布林三条轨 横着能测试下轨的话 我也建议中轨去做一些部分的支音 来到下轨附近 来到这个支撑位附近 我们又重新去做多就行了 好吧 留一点点藏位 可以往下再看一看 听明白了 然后整体的方向并没有改变 依然是多头 啊
+
+decision: 
+
 ## 罗尼交易指南 - 1882cc2ed53cd0e7
 - confidence: 0.5
 - testability: partly_testable
 - assets: GOLD
 - timeframe: daily
 - quote: 就这么简单 听明白了 我每天帮你们把交易计划做好 你们要做的就是严格的去执行 就行了 带好这损空超营的仓位 再看黄金 黄金最近一直在横盘 没有太多的动静 这里还来回扫来扫去的 周围的飞龙也是上下乱串 前高站测试了一下 对吧 然后又掉下来 线阶段 你可以认为价格在底部做一个相提整理 当然如果你打开布林带的话 你会发现价格就在四小时级别布林带 区间里面去调整 线阶段就是依然看震荡调整 但整体上这一段还是相对偏空一点点的 有继续向下跌破的可能 要跌破之后还是尽量不追空 想要追非常轻的仓具追就行了 要做的就是找支撑
+
+decision: 
+
+## 罗尼交易指南 - 20294ab2b7a82510
+- confidence: 0.5
+- testability: partly_testable
+- assets: BNB
+- timeframe: -
+- quote: 小周期每一个小地点 复竟其实支撑都还蛮强的 黄泽欣现在主动还是在多头回调 只是一个次趋势的回调 所以没有不要看那么远 好 再看一下 原有没有太多交易机会 原有我们在这的一次做空 如果等下一次就来到这 你就继续再空一次就行了 做多还是一样 只有下面这个位置错动 现在非常随机的一个震荡 对吧 没有办法去判断 下一根羊还是硬 等位置然后进场就行了 就这么简单 好了 以上就是今天容易交易吃难得全部内容 感谢大家的关注 支持 这个有人好问题 欢迎随时加入咱们交易经营团 跟我深入沟通交流 我是RongLin
 
 decision: 
 
@@ -40155,6 +41379,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 403b0d232118594a
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 对吧 如果跌破就直奔下一个地点 就这样一路往下看就行了 好吧 整体来讲 目前在测试关键的阻力位 就是一个典型的看空的位置 我再看一下一台房 一台房依然区间震荡 整体的宽幅区间震荡 底部水平支撑只要没跌破 没有出现这种单一线跌破 你就不要去考虑空的事情 然后现在小周期的之前 这根下降区執线 实施完成了一个突破 突破之后你就直接认为 价格在区间震荡就行了 你不去看这个曲线都行 在这正当调整 所以能参与的位置就是上方阻力带的一些空 以及价格再一次回来 支撑位的多 没有别的选项了 那继续看一下那只这个地方 我们昨天已经明确标记了
+
+decision: 
+
+## 罗尼交易指南 - 478987721b860ed7
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 远游目前来讲 这一波的资讯室是一个走正当下行的 标准的地点 下降 搞点下降 对吧 现在在做一个关键位置的回彩 这个回彩动作有可能会引发 它二次下地 但是现阶段还是一样 远游最近有点腰 不是那么的标准 这个地方说不定给你重上去都有可能 好吧 我们尽量还是在等关键一点的 如果它掉下来 在这里去做多是一个非常好的位置 然后这个地方想要去尝试的 在这个关键阻力位做空的话 小级别完全可以去做 没问题 一小时级别的做空 没问题 在这里这损就行了 小级别的这损基本上吃个一比一比二 是很轻松的 好了 以上就是今天卢音教义指南的全部内容 感谢大家的关注
+
+decision: 
+
 ## 罗尼交易指南 - 4bb0ff29b0569b7d
 - confidence: 0.5
 - testability: partly_testable
@@ -40182,12 +41424,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 528ce5d69320420b
+- confidence: 0.5
+- testability: partly_testable
+- assets: BNB
+- timeframe: daily
+- quote: 你这个持舱可能是在4小时和日线头 继续去看空的 我们在这里下去做多 是在一小时级别的上升趋势线 其实先去做一些短拖的 听明白了 每个不同的周期用 我看的方向可能不一样 车上周期也不一样 只用这损净常规都不一样 这个点 如果你还搞不清楚 每天可能做脚印还是做的 稀里糊涂的 你就差太远了 再看一下川普一直是在做空 对吧 非常标准的空头 在上面我们空了两次 现在持续想想 前期低点这个地方 一认为已经是被跌破的 孔丹浮营的继续持藏就好了 日线图级别是非常标准的一个大阴险 那今天如果再收一根阴险率都大一点
+
+decision: 
+
 ## 罗尼交易指南 - 5aa6e43374e15c38
 - confidence: 0.5
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: 当然这个对很多人来讲有点大目前来看就是这个水平支撑和上升趋势线的支撑只要他不破对吧止损放在他下面就行 了那他下面就行了等他慢慢反弹就好了等他要慢慢反弹就好了这需要一点时间啊这需要一点时间价格现在已经在这 儿横了好多天了小周期最精准的测试一次发力啊现在在这儿震荡小周期先看前期高点吧来到这儿突破之后再说总之 结构没变的情况下你不要胡思乱想很多人都喜欢盯着盘面牢在这儿看来来回回的一会儿看多一会儿看空的对吧别给 自己讲故事啊给大家提个醒啊很多人可能还没有任何的交易系统
+
+decision: 
+
+## 罗尼交易指南 - 5b1fe236bc352ca6
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 日常就变交易了 明白了 非要去做的话 日常最近的4小时还是正当上系 回调依然是你做多的机会 4小时的话 这里有个上上趋日限 知道你去参考一下 好吧 再看一下X2P 日常品前几天刚说过 整体方向还是依然正当下行 虽然趋日限被突破 但是是一个横向的状态 而且在这样的区间内去震荡调整 先记得地点水平支撑这个位置 可以认为是跌破了 那这跟曲线是一样 依然压的架构往下走 并且4小时目前的这一根音线 相对前面这些影线来讲 来的更实在一点 对吧 是一个标准的实体的音线 所以下方的空间可能进一步被打开
 
 decision: 
 
@@ -40236,6 +41496,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 7c4c96369757de0e
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 你等他出现一些明确的这些信号之后 再去参与 目前这个确实有点太随机了 好吧 然后下一个参与的位置呢 真的要去做 那就这个水平支撑了 来这有一些断洞 或者就是价格再一次冲到 枪高水平阻力带 你再做一些断空东西 总之现在有一点点随机 非常随机 非常随机 不太建议大家 这个这个 茂然去进场 来继续再看一下这个 你太棒 你太棒 目前还是一样 跟比特别一样 整个区间中幕震荡 这个地方 就是随机震荡阶段 你就不要往里去 参火这种雾开的交易了 我们要去做的 就永远只有上面的空和下面的洞 其他位置尽量不参与 好吧
+
+decision: 
+
+## 罗尼交易指南 - 7dea17475f1f170e
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这个位置657500 附近是极大概率本周能够冲上去的 所以目前的状态有多难的还是建议继续保持持仓 小小区参与的这个地方还是保持一个回体奥 继续找支撑去看多的一个思路会好一些 我们本周的目标先去看到6万7 让那个阻力带 来继续再看一台坊还是保持区间阵荡 对吧 那你要做的就是上面去做空 小试图级别周末给了你好一次机会 现阶段还是要继续小试图看上面这个小区间的阵荡 如果跌下来你就看下面这个曲线的震荡 然后如果你是4小时看的话 就是看整体的曲线震荡 看到没 这一个附和线的整理 在不同的区域内 我们去看一个不同的震荡曲线
+
+decision: 
+
 ## 罗尼交易指南 - 93dc20613c5bc02f
 - confidence: 0.5
 - testability: partly_testable
@@ -40260,6 +41538,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 来 继续看下一个Near的产品 目前来讲 又一次来测试前高了 对吧 我们高位在这儿 款付整理已经计划很久了 现在又一次测试 你就在这儿继续考虑空就行了 没有别的选项 测试下面支撑你就继续多 测试上面阻力带 你就继续空 然后往下继续深回调的话 你就继续在底下几个关键的位置 我们在这都是蹲点的 对不对 做交易要耐心啊 等到位置然后动手 没到位置就不动手就行了 来看一下送 送最近也是在日线图也是有这边的空 有点转多的迹象了 然后线接团在四二级别走了一个 稍微的重高之后的正当下行回落 重点关注这里
+
+decision: 
+
+## 罗尼交易指南 - adde0c62cd40a228
+- confidence: 0.5
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 以及价格再一次回来 支撑位的多 没有别的选项了 那继续看一下那只这个地方 我们昨天已经明确标记了 对再次测试前高 依然要考虑去做空 这波做空的收益完全能够抵过你在这里 做空的支损 对不对 一定要标准的话 去执行你的动作 好吧 一次止损不可怕 可怕了 就是因为亏损之后 下一次你不执行了 那这一波利润 你不就没了吗 对不对 来继续看一下DOT也是非常标准 先去搞点这里的回落 你现在要做的就是空单 可以适当的去指引了 下一次参与的位置 在4小时这个地方 有一些短多可以去参与 或者说一小时级别
 
 decision: 
 
@@ -40305,6 +41592,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 甚至是相对偏空的去见震荡 那你更好测留依然是去见上面顶部啊去做空 比下面做多你的仓位要大一点 你的持长时间也会久一点啊 来去看一下尼尔啊 这个快到位置了啊 快到位置了 日线都即便收入趋势线 我们蹲了他很久了啊 可能就是在本周了 后面几天 今天周五周六周日啊 就是几天测试 这里就非常好的做多机会 折损会非常小 对吧 即便是放在它下面也是不算大的 然后
+
+decision: 
+
+## 罗尼交易指南 - d17bac8308b00eb3
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 调整完之后你依然是要继续看多的 然后多的目标 就都统一看到前期这个高点 日线头的这个高点 有多单继续持藏就行了 一旦来到前高这 对吧 就是你做孔的位置 多单要指引到位置 回了吧 继续再看一下BIMB整体的方向 还是4小时趋势线压制的正当下行 这地方上一次测试 我们第一次在这做空的 对吧 然后我们也特意强调了一个点 就是在更小的周期 会有下面两个趋势线 然后第一次测试在这 有一点点小反应 然后这个修正的曲直线被跌破 这个时候你看再次回彩又来彩曲直线 然后继续往下发力 然后现在发力来到了前期这个地点附近 其实都还没破
 
 decision: 
 
@@ -40380,6 +41676,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 07be0320e6fe1b9f
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 然后开始再反弹 这个反弹很明显是没有力度强的 这个整体的格局先搞清楚 然后在小周期我们再去看看有没有交易机会啊 4LGB我们给了这根趋势线 对吧 一直在这做多 然后水平阻力位一平命的在这做空 然后目前来讲 昨天完成了一根大阳险的突破 刚才就阻力位 这个突破呢 其实是一个非常好 只是追多的机会啊 但是市场并没有给他一个 持续的释放啊 反而是在这根阳险之后立马掉头 说明这个多头力度还是有点点问题 也有可能是一些基本面的消息触发 或者是短期的一些草盘行为导致的 目前水平支撑正在挥采 你右手交易者可以认为突破挥采 去进场做多没问题
+
+decision: 
+
 ## 罗尼交易指南 - 08dba3441265fd2d
 - confidence: 0.45
 - testability: partly_testable
@@ -40407,12 +41712,57 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 0a49031b955ad59f
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这里的小反弹就吃一个一比一最多一比二零亏比就可以走了 整体方向其实还是偏空一点的 继续看下一个用爱 用爱来到了我们提前计划好的确实显得支撑位这里了 一经测试同时测试水平支撑 前去低点这里 非常好的机场机会 你的支损最少在这个支撑带下放 更建议你往下再来一点 好吧 这个地方的进场基本上 小吃到这里一个一比一很轻松了 吃到这就5 2点多了 耐心持藏吧 如果长起来有浮营就吃藏 4小二级别其实已经开始出现一个养鞋了 对吧 这跟养鞋收线的时候 大概率会形成一个磁头或者屯膜形态 还是相对便利多的形态 有多但继续耐心持藏
+
+decision: 
+
+## 罗尼交易指南 - 0caff8ff3a320dad
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 如果你去看到这个实体部分 有人说 我能不能认为这个地方突破了 你要这么去看 也行 那这段突破你往上就是看50% 61.8% 但是现在这种情况 我更建议大家还是去看影线 刚好测试趋势线或者你连到影线间间上还差一点点没到 整个这一片区域都是一个比较好的一个足控的位置 但你要知道你的止损必须 最少在50%的回调位上方最少在这 因为加哥有可能会有这么一冲的一个动作 硬线往那扎一下 然后再掉下来 所以你的止损必须避开50% 好吧
+
+decision: 
+
+## 罗尼交易指南 - 0d417d40b2b7ee68
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 给大家在小试图级别 讲了一些很深入的一些东西 包括这些动能的一些关系问题 昨天是提前预判了这一波回调 两种情况 一种是价格如果横盘 我右边走 拖的时间久一点 其实更大概率会往上走 另一种就是我们昨天说的 如果当天直接发力往下走 这里可能会出现小周期的回调 现阶段价格已经跌破水平支撑了 我们看价格的区间运行 或者说今天基本上是 8%-10% 在这里已经是周五了 所有的日内教育者 我不建议你去隔周 听明白了 当天的周五 尤其是周五当天新开的订单 你在当天就了解掉 然后如果你是底部的 像我们在这里的这些多单
+
+decision: 
+
+## 罗尼交易指南 - 0d8cb979aceb0d67
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 如果你在这个尺度上去看 现阶段是没有太多交易机会的 然后究竟这个尺度 这个尺度去看 价格是明显的地点的在台升 这里有高点的超性高 有可能会走出这个动作 然后再小一点的局部 这个局部去来看 我们就是来到小石图去了 对吧 小石图来看的话 现阶段就是在这里 有一个标准的正当下行 然后在底部形成一个小的WD之后突破 会采财发力 对吧 然后再走了一个小试图的空转度 所以目前究竟来讲 日内交易是一个相对看多的一个状态 前期高链这压制 价格现在回落 这个地方你可以换一个上升趋势线 目前来讲价格测试趋势线 看到没有
+
+decision: 
+
 ## 罗尼交易指南 - 1472f389b930d14d
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: 4h
 - quote: 如果你看小试图级别这个地方的一个跌破的话 现在是一个回彩动作 今天日内再往下走 对吧 再次下来的时候很有可能就是测试前面这个间间 同时测试到上双趋势线这个地方 也是可以考虑做多的一个位置 明白了 如果它冲上去的话 再次测试前高 对吧 这样的一个水平阻力带区间在这 你再去考虑做空就可以了 这是小试图的操作 然后4小时和日线图目前没有太多交易机会 还是继续看一个宽幅阵荡 就看宽幅阵荡 你带往同样没有太多机会 你带往昨天就一个机会 就前第一站的支撑位的多 非常轻松了 这个就是春宋的一个行情 然后今天也是一样 如果再往上去测试到前高站 依然有做空的机会
+
+decision: 
+
+## 罗尼交易指南 - 15e25b498bac0fea
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 15m
+- quote: 回落完成了水平之称为的碟破 碟破之后持续发力 但是被前期低点这儿给撑住了 不是被这个高粮 而是被这个小地点这撑住了 撑住之后开始 反弹 反弹在小周期 如果15分钟的话 我们当时有一些小周期的短空 延着它空的 但是把这个15分钟的事完成突破了 这个地方其实我建议你们就不用看它都行 没有太多的参考性 整体视野依然放宽一点 这4LGB价格还是在这个区间在做正当调整 对吧 整体的动能依然在这儿 所以我们尽量本周还是持续去看多的 重点还是要去关注一下布林戴以及周线图的黄金 在上一周
 
 decision: 
 
@@ -40425,12 +41775,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 1795676af0e40933
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 周三周四周五啊 就结束了 马上后面就统计然后发奖啊 最后几天大家想要重重名次的 加油啊 哎 黄金这一步我们在这空的对吧 啊 目标已经给大家非常明确了 当时放了布林戴 两个目标 一个是昨天我们先看中轨 然后就接下来看下轨 到下轨这里的话该指引指引 听明白了啊 然后想要去进场再去做多的朋友 可以等他再往下穿一下 啊
+
+decision: 
+
 ## 罗尼交易指南 - 1a348ddaba8f7a96
 - confidence: 0.45
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 4h
 - quote: 今天先看黄金爸爸 这一波黄金昨天晚上开始持续的发力 把4小时级别将一个正当区间完成了一个破尾 整体的这一波的4小时正当下行 有可能在这一刻开始 慢慢的转多了 这波孔转多 已经完成了关键的位置的突破 后面就两种情况 要不就直接拉 要不就回彩拉 看明白了 从4小时的角度来看 目前就是一个相对偏多的情况 然后我们要去看一下日线图 这个时候需要把布林带打开 OK 你会看到一个非常非常夸张的 一个正当布林带的收口
+
+decision: 
+
+## 罗尼交易指南 - 1ad2a5554302a6ca
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 吃到这就5 2点多了 耐心持藏吧 如果长起来有浮营就吃藏 4小二级别其实已经开始出现一个养鞋了 对吧 这跟养鞋收线的时候 大概率会形成一个磁头或者屯膜形态 还是相对便利多的形态 有多但继续耐心持藏 想要参与的能接受这个止损再去做 空置好参谓就行了 下一个我们再看一下红金 红金昨天晚上我们小教学直播的时候 给大家在小试图级别 讲了一些很深入的一些东西 包括这些动能的一些关系问题 昨天是提前预判了这一波回调 两种情况 一种是价格如果横盘 我右边走 拖的时间久一点 其实更大概率会往上走 另一种就是我们昨天说的
 
 decision: 
 
@@ -40443,12 +41811,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 247fdb4a014bf8de
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 长期下来 首先你的运气会消耗光 其次就是你不能永远运气 好吧 能理解我意思吗 在看BnB 今天怎么全都有人点播 BnB日线图现在走到一个非常关键的位置 这跟香香区域建筑 如果我们在这拉一个非关大线的回到线 不能发现目前价格正在测试 38.2% 双重压制 双重压制 这个地方是有一些做空的机会 当然我们现在是连接的这个影线部分 如果你去看到这个实体部分 有人说 我能不能认为这个地方突破了 你要这么去看 也行 那这段突破你往上就是看50% 61.8% 但是现在这种情况 我更建议大家还是去看影线 刚好测试趋势线或者你连到影线间间上还差一点点没到
+
+decision: 
+
 ## 罗尼交易指南 - 26caf6b261dadbfa
 - confidence: 0.45
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: 跟这儿一样 力度非常强 现在感觉没有出现这么强的 所以就做了 依然是左侧破维织水 右侧很灰彩 继续看多就行了 好吧 不用想了 都别给自己了 讲过时 方向确定了 你只需要去总顺势的教育就行 就像图我说了 多天了 关键的中规阻力位 完成突破 对吧 在这一周的时候就说过了 我们要看突破 这一周没突破 要等下出突破 现在突破了 突破了怎么办 继续看根杨县往上重就好了 上面的目标在4700-4800 等周看看能不能到 有多单聚持藏 对吧 还是那个道理 你要是看杨县的话 那周一就应该开饭进去
+
+decision: 
+
+## 罗尼交易指南 - 2848d00a40cb48c0
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 四小时的主趋势怎么样 依然在空头 这里的正当上行 只是一个次趋势的多档 对吧 这儿跌破了 那迟早还是回到主趋势上来 那小周期去带动到大周期 那需要什么 需要这里的破位 对吧 首先趋势线先破 这些高低点 甚至这里到时候要突破 回来再突破 出现这个动作之后 你再去考虑什么真正来到多档 目前不存在 目前你做的 就是4小时1小时 这个小小的曲直线的反弹度 那你看到空间依然也是要小 懂了吧 然后再看一下黄金 黄金在上一周我们讲过了 这里一个地方的一些能量的问题 以及背离的一些问题 各个指标了一些小小的背离 然后在这出现了回落
 
 decision: 
 
@@ -40503,6 +41889,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 方向真的不重要 慢慢就懂了 慢慢就懂了 新朋友把关注先点上 好吧 每天先吃打卡 来再看一下这意思 这个今天还有人问 能不能继续持藏 底部我们做了很多次多了 对吧 一路都是多上去的 然后上面就是慢慢落带的位置 尤其是这几次 咱们小做群也都说过 典型的一些 这个多头有一点点立结的意思 然后有一些回调的预期 这个你放到任何一个一些技术指标上 你都会看到这里会有一些多重的顶背力 线接段价格完成了 前期这个低点 38.2V回调位的一个跌破 这跟音线还挺大的 4小时级别 把很多人都会吓到 不过目前就在测试50%回调位
+
+decision: 
+
+## 罗尼交易指南 - 334d638f4e1947fb
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 继续再看一下XRP 这个产品好久没说了 限阶段4小时价格正在测试前期低点 那正在测试前低 啊 这里就非常狠啊 最近从这个25年7月份一直滴滴滴滴滴 哦 这根趋势线看似是被突破了 对吧 但是他是以横盘向右边走的一个形式突破 而且突破之后呢 这几个高点并没有完成创新高 啊 反而还是在四小时持续的再往下走 所以这个破维不用去理会他啊 依然重量关注前期这个地点 短期内如果它能撑住还是有继续反弹的预期 我们短期内是需要看这个地方的水平相提成立的 总之XRP底部现在在整理 目前正在测试前提 这里是一个小短空的小短多的位置 看明白了 然后你的多一定是在逆势的
 
 decision: 
 
@@ -40587,6 +41982,51 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 49d80356c0ae92e9
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 没有任何的反弹直接蹦 再一根跌破 你看到这根跌破的时候 价格就不在上面这个区间调整了 会来到下面这个区间 看到没 我们把行情已经切成豆腐块了 比如说这个地方再向下跌破 你要看的就是在下面这个区间 去看调整了 回了吧 然后线阶段目前应该是一个关键的位置 我们从这里去拉一个 飞马去的回调线 你不断发现我们这个影像回避掉 从这里拉正好测试到61.8的绘条位 正好是在关键的支撑带附近 这里现在出现一个阳线 看看今天日内到时候能不能出现一些相对大一点的阳线 我想在这个地方做多没问题 你的止损最少需要放在这位置 好吧放在这如果向下再跌破 少损损了就算了
+
+decision: 
+
+## 罗尼交易指南 - 50e36871d29a97f5
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 它需要继续发力 下一波发力是必须去突破到浅气高点 这样一个动作出来 才能够在4小时成立突破回彩发力 以及在日线图成立一个阳线 突破趋势线再写 明白了 所以现在就看精明两天 这个地方能不能发力了 如果再重新掉下来 短期认为在这里继续去调整 在日线图来看 这地方就不要认为是突破行情了 就继续看去日线压制就好了 明白吗 现在的四小时级别 昨天一根弹音线之后立马 这个都能放换 现在也是在观察 制成位 现在有没有效 后面能不能再次发力 这地方就等一等吧 然后短线选手在这个地方是有 一些一比一的小短线 去做多的一些操作空间的
+
+decision: 
+
+## 罗尼交易指南 - 50eff1e9cb7bf49d
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 在这儿资损对吧 亏损也就亏你账户的最多5% 不要因为某一笔交易盲目自信 导致自己严重的亏算 现在的黄金 你看4小时的布林带也是非常的偏多 所以还是那句话 建议大家如果你有多担的 福音就继续持仓 像参与的日前图级别 可能去看延续两三天 听明白了 不要盲目的去拆顶 即便是这里回调 也不是你拆顶的理由 我们就要做的是回调 那我就等它回调 回调下来我们再去做多 懂了吧 线阶段已经四小时比较转多了 来再看一下这个比特币 给币小制度 或者说四小时这个相当屈膝线就是被突破了 突破不代表来到多头
+
+decision: 
+
+## 罗尼交易指南 - 53b713df274ba272
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: daily
+- quote: 不同的周期不同的看法 4小时级别需要下一个动作就是回彩了 线以及浅气的水平支撑阻力转换之后 它需要继续发力 下一波发力是必须去突破到浅气高点 这样一个动作出来 才能够在4小时成立突破回彩发力 以及在日线图成立一个阳线 突破趋势线再写 明白了 所以现在就看精明两天 这个地方能不能发力了 如果再重新掉下来 短期认为在这里继续去调整 在日线图来看 这地方就不要认为是突破行情了 就继续看去日线压制就好了 明白吗 现在的四小时级别 昨天一根弹音线之后立马 这个都能放换 现在也是在观察 制成位 现在有没有效
+
+decision: 
+
+## 罗尼交易指南 - 555cd5a9e6c1bcab
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 听明白了没做交易不一定每天在往里干啊 那什么时候做呢 这就是你高概率进场的位置吧 对吧 在这些关键的位置 真正只有一个方向去看的时候 才是你进场的位置 那所以我们目前我们在这儿进场的空担 继续持藏就行了 那先持有吧 前期低点第一目标 如果跌破 继续往下看 再看一下妞儿 这个产品呢 我们今天群里有人来点播 整理方向不变 还是沿着趋势线正当上行 最近的主动能就是这一波的发力 代表的 然后开始震荡下腥 这里的震荡下腥时间也是拉了挺久 正在测试局势线的时候 目前的测试 不是那么的好看
+
+decision: 
+
 ## 罗尼交易指南 - 57cfbeb2ab88277e
 - confidence: 0.45
 - testability: partly_testable
@@ -40614,6 +42054,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 5f785c1611e4adb0
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 小事图这里会回头结束吗 然后发力不知道 还是会继续往下走 不知道 现在就是曲线正当中部 非常随机啊 好 再看一下红金 红金我们昨天已经说过了 日线图级别 这个时候 不领带会非常的明显 在这里出现一个标准的日向图级别的开口 以及价格突破到鬼外 大概就是一个延续行情 但是昨天力度不够 没有立马去延续这个样 反而是昨天收出了一个小星星 一个长上引线的一个小音线 这种K线也是不影响前期这根多头的发力的 只不过在小级别 有人可能追多追到这里 然后一个回调 这也有个级别 从4300最低来到4200左右 拿什么已经800点的行情 你仓我一块管理不好
+
+decision: 
+
 ## 罗尼交易指南 - 5fad475c8b333f24
 - confidence: 0.45
 - testability: partly_testable
@@ -40632,6 +42081,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 6d916627aebfd605
+- confidence: 0.45
+- testability: partly_testable
+- assets: BNB
+- timeframe: -
+- quote: 下方空间就是进一步加速打开了 好吧有空丹浮营的就继续持藏啊 我如果之前害怕的话利润回土这种 你就在前地水平之上这做一些检测 也是一定要留一点仓位 继续往下看啊 再看一下这个狗币 躲避目前4LGBA这个地方破了吗 没有对吧 这跟影线可能会把一些人在这放的直损给扫掉 但如果你按照我教你的直损的方法 避开影线往下来一点 距离空间的话 这个影线其实还是很难扫掉你的 然后价格重新完全收盘价收回到去日前上方 所以这个地方没有跌破 整体其实还是在正当上限的 对吧 其实在这一根没有被跌破的时候 这就是一个比较好的 经常做多的位置
+
+decision: 
+
 ## 罗尼交易指南 - 6df81ce195d0ebef
 - confidence: 0.45
 - testability: partly_testable
@@ -40641,12 +42099,57 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 6edf65784c127e34
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 来再看一下这个比特币 给币小制度 或者说四小时这个相当屈膝线就是被突破了 突破不代表来到多头 再次强调 因为更大尺度上的这根屈膝线还是压着的 对吧 而且现在价格就是来测试的 而且四小时级别同时也在测试前期的这个高点 这里我已经昨天都标记过了 100%做空位 对吧 非常舒服的一臂进场 现在复营 你就继续持藏就好了 一个爽重的牙齿位 继续持藏 然后短期的目标可以先看到这个位置 也就是说这根趋势线的一个回彩的位置 或者说你到时候这根趋势线直接不看了 认为就是大级别的牙齿 你的目标可以直奔这个地方 前期地点
+
+decision: 
+
+## 罗尼交易指南 - 6fe85b1bf4f72959
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 我们再强一点周期去看 从局部来看 价格测试强高 然后掉下来 然后这一波从这到这 拉了飞光大气的回调线 价格回彩到61.8 开始反弹 短期我们看到更局部 现在再走一个稍微偏震荡上行的一个动作 然后整体的这一段的多头动能在这 然后回调
+
+decision: 
+
+## 罗尼交易指南 - 7028d751e1a82d6b
+- confidence: 0.45
+- testability: partly_testable
+- assets: BNB
+- timeframe: daily
+- quote: 可因可恙 下一根 沒法去判斷 所以我們最好還是去 大概離個地方去做 對吧 这个地方的空和这个地方的多 就是大概率的 好 做消息 就是找这些大概率的地方去进场 而不是在雾开的地方去拆掌地 听明白了 再看一下BnB 日线图BnB正在测试这根相向曲直线 前一天一根大阳线冲上来 我们昨天说了 测试的时候这里有做空的计划 对吧 不知道你没有抓到 小周期非常明显的一个测试回调 然后这一段价格是回调到了 我看看在这拉个飞波纳西的回调线 来到50%的回调位 在这多次测试 然后小反弹 总之这根趋势线目前来讲是依然的压制 没有大阳线完成这种突破动作
+
+decision: 
+
 ## 罗尼交易指南 - 708eaa3837cbd2a2
 - confidence: 0.45
 - testability: partly_testable
 - assets: BTC
 - timeframe: 1h
 - quote: 我们搞了个空 然后再数据冲上去我们在这又空一笔 然后这个地方在小级别还走了一个突破 回彩发力 但是远远不够 一小时和四小时这里远远不够 对吧 四小时级别高点在这 一小时级别的小高点在这 对吧 远远是没有突破的 所以想要从小试图级别转多 目前还是不太现实 明白了 不太现实 但是这个小试图趋势现突破了 这个地方有可能会走一个突破 回彩一下看得没有机会再往上冲一冲 有可能会有这个动作出现啊 然后甚至说快一点往上冲 因为一小时级别很明显这一段 那是一个非常明显的一个历节的表现 也就是今天很有可能是震荡了 今天怎么样
+
+decision: 
+
+## 罗尼交易指南 - 72561fc1aad9826d
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 明白了 不同的周期不同的看法 4小时级别需要下一个动作就是回彩了 线以及浅气的水平支撑阻力转换之后 它需要继续发力 下一波发力是必须去突破到浅气高点 这样一个动作出来 才能够在4小时成立突破回彩发力 以及在日线图成立一个阳线 突破趋势线再写 明白了 所以现在就看精明两天 这个地方能不能发力了 如果再重新掉下来 短期认为在这里继续去调整 在日线图来看 这地方就不要认为是突破行情了 就继续看去日线压制就好了
+
+decision: 
+
+## 罗尼交易指南 - 730a4ce85184eaef
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 继续再看一下黄金飞机场挖赛了 我们上一周破尾之后就一路去看赌往上看 包括日线图的这根阳线之后就说了 黄金又开始发力了 现阶段来讲周线图 在上周就收出一根大阳线 本周是极有可能继续收阳的 不过目前是面临一个阻力带 第一个关卡就是把它先突破掉 可能前半周吧 周三之前突破掉周四周五才发发力 然后本周依然会收出一根弹杨线 大概率这样的一个杨线会延续 如果你这样去认为的话 既然周一开盘进场 周五修盘了一场 基本上你就迟到一个杨线 而且目前还是一根阴线 也就是这根弹杨线的下影线阶段 你的进场位可能比直接在开盘进场还要好一点
 
 decision: 
 
@@ -40668,12 +42171,39 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 7e36402e4a942e6b
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 你也可以在这里去画出一根招生趋势线 目前来讲 看样子要来测试它 这个地方的测试有可能 不来测试前提 从这里直接往上找 总之我们的思路是什么 目前整体片多 对吧 这个小级别 你要做的就是找支撑看多就好了 四小时级别 这里就是关键的位置 将来真正看多的话 是需要这些位置出现大洋线的突破 破了之后我们再去看多 好 继续再来看一下宿 这个产品今天全联系有人来点破 整体方向偏空 四条级别
+
+decision: 
+
 ## 罗尼交易指南 - 7f610170e6eb6f82
 - confidence: 0.45
 - testability: partly_testable
 - assets: BTC, GOLD
 - timeframe: weekly
 - quote: 然后周线图级别马上要测试下轨 现在是一个中轨跌破的状态 周线图测试下轨就是直接前期地点 水平值成为 看到了吗 然后这个地方再说一遍比特币 我刚想起来 如果比特币布林带打开之后 你会在日前图级别看到 即将向下回调的话 就会测试到布林中柜 布林中柜这个地方非常的关键 这个地方依然是非常利多的 多重利多 好 回来黄金 现阶段日前图的布林带的开口 还是非常明显的 所以极大概率今天依然收音 如果收音的话对现在来讲就是一个比较好的日内的空的位置 对吧 因为现在已经走了一根小阳线 也就是今天这个音线的上影线部分了
+
+decision: 
+
+## 罗尼交易指南 - 82e5455e8004696a
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 所以在昨天这根大阳线之后 你看看历史很久没有出现这么大的阳线了 在这根大阳线之后极有可能今天会延续 听明白了 如果今天延续有可能明天也会延续 对吧 如果明天延续 怎么样 整个这一周到时候周线 你会看到一根大阳线 大概率本周去触碰到 周限图的布林戴中柜 甚至有可能会突破中柜 如果突破中柜不用说我们下一周继续看大阳线 可能要去看到布林戴上柜了 黄金这一波有可能会出现一些非常强势的反弹 所以还是那句话建议大家不要去盲目的拆顶 你昨天做空可不可以当然可以 唯一的位置就这里 4200这里我们说了很多次了 对吧 百分百做空位
+
+decision: 
+
+## 罗尼交易指南 - 83ac390ef5351437
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 先看BitB 昨天晚上BitB持续的发力 664已经完成突破了 然后价格测试到前期这个小高点之后 现在有一点点回落 如果你去看到四小时级别 其实整体的市场依然是没有太大变化的 四小时还是在这样一个更大的箱体中去运行 目前依然是去见中部 你看看最近就知道了 其实是非常随机的 对于下一根的四小时 很难去做一些预判
 
 decision: 
 
@@ -40695,12 +42225,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 86d2aebbea3bf138
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 这个时候你看再次回彩又来彩曲直线 然后继续往下发力 然后现在发力来到了前期这个地点附近 其实都还没破 但是这根曲直线是被突破的 你正常来讲 之所以应该是避开这个影线往这放 所以应该现在还是一个 如果做多的话是一个持舱的状态 就是负亏持舱的状态 如果你在这儿的空单继续持藏的话 那你应该是在四小时和日线图的 这根曲线去看空的 所以你的空单浮影是应该继续持藏的 怎么样了 要搞清楚你自己到底做的是什么交易 这一点非常重要 很多人真的是云里雾里的 啊 心里糊涂呢 不知道自己在干什么 你要知道这一波
+
+decision: 
+
 ## 罗尼交易指南 - 87430cb7987f25b4
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: 4h
 - quote: 50和61.8两个位置 这61.8又差一堆丢测试 冲上去 现在你就继续等 明白了 继续等 等他下来 下来之后 61.8 继续接多 去做就好了 然后未来冲上去 一样 在上面去空 明白了 这个远有 现在就是找支撑 找地点去做多的一个动作 要四小时 整体还是一个偏震当下行 偏震当下行 在这中间的小多 你就带好支撑就好了 如果价格继续往下走 还来到前第一正回事 你就继续在下面再去做多 冲上去在上面空 明白了 整体可以认为在做一个宽幅的整理 好了 以上就是今天 容忍交易事难全部的内容 感谢大家的关注
+
+decision: 
+
+## 罗尼交易指南 - 8ba16150fb5af386
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 那对于你要去看突破的左侧交易者来讲 这根收陷就直接看空就行了 如果你把布林带加上 这里是非常标准的一个四小时级别布林开口 对吧 加上破位 就是一个空担持续持舱 我们持续看空的一个走势 好再看一下黄金 黄金这一波还是蛮标准的 我们昨天晚上小套群直播的时候 给了大家前期高点这个做空的机会 当时在这我们还参考了斯道士指标 这个地方一个多重的测试 阻力位的超买的死差 然后以及前期高点的测试 然后以及布林戴上柜的测试这个地方 我们昨晚在这经常做空 目前浮营就继续持仓 小石头已经给了两根音线了 好吧 继续持仓 然后总体的方向依然是去看高位的横盘整理
 
 decision: 
 
@@ -40731,12 +42279,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 991adde84227cd93
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 昨天完成了一根大阳险的突破 刚才就阻力位 这个突破呢 其实是一个非常好 只是追多的机会啊 但是市场并没有给他一个 持续的释放啊 反而是在这根阳险之后立马掉头 说明这个多头力度还是有点点问题 也有可能是一些基本面的消息触发 或者是短期的一些草盘行为导致的 目前水平支撑正在挥采 你右手交易者可以认为突破挥采 去进场做多没问题 然后你也可以在这里去拉一个飞巴器的挥条线 然后参与它的话去等它继续升一点的挥条 50%都是1.8% 这些更深的挥条位 测试了再去考虑进场 或者就是这根趋势线作为参考 看看他有没有机会给到更深的回调
+
+decision: 
+
 ## 罗尼交易指南 - 9be524ccd34b402e
 - confidence: 0.45
 - testability: partly_testable
 - assets: BTC
 - timeframe: daily
 - quote: 执行一个计划 我每天的视频都在帮你们做计划 好吧 新老朋友把关注赶紧点上 每天一定要坚持打卡 已经在咱们社群的有交易问题都及时来提问 昨天的原有传送行情 对不对 昨天已经明确给了大家位置了 就是前期的转换位 以及趋势线回彩的位置 非常标准的一个进场 对吧 你在这的进场的多端很轻松 前期高连之营 这一波端就被你吃得满满当当 从头吃到尾 从头吃到尾 然后现在这个状态还是一样 他会沿着这个趋势线往上爬 往上爬 很有可能今天还会再创下先高重 然后再回来
+
+decision: 
+
+## 罗尼交易指南 - a40ddc9eb4e13e30
+- confidence: 0.45
+- testability: partly_testable
+- assets: BNB
+- timeframe: -
+- quote: 孔丹浮营的继续持藏就好了 日线图级别是非常标准的一个大阴险 那今天如果再收一根阴险率都大一点 下方空间就是进一步加速打开了 好吧有空丹浮营的就继续持藏啊 我如果之前害怕的话利润回土这种 你就在前地水平之上这做一些检测 也是一定要留一点仓位 继续往下看啊 再看一下这个狗币 躲避目前4LGBA这个地方破了吗 没有对吧 这跟影线可能会把一些人在这放的直损给扫掉 但如果你按照我教你的直损的方法 避开影线往下来一点 距离空间的话 这个影线其实还是很难扫掉你的 然后价格重新完全收盘价收回到去日前上方 所以这个地方没有跌破
 
 decision: 
 
@@ -40812,6 +42378,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - c2896169406e19b8
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 4h
+- quote: 看懂了吗 或者说如果价格继续重新冲上去了 再次测试前高 这个地方你又是可以重新去做空的 非常标准的一些走势 继续再看一下XRP 这个产品好久没说了 限阶段4小时价格正在测试前期低点 那正在测试前低 啊 这里就非常狠啊 最近从这个25年7月份一直滴滴滴滴滴 哦 这根趋势线看似是被突破了 对吧 但是他是以横盘向右边走的一个形式突破 而且突破之后呢 这几个高点并没有完成创新高 啊 反而还是在四小时持续的再往下走 所以这个破维不用去理会他啊 依然重量关注前期这个地点 短期内如果它能撑住还是有继续反弹的预期 我们短期内是需要看这个地方的水平相提成立的
+
+decision: 
+
 ## 罗尼交易指南 - c6954fe1e857ca66
 - confidence: 0.45
 - testability: partly_testable
@@ -40866,6 +42441,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - d89752fd4991039d
+- confidence: 0.45
+- testability: partly_testable
+- assets: BNB
+- timeframe: daily
+- quote: 這兩天沒有特別好的交易區會 然後一太坊同樣的道理 對不對 整個相體整理區間 中部在這運行 非常隨機 可因可恙 下一根 沒法去判斷 所以我們最好還是去 大概離個地方去做 對吧 这个地方的空和这个地方的多 就是大概率的 好 做消息 就是找这些大概率的地方去进场 而不是在雾开的地方去拆掌地 听明白了 再看一下BnB 日线图BnB正在测试这根相向曲直线 前一天一根大阳线冲上来 我们昨天说了 测试的时候这里有做空的计划 对吧 不知道你没有抓到 小周期非常明显的一个测试回调 然后这一段价格是回调到了 我看看在这拉个飞波纳西的回调线
+
+decision: 
+
 ## 罗尼交易指南 - da9b5a1b09229834
 - confidence: 0.45
 - testability: partly_testable
@@ -40881,6 +42465,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 就它在这不停的往右边走 没所谓 总之线阶段是看多 如果给你这个回彩的机会 右侧才有机会 但是正常情况下 如果这么去走的话 右侧挂单的朋友们可能是没有什么上车机会了 好吧 目前的BDP在日线图来看还是相对偏强一点 前高这里的突破 最近的N型结构还挺强的 然后往上 第一个目标
+
+decision: 
+
+## 罗尼交易指南 - dcf05a7bb32fe23b
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 你会看到一根大阳线 大概率本周去触碰到 周限图的布林戴中柜 甚至有可能会突破中柜 如果突破中柜不用说我们下一周继续看大阳线 可能要去看到布林戴上柜了 黄金这一波有可能会出现一些非常强势的反弹 所以还是那句话建议大家不要去盲目的拆顶 你昨天做空可不可以当然可以 唯一的位置就这里 4200这里我们说了很多次了 对吧 百分百做空位 但是你的资损放在这里 昨天晚上一定要被扫损 如果你是舍不得亏损去扛单 不好意思 你有可能因为这一笔把你账户扛爆掉 听明白了 不要做这种愚蠢的事情 没必教育 都要有资损 都要控制好参为 你在这儿的空单没问题
 
 decision: 
 
@@ -40947,6 +42540,33 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - f20dfc0d7a8338f1
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: weekly
+- quote: 但是把这个15分钟的事完成突破了 这个地方其实我建议你们就不用看它都行 没有太多的参考性 整体视野依然放宽一点 这4LGB价格还是在这个区间在做正当调整 对吧 整体的动能依然在这儿 所以我们尽量本周还是持续去看多的 重点还是要去关注一下布林戴以及周线图的黄金 在上一周 我们本来是期望它延续上上周的大阳线 完成布林中轨的突破的 对吧 结果上周仅收出一个小小的阳线 所以本周压力非常大 本周看看能不能再收一个相对大一点 现在就这么大就够了
+
+decision: 
+
+## 罗尼交易指南 - f67097a6132b972f
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 先看B2B 小周期我们昨天讲了 要去参与的话 一定是追随动能方向去考虑做多的 昨天小周期B2B来了一根大阳线 瞬间完成65000的一个突破 突破之后直接面临到前期的水平阻力带 现在开始回落 从大周期角度来讲 依然是处于一个随机震荡阶段 所以它下一步到底是阴视阳 还是一个非常随机的事情 然后现在的一个回彩又来采钱 其实这个转换位 那对于今天依然想要去做日内短线的朋友来讲 这个回彩就也是一个做小短多的为止
+
+decision: 
+
+## 罗尼交易指南 - f704d0060ba6cc21
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 然后你的支存需要放在最少这个位置 4000-2008附近能接受再去考虑 这一波有人说会不会是一个M头 不确定 M头的一些关键要素没有构成 比如说水平的景线位的跌破 如果出现单一线跌破 你再去看M头目标直接看到这 每跌破之前上面是有可能会形成横盘整理的 所以你要做的依然是水平支撑 我也考虑去做多 而不是猜坦M头去做空 听明白了 整体方向不变 这一波如果横盘的话 将来还是打开率向上突破的 但是看样子可能要横到下一周了 好吧 让它再横一横 然后看看有没有基本面消息的刺激 将来向上完成突破 那终于看一下原有没有太多交易机会
+
+decision: 
+
 ## 罗尼交易指南 - fb8ad69d3db98659
 - confidence: 0.45
 - testability: partly_testable
@@ -40965,6 +42585,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 0841ad014cb9b4e5
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 如果在测试上面你就继续控 对吧 在测试下面你就继续躲就行了 就这样 四口级别不领带 现在还显示着震荡 原有今天也是一样 在这个区间里面继续看震荡就行了 没有特别多的交易机会 大家做交易 尤其是新闻投资者 不要每天就为了交易而交易 好吧 想想你是不是这样了 盲目性的 就是想进场 就是体感受那种想赌的感觉 你要是这样的话 你长期下来 大概的时候快钱的 不会有好结果 明白了 我提前告诉你了 再看一下那直 我们也是提前跟大家讲了 这个地方的一个双上三要形的形态 对吧 点形的双上三要形 在一波多头行情当中
+
+decision: 
+
 ## 罗尼交易指南 - 3824e80daaf14ebc
 - confidence: 0.4
 - testability: partly_testable
@@ -40974,12 +42603,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 3b4ed6f6d4422ab2
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 留一点点藏位 可以往下再看一看 听明白了 然后整体的方向并没有改变 依然是多头 啊 呃 原有最后再炒验吧 原有没有太多交易机会啊 还是继续标在这里吧 来测试关键的位置 我们就继续进场 啊 没有道 你就去等就行了 明白了 最近中间这里非常的随机啊 不要做这种乌开的行情做交易 我们就去做高概率的位置 啊 高概率的方向 这才是做交易 对吧 而不是说 每天在那里乌开的事情 老在那里拆掌垫 每天拼命的想要去往里冲
+
+decision: 
+
 ## 罗尼交易指南 - 4d21e79046122914
 - confidence: 0.4
 - testability: partly_testable
 - assets: CL
 - timeframe: 4h
 - quote: 短期就看这个区间震荡 那今天如果在K&E这个地方 你要不要多 随随便便要反弹个10美金 应该很轻松 对不对 即便跌破 那你该止损止损 那下一个位置你应该知道在哪吧 我是不是已经提前给你们预言了 尽量是以重型式调下来 我们重点还是要在4小时下面这个位置去接躲的 好吧 再看一下原油 这一波又是轻轻松松的 手拿把枪 明确告诉大家的吧 对不对 昨天就说过了 前天就说过了 这一波百分百扩展位以及61.8回条位
+
+decision: 
+
+## 罗尼交易指南 - 56233f9e5f521874
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 控制好风险 我们最后再看一下那只 是这一波也非常舒服 这我们已经质营了 在前期高年关键阻力位置里 多次的一些小短线的空 这个地方只能去做一些短空 有一点点逆势 最近多头动能很强 再加上之前的这波 只能下行温程突破 短期内 你就是看区间的一个调整 这个区间的调整 对吧 如果它下来 在这你就继续多 如果再一次测试这你就继续空 空的时候 一定仓位要小一点 这个地方随时 可能一根阳线冲上去 冲上去之后 就直奔前期这个高点 到时候奔到这 你的多弹指引 同时也可以小空一下 懂了吧 好了那以上就是今天《罗宁教义之难》的全部内容了
 
 decision: 
 
@@ -41037,12 +42684,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 33811ba0faa9f8e6
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 我希望你赚钱的时候多拿一拿 把利润放大一下 好不好 如果实在是害怕 你减减仓也行 一定要留一些仓位 不要全跑了 然后再看一下这个原油没有这个地方 我们说了 就最近有一点点随机 对吧 乱七八糟走的包括这种趋势线 我们昨天画的时候就说了 有效性可能没那么强 想要在这空可以一定是清仓对吧 都是原画的 现在这点心的图谤 把这个趋势线这些锁性不要看了 对方就是有点随机 冲上去现阶段能参与的就等它再冲了 来测试这个趋势线 我们在这再小空一下 还行 好吧 总之现阶段不好操作 下一个真正能操作的 就是如果他回来的话
+
+decision: 
+
 ## 罗尼交易指南 - 345a8f4668e32c31
 - confidence: 0.35
 - testability: partly_testable
 - assets: ETR
 - timeframe: -
 - quote: 然后所有的飞梅全部掉下来 然后每连处的加息概率 也是现在飙升不到60% 出境了 下一次很有可能 你还会有更大的波动 下一波 这个遗习会议的时候 我们再去讲怎么样去操作 目前的一个状态之一根之后 当时我们晚上在直播 给了小试图上的一个下降趋势线 如果你单纯去依据下降趋势 去做交易 就是一个非常好的进场 就是只有一个方向就是做空 不用考虑基本面 任何的东西 不用考虑数据 只需要考虑做空就行了 然后这个地方有很多人在这根阴陷之后再问我能不能去追 然后当时我们回去参考了一下ETR 当时直播间说过了 这一根的力度 其实把当天的空间基本上已经打完了
+
+decision: 
+
+## 罗尼交易指南 - 3aeb1bfa58014dcd
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 800点回调也可能把你干掉了 所有的作多 我们昨天说过了 所有的作多一定是日线图级别的 日线图级别的作多 你的资损都最少是在这里 能接受再去参与 好吧 或者说4小时级别最少是在这里 对吧 这个阻力带下风 能接受再去参与 你接受不了你就做不了这件事情 仓位管理不好你也做不了 一个回调你就没了 对不对 四条级别 他就是走一个回调 在晚上走怎么办 这个回调下来1100点的行情 你收不收得了 对不对 这波不灵中轨在晚上走 说不定今天就是要来踩不灵中轨 在发力的 你在这些图级别就没有任何的波澜
 
 decision: 
 
@@ -41073,12 +42738,30 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 6946df55690b5315
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 如果再重新掉下来 短期认为在这里继续去调整 在日线图来看 这地方就不要认为是突破行情了 就继续看去日线压制就好了 明白吗 现在的四小时级别 昨天一根弹音线之后立马 这个都能放换 现在也是在观察 制成位 现在有没有效 后面能不能再次发力 这地方就等一等吧 然后短线选手在这个地方是有 一些一比一的小短线 去做多的一些操作空间的 再看一代访同样 水平组另外一杯牙质掉下来 你下一次参与的位置也是非常明确的 就是继续测试水平支撑 你就在这再去做多就行了 没有别的了 然后如果回到这你都继续空 明白了 这就是正当去见典型的做法
+
+decision: 
+
 ## 罗尼交易指南 - 6dab3b35e41f2783
 - confidence: 0.35
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: 明白了 每一次上涨它就是为了下跌 放弃这种幻想 包括昨天这根阳线也是一样 真正的上涨不是这样 一个阳线冲上去留个长尾巴 然后再一个音线往后掉 不要考虑这种事情 你要看到的就是打空桶 明白了 即便是这上涨也是一样 继续看空 从技术方面来讲 这个地方还测试转换位 选择突破也比较难 然后再看一下是报价0.00483 你未来 拉超时间站线去看 这个零 后销数点后面 甚至有可能多1到2个零 所以不要觉得什么价格很低了 要往里冲有这种想法 好不好 你看最高的时候在这 0.23 现在已经 销数点后面多两个零了 未来还会继续再多
+
+decision: 
+
+## 罗尼交易指南 - 719308f1ab5a1cec
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 我们昨天晚上小套群直播的时候 给了大家前期高点这个做空的机会 当时在这我们还参考了斯道士指标 这个地方一个多重的测试 阻力位的超买的死差 然后以及前期高点的测试 然后以及布林戴上柜的测试这个地方 我们昨晚在这经常做空 目前浮营就继续持仓 小石头已经给了两根音线了 好吧 继续持仓 然后总体的方向依然是去看高位的横盘整理 方向还是在多头 打击比还是在多头 我们只是看上方的整理 这个空也仅仅是前期高点 一次两次三次四次 这样高点的回落 黄金还是蛮准的 该有的位置他会给到 然后你的持仓时间 如果在小石徒也是一两根
 
 decision: 
 
@@ -41091,12 +42774,39 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 8ef81397573962e1
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 就是在更小的周期 会有下面两个趋势线 然后第一次测试在这 有一点点小反应 然后这个修正的曲直线被跌破 这个时候你看再次回彩又来彩曲直线 然后继续往下发力 然后现在发力来到了前期这个地点附近 其实都还没破 但是这根曲直线是被突破的 你正常来讲 之所以应该是避开这个影线往这放 所以应该现在还是一个 如果做多的话是一个持舱的状态 就是负亏持舱的状态 如果你在这儿的空单继续持藏的话 那你应该是在四小时和日线图的 这根曲线去看空的 所以你的空单浮影是应该继续持藏的 怎么样了 要搞清楚你自己到底做的是什么交易
+
+decision: 
+
 ## 罗尼交易指南 - b76f0a30f9765c4e
 - confidence: 0.35
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: 现在正刀下行 这里我们拉了一个费布那些回调性 目前测试版面38.2 可能还会继续往下 你要做的不是在这接 继续等它往下走一走 最好的位置在61.8这里 或者说50 总之这两个位置如果回调再给你机会 你就这两个位置可以再上车 再看一下一拽B 水平支撑Depo 这也是我们上次说过 第一次可以接多 后面这根音线出来的时候 其实力度比较强了 38.2又可能就撑不住了 现在接到来到50% 继续等 继续等 等它测试61.8
+
+decision: 
+
+## 罗尼交易指南 - c3620a2bbb335d1e
+- confidence: 0.35
+- testability: partly_testable
+- assets: BNB
+- timeframe: -
+- quote: 极端情况出现这种回调 这里也是一个保护座多的位置 听明白了 但现阶段我们还是尽量不去 着急看这么深的回调 小周期每一个小地点 复竟其实支撑都还蛮强的 黄泽欣现在主动还是在多头回调 只是一个次趋势的回调 所以没有不要看那么远 好 再看一下 原有没有太多交易机会 原有我们在这的一次做空 如果等下一次就来到这 你就继续再空一次就行了 做多还是一样 只有下面这个位置错动 现在非常随机的一个震荡 对吧 没有办法去判断 下一根羊还是硬 等位置然后进场就行了 就这么简单 好了 以上就是今天容易交易吃难得全部内容
+
+decision: 
+
+## 罗尼交易指南 - ee02f525131a2c98
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 你的资损都最少是在这里 能接受再去参与 好吧 或者说4小时级别最少是在这里 对吧 这个阻力带下风 能接受再去参与 你接受不了你就做不了这件事情 仓位管理不好你也做不了 一个回调你就没了 对不对 四条级别 他就是走一个回调 在晚上走怎么办 这个回调下来1100点的行情 你收不收得了 对不对 这波不灵中轨在晚上走 说不定今天就是要来踩不灵中轨 在发力的 你在这些图级别就没有任何的波澜 就是等就行 回调继续看多 就这么简单 目前来讲 整体还是稍微偏多一点 我今天周五了 对吧 今天有飞农数据
 
 decision: 
 
@@ -41118,6 +42828,24 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 09d1f512cf645134
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 四条GBA依然区间中部 对吧 我说过很多次了 像这样的一个震荡 尽量我们是不去碰它的 因为太随机了 对吧 你看前面 全是小音小扬线 然后有一根大一根的音线 然后有一根更大的扬线冲上去 所以这里依然我们看随机震荡 不要貿然的去进场去拆场地 要做的继续是等待 等就行了 大家看DOT这个产品就还算相对标准 小石头我们上次在这里说过了 接下来水平支上去做空 价格实际上是给了你两次进场机会 对啊 然后反弹上去基本上也都指引了 这个地方要去做的 也都是一个1比1以及1比2的一个指引 前期交易密集区这里
+
+decision: 
+
+## 罗尼交易指南 - 11dce5091087b4c3
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 先看B2B 小周期我们昨天讲了 要去参与的话 一定是追随动能方向去考虑做多的 昨天小周期B2B来了一根大阳线 瞬间完成65000的一个突破 突破之后直接面临到前期的水平阻力带 现在开始回落 从大周期角度来讲 依然是处于一个随机震荡阶段 所以它下一步到底是阴视阳 还是一个非常随机的事情 然后现在的一个回彩又来采钱
+
+decision: 
+
 ## 罗尼交易指南 - 22b3717979968942
 - confidence: 0.3
 - testability: partly_testable
@@ -41136,6 +42864,15 @@ decision:
 
 decision: 
 
+## 罗尼交易指南 - 361b2c50c47603a4
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 拉了飞光大气的回调线 价格回彩到61.8 开始反弹 短期我们看到更局部 现在再走一个稍微偏震荡上行的一个动作 然后整体的这一段的多头动能在这 然后回调 然后开始再反弹 这个反弹很明显是没有力度强的 这个整体的格局先搞清楚 然后在小周期我们再去看看有没有交易机会啊 4LGB我们给了这根趋势线 对吧 一直在这做多 然后水平阻力位一平命的在这做空 然后目前来讲
+
+decision: 
+
 ## 罗尼交易指南 - 38436a8d3a25074e
 - confidence: 0.3
 - testability: partly_testable
@@ -41151,6 +42888,69 @@ decision:
 - assets: ETH, GOLD, CL
 - timeframe: -
 - quote: Hello 大家好我是RongLin 一个连续日更2223天的国主 我们今天这期视频依然是充电视频 我们会去讲到B2B以太坊以及咱们社群人体狗狗B 还有BCHH2PE的一些交易机会 以及黄金昨天的一些回调我们怎么样去做 还有原油的昨天经常的交易机会 我们今天都会提到 油管这边的话目前我就不放出充电内容了 大家还是移步到B站去看充电视频 好吧 我是王力 我们就明天见喽 拜拜
+
+decision: 
+
+## 罗尼交易指南 - 56211d56cd6f59ea
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这样的一些小操作 当然今天日内我们也就看到这差不多了 因为整体我们看这片区振荡 周五了也没有什么特别大的数据去刺激 所以不太会有特别大的波动 本周其实已经波动蛮大了 然后重点还是去瞅一眼这个周线图啊 周线图这个地方我们需要把布林带打开 对吧 之前一直在说布林带 布林中轨非常的关键 现在价格是并没有完成布林中轨的图扩 也就是说上一周的大阳线本周确实是往上冲了 但是又掉下来 然后本周看样子 今天已经周五了 没有特别强的动能让他去收出一根大阳线了 所以下一周就不要关键了 下一周的目标依然是继续受数大扬线往上冲破中柜 否则还没冲破的话大概率还是一个小行星 听明白了
+
+decision: 
+
+## 罗尼交易指南 - 57ce5af6cf24daef
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 先看BTV BTV上周我们给了继续正当下行的预期 并且水平支成为给大家做多的机会 这里是一个标准的测试 你在4小时看就是一根影线精准测试 然后在昨天也是这根影线 完成了上面阻力带的一个测试指引 这一段小波段被大家又吃满了 目前的一个状态价格 从这儿被压制
+
+decision: 
+
+## 罗尼交易指南 - 5ca20fae9311df6f
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 大概就要突破 昨晚还直播我们还说了 然后这根杨县直接完成破位 破位之后 哎 四条级别立马收出12345跟小音线小阳线啊 说明动能很一般啊 像这种动作就不太会像左侧交易一根一根往上爬啊 很有可能会出现一些回彩在往上爬的一些动作啊 所以如果没进场的就等你等回彩动作再去进场 会比较好一点啊 下一个目标就前期高点啊 测试之后我们在这 哎 再去做空就行了 明白了 非常简单啊 新朋友把关注点上啊 有任何问题欢迎评论区随时问我 教授怎么说
+
+decision: 
+
+## 罗尼交易指南 - 5f38b9eabfb29449
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 然后现在在反弹 整体上我建议大家去看这样的一个日线图级别的宽幅整理 所以你能参与的位置就是上面的空以及下面的朵 看到了吗 这是线图 来 再放到4小时1小时来看 这一段就是无用置疑的朵桶 对吧 整体依然是偏多的运行 这一波回调下来 虽然跌破了曲线 但是关键的水平支撑依然成了 假革育重音上去前期高点突破 对不对 所以在这我们有多单的还是建议继续持藏 比如你在一小时看就更明确了 这波多头发力 对吧 然后中途的调整 调整完之后你依然是要继续看多的 然后多的目标 就都统一看到前期这个高点 日线头的这个高点 有多单继续持藏就行了
+
+decision: 
+
+## 罗尼交易指南 - 5fa58199a763072a
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 对吧 你看前面 全是小音小扬线 然后有一根大一根的音线 然后有一根更大的扬线冲上去 所以这里依然我们看随机震荡 不要貿然的去进场去拆场地 要做的继续是等待 等就行了 大家看DOT这个产品就还算相对标准 小石头我们上次在这里说过了 接下来水平支上去做空 价格实际上是给了你两次进场机会 对啊 然后反弹上去基本上也都指引了 这个地方要去做的 也都是一个1比1以及1比2的一个指引 前期交易密集区这里 你是一定能够指引掉的 然后价格甚至是再来了一次 今天上午又来一次 对啊
+
+decision: 
+
+## 罗尼交易指南 - 6de77cf876833e95
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: 然后反弹新的高点的下降往下走 这才是正儿八经的这个级别的多长空 然后现在最关键的就是水平支撑 这里能撑住的话 价格就会继续在这调整 就会变成了上面这个箱体的整理 看明白了 所以这个地方对于短线交易来讲 日内交易来讲就是一个非常好的做多的位置 你的直损需要避开它往下放 能接受这个直损 这个制成为就是可以去做多的 看懂了吗 或者说如果价格继续重新冲上去了 再次测试前高 这个地方你又是可以重新去做空的 非常标准的一些走势 继续再看一下XRP 这个产品好久没说了 限阶段4小时价格正在测试前期低点 那正在测试前低 啊
+
+decision: 
+
+## 罗尼交易指南 - 7931b5dc6d819d34
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 我们先看Mitobi Mitobi周末一直是一个横盘震荡的状态 一小时级别前期的水平阻力带 还是多次测试 有一些小短空的机会 目前次小时价格是一个横盘的形式 目前你可以认为把这根下降趋势线 横着向右突破了一点点 但是力度是不够的 今天是需要这根阳线变大一点 以这样的一个力度基本上可以判断 这跟趋势现在是向上突破了 然后本周最近的一个目标 我们是直接看到前期高链这里 也就是我们之前看的这样的一个相提整理的上演 这个位置657500 附近是极大概率本周能够冲上去的 所以目前的状态有多难的还是建议继续保持持仓
 
 decision: 
 
@@ -41187,6 +42987,33 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 然后到这6.2 全部都是补现货 对吧 这波现货标准的回血 如果你几个位置都有补的话 基本上现在就已经完全回水 再往上走就成立人了 继续耐心吃葱 好吧 然后周献图祝年愁一眼 周献图的布林带有打开 目前来讲 本来我们想着本周去测测中轨 或者说稍微突破一下 下周再往上突破 但是市场并没有这样去走 一根线直接干破中轨 甚至都有可能本周直接干到布林上轨 就是八万福建了 如果真这么去走的话 不连上轨有可能对于下周都压不住 说不定会直接涂上去 照目前这个情况来看 8万应该比较轻松 好吧有多单继续持倉 看看历史就知道了
+
+decision: 
+
+## 罗尼交易指南 - aa2227f44b3cdd74
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 你要是这样的话 你长期下来 大概的时候快钱的 不会有好结果 明白了 我提前告诉你了 再看一下那直 我们也是提前跟大家讲了 这个地方的一个双上三要形的形态 对吧 点形的双上三要形 在一波多头行情当中 大概就要突破 昨晚还直播我们还说了 然后这根杨县直接完成破位 破位之后 哎 四条级别立马收出12345跟小音线小阳线啊 说明动能很一般啊 像这种动作就不太会像左侧交易一根一根往上爬啊 很有可能会出现一些回彩在往上爬的一些动作啊 所以如果没进场的就等你等回彩动作再去进场 会比较好一点啊
+
+decision: 
+
+## 罗尼交易指南 - ad3b1a227be29b05
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 目前依然是去见中部 你看看最近就知道了 其实是非常随机的 对于下一根的四小时 很难去做一些预判 然后你看到一小时级别 其实有一个更小一点的 相体看到没 高点低点 在这个区间去做一些正当调整 这中间中部 看似这些高点点的测试 其实有效性 比如说这里 直接突破了 对吧 比如说这里 其实也是有一些突破 有回来的动作 还是非常随机 最近比特币在一小时四小时周期 目前都没有太多的交易机会 不是那么好做的 包括现在这样的一个位置 灰彩到底是看多的 还是继续看它是会调 非常的难说 听明白了 最近交易很难
+
+decision: 
+
+## 罗尼交易指南 - ae6ae57df5821f8b
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 回来再突破 出现这个动作之后 你再去考虑什么真正来到多档 目前不存在 目前你做的 就是4小时1小时 这个小小的曲直线的反弹度 那你看到空间依然也是要小 懂了吧 然后再看一下黄金 黄金在上一周我们讲过了 这里一个地方的一些能量的问题 以及背离的一些问题 各个指标了一些小小的背离 然后在这出现了回落 回落完成了水平之称为的碟破 碟破之后持续发力 但是被前期低点这儿给撑住了 不是被这个高粮 而是被这个小地点这撑住了 撑住之后开始 反弹 反弹在小周期 如果15分钟的话 我们当时有一些小周期的短空 延着它空的
 
 decision: 
 
@@ -41259,6 +43086,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 然后线阶段就是给一个右侧的建场机会 如果到了 该执行执行 总体方向没什么变化 不过话说回来 比特币这波回调 带着整个B圈都是有一点点回调 整体方向不用太过弹性 一带也是一样 现在正刀下行 这里我们拉了一个费布那些回调性 目前测试版面38.2 可能还会继续往下 你要做的不是在这接 继续等它往下走一走
+
+decision: 
+
+## 罗尼交易指南 - fda0e5c6c60c5f86
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 这一点非常重要 很多人真的是云里雾里的 啊 心里糊涂呢 不知道自己在干什么 你要知道这一波 四小时的主趋势怎么样 依然在空头 这里的正当上行 只是一个次趋势的多档 对吧 这儿跌破了 那迟早还是回到主趋势上来 那小周期去带动到大周期 那需要什么 需要这里的破位 对吧 首先趋势线先破 这些高低点 甚至这里到时候要突破 回来再突破 出现这个动作之后 你再去考虑什么真正来到多档 目前不存在 目前你做的 就是4小时1小时 这个小小的曲直线的反弹度 那你看到空间依然也是要小 懂了吧 然后再看一下黄金 黄金在上一周我们讲过了
 
 decision: 
 
@@ -49794,6 +51630,15 @@ decision:
 
 decision: 
 
+## 布欧的量化日记 - bfa075372edc51ea
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 把这个数据 就这个k线数据弄进来 弄进来 然后闯了两个参数 通过这个行数丢进去 就OK了 看到没有 這個是時間 這個是原始數據的時間 就是這個時間 就搞定了就這麼簡單 大家看一下這個數據格式是吧 一個時間一個開房 一個最高最低收盤 然後成交量成交數量 然後我能做到也感動對吧 因為我們是跑比特幣也太反了 比如我們這個比特幣的 我們可以運行一下 這個原報我也放在Galab上面 如果大家要的話直接去下就好了 這是預測出來的結果 這個是預測的是比特幣 我用的是15分鐘的K線 然後400條數據弄了 預測了100根
+
+decision: 
+
 ## 布欧的量化日记 - 0d7101b8d5614155
 - confidence: 0.4
 - testability: partly_testable
@@ -49803,12 +51648,48 @@ decision:
 
 decision: 
 
+## 布欧的量化日记 - 76df2569ec40fffe
+- confidence: 0.4
+- testability: partly_testable
+- assets: BG
+- timeframe: -
+- quote: 0.9 我觉得我要给重新开起来 对吧 我挂起 点开来就是什么意思呢 刮起的功能就是紫 平倉不開倉 然後我們再看一下 這個號還有什麼 這個應該也可以清倉了這個應該也挺增淺的 但是開倉是0.26開的 在地位0.15都能增淺 可以清化 沒問題讓它慢慢清 像這個做多掰幣的然後做空這個BG的這個就有點難受了 我要獲利呢我就得低於這個負0.45 那我的成本是0.34嘛所以他現在這樣子當然現在這樣 我們是肯定要賠錢的對吧現在都是0.2 0.3
+
+decision: 
+
 ## 布欧的量化日记 - 58d823afbc860b49
 - confidence: 0.25
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: 哈喽大家好 我是搞量化的布欧 过去这一年 大家做交易应该都挺难受的 我也比较难受啊 比特币从高点呢 跌了差不多腰斩了 山寨也是跌的他M的不认得了 全网做多的基本都在亏钱啊 而且市场流动性极度的差但是呢 币圈其实存在一个特别神奇的币种 过去一年呢大饼 不管怎么腰斩 它还是逆市涨了很多 而且最牛逼的是什么呢 它根本不需要你去猜牛市还是熊市 就算行情一路阴跌呢 只要山寨跌得比大饼惨 它照样能挣钱 它呢就是BTCDOM
+
+decision: 
+
+## 布欧的量化日记 - 6cd67dce3968d00f
+- confidence: 0.25
+- testability: partly_testable
+- assets: BG
+- timeframe: -
+- quote: 然后现在加差在0.4 如果加差这么高的话 我觉得可以再补几档 反正我现在的值上也才113 对冲是0.7开始对冲的 一个上不到0.7 这个可能 这个应该我们开仓不要这么厌苛苛 把仓废赶紧打满 打满了之后等这种 加他下来 然后平仓就好了 这个应该也能玩 我这个是打满了 刚才只设置了100有 多打一点 品尝的话不要这么苛刻 明天我就差不多了 这一旦看一下什么情况
+
+decision: 
+
+## 布欧的量化日记 - 761d22a34d2edf49
+- confidence: 0.25
+- testability: partly_testable
+- assets: BG
+- timeframe: -
+- quote: 对吧 我挂起 点开来就是什么意思呢 刮起的功能就是紫 平倉不開倉 然後我們再看一下 這個號還有什麼 這個應該也可以清倉了這個應該也挺增淺的 但是開倉是0.26開的 在地位0.15都能增淺 可以清化 沒問題讓它慢慢清 像這個做多掰幣的然後做空這個BG的這個就有點難受了 我要獲利呢我就得低於這個負0.45 那我的成本是0.34嘛所以他現在這樣子當然現在這樣 我們是肯定要賠錢的對吧現在都是0.2 0.3 所以我這裡設置了這個我給設置了0.4吧 趕緊清掉去吧 前去還是要大一點不然很難振動錢 這個0.003
+
+decision: 
+
+## 布欧的量化日记 - 9e21ca793888eb6a
+- confidence: 0.25
+- testability: partly_testable
+- assets: BG
+- timeframe: -
+- quote: 我觉得可以再补几档 反正我现在的值上也才113 对冲是0.7开始对冲的 一个上不到0.7 这个可能 这个应该我们开仓不要这么厌苛苛 把仓废赶紧打满 打满了之后等这种 加他下来 然后平仓就好了 这个应该也能玩 我这个是打满了 刚才只设置了100有 多打一点 品尝的话不要这么苛刻 明天我就差不多了 这一旦看一下什么情况 它这个绿色的就是差未满了 对吧
 
 decision: 
 
@@ -49830,6 +51711,15 @@ decision:
 
 decision: 
 
+## 布欧的量化日记 - e98d5534b612189d
+- confidence: 0.25
+- testability: partly_testable
+- assets: BG
+- timeframe: -
+- quote: 对吧 今天最后呢我现在是0.8 0.9 我觉得我要给重新开起来 对吧 我挂起 点开来就是什么意思呢 刮起的功能就是紫 平倉不開倉 然後我們再看一下 這個號還有什麼 這個應該也可以清倉了這個應該也挺增淺的 但是開倉是0.26開的 在地位0.15都能增淺 可以清化 沒問題讓它慢慢清 像這個做多掰幣的然後做空這個BG的這個就有點難受了 我要獲利呢我就得低於這個負0.45
+
+decision: 
+
 ## 布欧的量化日记 - 7064e60c9edf84c8
 - confidence: 0.2
 - testability: not_testable
@@ -49848,12 +51738,111 @@ decision:
 
 decision: 
 
+## 布欧的量化日记 - 92b599907bd47c35
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我給大家廢話不多說我趕緊錄視頻我就直接先買了 然後這個這個現貨在這裡我直接用試價 買錄買多少呢 買多少就買4000對吧買4000個 我這邊做空也是一樣的 這邊賣空然後也賣4000個 然後槓桿我就設一倍 因為做空這個這個風險太大了因為他拉旁不知道他怎麼拉 OK 开 买 大家看我这个 这个阿斯特这个 现货我已经买好了是吧 然后做空的这边我也做得好了 OK这样就可以了 然后你会发现我这个做空的这个账户呢就每一个小时都能收到资金费率
+
+decision: 
+
 ## 布欧的量化日记 - b44bb1810e66ba5c
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 而且我实实测了一下啊 就去年呢 年化我是干到了30% 而且最离谱的是什么呢 你也不用写几千行代码 不用调几十个因子 新手老手都能直接傻瓜式上手 直接把市面上那些累的死去活来啊 就包括我们之前研究的那些什么 百分之年化5%10%的复杂中性策略 摁在地上摩擦 而且不用加杠杆 今天呢我就从头给大家讲明白 这东西为啥能赚钱 坑到底在哪里 以及我自己现在是怎么玩的 大家把手上的这个关注点一点 我现在视频更新的不多 但以后都更新精品啊 先给没玩过的朋友啊 用大白话我们要讲清楚 因为90%的人呢 他看名字都会搞错
+
+decision: 
+
+## 布欧的量化日记 - bb9d44387cf637aa
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 4架單比我們一個 直接點賣豬 那他直接就成交了 你看我現在的差位 提示有了 那我不知道為什麼沒有顯示出來 點這個全部交易對 如果你有差位了之後呢你要 我們把這個取消掉成交不了 這已經成功了 比如說這個加差現在是0.53對吧 如果他 地址掉到0.27了 可能差不多有7天到14點吧根據經驗 你就平倉對吧 平倉你就點這個施加 全部給你平倉 但是你這樣平倉之後呢 會把我們合約給評掉 現貨還在手上大家一定要記得就把現貨評掉 這個也是這個 為了工具唯一的缺陷 我相信他以後也會趕進 大家可以看到我回到我的資產 大家可以看一下我这个账户对吧
+
+decision: 
+
+## 布欧的量化日记 - 1b0832d839b09040
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 然后如果你现在看到这个视频呢如果是我发布的三天内恭喜你你大概率三天 大概率能挣到3% 如果你看到视频比较久 那你也别慌 这个操作你学会了下次遇到机会一样的可以操作 然后套利的逻辑非常简单 两条腿第一条腿就是我在这个Arts这个交易所我买些货 然後呢我在這個LINE的這個交易所 我就做空 還有合約 直接做空 然後一邊更5000因為我就準備了5000塊錢 我不簽名 你算一下這個資金費率非常的恐怖 現在是一個小時是 1萬7 0.07% 那你算一下24個小時24小時才可以 這個1萬7一天就 1點幾的資金費率將近1.5 那一天你就能賺一個點對吧而且沒什麼風險 就會你爽不爽
+
+decision: 
+
+## 布欧的量化日记 - 58658f75f2972491
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 会造成极大风险 聪明的你想到 为什么不在单边库存过多的时候进行所仓 这就好比开奶茶店 发现珍珠快用完了就少卖珍珠奶茶 多推椰果奶茶 如果多头的仓位过重 就只开空单 空头的吃仓过多就只开多单 这就是简单的库存管理 可这样完全等死锁仓 风险长口也不一定会缩小 所以机制的泥 尝试在锁仓之前进行背头 这样 无意中你又完成了DCA网格的设计 既然没有了库存风险 你就想加大收益 于是聪明的泥又想到了 为什么不把挂单的间距改角 这样就能吃到更多的波动
+
+decision: 
+
+## 布欧的量化日记 - b4e54f5c3ec795ad
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 這個是交購合約 這個是2025年6月20號到期 然後我們玩現貨 那我們的話呢主要就是玩現貨 下面就大家剛玩標就管了 金融現貨 還訂貨都沒做 然後既然選訂了往這個年華19的這個這個這個交給合約跟現貨的價差套利 那我們就 盡量選賣出 為什麼選賣出呢因為我們 大部分人手上都沒有現貨 這個就是賣出什麼賣出交給合約然後買入現貨 因為你如果選這個的話 你就要 買入這個交給合約然後賣出現貨你手上沒有現貨就不好賣 這次你要點這個 建議大家點這個 因為反正收益都是一樣的 有本位的話就肯定是賣出更合理 然後大家有一個事情要注意
+
+decision: 
+
+## 布欧的量化日记 - 5c0e3032b73a1743
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我應該用的是這兩個數據 就是我用從高回落的做多 然後他頂回身的做空 交易失敗不用管 這個是因為我 我這裡幹個事的很小 然後他900秒之後 在這個選完之後 他900秒之後他又會重新選一面 選一面大家可以看一下這個蛋 這個責心邏輯是這麼回事 這裡獲取數據 然後循環 這個是做多的數據 這個是做空的數據 然後如果 我們選出來的 比如我們下一支選的不是OVR了 这个多头他就会评价差距重新建一个新的差位 空的也是一样反正一直根据这两个数据来换 有的人就说了我不想用这两个数据是吧我想用这里的新高新低的数据 或者用涨低的数据那这个怎么弄
+
+decision: 
+
+## 布欧的量化日记 - 803d0fe6793251e5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 在我智慧的大腦下我就發生了一條邪修的路徑 之前我們搞這個最長沙爹一般用的是動量因子 簡單來說就是篩選出石頭比較猛的做多 比如我們這裡用 這個降序 這個CD SRI我們就做多 然後石頭做比較差的呢 我們反過來 表現比較差的這個要UmRA這個B是吧 我們就可以做空 但是我搞這一塊就是一直不得要領就是老師賺幾天前就開始賠 因为我们一般模型用这个TV一般用的是因子和参数 所以我们的参数也老是飘了飘去的 在这个情况下有个粉丝就给我建议 为什么我们不直接用交易所的数据 交易所的数据在这里 在这里我把它给拖出来 很多人其实不知道 我给他放大一点 放大一点大家就看得更清楚了
+
+decision: 
+
+## 布欧的量化日记 - 9ede292e77c1cd5e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hello大家好我是搞梁化的部呕 那個AI比賽的數據這兩天就有點 波動比較厲害了這個DPC的其他的好像都 掙不到錢 但是我搞的這個 DPC的這個 這個AI腳本好像 好像真的在掙錢 而且有點猛 本來就是弄著玩一下對吧沒想到兩天過去了就能真的賺錢了 而且跑得不錯 相當的離譜大家看你看這個 就在做多这里然后又给我换了空头空的又换多的吃饱了然后这里又换空头 现在还在一幅影动 把这100块钱现在就 当上有108了 相当于真的8% 那那数据好那就意味着什么意味着很多人都想试一下对吧 我得晚上到现在我至少收到了50个消息那我就说给我点钱 那我给他部署一下 那你让我一个个在这弄那肯定不现实我没有这个时间
+
+decision: 
+
+## 布欧的量化日记 - 9f494a984a26f4e8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我估計他也沒訓練 你可能要微調一下 這條腳本的話你要寫在這裡 寫在這裡是吧 我電腦不行 所以我就還沒弄 我可能會做個強暫服務氣勢一下 這個東西準不準呢 我不知道 這個得看自己的水平了 然後我說一下基於這個模型比較容易上手的幾個策略失誤 第一個你可以改成折尺 對吧 改成折尺策略 就是你預測要漲了 然後你要做多 要跌了你就做空 或者你進階一點 你可以預測一下哪個時間段 如果他的預測漲幅有多少你就參與 然後他低於這個預值你就不參與 更牛逼到我覺得這個東西可以用來做那個變略的事件合約 反正那個就是採掌疊 大家可以去試一下說不定的驚喜 總之我認為這個東西未來一兩年肯定會非常非常的火
+
+decision: 
+
+## 布欧的量化日记 - ac07c8336d44e64f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hello大家好我是莊子搞量化的波 熟悉我的朋友都知道我喜歡搞那個正當市場 很少做趨勢 所以呢上個月開始我就基本量化這塊都給停了 然後呢我是一個非常熱愛工作的人對吧 不言就東校我是會焦慮的所以呢那個那個誰說過 焦慮之下必有其謀 在我智慧的大腦下我就發生了一條邪修的路徑 之前我們搞這個最長沙爹一般用的是動量因子 簡單來說就是篩選出石頭比較猛的做多 比如我們這裡用 這個降序 這個CD SRI我們就做多 然後石頭做比較差的呢 我們反過來 表現比較差的這個要UmRA這個B是吧 我們就可以做空 但是我搞這一塊就是一直不得要領就是老師賺幾天前就開始賠 因为我们一般模型用这个TV一般用的是因子和参数
+
+decision: 
+
+## 布欧的量化日记 - de68881c0b630737
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那我們就 盡量選賣出 為什麼選賣出呢因為我們 大部分人手上都沒有現貨 這個就是賣出什麼賣出交給合約然後買入現貨 因為你如果選這個的話 你就要 買入這個交給合約然後賣出現貨你手上沒有現貨就不好賣 這次你要點這個 建議大家點這個 因為反正收益都是一樣的 有本位的話就肯定是賣出更合理 然後大家有一個事情要注意 這個這個盤口的這個不是 這個索納納這個幣的價格 這個是價差的價格 就是說這個152-151 是0.56 所以我們這裡用 大家用現價的我們用市價的市價的話成本比較高 就點0.56 数量的话我给大家做演示
 
 decision: 
 
@@ -60810,6 +62799,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 0b9192d2228c3048
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 第一 趋势线的动作线必须是下降趋势线 二是在入场前必须有两到三个清晰的触点 三是从第一次触点到计划入场点之间 至少要有一周的时间
+
+decision: 
+
 ## 投机实验室 - 0c52d4a8056f7490
 - confidence: 0.8
 - testability: partly_testable
@@ -60843,6 +62841,15 @@ decision:
 - assets: BTC, ETH
 - timeframe: daily
 - quote: 月 20 日 KOSPI 又跌了百分之三点七三 收在五千五百五十二点七 又回到熔断那天的位置 9 月他就说过 KOSPI 太贵 只打算在大波动的时候买在膝盖 卖在肩膀 所以他一直在等大跌 跌下来以后挑什么入场就要入乡随俗 币是看图 股票就要看价值 他挑的都是市值上万亿韩元的公司 不做那些小股票 炒币也一样 他从来也是只做比特币和以太坊 有人问他交易里什么最重要 他说是风险管理 交易赚钱靠盘感 活下来靠规矩 有规矩做交易才不烧心 不过盘感这东西只能自己悟 需要在实盘中感受
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 1842869954481510
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 同时与MACD对应的K线波峰连续抬高 两个条件满足后 MACD实行柱转虚心柱的第一根柱子收盘后 就会出现卖出信号 这根虚柱所对应的K线就是关键K线 我们可以在关键K线的下一根K线的开盘架附近入场空单 止损可以设置在波段高点附近 或者关键阻力位上方 指引同样采用分批指引的方式 装备里相对于3倍里的出现频率高得多 但力度较小 适合做短线 并且最好只做大势值的品种 尤其是近两天统计了一下 比特币大级别日线图表的胜率非常的高 如果按照1.2到1.5之间的盈亏比计算 从比特币这轮最低点1万多美金上来 到现在只20
 
 decision: 
 
@@ -60888,6 +62895,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 整个账户也就两三倍杠杆 或者就只做比特币现货 赚了钱 每次把盈利的两成左右提出来 提到银行的钱 一定不要再充回交易所 真要补钱也得先把仓位平掉 再从别的交易所转 绝对不从场外再入金 四年里他从交易所提走了两千八百多个比特币 利润的八成都拿了出来 他说钱只有取出来才是自己的 仓位定好了就说进场 进场主要看 K 线和成交量 两样要一起看 成交量大的K 线才可信 量小就不可信 成交量不够就不做 他是进场先给自己定一个箱体 就是价格最近来回走的那段区间 箱体下沿就是价格便宜 可以考虑买 箱体上沿附近就是太贵了 适合卖出
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 2a6e28baca20b333
+- confidence: 0.8
+- testability: partly_testable
+- assets: DIA
+- timeframe: 5m
+- quote: 并被突破 第三 在小级别周期观察确认信号 比如盗锤子线方量、2B反包等等 如果满足这三个条件 就可以在高点的上方外出 止损可以设置在这轮流动性临近的最高点 或者是刚被突破的高点上方 避免因为波动剧烈而被扫出场 指引设置在被尊重过且推动过价格的低点附近 或者是真正的流动性目标位置 内部或外部的流动性都可以 在小级别图表的流动性指引部分后 也可以把小部分仓位留到大级别周期的流动性密集区 去博取更高的利润
 
 decision: 
 
@@ -61026,6 +63042,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 7760c92dbabea79b
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 在连续降低 两个条件满足 MACD持新柱转 虚新柱的低根柱子收盘后 就会出现买入信号 这根虚柱所对应的K线 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 直损可以设置在波段低点附近 或者关键支撑位下方 直损幅度和指营幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后 频调一半的仓位 同时 直损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低
+
+decision: 
+
 ## 投机实验室 - 80fe2e11d7ecd6c5
 - confidence: 0.8
 - testability: partly_testable
@@ -61050,6 +63075,15 @@ decision:
 - assets: BTC
 - timeframe: 4h
 - quote: 只看波动不管涨跌 比如4小时的ATR是2000美元 你的止损只放500 被扫出去是早晚的事 我们自己的做法是 鲜亮收盘进场的那根K线有多长 不到一个ATR 止损就放在它最低点下面一个 1到2个之间就放两个 超过两个 这根的波动就远超过平时 只有对方向特别有把握才进 止损要放三个 还拿刚才那笔三倍离来说 确认内根从最低到最高有4300多 当时的ATR是2300多 落在1到2个之间 止损就该放在最低点下面两个 750003 比自带那条线宽了三成多 止损宽了同样只亏账户的1%
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - a8689fac8908181d
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 直损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 同时与MACD对应的K线波峰连续抬高 两个条件满足后 MACD实行柱转虚心柱的第一根柱子收盘后 就会出现卖出信号 这根虚柱所对应的K线就是关键K线 我们可以在关键K线的下一根K线的开盘架附近入场空单 止损可以设置在波段高点附近 或者关键阻力位上方 指引同样采用分批指引的方式 装备里相对于3倍里的出现频率高得多 但力度较小 适合做短线 并且最好只做大势值的品种 尤其是近两天统计了一下 比特币大级别日线图表的胜率非常的高
 
 decision: 
 
@@ -61095,6 +63129,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 比如20倍 就意味着每次交易都可以持有价值2000美元的比特币 符合入场信号的就可以开仓 单次开仓的个数不要超过三个 每天的开仓次数不要超过10次 单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元 也有人习惯爆仓即止损这种干净的方式 这样就需要把开仓模式设置成逐仓 止盈可以采用分批止盈的方式 或者到达预期价格后直接获利了结 如果策略的确定性较高 这种方式就经常可以捕捉到大的利润空间 并且小资金对交易员的情绪触动也没有那么明显 第二种是 用成交量分布结合均线和量能 去判断价格是会突破还是遇阻
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - d5a3e991aeeccf21
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 如果按照1.2到1.5之间的盈亏比计算 从比特币这轮最低点1万多美金上来 到现在只20 000上下 一共出现过12次交易机会 有9次都成功指赢 只有3次被打损 胜率超过75% 其他级别表现也不错 各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可 快线长度是13 慢线34 为了避免无效被离 可通过调整波风大小 差异最小高度等参数调试 方便适配不同品种和时间周期 指标也可以作为普通背离指标使用 只需调节一下数值 如果只想要3背离 可以勾掉前两个 如果只需要双背离
 
 decision: 
 
@@ -61275,6 +63318,15 @@ decision:
 - assets: TSM
 - timeframe: 1m
 - quote: 这一笔赚了三百零八万台币 大概十一万美元 从写计划到平仓 都是照着规矩走的 做得非常漂亮 再看这笔 二零二一年五月三号 台股跌了三百多点 钱全挤进了航运股 阳明涨停 长荣也涨了百分之九点六 他判断第二天还会接着涨 四号一开盘就一路买进长荣 这天长荣的成交额也排在全台股第二 长荣最高冲到八十九块一 可到了九点二十分 整个航运股的涨幅都吐了回去 他的亏损越来越大 知道自己看错了 照规矩就得马上走 但这时候他手里已经有一万张左右 八亿多台币 长荣每跌一块钱就是一千万 一万张不是试单 一分钟根本卖不完 硬卖还会把股价往下砸
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 45900f8416c8fc0a
+- confidence: 0.75
+- testability: partly_testable
+- assets: ES
+- timeframe: 4h
+- quote: 觀察是否形成PO3結構 日線四小時、一小時三個週期都對齊 才可以在這個基礎上尋找入場點 第二步是等待聰明前 SMT 出現背離 在它的策略里
 
 decision: 
 
@@ -61566,6 +63618,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - e52dfda46b5285fa
+- confidence: 0.75
+- testability: partly_testable
+- assets: ES
+- timeframe: 1h
+- quote: 而不是貪圖整段趨勢 當價格朝有力方向運行並確認後 立即將止損移動到保本規避風險 如果價格重新回到操縱高點或低點以上 策略失效要及時止損出場
+
+decision: 
+
 ## 投机实验室 - e90bb3fdc62004d7
 - confidence: 0.75
 - testability: partly_testable
@@ -61656,6 +63717,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 65f0b352d192aa5c
+- confidence: 0.7
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 频调一半的仓位 同时 直损也要上移一些 剩余部分可以拿到1比2甚至更高 做空的规则相反 零线上方有三个柱状波峰 相差脚大也连续降低 同时与MACD对应的K线波峰连续抬高 两个条件满足后 MACD实行柱转虚心柱的第一根柱子收盘后 就会出现卖出信号 这根虚柱所对应的K线就是关键K线 我们可以在关键K线的下一根K线的开盘架附近入场空单 止损可以设置在波段高点附近 或者关键阻力位上方 指引同样采用分批指引的方式 装备里相对于3倍里的出现频率高得多
+
+decision: 
+
 ## 投机实验室 - 700d5f70f3a521ab
 - confidence: 0.7
 - testability: partly_testable
@@ -61680,6 +63750,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 这种就不能追 每次买多少 按总资金的百分之几 下单前就定好 收盘买的这一笔要拿过夜 第二天低开 最坏再被套一天会亏多少 都要先算进去 同时只集中在两三只股票上 没摸准之前 先把仓位放小 少冒险 多攒经验 最后是卖出 这种买点要是买对了 第二天多半会往上走 所以开盘一段时间还涨不上去 就要马上止损 最晚几点走 买之前就要定好 涨上去的就一直拿着 跌破五日线再卖 要是哪天开盘就在五日线下面 开盘就卖 还有一种情况也要卖 就是股价已经涨到很高的位置 突然放出的成交量 是上涨那几天的五倍以上
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 841250c3844337bc
+- confidence: 0.7
+- testability: partly_testable
+- assets: DIA
+- timeframe: 5m
+- quote: 也就是多个高点几乎处在同一水平或邪律 这通常表明上方积累了买方的流动性 这就可以标记为理想的做空区间 可以看到 在纽约时间开盘之前
 
 decision: 
 
@@ -61809,6 +63888,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - fbcb344b7257d183
+- confidence: 0.7
+- testability: partly_testable
+- assets: ES
+- timeframe: 1h
+- quote: 这时候可以选择切换到5分钟图或者15分钟图表来找入场点位 可以在跌破並收盤在反轉區下方石入場 或者回彩反轉區失敗時掛單入場 止損設置在 SMT 高點做空或低點做多的附近 指引是一小時交易圖表的 50% 中軸線 目標是快速拿到基礎獲利
+
+decision: 
+
 ## 投机实验室 - 01ef8bb9b85db523
 - confidence: 0.65
 - testability: partly_testable
@@ -61851,6 +63939,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 这时我们还可以选择将直损移动到保本位 防止盈利转亏损 如果价格强势跌破这个价格水平 原质盈位就可以变为追踪直损位 剩余仓位可以持有博取更高的利润 价格波动很小 甚至已经过了这个品种的活跃时间窗口 还没有出现预期的快速下跌 那最好就直接平仓离场 因为对于机构资金来说 在资金量充足的时候 快速派发才是最好的选择 再看多头的规则 这是欧美交易队的日线图表 价格经历一波上涨后 已经占上了EMA200上方 所以可以主观认为多头趋势向上 在上涨过程中 这里留下了一个明显的看涨FVG 供应区还与前一日低点发生重合 与当天的开盘价距离都很近
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 1457435d000324b7
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 进入空头的规则相反 一是趋势线的动作线必须是上升趋势线 二是在入场前必须有两到三个清晰的触点 三是从第一次触点到计划入场点之间 至少要有一周的时间
 
 decision: 
 
@@ -61944,12 +64041,48 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 3efebc8698d8463e
+- confidence: 0.65
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 可以看到 價格在紐約時段突破了前一日的高點 清掃了空頭的止損並吸引了突破買盤入場 但是行情沒能延續上漲 這就表明這是一次流動性狩獵
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 3f96742e1abde10c
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 作为共振信号去出现 如果按信号入场 一天的时间 我们就可以拿到15%左右的利润 指引位置 也是上方的一个缺口聚集的区域 所以这个指引点位完全可以提前预期 盈亏比非常高 价格回补完成之后 黄情开始无续震荡 然后触底回升 开启了新一步的拉升 如果在这里接单 直接我们可以吃到后面整段比特币的拉伸 我们可以看到这个图中其实也形成了很多小的价格缺口 但是也都在震荡当中全部的回补完成 价格走势这样看非常有规律 单独用或者结合其他的确认信号都非常精准 如果根据CME缺口做交易 可以说盈亏比、正滤、频率都非常的高 很神奇 各位可以试试看 然后是主力大单成交
+
+decision: 
+
 ## 投机实验室 - 4e78084a00f7ac8f
 - confidence: 0.65
 - testability: partly_testable
 - assets: ETH
 - timeframe: -
 - quote: 跟他第一笔单子差不多 以太坊只要跌百分之十四他就会被强平 那时候他买入的平均价格是四千零几 强平价却在四千一百多 比成本还高 也就是说 以太坊都不用跌回成本价就会被强平 这是因为最早那十二万五的本金 放在两亿多的仓位里几乎可以忽略 撑着仓位的全是浮盈 价格要是跌回成本价 浮盈就没了 账户里也就等于没钱了 交易所不会等到那一步 在那之前就会把你强平 他的第一个错 是以太坊往下跌的时候还在加仓拉高杠杆 账面最高以后 以太坊开始回落 账户里的钱变少了 手里的以太还一个没少 杠杆自己就会变高 比如十万块开五倍
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 52fa117b2ea238a7
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: CME缺口的回补率目前是接近100% 也就是说 价格大概率还会回到缺口的位置 利用比特币价格的这个特点 我们就可以提前去布置订单 这样把它作为关键位置去交易 非常的好用 比如在比特币4小时图表 在这段快速上升的行情当中 形成了一个宽的CME缺口 缺口形成之后 价格又拉升了接近40% 然后差不多4个月左右的时间 价格还是从高位回落 补齐了这段缺口 我们可以看到 回补缺口的同时 MACD也形成了连续的三倍力形态 作为共振信号去出现 如果按信号入场 一天的时间 我们就可以拿到15%左右的利润 指引位置 也是上方的一个缺口聚集的区域
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 53104219f602b6f2
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 且已经有明确的安全线保护交易时入场 这里的安全线就是在新的向上趋势线的另一侧 动作线与安全线之间的距离就是没比交易的止损幅度 注意 突破必须发生在接近安全线的位置以保证风险较小
 
 decision: 
 
@@ -62241,6 +64374,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 122430b774081de0
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 同一條趨勢線 即作為入場的動作線 也作為風險管理的安全線 多單的入場條件有三個 一是周線日線的大趨勢要向上 二是趨勢線在入場前必須有兩到三個清晰的觸點
+
+decision: 
+
 ## 投机实验室 - 187c2f916758786e
 - confidence: 0.6
 - testability: partly_testable
@@ -62265,6 +64407,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 价格反着走的话 不到2.5%就会爆仓 而大饼平时一天的振幅就有3个多点 碰上插针 也就是价格突然砸下去又马上拉回来 很容易被止损或者爆仓在最高点最低点 我上一个实盘刚开始的那几单 就是这么亏的 行情波动大的时候 杠杆要降下来 比如大饼 以太一天的振幅超过了10个点 就要降到5到10倍 还有一条跟很多人想的不一样 3倍以下的低杠杆我也不建议 资金用得慢 做对了利润也跑不快 爆仓价离得太远 做错了反而容易骗自己一直扛着 碰上一波大的单边还可能损失惨重 我从来不信慢就是快那一套 币圈不透明 也没监管 没人能每天都稳定赚钱
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 247daa7a66d590be
+- confidence: 0.6
+- testability: partly_testable
+- assets: ES
+- timeframe: -
+- quote: 第二步是等待聰明前 SMT 出現背離 在它的策略里 Smart Money Technique Divergence 是一个非常重要的确认条件 一句话讲 SMT 背离等于不同但高度相关的市场或品种
 
 decision: 
 
@@ -62304,12 +64455,30 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 387f3f5048bfef6b
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 各位可以自己去回测统计 找到最适合的品种和时间周期 开单指赢止损 条件跟3倍离一样 参数保持默认即可 快线长度是13 慢线34 为了避免无效被离 可通过调整波风大小 差异最小高度等参数调试 方便适配不同品种和时间周期 指标也可以作为普通背离指标使用 只需调节一下数值 如果只想要3背离 可以勾掉前两个 如果只需要双背离 就勾掉后两个 功能自定义性很强 MACD背离的最终信号 会在第一根虚线收盘时出现 在第二根虚线收盘时 固定信号有效 我们钉盘的时候 第一根虚线就可以判断背离 是否符合策略要求 出现多空信号后 也会在右下角这个公证表中出现
+
+decision: 
+
 ## 投机实验室 - 3c45be8ec2a0df72
 - confidence: 0.6
 - testability: partly_testable
 - assets: BTC, SPY
 - timeframe: daily
 - quote: 每天都买一笔 止损和出场照这套的来 这样胜率也有百分之八十 随便哪天做空 也有百分之七十五 真按外包线进场 胜率也只比随便买高几个点 这点差距 换一批日子就可能没了 所以这八成的胜率 主要是出场方法给的 因为这套出场赚一点就走 止损又放得很远 比特币一天里高低差个百分之四很正常 在打到止损之前 碰上一天收盘比买价高 太容易了 代价是赚的时候赚得少 亏的时候亏得多 赚钱的单子平均赚百分之二 亏钱的平均亏百分之五点七 亏一笔差不多要赚三笔才回得来 Larry 书里标普那一组也是这样
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 3f7341d5215df038
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 可以说这就是短线利润的收割机 目前还在调试以太的策略数据 后续也会逐步增加更多成熟的品种 如果你已经在考虑使用这个策略指标 可以填写视频下方的谷歌表单 目前获取方式有免费和付费两种 完成后可以找我所要授权 接下来说我们熟悉的半神MACD 这个MACD的绿色能量柱表示看长 低于零限时能量柱就是红色 表示看跌 如果上升趋势或下降趋势获得比较大的动力 柱状图的波峰会变得很高或很深 动量减弱的时候 柱状图的波峰就会缩小 在本指标中 MACD起到了确认价格走势 是否还在延续的作用 我们可以通过观察MACD柱状图的连续增加 或连续减少来寻找交易信号 这里有三个决定成败的细节
 
 decision: 
 
@@ -62376,6 +64545,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 54fba9f22ae5c9a2
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 我们看一下三背离的交易规则 还是回到CME这个例子 一起看看这里MACD是以什么规则入场 可以看到 这时候MACD的零线下方 有三个珠庄博古 相差较大 且连续升高 同时MACD对应的K线博古 在连续降低 两个条件满足 MACD持新柱转 虚新柱的低根柱子收盘后 就会出现买入信号 这根虚柱所对应的K线 就是关键K线 我们可以在关键K线的 下一根K线的开盘架附近 入场多单 直损可以设置在波段低点附近 或者关键支撑位下方 直损幅度和指营幅度的比值 尽量保持在1比1.2到1.5之间 到指引比例后
+
+decision: 
+
 ## 投机实验室 - 584ed934151b6f15
 - confidence: 0.6
 - testability: partly_testable
@@ -62427,6 +64605,15 @@ decision:
 - assets: SOL, AAPL
 - timeframe: 1m
 - quote: 三个小时里卖出了一百七十万个 接下这些币的 就是这时候还在往里买的人 周日下午四点多 特朗普还在台上开集会 他的妻子梅拉尼娅 也发了一个自己的币 四十分钟里 特朗普币跌了百分之三十八 《金融时报》后来查到 有个钱包在梅拉尼娅发帖前六十四秒 就买进了她的币 一天之内赚了三千九百万美元 1 月 21 号 币价已经掉到四十二美元上下 记者在白宫问特朗普这个币 他说 除了是他发的 别的他知道得不多
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 7f66f64e62e96653
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 快线长度是13 慢线34 为了避免无效被离 可通过调整波风大小 差异最小高度等参数调试 方便适配不同品种和时间周期 指标也可以作为普通背离指标使用 只需调节一下数值 如果只想要3背离 可以勾掉前两个 如果只需要双背离 就勾掉后两个 功能自定义性很强 MACD背离的最终信号 会在第一根虚线收盘时出现 在第二根虚线收盘时 固定信号有效 我们钉盘的时候 第一根虚线就可以判断背离 是否符合策略要求 出现多空信号后 也会在右下角这个公证表中出现 公正表可以动态显示各个指标的入场信号 出现多头信号的时候 公正表会亮绿灯 公投信号会亮红灯
 
 decision: 
 
@@ -62556,12 +64743,30 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - c4324a3f90636cb1
+- confidence: 0.6
+- testability: partly_testable
+- assets: ES
+- timeframe: 5m
+- quote: 当入场条件满足时 也就是PO3结构在配合聪明前 在关键位置的背离 这时候可以选择切换到5分钟图或者15分钟图表来找入场点位 可以在跌破並收盤在反轉區下方石入場 或者回彩反轉區失敗時掛單入場 止損設置在 SMT 高點做空或低點做多的附近
+
+decision: 
+
 ## 投机实验室 - cb39299d0a528ea4
 - confidence: 0.6
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: 他排名第一 增强组就是可以买期权 做期货的那一组 第二名是每天跟他一起交易的搭档 Tito 也就是上一届的冠军 这一对搭档把第一第二都包了 非常有意思 我翻遍了他的记录 发现他的交易策略并不难 他做多基本只挑强势股做 等价格浅浅地回调一下再买 做空大多就用 卖看涨价差 接下来 我就把他的策略全部告诉给各位 他说自己骨子里就喜欢抄底 跌了就想买 涨了就想卖 以前股票涨他就不敢买 总觉得已经涨过头了 后来慢慢改了过来 涨得强的股票也敢买了 而且是在它涨得更强的时候买 现在两样合在一起 就是只买本来就强的股票
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - cc2546722cd00d54
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 第一个是一定只找波峰相差较大的连续背离 不连续的不要 第二个 波峰越标准越好 提行怪状的不要 第三个 三背离可以做中长线 双背离只做短线 MCD三背离胜率高力度大 但出现的频率较低 不限后非常值得参与 我们看一下三背离的交易规则 还是回到CME这个例子 一起看看这里MACD是以什么规则入场 可以看到 这时候MACD的零线下方 有三个珠庄博古 相差较大 且连续升高 同时MACD对应的K线博古 在连续降低 两个条件满足 MACD持新柱转 虚新柱的低根柱子收盘后 就会出现买入信号 这根虚柱所对应的K线
 
 decision: 
 
@@ -62580,6 +64785,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 是用成交量和RSI的背离去确认趋势的反转 RSI表示的是市场是否出现超买和超卖 成交量则是市场活跃度的直接体现 当价格出现新高 但是RSI和成交量却越来越小 就表示市场超买后 动力也开始减弱 持续买入的资金开始减少 这种背离状态出现后 价格出现反转的概率就比较高 当K线的收盘价跌破趋势线 或者第二根均线的时候 就是平仓或者入场空单的信号 这里均线的参数是七、二十、五十、一百、二百日均线 各位不能开多指标的 可以在TradingView的指标搜索栏搜半神MACD的全称 指标内有5条均线合成一个的均线指标
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - dbb92d1922571126
+- confidence: 0.6
+- testability: partly_testable
+- assets: DIA
+- timeframe: -
+- quote: 进场点不需要过度优化 保持简单就可以 止损可以设置在这轮流动性零净的最低点 或者是刚被跌破的低点下方 最大程度避免因为波动剧烈而被扫除场 所以止损调整需要在价格形成了更高的低点 或更低的高点之后再进行 为部分品仓之前 不能将止损一致保本位置 指引设置在被尊重过且推动过价格的高点附近 或者是真正的流动性目标位置 内部或外部的流动性都可以 不能随意的按照风险回报笔去设置指引 不非市场有明确的提示反转 否则就不能提前去品仓 让交易运行至有意义的目标 相信自己的判断 在小级别图表的流动性被部分指引后 也可以把小部分的倉位留到大级别周期的流动性区去博取更高的利润
 
 decision: 
 
@@ -62616,6 +64830,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 市场帮他证明了判断 这一次 价格走弱 他开始用自己的买单去托住它 有人卖 他接着买 买进去的棉花越来越多 持仓从六万包增加到十五万包 价格每再下跌一点 现在造成的新增损失 已经是最初的两倍半 他开始不安 觉得自己承担的交易太多 应该减掉一部分 当时 他还持有一大笔小麦 小麦正在赚钱 摆在他面前的是两笔交易：棉花赔钱 小麦赚钱 他决定卖掉小麦
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - e06872a21537bb9e
+- confidence: 0.6
+- testability: partly_testable
+- assets: ES
+- timeframe: 1h
+- quote: 也就是PO3结构在配合聪明前 在关键位置的背离 这时候可以选择切换到5分钟图或者15分钟图表来找入场点位 可以在跌破並收盤在反轉區下方石入場 或者回彩反轉區失敗時掛單入場 止損設置在 SMT 高點做空或低點做多的附近 指引是一小時交易圖表的 50% 中軸線
 
 decision: 
 
@@ -62670,6 +64893,15 @@ decision:
 - assets: BTC
 - timeframe: 15m
 - quote: 赚三成二 最大回撤一成五 十五分钟是一千一百五十九笔 赚一倍二 最大回撤两成左右 四年多每一年都是赚的 三背离确实少见 四年多在日线和四小时上 一共只出了六次 六次都赚了 但次数太少 说明不了什么 一小时和十五分钟的三背离多一些 胜率就只有五成上下 同一段时间一直拿着比特币 涨了两倍 不过这套每笔只冒百分之一的险 九成多的时间手上是空的 两个不能直接比 回到开头那个演示账户 两周一共十二笔 复盘抓出五笔违规 一共十一处 犯得最多的是没挂止损和亏超百分之一 各三次 违规的五笔亏了一千三百一十六美元 守规矩的七笔赚了两百六十六
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 29aa62bfecf0e185
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1h
+- quote: 蓝色最小 同时设置里面也可以根据时间周期调整大中小 默认是中等量组表现最均衡 但是理论上讲 调到最大的话信号会变少 但是在关键节点的胜率会更高 各位可以自行调试 以一小时图为例 很多时候价格运行到一些关键节点 就会出现一些这种大胆 这一般是大机构推动价格的位置 经常会有一些未完成订单或者止损 还在这里未出发 当价格再次返回到这个位置 通常会出现短线机会 而且胜率极高 尤其是两个或者三个包含红圈的密集区 所以当发现这种两个或者三个包含红圈的密集区时 越红越密
 
 decision: 
 
@@ -62931,6 +65163,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 八成多一天之内就会平掉 胜率百分之七十一 但平均赚的比亏的少 盈亏比只有零点六八 这种打法最怕的是一次亏太多 那样可能很长时间才能补回来 所以进场之前 要先定仓位 开仓一个仓位最多亏全部资产的三分之一 就算打到止损或爆了仓 亏掉的钱也不能超过这个数 亏了以后 按剩下的钱重新算比例 比如三亿韩元的资产 一次最多亏一个亿 真亏了之后还剩下两亿 下一次最多就只能亏六千七百万 这是底线 现在他资金量大了 平时一笔最多只能亏一成 杠杆看的是所有仓位加起来有多大 平时是全部资产的一点五到两倍 最多不超过三点五倍
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 285006a17a08921c
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 這裡有兩次入場機會 第一個是 價格突破了前一日高點後 沒能繼續上行 這時候可以立即做空
 
 decision: 
 
@@ -63384,6 +65625,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 14e114bcf8708941
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 但是從整體的格局來看 從威策略開始不斷地買入比特幣 到現在美國很多機構每天都有進流入資金買入 這種現象已經決定了比特幣不會再出現那種特別大的暴跌行情 在以往的牛熊轉換中 不管是大洲七牛熊還是階段性回調 幅度基本都在25%以上 但這輪行情從11萬美金跌到7萬多 也只是剛剛達到過去牛熊轉換的最低回調線
+
+decision: 
+
 ## 投机实验室 - 18646ac177d3a2e6
 - confidence: 0.45
 - testability: partly_testable
@@ -63429,6 +65679,24 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 2870287edcfc6d04
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 比如日内的高点上方或者低点下方 如果是基于公寓价值缺口 FVG 直损就可以设置在 FVG 的 50% 位置 或者缺口的顶部或底部附近 主要指引目标始终是第一步中确定的前一日高低点 或更重要的波段高低点 但也不一定非要等到價格完全觸及預設的日線目標採屏藏
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 30a71674bec25726
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 建立自信 看一個案例 屏中比特幣價格運行在200日均線上方 趨勢方向確認看多 切換到30分鐘圖表後
+
+decision: 
+
 ## 投机实验室 - 369e143de3638b66
 - confidence: 0.45
 - testability: partly_testable
@@ -63444,6 +65712,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈 主动止盈就是左侧交易 就是我觉得已经到顶 所以我减仓或者清仓 比如说k线走势偏离军线太远 或者说情绪过热 所以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈 比如说跌破军线 跌破了某个形态就止盈 还有一个不算止盈思路的止盈 叫不止盈 其实都是概率 这种概率最低 但回报可能最大 比如四五年前 谁能想到比特币会涨到10万 七八年前就更不可能 没有谁能确保卖了之后
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 370661785913f7fa
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 柱状图的波峰会变得很高或很深 动量减弱的时候 柱状图的波峰就会缩小 在本指标中 MACD起到了确认价格走势 是否还在延续的作用 我们可以通过观察MACD柱状图的连续增加 或连续减少来寻找交易信号 这里有三个决定成败的细节 第一个是一定只找波峰相差较大的连续背离 不连续的不要 第二个 波峰越标准越好 提行怪状的不要 第三个 三背离可以做中长线 双背离只做短线 MCD三背离胜率高力度大 但出现的频率较低 不限后非常值得参与 我们看一下三背离的交易规则 还是回到CME这个例子 一起看看这里MACD是以什么规则入场 可以看到
 
 decision: 
 
@@ -63480,6 +65757,24 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 账面就赚了两千九百万美元 非常的强 他连止盈单都挂好了 要等比特币跌破三万两千四才会触发 跟他对着干的是比特币抄底 十二月五号晚上 比特币砸到四万零八百 不到两个小时 就有个新钱包存进来一千四百五十万美元 开了二十倍的多单 五天以后 账面最多赚到了一千多万 以太新户是十二月十九号才进场的 也是二十倍做多 以太再跌个百分之五六 他就爆仓了 比特币反手来了刚一个礼拜 多空来回地换 一天能开六次仓 最后一个是麻吉大哥黄立成 圈子里出了名的死多头 他最多赚过四千五百多万美元 后来全部亏光 还倒贴了三千六百万 现在是空仓
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 4a39dbf581ef1b36
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 等於和當前動量對著幹 如果沒有明確確認信號 貿然進場風險很大 所以必須具備耐心 等待信號完全成形再行動
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 509517b980085db2
+- confidence: 0.45
+- testability: partly_testable
+- assets: ES
+- timeframe: 4h
+- quote: 這是一種高勝率快進快出的操作 然後根據PU3結構的多州七共振 在配合聰明前、在關鍵位置的背離 共同完成交易 策略規則的第一步是看多州七方向是否共振
 
 decision: 
 
@@ -63546,12 +65841,30 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 7ec6f032ecfd7aff
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: 4h
+- quote: 画出周线日线和四小时的动作趋势线 确认主要趋势方向 然后在四小时图上汇制安全线去计划进出场 我们先打开周线图 选择Trade In View的射线工具
+
+decision: 
+
 ## 投机实验室 - 81e4d4e17474c266
 - confidence: 0.45
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: 不过很少 只在行情波动不大的时候才开 35倍是红线 超过35倍的单子啊 就像一颗炸弹 全仓35倍 价格反着走的话 不到2.5%就会爆仓 而大饼平时一天的振幅就有3个多点 碰上插针 也就是价格突然砸下去又马上拉回来 很容易被止损或者爆仓在最高点最低点 我上一个实盘刚开始的那几单 就是这么亏的 行情波动大的时候 杠杆要降下来 比如大饼 以太一天的振幅超过了10个点 就要降到5到10倍 还有一条跟很多人想的不一样 3倍以下的低杠杆我也不建议 资金用得慢 做对了利润也跑不快 爆仓价离得太远 做错了反而容易骗自己一直扛着
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 821541b09c2f65bc
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 他们就会很自然地冲进那些还没启动的臂 它想抓住的就是這種錯過的情緒 現在的行情 大多數新聞出來頂多就影響一兩根15分鐘K線 運氣好點可能能帶動兩根一小時K 但在流動性好的時候 如果能從獨特的角度去解讀一個事件 並以此支撐自己的交易方向 無論是做多還是做空都不難盈利 這就是事件交易的核心 比如某天突然有新聞說 普京宣布比特幣要作為國家儲備資產 這種一看就知道是超級利好的消息一出來 直接暴拉50%都不奇怪 因為加密貨幣這個市場 情緒才是最重要的 在比如門頭勾交易所的賠付事件
 
 decision: 
 
@@ -63615,6 +65928,24 @@ decision:
 - assets: CL
 - timeframe: -
 - quote: 唯一能做的 可能就是控制自己的亏损 止损是市场授给我们的主动权 也是我们唯一能永远100% 实施的主动权 他让我们每次都能以极小的风险 和市场掰一掰手腕 如果不会利用 不想利用就会被市场牵着鼻子走 第二个是如果我们选择试仓 然后加仓的方式去开单 试仓的仓位也要设置止损 行情涨了 符合预期再去开仓往里加仓 福盈加仓可以用一比一比一 错了就止损 试舱的止损金额不能超过总金额的2% 这要根据自己的风险承受力去定 如果新手最好不用辅营加仓 每次开固定舱位对心态更友好 第三个是 止损幅度应该设置的大一点 宽止损
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 95081f625a98cc8d
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 可以填写视频下方的谷歌表单 目前获取方式有免费和付费两种 完成后可以找我所要授权 接下来说我们熟悉的半神MACD 这个MACD的绿色能量柱表示看长 低于零限时能量柱就是红色 表示看跌 如果上升趋势或下降趋势获得比较大的动力 柱状图的波峰会变得很高或很深 动量减弱的时候 柱状图的波峰就会缩小 在本指标中 MACD起到了确认价格走势 是否还在延续的作用 我们可以通过观察MACD柱状图的连续增加 或连续减少来寻找交易信号 这里有三个决定成败的细节 第一个是一定只找波峰相差较大的连续背离 不连续的不要 第二个 波峰越标准越好 提行怪状的不要
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 9d06aa2cabae3123
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 只要特朗普还在位 比特币不太可能出现特别大的身雄 从政策角度看也是这样 毕竟这是特朗普政府这些年力推的方向之一 这注定是一个长期利好 所以要问有没有雄士 不敢说会有身雄 但如果是25%左右的回调 今年肯定是有 等回调之后 肯定还是会选择找机会做多 好了 娱乐节目没有任何投资建议 檢查一下是否點擊了訂閱按鈕 以免錯過更更有利可圖的交易策略 祝你早安、晚安、晚安
 
 decision: 
 
@@ -63705,6 +66036,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 一直亏到本金的一半 这时候大概率是方向错了 中线比开高倍 做短线风险更小 希望值更高 每次大挥车以后 也能很快赚回来 靠的就是中线单 每一单开完 要先想止损放在哪 中线的止损有两种方法 一种是放在最近3到5天 日线或者4小时线的前高前低 另一种是手里还有能再充的钱 心态也稳得住 那就抱着亏完的打算 把止损放在爆仓价前面1%到2% 有这种心态才拿得住几倍的服营 止损最怕悠悠欲欲 该砍不砍 一直改止损价 定好的止损 哪怕事后发现止错了
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - d388629c80b48e1c
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 交易的标的都是黄金、 比特币、那斯达克这种自然看长的资产 它会在日线确认趋势 然后在30分钟图表找交易机会入场 我们在指标设置中 把5条EMI军线的参数分别设置成5
 
 decision: 
 
@@ -63852,12 +66192,39 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - f6c3c27242b5d664
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 也可以參考日線級別的軍線位置 比如 MA30、MA120等等 或者畫一根趨勢線跌破極止損 如果是做突破策略 它通常會等到價格跌回成本才止損
+
+decision: 
+
 ## 投机实验室 - fa57c89f84f18da4
 - confidence: 0.45
 - testability: partly_testable
 - assets: -
 - timeframe: 15m
 - quote: 他先下了一笔试单做空 再大量加空 一直到上午十一点 阳明都还在一百一十五块上下 十一点一过 卖的人突然多了起来 十五分钟就跌到一百一十块左右 中午十二点多 阳明杀到跌停一百零八块 这一天再也跌不下去了 被套住的人都在抢着卖 他正好在跌停附近买回来平仓 到收盘的时候 跌停价上还排着三万多张卖单 这一笔赚了三百零八万台币 大概十一万美元 从写计划到平仓 都是照着规矩走的 做得非常漂亮 再看这笔 二零二一年五月三号 台股跌了三百多点 钱全挤进了航运股 阳明涨停 长荣也涨了百分之九点六 他判断第二天还会接着涨
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - fb02b0c03fbc1be8
+- confidence: 0.45
+- testability: partly_testable
+- assets: MCD
+- timeframe: -
+- quote: 是否还在延续的作用 我们可以通过观察MACD柱状图的连续增加 或连续减少来寻找交易信号 这里有三个决定成败的细节 第一个是一定只找波峰相差较大的连续背离 不连续的不要 第二个 波峰越标准越好 提行怪状的不要 第三个 三背离可以做中长线 双背离只做短线 MCD三背离胜率高力度大 但出现的频率较低 不限后非常值得参与 我们看一下三背离的交易规则 还是回到CME这个例子 一起看看这里MACD是以什么规则入场 可以看到 这时候MACD的零线下方 有三个珠庄博古 相差较大 且连续升高 同时MACD对应的K线博古
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - fe7bfd393ae48462
+- confidence: 0.45
+- testability: partly_testable
+- assets: ES
+- timeframe: 4h
+- quote: 4小时图表的结构要清晰 吸酬阶段也就是价格在之前构建的横盘区间 操縱階段就是價格突破前高、觸發流動性 分配階段是從高溢價區域被快速打回回落 3 例、PO3 結構的形成
 
 decision: 
 
@@ -63921,6 +66288,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: 在四个周期上回测了一千五百零九笔 做得最多的是十五分钟 一千一百五十九笔 按每笔最多亏百分之一 四年多赚了百分之一百一十七 每一年都是盈利的 一小时是两百六十二笔 赚了百分之三十二 日线和四小时信号少 三背离一共出了六次 六次全都盈利 回测的代码 我一行都没写 都是 Claude 帮我做的 每天早上八点 它还会自己把盘前工作做好 隔夜的行情 今天几点出什么数据 手上每一笔离止损还有多远 它全都帮我整理好 打开手机看一眼就可以 这相当于世界上最强的大脑在给你当交易助手 太强了 收工以后 它还会一笔一笔查你交易上的问题
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 3f6cb894a3983292
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 這些信號同時出現的時候 30 分鐘圖表就會在 3 差幾收盤後出現入場信號 止損可以放在形成 FVG 那跟 K 線最低點的下方 也可以是波段低點下方 對於美元相關的貨幣隊
 
 decision: 
 
@@ -64050,6 +66426,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - d986e42ebe0107e5
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 那這根K線就是關鍵K線 三插幾形態就此成立 我们可以在关键K线的收盘价顺势进场 可以看到这笔交易的盈利幅度非常可观 这套策略写成指标之后
+
+decision: 
+
 ## 投机实验室 - dbb34a9ac51c4883
 - confidence: 0.4
 - testability: partly_testable
@@ -64104,6 +66489,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 02ddee57c22edf87
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 每個人的止損風格都不一樣 它也有很多種止損方式 要看行情看開倉位置 看自己當時是做跌破、震盪還是突破 這些東西需要隨市場發生變化
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - 06455bcab6fa4a9a
 - confidence: 0.35
 - testability: partly_testable
@@ -64146,6 +66540,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: 马来西亚有个二十五岁的交易员 外号叫 Mr. T 他用一千美元的小账户 四五个月就做到了十万 又用了一年 他就做到了一百万美元 不到一年半的时间翻了一千倍 太牛了 他只做黄金 而且胆子非常大 刚开始每一笔 都敢拿账户的四分之一以上去冒险 打一次止损 账户的四分之一就没了 他说自己敢这么做 是因为他平时的交易胜率有80%左右 他对自己每笔交易都很有信心 他用的方法叫马来西亚 SnR 其实跟我们说的支撑阻力概念类似 但画法跟我们平时学的支撑阻力完全不一样
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 12aac38cbdb175e2
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 它也有很多種止損方式 要看行情看開倉位置 看自己當時是做跌破、震盪還是突破 這些東西需要隨市場發生變化 靈活度很高
 
 decision: 
 
@@ -64257,6 +66660,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 4ed07c4802759d75
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 這時候它就會考慮離場 每個人的止損風格都不一樣 它也有很多種止損方式 要看行情看開倉位置 看自己當時是做跌破、震盪還是突破
+
+decision: 
+
 ## 投机实验室 - 4f110cb25b0a4eaf
 - confidence: 0.35
 - testability: partly_testable
@@ -64275,6 +66687,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 5ff09be4488937c8
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 而不是死机应备形态 然后为每种设置写出具体的规则 比如一个量价被离的设置可能包括市场面临前高 但是价格只放量没突破这种活动放缓 关键位置出现放量卖压的情况出现后 你的交易设置是什么 接下来要做回测 在确定未有回放你经常做的品种 过去三年的数据 用你设定的规则一笔笔测试 每一单都要记录分析为什么成功 为什么失败 这能让你在没有金钱风险的情况下 积累经验和信心 数据追踪也要升级
+
+decision: 
+
 ## 投机实验室 - 658fd67dfc9ca8f9
 - confidence: 0.35
 - testability: partly_testable
@@ -64290,6 +66711,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: 波动越来越窄 通常横两周到两个月 这段时间股价会贴着向上的十日均线 二十日均线走 慢一点的贴着五十日均线 第三段 股价涨出横盘区的上沿 把横盘期间的几个高点连成一条线 就是上沿 买点是开盘区间高点 也就是开盘后第一根 K 线的最高点 一分钟的 五分钟的 六十分钟的都算 用哪一根都可以 突破那天 价格一越过这个高点 就用市价单买 日线上一开始突破就买 要是越过了开盘高点 股价还在横盘区里面 那不算突破 先不买 他一般不提前埋伏 等它动了再买 离财报只剩两三天的 形态再好也不买 突破是一次买够
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 6f1d06511d2b4de4
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 那时候他刚启动 第一天翻了一倍 第二天回调十几个点的时候 他开始做多 换作平时一个臂前一天长一倍
 
 decision: 
 
@@ -64500,6 +66930,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - d5c937a4cee42b4c
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 都说熬鹰是今年加密市场的版本之子 他把一个90万的账户几个月的时间 就做到了4200多万人民币 相当于600多万美金 其中几笔单币赚到千万的订单 仓位又重 点位又准 让人印象非常深刻 在这之前他还有过一次 把几万人民币赚到上千万的精力 这次只是比上次赚的多了一点 绝对是技术流 这种把大部分人都能有的小钱 做到几百几千万的链金属 可真是让人羡慕 很多人留言说想知道 熬音的交易方法 巧了还真有 呦
+
+decision: 
+
 ## 投机实验室 - d7462ab0e4e1f206
 - confidence: 0.35
 - testability: partly_testable
@@ -64626,6 +67065,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 010bb5879de4f713
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 而是有一定的自由材料性 比如当EMA交叉或是出现大的看跌K线的时候 Tiler才可能会选择平仓 他认为 什么时候退出交易
+
+decision: 
+
 ## 投机实验室 - 016bedabe88934fe
 - confidence: 0.3
 - testability: partly_testable
@@ -64725,6 +67173,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 314f201188ca1d4d
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 雖然在某些結構下也會做空他 但是從整體的格局來看 從威策略開始不斷地買入比特幣 到現在美國很多機構每天都有進流入資金買入 這種現象已經決定了比特幣不會再出現那種特別大的暴跌行情 在以往的牛熊轉換中 不管是大洲七牛熊還是階段性回調
+
+decision: 
+
 ## 投机实验室 - 3b56633da1a6b271
 - confidence: 0.3
 - testability: partly_testable
@@ -64806,6 +67263,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 5536876fd04b8f45
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: 除了纪录盈亏 也要追踪风险背数 比如 止损是不是太紧或太宽 进出场是不是太早或太晚 有没有严格遵守规则 还要写下对市场的观察 比如报位而讲话 导致市场波动剧烈 这种细节都应该记下来 目标也要调整 从简单的 我要赚钱
+
+decision: 
+
 ## 投机实验室 - 59cc6333bea528ed
 - confidence: 0.3
 - testability: partly_testable
@@ -64839,6 +67305,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 自带的那个算法不一样 数值低一截 经常过不了五十 这样的做多机会在比特币上平均一个月一两次 二零二五年五月有一次 价格十万三千二 ADX 冲到了七十
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 6268559c22fcee9f
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 强劲的多头资金使价格快速反弹 显示了市场资金希望价格进一步走高 当趋势是多头EMA均线堆叠 时趋内的FVG出现符合要求的三差几形态 這些信號同時出現的時候
 
 decision: 
 
@@ -65166,6 +67641,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - d6a9b9858c422b1a
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 指引并不是百分百的机械化 而是有一定的自由材料性 比如当EMA交叉或是出现大的看跌K线的时候 Tiler才可能会选择平仓 他认为
+
+decision: 
+
 ## 投机实验室 - de950ff4d0d5ae4c
 - confidence: 0.3
 - testability: partly_testable
@@ -65229,6 +67713,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - ef560fcb1292699d
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: 它经常复盘自己的交易 很清楚所赚的钱 基本都是因为自己总是做多 交易的标的都是黄金、 比特币、那斯达克这种自然看长的资产 它会在日线确认趋势
+
+decision: 
+
 ## 投机实验室 - efc2a01a5b994b8a
 - confidence: 0.3
 - testability: partly_testable
@@ -65244,6 +67737,15 @@ decision:
 - assets: ETH
 - timeframe: -
 - quote: 他开着十三倍的杠杆一直没有调整 以太坊跌百分之六就会被强平 结果半天以后 以太坊真的跌了百分之六多 他又被强平 账户只剩几万美元 后来他又陆续往里补钱 到九月中全部亏完 从四月到九月 前前后后有二十天都在被强平 非常痛苦的一种方法 复盘一下他这套滚仓策略 其实就三件事 只做以太坊 只做多 赚了钱就加仓 前一半其实做得非常漂亮 他是在以太坊跌得最深的那几天开始买的 之后以太坊只涨了两倍多 账户却翻了三百四十多倍 问题是除了加仓 他好像也没有别的规矩 杠杆开到多少没有上限 跌的时候也照样加 赚了钱也不往外拿
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 04aa4688275e5063
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 各位可以做個參考 他表示對比特幣永遠不會看空 雖然在某些結構下也會做空他 但是從整體的格局來看 從威策略開始不斷地買入比特幣
 
 decision: 
 
@@ -65397,6 +67899,15 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: 收复了 确认也就有了 8月3日一开盘 3Q先往下踩 最低到六百八十五点八二 影线扎到了线下面一点 但这根五分钟K线收在六百八十七点四四 收回了线上面 价格算是守住 他在开盘几分钟后买了看涨期权 押它往上涨 这张期权两天后到期 行权价六百九十二 买在四点七五美元 止损他没公布 按收复单的规则 日线收盘重新跌回六百八十六下面 就该走 大环境也对得上 3Q自己就是大盘 它从7月10日的 七百二十六一路跌到六百六十一 已经跌了快一成 不是涨过头的时候 美联储的会也开完了 之后一个小时里
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - b30e758c80aaf12b
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 就說明行情可能已經轉向 而自己開單的點位又不是很差勁 這時候它就會考慮離場 每個人的止損風格都不一樣 它也有很多種止損方式
 
 decision: 
 
@@ -65679,6 +68190,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 1362ba74b2514592
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可以给自己设定特殊卡片 每个月只有1-2次机会 可以用大仓位 迫使你对机会更加挑剔 要根据市场状况 和近期表现调整 如果市场很不稳定 或者你最近状态不好 就要更谨慎 联胜时要防止过渡自信 联败时要避免报复性交易 阿曼的个人经验是 当他联胜很多次的时候 他会选择暂时离场或者检仓 以避免把所有盈利吐回去 这个过程一定要下意识地 让交易模型自然地发挥优势 把仓位衡量到一个合理的位置 既能影响生活 又不影响生存 这样才可以不对短期的盈亏反应太过度 在高压力下保持稳定的习惯 在最有把握的模型上 如不加码 严格遵守交易手册 绝对杜绝随机交易
+
+decision: 
+
 ## 投机实验室 - 1427715b9297f559
 - confidence: 0.2
 - testability: not_testable
@@ -65931,6 +68451,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 275072cc9b4cef7a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他改變了自己的生活 策略每天都可以給他提供高質量可重複的交易信號 让它可以在行情出现后快速反映入场 它说 这是最好用的ICT策略
+
+decision: 
+
 ## 投机实验室 - 27dd7fa6e1793a62
 - confidence: 0.2
 - testability: not_testable
@@ -65967,6 +68496,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 2a8a29f38546d23e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这次的交易策略绝对值100万美金 你今年的钱包或许就得靠它 我们知道散户做交易的一致性非常强 做空做多甚至止损都会经常炸堆 他们很容易被困在一些关键的高点或低点附近 作为流动性被主力资金清理掉 所以等在市场扫除这部分流动性 并示好陷阱套住突破的交易订单后 再跟随主力资金进行反转交易 胜率非常的高 特略的思路很简单
+
+decision: 
+
 ## 投机实验室 - 2a8fc38a747be468
 - confidence: 0.2
 - testability: not_testable
@@ -65991,6 +68529,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: CVD 因此能提前发出行情可能反转的信号 这种时候我们就可以将止损移动到保本的位置 或者提前离场 每笔交易的风险尽量控制在账户总资金的0.5%以下 止盈可以设置在 前一个波段成交量分布图的POC位置 也就是这根成交量最密集的红线这里 当价格到达POC就要全部平仓 Fabio说 他通过观察市场 可能有超过70%的概率会在这里发生反转或是进入新的盘整 高动能跟踪趋势模型就是在趋势明确的情况下获取高确定性收益 但是市场的常态更多还是震荡盘整 趋势模型使用的时机不对 就容易频繁止损 所以我们还需要准备一套完全不同的逻辑来应对
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 2d1c0c1be27cf213
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 等价格回落到该流动性低点并跌破 第三 在小级别周期观察确认信号 比如垂直线放量、2B反包等等 如果满足这三个条件 就可以在低点的下方买入 注意最好不要在低点的上方入场 或者不要离得太远 否则止损幅度会被放大 入场必须要在流动性被扫除之后才行 一旦低点被跌破 并确认形成陷阱 就可以使用试价单直接进场 进场点不需要过度优化 保持简单就可以 止损可以设置在这轮流动性零净的最低点 或者是刚被跌破的低点下方
 
 decision: 
 
@@ -66441,6 +68988,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 照规矩马上走 只亏了止损幅度的两成 要是不看量去死等六百七十六 整个止损就全吃满了 很多人在震荡里来回止损 问题就出在没趋势的时候 也在做趋势单
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 4d91a42a6b4d8eec
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 第一 这结构突破后出现的FVG区域 要高度重视 敌胜率远高于其他形态 比如上升趋势中突破前高 就算结构突破 突破创出新高后附近出现的FVG 价格很可能会回彻到这个缺口后再反弹 第二是 如果一个价格区域有多个FVG靠得很近 优先选择最大的那个 越大胆多空失衡越明显 更容易成为强支撑或阻力位 这种大FVG区域可将中线作为入场参考 第三是要避开价格靠近重要关键区形成的FVG 比如小周期出现一个看涨缺口 但切换到大周期 发现上方有重要阻力位 这种FVG尽量不要碰 因为价格很可能会冲高回落 订单快是资金集中进场后 形成的供需区 一旦市场出现剧烈波动
 
 decision: 
 
@@ -67605,6 +70161,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 9dd28ef725c80584
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当一只股票表现强劲的时候 会吸引更多投资者涌入 强者会变得更强 弱者只会变得更弱 我们要接受市场的力量 而不是与它对抗 同样的道理 逢跌买入这种想法 也应该尽量避免 股票大幅上漲时 我们经常会害怕自己这时候入场会被套在高点 于是 很多人选择等待股票出现短暂下跌时
+
+decision: 
+
 ## 投机实验室 - a05149e2df63d1ef
 - confidence: 0.2
 - testability: not_testable
@@ -67728,6 +70293,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 被多头资金直线拉起 并封死涨停 然后全天都移动不动 长期的底部换手在这时候 情绪开始转为了一致 资金开始合力推动价格 于是陈小群在这天直接入场9300万 随着他标志性的大连金马路现身榜单 长大的席位溢价 让孟网科技在第二天也是直接缩量 一字涨停 最后他在2月14日继续加仓了8800万助推行情 直到17日市场情绪和获利盘 兑现的需求同时达到顶峰 他果断地将手里的筹码全部砸出 单日卖出货利2.8亿 在行情启动期 倾仓是错 在发酵期 重仓出击 在高潮期 果断离场 在退潮期 坚决空仓 把情绪和多方资金的合力
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - ab1bdf79156ce9a2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 所以我们要设定新的封控规则 比如如果用了大倉位交易 下一单必须减小倉位 倉位增加要循序渐进 采用接梯式每次只加2%30% 维持一段时间观察 再考虑下一次提升 并不是所有机会都值得加大堵住 可以给自己设定特殊卡片 每个月只有1-2次机会 可以用大仓位 迫使你对机会更加挑剔 要根据市场状况 和近期表现调整 如果市场很不稳定 或者你最近状态不好 就要更谨慎 联胜时要防止过渡自信 联败时要避免报复性交易 阿曼的个人经验是 当他联胜很多次的时候 他会选择暂时离场或者检仓 以避免把所有盈利吐回去 这个过程一定要下意识地
 
 decision: 
 
@@ -67911,6 +70485,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - bb4d33f89388b06e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就可以在低点的下方买入 注意最好不要在低点的上方入场 或者不要离得太远 否则止损幅度会被放大 入场必须要在流动性被扫除之后才行 一旦低点被跌破 并确认形成陷阱 就可以使用试价单直接进场 进场点不需要过度优化 保持简单就可以 止损可以设置在这轮流动性零净的最低点 或者是刚被跌破的低点下方 最大程度避免因为波动剧烈而被扫除场 所以止损调整需要在价格形成了更高的低点 或更低的高点之后再进行 为部分品仓之前 不能将止损一致保本位置 指引设置在被尊重过且推动过价格的高点附近 或者是真正的流动性目标位置
+
+decision: 
+
 ## 投机实验室 - bb606378ba2c1bba
 - confidence: 0.2
 - testability: not_testable
@@ -68073,6 +70656,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - cbf2e8ac24604579
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 价格继续下跌 在美东时间的12.5左右 触及到了亚洲时段的低点 这笔交易就可以在这里平仓 正好跟日内低点的时机吻合 还避免了午后的震荡行情
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - ce6e432b842bff28
 - confidence: 0.2
 - testability: not_testable
@@ -68106,6 +70698,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 它会让你在进场前后就清楚 这一单到底值不值得冒险 止损可以放在回彩结构的低点下方 或是那根突破k线的低点下方 只要位置被跌破 就说明这次回踩或突破 大概率不是整理 而是转弱或清洗流动性 单子继续拿就没有意义 短线交易最怕的就是买错了不肯走 把一笔原本很小的亏损扛成了大亏 止盈最好是跟着走势灵活 止盈指死盯着固定目标 很容易错过大行情 比如可以看前高 看整数关口 看关键阻力位 但真正决定是否出厂的 盘中的k线质量和动能状态 如果价格继续往上冲 成交量继续放大 k线看着就很强 那就继续拿 如果冲高以后 开始出现很长的上引线
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - d27ac0a3b0efdebe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这就满足空头规则 P线上方就会显示红色三角形 同时信号公证表会亮红灯 第三个FVG公寓价值区和订单快 这两个标记的都是关键价格区 也是可能让价格产生停止行为的位置 FVG是一种价格形态 当价格突然朝一个方向猛冲 会在K线上留下缺口 之后价格通常会回到缺口附近 尝试重新测试或填补 我们可以在缺口附近寻找入场机会 FVG缺口和CME缺口有一些区别 FVG是一种价格行为理论 是技术面上的不平衡 CME缺口是芝加哥商品交易所 比特币期货的交易规则 当周末县货市场大幅波动 但是这时候CME修饰 周一开盘后CME价格就会直接跳空
 
 decision: 
 
@@ -68187,6 +70788,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 止损要放三个 还拿刚才那笔三背离来说 确认那根从最低到最高有四千三百多 当时的 ATR 是两千三百多 落在一到两个之间 止损就该放在最低点下面两个 七万五千三
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - d88155bd6065cec2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 等价格下跌后形成FVG公运价值缺口 价格回补被拒绝的时候也是一次做空机会 直损同样放在流动性高点上方 入场后 价格继续下跌
 
 decision: 
 
@@ -68331,6 +70941,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 日经一天跌了3300多点 很多人都问她能不能抄底 她说还早 不 还早一点 判断方法其实很简单 她做交易 专挑大公司做 他只会在大家都怕到不敢拿的时候 才大仓位买入 他的策略分四步 第一步是选股 每年年底年初做一次 先判断这一年哪个板块会火 板块定了 再从里面挑最大最有名的几只 像东京电子爱德万测试 市值最好在1万亿日元以上 他最喜欢的是全中股 也就是在日经指数里分量大的股票 第二步是等恐慌 这一步决定能不能下重仓
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - e398167a3aa37e9b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 当乖离率出现较大的负值 可能就意味着价格被严重低估 它就是要买入这种被低估的股票博反弹 相反 如果股价是120日元
 
 decision: 
 
@@ -68712,6 +71331,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 116940469af4e6cc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 股价开始下跌 最好的做法就是承认失败 然後迅速退出止損 虧損加倉的邏輯就完全相反 已經失敗的單子還要增加賭注 很多時候只會讓損失越來越大 也不能過度地糾結勝率 重要的是帳戶的整體收益 我們需要明確 在市場中風險和損失都是必然的 我們要做的不是規避失敗 而是及時止損 不是不能虧錢 而是盡量做到小虧大賺 它告誡所有交易員 不要迷信某些過往的金科裕律
+
+decision: 
+
 ## 投机实验室 - 119b91ea324e0ba9
 - confidence: 0.15
 - testability: not_testable
@@ -68766,12 +71394,39 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 24415beb8104978b
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 让交易模型自然地发挥优势 把仓位衡量到一个合理的位置 既能影响生活 又不影响生存 这样才可以不对短期的盈亏反应太过度 在高压力下保持稳定的习惯 在最有把握的模型上 如不加码 严格遵守交易手册 绝对杜绝随机交易 继续复盘 优化操作细节 不要在大幅改动交易系统 贴记 一定要避免资金受损后 想强行进场 或者连续亏损后进行复仇式交易 大仓位犯的错很难填补 这个阶段通常需要1到2年甚至更久 第五阶段 就是专业交易员的阶段 这意味着你已经拥有一个 可重复和调整 能稳定盈利的交易系统 人也可以熟练应对市场的变化 在这一阶段 你有成熟的风险管理
+
+decision: 
+
 ## 投机实验室 - 24c77f59823255d6
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 股价涨得越多 它就越值钱 这个定好的价格叫行权价 只拿两三天的 就买一两周后到期的 想多拿一阵 或者股票本身走得慢 就买一个多月以后到期的 给股价留出时间 行权价选在现价加上市场预期的涨跌幅度附近 比如铁路股联合太平洋 在两百五附近横了两年多 2 月初突破以后 他和搭档买了它的看涨期权 当时股价两百五十出头 期权市场预计这一个多月会上下波动十八块左右 加起来差不多两百七十 所以买的就是行权价两百七十的 价格一块八 卖的时候 他是在越涨越强的时候分批卖 先把大部分利润拿到手 最后留一小部分接着拿
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 27eeee53f459165f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我要解决问题 比如 提升盈亏比 严格执行止损 避免冲动交易 这个阶段通常持续两三个月到六个月 你会慢慢建立信心 但还远远不到能放大仓位的时候 第三个是终极阶段 这时候你已经有了一个能跑得通的交易系统 也知道哪些策略模型有效 现在的重点就是识别并解决交易中的问题 追求一致性 你要通过数据清楚地看到自己的不足 可能经常是盈亏比过低 不守止损规则 过早平仓
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 283d5cd0366edb0b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就会阻止价格进一步行动 这是一个价格范围 通常是一根或几根K线形成的区域 看长的订单块通常处在上升趋势中的局部或底部 看跌订单块则位于下降趋势中的局部或顶部 标记出订单块就是预期价格会再次回到这里 观察订单块值不值得做 可以结合公正信号 比如选择Vegas通道的144 169军线 作为关键区公正 或者结合MACD背离 大单成交 这些反转信号去确认 都是非常确定的公正信号 好了 娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 以免错过更好用的交易策略 祝你早安 午安 晚安 拜拜
 
 decision: 
 
@@ -69006,6 +71661,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 这张表能告诉我什么时候动手 至于买哪一只 我只挑最强的板块里的龙头 有一年汽车股都在涨 我就只拿着龙头 只有一只叫切斯特的 怎么都不涨 好多人说 它还便宜 马上就轮到它了 我想的是 最该买它的 是他们自己公司的人 自己人都不买 那就是有问题 再一看 他们自己人还在往外卖 我就加大仓位开始做空 没过多久它就崩了 原来这个公司早就出了大问题 专挑没涨的买 等它补涨 这个亏我可没少吃 道理你都想明白了 可你后来也有忍不住的时候吧 有啊 有一年我又看好棉花 没到关键点 我等不及 先买了2万包 我一买 它往上冲了一下 掉头就跌
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 5bcbd75f597b288f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这次的交易策略绝对值100万美金 你今年的钱包或许就得靠它 我们知道散户做交易的一致性非常强 做空做多甚至止损都会经常炸堆 他们很容易被困在一些关键的高点或低点附近 作为流动性被主力资金清理掉 所以等在市场扫除这部分流动性 并示好陷阱套住突破的交易订单后 再跟随主力资金进行反转交易 胜率非常的高 特略的思路很简单 就是找到明显且清晰的休眠流动性
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 5c840d684fa8755f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 就算结构突破 突破创出新高后附近出现的FVG 价格很可能会回彻到这个缺口后再反弹 第二是 如果一个价格区域有多个FVG靠得很近 优先选择最大的那个 越大胆多空失衡越明显 更容易成为强支撑或阻力位 这种大FVG区域可将中线作为入场参考 第三是要避开价格靠近重要关键区形成的FVG 比如小周期出现一个看涨缺口 但切换到大周期 发现上方有重要阻力位 这种FVG尽量不要碰 因为价格很可能会冲高回落 订单快是资金集中进场后 形成的供需区 一旦市场出现剧烈波动 就有概率留下重要的订单 因为只有大资金机构 才能推动大的价格运动 他们会在一些关键位置 布置大量的订单
 
 decision: 
 
@@ -69270,6 +71943,15 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - aa73de4f5dad2181
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可重复和调整 能稳定盈利的交易系统 人也可以熟练应对市场的变化 在这一阶段 你有成熟的风险管理 清除自己的最大风险和平均风险 手里有三到五个稳定赚钱的交易模型 你能识别并控制自己的情绪出发点 不再被频繁劫持 你懂得什么时间该进场 什么时间该观望 什么时间激进 什么时间保守 你经历过市场的波动 和非预期的回撤 但这些不会摧毁你的信心 因为你已经理解市场的本质 即便如此 也依然要保持学习 当市场条件发生重大变化时 比如政策转折 牛熊转换 即使是再专业的交易员 心态也会重新被打磨
+
+decision: 
+
 ## 投机实验室 - ad7480787479b672
 - confidence: 0.15
 - testability: not_testable
@@ -69297,12 +71979,30 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - b4703d2803c5120b
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 在高压力下保持稳定的习惯 在最有把握的模型上 如不加码 严格遵守交易手册 绝对杜绝随机交易 继续复盘 优化操作细节 不要在大幅改动交易系统 贴记 一定要避免资金受损后 想强行进场 或者连续亏损后进行复仇式交易 大仓位犯的错很难填补 这个阶段通常需要1到2年甚至更久 第五阶段 就是专业交易员的阶段 这意味着你已经拥有一个 可重复和调整 能稳定盈利的交易系统 人也可以熟练应对市场的变化 在这一阶段 你有成熟的风险管理 清除自己的最大风险和平均风险 手里有三到五个稳定赚钱的交易模型 你能识别并控制自己的情绪出发点
+
+decision: 
+
 ## 投机实验室 - b51641959969f206
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 还真像要涨的样子 我就把钱全给他了 两天以后 我分到了3块1毛2 这笔钱对我来说还是很多的 我们是在对赌行买的 对赌行不会把你的单子送进交易所 它就在店里跟你赌价格 你赚的钱 就是它亏的钱 90块的股票 你押1块钱 就能做1股 差不多是90倍的杠杆 往下跌1块钱 本金就没了 进去的人大部分都是送钱的 不过我总是能赢 15岁就赚到了第一个1000美元 总赢人家就不接你的单了 所以我就报假名 有家店的总部打电话来问经理 这人长什么样 我在边上跟经理说 你就说我又矮又胖 黑头发 大胡子 经理没听我的 把我的真样子说了
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - b5ce30ed539a2807
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 比特币期货的交易规则 当周末县货市场大幅波动 但是这时候CME修饰 周一开盘后CME价格就会直接跳空 这种缺口就不是纯粹的技术结构 但并不是所有FVG区域的效果都一样 以下三种情况需要特别注意 第一 这结构突破后出现的FVG区域 要高度重视 敌胜率远高于其他形态 比如上升趋势中突破前高 就算结构突破 突破创出新高后附近出现的FVG 价格很可能会回彻到这个缺口后再反弹 第二是 如果一个价格区域有多个FVG靠得很近 优先选择最大的那个 越大胆多空失衡越明显 更容易成为强支撑或阻力位 这种大FVG区域可将中线作为入场参考
 
 decision: 
 
@@ -69330,6 +72030,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 二零二六年1月30日白银暴跌 前一天白银还在一百二十一美元多 第二天凌晨就跌到了九十五 跌了两成多 他以为白银一天最多跌两成 觉得已经到底了 就在这附近买了三十手期货 结果中午不到三个小时 白银从九十八砸到了七十四 那天一共跌了百分之三十多 他说最多的时候浮亏三百七十万美元 后来趁一波小反弹才砍掉 亏了一百九十万出场 这是他一天里亏得最多的一次 他复盘说 这一笔就是买得太早了 价格根本还没有做出守住的状态 他从这一笔记住的就一句话 预测要花钱 反应才赚钱 他说照这样做 以前硬做亏损的单子能少一半 因为那些单子本来就不够条件
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - b87c3ad2754e5508
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 然後迅速退出止損 虧損加倉的邏輯就完全相反 已經失敗的單子還要增加賭注 很多時候只會讓損失越來越大 也不能過度地糾結勝率 重要的是帳戶的整體收益 我們需要明確 在市場中風險和損失都是必然的 我們要做的不是規避失敗 而是及時止損 不是不能虧錢 而是盡量做到小虧大賺 它告誡所有交易員 不要迷信某些過往的金科裕律 市場是一個複雜動態的系統 所謂的規則 一旦被廣泛傳播 往往會迅速失效 交易需要的是獨到的視角 和敏銳的判斷力 真正好的交易員 往往誕生於重大股災 經濟危機或市場轉折中 當絕大多數人 陷入不知所措的狀態
 
 decision: 
 
@@ -69720,12 +72429,30 @@ decision:
 
 decision: 
 
+## 投机实验室 (Speculation Lab) - 3e8fcae73342e6ce
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 过渡交易 带着偏见或者情绪失控 针对这些问题一个个制定解决方案 带去执行并持续追踪效果 比如如果你总是过渡交易 就可以规定自己每天的交易次数 或者每日最大亏损额 规则就要在这里微调 比如纠改交易时间 每天交易次数这些 最终你要筛选出 一到两个最稳定的核心策略模型 写下清晰的操作手册 里面包括进出场规则 适用条件 是效条件 计划之外的交易必须彻底提出 即使偶尔能赚钱 长期来看也不值得浪费精力 每笔交易都要严格按流程执行 交易前的准备 进场、布场、复盘 让交易变得精细化 避免随意性 目标是稳定和一致 这可能是最耗时的阶段
+
+decision: 
+
 ## 投机实验室 - 43f85447dab08206
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: 就来自这一段 收到请求时 他其实已经开始买 他答应继续 平掉几乎全部空单 还反过来买进十万股 押市场企稳 那天结束时 他的身家超过一百万美元 他三十岁 同一场越来越严重的资金危机 前面让他押得太早、赔光离场 后面又让他做成了百万富翁 这一年给他的东西还不止现金 今后只要市场大跌 华尔街就容易想到他的名字
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 59ea0d6c6c56e88e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 那交易就成功了一大半 我们可以把这些板块的股票收藏起来 当收藏的股票出现大资金买入或卖出订单的时候 平台会第一时间通知以免错过这些关键信号 这是我非常喜欢的两个功能
 
 decision: 
 
@@ -69780,6 +72507,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 他开了空单 一天赚了一亿多美元 全网都在盯着他 后来他反过来做多 不到四个月 赚的钱全部亏光 还倒贴了一亿两千八百多万
+
+decision: 
+
+## 投机实验室 (Speculation Lab) - 7beeb1918416407a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 它會持有一碗 在第二天早上 選擇獲利了結或止損 並迅速切換到新一批標的 並嚴格執行這樣的循環操作
 
 decision: 
 
@@ -70089,12 +72825,57 @@ decision:
 
 decision: 
 
+## 美股大数据 - c93b8294775885a4
+- confidence: 0.5
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 净预订额有望分别达到约 26 亿和 33 亿美元 对应每股收益 11% 至 13% 的上行空间 摩根大通还以 30 倍市盈率锚定 2028 财年调整后每股收益 10.18 美元 给出 310 美元目标价 美银证券更加乐观 其目标价一度上调至 350 美元 理由之一是 GTA 6 有能力"为整个行业重置高端游戏的定价基准"
+
+decision: 
+
 ## 美股大数据 - 08a53bfca96ed4c7
 - confidence: 0.45
 - testability: partly_testable
 - assets: NVDA
 - timeframe: -
 - quote: 这一点值得注意 因为两家实验室争夺同一批企业客户和算力 Anthropic、甲骨文与CoreWeave的涨幅为截至12月28日的近一个月数据 指数涨幅自12月15日伯里平掉剩余英伟达看跌期权起算 大盘动能并未配合看空逻辑 即便周一回落 标普500指数自12月中旬以来仍上涨8%
+
+decision: 
+
+## 美股大数据 - 1e66bdf039c5739c
+- confidence: 0.45
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 最重要的问题是下一代 GTA Online 什么时候推出、能做到多大规模 这比 GTA 6 能卖出多少份更重要 "他将 Take-Two 列为 2027 年首选股之一 维持"买入"评级与 284 美元目标价 据了解 2013 年发售的 GTA 5 其线上模式在主机版上线两周后即推出
+
+decision: 
+
+## 美股大数据 - 20ec8a0de4527994
+- confidence: 0.45
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 以及 GTA 6 线上模式的落地时点 TD Cowen 分析师道格·克鲁茨(Doug Creutz)表示"对这只股票而言 最重要的问题是下一代 GTA Online 什么时候推出、能做到多大规模 这比 GTA 6 能卖出多少份更重要 "他将 Take-Two 列为 2027 年首选股之一 维持"买入"评级与 284 美元目标价 据了解
+
+decision: 
+
+## 美股大数据 - 29530bb50ee6b89c
+- confidence: 0.45
+- testability: partly_testable
+- assets: BSX
+- timeframe: -
+- quote: 卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着 在召回的“一次性扰动”与2027年增长拐点之间
+
+decision: 
+
+## 美股大数据 - 328338ef147834f3
+- confidence: 0.45
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 市场研究机构 Alinea Analytics 估算 截至 12 月 28 日 GTA 6 累计销量已达 6540 万份、销售额 57 亿美元 仅圣诞假期一周(12 月 22 日至 28 日)就卖出约 250 万份 在 PlayStation 平台 其日均活跃玩家达 1740 万 接近《堡垒之夜》的两倍
 
 decision: 
 
@@ -70170,12 +72951,30 @@ decision:
 
 decision: 
 
+## 美股大数据 - d6328af31488ebe4
+- confidence: 0.45
+- testability: partly_testable
+- assets: BSX
+- timeframe: -
+- quote: 该股周二收跌2.2% 延续年内跌超50%的弱势 花旗估值以2027年预期每股收益14—15倍市盈率推导 给出47美元目标价、区间44—47美元 真正压制股价的不是召回 而是2027“谷底年” 把这次召回放回基本面
+
+decision: 
+
 ## 美股大数据 - e6d3c920f7f0f3c9
 - confidence: 0.45
 - testability: partly_testable
 - assets: SPCX
 - timeframe: -
 - quote: 公司此前表示 目标是将发射成本最多降低99% 高盛在周末发布的一份报告中重申对SpaceX股票的买入评级 并维持245美元的12个月目标价 以目前约154.50美元的股价计算 这意味着约60%的潜在上涨空间 分析师没有调整运营预测
+
+decision: 
+
+## 美股大数据 - 09e2d8d43380fe46
+- confidence: 0.4
+- testability: partly_testable
+- assets: LULU
+- timeframe: -
+- quote: 摊薄每股收益由 13.26 美元降至 8.53 美元、再降至 7.15 美元 其中 2027 财年 EPS 预测 8.53 美元低于市场共识的 9.53 美元 2028 财年 7.15 美元则略高于共识 6.96 美元 92 美元目标价对应约 12 倍 2028 财年 EPS 预测 7.85 美元 并以倍数分析为主、DCF 估值佐证 这一调查信号与公司近期的业绩轨迹相互印证 Lululemon 2026 财年第二财季(截至 8 月 2 日)净收入同比下降 4% 至
 
 decision: 
 
@@ -70188,12 +72987,30 @@ decision:
 
 decision: 
 
+## 美股大数据 - 182987f4392589d9
+- confidence: 0.4
+- testability: partly_testable
+- assets: BSX
+- timeframe: -
+- quote: 花旗在12月29日发布的快评中表示 美国食品药品监督管理局(FDA)就波士顿科学(BSX)WATCHMAN FLX左心耳封堵器部分批次召回发布“早期预警” 但预计此举不会对公司造成“重大财务影响” 维持该股“中性”评级和47美元目标价 花旗认为 管理层已识别并控制问题根因 召回仅涉及与输送系统打包出售的一小部分产品
+
+decision: 
+
 ## 美股大数据 - 42b916eb25e65ce8
 - confidence: 0.4
 - testability: partly_testable
 - assets: RKLB
 - timeframe: -
 - quote: 而是已经按7000万入账” 市场对Neutron的分歧显而易见 看多方以创纪录的积压订单和运力紧张为据 华尔街对RKLB的一致目标价为90.32美元 分析师中5人强力买入、12人买入、4人持有、仅1人卖出 而看空方则反复强调 公司的估值建立在“一枚尚未飞过的火箭”之上
+
+decision: 
+
+## 美股大数据 - 4551347219b4f347
+- confidence: 0.4
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: 明显高于此前预期 自由经营现金流缺口可能扩大至约420亿美元 与此同时 公司调整后杠杆率预计在2027财年升至4倍以上 标普还指出 甲骨文可能需要在未来两至三年继续筹集资金 以支持扩张计划
 
 decision: 
 
@@ -70206,12 +73023,48 @@ decision:
 
 decision: 
 
+## 美股大数据 - 735d41bab2b2edf9
+- confidence: 0.4
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 华尔街分析师给出"强力买入"共识评级 而 华尔街 的量化评级与分析师评级则更为谨慎 落在"持有"——理由指向估值因子的低分 这种分歧在目标价上体现得更为立体15 个可追溯的独立目标价分布在 262 美元到 330 美元之间 最高与最低相差逾 25% 看多的一方 论据集中在 GTA Online 的长期变现潜力上
+
+decision: 
+
+## 美股大数据 - 78cd7d9325c1f260
+- confidence: 0.4
+- testability: partly_testable
+- assets: BSX
+- timeframe: -
+- quote: 不过 卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着
+
+decision: 
+
+## 美股大数据 - aebcc93fc7cf4440
+- confidence: 0.4
+- testability: partly_testable
+- assets: LULU
+- timeframe: -
+- quote: 美股投资网获悉 瑞银维持Lululemon(LULU)“中性”评级与 92 美元 12 个月目标价 认为这家高端运动服饰品牌在美国的复苏仍需要时间 瑞银依据的是 UBS Evidence Lab 第 12 届年度全球运动服消费者调查 其结论“喜忧参半”美国消费者购买意愿与老客户转化均在改善
+
+decision: 
+
 ## 美股大数据 - bb7c611b2ef4b98e
 - confidence: 0.4
 - testability: partly_testable
 - assets: NVDA
 - timeframe: -
 - quote: 因为技术提升了员工效率 伯里本人的交易相当活跃 他在12月15日平掉了剩余的英伟达看跌期权 次日买入长期看涨期权以防反弹 随后在12月21日前卖出这些看涨期权 并重新做空Palantir(PLTR) 称其约5000亿美元估值“可笑”
+
+decision: 
+
+## 美股大数据 - bc754da47d7270a5
+- confidence: 0.4
+- testability: partly_testable
+- assets: TTWO
+- timeframe: -
+- quote: 而全年指引较华尔街一致预期低 6% 但花旗维持"买入" 理由并非单纯看多 GTA 6 而是判断《NBA 2K》业务的疲软反而为投资者提供了 GTA 6 上市前的买入窗口 专业的美股量化投研工具 推荐美股大数据 https://Stockwe.com/ 美股大数据 StockWe.com 是一个美国领先的金融和美股信息大数据提供商
 
 decision: 
 
@@ -70377,6 +73230,15 @@ decision:
 
 decision: 
 
+## 美股大数据 - 19d0ce1b43c9cedd
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 738 美元附近的关键阻力位 加上年底买盘本就清淡 哪怕市场没有突发消息 也很容易再次走出震荡式回调探底 因此当时明确提议先观望、暂时不进场 从我们美股大数据（StockWe.com）的 SPY 日线的“走势结构”指标上也能看得更直观——行情两次上攻到 738–740 美元一带都触发了顶部信号
+
+decision: 
+
 ## 美股大数据 - 21d85953f304f6ce
 - confidence: 0.2
 - testability: not_testable
@@ -70392,6 +73254,42 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 或低成本竞争方案带来压力 公司实现盈利的时间可能进一步推迟 因此 花旗将燃料电池能源目标价调整至7.50美元 较报告发布时6.10美元的股价仍有约23%的上涨空间 但在订单转化和盈利能力得到验证之前 仍维持“中性”评级
+
+decision: 
+
+## 美股大数据 - 5d7526ebdf7cb687
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: 加上年底买盘本就清淡 哪怕市场没有突发消息 也很容易再次走出震荡式回调探底 因此当时明确提议先观望、暂时不进场 从我们美股大数据（StockWe.com）的 SPY 日线的“走势结构”指标上也能看得更直观——行情两次上攻到 738–740 美元一带都触发了顶部信号 走出了标准的双顶压制结构
+
+decision: 
+
+## 美股大数据 - 610aad4db5afa1c0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 6088 法案 1 月 1 日自动生效 年底最后两个交易日不少大机构已经封账休假 盘面承接力偏薄 避险减仓和落袋为安的卖盘一集中就把跌幅放大了 英伟达周三跌超 2% 芯片和算力股整体承压 4.SpaceX 与 Anthropic 闹出“模型争议”
+
+decision: 
+
+## 美股大数据 - 7b27682ec720b346
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 早在 2026 年 9 月 1 日 当时科技股还在回调 我们就在VIP群里提示了身份安全龙头 Okta（OKTA） 在 165 美元附近建仓 仓位 20%–25% 中长线目标看 300 美元 当初看中它
+
+decision: 
+
+## 美股大数据 - 9075ad4daaad79e5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 我们 VIP 群前几个月陆续布局的两只网安股 今天也继续走强 早在 2026 年 9 月 1 日 当时科技股还在回调 我们就在VIP群里提示了身份安全龙头 Okta（OKTA） 在 165 美元附近建仓 仓位 20%–25%
 
 decision: 
 
@@ -70536,6 +73434,15 @@ decision:
 - assets: TSM
 - timeframe: daily
 - quote: Now, it's been stuck in a pretty choppy range here. I mean, it's been very volatile, but if we can continue to hold through 259, we could see further continuation up to 286. Next up is TSM, and TSM has just broken above the 21-day EMA. And up here, you can see that we peeked above it twice and then it rolled over, but right now, we have a pretty clean double bottom.
+
+decision: 
+
+## Swing Trading and Coffee - 9abc31489788627b
+- confidence: 0.6
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: So we're approaching this area and depending on whether we bounce off of it or we manage to break through it, that's going to say a lot about this bounce. Now, I do want to remind everybody that Bitcoin is below the 200 day moving average and below the 200 day in general, you typically get weaker recoveries. So there's gonna be quite a bit of work to do here before we get to the upside.
 
 decision: 
 
@@ -70737,6 +73644,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - b5335da2456850b1
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Now we came down into this area and then we snapped back. So we might have a little bit of shorts trapped down here and if we start to see buyers continuing to push it up, I think that majority of the shorts are going to cover right in the middle here. And think of this not just as a line in the sand, think of it as a trading zone because this whole area here had decent trading volume.
+
+decision: 
+
 ## Swing Trading and Coffee - b7fbfadb77e4d351
 - confidence: 0.45
 - testability: partly_testable
@@ -70773,6 +73689,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - ebb7cf0d67ed30b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: BTC
+- timeframe: weekly
+- quote: Now on gold, and we're going to get into the other crypto names as well. Gold is looking like it's found the bottom. This is the weekly chart, and you can see that back here, we had this trading range, and this is where we had the breakout. Now we've come back down all the way to the bottom here, to that range, and we have bounced off of it.
+
+decision: 
+
 ## Swing Trading and Coffee - f191fad12e285ce5
 - confidence: 0.45
 - testability: partly_testable
@@ -70806,6 +73731,15 @@ decision:
 - assets: NVDA
 - timeframe: daily
 - quote: Plain English, no hype. That is the report. Now see the plans. In the VIP room, trade ideas are posted with entry, stop and targets, with daily commentary and one-on-one help with your own charts. 7 days free, then $100 a month until you cancel. Education only, not financial advice.
+
+decision: 
+
+## Swing Trading and Coffee - 2d6f3de7efe8e34e
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: I am not looking to long it because it's looking more and more like a Ponzi scheme every day. It only bleeds and bleeds and all they do is buy more Bitcoin and dilute shareholders. So what I'd be looking for is some kind of bounce here and then short it to the downside. For the time being, crypto isn't a very bad spot, unfortunately.
 
 decision: 
 
@@ -70962,6 +73896,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 14492781f81878e3
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: It never even made it up to the EMAs. It did make it up to the nine, but it didn't come up to the 21. I was looking for it to come up to this area, but today it just continued bleeding down after a gap down the previous day. So here's how I feel about micro strategy. I am not looking to long it because it's looking more and more like a Ponzi scheme every day.
+
+decision: 
+
 ## Swing Trading and Coffee - 197a15df3d00dbf0
 - confidence: 0.3
 - testability: partly_testable
@@ -70971,12 +73914,30 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 276814ef7fcec135
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: So I want to see the market give us confirmation and I'm okay paying extra. That's just part of the strategy here. You want to buy on momentum. Right now, the trend to the downside has not been broken. And people are going to try and guess what Bitcoin is worth, but you can't really do that.
+
+decision: 
+
 ## Swing Trading and Coffee - 2a105c33b7f00ab7
 - confidence: 0.3
 - testability: partly_testable
 - assets: -
 - timeframe: 1h
 - quote: The charts swing traders use Most swing traders decide on the daily chart, where each candle is one day of trading. The weekly chart shows the bigger trend. An hourly or 4-hour chart can help time an entry. A typical trade lasts a few days to a few weeks. New to reading charts? You can connect Claude, ChatGPT or Grok to your chart and ask what it’s doing.
+
+decision: 
+
+## Swing Trading and Coffee - 2b17365d5e4ef206
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMD
+- timeframe: -
+- quote: Now I'm not calling bottom here until we get that reversal candle. We don't have the confirmation yet and AMD could sit down here for a bit, build a base before we begin to snap back but considering that it's been beat down pretty heavily and we fill that gap and we're sitting down at support. I think this is worth a shot.
 
 decision: 
 
@@ -71151,6 +74112,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - bbdf0e0baa19da1c
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Let me know down in the comments what you think is gonna happen next. Back in early 2026, the market put in a double top and everybody said that this was the end of things. And we did have a very nasty drop below the 200 day moving average. And guess what happened after that? things really blew up into the sky.
+
+decision: 
+
 ## Swing Trading and Coffee - c09427c2e6c4c260
 - confidence: 0.3
 - testability: partly_testable
@@ -71322,6 +74292,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 8ee7c1a85509580c
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: For the time being, crypto isn't a very bad spot, unfortunately. I mean, I was bullish on crypto earlier this year, but right now the Crypto Clarity Act is in the trash for possibly the next two years. And if micro strategy actually has to flip and sell Bitcoin, this could really unwind much further. And that's my concern that if that happens, that could drop Bitcoin down to that 20, 30 K area.
+
+decision: 
+
+## Swing Trading and Coffee - 9154b769354c162b
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: And that's if you have a long-term thesis on Bitcoin. Now I do have my long-term crypto bags and they're not doing so well. However, something I've learned in crypto is you need to only buy when there is absolute devastation. If you think it can go down to 60, it's going down to 50. So what I'm saying here is we likely have a short-term bottom in Bitcoin.
+
+decision: 
+
 ## Swing Trading and Coffee - 9d11f47c8fde0109
 - confidence: 0.25
 - testability: partly_testable
@@ -71337,6 +74325,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Join the VIP Lounge This was Module 01 of The Vault, the interactive course that comes with VIP. We have at least 25 interactive modules, and we’re always adding more. You also get trade ideas posted with entry, stop and targets, daily commentary and one-on-one help with your own charts. 7 days free, then $100 a month until you cancel. Education only, not financial advice.
+
+decision: 
+
+## Swing Trading and Coffee - b3d7d8d06b78d23f
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: So here's how I feel about micro strategy. I am not looking to long it because it's looking more and more like a Ponzi scheme every day. It only bleeds and bleeds and all they do is buy more Bitcoin and dilute shareholders. So what I'd be looking for is some kind of bounce here and then short it to the downside. For the time being, crypto isn't a very bad spot, unfortunately.
 
 decision: 
 
@@ -71457,6 +74454,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 26ca9c6274cfc463
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: we would bounce once twice three times and then we finally broke down. So coming into this area you got to watch and see if the market can actually get some steam and push through 723 to 725. If we break this area to the upside things are going to start accelerating and roughly my next target would be in the 740 area. Now let's talk about some of the topics I have going into next week.
+
+decision: 
+
 ## Swing Trading and Coffee - 27168f85f18f025a
 - confidence: 0.2
 - testability: not_testable
@@ -71472,6 +74478,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Around earnings. They’re built from past prices. They can’t see a gap coming. As the only reason to buy. Look for something else that agrees, like support at the same price. I go through my list in the video. For a closer look at the 21 and the 50 as a pair, read how to trade the 21/50 EMA system.
+
+decision: 
+
+## Swing Trading and Coffee - 2f126205d5125afb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The way I'm approaching this now is if there's a snapback and it's holding on volume, especially into the close, I might start getting in. Now the better trade is probably waiting for that bounce up into 7100, 7120, see how this acts and then if it starts to reject, that's your queue to go short.
 
 decision: 
 
@@ -71499,6 +74514,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: What FOMO looks like on a chart FOMO, the fear of missing out, usually shows up as an entry near the top of a long green candle. Price is far above any level that would tell you you're wrong. You're buying because it's moving, not because the setup is there. Why chasing wrecks the math Your stop belongs where the setup is proven wrong.
+
+decision: 
+
+## Swing Trading and Coffee - 3a97769cea2437ed
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: That is one of the type of plays that I look for. Usually when you come down here you trap a bit of shorts and then buyers push it back up. So my target's on Moderna R242 up 2283. Next is PayPal and I have a position in PayPal and it got trapped on this gap down but then buyers stepped back in.
+
+decision: 
+
+## Swing Trading and Coffee - 3f6ec42f5195cfac
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And when you have everybody leaning the same way, sometimes it just doesn't pan out. So I am kind of still bullish on the market in the long term, but in the short to medium term, I think there's going to be a lot of turbulence. The way I'm approaching this now is if there's a snapback and it's holding on volume, especially into the close, I might start getting in.
 
 decision: 
 
@@ -71598,6 +74631,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: If a stock gaps down overnight or on earnings, it can open well below your level, and the fill comes at the open. Earnings and gaps A stop can't protect you from a gap. Check the earnings date before you enter, and size smaller if the trade will be held through it. Questions A stop-market order gets you out at the next available price, so it fills, but it can fill below your stop in a fast move.
+
+decision: 
+
+## Swing Trading and Coffee - 652fed81a3bcc1b2
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So my target's on Moderna R242 up 2283. Next is PayPal and I have a position in PayPal and it got trapped on this gap down but then buyers stepped back in. Same story here, we undercut the EMAs and then we came back up and I think this has even more potential for a short squeeze to the upside. Next up is Walmart and here's the deal. We have this flag pattern happening, which is very bullish.
 
 decision: 
 
@@ -71826,6 +74868,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - d493fc19a5e7e890
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We didn't make it all the way down here. The reason I marked this down is because crypto tends to really overreact and it tends to overshoot its targets. So we overshot one target here which is at about 57,500. Now we came down into this area and then we snapped back.
+
+decision: 
+
+## Swing Trading and Coffee - dbe49a54820291ec
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: In these market conditions, I am very cautious and I really want to protect my capital. I did have a long and I added into it but then it began breaking down below this previous hype and this is where I decided to exit at break even because we could come back down here for another retest of this trend line before we get the real move.
+
+decision: 
+
 ## Swing Trading and Coffee - dbf4e94c69c716b2
 - confidence: 0.2
 - testability: not_testable
@@ -71850,6 +74910,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Where to put the stop Place the stop where the trade idea is proven wrong, not at a random percentage. For a pullback long, that's usually just under the swing low the setup is built on. For a breakout, it's back inside the base. Entry Stop Risk
+
+decision: 
+
+## Swing Trading and Coffee - e2029641f15bd861
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, if we lose this area, that's going to be the major red flag for me. And what I'm playing right now is a snapback up to this trend line and then we'll see how the market acts. If it begins to roll over again, then it's time to short this market. Now the spy is nearly identical here. And what I want to point out is we got this zone here.
 
 decision: 
 
@@ -71913,6 +74982,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Once you see how they work together, most of the jargon falls away. What a call option is A call gives you the right, but not the obligation, to buy 100 shares of a stock at a set price, called the strike, on or before a set date, called the expiration. You pay for that right up front. That price is the premium.
+
+decision: 
+
+## Swing Trading and Coffee - fedd17034ab56797
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Now my next pick is Moderna and Moderna came down to the 50 EMA, this purple line and it undercut it and then it snapped back. That is one of the type of plays that I look for. Usually when you come down here you trap a bit of shorts and then buyers push it back up. So my target's on Moderna R242 up 2283.
 
 decision: 
 
@@ -71997,12 +75075,30 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 3a3e2616e355c321
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Next up is Cisco and the reason I'm looking at this one is because it is still struggling to get above this $94.95 area. If it continues to struggle here and we start to see some red on the following day, this might be a short down to roughly about $86. It is still in a very very strong downtrend and it has not even broken above the 9 EMA.
+
+decision: 
+
 ## Swing Trading and Coffee - 3aff9519f88fdb85
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: However, there is the possibility that the market will rally up just a bit and then we get a bit of a pullback. Now, we are still in this wide range here, so I would not be surprised if the market gets another pullback after that Santa rally and then we continue to the upside. Now, the Nasdaq is looking very bullish because we just cleared the 50 EMA, and the area to hold moving forward is 672.
+
+decision: 
+
+## Swing Trading and Coffee - 3d248a0d5cdc5f99
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So tomorrow, if this area at about $50, $51 can hold, we might start seeing more continuation but the overhead resistance area is at about $70 and if we get through this, then our chances of filling this gap up here start to grow And we have left behind a decent size gap, not just once, but also twice on the left here.
 
 decision: 
 
@@ -72021,6 +75117,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Smaller size, defined risk. Cash is a position. If you’re a longer-term investor: Don’t sell good companies into Extreme Fear. To me, that’s when you build a shopping list. Rebalance, don’t run. If big tech is half your portfolio, trim into strength and add quality names outside of tech.
+
+decision: 
+
+## Swing Trading and Coffee - 523acb1759789d33
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Tech multiples are at their lowest levels in 25 years, so think of that for a moment. This is happening in the middle of what is supposedly an industrial revolution. So is this the buying opportunity of a lifetime or is this some kind of trap? Well, Tom Lee sees less downside into year end and positive risk reward over the next couple months.
 
 decision: 
 
@@ -72327,6 +75432,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: A common anchor is just below the most recent swing low, or the level the trade is built on. You can, but option prices swing more than the stock and spreads can be wide, so a stop on the option itself can trigger on noise. Many traders base the exit on the stock's price instead, with an alert or a conditional order if their broker offers one. This post is general education, not financial advice.
+
+decision: 
+
+## Swing Trading and Coffee - 875d2b9be48753f7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And Citadel, securities on the other hand, put out a note saying that this looks just like 2018 all over again. Now what happened in 2018, well, the S&P fell almost 20% from its September high by December, and Citadel warned that people are tempted to think that the recent sell-off already priced in the full damage.
 
 decision: 
 

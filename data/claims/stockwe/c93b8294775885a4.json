@@ -1,0 +1,81 @@
+{
+  "claim_id": "c93b8294775885a4",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "3f5469df69a97020",
+  "source_url": "https://www.stockwe.com/doc/dciobeab2ae9",
+  "published_at": "2026-12-30T17:12:15Z",
+  "title": "GTA-6卖爆仍难撑起股价，Take-Two(TTWO)2027年要靠什么续写下一章？",
+  "language": "zh-Hans",
+  "quoted_text": "净预订额有望分别达到约 26 亿和 33 亿美元 对应每股收益 11% 至 13% 的上行空间 摩根大通还以 30 倍市盈率锚定 2028 财年调整后每股收益 10.18 美元 给出 310 美元目标价 美银证券更加乐观 其目标价一度上调至 350 美元 理由之一是 GTA 6 有能力\"为整个行业重置高端游戏的定价基准\"",
+  "context": "看多的一方 论据集中在 GTA Online 的长期变现潜力上 摩根大通重申\"增持\"评级、目标价 310 美元 其核心测算在于管理层 2027 财年指引隐含的 GTA 6 销量约 3400 万份 与 GTA 5 首年 3300 万份持平 属保守估计 而 GTA Online 一旦在 2028、2029 财年放量 净预订额有望分别达到约 26 亿和 33 亿美元 对应每股收益 11% 至 13% 的上行空间 摩根大通还以 30 倍市盈率锚定 2028 财年调整后每股收益 10.18 美元",
+  "asset_class": "equity",
+  "assets": [
+    "TTWO"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "给出 310 美元目标价",
+  "stop_rule": null,
+  "target_rule": "给出 310 美元目标价",
+  "risk_rule": "对应每股收益 11% 至 13% 的上行空间",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "对应每股收益 11% 至 13% 的上行空间 摩根大通还以 30 倍市盈率锚定 2028 财年调整后每股收益 10.18 美元",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 11.0,
+    "multiple": 30.0,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "11%",
+      "13%",
+      "30 倍"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "TTWO",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 310.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "给出 310 美元目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

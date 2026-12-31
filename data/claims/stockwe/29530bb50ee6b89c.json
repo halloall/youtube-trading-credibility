@@ -1,0 +1,82 @@
+{
+  "claim_id": "29530bb50ee6b89c",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "556404240abd6c90",
+  "source_url": "https://www.stockwe.com/doc/dcio9a721b09",
+  "published_at": "2026-12-30T15:42:43Z",
+  "title": "花旗：波士顿科学(BSX)WATCHMAN-FLX召回“料无重大财务影响”，维持“中性”评级",
+  "language": "zh-Hans",
+  "quoted_text": "卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着 在召回的“一次性扰动”与2027年增长拐点之间",
+  "context": "不过 卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 仍高于花旗的47美元 这也意味着 在召回的“一次性扰动”与2027年增长拐点之间 市场分歧的落点并非这次输送鞘管异常本身 而是WATCHMAN与电生理能否在2028年新品周期(含WATCHMAN ELITE、FARAPULSE Ultra)兑现复苏",
+  "asset_class": "equity",
+  "assets": [
+    "BSX"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "目标价均值50.32美元(最高57、最低45美元)",
+  "stop_rule": null,
+  "target_rule": "目标价均值50.32美元(最高57、最低45美元)",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "买入占63.64%、持有36.36%、卖出为零 在召回的“一次性扰动”与2027年增长拐点之间",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 1,
+    "period": "2027年",
+    "raw": [
+      "63.64%",
+      "36.36%",
+      "一次",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BSX",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 50.32,
+      "unit": "price",
+      "fraction": null,
+      "text": "目标价均值50.32美元(最高57、最低45美元)"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

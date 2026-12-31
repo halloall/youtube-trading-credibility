@@ -1,0 +1,99 @@
+{
+  "claim_id": "bc754da47d7270a5",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "3f5469df69a97020",
+  "source_url": "https://www.stockwe.com/doc/dciobeab2ae9",
+  "published_at": "2026-12-30T17:12:15Z",
+  "title": "GTA-6卖爆仍难撑起股价，Take-Two(TTWO)2027年要靠什么续写下一章？",
+  "language": "zh-Hans",
+  "quoted_text": "而全年指引较华尔街一致预期低 6% 但花旗维持\"买入\" 理由并非单纯看多 GTA 6 而是判断《NBA 2K》业务的疲软反而为投资者提供了 GTA 6 上市前的买入窗口 专业的美股量化投研工具 推荐美股大数据 https://Stockwe.com/ 美股大数据 StockWe.com 是一个美国领先的金融和美股信息大数据提供商",
+  "context": "花旗予以 270 美元的目标价 该行在 GTA 6 发售前就指出 第二季度净预订额较一致预期低 4% 而全年指引较华尔街一致预期低 6% 但花旗维持\"买入\" 理由并非单纯看多 GTA 6",
+  "asset_class": "equity",
+  "assets": [
+    "TTWO"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "而是判断《NBA 2K》业务的疲软反而为投资者提供了 GTA 6 上市前的买入窗口",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "花旗予以 270 美元的目标价",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2051,
+    2066
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "花旗予以 270 美元的目标价",
+  "context_fill_quotes": {
+    "target": "花旗予以 270 美元的目标价"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "花旗予以 270 美元的目标价",
+      "window": "paragraph",
+      "distance_chars": 79
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "花旗予以 270 美元的目标价",
+      "window": "paragraph",
+      "distance_chars": 79
+    }
+  },
+  "rules_normalised": {
+    "asset": "TTWO",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 270.0,
+      "unit": "price",
+      "fraction": null,
+      "text": "花旗予以 270 美元的目标价"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

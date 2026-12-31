@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T17:35:06Z",
+  "updated_at": "2026-12-31T11:11:06Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 13633,
+    "claims": 13984,
     "channels": 30,
-    "sources_processed": 1855,
-    "sources_with_claims": 1396,
-    "testable": 829,
-    "partly_testable": 5639,
-    "not_testable": 7165,
-    "pending": 821,
-    "needs_human": 12804
+    "sources_processed": 1914,
+    "sources_with_claims": 1441,
+    "testable": 834,
+    "partly_testable": 5888,
+    "not_testable": 7262,
+    "pending": 826,
+    "needs_human": 13150
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -67,12 +67,12 @@
     "data-trader": {
       "channel": "Data Trader",
       "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
-      "total": 60,
+      "total": 92,
       "testable": 0,
-      "partly_testable": 21,
-      "not_testable": 39,
+      "partly_testable": 33,
+      "not_testable": 59,
       "pending": 0,
-      "needs_human": 60
+      "needs_human": 92
     },
     "day-trading-geek": {
       "channel": "Day Trading Geek",
@@ -87,12 +87,12 @@
     "financial-wisdom": {
       "channel": "Financial Wisdom",
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
-      "total": 212,
+      "total": 273,
       "testable": 2,
-      "partly_testable": 69,
-      "not_testable": 141,
+      "partly_testable": 96,
+      "not_testable": 175,
       "pending": 2,
-      "needs_human": 210
+      "needs_human": 271
     },
     "hangukquant-research": {
       "channel": "HangukQuant Research",
@@ -107,12 +107,12 @@
     "inner-circle-trader": {
       "channel": "The Inner Circle Trader",
       "channel_id": "UCtjxa77NqamhVC8atV85Rog",
-      "total": 2281,
+      "total": 2290,
       "testable": 3,
-      "partly_testable": 1030,
+      "partly_testable": 1039,
       "not_testable": 1248,
       "pending": 3,
-      "needs_human": 2278
+      "needs_human": 2287
     },
     "laofeng-trading": {
       "channel": "Laofeng Trading",
@@ -147,12 +147,12 @@
     "luoni-trading-guide": {
       "channel": "罗尼交易指南",
       "channel_id": "UCWRAtzLosbGhVt4-fDDSNPw",
-      "total": 519,
-      "testable": 28,
-      "partly_testable": 488,
+      "total": 623,
+      "testable": 30,
+      "partly_testable": 590,
       "not_testable": 3,
-      "pending": 28,
-      "needs_human": 491
+      "pending": 30,
+      "needs_human": 593
     },
     "projecttrade365": {
       "channel": "Project Trade",
@@ -187,12 +187,12 @@
     "quant-buou": {
       "channel": "布欧的量化日记",
       "channel_id": "UCph2WI_i_AVpsxsDfSZ3w6w",
-      "total": 8,
+      "total": 25,
       "testable": 0,
-      "partly_testable": 5,
-      "not_testable": 3,
+      "partly_testable": 12,
+      "not_testable": 13,
       "pending": 0,
-      "needs_human": 8
+      "needs_human": 25
     },
     "quantified-strategies": {
       "channel": "Quantified Strategies",
@@ -227,12 +227,12 @@
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "total": 1578,
-      "testable": 541,
-      "partly_testable": 533,
-      "not_testable": 504,
-      "pending": 541,
-      "needs_human": 1037
+      "total": 1664,
+      "testable": 544,
+      "partly_testable": 595,
+      "not_testable": 525,
+      "pending": 544,
+      "needs_human": 1120
     },
     "statoasis": {
       "channel": "Ali Casey | StatOasis",
@@ -247,22 +247,22 @@
     "stockwe": {
       "channel": "美股大数据",
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
-      "total": 45,
+      "total": 63,
       "testable": 0,
-      "partly_testable": 34,
-      "not_testable": 11,
+      "partly_testable": 49,
+      "not_testable": 14,
       "pending": 0,
-      "needs_human": 45
+      "needs_human": 63
     },
     "swing-trading-and-coffee": {
       "channel": "Swing Trading and Coffee",
       "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "total": 216,
+      "total": 240,
       "testable": 0,
-      "partly_testable": 108,
-      "not_testable": 108,
+      "partly_testable": 123,
+      "not_testable": 117,
       "pending": 0,
-      "needs_human": 216
+      "needs_human": 240
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -316,40 +316,67 @@
     }
   },
   "by_testability": {
-    "testable": 829,
-    "partly_testable": 5639,
-    "not_testable": 7165
+    "testable": 834,
+    "partly_testable": 5888,
+    "not_testable": 7262
   },
   "by_source_type": {
-    "blog": 6460,
+    "blog": 6539,
     "post": 1,
-    "telegram": 19,
-    "video": 7153
+    "telegram": 21,
+    "video": 7423
   },
   "by_asset_class": {
-    "crypto": 969,
-    "equity": 668,
-    "etf": 1220,
-    "futures": 1744,
-    "fx": 212,
-    "unknown": 8820
+    "crypto": 1091,
+    "equity": 689,
+    "etf": 1234,
+    "futures": 1790,
+    "fx": 214,
+    "unknown": 8966
   },
   "by_timeframe": {
-    "15m": 288,
-    "1h": 326,
+    "15m": 291,
+    "1h": 344,
     "1m": 119,
-    "4h": 235,
-    "5m": 251,
-    "daily": 2305,
-    "unknown": 9847,
-    "weekly": 262
+    "4h": 269,
+    "5m": 255,
+    "daily": 2351,
+    "unknown": 10084,
+    "weekly": 271
   },
   "by_review": {
-    "pending": 821,
+    "pending": 826,
     "accepted": 8,
     "rejected": 0,
-    "needs_human": 12804
+    "needs_human": 13150
   },
   "review_file": "data/claims/review/needs-human.md",
-  "last_run": null
+  "last_run": {
+    "at": "2026-12-31T11:11:06Z",
+    "source": "all",
+    "channel": "all",
+    "ids_filter": null,
+    "limit": 0,
+    "min_confidence": 0.0,
+    "force": false,
+    "dry_run": false,
+    "sources_seen": 4013,
+    "sources_excluded": 2097,
+    "sources_skipped": 1855,
+    "sources_quality_skipped": 2,
+    "sources_processed": 59,
+    "sources_with_claims": 45,
+    "claims_created": 351,
+    "claims_duplicates": 12,
+    "claims_removed": 0,
+    "claims_pruned_excluded": 0
+  },
+  "review_markdown": {
+    "path": "data/claims/review/needs-human.md",
+    "count": 13150
+  },
+  "testable_by_channel": {
+    "path": "data/claims/testable_by_channel.md",
+    "count": 834
+  }
 }

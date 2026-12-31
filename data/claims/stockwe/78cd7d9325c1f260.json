@@ -1,0 +1,80 @@
+{
+  "claim_id": "78cd7d9325c1f260",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "556404240abd6c90",
+  "source_url": "https://www.stockwe.com/doc/dcio9a721b09",
+  "published_at": "2026-12-30T15:42:43Z",
+  "title": "花旗：波士顿科学(BSX)WATCHMAN-FLX召回“料无重大财务影响”，维持“中性”评级",
+  "language": "zh-Hans",
+  "quoted_text": "不过 卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着",
+  "context": "不过 卖方评级并不一边倒 近三个月22位分析师评级中 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着 在召回的“一次性扰动”与2027年增长拐点之间 市场分歧的落点并非这次输送鞘管异常本身 而是WATCHMAN与电生理能否在2028年新品周期(含WATCHMAN ELITE、FARAPULSE Ultra)兑现复苏",
+  "asset_class": "equity",
+  "assets": [
+    "BSX"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "买入占63.64%、持有36.36%、卖出为零",
+  "exit_rule": "买入占63.64%、持有36.36%、卖出为零",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "63.64%",
+      "36.36%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BSX",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 63.64,
+      "unit": "percent",
+      "fraction": null,
+      "text": "买入占63.64%、持有36.36%、卖出为零"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}
