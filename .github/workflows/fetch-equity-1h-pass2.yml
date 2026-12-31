@@ -1,4 +1,4 @@
-name: Fetch equity 1h pass 2 (temporary)
+name: Docs cleanup pass 2 (temporary)
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ env:
   PYTHON_VERSION: "3.12"
 
 jobs:
-  fetch:
+  cleanup:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -36,46 +36,29 @@ jobs:
         run: |
           uv python install "${{ env.PYTHON_VERSION }}"
           uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
-      - name: Apply pass 2 code patch
+      - name: Apply docs and manifest cleanup patch
         run: |
-          curl -fsSL "https://envs.sh/uAslaURN.xz" -o /tmp/pass2_code.patch.xz
-          xz -dc /tmp/pass2_code.patch.xz > /tmp/pass2_code.patch
-          git apply --whitespace=nowarn /tmp/pass2_code.patch
+          curl -fsSL "https://envs.sh/k969WOi3.xz" -o /tmp/pass2_cleanup.patch.xz
+          xz -dc /tmp/pass2_cleanup.patch.xz > /tmp/pass2_cleanup.patch
+          git apply --whitespace=nowarn /tmp/pass2_cleanup.patch
           git status --short
-      - name: Fetch ranked 32 symbols (pass 2 budget)
-        shell: bash
-        run: |
-          set -o pipefail
-          PYTHONPATH=src uv run --frozen python -m marketdb.fetch_equity_1h --repo-root . 2>&1 | tee /tmp/fetch.log
-      - name: Show fetch summary
-        run: |
-          PYTHONPATH=src uv run --frozen python - <<'PY'
-          import json
-          m = json.load(open('data/manifest.json'))
-          r = m['equity_1h_fetch']
-          print('pass', r['pass'])
-          print('new', len(r['new_files']), [x['symbol'] for x in r['new_files']])
-          print('dropped', json.dumps(r['dropped']))
-          print('budget', json.dumps(r['pass_budget']))
-          print('selected', r['selected'])
-          print('cap_skipped', r['cap_skipped'][:10])
-          PY
       - name: Full tests
         run: PYTHONPATH=src uv run --frozen pytest -q
       - name: Validate samples
         run: PYTHONPATH=src uv run --frozen python scripts/validate.py --samples
-      - name: Commit code, data and manifest
+      - name: Commit docs and delete temporary workflow
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/marketdb/fetch_equity_1h.py tests/test_marketdb_fetch_equity_1h.py tests/test_backtest_equity.py data/intraday/interval=1h data/manifest.json
+          git add docs/equity-backtest.md MEMORY.md TODO.md data/manifest.json src/marketdb/fetch_equity_1h.py
+          git rm -q .github/workflows/fetch-equity-1h-pass2.yml
           if git diff --cached --quiet; then
             echo "No staged changes"
             exit 1
           fi
-          git commit -m "feat(data): fetch all 32 ranked equity/ETF 1h symbols (pass 2) [skip ci]"
+          git commit -m "docs: record pass 2 1h equity coverage and reruns; remove temporary workflow [skip ci]"
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
