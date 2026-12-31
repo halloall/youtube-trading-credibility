@@ -23,11 +23,11 @@ jobs:
       - name: Download payload and apply patch
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 3 --max-time 180 -o /tmp/audio-intake.patch.xz https://envs.sh/cUW7XOKD.xz
-          echo "a056ea9ef0ecc5834b7a3ece97e06f346cce7a9c5e01b02ea2447359c8503f08  /tmp/audio-intake.patch.xz" | sha256sum -c -
-          xz -dc /tmp/audio-intake.patch.xz > /tmp/audio-intake.patch
-          echo "710aa53a708362700997d9b397dadafc826290d9283d3dd5ec52e42e4b098d59  /tmp/audio-intake.patch" | sha256sum -c -
-          git apply --3way /tmp/audio-intake.patch
+          curl -fsSL --retry 5 --retry-delay 3 --max-time 180 -o /tmp/audio-intake-rest.patch.xz https://envs.sh/zxEyEMpA.xz
+          echo "f361c58eba3c2e8df4f72b20a8fae1dc2a706ea2df24eff05d8a0bc9cbf73fe7  /tmp/audio-intake-rest.patch.xz" | sha256sum -c -
+          xz -dc /tmp/audio-intake-rest.patch.xz > /tmp/audio-intake-rest.patch
+          echo "cee12745b5c0c4787c42551f76f124ce696bac3aaacc38f5f38aaef720199ef1  /tmp/audio-intake-rest.patch" | sha256sum -c -
+          git apply --3way /tmp/audio-intake-rest.patch
           git status --short | head -30
 
       - name: Commit task changes and push
@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in .github/workflows/youtube-audio-intake.yml .github/workflows/youtube-proxy-captions.yml MEMORY.md TODO.md docs/audio-intake.md docs/evidence-gaps.md docs/youtube-download-sources.md scripts/transcribe_audio.py scripts/youtube/push_data_changes.py site/creators/evidence-gaps.html src/youtube/audio_intake.py src/youtube/push_data.py tests/youtube/test_push_data.py tests/youtube/test_transcribe_audio.py; do test -f "$f"; done
+          for f in MEMORY.md TODO.md docs/audio-intake.md docs/evidence-gaps.md docs/youtube-download-sources.md scripts/transcribe_audio.py scripts/youtube/push_data_changes.py site/creators/evidence-gaps.html src/youtube/audio_intake.py src/youtube/push_data.py tests/youtube/test_push_data.py tests/youtube/test_transcribe_audio.py; do test -f "$f"; done
           git add -A
           git diff --cached --check
           python3 - <<'PY'
@@ -43,8 +43,8 @@ jobs:
           files = sorted(subprocess.check_output(["git", "diff", "--cached", "--name-only"]).decode().splitlines())
           print("staged", len(files), "files")
           assert ".github/workflows/tmp-audio-intake-push.yml" not in files
+          assert not any(p.startswith(".github/workflows/") for p in files)
           for path in [
-              ".github/workflows/youtube-audio-intake.yml",
               "docs/audio-intake.md",
               "scripts/transcribe_audio.py",
               "src/youtube/audio_intake.py",
@@ -56,8 +56,10 @@ jobs:
               "docs/youtube-download-sources.md",
               "TODO.md",
               "MEMORY.md",
+              "scripts/youtube/push_data_changes.py",
           ]:
               assert path in files, path
+          assert len(files) == 12, files
           PY
           cat > /tmp/commitmsg.txt <<'EOF'
           feat(youtube): retry data push races, add manual audio intake, rebuild evidence gaps
