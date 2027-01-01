@@ -44,11 +44,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL "https://envs.sh/JPmmMS1g.xz" -o /tmp/gex_forward.patch.xz
-          echo "4846a154c3e28e973d104a74a1a7670486c1351b1855302a6fb0a766553b30bc  /tmp/gex_forward.patch.xz" | sha256sum -c -
-          xz -dc /tmp/gex_forward.patch.xz > /tmp/gex_forward.patch
-          git apply --binary --check /tmp/gex_forward.patch
-          git apply --binary /tmp/gex_forward.patch
+          curl -fsSL "https://envs.sh/otB2vwQE.xz" -o /tmp/gex_forward_code.patch.xz
+          echo "06ec5509c956930451220a622a97cca9ac3bcf3e3789809087706bb476bd22a4  /tmp/gex_forward_code.patch.xz" | sha256sum -c -
+          xz -dc /tmp/gex_forward_code.patch.xz > /tmp/gex_forward_code.patch
+          git apply --binary --check /tmp/gex_forward_code.patch
+          git apply --binary /tmp/gex_forward_code.patch
 
       - name: Focused options forward tests
         run: |
@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/workflows/options-archive.yml MEMORY.md TODO.md data/options/gex_forward.parquet docs/gex-forward.md scripts/data/gex_forward.py src/options_archive/gex_forward.py tests/test_gex_forward.py
+          git add data/options/gex_forward.parquet docs/gex-forward.md scripts/data/gex_forward.py src/options_archive/gex_forward.py tests/test_gex_forward.py
           git status --short
           if git diff --cached --quiet; then
             echo "No changes to commit."
@@ -91,7 +91,7 @@ jobs:
               echo "Pushed GEX forward commit on attempt $attempt."
               exit 0
             fi
-            sleep $((attempt * 5))
+            sleep $((attempt * 3))
           done
           echo "Push failed after 4 attempts."
           exit 1
