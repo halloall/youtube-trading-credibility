@@ -10,6 +10,7 @@ import pandas as pd
 import yaml
 
 from . import defaults as dflt
+from .instruments import resolve_instrument
 
 
 class SpecError(ValueError):
@@ -99,6 +100,7 @@ ALLOWED_EXIT_BLOCKS = (
     "macd_cross_exit",
     "ma_cross_exit",
     "prev_high_exit",
+    "prev_low_exit",
     "prev_close_exit",
     "williams_r_exit",
     "bollinger_exit",
@@ -820,7 +822,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"exit[{idx}].period must be >= 2")
             _require(block.get("op") in (">", ">=", "<", "<="), f"exit[{idx}].op must be >, >=, < or <=")
             _require(_is_number(block.get("value")), f"exit[{idx}].value must be a number")
-        if block.get("block") in ("prev_high_exit", "prev_close_exit"):
+        if block.get("block") in ("prev_high_exit", "prev_low_exit", "prev_close_exit"):
             _require(_is_int(block.get("lookback", dflt.PREV_CLOSE_LOOKBACK)) and block.get("lookback", dflt.PREV_CLOSE_LOOKBACK) >= 1, f"exit[{idx}].lookback must be a positive integer")
         if block.get("block") == "typical_price_exit":
             _require(block.get("relation", "above") in ("above", "below"), f"exit[{idx}].relation must be above or below")
@@ -1003,8 +1005,13 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     _require(_is_number(fee_rate) and 0 <= fee_rate < 1, "costs.fee_rate must be a number in [0, 1)")
     slippage_ticks = costs.get("slippage_ticks", 0)
     _require(_is_number(slippage_ticks) and slippage_ticks >= 0, "costs.slippage_ticks must be a non-negative number")
-    tick_size = costs.get("tick_size")
+    instrument = resolve_instrument(asset)
+    tick_size = costs.get("tick_size", instrument.tick_size)
     _require(_is_number(tick_size) and tick_size > 0, "costs.tick_size must be a positive number")
+    tick_value = costs.get("tick_value")
+    if tick_value is None:
+        tick_value = float(tick_size) * float(instrument.point_value)
+    _require(_is_number(tick_value) and tick_value > 0, "costs.tick_value must be a positive number")
     short_borrow_rate = costs.get("short_borrow_rate_annual")
     if short_borrow_rate is not None:
         _require(
@@ -1101,6 +1108,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["costs"] = dict(costs)
     out["costs"]["slippage_ticks"] = float(slippage_ticks)
     out["costs"]["tick_size"] = float(tick_size)
+    out["costs"]["tick_value"] = float(tick_value)
     out["costs"]["fee_rate"] = float(fee_rate)
     out["costs"]["cost_bps_side"] = float(cost_bps_side)
     if short_borrow_rate is not None:
@@ -1111,6 +1119,22 @@ def validate_spec(spec: Any) -> dict[str, Any]:
     out["exit"] = [dict(b) for b in exit_blocks]
     if scan_out is not None:
         out["scan_universe"] = scan_out
+    rearm_out: dict[str, Any] | None = None
+    if spec.get("rearm") is not None:
+        rearm = spec["rearm"]
+        _require(isinstance(rearm, dict), "rearm must be a mapping")
+        assert isinstance(rearm, dict)
+        trigger = rearm.get("trigger", "noise_band_inside")
+        _require(trigger == "noise_band_inside", "rearm.trigger must be 'noise_band_inside'")
+        reset = rearm.get("reset_on_new_session", True)
+        _require(isinstance(reset, bool), "rearm.reset_on_new_session must be a boolean")
+        _require(
+            any(isinstance(b, dict) and b.get("block") == "noise_band" for b in entry),
+            "rearm requires a noise_band entry block",
+        )
+        rearm_out = {"trigger": str(trigger), "reset_on_new_session": bool(reset)}
+    if rearm_out is not None:
+        out["rearm"] = rearm_out
     return out
 
 

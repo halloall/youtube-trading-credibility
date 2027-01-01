@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="132">Scorecard computed on <strong>2027-01-01</strong> · <strong>132</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="133">Scorecard computed on <strong>2027-01-01</strong> · <strong>133</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 0ad0489a1d882c31 — The Only Day Trading Strategy I Couldn&#x27;t Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)</h1>
@@ -42,6 +42,9 @@ data:
   end: null
 side: both
 entry_timing: next_open
+rearm:
+  trigger: noise_band_inside
+  reset_on_new_session: true
 entry:
 - block: price_vs_ma
   ma_type: ema
@@ -107,7 +110,8 @@ sizing:
 costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
-  tick_size: 0.01
+  tick_size: 0.25
+  tick_value: 5.0
   cost_bps_side: 5.0
 interpretation: default
 defaults:
@@ -123,11 +127,12 @@ defaults:
   trailing_update: at each completed 5m bar using that bar&#x27;s high/low extreme and
     that bar&#x27;s ATR14, applied from the next bar, tighten only.
   time_exit_fill: 15:55 New York bar open.
-  rearm_rule: source rearm rule (rearm on an M5 close inside the noise band while
-    flat, or on a new date) is not implemented; engine re-enters on any later qualifying
-    signal while flat.
+  rearm_rule: &#x27;source rearm rule implemented: after a trade, wait for an M5 close
+    inside the noise band while flat, or a new NYSE session, before another entry;
+    one position at a time.&#x27;
   costs_and_sizing: &#x27;repo convention: fixed 1% risk, 10,000 initial equity, no leverage,
-    5 bp/side headline fee, 2 bp/side low-cost view, 1 tick (0.01) adverse slippage.&#x27;
+    5 bp/side headline fee, 2 bp/side low-cost view, 1 tick (0.25 NQ points, $5.00
+    per contract) adverse slippage.&#x27;
 notes:
 - &#x27;Rule source: github.com/Darthh/NasdaqBacktests README and backtest.py (independent
   replication of the Algovibes video &quot;A Viewer Built a Day Trading Strategy I Couldn&#x27;&#x27;t
@@ -163,15 +168,15 @@ notes:
 - &#x27;Default - exit: time_of_day_exit 15:55 New York with execution open fills at the
   15:55 bar open before the stop check, matching the first quote from 15:55; no take
   profit and no breakeven.&#x27;
-- &#x27;Default - rearm: the source rearm rule (after a trade, wait for an M5 close inside
-  the noise band while flat, or a new date) is not implemented. The engine allows
-  one position at a time and re-enters on any later qualifying signal bar while flat;
-  there is no daily trade cap.&#x27;
-- &#x27;Default - costs and sizing: repo-wide convention kept unchanged: fee 5 bp/side
-  headline and 2 bp/side low-cost view, 1 tick adverse slippage with tick_size 0.01
-  (actual NQ tick is 0.25 points; not changed per repo convention), fixed 1% risk
-  per trade, 10,000 initial equity, no leverage. No threshold, band, cap or cost was
-  changed.&#x27;
+- &#x27;Default - rearm: implemented as the general top-level rearm block (trigger: noise_band_inside,
+  reset_on_new_session: true). After any trade opens/exits, a later qualifying signal
+  while flat is blocked until a bar closes inside the noise band or a new NYSE session
+  starts. One position at a time; there is no daily trade cap.&#x27;
+- &#x27;Default - costs and sizing: fee 5 bp/side headline and 2 bp/side low-cost view,
+  1 tick adverse slippage with real NQ tick_size 0.25 points and tick_value $5.00
+  per contract (point value $20), fixed 1% risk per trade, 10,000 initial equity,
+  no leverage. No threshold, band, cap or fee rule was changed; only the tick metadata
+  was fixed to the real contract.&#x27;
 - &#x27;Rule mirror: short requires close &lt; EMA16, EMA16 below its value 3 bars earlier,
   close &lt; lowest low of the prior 8 bars, ER20 &gt; 0.40, and close &lt; lower noise boundary.
   One position at a time.&#x27;

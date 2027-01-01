@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal, 16417 card only).
+Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16411 card only).
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (1)
 
@@ -439,7 +439,7 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 
 ## Darthh/NasdaqBacktests (1)
 
-- [The Only Day Trading Strategy I Couldn't Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)](0ad0489a1d882c31.md) — `0ad0489a1d882c31` — NQ 5m — 12 trades, profit factor 1.49 (5 bp) / 1.89 (2 bp)
+- [The Only Day Trading Strategy I Couldn't Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)](0ad0489a1d882c31.md) — `0ad0489a1d882c31` — NQ 5m — 12 trades, profit factor 1.48 (5 bp) / 1.87 (2 bp)
 
 ## Data Trader (222)
 
@@ -9413,7 +9413,7 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 - [Connors RSI Strategy: What a Limit Order Adds](eeac4134a01c0b91.md) — `eeac4134a01c0b91` — n/a n/a — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](0a9c75ccdc11463a.md) — `0a9c75ccdc11463a` — n/a n/a — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](0ac313a092a19234.md) — `0ac313a092a19234` — n/a n/a — card only (no spec yet)
-- [Donchian Channel Strategy: 791 Breakout Trades Tested](2d875f4789aa124c.md) — `2d875f4789aa124c` — BTC daily — card only (no spec yet)
+- [Donchian Channel Strategy: 791 Breakout Trades Tested](2d875f4789aa124c.md) — `2d875f4789aa124c` — SPY 1d — 39 trades, profit factor 2.76 (5 bp) / 2.84 (2 bp)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](465294e452adb758.md) — `465294e452adb758` — n/a n/a — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](527f8df74f35bc0c.md) — `527f8df74f35bc0c` — n/a daily — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](5a1779ce512b6e84.md) — `5a1779ce512b6e84` — n/a daily — card only (no spec yet)
@@ -9423,7 +9423,7 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](a43d68de0e712438.md) — `a43d68de0e712438` — n/a n/a — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](b882072483158c13.md) — `b882072483158c13` — n/a daily — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](c91eb50c7bbc5756.md) — `c91eb50c7bbc5756` — n/a n/a — card only (no spec yet)
-- [Donchian Channel Strategy: 791 Breakout Trades Tested](c9a1ebcb3045e4bb.md) — `c9a1ebcb3045e4bb` — BTC daily — card only (no spec yet)
+- [Donchian Channel Strategy: 791 Breakout Trades Tested](c9a1ebcb3045e4bb.md) — `c9a1ebcb3045e4bb` — BTC 1d — blocked: 2027-01-01: Duplicate extraction from the Donchian 20/20 post: the stored quote compares unrelated RSI 30/70 and holding results and contains no Donchian 20/20 entry or exit rule; the rule slot is owned by 2d875f4789aa124c.
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](db791d53c0d6e76a.md) — `db791d53c0d6e76a` — n/a daily — card only (no spec yet)
 - [Donchian Channel Strategy: 791 Breakout Trades Tested](e79f8ae02998ad46.md) — `e79f8ae02998ad46` — n/a daily — card only (no spec yet)
 - [Engulfing Candle Strategy: 24 Versions Tested Since 2014](0fd95b09333b0f03.md) — `0fd95b09333b0f03` — NVR n/a — card only (no spec yet)
@@ -9473,7 +9473,7 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 - [Gann Fan 1/3 Line Pullback: 615 Trades on 20 Stocks, 2014 to 2026](dad128e88129009d.md) — `dad128e88129009d` — n/a n/a — card only (no spec yet)
 - [Gann Fan 1/3 Line Pullback: 615 Trades on 20 Stocks, 2014 to 2026](f41dc95143903a80.md) — `f41dc95143903a80` — n/a n/a — card only (no spec yet)
 - [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](2c56431534feb389.md) — `2c56431534feb389` — CCL, RCL n/a — card only (no spec yet)
-- [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](2ca45b3143b693a1.md) — `2ca45b3143b693a1` — SPY daily — card only (no spec yet)
+- [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](2ca45b3143b693a1.md) — `2ca45b3143b693a1` — SPY 1d — blocked: 2027-01-01: Stored post states the extra gap filter (open below prior close, close green on more than twice usual volume, deeply oversold) and 25-day hold, but gives no numeric RSI cut-off or average-volume window; it also buys the five lowest-RSI names from a 503-stock list, which needs a cross-sectional RSI rank screen. Exact thresholds cannot be guessed.
 - [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](2ecbac147f2941ac.md) — `2ecbac147f2941ac` — SPY n/a — card only (no spec yet)
 - [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](389ff9258928e67b.md) — `389ff9258928e67b` — SPY n/a — card only (no spec yet)
 - [Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades](860672e34e7387a2.md) — `860672e34e7387a2` — PG, PCG n/a — card only (no spec yet)
@@ -9552,10 +9552,10 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 - [Order Block Trading Strategy: 27,286 Trades Tested](c0131290d75882e4.md) — `c0131290d75882e4` — n/a n/a — card only (no spec yet)
 - [Order Block Trading Strategy: 27,286 Trades Tested](ecfe4327f2d76516.md) — `ecfe4327f2d76516` — n/a weekly — card only (no spec yet)
 - [Order Block Trading Strategy: 27,286 Trades Tested](f90d1ddb96b6933f.md) — `f90d1ddb96b6933f` — MSFT n/a — card only (no spec yet)
-- [Order Block Trading Strategy: 27,286 Trades Tested](fee8ae8a0b51d4f0.md) — `fee8ae8a0b51d4f0` — MSFT daily — card only (no spec yet)
+- [Order Block Trading Strategy: 27,286 Trades Tested](fee8ae8a0b51d4f0.md) — `fee8ae8a0b51d4f0` — MSFT 1d — blocked: 2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508 stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.
 - [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](1ba7f96f72bb7e69.md) — `1ba7f96f72bb7e69` — SPY n/a — card only (no spec yet)
-- [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](2c17b7a89f8ed380.md) — `2c17b7a89f8ed380` — SPY daily — card only (no spec yet)
-- [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](510c713562a21104.md) — `510c713562a21104` — SPY daily — card only (no spec yet)
+- [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](2c17b7a89f8ed380.md) — `2c17b7a89f8ed380` — SPY 1d — blocked: 2027-01-01: Stored post gives no numeric RSI oversold cut-off and no average-volume window (only an example: RSI 25, 5m vs 2m shares); the rule also buys the five lowest-RSI names from a 503-stock survivor list and holds 20 trading days, which needs a cross-sectional rank screen. Exact thresholds cannot be guessed.
+- [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](510c713562a21104.md) — `510c713562a21104` — SPY 1d — blocked: 2027-01-01: Duplicate extraction from the finviz-oversold-bounce post: the stored quote is a Q&A about the fixed 20-day exit, is mislabelled short, and gives no entry rule, RSI cut-off or volume window; the rule slot is owned by 2c17b7a89f8ed380.
 - [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](a37fabf1ce7529a8.md) — `a37fabf1ce7529a8` — SPY n/a — card only (no spec yet)
 - [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](ab374a5d169e66e2.md) — `ab374a5d169e66e2` — SPY n/a — card only (no spec yet)
 - [Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days](e7fbc61ae3ecd918.md) — `e7fbc61ae3ecd918` — SPY n/a — card only (no spec yet)
@@ -13750,7 +13750,7 @@ Total cards: 16839 (194 done, 0 ready/pending backtest, 226 blocked, 2 no signal
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](8b1fd4fe6665f1ad.md) — `8b1fd4fe6665f1ad` — QQQ, NQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](96d59ff46004ed67.md) — `96d59ff46004ed67` — NQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9aaefd92afe46237.md) — `9aaefd92afe46237` — NQ 1h — card only (no spec yet)
-- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9de8c230f77bfd60.md) — `9de8c230f77bfd60` — NQ 1d — 78 trades, profit factor 0.39 (5 bp) / 0.43 (2 bp)
+- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9de8c230f77bfd60.md) — `9de8c230f77bfd60` — NQ 1d — 78 trades, profit factor 0.38 (5 bp) / 0.42 (2 bp)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](a705487a122f33fb.md) — `a705487a122f33fb` — QQQ 1d — 3 trades, profit factor 1.30 (5 bp) / 1.50 (2 bp)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](c4298b2cec991b7f.md) — `c4298b2cec991b7f` — QQQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](c8bf3f586a81511a.md) — `c8bf3f586a81511a` — QQQ, NQ, GOLD daily — card only (no spec yet)

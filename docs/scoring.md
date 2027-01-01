@@ -94,7 +94,7 @@ than 0.
 ## Costs
 
 Every backtest result used here is net of costs: **0.05% fee per side** (taker
-fee), **1 tick of adverse slippage per fill** ($0.01 for BTC and TSLA), fixed
+fee), **1 tick of adverse slippage per fill** (real per-symbol tick: NQ 0.25 points = $5.00 tick value, ES 0.25 points = $12.50, MNQ 0.25 = $0.50, MES 0.25 = $1.25; GLD, equities and other stored non-futures assets 0.01 = $0.01; plain stored ES/CL are equity series; see `src/backtest/instruments.py`), fixed
 risk of **1% of current equity** per trade with notional capped at **1x equity**
 (no leverage above 1x and no margin). There are no borrow costs, funding,
 futures basis, taxes, partial fills or price adjustments. See
@@ -280,7 +280,7 @@ lists.
 
 ## Current snapshot (2027-01-01)
 
-**23 scorecard channels (17 gray / 6 black at both cost levels, 0 red), 132 counted rules, 96,617 trades, N = 194; 55 counted rules pass at 5 bp per side, 67 at 2 bp, 55 at both.** Two gray rows have 0 tested claims and 0 trades: `老冯交易 | Laofeng Trading` (first blocked spec) and `Darthh/NasdaqBacktests` (its first done spec `0ad0489a1d882c31` ran 12 trades, below the 20-trade minimum, so it is not counted and the row is gray at both costs). `美投讲美股` is not in the scorecard because its 1,796 free written-post claims have 0 testable claims. N moved 191 -> 193 with the 美投讲美股 queue (`2451b597e3e2f822` and `b197b088eb6d3014`, counted rules 130 -> 132, trades 92,529 -> 96,617, `投机实验室` 31 -> 33 counted claims / 28,455 -> 32,543 trades, black at both costs) and 193 -> 194 with the uncounted noise-band spec; counted rules, trades, winning claims and all channel scores/bands are unchanged by the noise-band pass. The rules, weights, thresholds, costs, caps and N formula on this page are unchanged.
+**24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 133 counted rules, 96,656 trades, N = 195; 56 counted rules pass at 5 bp per side, 68 at 2 bp, 56 at both.** Whitman Trading is a new gray row (1 counted rule / 39 trades / 1 pass both); `Darthh/NasdaqBacktests` stays gray at both costs (its NQ 5m spec ran 12 trades, below the 20-trade minimum, not counted). N moved 194 -> 195 with the counted Whitman Donchian spec `2d875f4789aa124c` (39 trades, SPY daily proxy, PF 2.76 / 2.84; random percentile 39.0%); the two NQ tick reruns and noise-band rearm rerun are existing specs and did not change N. The rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged; only per-symbol tick metadata was fixed.
 
 ## Outputs and commands
 

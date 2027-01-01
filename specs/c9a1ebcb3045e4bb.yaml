@@ -1,0 +1,14 @@
+claim_id: c9a1ebcb3045e4bb
+channel: Whitman Trading
+title: 'Donchian Channel Strategy: 791 Breakout Trades Tested'
+source_url: https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/
+source_type: blog
+published_at: '2026-12-25T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: '2027-01-01: Duplicate extraction from the Donchian 20/20 post: the stored quote compares unrelated RSI 30/70 and holding results and contains no Donchian 20/20 entry or exit rule; the rule slot is owned by 2d875f4789aa124c.'
+timeframe: 1d
+notes:
+- 'Triage: extraction artifact from the same stored post as 2d875f4789aa124c; the quote is a mid-article comparison of other tests and investment results.'
+- 'No spec run: no standalone entry, exit, stop or target rule in the quote; do not guess a rule from adjacent text.'

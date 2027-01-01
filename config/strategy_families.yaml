@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 423
-  done: 194
+  specs: 429
+  done: 195
   no_signal: 2
-  blocked: 227
-  families: 109
-  rule_families: 105
+  blocked: 232
+  families: 110
+  rule_families: 106
   blocked_families: 4
   rule_cards_read: 16839
-  rule_cards_matched: 422
-  variable_entries: 895
-  numeric_variables: 407
+  rule_cards_matched: 428
+  variable_entries: 901
+  numeric_variables: 409
   free_variables: 61
   numeric_free_variables: 12
 families:
@@ -5448,10 +5448,6 @@ families:
     blocked: 0
   fixed:
     channel: 投机实验室
-    costs:
-      fee_rate: 0.0005
-      slippage_ticks: 1.0
-      tick_size: 0.01
     data:
       start: '1900-01-01T00:00:00Z'
       end: null
@@ -5472,6 +5468,10 @@ families:
   member_fixed:
     36b0616e442cdbe1:
       claim_id: 36b0616e442cdbe1
+      costs:
+        fee_rate: 0.0005
+        slippage_ticks: 1.0
+        tick_size: 0.01
       entry:
       - block: macd_triple_divergence
         basis: 'Cluster representative rule: 和 RSI组成的大背离策略 又简单 又傻 又老土 但是管用 这四样里 MACD 是主导 MACD Plain default MACD parameters
@@ -5499,6 +5499,11 @@ families:
       venue: nasdaq_intraday
     9de8c230f77bfd60:
       claim_id: 9de8c230f77bfd60
+      costs:
+        fee_rate: 0.0005
+        slippage_ticks: 1.0
+        tick_size: 0.25
+        tick_value: 5.0
       defaults:
         macd_params:
         - 12
@@ -11422,6 +11427,131 @@ families:
     - 2.0
     members:
       ce4a8e2b24fb74be: 2.0
+- id: breakout-prev-low-exit-none-none-1d-long-b7d6c410
+  kind: rule
+  name: Breakout with prev low exit (1d, long)
+  rule: Go long on 1d bars when breakout fires; exit on prev low exit; stop at no fixed target; no fixed target.
+  shape:
+    kind: rule
+    entry_signal: breakout
+    filters: []
+    entry_blocks:
+    - breakout
+    exit_signal:
+    - prev_low_exit
+    stop: none
+    target: none
+    timeframe: 1d
+    direction: long
+  members:
+  - 2d875f4789aa124c
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: Whitman Trading
+    claim_id: 2d875f4789aa124c
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      tick_value: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '2014-01-01T00:00:00Z'
+      end: '2026-11-19T23:59:59Z'
+    defaults:
+      asset_proxy: The stored post tests 20 large US stocks (list not in the repo) and explicitly excludes Bitcoin; the post
+        states no Bitcoin result for 20/20. Single-asset SPY daily is the repo default market proxy, not the 20-stock test.
+      data_window: 'Stored post period: January 2014 to 19 November 2026.'
+      fill: Buy/sell at the next day's open after the close signal, matching the post.
+      position: One trade at a time per stock, long only, $10,000 per trade; repo fixed 1% risk sizing is the engine convention.
+    entry:
+    - block: breakout
+      basis: 'Stored rule: wait for a close above the upper Donchian line, the highest high of the 20 days before today (today''s
+        high excluded).'
+    exit:
+    - block: prev_low_exit
+      basis: 'Stored rule: sell at the next open after a close below the lower Donchian line, the lowest low of the 20 days
+        before today.'
+    interpretation: default
+    notes:
+    - 'Rule source: stored whitmantrading.com post donchian-channel-20-20 (data/blog/whitmantrading/a42310fc088b2aea.json);
+      all numerical rule values are quoted from the post''s Donchian 20/20 steps.'
+    - 'Claim triage: claim 2d875f4789aa124c quotes the post''s Turtle-comparison paragraph, not the 20/20 rule; the stored
+      post itself gives the complete 20/20 rule, so this claim owns the Donchian 20/20 spec slot. The claim record''s BTC
+      asset/timeframe context fill is an extraction artifact: the post says the 20/20 test has no Bitcoin.'
+    - 'Default - universe: source traded 20 named US stocks; that 20-stock list is not stored in the repo and cross-sectional
+      20-stock portfolio scanning is not supported by this engine. This run is the repo default single-asset SPY daily proxy
+      on the same rule values and period; it is not the 791-trade 20-stock test.'
+    - 'Costs and sizing: repo convention 5 bp/side headline, 2 bp/side low-cost view, 1 tick adverse slippage (SPY $0.01),
+      fixed 1% risk, 10,000 initial equity, no leverage. The source charged 0.05% per side and $10,000 a trade.'
+    published_at: '2026-12-25T00:00:00Z'
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: blog
+    source_url: https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/
+    status: ready
+    stop:
+      block: none
+      basis: 'Stored rule: there is no stop.'
+    target:
+      block: none
+      basis: 'Stored rule: there is no profit target and no trend filter.'
+    timeframe: 1d
+    title: 'Donchian Channel Strategy: 791 Breakout Trades Tested'
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: SPY
+    values:
+    - SPY
+    members:
+      2d875f4789aa124c: SPY
+  - name: entry.breakout.level
+    default: high
+    values:
+    - high
+    members:
+      2d875f4789aa124c: high
+  - name: entry.breakout.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      2d875f4789aa124c: 20
+  - name: entry.breakout.require_cross
+    default: false
+    values:
+    - false
+    members:
+      2d875f4789aa124c: false
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      2d875f4789aa124c: next_open
+  - name: exit.prev_low_exit.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      2d875f4789aa124c: 20
 - id: calendar-entry-same-bar-close-exit-signal-bar-extreme-none-1d-short-bb24c000
   kind: rule
   name: Calendar date entry with the same-day close (1d, short)
@@ -14894,7 +15024,8 @@ families:
     costs:
       fee_rate: 0.0005
       slippage_ticks: 1.0
-      tick_size: 0.01
+      tick_size: 0.25
+      tick_value: 5.0
       cost_bps_side: 5.0
     data:
       start: '1900-01-01T00:00:00Z'
@@ -14910,10 +15041,10 @@ families:
       trailing_update: at each completed 5m bar using that bar's high/low extreme and that bar's ATR14, applied from the next
         bar, tighten only.
       time_exit_fill: 15:55 New York bar open.
-      rearm_rule: source rearm rule (rearm on an M5 close inside the noise band while flat, or on a new date) is not implemented;
-        engine re-enters on any later qualifying signal while flat.
+      rearm_rule: 'source rearm rule implemented: after a trade, wait for an M5 close inside the noise band while flat, or
+        a new NYSE session, before another entry; one position at a time.'
       costs_and_sizing: 'repo convention: fixed 1% risk, 10,000 initial equity, no leverage, 5 bp/side headline fee, 2 bp/side
-        low-cost view, 1 tick (0.01) adverse slippage.'
+        low-cost view, 1 tick (0.25 NQ points, $5.00 per contract) adverse slippage.'
     entry:
     - block: price_vs_ma
       basis: 'Stored rule: Long close > EMA16 (short close < EMA16).'
@@ -14962,15 +15093,18 @@ families:
       The source updates at M5 boundaries on the best bid.'
     - 'Default - exit: time_of_day_exit 15:55 New York with execution open fills at the 15:55 bar open before the stop check,
       matching the first quote from 15:55; no take profit and no breakeven.'
-    - 'Default - rearm: the source rearm rule (after a trade, wait for an M5 close inside the noise band while flat, or a
-      new date) is not implemented. The engine allows one position at a time and re-enters on any later qualifying signal
-      bar while flat; there is no daily trade cap.'
-    - 'Default - costs and sizing: repo-wide convention kept unchanged: fee 5 bp/side headline and 2 bp/side low-cost view,
-      1 tick adverse slippage with tick_size 0.01 (actual NQ tick is 0.25 points; not changed per repo convention), fixed
-      1% risk per trade, 10,000 initial equity, no leverage. No threshold, band, cap or cost was changed.'
+    - 'Default - rearm: implemented as the general top-level rearm block (trigger: noise_band_inside, reset_on_new_session:
+      true). After any trade opens/exits, a later qualifying signal while flat is blocked until a bar closes inside the noise
+      band or a new NYSE session starts. One position at a time; there is no daily trade cap.'
+    - 'Default - costs and sizing: fee 5 bp/side headline and 2 bp/side low-cost view, 1 tick adverse slippage with real NQ
+      tick_size 0.25 points and tick_value $5.00 per contract (point value $20), fixed 1% risk per trade, 10,000 initial equity,
+      no leverage. No threshold, band, cap or fee rule was changed; only the tick metadata was fixed to the real contract.'
     - 'Rule mirror: short requires close < EMA16, EMA16 below its value 3 bars earlier, close < lowest low of the prior 8
       bars, ER20 > 0.40, and close < lower noise boundary. One position at a time.'
     published_at: null
+    rearm:
+      trigger: noise_band_inside
+      reset_on_new_session: true
     rule_source: mixed
     side: both
     sizing:
@@ -17635,6 +17769,8 @@ families:
   - 25df7b25bb46ab8f
   - 2898e44b7bd296ec
   - 29701cf3e07336d8
+  - 2c17b7a89f8ed380
+  - 2ca45b3143b693a1
   - 2e5bbcce52833469
   - 31bdaa43a8acdbaf
   - 31c6b999cb9c567e
@@ -17665,6 +17801,7 @@ families:
   - 4db51ce26cac1524
   - 50d350904572417b
   - 50d7f47efbca0cd0
+  - 510c713562a21104
   - 538ead36075ff718
   - 5480611e380b8a47
   - 553e07db42ba7fb1
@@ -17758,6 +17895,7 @@ families:
   - c8d70d7a1b7bddb7
   - c92189cd56c7c913
   - c9603be479c5e50b
+  - c9a1ebcb3045e4bb
   - cc1846b029c1f5b3
   - ccf613cd5d54e205
   - ce1d765fa6135c04
@@ -17795,10 +17933,11 @@ families:
   - fb8c15a17904ee0f
   - fcbcf704904da589
   - fe0a406f1e5cf480
+  - fee8ae8a0b51d4f0
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 203
+    blocked: 208
   fixed:
     blocker: rule
     status: blocked
@@ -18411,6 +18550,39 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=b8VNLyf1nmI
       title: '真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底'
+    2c17b7a89f8ed380:
+      blocked_reason: '2027-01-01: Stored post gives no numeric RSI oversold cut-off and no average-volume window (only an
+        example: RSI 25, 5m vs 2m shares); the rule also buys the five lowest-RSI names from a 503-stock survivor list and
+        holds 20 trading days, which needs a cross-sectional rank screen. Exact thresholds cannot be guessed.'
+      channel: Whitman Trading
+      claim_id: 2c17b7a89f8ed380
+      notes:
+      - 'Triage: claim summary names the rule family (oversold bounce screen, hold 20 days) but not the exact Finviz RSI and
+        average-volume settings; the post''s "filter by filter" list is absent from the stored text.'
+      - 'No spec run: numeric RSI cut-off, volume lookback and 503-stock universe are missing, and scan_universe ranks by
+        recent return/momentum, not RSI, and forces close_of_bar entry.'
+      published_at: '2026-12-26T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/
+      title: 'Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days'
+    2ca45b3143b693a1:
+      blocked_reason: '2027-01-01: Stored post states the extra gap filter (open below prior close, close green on more than
+        twice usual volume, deeply oversold) and 25-day hold, but gives no numeric RSI cut-off or average-volume window; it
+        also buys the five lowest-RSI names from a 503-stock list, which needs a cross-sectional RSI rank screen. Exact thresholds
+        cannot be guessed.'
+      channel: Whitman Trading
+      claim_id: 2ca45b3143b693a1
+      notes:
+      - 'Triage: same oversold screen as 2c17b7a89f8ed380 plus the gap-down open filter and a 25-trading-day hold. The stored
+        "condition by condition" list is absent from the text.'
+      - 'No spec run: numeric RSI cut-off, volume lookback and 503-stock universe are missing; scan_universe cannot rank by
+        RSI or force next-open fills.'
+      published_at: '2026-12-26T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/
+      title: 'Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades'
     2e5bbcce52833469:
       blocked_reason: '2027-01-01: GLD 1h bars are stored, but the quote gives no numeric entry or exit levels for the candlestick
         zones and no engine block models them.'
@@ -18840,6 +19012,21 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/price-action-trading-strategies
       title: 83 Price Action Trading Strategies for Breakouts and Reversals
+    510c713562a21104:
+      blocked_reason: '2027-01-01: Duplicate extraction from the finviz-oversold-bounce post: the stored quote is a Q&A about
+        the fixed 20-day exit, is mislabelled short, and gives no entry rule, RSI cut-off or volume window; the rule slot
+        is owned by 2c17b7a89f8ed380.'
+      channel: Whitman Trading
+      claim_id: 510c713562a21104
+      notes:
+      - 'Triage: extraction artifact from the same stored post as 2c17b7a89f8ed380; the quote says keep the trade until the
+        20-trading-day close and answers why the exit is fixed.'
+      - 'No spec run: no standalone rule; direction short in the claim record contradicts the post''s long-only screen.'
+      published_at: '2026-12-26T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/
+      title: 'Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days'
     538ead36075ff718:
       blocked_reason: '2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the
         quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather
@@ -20156,6 +20343,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    c9a1ebcb3045e4bb:
+      blocked_reason: '2027-01-01: Duplicate extraction from the Donchian 20/20 post: the stored quote compares unrelated
+        RSI 30/70 and holding results and contains no Donchian 20/20 entry or exit rule; the rule slot is owned by 2d875f4789aa124c.'
+      channel: Whitman Trading
+      claim_id: c9a1ebcb3045e4bb
+      notes:
+      - 'Triage: extraction artifact from the same stored post as 2d875f4789aa124c; the quote is a mid-article comparison
+        of other tests and investment results.'
+      - 'No spec run: no standalone entry, exit, stop or target rule in the quote; do not guess a rule from adjacent text.'
+      published_at: '2026-12-25T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/
+      title: 'Donchian Channel Strategy: 791 Breakout Trades Tested'
     cc1846b029c1f5b3:
       blocked_reason: '2027-01-01: No single tradeable ticker or executable entry rule is given; the clip is discretionary
         scalping on hot Korean stocks and needs Level-2 order-book/tick data.'
@@ -20744,6 +20945,23 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
       title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
+    fee8ae8a0b51d4f0:
+      blocked_reason: '2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs
+        a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle
+        block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508
+        stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.'
+      channel: Whitman Trading
+      claim_id: fee8ae8a0b51d4f0
+      notes:
+      - 'Triage: full rule is present in the stored post (data/blog/whitmantrading/7c8398aa9e014615.json), but claim quote
+        is illustrative example text only and the claim record lacks direction/stop; the post says daily long-only.'
+      - 'No spec run: faithful execution needs new entry and exit/stop/target blocks plus the 508-stock universe; running
+        the existing simplified body-only order_block block would test a different rule.'
+      published_at: '2026-12-26T00:00:00Z'
+      rule_source: quoted
+      source_type: blog
+      source_url: https://whitmantrading.com/research/strategy-tests/order-block-retest/
+      title: 'Order Block Trading Strategy: 27,286 Trades Tested'
   variables:
   - name: asset
     default: QQQ
@@ -20762,6 +20980,7 @@ families:
     - IWM
     - META
     - MRVL
+    - MSFT
     - NQ
     - NVDA
     - QQQ
@@ -20817,6 +21036,8 @@ families:
       25df7b25bb46ab8f: missing — creator did not state an asset or ticker.
       2898e44b7bd296ec: NQ
       29701cf3e07336d8: BTC
+      2c17b7a89f8ed380: SPY
+      2ca45b3143b693a1: SPY
       2e5bbcce52833469: GOLD
       31bdaa43a8acdbaf: QQQ
       31c6b999cb9c567e: QQQ
@@ -20847,6 +21068,7 @@ families:
       4db51ce26cac1524: QQQ
       50d350904572417b: SPY
       50d7f47efbca0cd0: TLT
+      510c713562a21104: SPY
       538ead36075ff718: QQQ
       5480611e380b8a47: QQQ
       553e07db42ba7fb1: GOLD
@@ -20940,6 +21162,7 @@ families:
       c8d70d7a1b7bddb7: GOLD
       c92189cd56c7c913: QQQ
       c9603be479c5e50b: QQQ
+      c9a1ebcb3045e4bb: BTC
       cc1846b029c1f5b3: missing — creator did not state an asset or ticker.
       ccf613cd5d54e205: BTC
       ce1d765fa6135c04: BTC
@@ -20977,6 +21200,7 @@ families:
       fb8c15a17904ee0f: MRVL
       fcbcf704904da589: QQQ
       fe0a406f1e5cf480: BTC
+      fee8ae8a0b51d4f0: MSFT
     field_states:
       00858751e26b8a58: absent
       12db3a92b4b0e410: 'null'
@@ -20986,9 +21210,12 @@ families:
       1f79f64c794c7db5: 'null'
       1fd9812efa6fdce7: absent
       25df7b25bb46ab8f: 'null'
+      2c17b7a89f8ed380: absent
+      2ca45b3143b693a1: absent
       3413977e6a0838f8: absent
       3f4910ea6fc35ff9: 'null'
       4137deae1b4465da: absent
+      510c713562a21104: absent
       60e8393e10c8a7b1: absent
       62fabcf407558fbb: 'null'
       663af584c0b6862d: 'null'
@@ -21004,12 +21231,14 @@ families:
       ba1d93ebe1fd19db: 'null'
       bf41de2ae5001ed0: absent
       c7ea89b2802ed2b8: 'null'
+      c9a1ebcb3045e4bb: absent
       cc1846b029c1f5b3: 'null'
       d5bd66e125fa8865: 'null'
       e8c8f701091ab197: 'null'
       eabf8a3475c19c76: 'null'
       edc44f6043dcd743: absent
       faeed49f5ecc3643: 'null'
+      fee8ae8a0b51d4f0: absent
   - name: direction
     default: long
     values:
@@ -21063,6 +21292,8 @@ families:
       25df7b25bb46ab8f: both
       2898e44b7bd296ec: short
       29701cf3e07336d8: short
+      2c17b7a89f8ed380: long
+      2ca45b3143b693a1: long
       2e5bbcce52833469: both
       31bdaa43a8acdbaf: long
       31c6b999cb9c567e: long
@@ -21093,6 +21324,7 @@ families:
       4db51ce26cac1524: both
       50d350904572417b: long
       50d7f47efbca0cd0: long
+      510c713562a21104: short
       538ead36075ff718: long
       5480611e380b8a47: long
       553e07db42ba7fb1: missing — creator did not state a direction (long or short).
@@ -21186,6 +21418,7 @@ families:
       c8d70d7a1b7bddb7: long
       c92189cd56c7c913: both
       c9603be479c5e50b: long
+      c9a1ebcb3045e4bb: missing — creator did not state a direction (long or short).
       cc1846b029c1f5b3: long
       ccf613cd5d54e205: short
       ce1d765fa6135c04: missing — creator did not state a direction (long or short).
@@ -21223,6 +21456,7 @@ families:
       fb8c15a17904ee0f: missing — creator did not state a direction (long or short).
       fcbcf704904da589: long
       fe0a406f1e5cf480: both
+      fee8ae8a0b51d4f0: missing — creator did not state a direction (long or short).
     field_states:
       00858751e26b8a58: absent
       019f11cf75bc2bfb: absent
@@ -21267,6 +21501,8 @@ families:
       25df7b25bb46ab8f: absent
       2898e44b7bd296ec: absent
       29701cf3e07336d8: absent
+      2c17b7a89f8ed380: absent
+      2ca45b3143b693a1: absent
       2e5bbcce52833469: absent
       31bdaa43a8acdbaf: absent
       31c6b999cb9c567e: absent
@@ -21297,6 +21533,7 @@ families:
       4db51ce26cac1524: absent
       50d350904572417b: absent
       50d7f47efbca0cd0: absent
+      510c713562a21104: absent
       538ead36075ff718: absent
       5480611e380b8a47: absent
       553e07db42ba7fb1: absent
@@ -21389,6 +21626,7 @@ families:
       c8d70d7a1b7bddb7: absent
       c92189cd56c7c913: absent
       c9603be479c5e50b: absent
+      c9a1ebcb3045e4bb: absent
       cc1846b029c1f5b3: absent
       ccf613cd5d54e205: absent
       ce1d765fa6135c04: absent
@@ -21424,6 +21662,7 @@ families:
       fb8c15a17904ee0f: absent
       fcbcf704904da589: absent
       fe0a406f1e5cf480: absent
+      fee8ae8a0b51d4f0: absent
   - name: timeframe
     default: 1d
     values:
@@ -21479,6 +21718,8 @@ families:
       25df7b25bb46ab8f: 1d
       2898e44b7bd296ec: 15m
       29701cf3e07336d8: 1d
+      2c17b7a89f8ed380: 1d
+      2ca45b3143b693a1: 1d
       2e5bbcce52833469: 1h
       31bdaa43a8acdbaf: missing — creator did not state a timeframe.
       31c6b999cb9c567e: missing — creator did not state a timeframe.
@@ -21509,6 +21750,7 @@ families:
       4db51ce26cac1524: 1d
       50d350904572417b: 1d
       50d7f47efbca0cd0: 1d
+      510c713562a21104: 1d
       538ead36075ff718: missing — creator did not state a timeframe.
       5480611e380b8a47: 1d
       553e07db42ba7fb1: 15m
@@ -21602,6 +21844,7 @@ families:
       c8d70d7a1b7bddb7: 1d
       c92189cd56c7c913: 1d
       c9603be479c5e50b: 1d
+      c9a1ebcb3045e4bb: 1d
       cc1846b029c1f5b3: 1d
       ccf613cd5d54e205: 1d
       ce1d765fa6135c04: 1d
@@ -21639,6 +21882,7 @@ families:
       fb8c15a17904ee0f: 1d
       fcbcf704904da589: 1h
       fe0a406f1e5cf480: 5m
+      fee8ae8a0b51d4f0: 1d
     field_states:
       019f11cf75bc2bfb: absent
       0ad769c4e05ddc45: 'null'

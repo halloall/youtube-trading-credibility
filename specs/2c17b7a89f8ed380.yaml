@@ -1,0 +1,14 @@
+claim_id: 2c17b7a89f8ed380
+channel: Whitman Trading
+title: 'Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days'
+source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/
+source_type: blog
+published_at: '2026-12-26T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: '2027-01-01: Stored post gives no numeric RSI oversold cut-off and no average-volume window (only an example: RSI 25, 5m vs 2m shares); the rule also buys the five lowest-RSI names from a 503-stock survivor list and holds 20 trading days, which needs a cross-sectional rank screen. Exact thresholds cannot be guessed.'
+timeframe: 1d
+notes:
+- 'Triage: claim summary names the rule family (oversold bounce screen, hold 20 days) but not the exact Finviz RSI and average-volume settings; the post''s "filter by filter" list is absent from the stored text.'
+- 'No spec run: numeric RSI cut-off, volume lookback and 503-stock universe are missing, and scan_universe ranks by recent return/momentum, not RSI, and forces close_of_bar entry.'

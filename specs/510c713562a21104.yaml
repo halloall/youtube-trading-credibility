@@ -1,0 +1,14 @@
+claim_id: 510c713562a21104
+channel: Whitman Trading
+title: 'Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days'
+source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/
+source_type: blog
+published_at: '2026-12-26T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: '2027-01-01: Duplicate extraction from the finviz-oversold-bounce post: the stored quote is a Q&A about the fixed 20-day exit, is mislabelled short, and gives no entry rule, RSI cut-off or volume window; the rule slot is owned by 2c17b7a89f8ed380.'
+timeframe: 1d
+notes:
+- 'Triage: extraction artifact from the same stored post as 2c17b7a89f8ed380; the quote says keep the trade until the 20-trading-day close and answers why the exit is fixed.'
+- 'No spec run: no standalone rule; direction short in the claim record contradicts the post''s long-only screen.'

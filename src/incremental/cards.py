@@ -586,7 +586,14 @@ def build_spec_from_card(
             "costs": {
                 "fee_rate": fee_rate_from_cost_bps_side(CURRENT_COST_BPS_SIDE),
                 "slippage_ticks": 1,
-                "tick_size": 0.01,
+                "tick_size": 0.25 if asset in ("NQ", "NQ=F", "ES=F", "MNQ", "MNQ=F", "MES", "MES=F") else 0.01,
+                "tick_value": 5.0 if asset in ("NQ", "NQ=F") else (
+                    12.5 if asset == "ES=F" else (
+                        0.5 if asset in ("MNQ", "MNQ=F") else (
+                            1.25 if asset in ("MES", "MES=F") else 0.01
+                        )
+                    )
+                ),
             },
             "notes": [
                 f"Built by the claims batch runner from rule card {card_rel_path(card.claim_id)}."

@@ -207,7 +207,8 @@ def render_markdown(result: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         f"- **Cost assumption:** headline = {_num(cost_bps, 0)} bp per side commission/fee "
-        f"+ 1 tick ({_price(spec.get('costs', {}).get('tick_size'))}) adverse slippage per fill; "
+        f"+ 1 tick ({_price(spec.get('costs', {}).get('tick_size'))} points, "
+        f"${_num(spec.get('costs', {}).get('tick_value'), 2)} tick value) adverse slippage per fill; "
         f"optimistic = {_num(LOW_COST_BPS_SIDE, 0)} bp per side commission/fee + the same 1 tick slippage "
         f"(round-trip commission {_num(2 * LOW_COST_BPS_SIDE, 0)} bp)."
     )
@@ -329,7 +330,9 @@ def render_markdown(result: dict[str, Any]) -> str:
                 value = ", ".join(str(v) for v in value)
             lines.append(f"| `{key}` | {value} |")
         lines.append("")
-    lines.append("## Plain-reading choices (where the claim leaves detail open)")
+    lines.append("## Ambiguity")
+    lines.append("")
+    lines.append("Plain-reading choices (where the claim leaves detail open):")
     lines.append("")
     notes = meta.get("notes") or spec.get("notes") or []
     if notes:
@@ -362,7 +365,8 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append(f"- Partial buckets kept: {data.get('partial_buckets')} (exchange gaps and/or the unfinished final bucket; no bars fabricated).")
     lines.append(
         f"- Costs: fee {_pct(spec.get('costs', {}).get('fee_rate'), 3)} per side, adverse slippage "
-        f"{spec.get('costs', {}).get('slippage_ticks')} tick(s) of {spec.get('costs', {}).get('tick_size')}; "
+        f"{spec.get('costs', {}).get('slippage_ticks')} tick(s) of {spec.get('costs', {}).get('tick_size')} "
+        f"points (${_num(spec.get('costs', {}).get('tick_value'), 2)} tick value); "
         f"sizing fixed risk {spec.get('sizing', {}).get('risk_pct')}% of equity, notional capped at "
         f"{spec.get('sizing', {}).get('max_leverage')}x ({spec.get('sizing', {}).get('leverage_mode')})."
     )
@@ -841,6 +845,7 @@ def build_result(
             "headline": True,
             "slippage_ticks": float(headline_spec["costs"].get("slippage_ticks", 0)),
             "tick_size": float(headline_spec["costs"].get("tick_size", 0)),
+            "tick_value": float(headline_spec["costs"].get("tick_value", 0)),
             **_cost_scenario_payload(analysis, include_trade_series=False),
         }
     }
@@ -856,6 +861,7 @@ def build_result(
             "headline": False,
             "slippage_ticks": float(low_spec["costs"].get("slippage_ticks", 0)),
             "tick_size": float(low_spec["costs"].get("tick_size", 0)),
+            "tick_value": float(low_spec["costs"].get("tick_value", 0)),
             **_cost_scenario_payload(low_analysis, include_trade_series=True),
         }
     else:
@@ -887,7 +893,7 @@ def build_result(
         "spec": _serializable_spec(headline_spec),
         "cost_bps_side": headline_bps,
         "low_cost_bps_side": low_bps,
-        "cost_note": "Headline fee per side in bp plus 1 tick adverse slippage per fill; low-cost view keeps 1 tick slippage and uses 2 bp per side fee (4 bp round trip).",
+        "cost_note": "Headline fee per side in bp plus 1 tick adverse slippage per fill; low-cost view keeps 1 tick slippage and uses 2 bp per side fee (4 bp round trip). Tick size and tick value are the stored symbol's real contract metadata.",
         "data": data_meta,
         "window": {
             "start": analysis["metrics"].get("window_start"),

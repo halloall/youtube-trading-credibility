@@ -1,0 +1,14 @@
+claim_id: 2ca45b3143b693a1
+channel: Whitman Trading
+title: 'Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades'
+source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/
+source_type: blog
+published_at: '2026-12-26T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: '2027-01-01: Stored post states the extra gap filter (open below prior close, close green on more than twice usual volume, deeply oversold) and 25-day hold, but gives no numeric RSI cut-off or average-volume window; it also buys the five lowest-RSI names from a 503-stock list, which needs a cross-sectional RSI rank screen. Exact thresholds cannot be guessed.'
+timeframe: 1d
+notes:
+- 'Triage: same oversold screen as 2c17b7a89f8ed380 plus the gap-down open filter and a 25-trading-day hold. The stored "condition by condition" list is absent from the text.'
+- 'No spec run: numeric RSI cut-off, volume lookback and 503-stock universe are missing; scan_universe cannot rank by RSI or force next-open fills.'

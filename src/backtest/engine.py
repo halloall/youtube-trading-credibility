@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from . import defaults as dflt
+from .instruments import resolve_instrument
 from . import indicators as ind
 from .macd_triple_divergence import StrategyParams as MacdStrategyParams
 from .macd_triple_divergence import detect_signals as detect_macd_signals
@@ -2338,6 +2339,13 @@ def _rule_exit_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
             prior[lookback:] = ctx["high"][:-lookback]
         finite = np.isfinite(c) & np.isfinite(prior)
         return finite & (c > prior)
+    if kind == "prev_low_exit":
+        lookback = int(block.get("lookback", 1))
+        prior = np.full(n, np.nan, dtype=np.float64)
+        if n > lookback:
+            prior[lookback:] = pd.Series(ctx["low"]).rolling(lookback, min_periods=lookback).min().shift(1).to_numpy(dtype=np.float64)[lookback:]
+        finite = np.isfinite(c) & np.isfinite(prior)
+        return finite & (c < prior)
     if kind == "rolling_close_highest_exit":
         lookback = int(block.get("lookback", 7))
         rolling_max = pd.Series(c).rolling(lookback, min_periods=lookback).max().to_numpy(dtype=np.float64)
@@ -2439,6 +2447,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     else:
         idx = idx.tz_convert("UTC")
     timeframe = spec["timeframe"]
+    instrument = resolve_instrument(spec.get("asset"))
     bar_delta = TIMEFRAME_DELTA[timeframe]
     o = df["open"].to_numpy(dtype=np.float64)
     h = df["high"].to_numpy(dtype=np.float64)
@@ -2464,6 +2473,14 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         "sides": sides,
         "entry_timing": spec.get("entry_timing", "next_open"),
         "fee_rate": float(spec["costs"]["fee_rate"]),
+        "tick_size": float(spec["costs"]["tick_size"]),
+        "tick_value": float(spec["costs"].get("tick_value", instrument.tick_value)),
+        "point_value": float(
+            float(spec["costs"].get("tick_value", instrument.tick_value))
+            / float(spec["costs"]["tick_size"])
+            if float(spec["costs"]["tick_size"]) > 0
+            else instrument.point_value
+        ),
         "slip": float(spec["costs"]["slippage_ticks"]) * float(spec["costs"]["tick_size"]),
         "short_borrow_rate_annual": float(spec["costs"].get("short_borrow_rate_annual", 0.0)),
         "risk_pct": float(spec["sizing"]["risk_pct"]) / 100.0,
@@ -2557,7 +2574,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     ctx["exit_next_open_masks"] = [
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
-        if b.get("block") in ("prev_close_exit", "next_open_exit", "session_vwap_exit")
+        if b.get("block") in ("prev_low_exit", "prev_close_exit", "next_open_exit", "session_vwap_exit")
         or (
             b.get("block") == "rsi_exit"
             and b.get("execution", "close") == "next_open"
@@ -2663,6 +2680,24 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         for s in sides:
             signals[s] = signals[s] & window_mask
     ctx["entry_signals"] = signals
+    rearm = spec.get("rearm")
+    if rearm:
+        band_block = next(b for b in spec["entry"] if b.get("block") == "noise_band")
+        upper, lower = _noise_band_bounds(band_block, ctx)
+        finite = np.isfinite(upper) & np.isfinite(lower) & np.isfinite(c)
+        ctx["rearm_inside"] = finite & (c >= lower) & (c <= upper)
+        et_idx = pd.DatetimeIndex(ctx["index"])
+        if et_idx.tz is None:
+            et_idx = et_idx.tz_localize("UTC")
+        et_dates = np.asarray([d.date() for d in et_idx.tz_convert(ZoneInfo("America/New_York"))])
+        session_first = np.r_[True, et_dates[1:] != et_dates[:-1]] if len(et_dates) else np.array([], dtype=bool)
+        if bool(rearm.get("reset_on_new_session", True)):
+            ctx["rearm_new_session"] = session_first
+        else:
+            ctx["rearm_new_session"] = np.zeros(len(et_dates), dtype=bool)
+    else:
+        ctx["rearm_inside"] = None
+        ctx["rearm_new_session"] = None
     return ctx
 
 
@@ -3405,11 +3440,16 @@ def simulate_context(
         "skipped_no_next_bar": 0,
         "skipped_invalid_target": 0,
         "skipped_close_only": 0,
+        "skipped_rearm": 0,
     }
     exposure_bars = 0
     close_exposure_bars = 0
     pending: dict[str, Any] | None = None
     position: dict[str, Any] | None = None
+    rearm_inside = ctx.get("rearm_inside")
+    rearm_new_session = ctx.get("rearm_new_session")
+    rearm_enabled = rearm_inside is not None
+    armed = True
 
     def held_bars(entry_bar: int, exit_bar: int) -> int:
         return max(1, int(exit_bar) - int(entry_bar) + (1 if timing == "next_open" else 0))
@@ -3615,6 +3655,8 @@ def simulate_context(
 
     for i in range(start_idx, end_idx):
         active_bar = False
+        if rearm_enabled and rearm_new_session is not None and bool(rearm_new_session[i]):
+            armed = True
         ohlc_bar_ok = not (
             ctx.get("ohlc_blocks")
             and ctx.get("close_only_rule")
@@ -3628,7 +3670,9 @@ def simulate_context(
                 counts["signals_total"] += 1
                 counts[f"signals_{s}"] += 1
             if open_sides:
-                if position is not None or pending is not None:
+                if rearm_enabled and not armed:
+                    counts["skipped_rearm"] += len(open_sides)
+                elif position is not None or pending is not None:
                     for _ in open_sides:
                         counts["skipped_position_open"] += 1
                 else:
@@ -3639,6 +3683,7 @@ def simulate_context(
                     else:
                         position = pos
                         active_bar = True
+                        armed = False
                     for _ in open_sides[1:]:
                         counts["skipped_position_open"] += 1
 
@@ -3653,6 +3698,7 @@ def simulate_context(
             else:
                 position = pos
                 active_bar = True
+                armed = False
 
         # 2) Manage an open position during this bar: next-open exits from a
         # previous close condition, then stop first (conservative), then target
@@ -3869,7 +3915,9 @@ def simulate_context(
                 counts["signals_total"] += 1
                 counts[f"signals_{s}"] += 1
             if sig_sides:
-                if timing == "next_open":
+                if rearm_enabled and not armed:
+                    counts["skipped_rearm"] += len(sig_sides)
+                elif timing == "next_open":
                     if i + 1 >= end_idx:
                         for _ in sig_sides:
                             counts["skipped_no_next_bar"] += 1
@@ -3889,6 +3937,7 @@ def simulate_context(
                         else:
                             position = pos
                             active_bar = True
+                            armed = False
                         for _ in sig_sides[1:]:
                             counts["skipped_position_open"] += 1
         elif timing != "open_of_bar":
@@ -3953,6 +4002,9 @@ def simulate_context(
             )
         else:
             equity_curve[i - start_idx] = equity
+
+        if rearm_enabled and position is None and not armed and bool(rearm_inside[i]):
+            armed = True
 
     metrics = _window_metrics(
         equity_curve,

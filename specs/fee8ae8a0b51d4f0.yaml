@@ -1,0 +1,14 @@
+claim_id: fee8ae8a0b51d4f0
+channel: Whitman Trading
+title: 'Order Block Trading Strategy: 27,286 Trades Tested'
+source_url: https://whitmantrading.com/research/strategy-tests/order-block-retest/
+source_type: blog
+published_at: '2026-12-26T00:00:00Z'
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: '2027-01-01: Claim quote only names Apple/Microsoft example trades; the full stored post rule needs a 5-before/5-after swing high, close above it, last down candle within 20 days, first return within 30 days, whole-candle block low/high, next-open stop after a close under the block, 3R target next open and 20-day next-open limit on 508 stocks. The existing order_block entry block does not model these and no dynamic block-low stop/target block exists.'
+timeframe: 1d
+notes:
+- 'Triage: full rule is present in the stored post (data/blog/whitmantrading/7c8398aa9e014615.json), but claim quote is illustrative example text only and the claim record lacks direction/stop; the post says daily long-only.'
+- 'No spec run: faithful execution needs new entry and exit/stop/target blocks plus the 508-stock universe; running the existing simplified body-only order_block block would test a different rule.'

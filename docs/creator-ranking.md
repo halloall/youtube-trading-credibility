@@ -1,6 +1,6 @@
 # Creator ranking by evidence
 
-Part 1 has two views of the same 40 tracked channels (30 source-tracked channels plus 10 channels that have scorecards or forward calls):
+Part 1 has two views of the same 41 tracked channels (30 source-tracked channels plus 10 channels that have scorecards or forward calls):
 
 - `site/creators.html` keeps the current **red / gray / black** label. The
   labels, thresholds, scores and reasons are not changed.
@@ -46,7 +46,7 @@ plus extra tracked, forward and claims channels.
 - **Too little evidence**: channels with 0, 1 or 2 counted tested rules stay in
   the separate table and have no main rank (`rank` is blank in the CSV). They
   keep every raw number and their Evidence-only rank.
-- **Evidence only (`evidence_only_rank`)**: the rank among all 40 channels by
+- **Evidence only (`evidence_only_rank`)**: the rank among all 41 channels by
   the evidence score alone, if the current labels and the evidence gate are
   ignored. It is the separate column that shows where the score disagrees with
   the black / red list. The current label is never used in the score.
@@ -131,16 +131,16 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
 
 ## Agreement with the current labels (2027-01-01 build)
 
-- Current labels: **0 red / 34 gray / 6 black** at both 5 bp and 2 bp.
+- Current labels: **0 red / 35 gray / 6 black** at both 5 bp and 2 bp.
 - Main ranked list: **7 channels** (0 red, 1 gray, 6 black): Ali Casey |
-  StatOasis is the one gray main-list channel. Too little evidence: **33
-  channels**, all gray (0 red, 33 gray, 0 black).
-- Channels with counted tested rules: 18 total; 7 are in the main list and 11
-  are in Too little evidence. **8 channels have 2 counted rules** and are 1
+  StatOasis is the one gray main-list channel. Too little evidence: **34
+  channels**, all gray (0 red, 34 gray, 0 black).
+- Channels with counted tested rules: 19 total; 7 are in the main list and 12
+  are in Too little evidence. **9 channels have 2 counted rules** and are 1
   rule short of the 3-rule gate: Financial Wisdom, Rayner Teo,
   LiberatedStockTrader, Project Trade, Algorithmic Trading With Jeff Swanson,
-  Critical Trading, Pursuit of Edge, Jonee de Leon. **3 channels have 1 counted
-  rule**: The Algorithmic Advantage, Trading to Freedom, 已泰. They stay
+  Critical Trading, Pursuit of Edge, Jonee de Leon, 已泰. **3 channels have 1
+  counted rule**: The Algorithmic Advantage, Whitman Trading, Trading to Freedom. They stay
   visible in the Too little evidence table with their shrink and Evidence-only
   rank.
 - Evidence-only top 10 (labels and gate ignored): **3 black, 7 gray, 0 red**.
@@ -156,7 +156,7 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
   StatOasis is gray but ranks #1 on evidence: 4 counted rules, all with PF > 1
   at both costs, median PF 2.28 / 2.41, shrink 0.64 (fewer than 5 rules; only
   1 forward call). PyQuant News, Quantified Strategies and 投机实验室 are the
-  black channels in the Evidence-only top 10. The gate keeps the 11 gray
+  black channels in the Evidence-only top 10. The gate keeps the 12 gray
   channels with 1-2 counted rules in Too little evidence. The black label stays
   "not recommended" and no label, threshold or N formula is changed.
 
@@ -192,12 +192,12 @@ short numbers line for each channel in the Evidence-only top 10:
 
 ### Counted backtest totals at both costs
 
-The labels and stored results are unchanged. Across the 132 counted tested
-rules (96,617 counted trades):
+The labels and stored results are unchanged. Across the 133 counted tested
+rules (96,656 counted trades):
 
-- At **5 bp**: 55 of 132 rules have PF > 1, median PF 0.90, median total return
+- At **5 bp**: 56 of 133 rules have PF > 1, median PF 0.90, median total return
   -9.62%.
-- At **2 bp**: 67 of 132 rules have PF > 1, median PF 1.01, median total return
+- At **2 bp**: 68 of 133 rules have PF > 1, median PF 1.01, median total return
   +2.07%.
 
 Every backtest number is reported at both 5 bp and 2 bp, and no result is

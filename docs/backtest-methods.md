@@ -1,5 +1,14 @@
 # Backtest methods and honest limits
 
+## Futures tick metadata and noise-band rearm (2027-01-01)
+
+**Real tick metadata.** `src/backtest/instruments.py` holds the contract table: NQ (`NQ`, `NQ=F`) tick 0.25 points, $5.00 tick value, $20 point value; ES (`ES=F`) 0.25 / $12.50 / $50; MNQ (`MNQ`, `MNQ=F`) 0.25 / $0.50 / $2; MES (`MES`, `MES=F`) 0.25 / $1.25 / $5. GLD ETF and ordinary equities use 0.01 / $0.01 / $1. Plain `ES` and plain `CL` stay unit-tick because the stored daily series are Eversource Energy and Colgate-Palmolive stock, not futures; `CL=F` is WTI, not stored daily as `CL`. Spec `costs.tick_value` defaults to `tick_size * point_value` when omitted and must be positive; `validate_spec` records it and results carry `tick_size` and `tick_value` in each cost scenario. The engine uses `tick_size` for adverse slippage per fill (`slip = slippage_ticks * tick_size`) and carries `tick_value` / `point_value` in context metadata and result payloads. Because the engine sizes fixed fractional risk on price units (not contract counts), the tick value cancels in the PnL algebra; the changed outcomes come from the wider NQ tick size (0.25 vs old 0.01 points per fill). Generated specs (`scripts/backtest/make_specs.py`, `src/incremental/cards.py`) take real per-asset tick defaults.
+
+**General rearm feature.** Optional top-level spec block `rearm: {trigger: noise_band_inside, reset_on_new_session: true}` (valid only with a `noise_band` entry block). Initial state armed. Opening a trade sets armed false. While flat and unarmed, new qualifying signals are counted as `skipped_rearm` and do not enter. While flat and unarmed, a close inside the noise band arms the next bar; the first bar of each new New York date also arms when `reset_on_new_session` is true. One position at a time and no daily trade cap are unchanged. Tests: `tests/test_backtest_rearm.py` (validation, 16-session synthetic frame old 3 vs new 2 trades, `skipped_rearm == 1`, session reset mask, optional rearm keeps old trades). In `specs/0ad0489a1d882c31.yaml` the block is enabled; the stored 5m sample had 0 skipped rearm signals, so rearm alone leaves the old 12 trades and metrics unchanged.
+
+**Futures reruns.** 2 NQ done specs changed at 5 / 2 bp: `0ad0489a1d882c31` NQ 5m PF 1.4879 -> 1.4781 / 1.8872 -> 1.8730, return 1.415% -> 1.394% / 2.146% -> 2.125%, max DD 2.062% -> 2.068% / 1.885% -> 1.890%; `9de8c230f77bfd60` NQ 1d PF 0.3936 -> 0.3828 / 0.4342 -> 0.4219, return -25.160% -> -25.881% / -22.347% -> -23.101%, max DD 26.986% -> 27.686% / 24.261% -> 24.991%. 2 CL-labelled done specs (`0ab8021fcb04eb4d`, `45e03c54e4d4f62c`) were rerun unchanged because stored `CL` is Colgate-Palmolive equity data with tick 0.01. No threshold, band, cap or fee rule changed.
+
+
 ## Data-block rerun after the full 1h pass (2026-12-31)
 
 The data-block pass was re-run over the same 40 claims, with the same script

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec fee8ae8a0b51d4f0 — Whitman Trading — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="133">Scorecard computed on <strong>2027-01-01</strong> · <strong>133</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec fee8ae8a0b51d4f0 — Order Block Trading Strategy: 27,286 Trades Tested</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>fee8ae8a0b51d4f0</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/web-whitmantrading.html">Whitman Trading</a></dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>—</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/fee8ae8a0b51d4f0.html">fee8ae8a0b51d4f0 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/fee8ae8a0b51d4f0.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: fee8ae8a0b51d4f0
+channel: Whitman Trading
+title: &#x27;Order Block Trading Strategy: 27,286 Trades Tested&#x27;
+source_url: https://whitmantrading.com/research/strategy-tests/order-block-retest/
+source_type: blog
+published_at: &#x27;2026-12-26T00:00:00Z&#x27;
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: &#x27;2027-01-01: Claim quote only names Apple/Microsoft example trades;
+  the full stored post rule needs a 5-before/5-after swing high, close above it, last
+  down candle within 20 days, first return within 30 days, whole-candle block low/high,
+  next-open stop after a close under the block, 3R target next open and 20-day next-open
+  limit on 508 stocks. The existing order_block entry block does not model these and
+  no dynamic block-low stop/target block exists.&#x27;
+timeframe: 1d
+notes:
+- &#x27;Triage: full rule is present in the stored post (data/blog/whitmantrading/7c8398aa9e014615.json),
+  but claim quote is illustrative example text only and the claim record lacks direction/stop;
+  the post says daily long-only.&#x27;
+- &#x27;No spec run: faithful execution needs new entry and exit/stop/target blocks plus
+  the 508-stock universe; running the existing simplified body-only order_block block
+  would test a different rule.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

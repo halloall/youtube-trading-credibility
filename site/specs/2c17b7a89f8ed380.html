@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 2c17b7a89f8ed380 — Whitman Trading — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="133">Scorecard computed on <strong>2027-01-01</strong> · <strong>133</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec 2c17b7a89f8ed380 — Oversold Bounce Screen Tested: 1,066 S&amp;P 500 Trades Held 20 Days</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>2c17b7a89f8ed380</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/web-whitmantrading.html">Whitman Trading</a></dd></div>
+<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Asset</dt><dd>—</dd></div>
+<div><dt>Timeframe</dt><dd>1d</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/2c17b7a89f8ed380.html">2c17b7a89f8ed380 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/2c17b7a89f8ed380.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 2c17b7a89f8ed380
+channel: Whitman Trading
+title: &#x27;Oversold Bounce Screen Tested: 1,066 S&amp;P 500 Trades Held 20 Days&#x27;
+source_url: https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/
+source_type: blog
+published_at: &#x27;2026-12-26T00:00:00Z&#x27;
+status: blocked
+rule_source: quoted
+blocker: rule
+blocked_reason: &#x27;2027-01-01: Stored post gives no numeric RSI oversold cut-off and
+  no average-volume window (only an example: RSI 25, 5m vs 2m shares); the rule also
+  buys the five lowest-RSI names from a 503-stock survivor list and holds 20 trading
+  days, which needs a cross-sectional rank screen. Exact thresholds cannot be guessed.&#x27;
+timeframe: 1d
+notes:
+- &#x27;Triage: claim summary names the rule family (oversold bounce screen, hold 20 days)
+  but not the exact Finviz RSI and average-volume settings; the post&#x27;&#x27;s &quot;filter by
+  filter&quot; list is absent from the stored text.&#x27;
+- &#x27;No spec run: numeric RSI cut-off, volume lookback and 503-stock universe are missing,
+  and scan_universe ranks by recent return/momentum, not RSI, and forces close_of_bar
+  entry.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

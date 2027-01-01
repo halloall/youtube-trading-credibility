@@ -14,6 +14,9 @@ data:
   end: null
 side: both
 entry_timing: next_open
+rearm:
+  trigger: noise_band_inside
+  reset_on_new_session: true
 entry:
 - block: price_vs_ma
   ma_type: ema
@@ -69,7 +72,8 @@ sizing:
 costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
-  tick_size: 0.01
+  tick_size: 0.25
+  tick_value: 5.0
   cost_bps_side: 5.0
 interpretation: default
 defaults:
@@ -79,8 +83,8 @@ defaults:
   initial_stop_reference: 'raw entry price at the next bar open minus/plus 2 x ATR14 at the signal bar.'
   trailing_update: 'at each completed 5m bar using that bar''s high/low extreme and that bar''s ATR14, applied from the next bar, tighten only.'
   time_exit_fill: '15:55 New York bar open.'
-  rearm_rule: 'source rearm rule (rearm on an M5 close inside the noise band while flat, or on a new date) is not implemented; engine re-enters on any later qualifying signal while flat.'
-  costs_and_sizing: 'repo convention: fixed 1% risk, 10,000 initial equity, no leverage, 5 bp/side headline fee, 2 bp/side low-cost view, 1 tick (0.01) adverse slippage.'
+  rearm_rule: 'source rearm rule implemented: after a trade, wait for an M5 close inside the noise band while flat, or a new NYSE session, before another entry; one position at a time.'
+  costs_and_sizing: 'repo convention: fixed 1% risk, 10,000 initial equity, no leverage, 5 bp/side headline fee, 2 bp/side low-cost view, 1 tick (0.25 NQ points, $5.00 per contract) adverse slippage.'
 notes:
 - 'Rule source: github.com/Darthh/NasdaqBacktests README and backtest.py (independent replication of the Algovibes video "A Viewer Built a Day Trading Strategy I Couldn''t Break"; strategy from Zarattini, Aziz and Barbon 2024). Every rule value is quoted from the source; the operational defaults below were chosen for the repo engine, so the spec is marked mixed.'
 - 'Instrument and data: stored NQ continuous 5m bars (data/intraday/interval=5m/symbol=NQ/part.parquet), 11,013 bars from 2026-11-01 to 2026-12-31; indicators use all stored 5m bars including overnight history, as the source does.'
@@ -91,6 +95,6 @@ notes:
 - 'Default - initial stop: 2 x ATR14 with ATR14 = simple average of true range at the signal bar, measured from the raw entry price (next bar open). The source measures from the entry fill price.'
 - 'Default - trailing stop: at each completed 5m bar the stop candidate is the best high (long) or low (short) since entry minus/plus 3.5 x that bar''s ATR14; it is applied from the next bar and only tightens (never moves against the position). The source updates at M5 boundaries on the best bid.'
 - 'Default - exit: time_of_day_exit 15:55 New York with execution open fills at the 15:55 bar open before the stop check, matching the first quote from 15:55; no take profit and no breakeven.'
-- 'Default - rearm: the source rearm rule (after a trade, wait for an M5 close inside the noise band while flat, or a new date) is not implemented. The engine allows one position at a time and re-enters on any later qualifying signal bar while flat; there is no daily trade cap.'
-- 'Default - costs and sizing: repo-wide convention kept unchanged: fee 5 bp/side headline and 2 bp/side low-cost view, 1 tick adverse slippage with tick_size 0.01 (actual NQ tick is 0.25 points; not changed per repo convention), fixed 1% risk per trade, 10,000 initial equity, no leverage. No threshold, band, cap or cost was changed.'
+- 'Default - rearm: implemented as the general top-level rearm block (trigger: noise_band_inside, reset_on_new_session: true). After any trade opens/exits, a later qualifying signal while flat is blocked until a bar closes inside the noise band or a new NYSE session starts. One position at a time; there is no daily trade cap.'
+- 'Default - costs and sizing: fee 5 bp/side headline and 2 bp/side low-cost view, 1 tick adverse slippage with real NQ tick_size 0.25 points and tick_value $5.00 per contract (point value $20), fixed 1% risk per trade, 10,000 initial equity, no leverage. No threshold, band, cap or fee rule was changed; only the tick metadata was fixed to the real contract.'
 - 'Rule mirror: short requires close < EMA16, EMA16 below its value 3 bars earlier, close < lowest low of the prior 8 bars, ER20 > 0.40, and close < lower noise boundary. One position at a time.'

@@ -47,7 +47,8 @@ sizing:
 costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
-  tick_size: 0.01
+  tick_size: 0.25
+  tick_value: 5.0
 notes:
 - 'Default interpretation: MACD 12/26/9 and confirmation_bars 2 copied from the four ready QQQ cards for the same video (36b0616e442cdbe1, a705487a122f33fb, e51a061daccde2a2, 03f9535c9f3f7d33); the Fibonacci entry/target levels are not fixed, so the documented signal_bar_extreme stop and 2R target defaults are used.'
 - 'Data note 2027-01-01: stored NQ daily bars (data/daily/ticker=NQ, 6,636 rows, 2000-09-18..2026-12-30) cover the rule window; the asset NQ and daily timeframe are quoted.'

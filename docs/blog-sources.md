@@ -40,7 +40,7 @@ Owner rule: use the written text and skip the video transcript only when the blo
 | Raghee Horner | `ragheehorner.com/blog` | Free | No | Yes (`html_index`) | Separate trading articles, not transcripts. |
 | Matthew Manuel | `matthewmanuel.co/trading` | Free | No | No | Searchable video library and courses, no written blog. |
 | EllyDTrades | `letradingacademy.com` | Paid | No | No | Academy landing page + free Discord, no blog. |
-| Whitman Trading | `whitmantrading.com/research/strategy-tests` | Free | No (`different_content`) | Yes (`sitemap`) | 32 strategy-test pages stored 2027-01-01 (217,691 chars; public page lists 34 tests); exact settings and trade counts, not video text. |
+| Whitman Trading | `whitmantrading.com/research/strategy-tests` | Free | No (`different_content`) | Yes (`sitemap`) | 32 strategy-test pages stored 2027-01-01 (217,691 chars; public page lists 34 tests); exact settings and trade counts, not video text; 6 testable claims triaged 2027-01-01 (1 ready SPY daily Donchian spec, 5 blocked rule). |
 
 ## What the blog fetcher skips and why
 

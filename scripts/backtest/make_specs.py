@@ -25,6 +25,7 @@ if str(ROOT / "src") not in sys.path:
 
 from claims.cluster import select_top_clusters  # noqa: E402
 from backtest import defaults as dflt  # noqa: E402
+from backtest.instruments import default_costs_for_asset  # noqa: E402
 from backtest.priority import build_queue  # noqa: E402
 from backtest.spec import validate_spec  # noqa: E402
 
@@ -1300,7 +1301,7 @@ def _generate_ready_or_blocked(cluster: dict[str, Any], *, root: Path) -> dict[s
                 "leverage_mode": "spot_1x" if venue == "binance_btc" else "no_leverage",
                 "max_leverage": 1.0,
             },
-            "costs": {"fee_rate": 0.0005, "slippage_ticks": 1, "tick_size": 0.01},
+            "costs": {"fee_rate": 0.0005, "slippage_ticks": 1, **default_costs_for_asset(asset)},
             "notes": [
                 "Generated automatically from the top claim cluster representative.",
                 f"Cluster repeat_count: {cluster.get('repeat_count')}.",

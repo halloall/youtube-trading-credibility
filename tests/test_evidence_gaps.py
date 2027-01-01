@@ -83,24 +83,24 @@ def test_report_counts_match_files_and_rank():
     summary = report["summary"]
     channels = report["channels"]
 
-    assert summary["tracked_channels"] == 40
+    assert summary["tracked_channels"] == 41
     assert summary["main_channels"] == 7
-    assert summary["too_little_channels"] == 33
+    assert summary["too_little_channels"] == 34
     assert summary["main_black_channels"] == 6
-    assert len(channels) == 40
-    assert summary["extracted_claims"] == 16529
-    assert summary["testable_claims"] == 861
-    assert summary["rule_cards"] == 422
-    assert summary["counted_rules"] == 132
-    assert summary["counted_cards"] == 132
-    assert summary["blocked_rule_cards"] == 226
-    assert summary["blocked_specs"] == 227
-    assert summary["specs_total"] == 423
-    assert summary["done_specs"] == 194
+    assert len(channels) == 41
+    assert summary["extracted_claims"] == 16829
+    assert summary["testable_claims"] == 867
+    assert summary["rule_cards"] == 428
+    assert summary["counted_rules"] == 133
+    assert summary["counted_cards"] == 133
+    assert summary["blocked_rule_cards"] == 231
+    assert summary["blocked_specs"] == 232
+    assert summary["specs_total"] == 429
+    assert summary["done_specs"] == 195
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
-    assert summary["source_or_rank_name_labels"] == 42
+    assert summary["source_or_rank_name_labels"] == 43
 
     # Nine channels have 2 counted rules; two channels have 1 counted rule.
     assert summary["one_rule_short_channels"] == [
@@ -114,7 +114,7 @@ def test_report_counts_match_files_and_rank():
         "Jonee de Leon",
         "已泰",
     ]
-    assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "Trading to Freedom"]
+    assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "Whitman Trading", "Trading to Freedom"]
     assert len(summary["three_rules_short_channels"]) == 22
 
     # Every per-channel count is the sum of its card/spec/claim status.
@@ -152,8 +152,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 227
-    assert sum(group["cards"] for group in groups) == 226
+    assert sum(group["specs"] for group in groups) == 232
+    assert sum(group["cards"] for group in groups) == 231
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -163,14 +163,14 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 49
-    assert biggest["cards"] == 49
+    assert biggest["specs"] == 50
+    assert biggest["cards"] == 50
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     report = build_evidence_gaps(ROOT)
     too = [row for row in report["channels"] if row["gate"] == "too_little"]
-    assert len(too) == 33
+    assert len(too) == 34
     assert all(row["cheapest_step"] == "Creator statement missing" for row in too)
     assert all(row["step_detail"] for row in too)
 
@@ -209,7 +209,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [16, 11, 8, 5, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [17, 11, 8, 6, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -219,11 +219,13 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
         assert item["detail"]
 
     assert "one missing field" in work[0]["step"]
-    assert work[0]["channel_count"] == 16
+    assert work[0]["channel_count"] == 17
     assert "scan:false" in work[2]["step"]
-    assert work[3]["owner_decision"] is True
-    assert "blocked specs" in work[4]["step"]
-    blocked_files = " ".join(work[4]["files_data"])
+    assert "blocked specs" in work[3]["step"]
+    assert work[3]["channel_count"] == 6
+    assert work[4]["channel_count"] == 5
+    assert work[4]["owner_decision"] is True
+    blocked_files = " ".join(work[3]["files_data"])
     for spec_id in (
         "aaa1f0e18e509eea",
         "fb8c15a17904ee0f",
@@ -247,7 +249,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "| Stated asset or timeframe price series is not stored | 40 |" in markdown
     assert "| Profit factor | 0.7474 | 0.7790 |" in markdown
     assert "## One-field gap fill pass (2026-12-31)" in markdown
-    assert "**Testable claims (all tracked channels): 861 -> 861**" in markdown
+    assert "**Testable claims (all tracked channels): 867 -> 867**" in markdown
     assert "| timeframe | 62 | 52 | 10 | 3 |" in markdown
     assert "| assets | 28 | 7 | 21 | 0 |" in markdown
     assert "| exit_rule, stop_rule, target_rule | 145 | 3 | 0 | 142 |" in markdown
@@ -259,7 +261,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**9 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 49 | 49 |" in markdown
+    assert "Missing engine block or indicator definition | 50 | 50 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown
@@ -277,7 +279,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "Claim-pool pass (2026-12-31)" in page
     assert "Already represented by an existing same-source tested rule" in page
     assert "One-field gap fill pass (2026-12-31)" in page
-    assert "Testable claims (all tracked channels): 861 -&gt; 861" in page
+    assert "Testable claims (all tracked channels): 867 -&gt; 867" in page
     assert "Every tracked channel" in page
     assert "Blocked rule cards by reason" in page
     assert "Ranked work list" in page
