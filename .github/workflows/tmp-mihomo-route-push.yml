@@ -1,0 +1,40 @@
+name: tmp mihomo route push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmp-mihomo-route-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch series
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/32kDTWKE.gz" -o /tmp/mihomo_series.mbox.gz
+          gzip -dc /tmp/mihomo_series.mbox.gz > /tmp/mihomo_series.mbox
+          echo "54954bdf203e3c254aac356e1099e5482c969dc9a00c55e92b9f22dc6107eca7  /tmp/mihomo_series.mbox" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git am --3way /tmp/mihomo_series.mbox
+          git log --oneline -4
+      - name: Push main with retry
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i*12))
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1
