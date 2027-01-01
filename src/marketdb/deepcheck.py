@@ -30,13 +30,13 @@ FREQ = {
 CRYPTO_TICKERS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"}
 CRYPTO_SYMBOLS = {"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP", "BTCUSD", "ETHUSD"}
 # Daily FX / index / volatility / futures series that do not follow the NYSE stock calendar.
-NON_NYSE_DAILY = {"DXY", "EURUSD", "EURAUD", "VIX", "NQ"}
+NON_NYSE_DAILY = {"DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "NQ", "TNX", "FTSE", "NDX", "SPX", "DJI", "RUT"}
 # Intraday futures series (CME hours, not the NYSE regular session).
-FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"}
+FUTURES_SYMBOLS = {"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI", "MGC", "SIL", "MYM", "M2K"}
 # Intraday FX series (24/5, not the NYSE regular session).
 FX_SYMBOLS = {"EURUSD", "EURAUD", "DXY"}
 # Intraday index series (NSE 09:15-15:30 IST and CBOE VIX hours, not the NYSE regular session).
-INDEX_SYMBOLS = {"NIFTY 50", "VIX", "VIX3M"}
+INDEX_SYMBOLS = {"NIFTY 50", "VIX", "VIX3M", "TNX"}
 # Rows from before this date were reported by Yahoo as close-only (open = high = low = close).
 CLOSE_ONLY_END = "2000-01-01"
 
@@ -45,7 +45,7 @@ def daily_market(ticker: str) -> str:
     """Market class for a daily ticker: crypto (24/7), other (FX/index) or equity (NYSE)."""
     if ticker in CRYPTO_TICKERS:
         return "crypto"
-    if ticker in NON_NYSE_DAILY:
+    if ticker in NON_NYSE_DAILY or ticker.endswith("=F"):
         return "other"
     return "equity"
 

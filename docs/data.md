@@ -1,5 +1,51 @@
 # Data notes
 
+## Free data-gap fill (2027-01-01)
+
+Filled the free price and calendar gaps named by the blocked specs using only free
+Yahoo Finance public data through the existing `marketdb.sources.yahoo` fetchers and
+the published free Federal Reserve Board FOMC calendar. No paid data, login, Apify or
+proxy refresh; no threshold, cap, cost, claim, spec, backtest, scorecard or site file
+changed. Blocked specs were not run. Details and the ranked gap table are in
+[docs/data-gaps.md](data-gaps.md).
+
+**Added: 72 files / +551,763 rows / +10,992,040 bytes** (71 price files / +551,715
+rows / +10,990,307 bytes, plus 1 FOMC table / 48 rows / 1,733 bytes):
+
+| Group | Files | Rows | Bytes | Range / notes |
+| --- | ---: | ---: | ---: | --- |
+| Daily futures + micros (ES=F, CL=F, GC=F, YM=F, SI=F, MES=F, MNQ=F, MGC=F, SIL=F, MYM=F, M2K=F) | 11 | 47,893 | 1,112,338 | Yahoo `period=max`, free; 2000-08-23..2026-12-30 (micros from 2010/2013/2019). Every file drops Yahoo's invalid 2026-12-31 row (open=low=0); CL also drops 2020-04-20 and 2020-04-21 negative WTI rows. No value adjusted. |
+| Daily indices/rates (TNX, FTSE, NDX, SPX, DJI, RUT) | 6 | 81,057 | 2,045,089 | Yahoo `period=max`, free; 1928-01-26..2026-12-31 (TNX ^TNX from 1962-01-02). |
+| Daily SPDR sector ETFs (XLK, XLE, XLF, XLV, XLI, XLY, XLP, XLU, XLB, XLRE, XLC) | 11 | 68,411 | 1,713,757 | Yahoo `period=max`, free; 1998-12-22..2026-12-31. |
+| Intraday futures + micros 1h/15m/5m | 30 | 292,138 | 5,080,718 | Yahoo, free; 1h 2025-01-02..2026-12-31, 15m/5m 2026-10-21..2026-12-31; stored under `CL=F`, `YM=F`, `GC=F`, `SI=F`, `MES=F`, `MNQ=F`, `MGC=F`, `SIL=F`, `MYM=F`, `M2K=F` (ES=F/NQ already stored; existing CL/YM/NQ/ES futures files untouched). |
+| VIX 15m/5m/1m | 3 | 15,206 | 183,165 | Yahoo ^VIX; 15m 2026-10-09..12-31, 5m 2026-10-09..12-31, 1m 2026-12-28..12-31; daily/1h already stored. |
+| DXY 15m/5m/1m | 3 | 22,901 | 331,281 | Yahoo DX-Y.NYB; 15m/5m 2026-10-21..12-31, 1m 2026-12-27..12-31. |
+| TNX 5m/1m | 2 | 5,734 | 53,414 | Yahoo ^TNX; 5m 2026-10-21..12-31, 1m 2026-12-24..12-31. 1h/15m not stored because Yahoo bars sit at :20 past the hour, off the fixed grid; TNX daily is stored. |
+| AAPL 15m, TSLA 5m, META 5m | 3 | 10,752 | 266,302 | Yahoo, NYSE regular session only, free 60-day window 2026-10-07..2026-12-31. |
+| GLD 4h, NVDA 4h | 2 | 7,623 | 204,243 | Derived only from stored GLD 15m / NVDA 1h in UTC-aligned 4h buckets (12:00/16:00/20:00 UTC for a US session); partial buckets kept, no bar invented. GLD 2016-01-04..2026-12-30 (2,740 full + 3,714 partial buckets); NVDA 2024-12-31..2026-12-30 (496 full + 673 partial). |
+| FOMC decision dates | 1 | 48 | 1,733 | `data/daily/fomc_decision_dates.parquet`; 2021-01-27..2026-12-09; `decision_date`, `decision_time_et` = 14:00, `decision_time_utc` = 19:00/18:00, source Federal Reserve Board FOMC calendars. Loader: `marketdb.calendars.load_fomc_calendar`. |
+
+**Not stored (plainly not free or not on the repo grid):** NQ 30s and full 2026 NQ 1m
+(no free source; stored NQ 1m ends 2025-07-25), QQQ 1m missing 2026-02-02/03 sessions
+(accepted limit), MenthorQ Gamma and order-flow/options/value-area-POC (paid or not free),
+Nasdaq-100 historical additions calendar and added/delisted constituent bars (Norgate
+licensed), EURUSD 30m (30m is not a validated/stored interval; 15m/1h/4h exist), TNX
+1h/15m (:20 source offset), CL=F 1m (Yahoo returned no rows; 1h/15m/5m stored).
+
+**Checks:** `scripts/validate.py --samples` is OK: samples 3 files / 620 rows / 0 problems;
+daily 568 files / 4,764,696 rows / 0 problems; intraday 594 files / 11,263,105 rows / 0
+problems. New offline tests in `tests/test_marketdb_gap_fill.py` cover the new symbol
+resolution, the calendar loader/table and derived 4h buckets. Reproduce with
+`PYTHONPATH=src .venv/bin/python -m marketdb.fetch_gaps --repo-root .`.
+
+**Totals after (price data):** daily 568 files / 4,764,696 rows / 114,188,930 bytes;
+intraday 594 files / 11,263,105 rows / 196,439,573 bytes; **1,162 price files /
+16,027,801 rows / 310,628,503 bytes (310.6 MB)**, plus 1 FOMC calendar file (48 rows,
+1,733 bytes). With the calendar: **1,163 files / 16,027,849 rows / 310,630,236 bytes**.
+Largest file is still NQ 1m (39,129,411 bytes); no file is above 100 MiB, so
+`data/releases/index.json` remains `files: []`.
+
+
 ## ES futures ticker rule and missing-series fill (2026-12-31)
 
 **Rule.** `src/marketdb/symbols.py` resolves a symbol before any Yahoo request. Known futures
@@ -346,11 +392,11 @@ Fetch result: 65 new free posts (55 Quantified Strategies, 10 The Algorithmic Ad
 
 ## Datasets (2026-12-30)
 
-All timestamps are UTC and timezone-aware. Full data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; 1,091 files, 15,476,086 rows, 299.6 MB / 299,638,196 bytes; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 additions are detailed above and in [docs/market-data.md](market-data.md).
+All timestamps are UTC and timezone-aware. Full price data is tracked in git under `data/daily/` and `data/intraday/` (Parquet, zstd 17; **1,162 price files, 16,027,801 rows, 310,628,503 bytes / 310.6 MB**; plus `data/daily/fomc_decision_dates.parquet`: 1 calendar file, 48 rows, 1,733 bytes; combined **1,163 files / 16,027,849 rows / 310,630,236 bytes**; largest file 39,129,411 bytes). Sources, pull times, row counts, date ranges, symbol lists, gaps and compression are in `data/manifest.json`; the 2026-12-31 and 2027-01-01 additions are detailed above and in [docs/market-data.md](market-data.md).
 
 | Dataset | Path | Source | Rows | Date range | Compression | Size |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ, NQ, EURAUD and other added series | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ`, `NQ`, `EURAUD` (540 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ and EURAUD daily added 2026-12-31; NQ daily futures from NQ=F added 2026-12-31) | 4,567,335 | 1962-01-02 .. 2026-12-30 | zstd 17 | 104.3 MB (109,317,746 B) |
+| Daily US stocks + SPY, QQQ, GLD, USO, BTC-USD + VIX, VIXY, VIX3M, TQQQ, NQ, EURAUD, futures/micros, TNX, FTSE, NDX, SPX, DJI, RUT and sector ETFs | `data/daily/ticker=XXX/part.parquet` | Yahoo Finance via yfinance, full history; Wikipedia constituents plus `SPY`, `QQQ`, `GLD`, `USO`, `BTC-USD`, `TSM`, `TLT`, `DXY`, `DOGE-USD`, `SOL-USD`, `BNB-USD`, `EURUSD`, `VIX`, `VIXY`, `VIX3M`, `XRP`, `TQQQ`, `NQ`, `EURAUD` and the 2027-01-01 gap-fill series (`ES=F`, `CL=F`, `GC=F`, `YM=F`, `SI=F`, `MES=F`, `MNQ=F`, `MGC=F`, `SIL=F`, `MYM=F`, `M2K=F`, `TNX`, `FTSE`, `NDX`, `SPX`, `DJI`, `RUT`, `XLK`, `XLE`, `XLF`, `XLV`, `XLI`, `XLY`, `XLP`, `XLU`, `XLB`, `XLRE`, `XLC`) (568 unique symbols; `EXTRA_TICKERS` in `src/marketdb/universe.py` plus `--tickers` builds; VIX daily from Hugging Face; BTC-USD daily is Yahoo before 2017-08-17 + Binance BTCUSDT 1d from 2017-08-17, see below; TQQQ and EURAUD daily added 2026-12-31; NQ daily futures from NQ=F added 2026-12-31; futures daily excludes invalid 2026-12-31 Yahoo rows and CL excludes two negative 2020 rows) | 4,764,696 | 1928-01-26 .. 2026-12-31 | zstd 17 | 114.2 MB (114,188,930 B) |
 | 5m SPY | `data/intraday/interval=5m/symbol=SPY/part.parquet` | yfinance (~60 days) + derived HF `syncster-data/historical-market-data` SPY 1m (license other; derived 5m bars only, NYSE session grid) | 214,590 | 2016-01-04 14:30Z .. 2026-12-28 20:55Z | zstd 17 | 4.4 MB |
 | 5m QQQ | `data/intraday/interval=5m/symbol=QQQ/part.parquet` | halloall/download fork 5m (from 2025-10-28 to 2026-01-23) + yfinance (~60 days) + derived syncster QQQ 1m gap fill; 2 off-grid 18:00Z early-close bars removed 2026-12-30 | 22,710 | 2025-10-28 13:30Z .. 2026-12-28 20:55Z | zstd 17 | 530 KB |
 | 5m BTC-USD | `data/intraday/interval=5m/symbol=BTC-USD/part.parquet` | Binance public klines BTCUSDT (data-api.binance.vision), no key; full history | 983,477 | 2017-08-17 04:00Z .. 2026-12-28 23:15Z | zstd 17 | 21 MB |
@@ -440,6 +486,8 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 `config/fomc_decision_dates.json` holds 48 past FOMC decision dates for 2021-2026 with metadata. Source: Federal Reserve Board, FOMC meeting calendars, https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (retrieved 2026-12-29). The decision date is the second (final) day of each scheduled meeting shown on the Board calendar. No dates were guessed. The engine reads this file for `fomc_entry`; the source line is repeated in `docs/backtest-methods.md`.
 
+The 2027-01-01 data-gap pass adds the dated table `data/daily/fomc_decision_dates.parquet` (48 rows, 1,733 bytes, zstd 17) with `decision_date`, `decision_time_et` = `14:00` (standard FOMC statement release time), `decision_time_utc` (19:00 EST / 18:00 EDT), `decision_datetime_utc`, year, source and source URL. `marketdb.calendars.load_fomc_calendar` reads the table (or derives the same rows from the config if the table is absent). The existing config file is unchanged.
+
 ## Schemas
 
 - Daily: `date` (date32, trading date YYYY-MM-DD), `open`, `high`, `low`, `close`, `adj_close` (float64), `volume` (int64), `ticker` (string).
@@ -448,6 +496,7 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 ## Gaps and limits
 
+- Free gap fill (2027-01-01): futures daily rows with Yahoo open/low=0 on 2026-12-31 were dropped (all 11 new futures/micro daily files), and two genuine negative WTI rows (2020-04-20, 2020-04-21) were dropped from CL=F because the schema requires positive prices; no value was changed or invented. GLD/NVDA 4h are derived from stored bars in UTC 4h buckets with partial edge buckets kept. NQ 30s, full 2026 NQ 1m, QQQ 1m missing sessions, MenthorQ Gamma, order-flow/options/POC, Nasdaq-100 additions/constituents, EURUSD 30m and TNX 1h/15m are not stored; see [docs/data-gaps.md](data-gaps.md).
 - Daily: 14 rows on 2026-12-28 had Yahoo open/close slightly outside high/low. High/low were widened to contain open/close; open/close unchanged. Recorded in manifest notes. The added EURUSD series has 134 rows repaired the same way (manifest notes).
 - Intraday equity gaps: **accepted limit** (owner decision 2026-12-30): 838 remaining bars / 1,070 minutes (5m SPY 18, 1h IWM 2, 15m META 3, 1m SPY 14, 1m QQQ 801). Reason: no free source; raw syncster 1m copies forbidden by license; no paid feed for now. Recorded in manifest `accepted_limits.intraday_equity_gaps` and [docs/data-gaps.md](data-gaps.md); not an open flag.
 - 5m SPY: history starts 2016-01-04, filled from derived syncster SPY 1m (license other; derived bars only); the fork has no SPY file. 18 missing bars remain (14 in source history, 4 on the 2026-11-27 and 2026-12-24 early closes; accepted limit); exact list in [docs/data-gaps.md](data-gaps.md).
@@ -488,7 +537,8 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 | NIFTY 50 1m | Hugging Face `Juhimishra/msx-india-nifty50` (CC0 1.0) | 2015-01-09..2026-05-15, 2,809 sessions, 1,048,734 rows | index rows only, paise/100, IST->UTC, volume 0, 11 Muhurat sessions kept, source ends 2026-05-15; free, no key |
 | IWM 1h | yfinance + derived syncster IWM 1m | 2024-02-01..2026-12-29 | Yahoo fallback; 33 missing bars filled from derived syncster 1m (license other); 2 remain |
 | YM 5m | yfinance (`YM=F`) | 2026-10-19..2026-12-29 | futures, CME hours; calendar/gap checks n/a |
-| FOMC decision dates | Federal Reserve Board FOMC calendars (`config/fomc_decision_dates.json`) | 2021-2026, 48 dates | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29 |
+| FOMC decision dates | Federal Reserve Board FOMC calendars (`config/fomc_decision_dates.json`; dated table `data/daily/fomc_decision_dates.parquet`, loader `marketdb.calendars.load_fomc_calendar`) | 2021-2026, 48 dates + 14:00 ET decision time (18:00/19:00 UTC) | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, retrieved 2026-12-29 |
+| Free gap fill (2027-01-01) | Yahoo Finance via yfinance (futures/micros daily+1h/15m/5m, VIX/DXY/TNX intraday, indices, sector ETFs, AAPL 15m, TSLA/META 5m) + derived GLD/NVDA 4h from stored bars | 71 price files / 551,715 rows / 10,990,307 B; FOMC table 1 file / 48 rows / 1,733 B | Free, no key; details and limits in [docs/data-gaps.md](data-gaps.md) |
 
 ## HuggingFace download test (2026-12-28, Buffy cloud)
 
@@ -505,7 +555,7 @@ Daily files did not change in that pass. Manifest now records the close-only rul
 
 ## Full data download
 
-The full datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: 1,091 files, 15,476,086 rows, 299.6 MB (299,638,196 bytes), largest file 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
+The full price datasets are tracked in git under `data/daily/` and `data/intraday/` as Apache Parquet with zstd level 17: **1,162 files, 16,027,801 rows, 310,628,503 bytes (310.6 MB)**; plus the dated FOMC table `data/daily/fomc_decision_dates.parquet` (1 file, 48 rows, 1,733 bytes), for **1,163 files / 16,027,849 rows / 310,630,236 bytes** combined. Largest file is 39,129,411 bytes (`data/intraday/interval=1m/symbol=NQ/part.parquet`). No tar step is needed. [data/README.md](../data/README.md) has the inventory: total size, file count, row counts and date ranges per dataset.
 
 A GitHub Release is used only for a single file that grows above 100 MB. No file is that large today, so there is no data release.
 

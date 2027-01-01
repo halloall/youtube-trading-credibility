@@ -228,13 +228,17 @@ def test_equity_one_hour_real_data_and_missing_symbols():
         assert symbol not in coverage["missing"]
     assert "JPM" not in coverage["missing"] and "KO" not in coverage["missing"]
     assert "AAPL" not in coverage["missing"] and "AMZN" not in coverage["missing"]
-    # 18 symbols fail strict 1h validation (split mismatch or source gaps) and CL
-    # 1h is WTI futures, not Colgate-Palmolive stock; all other daily equity symbols load.
-    assert coverage["missing_count"] == 19
+    # 18 symbols fail strict 1h validation (split mismatch or source gaps), CL
+    # 1h is WTI futures, not Colgate-Palmolive stock, and the 2027-01-01 data pass
+    # added 18 daily symbols without 1h equity files (11 sector ETFs and DJI, ES=F,
+    # FTSE, NDX, RUT, SPX, TNX); all other daily equity symbols load.
+    assert coverage["missing_count"] == 37
     assert coverage["missing_count"] == coverage["daily_equity_count"] - len(coverage["available"])
     assert set(coverage["missing"]) == {
         "ANT", "BF-B", "BNY", "BRK-B", "CCEP", "CL", "CMCSA", "FERG", "IP",
         "MDLN", "MDT", "NBIS", "PDD", "RJF", "ROIV", "SNDK", "SPGI", "SW", "TT",
+        "DJI", "ES=F", "FTSE", "NDX", "RUT", "SPX", "TNX",
+        "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY",
     }
 
     # QQQ and SPY 1-hour files were built from stored 5m/1m files by

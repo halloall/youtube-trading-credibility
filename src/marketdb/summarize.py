@@ -15,9 +15,11 @@ EXPECTED_NSE_BARS = {"1m": 375}
 # NSE index series use the 09:15-15:30 IST session, not the NYSE calendar.
 NSE_INDEX_SYMBOLS = frozenset({"NIFTY 50"})
 # Intraday futures/FX/index series that do not follow the NYSE regular session.
-FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI"})
+FUTURES_SYMBOLS = frozenset({"NQ", "MNQ", "ES", "MES", "CL", "YM", "GC", "SI", "MGC", "SIL", "MYM", "M2K"})
 FX_SYMBOLS = frozenset({"EURUSD", "EURAUD", "DXY"})
-INDEX_SYMBOLS = frozenset({"VIX", "VIX3M"})
+INDEX_SYMBOLS = frozenset({"VIX", "VIX3M", "TNX"})
+# Daily series that do not follow the NYSE stock calendar (calendar checks vs SPY skipped).
+NON_NYSE_DAILY = frozenset({"BTC-USD", "NQ", "DXY", "EURUSD", "EURAUD", "VIX", "VIX3M", "TNX", "FTSE", "NDX", "SPX", "DJI", "RUT"})
 CRYPTO_SYMBOLS = frozenset({"BTC-USD", "ETH-USD", "DOGE-USD", "SOL-USD", "BNB-USD", "XRP"})
 NSE_REGULAR_START_MIN = 9 * 60 + 15
 NSE_REGULAR_END_MIN = 15 * 60 + 30  # exclusive: last regular 1m bar starts 15:29
@@ -107,8 +109,8 @@ def scan_daily(
         spy = pd.read_parquet(root / "ticker=SPY" / "part.parquet", columns=["date"])
         trading_days = pd.DatetimeIndex(sorted(pd.to_datetime(spy["date"]).unique()))
         for ticker in tickers_found:
-            if ticker in ("BTC-USD", "NQ"):
-                continue  # 24/7 crypto and futures use other calendars; SPY days do not apply
+            if ticker in NON_NYSE_DAILY or ticker.endswith("=F"):
+                continue  # 24/7 crypto, futures, FX and index calendars; SPY days do not apply
             first, last = frames_minmax[ticker]
             expected = trading_days[(trading_days >= first) & (trading_days <= last)]
             have = pd.read_parquet(root / f"ticker={ticker}" / "part.parquet", columns=["date"])
