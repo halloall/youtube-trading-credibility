@@ -326,9 +326,17 @@ def test_finish_merges_status_and_updates_health_without_node_secrets(tmp_path):
     health = tmp_path / "health.json"
     status = tmp_path / "whisper_status.json"
     status.write_text(
-        json.dumps({"route_used": "mihomo", "queue_size": 280, "free_caption_apis": {"kept": True}}),
+        json.dumps(
+            {
+                "run_id": "53181508722",
+                "route_used": "mihomo",
+                "queue_size": 280,
+                "free_caption_apis": {"kept": True},
+            }
+        ),
         encoding="utf-8",
     )
+    env = {**os.environ, "GITHUB_RUN_ID": "53181508722"}
     proc = _run_cli(
         "finish",
         "--workdir",
@@ -339,9 +347,11 @@ def test_finish_merges_status_and_updates_health_without_node_secrets(tmp_path):
         str(run_log),
         "--status-file",
         str(status),
+        env=env,
     )
     assert proc.returncode == 0, proc.stderr
     result = json.loads(status.read_text(encoding="utf-8"))
+    assert result["run_id"] == "53181508722"
     assert result["route_used"] == "mihomo"
     assert result["queue_size"] == 280
     assert result["free_caption_apis"] == {"kept": True}
@@ -370,6 +380,37 @@ def test_finish_does_not_annotate_status_for_another_run(tmp_path):
     original = {"run_id": "old", "route_used": "proxy", "free_caption_apis": {"kept": True}}
     status.write_text(json.dumps(original), encoding="utf-8")
     env = {**os.environ, "GITHUB_RUN_ID": "new"}
+    proc = _run_cli(
+        "finish",
+        "--workdir",
+        str(workdir),
+        "--health-file",
+        str(health),
+        "--run-log",
+        str(run_log),
+        "--status-file",
+        str(status),
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(status.read_text(encoding="utf-8")) == original
+    assert health.exists()
+
+
+def test_finish_does_not_annotate_status_without_run_id_under_actions(tmp_path):
+    workdir = tmp_path / "work"
+    workdir.mkdir()
+    (workdir / "summary.json").write_text(
+        json.dumps({"selected": 1, "selected_types": {"vless": 1}, "per_type": {}}),
+        encoding="utf-8",
+    )
+    run_log = tmp_path / "run.log"
+    run_log.write_text("", encoding="utf-8")
+    health = tmp_path / "health.json"
+    status = tmp_path / "whisper_status.json"
+    original = {"route_used": "proxy", "free_caption_apis": {"kept": True}}
+    status.write_text(json.dumps(original), encoding="utf-8")
+    env = {**os.environ, "GITHUB_RUN_ID": "53181508722"}
     proc = _run_cli(
         "finish",
         "--workdir",

@@ -583,6 +583,7 @@ def test_ledger_guard_skips_batch_when_next_batch_would_cross_cap_with_margin(tm
 def test_ledger_guard_allows_batch_inside_cap_and_margin(tmp_path, monkeypatch):
     rows = [_row("vid1", duration=60), _row("vid2", duration=60)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    monkeypatch.setenv("GITHUB_RUN_ID", "53181508722")
     fake_budget = _FakeWebdlBudget(spent=400)  # 400 + 2 + 20 <= 500
     monkeypatch.setattr(
         runner_mod,
@@ -606,7 +607,7 @@ def test_ledger_guard_allows_batch_inside_cap_and_margin(tmp_path, monkeypatch):
     assert status["videos_done"] == 2
     assert status["audio_minutes"] == 2.0
     assert status["route_used"] == "direct"
-    assert status["run_id"] == os.environ.get("GITHUB_RUN_ID", "")
+    assert status["run_id"] == "53181508722"
 
 
 def test_both_audio_routes_failing_whole_batch_ends_as_skipped(tmp_path, monkeypatch):
