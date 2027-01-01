@@ -2,7 +2,8 @@ name: Claims daily extract
 
 # Daily 10:00 UTC (after the 06:00 YouTube daily and 07:00 blog daily):
 # run the deterministic rule-based claim extractor over stored transcripts and
-# written posts, commit data/claims, upload a short summary. No secrets needed.
+# written posts, rebuild docs/evidence-gaps.md from the updated store, commit
+# data/claims and the report, upload a short summary. No secrets needed.
 # One job only; total jobs in the repo = 5 (existing) + 1 (this) = 6 (under 8).
 
 on:
@@ -103,6 +104,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
 
+      - name: Rebuild evidence-gaps report
+        run: uv run --frozen python scripts/scoring/build_evidence_gaps.py
+
       - name: Write summary
         if: always()
         shell: bash
@@ -132,13 +136,12 @@ jobs:
           retention-days: 14
 
       - name: Commit data changes
-        if: always()
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/claims
+          git add data/claims docs/evidence-gaps.md
           if git diff --cached --quiet; then
             echo "No data changes to commit."
             exit 0

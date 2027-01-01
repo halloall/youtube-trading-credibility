@@ -1,8 +1,9 @@
 name: Data freshness check
 
-# Daily 13:00 UTC and manual dispatch: check that stored daily equities and
-# BTC 5m data are fresh. Read-only, no secrets. One job; repo total = 6 + 1 = 7
-# jobs (under the 8-job limit).
+# Daily 13:00 UTC and manual dispatch: check that stored daily equities are
+# fresh and forward price fingerprints match; BTC 5m age is reported but not
+# enforced (manual refresh only). Read-only, no secrets. One job; repo total =
+# 6 + 1 = 7 jobs (under the 8-job limit).
 
 on:
   schedule:
