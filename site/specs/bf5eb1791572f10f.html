@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec bf5eb1791572f10f — 投机实验室 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="139">Scorecard computed on <strong>2027-01-01</strong> · <strong>139</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec bf5eb1791572f10f — 从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>bf5eb1791572f10f</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/UCjQfmtuNPsHXVMhK74hFpog.html">投机实验室</a></dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>BTC-USD</dd></div>
+<div><dt>Timeframe</dt><dd>4h</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/bf5eb1791572f10f.html">bf5eb1791572f10f claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/bf5eb1791572f10f.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: bf5eb1791572f10f
+channel: 投机实验室
+title: &#x27;从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略
+  #btc #流动性策略&#x27;
+source_url: https://www.youtube.com/watch?v=3Xfb-U-E5iQ
+source_type: video
+status: ready
+rule_source: mixed
+direction_source: inferred
+asset: BTC-USD
+venue: binance_btc
+timeframe: 4h
+data:
+  start: &#x27;2017-08-17T00:00:00Z&#x27;
+  end: null
+side: long
+entry_timing: next_open
+entry:
+- block: pullback
+  basis: &#x27;Cluster representative rule: 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转
+    取决于结构是否被破坏 Plain default nearest swing support/resistance with a 20-bar lookback.&#x27;
+  target: level
+  level: auto
+  lookback: 20
+  ma_type: sma
+  ma_period: 20
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: &#x27;Cluster representative stop rule: 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会
+    小时间周期的作用 Plain default: signal-bar extreme stop (the claim gives no exact executable
+    numeric price level).&#x27;
+target:
+  block: r_ladder
+  basis: &#x27;Cluster representative target rule: 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性
+    也就是前一个波段的高点或低点 Plain default target: 2R because the claim gives a relative price
+    level, not an executable fixed target.&#x27;
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  tick_value: 0.01
+  cost_bps_side: 5.0
+notes:
+- Generated automatically from the top claim cluster representative.
+- &#x27;Cluster repeat_count: 2.&#x27;
+- &#x27;Source videos: 1; latest claim date: unknown.&#x27;
+- Breakout and pullback were stated together; kept the pullback resume entry.
+- Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- Target uses a relative price level; plain default 2R target used in basis.
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

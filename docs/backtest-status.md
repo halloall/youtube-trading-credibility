@@ -1,5 +1,34 @@
 # Backtest status and blocked-spec reports (2027-01-01; 14-cluster verification)
 
+## Gray-channel and promoted-channel blocked-spec review (2027-01-01): 0 unblocked, 238 still blocked
+
+**Counts before and after.** Current `main` (`db3de7b81b`) has **440 specs = 200 done / 2 no signal / 238 blocked / 0 not run**. The prompt's 232-blocked snapshot predates `d1c7ddc10`, which added 8 specs (2 done, 6 blocked). This pass reviewed the **18 blocked specs on gray channels**, including the five promoted channels, in order; **0 specs qualified to unblock**, so the blocked count is **238 -> 238** and **0 backtests ran**. `Data Trader` and `交易倫 - AT` have 0 blocked specs; the other 12 gray channels also have none. The 220 blocked specs on black-band channels were not changed in this pass. No threshold, cap, cost, cron, score weight or band cutoff changed; no paid data or login was used; no plain `GC`, `SI`, `HG`, `NG`, `ZB`, `ZN`, `6E` or `6J` contract and no dropped symbol was used.
+
+**Why the 18 stay blocked (one line each).**
+
+| Spec | Channel | Asset / timeframe | Why it stays blocked |
+| --- | --- | --- | --- |
+| `2c17b7a89f8ed380` | Whitman Trading | SPY / 1d | Needs a numeric RSI cutoff, RSI period, average-volume window and the stored 503-stock survivor list, plus an RSI rank screen that the engine does not have. |
+| `2ca45b3143b693a1` | Whitman Trading | SPY / 1d | Gap filter and 25-day hold are quoted, but the same RSI/volume numbers and 503-stock list are missing and the engine has no RSI rank screen. |
+| `510c713562a21104` | Whitman Trading | SPY / 1d | Duplicate extraction of an exit Q&A from the oversold-bounce post; it has no standalone entry rule and its short direction contradicts the long-only source. |
+| `c9a1ebcb3045e4bb` | Whitman Trading | BTC / 1d | Comparison quote only; it states no Donchian 20/20 entry or exit, which are already tested by `2d875f4789aa124c`. |
+| `fee8ae8a0b51d4f0` | Whitman Trading | MSFT / 1d | Full order-block rule is in the stored post, but the exact 508-stock tested universe and its whole-candle retest, 3R dynamic-risk target and next-open exit blocks are not in the repo; the claim quote is only Apple/Microsoft examples. |
+| `580589a7dfcb1b44` | The Inner Circle Trader | NQ / no timeframe | Discretionary trade-review commentary around a hindsight gap; it states no timeframe, repeatable entry, stop or target. |
+| `73e9d41f62ddd389` | The Inner Circle Trader | NQ / no timeframe | Discretionary imbalance commentary; NQ 15m bars exist, but the quote gives no timeframe, entry, stop or target. |
+| `775eef2485eeb021` | The Inner Circle Trader | QQQ / no timeframe | Retrospective hypothetical quote with no timeframe or repeatable entry, and the title names NQ futures while the claim stores QQQ. |
+| `c1b5c8050ffccf71` | Trade with Pat | EURAUD / no timeframe | Quote gives absolute entry, target and stop prices but no creator-stated timeframe; EURAUD daily bars exist, but no engine block supports absolute price-level limit/stop/target orders and choosing daily would invent the timeframe. |
+| `06510f62dace7168` | 已泰 | SPY/QQQ/EURUSD / 1h | Direction is missing, wedge geometry and volume expansion have no numeric definition, and no wedge or base-height measured-move block exists; the article worked example is QQQ 1h. |
+| `0a40d9d2b2e36534` | 已泰 | EURUSD / 15m | Quote is only a generic support/resistance explanation with no trigger, stop or target; the article's support/resistance rules are 4h/daily while 15m belongs to a different London-breakout strategy. |
+| `1685cf36fe43c450` | 已泰 | QQQ / 1d | QQQ/SQQQ hedge example gives no QQQ entry, stop or target, SQQQ bars are not stored, and the $5,000 hedge size is an example rather than a sizing rule. |
+| `656a5c6645cfa930` | 已泰 | EURUSD / 1h | Pullback rule stays inside ranges/options (3-4 swings, 2-3 pips, close full or half and trail, three trigger candles) with no creator-stated default and no buffered swing-low stop or pin-bar block. |
+| `9d3c02db643496d5` | 已泰 | SPY / 5m | "Trend day" has no objective definition, 9 vs 21 EMA is unresolved, and first-30-minute direction and MACD histogram "building or flat" have no numeric rules. |
+| `efd22f7a0fe6a899` | 已泰 | EURUSD / 1h | Single replay-journal example with fixed historical prices; "established uptrend" and the pin bar are not quantified and the engine has no pin-bar entry or prior-swing-low stop block. |
+| `770726ef600ab7de` | Laofeng Trading | NQ / no timeframe | Discretionary multi-timeframe ICT review with no fixed timeframe, side or entry and a conditional 70-90 point stop, so any FVG wait, stop or timeframe choice would be invented. |
+| `aaa1f0e18e509eea` | Financial Wisdom | MRVL / 1d | MRVL is an April 1 example; the five-minute breakout level and "stabilized near nine EMA" trigger are unquantified, and stored MRVL 5m starts 2026-10-07 so the example window is not covered. |
+| `fb8c15a17904ee0f` | Financial Wisdom | MRVL / 1d | Five-minute breakout near nine EMA has no breakout level, direction or definition of "stabilized"; stored MRVL 5m starts 2026-10-07 and does not cover the April example. |
+
+**Checks.** No new engine block was added: every missing rule still needs a numeric value, pattern definition or universe the creator did not state. Stored free series checked include SPY/QQQ 1d and 5m, EURAUD 1d, MRVL 1d/1h/5m (5m starts 2026-10-07), NQ 1m/5m/15m/1h/1d and GLD/NQ rows relevant to other channels; data availability does not fix the missing rule fields above. Scorecards were rebuilt and stay **24 channels, 18 gray / 6 black / 0 red at both 5 bp and 2 bp per side**, N = **200**, **139** counted rules, **107,683** counted trades, passes **56 at 5 bp / 71 at 2 bp / 56 both**. Site output was rebuilt; no green spec was added this turn, so no new green spec rests on an invented number.
+
 ## MACD triple-divergence timeframe test (2027-01-01): 5m added beside 4h + 15m + daily + 1h; all five lose, 137 counted rules, N = 198
 
 **What changed.** Added rule-card spec `b0bbaed167d70704` (BTC-USD 5m) for the same 投机实验室 MACD triple-divergence rule as existing `a5db66a995619ea6` (4h), `0ea51420353dde27` (15m), `291adf25ce37f936` (1d) and `cbfc32a8f262d12a` (1h). It copies the existing rule text, stops (`signal_bar_extreme`), target (`r_ladder` 1.1R full exit), exit (`[]`), side (`both`), entry timing (`next_open`), sizing (1% risk, 1x cap), fee (0.05% / 5 bp headline; 2 bp optimistic) and 1-tick slippage; entry, side and hold logic are identical across all five timeframes. No rule field was unstated at a new timeframe, so no new interpretation or default was added. The 5m spec is a spec-only extension: the stored claim index has no separate 5m claim record for video `XGprSA41GNA`, so it uses that stored video and rule card with no new claim record. No threshold, cap, fee rate, weight or band cutoff changed.
