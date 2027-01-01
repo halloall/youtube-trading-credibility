@@ -1,6 +1,7 @@
 name: YouTube backfill (schedule + manual)
 
-# Scheduled every 4 hours: one 90-minute whisper audio batch, then exit.
+# Scheduled every 4 hours: one whisper batch sized to the 300-minute wall window
+# (360-minute job limit minus a 60-minute safety margin), then exit.
 # Manual workflow_dispatch: backfill uploads + transcripts for selected channels/months.
 # One job only; the shared concurrency group keeps the YouTube pipeline at 1 parallel job.
 
@@ -82,13 +83,13 @@ on:
         required: false
         type: string
       whisper_max_audio_minutes:
-        description: "Whisper audio-time batch size in minutes (default 90; clips >90 min videos to 45 min)"
-        default: "90"
+        description: "Whisper audio-time cap in minutes (0 = wall window only; default 0; clips >90 min videos to 45 min)"
+        default: "0"
         required: false
         type: string
       whisper_max_wall_minutes:
-        description: "Whisper batch wall-clock window in minutes; audio minutes are derived from the measured realtime factor (default 30; 0 = audio cap only)"
-        default: "30"
+        description: "Whisper batch wall-clock window in minutes; audio minutes are derived from the measured realtime factor (default 300 = 360 min job limit minus 60 min safety margin; 0 = audio cap only)"
+        default: "300"
         required: false
         type: string
       resume:
@@ -164,6 +165,19 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-${{ runner.os }}-v1
 
+      - name: Prepare whisper audio cache directory
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        run: mkdir -p data/youtube/audio_cache
+
+      - name: Restore whisper audio cache (resume after a stop)
+        if: github.event_name == 'schedule' || inputs.source == 'whisper'
+        uses: actions/cache@v4
+        with:
+          path: data/youtube/audio_cache
+          key: whisper-audio-cache-${{ github.run_id }}
+          restore-keys: |
+            whisper-audio-cache-
+
       - name: Install Python with uv and sync dependencies
         run: |
           uv python install "$PYTHON_VERSION"
@@ -194,8 +208,8 @@ jobs:
                 --proxy-max-tries "${{ (github.event_name == 'schedule' && '8') || inputs.proxy_max_tries || '8' }}"
                 --proxy-pool-size "${{ (github.event_name == 'schedule' && '120') || inputs.proxy_pool_size || '120' }}"
                 --whisper-max "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max || '0' }}"
-                --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '90') || inputs.whisper_max_audio_minutes || '90' }}"
-                --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '30') || inputs.whisper_max_wall_minutes || '30' }}"
+                --whisper-max-audio-minutes "${{ (github.event_name == 'schedule' && '0') || inputs.whisper_max_audio_minutes || '0' }}"
+                --whisper-max-wall-minutes "${{ (github.event_name == 'schedule' && '300') || inputs.whisper_max_wall_minutes || '300' }}"
                 ${{ ((github.event_name == 'schedule' || inputs.resume) && '--resume') || '' }}
                 --upgrade-ytdlp-on-fail)
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.whisper }}" = "true" ]; then args+=(--whisper); fi
