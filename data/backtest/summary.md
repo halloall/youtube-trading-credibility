@@ -1,7 +1,7 @@
 # Backtest summary
 
-Generated: 2027-01-01T10:53:59+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
+Generated: 2027-01-01T18:59:38+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 440; done: 200; no signal: 2; blocked: 238; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -120,6 +120,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | f6f28751b9f7c62d | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 478 | 38 | 434 | 43.78% | 0.80 | -25.96% | 28.58% | 57.0% | 62.0% | -19.07% | -8.84% | done | default | 5 | 0.92 | -10.76% | 14.96% | 57.0% | 63.5% | -7.16% | -4.27% |
 | 981c07f15210dfa6 | Financial Wisdom | QQQ | monthly | quoted | quoted | 231 | 0 | 27 | 44.44% | 7.57 | 615.58% | 36.81% | 56.0% | 71.5% | 167.10% | 168.85% | done | literal | 5 | 7.75 | 626.94% | 36.68% | 56.0% | 71.5% | 170.43% | 169.91% |
 | acac1e17008be39c | Algomatic Trading Database | ES=F | 1d | mixed | quoted | 360 | 12 | 348 | 30.17% | 0.77 | -25.05% | 25.52% | 56.0% | 81.5% | -22.23% | -3.63% | done | literal | 5 | 0.92 | -8.34% | 13.18% | 56.0% | 87.0% | -10.27% | 2.16% |
+| bf5eb1791572f10f | 投机实验室 | BTC-USD | 4h | mixed | inferred | 1313 | 0 | 872 | 36.58% | 0.98 | -8.39% | 23.39% | 55.0% | 100.0% | 14.18% | -19.77% | done | literal | 5 | 1.05 | 32.96% | 17.81% | 55.0% | 100.0% | 43.80% | -7.54% |
 | 38c841fa9b3a680e | 罗尼交易指南 | BTC-USD | 4h | mixed | quoted | 3606 | 0 | 11 | 27.27% | 198.25 | 1371.50% | 77.05% | 53.5% | 99.5% | 1936.33% | -15.15% | done | default | 5 | 209.79 | 1378.67% | 77.04% | 53.5% | 99.5% | 1946.24% | -13.59% |
 | 60ed419f58f29bf4 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | 53.0% | -27.77% | -24.72% |
 | 87b1d8fd9b58ec79 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | 53.0% | -27.77% | -24.72% |
@@ -165,6 +166,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | 38ed21c7199c673e | 已泰 | EURUSD | 4h | mixed | quoted | 185 | 19 | 131 | 0.00% | 0.00 | -90.53% | 90.53% | 31.0% | 0.0% | -83.57% | -42.38% | done | literal | 5 | 0.00 | -89.78% | 89.78% | 31.0% | 0.0% | -82.58% | -41.34% |
 | 9f0f91ea1eff81ac | Quantified Strategies | QQQ | 5m | quoted | quoted | 136 | 0 | 136 | 63.24% | 0.48 | -15.32% | 16.11% | 31.0% | 30.0% | -7.98% | -7.98% | done | literal | 5 | 0.71 | -8.11% | 10.03% | 31.0% | 30.0% | -2.64% | -5.63% |
 | fd06d3e616e2bb2a | Quantified Strategies | SPY | 1d | mixed | quoted | 488 | 45 | 439 | 48.29% | 0.82 | -28.96% | 35.05% | 31.0% | 41.5% | -21.53% | -9.47% | done | default | 5 | 0.92 | -13.42% | 25.61% | 31.0% | 41.5% | -9.60% | -4.23% |
+| 112753a266df1794 | 投机实验室 | QQQ | 1d | mixed | quoted | 722 | 82 | 264 | 27.27% | 0.73 | -32.33% | 34.49% | 30.0% | 13.5% | -30.62% | -2.46% | done | literal | 5 | 0.81 | -22.81% | 26.97% | 30.0% | 18.0% | -23.92% | 1.46% |
 | 26d5c0d8ef27f1b8 | Quantified Strategies | GLD | 1d | mixed | quoted | 617 | 130 | 419 | 30.55% | 0.82 | -33.44% | 38.18% | 30.0% | 15.0% | -24.24% | -12.15% | done | default | 5 | 0.91 | -16.52% | 28.27% | 30.0% | 24.0% | -10.70% | -6.52% |
 | 03f9535c9f3f7d33 | 投机实验室 | QQQ | 1d | mixed | inferred | 2254 | 45 | 776 | 35.70% | 0.94 | -19.98% | 53.14% | 29.0% | 87.0% | -27.05% | 9.36% | done | literal | 5 | 1.03 | 11.33% | 49.39% | 29.0% | 87.0% | -8.60% | 21.43% |
 | be1aea9a1e1d6fef | 投机实验室 | QQQ | 5m | mixed | quoted | 1276 | 10 | 646 | 29.26% | 0.49 | -52.85% | 52.85% | 28.5% | 4.0% | -41.89% | -18.86% | done | literal | 5 | 0.70 | -30.54% | 31.15% | 28.5% | 5.0% | -24.22% | -8.34% |
@@ -247,6 +249,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | 20b226096625e9ae | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 21d287080f1fc529 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 22114ca0e58188ff | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| 2394bc67b18b7e39 | 投机实验室 | NQ | 5m | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 23ab820e82e2e962 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 24079844098813ae | Quantified Strategies | QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 25df7b25bb46ab8f | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -311,6 +314,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | 6a22e371a10acab1 | 投机实验室 | BTC | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 6bcc23ad2e3b959c | 投机实验室 | TSLA | weekly | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 6bfc9527805424f0 | Algomatic Trading Database | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| 6cfaa7badadffa98 | 投机实验室 | GOLD | 1m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 6d22629753820372 | The Rumers | — | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 6d2d37c2099ab0f1 | The Rumers | META | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 6e4d703c654981c1 | 投机实验室 | QQQ | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -356,6 +360,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | 977cced420f866c0 | 投机实验室 | QQQ | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 97b185bb14f4d296 | 投机实验室 | — | weekly | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 981f993b53252bfe | Quantified Strategies | QQQ | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| 99bbc62da4f8d46e | 投机实验室 | SPY | 1d | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 9ba4ba09b0d19c74 | Quantified Strategies | QQQ | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 9cf3bd72ebe969ea | 投机实验室 | — | 1m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 9d0617ff3d1b389d | 投机实验室 | ES=F | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -382,7 +387,9 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | b998bd3bfdc8412c | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | b9e4267e3ba95657 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | ba1d93ebe1fd19db | 投机实验室 | — | 5m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| bcd863156adcee88 | 投机实验室 | BTC | 15m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | bf41de2ae5001ed0 | The Rumers | — | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| bf497850a62a8caa | 投机实验室 | — | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c1b5c8050ffccf71 | Trade with Pat | EURAUD | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c3032ba381a1b763 | 投机实验室 | AMD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | c3533c6ccf4afa5a | The Rumers | ES=F | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -399,6 +406,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 | ccf613cd5d54e205 | 投机实验室 | BTC | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | ce1d765fa6135c04 | 投机实验室 | BTC | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | d0257dfadc332837 | The Rumers | RKLB | — | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
+| d1017bbd67f6c7a7 | 投机实验室 | BTC | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | d107a6244f95cd06 | Quantified Strategies | BTC-USD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | d30d097c57720926 | 投机实验室 | GOLD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | d4c4f5cf5a775553 | 罗尼交易指南 | GOLD | 4h | quoted | inferred | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -485,6 +493,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 - `20b226096625e9ae` [rule]: 2027-01-01: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period, the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
 - `21d287080f1fc529` [rule]: 2027-01-01: The quote defines the band from the 25-day average daily high-low range and the 10-day high minus that band, but gives no band multiplier; the only range_band_ibs block requires range_mult, and defaults.py has no default for it.
 - `22114ca0e58188ff` [rule]: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- `2394bc67b18b7e39` [rule]: Direction is missing and cannot be inferred from the entry rule.
 - `23ab820e82e2e962` [rule]: 2027-01-01: The post states a three-day RSI study with a next-open entry and a close-based recovery exit, but gives neither the oversold entry threshold nor the recovery exit level.
 - `24079844098813ae` [rule]: 2027-01-01: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.
 - `25df7b25bb46ab8f` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
@@ -555,6 +564,8 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 - `6a22e371a10acab1` [rule]: 2027-01-01: Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented.
 - `6bcc23ad2e3b959c` [rule]: 2027-01-01: The quote gives only a 1% account-risk sizing example and a 5% ADR filter, not an entry base, breakout trigger or price stop level; percent_from_entry exists but no stop percentage is stated.
 - `6bfc9527805424f0` [rule]: 2027-01-01: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
+- `6cfaa7badadffa98` [data]: No stored '1m' data for GLD; the engine has no intraday series for this asset.
+  - needed: GLD 1m bars for the rule window.
 - `6d22629753820372` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `6d2d37c2099ab0f1` [both]: 2027-01-01: META 5m bars are not stored (free Yahoo 5m history is limited to 60 days), the ATR period is not stated, and the stop/target include daily-high/low and VWAP/2:1 alternatives.
   - needed: META 5m OHLCV bars
@@ -605,6 +616,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 - `977cced420f866c0` [rule]: 2027-01-01: The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges.
 - `97b185bb14f4d296` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `981f993b53252bfe` [rule]: 2027-01-01: The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.
+- `99bbc62da4f8d46e` [rule]: No existing backtest exit condition matches the claim target rule (close).
 - `9ba4ba09b0d19c74` [rule]: 2027-01-01: The quote states a 5-day hold after inclusion and the context gives the entry rules, but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
 - `9cf3bd72ebe969ea` [rule]: 2027-01-01: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
 - `9d0617ff3d1b389d` [rule]: 2027-01-01: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
@@ -631,7 +643,9 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 - `b998bd3bfdc8412c` [rule]: 2027-01-01: Scan-universe fields missing: the quote names discretionary "hottest liquid sectors" (with quantum computing and AI as examples) and a watchlist of stocks that volume-spiked then consolidated, but gives no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule. Missing: fixed universe, rank, max_holdings, rebalance.
 - `b9e4267e3ba95657` [rule]: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - `ba1d93ebe1fd19db` [rule]: 2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
+- `bcd863156adcee88` [rule]: Entry sentence describes market behavior but gives no executable buy or sell action.
 - `bf41de2ae5001ed0` [rule]: 2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
+- `bf497850a62a8caa` [rule]: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `c1b5c8050ffccf71` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `c3032ba381a1b763` [rule]: 2027-01-01: The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
 - `c3533c6ccf4afa5a` [rule]: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
@@ -650,6 +664,7 @@ Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 - `ccf613cd5d54e205` [rule]: 2027-01-01: The quote compares hit rates for an any-day entry control and says its stop and exit follow the outside-bar system; it does not state an executable entry, stop or exit rule of its own, and defaults.py has no any-day stop/exit values.
 - `ce1d765fa6135c04` [rule]: 2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
 - `d0257dfadc332837` [rule]: 2027-01-01: The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.
+- `d1017bbd67f6c7a7` [rule]: Entry rule is only a generic mention with no executable condition.
 - `d107a6244f95cd06` [rule]: 2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
 - `d30d097c57720926` [rule]: 2027-01-01: The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement); no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.
 - `d4c4f5cf5a775553` [data]: No stored '4h' data for GLD; the engine has no intraday series for this asset.
