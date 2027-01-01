@@ -594,3 +594,19 @@ stored: AAPL flip 363.3772 (359.6110..367.7987), META 699.3831
 (699.0959..701.9583), TSLA 394.1549 (393.4423..395.9520); SPY
 call 14,701,262,785.22 / put -28,666,964,014.79 / OI 16,453,886; NDX
 call 5,954,642,637.98 / put -6,715,456,651.91 / OI 189,602.
+
+**NDX sign check (2027-01-01).** Units and the sign convention are not the
+cause: CBOE spot 27,264.3613 versus Bullflow spot 27,240.23 changes the net
+by 0.2%; NDX and NDXP both use the $100 multiplier; and all 12 Bullflow
+top-strike signs match our NDX-root signs (calls positive, puts negative).
+Our chain matches `_NDX.json` exactly (14,766 contracts, 45 expiries,
+189,602 OI; call OI 77,893, put OI 111,709) with no dropped series, but the
+raw file holds two roots stored under symbol NDX: standard NDX (3,348
+contracts, 15 expiries from 2027-01-15, 397 strikes, 125,307 OI) and
+PM-settled NDXP weeklys (11,418 contracts, 32 expiries, 64,295 OI).
+Bullflow's 15-expiry, 396-strike, 1,673-pair metadata matches NDX only.
+NDX gives call GEX +4.0665B, put GEX -3.2333B, net +0.8333B; NDXP adds
+call +1.8881B, put -3.4822B, net -1.5941B (0DTE 2026-12-31 alone -0.7874B),
+giving our stored -0.7608B versus Bullflow +0.5889B. Positive is plausible
+for NDX-only because call gamma outweighs put gamma; negative is plausible
+for both roots because NDXP puts dominate. Stored NDX values stay unchanged.
