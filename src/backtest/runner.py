@@ -172,6 +172,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     m = result["metrics"]
     bench = result["benchmark"]
     rc = result["random_control"]
+    mrc = result.get("matched_exit_random_control") or {}
     wf = result["walk_forward"]
     yearly = result["yearly"]
     trades = result["trades"]
@@ -222,6 +223,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     if low_sc:
         lm = low_sc.get("metrics", {})
         lrc = low_sc.get("random_control", {}).get("total_return", {})
+        lmrc = low_sc.get("matched_exit_random_control", {}).get("total_return", {})
         lwf = low_sc.get("walk_forward", {})
         lis = lwf.get("in_sample", {}).get("metrics", {})
         loos = lwf.get("out_of_sample", {}).get("metrics", {})
@@ -230,6 +232,7 @@ def render_markdown(result: dict[str, Any]) -> str:
             f"win rate {_pct(lm.get('win_rate'))}, profit factor {_pf(lm.get('profit_factor'))}, "
             f"total return {_pct(lm.get('total_return'))}, max drawdown {_pct(lm.get('max_drawdown'))}, "
             f"random-control percentile {_num(None if lrc.get('percentile') is None else 100.0 * lrc['percentile'], 1)}%, "
+            f"matched-exit percentile {_num(None if lmrc.get('percentile') is None else 100.0 * lmrc['percentile'], 1)}%, "
             f"in-sample {_pct(lis.get('total_return'))}, out-of-sample {_pct(loos.get('total_return'))}."
         )
         lines.append("")
@@ -237,14 +240,15 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append("")
         lines.append("Headline stays the published number. A rule that only works at 2 bp per side is not a good rule.")
         lines.append("")
-        lines.append("| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | In-sample return | Out-of-sample return | Total fees |")
-        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        lines.append("| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | Matched-exit percentile | In-sample return | Out-of-sample return | Total fees |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         for label, sc in (
             (f"{_num(cost_bps, 0)} bp + 1 tick (headline)", scenarios.get(cost_scenario_key(cost_bps), {})),
             (f"{_num(LOW_COST_BPS_SIDE, 0)} bp + 1 tick (optimistic)", low_sc),
         ):
             sm = sc.get("metrics", {})
             src = sc.get("random_control", {}).get("total_return", {})
+            smrc = sc.get("matched_exit_random_control", {}).get("total_return", {})
             swf = sc.get("walk_forward", {})
             sis = swf.get("in_sample", {}).get("metrics", {})
             soos = swf.get("out_of_sample", {}).get("metrics", {})
@@ -255,6 +259,7 @@ def render_markdown(result: dict[str, Any]) -> str:
                 _pct(sm.get("total_return")),
                 _pct(sm.get("max_drawdown")),
                 _num(None if src.get("percentile") is None else 100.0 * src["percentile"], 1),
+                _num(None if smrc.get("percentile") is None else 100.0 * smrc["percentile"], 1),
                 _pct(sis.get("total_return")),
                 _pct(soos.get("total_return")),
                 _num(sc.get("total_fees"), 2),
@@ -273,6 +278,14 @@ def render_markdown(result: dict[str, Any]) -> str:
         f"(p05 {_pct(rc_ret.get('p05'))} .. p95 {_pct(rc_ret.get('p95'))}); actual result is at percentile "
         f"{_num(None if rc_ret.get('percentile') is None else 100.0 * rc_ret['percentile'], 1)} of random runs; "
         f"random median win rate {_pct(rc_wr.get('median'))}."
+    )
+    mrc_ret = mrc.get("total_return", {})
+    mrc_wr = mrc.get("win_rate", {})
+    lines.append(
+        f"- **Matched-exit random-entry control ({mrc.get('runs', 'n/a')} runs):** random median total return {_pct(mrc_ret.get('median'))} "
+        f"(p05 {_pct(mrc_ret.get('p05'))} .. p95 {_pct(mrc_ret.get('p95'))}); actual result is at matched-exit percentile "
+        f"{_num(None if mrc_ret.get('percentile') is None else 100.0 * mrc_ret['percentile'], 1)} of random runs; "
+        f"random median win rate {_pct(mrc_wr.get('median'))}. This control uses the rule's own stop, target, trail and time/session exits."
     )
     is_m = wf["in_sample"]["metrics"]
     oos_m = wf["out_of_sample"]["metrics"]
@@ -487,6 +500,40 @@ def render_markdown(result: dict[str, Any]) -> str:
         ]
         lines.append("| " + " | ".join(cells) + " |")
     lines.append("")
+    if mrc:
+        lines.append(f"## Matched-exit random-entry control ({mrc.get('runs')} runs)")
+        lines.append("")
+        lines.append(
+            f"Method: {mrc.get('method')} Seed: {mrc.get('seed')}. "
+            f"Positive random runs: {mrc.get('positive_runs')}/{mrc.get('runs')}."
+        )
+        lines.append(
+            "Each random entry uses the same draw as the random-entry control above, but exits with the rule's own stop, target, trailing stop and time/session exits. "
+            "Percentile = share of matched-exit random runs at or below the actual result."
+        )
+        lines.append("")
+        lines.append("| Metric | Actual | Matched mean | Matched median | Matched p05 | Matched p95 | Percentile |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for label, key, formatter in (
+            ("Total return", "total_return", _pct),
+            ("Win rate", "win_rate", _pct),
+            ("Profit factor", "profit_factor", _pf),
+            ("Expectancy (R)", "expectancy_R", _num),
+            ("Max drawdown", "max_drawdown", _pct),
+        ):
+            s = mrc.get(key, {})
+            pct = None if s.get("percentile") is None else 100.0 * s["percentile"]
+            cells = [
+                label,
+                formatter(s.get("actual")),
+                formatter(s.get("mean")),
+                formatter(s.get("median")),
+                formatter(s.get("p05")),
+                formatter(s.get("p95")),
+                "—" if pct is None else f"{pct:.1f}%",
+            ]
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
     lines.append(f"## Trades ({len(trades)})")
     lines.append("")
     lines.append("All fills include the spec's fees and adverse slippage; R is net PnL divided by initial stop risk in dollars (notional capped at 1x equity).")
@@ -546,6 +593,7 @@ SUMMARY_COLUMNS = [
     "total_return",
     "max_drawdown",
     "random_control_percentile",
+    "matched_exit_random_control_percentile",
     "in_sample_return",
     "out_of_sample_return",
     "status",
@@ -557,6 +605,7 @@ SUMMARY_COLUMNS = [
     "low_cost_total_return",
     "low_cost_max_drawdown",
     "low_cost_random_control_percentile",
+    "low_cost_matched_exit_random_control_percentile",
     "low_cost_in_sample_return",
     "low_cost_out_of_sample_return",
 ]
@@ -584,12 +633,14 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; no signal: {summary.get('no_signal_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |",
-        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | matched-exit percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp matched-exit percentile | 2bp in-sample return | 2bp out-of-sample return |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in summary.get("specs", []):
         pct = row.get("random_control_percentile")
         pct_text = "—" if pct is None else f"{100.0 * float(pct):.1f}%"
+        mpct = row.get("matched_exit_random_control_percentile")
+        mpct_text = "—" if mpct is None else f"{100.0 * float(mpct):.1f}%"
         cells = [
             str(row.get("claim_id") or "—"),
             str(row.get("channel") or "—"),
@@ -605,6 +656,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             _pct(row.get("total_return")),
             _pct(row.get("max_drawdown")),
             pct_text,
+            mpct_text,
             _pct(row.get("in_sample_return")),
             _pct(row.get("out_of_sample_return")),
             str(row.get("status") or "—"),
@@ -614,6 +666,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
             _pct(row.get("low_cost_total_return")),
             _pct(row.get("low_cost_max_drawdown")),
             "—" if row.get("low_cost_random_control_percentile") is None else f"{100.0 * float(row['low_cost_random_control_percentile']):.1f}%",
+            "—" if row.get("low_cost_matched_exit_random_control_percentile") is None else f"{100.0 * float(row['low_cost_matched_exit_random_control_percentile']):.1f}%",
             _pct(row.get("low_cost_in_sample_return")),
             _pct(row.get("low_cost_out_of_sample_return")),
         ]
@@ -684,6 +737,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
             m = res.get("metrics", {})
             bench = res.get("benchmark", {})
             rc = res.get("random_control", {}).get("total_return", {})
+            mrc = res.get("matched_exit_random_control", {}).get("total_return", {})
             wf = res.get("walk_forward", {})
             is_m = wf.get("in_sample", {}).get("metrics", {})
             oos_m = wf.get("out_of_sample", {}).get("metrics", {})
@@ -706,6 +760,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                     "total_return": m.get("total_return"),
                     "max_drawdown": m.get("max_drawdown"),
                     "random_control_percentile": rc.get("percentile"),
+                    "matched_exit_random_control_percentile": mrc.get("percentile"),
                     "in_sample_return": is_m.get("total_return"),
                     "out_of_sample_return": oos_m.get("total_return"),
                     "wins": m.get("wins"),
@@ -731,6 +786,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
             if low:
                 lm = low.get("metrics", {})
                 lrc = low.get("random_control", {}).get("total_return", {})
+                lmrc = low.get("matched_exit_random_control", {}).get("total_return", {})
                 lwf = low.get("walk_forward", {})
                 lis_m = lwf.get("in_sample", {}).get("metrics", {})
                 loos_m = lwf.get("out_of_sample", {}).get("metrics", {})
@@ -741,6 +797,7 @@ def update_summary(root: str | Path) -> dict[str, Any]:
                         "low_cost_total_return": lm.get("total_return"),
                         "low_cost_max_drawdown": lm.get("max_drawdown"),
                         "low_cost_random_control_percentile": lrc.get("percentile"),
+                        "low_cost_matched_exit_random_control_percentile": lmrc.get("percentile"),
                         "low_cost_in_sample_return": lis_m.get("total_return"),
                         "low_cost_out_of_sample_return": loos_m.get("total_return"),
                     }
@@ -795,6 +852,7 @@ def _cost_scenario_payload(analysis: dict[str, Any], *, include_trade_series: bo
         "metrics": analysis["metrics"],
         "benchmark": analysis["benchmark"],
         "random_control": analysis["random_control"],
+        "matched_exit_random_control": analysis.get("matched_exit_random_control"),
         "walk_forward": analysis["walk_forward"],
         "yearly": analysis["yearly"],
         "total_fees": sum(float(t.get("fees") or 0.0) for t in trades),
@@ -915,6 +973,7 @@ def build_result(
         "metrics": analysis["metrics"],
         "benchmark": analysis["benchmark"],
         "random_control": analysis["random_control"],
+        "matched_exit_random_control": analysis.get("matched_exit_random_control"),
         "walk_forward": analysis["walk_forward"],
         "yearly": analysis["yearly"],
         "trades": analysis["trades"],

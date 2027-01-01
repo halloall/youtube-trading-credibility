@@ -131,6 +131,71 @@
           "percentile": 0.81
         }
       },
+      "matched_exit_random_control": {
+        "runs": 200,
+        "seed": 20261229,
+        "trade_count": 586,
+        "method": "Random entry bars drawn uniformly in the same window with the actual pair-leg side mix and hold-time multiset; same equal-dollar leg returns, fees and slippage; no stop/target; compounded in entry-date order. Matched-exit control: pair/sequential specs use the same pair or leg exit schedule; there is no stop/target/time exit to recompute.",
+        "positive_runs": 112,
+        "positive_run_rate": 0.56,
+        "profit_factor_infinite_runs": 0,
+        "total_return": {
+          "count": 200,
+          "mean": 0.23490210817835447,
+          "median": 0.08485397257611749,
+          "p05": -0.5113713488720013,
+          "p95": 1.3709407233566542,
+          "min": -0.7416390494164921,
+          "max": 3.3186553761842132,
+          "actual": -0.3942542653041651,
+          "percentile": 0.15
+        },
+        "win_rate": {
+          "count": 200,
+          "mean": 0.4970733788395904,
+          "median": 0.4974402730375427,
+          "p05": 0.4658703071672355,
+          "p95": 0.5273037542662116,
+          "min": 0.447098976109215,
+          "max": 0.5443686006825939,
+          "actual": 0.447098976109215,
+          "percentile": 0.005
+        },
+        "profit_factor": {
+          "count": 200,
+          "mean": 1.0321181642302173,
+          "median": 1.0225601854730664,
+          "p05": 0.813209496382947,
+          "p95": 1.2785709869352266,
+          "min": 0.6759546066451926,
+          "max": 1.586846796646755,
+          "actual": 0.8569254708960461,
+          "percentile": 0.105
+        },
+        "expectancy_R": {
+          "count": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "p05": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "actual": null,
+          "percentile": null
+        },
+        "max_drawdown": {
+          "count": 200,
+          "mean": 0.5410363109419072,
+          "median": 0.5397565760134506,
+          "p05": 0.3124128948707637,
+          "p95": 0.7582896353936592,
+          "min": 0.22769776632504884,
+          "max": 0.8680133847035155,
+          "actual": 0.6679095249207526,
+          "percentile": 0.81
+        },
+        "matched_exit_note": "pair/sequential exit schedule already matched; values equal the existing control"
+      },
       "walk_forward": {
         "split_fraction": 0.7,
         "split_time": "2019-09-03T00:00:00+00:00",
@@ -28393,6 +28458,71 @@
           "actual": 0.5726871086553619,
           "percentile": 0.73
         }
+      },
+      "matched_exit_random_control": {
+        "runs": 200,
+        "seed": 20261229,
+        "trade_count": 586,
+        "method": "Random entry bars drawn uniformly in the same window with the actual pair-leg side mix and hold-time multiset; same equal-dollar leg returns, fees and slippage; no stop/target; compounded in entry-date order. Matched-exit control: pair/sequential specs use the same pair or leg exit schedule; there is no stop/target/time exit to recompute.",
+        "positive_runs": 160,
+        "positive_run_rate": 0.8,
+        "profit_factor_infinite_runs": 0,
+        "total_return": {
+          "count": 200,
+          "mean": 0.7554786696087277,
+          "median": 0.5421769882037116,
+          "p05": -0.3053890606538977,
+          "p95": 2.3704175011394075,
+          "min": -0.6327262007938559,
+          "max": 5.1391960011377185,
+          "actual": -0.13890044032388227,
+          "percentile": 0.15
+        },
+        "win_rate": {
+          "count": 200,
+          "mean": 0.5171416382252559,
+          "median": 0.5170648464163823,
+          "p05": 0.4878839590443686,
+          "p95": 0.5443686006825939,
+          "min": 0.4590443686006826,
+          "max": 0.5716723549488054,
+          "actual": 0.47440273037542663,
+          "percentile": 0.01
+        },
+        "profit_factor": {
+          "count": 200,
+          "mean": 1.1385301347615913,
+          "median": 1.1310575604388533,
+          "p05": 0.9088105430231098,
+          "p95": 1.4205318837593235,
+          "min": 0.7442415163261282,
+          "max": 1.787338529966175,
+          "actual": 0.9547018102652849,
+          "percentile": 0.145
+        },
+        "expectancy_R": {
+          "count": 200,
+          "mean": 0.0,
+          "median": 0.0,
+          "p05": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "actual": null,
+          "percentile": null
+        },
+        "max_drawdown": {
+          "count": 200,
+          "mean": 0.49445992616699036,
+          "median": 0.48364478308149605,
+          "p05": 0.28367264785675267,
+          "p95": 0.7092489737032246,
+          "min": 0.21051494656112207,
+          "max": 0.842539361797683,
+          "actual": 0.5726871086553619,
+          "percentile": 0.73
+        },
+        "matched_exit_note": "pair/sequential exit schedule already matched; values equal the existing control"
       },
       "walk_forward": {
         "split_fraction": 0.7,
@@ -57954,6 +58084,71 @@
       "actual": 0.6679095249207526,
       "percentile": 0.81
     }
+  },
+  "matched_exit_random_control": {
+    "runs": 200,
+    "seed": 20261229,
+    "trade_count": 586,
+    "method": "Random entry bars drawn uniformly in the same window with the actual pair-leg side mix and hold-time multiset; same equal-dollar leg returns, fees and slippage; no stop/target; compounded in entry-date order. Matched-exit control: pair/sequential specs use the same pair or leg exit schedule; there is no stop/target/time exit to recompute.",
+    "positive_runs": 112,
+    "positive_run_rate": 0.56,
+    "profit_factor_infinite_runs": 0,
+    "total_return": {
+      "count": 200,
+      "mean": 0.23490210817835447,
+      "median": 0.08485397257611749,
+      "p05": -0.5113713488720013,
+      "p95": 1.3709407233566542,
+      "min": -0.7416390494164921,
+      "max": 3.3186553761842132,
+      "actual": -0.3942542653041651,
+      "percentile": 0.15
+    },
+    "win_rate": {
+      "count": 200,
+      "mean": 0.4970733788395904,
+      "median": 0.4974402730375427,
+      "p05": 0.4658703071672355,
+      "p95": 0.5273037542662116,
+      "min": 0.447098976109215,
+      "max": 0.5443686006825939,
+      "actual": 0.447098976109215,
+      "percentile": 0.005
+    },
+    "profit_factor": {
+      "count": 200,
+      "mean": 1.0321181642302173,
+      "median": 1.0225601854730664,
+      "p05": 0.813209496382947,
+      "p95": 1.2785709869352266,
+      "min": 0.6759546066451926,
+      "max": 1.586846796646755,
+      "actual": 0.8569254708960461,
+      "percentile": 0.105
+    },
+    "expectancy_R": {
+      "count": 200,
+      "mean": 0.0,
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "actual": null,
+      "percentile": null
+    },
+    "max_drawdown": {
+      "count": 200,
+      "mean": 0.5410363109419072,
+      "median": 0.5397565760134506,
+      "p05": 0.3124128948707637,
+      "p95": 0.7582896353936592,
+      "min": 0.22769776632504884,
+      "max": 0.8680133847035155,
+      "actual": 0.6679095249207526,
+      "percentile": 0.81
+    },
+    "matched_exit_note": "pair/sequential exit schedule already matched; values equal the existing control"
   },
   "walk_forward": {
     "split_fraction": 0.7,

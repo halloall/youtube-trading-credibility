@@ -350,8 +350,16 @@ def render_card(result: dict[str, Any], spec: dict[str, Any] | None = None) -> s
             percentile = (result.get("random_control") or {}).get("total_return", {}).get("percentile")
         return percentile
 
-    lines.append("| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile |")
-    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    def scenario_matched_percentile(sc: dict[str, Any]) -> Any:
+        mc = sc.get("matched_exit_random_control") or {}
+        ret = mc.get("total_return") or {}
+        percentile = ret.get("percentile")
+        if percentile is None:
+            percentile = (result.get("matched_exit_random_control") or {}).get("total_return", {}).get("percentile")
+        return percentile
+
+    lines.append("| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile | Matched-exit percentile |")
+    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for label, metrics, sc in (
         ("5 bp (headline)", head_m, head_sc or {"metrics": head_m, "random_control": result.get("random_control")}),
         ("2 bp (optimistic)", low_m, low_sc),
@@ -362,8 +370,17 @@ def render_card(result: dict[str, Any], spec: dict[str, Any] | None = None) -> s
         lines.append(
             f"| {label} | {metrics.get('trades', 'n/a')} | {pf_text} | {avg_text} | "
             f"{_pct(metrics.get('total_return'))} | {_pct(metrics.get('max_drawdown'))} | "
-            f"{_pct(scenario_percentile(sc), 1)} |"
+            f"{_pct(scenario_percentile(sc), 1)} | {_pct(scenario_matched_percentile(sc), 1)} |"
         )
+    lines.append("")
+    lines.append(
+        "- **Matched-exit control:** random entries use this rule's own stop, target, "
+        "trail and time/session exits; percentile "
+        f"{_pct(scenario_matched_percentile(head_sc or {'metrics': head_m, 'random_control': result.get('random_control'), 'matched_exit_random_control': result.get('matched_exit_random_control')}), 1)} at 5 bp "
+        f"and {_pct(scenario_matched_percentile(low_sc), 1)} at 2 bp "
+        f"(random-entry control: {_pct(scenario_percentile(head_sc or {'metrics': head_m, 'random_control': result.get('random_control'), 'matched_exit_random_control': result.get('matched_exit_random_control')}), 1)} at 5 bp, "
+        f"{_pct(scenario_percentile(low_sc), 1)} at 2 bp)."
+    )
     lines.append("")
     lines.append(
         f"- **Trade count:** {head_m.get('trades', 'n/a')} trades; "

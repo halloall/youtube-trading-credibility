@@ -131,6 +131,70 @@
           "percentile": 0.625
         }
       },
+      "matched_exit_random_control": {
+        "runs": 200,
+        "seed": 20261229,
+        "trade_count": 521,
+        "method": "Matched-exit control: same random entry draws, side mix, hold-time draw bounds, seed and run count as the random-entry control; each random trade uses the rule's own stop, target, trailing stop, time/session exit and other exit blocks; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Close-only/stale-bar OHLC restrictions from the rule are applied.",
+        "positive_runs": 5,
+        "positive_run_rate": 0.025,
+        "profit_factor_infinite_runs": 0,
+        "total_return": {
+          "count": 200,
+          "mean": -0.3189240120989914,
+          "median": -0.3409681350067964,
+          "p05": -0.5248000770286786,
+          "p95": -0.05834498465675047,
+          "min": -0.6079714815816664,
+          "max": 0.15120425378008284,
+          "actual": -0.4393936503166497,
+          "percentile": 0.23
+        },
+        "win_rate": {
+          "count": 200,
+          "mean": 0.39619105729069476,
+          "median": 0.3979285371958038,
+          "p05": 0.35943199848610563,
+          "p95": 0.43347238321843284,
+          "min": 0.32954545454545453,
+          "max": 0.44789356984478934,
+          "actual": 0.2667946257197697,
+          "percentile": 0.0
+        },
+        "profit_factor": {
+          "count": 200,
+          "mean": 0.7773069679490496,
+          "median": 0.7635392823485011,
+          "p05": 0.609349370049538,
+          "p95": 0.9680904310437863,
+          "min": 0.5115016766199858,
+          "max": 1.0817145405224422,
+          "actual": 0.8062356991988342,
+          "percentile": 0.62
+        },
+        "expectancy_R": {
+          "count": 200,
+          "mean": -0.21595302675458355,
+          "median": -0.22661078907775173,
+          "p05": -0.37048235521178075,
+          "p95": -0.0510887720629594,
+          "min": -0.4235349817592216,
+          "max": 0.2026313695604348,
+          "actual": -0.2671843602937513,
+          "percentile": 0.32
+        },
+        "max_drawdown": {
+          "count": 200,
+          "mean": 0.4031282050963345,
+          "median": 0.41824097958398454,
+          "p05": 0.2251414632721806,
+          "p95": 0.5506300843190314,
+          "min": 0.1593583737916866,
+          "max": 0.6609687305212243,
+          "actual": 0.5479877586501746,
+          "percentile": 0.93
+        }
+      },
       "walk_forward": {
         "split_fraction": 0.7,
         "split_time": "2018-08-27T00:00:00+00:00",
@@ -25141,6 +25205,70 @@
           "max": 0.7291535796813233,
           "actual": 0.448459701780762,
           "percentile": 0.545
+        }
+      },
+      "matched_exit_random_control": {
+        "runs": 200,
+        "seed": 20261229,
+        "trade_count": 521,
+        "method": "Matched-exit control: same random entry draws, side mix, hold-time draw bounds, seed and run count as the random-entry control; each random trade uses the rule's own stop, target, trailing stop, time/session exit and other exit blocks; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Close-only/stale-bar OHLC restrictions from the rule are applied.",
+        "positive_runs": 36,
+        "positive_run_rate": 0.18,
+        "profit_factor_infinite_runs": 0,
+        "total_return": {
+          "count": 200,
+          "mean": -0.153700834902256,
+          "median": -0.18172810823033436,
+          "p05": -0.4092796945578885,
+          "p95": 0.17726346804015175,
+          "min": -0.5159853442380784,
+          "max": 0.4422737506967105,
+          "actual": -0.2740432925347819,
+          "percentile": 0.305
+        },
+        "win_rate": {
+          "count": 200,
+          "mean": 0.4098770850750426,
+          "median": 0.41222694423913936,
+          "p05": 0.3722154423145613,
+          "p95": 0.4464011765659339,
+          "min": 0.34977578475336324,
+          "max": 0.47098214285714285,
+          "actual": 0.2667946257197697,
+          "percentile": 0.0
+        },
+        "profit_factor": {
+          "count": 200,
+          "mean": 0.8891786415138818,
+          "median": 0.8795569286847316,
+          "p05": 0.696960816006579,
+          "p95": 1.1074797989024254,
+          "min": 0.5877626486456283,
+          "max": 1.2323655957736723,
+          "actual": 0.8843188066041878,
+          "percentile": 0.52
+        },
+        "expectancy_R": {
+          "count": 200,
+          "mean": -0.09059650591829563,
+          "median": -0.10184676305128096,
+          "p05": -0.23895480321785986,
+          "p95": 0.08032636009438963,
+          "min": -0.2963023674910624,
+          "max": 0.3237444744906385,
+          "actual": -0.11650828434672901,
+          "percentile": 0.415
+        },
+        "max_drawdown": {
+          "count": 200,
+          "mean": 0.3099331851709347,
+          "median": 0.3078046734692208,
+          "p05": 0.16329521948755427,
+          "p95": 0.46149672974587697,
+          "min": 0.11110367898295287,
+          "max": 0.5950841535181709,
+          "actual": 0.448459701780762,
+          "percentile": 0.925
         }
       },
       "walk_forward": {
@@ -51314,6 +51442,70 @@
       "max": 0.7759612734402335,
       "actual": 0.5479877586501746,
       "percentile": 0.625
+    }
+  },
+  "matched_exit_random_control": {
+    "runs": 200,
+    "seed": 20261229,
+    "trade_count": 521,
+    "method": "Matched-exit control: same random entry draws, side mix, hold-time draw bounds, seed and run count as the random-entry control; each random trade uses the rule's own stop, target, trailing stop, time/session exit and other exit blocks; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Close-only/stale-bar OHLC restrictions from the rule are applied.",
+    "positive_runs": 5,
+    "positive_run_rate": 0.025,
+    "profit_factor_infinite_runs": 0,
+    "total_return": {
+      "count": 200,
+      "mean": -0.3189240120989914,
+      "median": -0.3409681350067964,
+      "p05": -0.5248000770286786,
+      "p95": -0.05834498465675047,
+      "min": -0.6079714815816664,
+      "max": 0.15120425378008284,
+      "actual": -0.4393936503166497,
+      "percentile": 0.23
+    },
+    "win_rate": {
+      "count": 200,
+      "mean": 0.39619105729069476,
+      "median": 0.3979285371958038,
+      "p05": 0.35943199848610563,
+      "p95": 0.43347238321843284,
+      "min": 0.32954545454545453,
+      "max": 0.44789356984478934,
+      "actual": 0.2667946257197697,
+      "percentile": 0.0
+    },
+    "profit_factor": {
+      "count": 200,
+      "mean": 0.7773069679490496,
+      "median": 0.7635392823485011,
+      "p05": 0.609349370049538,
+      "p95": 0.9680904310437863,
+      "min": 0.5115016766199858,
+      "max": 1.0817145405224422,
+      "actual": 0.8062356991988342,
+      "percentile": 0.62
+    },
+    "expectancy_R": {
+      "count": 200,
+      "mean": -0.21595302675458355,
+      "median": -0.22661078907775173,
+      "p05": -0.37048235521178075,
+      "p95": -0.0510887720629594,
+      "min": -0.4235349817592216,
+      "max": 0.2026313695604348,
+      "actual": -0.2671843602937513,
+      "percentile": 0.32
+    },
+    "max_drawdown": {
+      "count": 200,
+      "mean": 0.4031282050963345,
+      "median": 0.41824097958398454,
+      "p05": 0.2251414632721806,
+      "p95": 0.5506300843190314,
+      "min": 0.1593583737916866,
+      "max": 0.6609687305212243,
+      "actual": 0.5479877586501746,
+      "percentile": 0.93
     }
   },
   "walk_forward": {

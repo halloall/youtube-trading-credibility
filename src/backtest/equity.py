@@ -294,6 +294,7 @@ def _scenario_payload(analysis: dict[str, Any], cost_bps_side: float) -> dict[st
         "metrics": analysis["metrics"],
         "benchmark": analysis["benchmark"],
         "random_control": analysis["random_control"],
+        "matched_exit_random_control": analysis.get("matched_exit_random_control"),
         "walk_forward": analysis["walk_forward"],
         "yearly": analysis["yearly"],
         "trades": trades,
@@ -410,6 +411,7 @@ def summarize_equity_result(result: dict[str, Any]) -> list[dict[str, Any]]:
         metrics = scenario["metrics"]
         benchmark = scenario["benchmark"]
         random_rc = scenario["random_control"].get("total_return", {})
+        matched_rc = (scenario.get("matched_exit_random_control") or {}).get("total_return", {})
         rows.append(
             {
                 "cost_bps_side": float(bps),
@@ -422,6 +424,7 @@ def summarize_equity_result(result: dict[str, Any]) -> list[dict[str, Any]]:
                 "benchmark_max_drawdown": benchmark.get("max_drawdown"),
                 "random_control_runs": scenario["random_control"].get("runs"),
                 "random_control_percentile": random_rc.get("percentile"),
+                "matched_exit_random_control_percentile": matched_rc.get("percentile"),
                 "total_fees": scenario.get("total_fees"),
                 "total_borrow_cost": scenario.get("total_borrow_cost"),
             }

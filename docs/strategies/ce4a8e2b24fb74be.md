@@ -128,6 +128,19 @@ Percentile = share of random runs at or below the actual result (higher means th
 | Expectancy (R) | — | — | — | — | — | — |
 | Max drawdown | 0.00% | — | — | — | — | — |
 
+## Matched-exit random-entry control (200 runs)
+
+Method: Matched-exit control: same random entry draws, side mix, hold-time draw bounds, seed and run count as the random-entry control; each random trade uses the rule's own stop, target, trailing stop, time/session exit and other exit blocks; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Seed: 20261229. Positive random runs: None/200.
+Each random entry uses the same draw as the random-entry control above, but exits with the rule's own stop, target, trailing stop and time/session exits. Percentile = share of matched-exit random runs at or below the actual result.
+
+| Metric | Actual | Matched mean | Matched median | Matched p05 | Matched p95 | Percentile |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Total return | 0.00% | — | — | — | — | — |
+| Win rate | — | — | — | — | — | — |
+| Profit factor | inf | inf | inf | inf | inf | — |
+| Expectancy (R) | — | — | — | — | — | — |
+| Max drawdown | 0.00% | — | — | — | — | — |
+
 ## Trades (0)
 
 All fills include the spec's fees and adverse slippage; R is net PnL divided by initial stop risk in dollars (notional capped at 1x equity).

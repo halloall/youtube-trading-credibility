@@ -48,12 +48,14 @@ RESULTS_INDEX_COLUMNS = (
     "total_return_5bp",
     "max_drawdown_5bp",
     "random_control_percentile_5bp",
+    "matched_exit_random_control_percentile_5bp",
     "in_sample_return_5bp",
     "out_of_sample_return_5bp",
     "profit_factor_2bp",
     "total_return_2bp",
     "max_drawdown_2bp",
     "random_control_percentile_2bp",
+    "matched_exit_random_control_percentile_2bp",
     "in_sample_return_2bp",
     "out_of_sample_return_2bp",
     "generated_at",
@@ -73,12 +75,14 @@ _RESULTS_INDEX_SCHEMA = pa.schema(
         ("total_return_5bp", pa.float64()),
         ("max_drawdown_5bp", pa.float64()),
         ("random_control_percentile_5bp", pa.float64()),
+        ("matched_exit_random_control_percentile_5bp", pa.float64()),
         ("in_sample_return_5bp", pa.float64()),
         ("out_of_sample_return_5bp", pa.float64()),
         ("profit_factor_2bp", pa.float64()),
         ("total_return_2bp", pa.float64()),
         ("max_drawdown_2bp", pa.float64()),
         ("random_control_percentile_2bp", pa.float64()),
+        ("matched_exit_random_control_percentile_2bp", pa.float64()),
         ("in_sample_return_2bp", pa.float64()),
         ("out_of_sample_return_2bp", pa.float64()),
         ("generated_at", pa.string()),
@@ -527,6 +531,9 @@ def write_results_index(
                 "random_control_percentile_5bp": _as_float(
                     row.get("random_control_percentile")
                 ),
+                "matched_exit_random_control_percentile_5bp": _as_float(
+                    row.get("matched_exit_random_control_percentile")
+                ),
                 "in_sample_return_5bp": _as_float(row.get("in_sample_return")),
                 "out_of_sample_return_5bp": _as_float(row.get("out_of_sample_return")),
                 "profit_factor_2bp": _as_float(row.get("low_cost_profit_factor")),
@@ -534,6 +541,9 @@ def write_results_index(
                 "max_drawdown_2bp": _as_float(row.get("low_cost_max_drawdown")),
                 "random_control_percentile_2bp": _as_float(
                     row.get("low_cost_random_control_percentile")
+                ),
+                "matched_exit_random_control_percentile_2bp": _as_float(
+                    row.get("low_cost_matched_exit_random_control_percentile")
                 ),
                 "in_sample_return_2bp": _as_float(row.get("low_cost_in_sample_return")),
                 "out_of_sample_return_2bp": _as_float(

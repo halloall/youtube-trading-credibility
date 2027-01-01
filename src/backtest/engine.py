@@ -10,6 +10,7 @@ year-by-year runs.
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -4267,6 +4268,540 @@ def random_entry_control(
         "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
     }
 
+def _matched_exit_single_trade(
+    ctx: dict[str, Any],
+    side: str,
+    entry_bar: int,
+    sig_bar: int,
+    entry_raw: float,
+    end_idx: int,
+    equity_before: float = 1.0,
+) -> dict[str, Any] | None:
+    """Simulate one random entry with the rule's own exit logic.
+
+    This is the single-position path of ``simulate_context`` reduced to one
+    entry at ``entry_bar``/``sig_bar``. It is linear in equity_before, so the
+    matched-exit control evaluates each unique (side, entry_bar) once with
+    equity_before=1.0 and scales the result when compounding runs.
+    """
+    spec = ctx["spec"]
+    o, h, l, c = ctx["open"], ctx["high"], ctx["low"], ctx["close"]
+    slip = ctx["slip"]
+    fee_rate = ctx["fee_rate"]
+    borrow_rate = float(ctx.get("short_borrow_rate_annual", 0.0))
+    bar_hours = ctx["bar_hours"]
+    timing = ctx["entry_timing"]
+    sign = 1.0 if side == "long" else -1.0
+    if not np.isfinite(entry_raw) or equity_before <= 0.0:
+        return None
+    entry_fill = float(entry_raw) + sign * slip
+    if not np.isfinite(entry_fill) or entry_fill <= 0.0:
+        return None
+
+    stop_kind = spec["stop"]["block"]
+    if stop_kind == "none":
+        stop_ref = None
+        size = float(ctx["max_leverage"] * equity_before / entry_fill)
+        risk_dollars = 0.0
+    else:
+        stop_ref = _stop_price(ctx, side, int(sig_bar), float(entry_raw))
+        if not np.isfinite(stop_ref) or stop_ref <= 0.0:
+            return None
+        if (sign > 0 and float(entry_raw) <= stop_ref) or (
+            sign < 0 and float(entry_raw) >= stop_ref
+        ):
+            return None
+        stop_adr = ctx.get("stop_adr")
+        if stop_adr is not None:
+            adr_val = (
+                float(stop_adr[sig_bar])
+                if 0 <= sig_bar < len(stop_adr)
+                else float("nan")
+            )
+            adr_mult = float(spec["stop"].get("max_adr_multiple", 1.0))
+            if not np.isfinite(adr_val) or abs(float(entry_raw) - stop_ref) > adr_mult * adr_val:
+                return None
+        risk_amount = ctx["risk_pct"] * equity_before
+        stop_dist_fill = abs(entry_fill - stop_ref)
+        if not np.isfinite(stop_dist_fill) or stop_dist_fill <= 0.0:
+            return None
+        size = float(
+            min(
+                risk_amount / stop_dist_fill,
+                ctx["max_leverage"] * equity_before / entry_fill,
+            )
+        )
+        if not np.isfinite(size) or size <= 0.0:
+            return None
+        risk_dollars = float(stop_dist_fill * size)
+    if not np.isfinite(size) or size <= 0.0:
+        return None
+
+    targets = _target_ladder(ctx, side, float(entry_raw), stop_ref, int(sig_bar))
+    if spec["target"].get("block") == "swing_level":
+        if not targets:
+            return None
+        tgt_price = float(targets[0]["price"])
+        if (sign > 0 and tgt_price <= float(entry_raw)) or (
+            sign < 0 and tgt_price >= float(entry_raw)
+        ):
+            return None
+
+    trail_trigger = None
+    if stop_kind == "swing_trail":
+        swing_src = ctx.get("swing_last_high") if side == "long" else ctx.get("swing_last_low")
+        if swing_src is not None and 0 <= sig_bar < len(swing_src):
+            val = float(swing_src[sig_bar])
+            if np.isfinite(val):
+                trail_trigger = val
+
+    pos: dict[str, Any] = {
+        "side": side,
+        "sign": sign,
+        "entry_bar": int(entry_bar),
+        "entry_fill": float(entry_fill),
+        "stop_ref": None if stop_ref is None else float(stop_ref),
+        "stop_active": None if stop_ref is None else float(stop_ref),
+        "stop_moved": False,
+        "trail_trigger": trail_trigger,
+        "trail_extreme": None,
+        "trail_armed": False,
+        "q_partial_done": False,
+        "orig_size": float(size),
+        "remaining_size": float(size),
+        "realized_cash": float(-fee_rate * size * entry_fill),
+        "risk_dollars": float(risk_dollars),
+        "targets": targets,
+        "breakeven_after_first": bool(spec["target"].get("breakeven_after_first", False)),
+    }
+
+    def held_bars(eb: int, xb: int) -> int:
+        return max(1, int(xb) - int(eb) + (1 if timing == "next_open" else 0))
+
+    def exit_leg(bar: int, exit_size: float, raw_fill: float, reason: str) -> None:
+        exit_fill = float(raw_fill) - sign * slip
+        exit_fee = fee_rate * exit_size * exit_fill
+        cash = sign * exit_size * (exit_fill - pos["entry_fill"]) - exit_fee
+        if sign < 0 and borrow_rate > 0.0 and pos["orig_size"] > 0.0:
+            fraction = exit_size / pos["orig_size"]
+            borrow = (
+                borrow_rate
+                * pos["orig_size"]
+                * pos["entry_fill"]
+                * fraction
+                * (held_bars(pos["entry_bar"], bar) * bar_hours / (24.0 * 365.25))
+            )
+            cash -= borrow
+        pos["realized_cash"] += cash
+        pos["remaining_size"] = max(0.0, pos["remaining_size"] - exit_size)
+        pos["last_exit_reason"] = reason
+        pos["last_exit_bar"] = int(bar)
+
+    i_start = int(entry_bar) + 1 if timing == "close_of_bar" else int(entry_bar)
+    exit_bar: int | None = None
+    last_reason = ""
+    for i in range(i_start, int(end_idx)):
+        ohlc_bar_ok = not (
+            ctx.get("ohlc_blocks")
+            and ctx.get("close_only_rule")
+            and ctx.get("close_only") is not None
+            and bool(ctx["close_only"][i])
+        )
+        # Next-open exits.
+        if pos["remaining_size"] > 0.0:
+            for event_name, event_mask in ctx.get("exit_next_open_masks") or []:
+                if (
+                    ohlc_bar_ok
+                    and i - pos["entry_bar"] >= dflt.NEXT_OPEN_EXIT_DELAY_BARS
+                    and i > 0
+                    and bool(event_mask[i - 1])
+                ):
+                    exit_leg(i, pos["remaining_size"], float(o[i]), event_name)
+                    break
+            if pos["remaining_size"] > 1e-12:
+                tb = ctx.get("exit_time_next_open_bars")
+                if tb is not None and i - pos["entry_bar"] >= int(tb):
+                    exit_leg(i, pos["remaining_size"], float(o[i]), "time_exit")
+        # Open exits.
+        if pos["remaining_size"] > 1e-12:
+            for event_name, event_mask in ctx.get("exit_open_masks") or []:
+                if ohlc_bar_ok and i > pos["entry_bar"] and bool(event_mask[i]):
+                    exit_leg(i, pos["remaining_size"], float(o[i]), event_name)
+                    break
+        if pos["remaining_size"] > 1e-12:
+            if (
+                ohlc_bar_ok
+                and ctx.get("exit_fpo")
+                and i > pos["entry_bar"]
+                and sign * (float(o[i]) - pos["entry_fill"]) > 0.0
+            ):
+                exit_leg(i, pos["remaining_size"], float(o[i]), "fpo_open")
+        if pos["remaining_size"] > 1e-12:
+            if stop_kind == "swing_trail":
+                if not pos["trail_armed"]:
+                    trigger = pos.get("trail_trigger")
+                    extreme = pos.get("trail_extreme")
+                    reached = bool(
+                        trigger is not None
+                        and extreme is not None
+                        and (extreme >= trigger if sign > 0 else extreme <= trigger)
+                    )
+                    if reached:
+                        pos["trail_armed"] = True
+                        pos["stop_moved"] = True
+                        if sign > 0:
+                            pos["stop_active"] = max(float(pos["stop_active"]), float(pos["entry_fill"]))
+                        else:
+                            pos["stop_active"] = min(float(pos["stop_active"]), float(pos["entry_fill"]))
+                if pos["trail_armed"] and i > 0:
+                    swing_src = ctx.get("swing_last_low") if sign > 0 else ctx.get("swing_last_high")
+                    if swing_src is not None:
+                        lvl = float(swing_src[i - 1])
+                        if np.isfinite(lvl):
+                            if sign > 0 and lvl > float(pos["stop_active"]):
+                                pos["stop_active"] = lvl
+                                pos["stop_moved"] = True
+                            elif sign < 0 and lvl < float(pos["stop_active"]):
+                                pos["stop_active"] = lvl
+                                pos["stop_moved"] = True
+            stop_level = pos["stop_active"]
+            stop_hit = False
+            raw_stop = None
+            if stop_level is not None:
+                if sign > 0:
+                    stop_hit = bool(ohlc_bar_ok and l[i] <= stop_level)
+                    raw_stop = min(float(o[i]), stop_level) if o[i] <= stop_level else stop_level
+                else:
+                    stop_hit = bool(ohlc_bar_ok and h[i] >= stop_level)
+                    raw_stop = max(float(o[i]), stop_level) if o[i] >= stop_level else stop_level
+            if stop_hit:
+                if pos["stop_moved"] and abs(float(stop_level) - pos["entry_fill"]) <= 1e-12:
+                    reason = "breakeven_stop"
+                elif (
+                    stop_kind in ("swing_trail", "atr_trail")
+                    and pos["stop_moved"]
+                    and (
+                        (sign > 0 and float(stop_level) > pos["entry_fill"])
+                        or (sign < 0 and float(stop_level) < pos["entry_fill"])
+                    )
+                ):
+                    reason = "atr_trail_stop" if stop_kind == "atr_trail" else "swing_trail_stop"
+                else:
+                    reason = "stop_loss"
+                exit_leg(i, pos["remaining_size"], float(raw_stop), reason)
+            else:
+                for leg_idx, leg in enumerate(pos["targets"]):
+                    if pos["remaining_size"] <= 1e-12:
+                        break
+                    if leg["filled"]:
+                        continue
+                    hit = bool(
+                        ohlc_bar_ok
+                        and (h[i] >= leg["price"] if sign > 0 else l[i] <= leg["price"])
+                    )
+                    if not hit:
+                        break
+                    exit_size = min(pos["orig_size"] * leg["fraction"], pos["remaining_size"])
+                    if exit_size <= 0.0:
+                        continue
+                    raw_fill = float(leg["price"])
+                    if sign > 0 and o[i] > raw_fill:
+                        raw_fill = float(o[i])
+                    if sign < 0 and o[i] < raw_fill:
+                        raw_fill = float(o[i])
+                    exit_leg(i, exit_size, raw_fill, f"target_{leg_idx + 1}")
+                    leg["filled"] = True
+                    if leg_idx == 0 and pos["breakeven_after_first"] and pos["remaining_size"] > 1e-12:
+                        pos["stop_moved"] = True
+                        if sign > 0:
+                            pos["stop_active"] = max(pos["stop_active"], pos["entry_fill"])
+                        else:
+                            pos["stop_active"] = min(pos["stop_active"], pos["entry_fill"])
+                if pos["remaining_size"] > 1e-12:
+                    q_manage = ctx.get("q_manage")
+                    if q_manage is not None:
+                        age_bars = i - pos["entry_bar"] + 1
+                        partial_after_bars = int(q_manage.get("partial_after_bars", 5))
+                        if not pos["q_partial_done"] and age_bars >= partial_after_bars:
+                            partial_fraction = float(q_manage.get("partial_fraction", 0.5))
+                            exit_size = min(
+                                pos["orig_size"] * partial_fraction, pos["remaining_size"]
+                            )
+                            if exit_size > 0.0:
+                                exit_leg(i, exit_size, float(c[i]), "partial_after_days")
+                                if q_manage.get("breakeven", True) and pos["remaining_size"] > 1e-12:
+                                    pos["stop_moved"] = True
+                                    if sign > 0:
+                                        pos["stop_active"] = max(pos["stop_active"], pos["entry_fill"])
+                                    else:
+                                        pos["stop_active"] = min(pos["stop_active"], pos["entry_fill"])
+                                pos["q_partial_done"] = True
+                        if pos["remaining_size"] > 1e-12 and pos["q_partial_done"]:
+                            ma_vals = ctx.get("q_ma")
+                            if ma_vals is not None:
+                                ma_val = float(ma_vals[i])
+                                if np.isfinite(ma_val) and (
+                                    (sign > 0 and float(c[i]) < ma_val)
+                                    or (sign < 0 and float(c[i]) > ma_val)
+                                ):
+                                    exit_leg(i, pos["remaining_size"], float(c[i]), "ma_trail_exit")
+                    exit_ma = ctx.get("exit_ema_ma")
+                    if (
+                        pos["remaining_size"] > 1e-12
+                        and exit_ma is not None
+                        and np.isfinite(exit_ma[i])
+                    ):
+                        rel = ctx.get("exit_ema_relation", "auto")
+                        if rel == "auto":
+                            rel = "below" if side == "long" else "above"
+                        fire = (c[i] < exit_ma[i]) if rel == "below" else (c[i] > exit_ma[i])
+                        if fire:
+                            exit_leg(i, pos["remaining_size"], float(c[i]), "ema_exit")
+                    if pos["remaining_size"] > 1e-12:
+                        for event_name, by_side in ctx.get("exit_side_masks") or []:
+                            if bool(by_side[side][i]):
+                                exit_leg(i, pos["remaining_size"], float(c[i]), event_name)
+                                break
+                    if pos["remaining_size"] > 1e-12:
+                        for event_name, event_mask in ctx.get("exit_event_masks") or []:
+                            if (
+                                event_name == "same_bar_close_exit"
+                                and i - pos["entry_bar"] < dflt.SAME_BAR_EXIT_OFFSET_BARS
+                            ):
+                                continue
+                            if bool(event_mask[i]):
+                                exit_leg(i, pos["remaining_size"], float(c[i]), event_name)
+                                break
+                    tb = ctx.get("exit_time_bars")
+                    if pos["remaining_size"] > 1e-12 and tb is not None and i - pos["entry_bar"] >= int(tb):
+                        exit_leg(i, pos["remaining_size"], float(c[i]), "time_exit")
+                    fpo_close = bool(ctx.get("exit_fpo")) and i > pos["entry_bar"]
+                    if (
+                        pos["remaining_size"] > 1e-12
+                        and (ctx["exit_close_in_profit"] or fpo_close)
+                        and sign * (c[i] - pos["entry_fill"]) > 0.0
+                    ):
+                        reason = "close_in_profit" if ctx["exit_close_in_profit"] else "fpo_close"
+                        exit_leg(i, pos["remaining_size"], float(c[i]), reason)
+                    elif pos["remaining_size"] > 1e-12 and i == int(end_idx) - 1:
+                        exit_leg(i, pos["remaining_size"], float(c[i]), "end_of_data")
+        if pos["remaining_size"] <= 1e-12:
+            exit_bar = int(pos.get("last_exit_bar", i))
+            last_reason = str(pos.get("last_exit_reason", ""))
+            break
+        # Bar-end trailing-stop update.
+        if stop_kind in ("swing_trail", "atr_trail"):
+            skip_extreme = i == pos["entry_bar"] and timing == "close_of_bar"
+            cur_ext = float(h[i]) if sign > 0 else float(l[i])
+            if not skip_extreme and np.isfinite(cur_ext):
+                prev_ext = pos.get("trail_extreme")
+                if prev_ext is None:
+                    pos["trail_extreme"] = cur_ext
+                elif sign > 0:
+                    pos["trail_extreme"] = max(float(prev_ext), cur_ext)
+                else:
+                    pos["trail_extreme"] = min(float(prev_ext), cur_ext)
+            if stop_kind == "atr_trail" and not skip_extreme:
+                atr_vals = ctx.get("atr")
+                extreme = pos.get("trail_extreme")
+                if (
+                    atr_vals is not None
+                    and extreme is not None
+                    and np.isfinite(atr_vals[i])
+                    and pos.get("stop_active") is not None
+                ):
+                    mult = float(spec["stop"].get("trail_atr_mult", 3.5))
+                    if sign > 0:
+                        cand = float(extreme) - mult * float(atr_vals[i])
+                        if np.isfinite(cand) and cand > float(pos["stop_active"]):
+                            pos["stop_active"] = cand
+                            pos["stop_moved"] = True
+                    else:
+                        cand = float(extreme) + mult * float(atr_vals[i])
+                        if np.isfinite(cand) and cand < float(pos["stop_active"]):
+                            pos["stop_active"] = cand
+                            pos["stop_moved"] = True
+    if exit_bar is None:
+        exit_bar = pos.get("last_exit_bar")
+    if exit_bar is None:
+        raise RuntimeError("matched-exit trade did not exit")
+    pnl = float(pos["realized_cash"])
+    risk_dollars = float(pos["risk_dollars"])
+    r_mult = pnl / risk_dollars if risk_dollars > 0.0 else 0.0
+    return {
+        "exit_bar": int(exit_bar),
+        "exit_reason": last_reason,
+        "pnl": pnl,
+        "pnl_frac": pnl / equity_before,
+        "r_multiple": r_mult,
+        "bars_held": max(
+            1, int(exit_bar) - int(entry_bar) + (1 if timing == "next_open" else 0)
+        ),
+        "size": float(pos["orig_size"]),
+        "risk_dollars": risk_dollars,
+    }
+
+
+def matched_exit_random_entry_control(
+    ctx: dict[str, Any],
+    trades: list[dict[str, Any]],
+    start_idx: int,
+    end_idx: int,
+    actual_metrics: dict[str, Any],
+    n_runs: int = 200,
+    seed: int = 20261229,
+) -> dict[str, Any]:
+    """Random-entry control that uses the rule's own exit logic.
+
+    The random entry draw matches ``random_entry_control`` exactly: the same
+    seed, RNG sequence, per-run trade permutation, side mix, hold-time draw
+    bounds and uniform entry bars in the same window. After entry, each trade
+    follows the rule's own stop, target ladder, trailing stop, time/session
+    exit and other exit blocks, with the same fees, slippage, sizing and 1x
+    cap. Trades are compounded in entry-date order. Random entries whose rule
+    stop or target is invalid are skipped, as in the actual engine.
+    """
+    spec = ctx["spec"]
+    timing = ctx["entry_timing"]
+    o, c = ctx["open"], ctx["close"]
+    initial_equity = float(actual_metrics.get("initial_equity") or ctx["initial_equity"])
+    sides = [t["side"] for t in trades]
+    holds = [int(t["bars_held"]) for t in trades]
+    n_trades = len(trades)
+    description = (
+        "Matched-exit control: same random entry draws, side mix, hold-time "
+        "draw bounds, seed and run count as the random-entry control; each "
+        "random trade uses the rule's own stop, target, trailing stop, "
+        "time/session exit and other exit blocks; same fees/slippage/risk "
+        "sizing, 1x cap, compounded in entry-date order."
+    )
+    if ctx.get("short_borrow_rate_annual", 0.0) and float(ctx["short_borrow_rate_annual"]) > 0.0:
+        description += " Short random trades pay the same annual borrow rate on entry notional for the held bars."
+    if ctx.get("ohlc_blocks") and ctx.get("close_only_rule"):
+        description += " Close-only/stale-bar OHLC restrictions from the rule are applied."
+    if n_trades == 0:
+        return {
+            "runs": int(n_runs),
+            "seed": int(seed),
+            "trade_count": 0,
+            "method": description,
+            "note": "no actual trades to match",
+            "total_return": _dist_stats([], actual_metrics.get("total_return")),
+            "win_rate": _dist_stats([], actual_metrics.get("win_rate")),
+            "profit_factor": _dist_stats([], actual_metrics.get("profit_factor")),
+            "expectancy_R": _dist_stats([], actual_metrics.get("expectancy_R")),
+            "max_drawdown": _dist_stats([], actual_metrics.get("max_drawdown")),
+        }
+
+    rng = np.random.default_rng(int(seed))
+    outcome_cache: dict[tuple[str, int], tuple[float, float] | None] = {}
+    total_returns: list[float] = []
+    win_rates: list[float] = []
+    profit_factors: list[float | None] = []
+    expectancies: list[float] = []
+    drawdowns: list[float] = []
+    positive_runs = 0
+    for _ in range(int(n_runs)):
+        perm = rng.permutation(n_trades)
+        candidates: list[tuple[int, str, float, float]] = []
+        for j in range(n_trades):
+            k = int(perm[j])
+            side = sides[k]
+            hold = holds[k]
+            if timing in ("next_open", "open_of_bar"):
+                lo = start_idx
+                hi = end_idx - hold
+                if hi < lo:
+                    continue
+                r = int(rng.integers(lo, hi + 1))
+                entry_raw = float(o[r])
+                sig_bar = r - 1 if timing == "next_open" and r > start_idx else r
+            else:
+                lo = start_idx
+                hi = end_idx - 1 - hold
+                if hi < lo:
+                    continue
+                r = int(rng.integers(lo, hi + 1))
+                entry_raw = float(c[r])
+                sig_bar = r
+            key = (side, r)
+            if key not in outcome_cache:
+                out = _matched_exit_single_trade(
+                    ctx,
+                    side,
+                    r,
+                    int(sig_bar),
+                    entry_raw,
+                    end_idx,
+                    equity_before=1.0,
+                )
+                outcome_cache[key] = (
+                    None
+                    if out is None
+                    else (float(out["pnl_frac"]), float(out["r_multiple"]))
+                )
+            cached = outcome_cache[key]
+            if cached is None:
+                continue
+            candidates.append((r, side, cached[0], cached[1]))
+        candidates.sort(key=lambda x: (x[0], x[1]))
+        equity = initial_equity
+        peak = equity
+        max_dd = 0.0
+        pnls: list[float] = []
+        rs: list[float] = []
+        for _bar, _side, pnl_frac, r_mult in candidates:
+            if equity <= 0.0:
+                pnls.append(0.0)
+                rs.append(0.0)
+                continue
+            pnl = equity * pnl_frac
+            pnls.append(float(pnl))
+            rs.append(float(r_mult))
+            equity += pnl
+            peak = max(peak, equity)
+            if peak > 0.0:
+                max_dd = max(max_dd, (peak - equity) / peak)
+        total_returns.append(float(equity / initial_equity - 1.0))
+        if equity > initial_equity:
+            positive_runs += 1
+        win_rates.append(float(sum(1 for p in pnls if p > 0.0) / len(pnls)) if pnls else 0.0)
+        profit_factors.append(_profit_factor(pnls))
+        finite_rs = [r for r in rs if r is not None and np.isfinite(r)]
+        expectancies.append(float(np.mean(finite_rs)) if finite_rs else 0.0)
+        drawdowns.append(float(max_dd))
+
+    pf_values = [p for p in profit_factors if p is not None]
+    actual_pf = actual_metrics.get("profit_factor")
+    return {
+        "runs": int(n_runs),
+        "seed": int(seed),
+        "trade_count": int(n_trades),
+        "method": description,
+        "positive_runs": int(positive_runs),
+        "positive_run_rate": float(positive_runs / n_runs) if n_runs else None,
+        "profit_factor_infinite_runs": int(sum(1 for p in profit_factors if p is None)),
+        "total_return": _dist_stats(total_returns, actual_metrics.get("total_return")),
+        "win_rate": _dist_stats(win_rates, actual_metrics.get("win_rate")),
+        "profit_factor": _dist_stats(pf_values, actual_pf if actual_pf is not None else None),
+        "expectancy_R": _dist_stats(expectancies, actual_metrics.get("expectancy_R")),
+        "max_drawdown": _dist_stats(drawdowns, actual_metrics.get("max_drawdown")),
+    }
+
+
+def _matched_exit_control_for_special(random_control: dict[str, Any]) -> dict[str, Any]:
+    """Reuse the pair/sequential control where no stop/target exit path exists."""
+    matched = copy.deepcopy(random_control)
+    matched["method"] = (
+        str(random_control.get("method", "")).rstrip()
+        + " Matched-exit control: pair/sequential specs use the same pair or leg "
+        "exit schedule; there is no stop/target/time exit to recompute."
+    )
+    matched["matched_exit_note"] = (
+        "pair/sequential exit schedule already matched; values equal the existing control"
+    )
+    return matched
+
 
 def _pair_random_control(
     ctx: dict[str, Any],
@@ -4510,12 +5045,17 @@ def run_analysis(
         random_control = _pair_random_control(
             ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
         )
+        matched_control = _matched_exit_control_for_special(random_control)
     elif ctx.get("sequential") is not None:
         random_control = _sequential_random_control(
             ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
         )
+        matched_control = _matched_exit_control_for_special(random_control)
     else:
         random_control = random_entry_control(
+            ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
+        )
+        matched_control = matched_exit_random_entry_control(
             ctx, trades, start_idx, end_idx, metrics, n_runs=random_runs, seed=seed
         )
 
@@ -4586,6 +5126,7 @@ def run_analysis(
         "trades": trades,
         "benchmark": benchmark,
         "random_control": random_control,
+        "matched_exit_random_control": matched_control,
         "walk_forward": walk_forward,
         "yearly": yearly,
     }
