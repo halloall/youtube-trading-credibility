@@ -1,0 +1,100 @@
+name: Temp freeapi.pro Actions probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Probe freeapi.pro on 3 blocked rows
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.error, urllib.request
+
+          rows = [
+              ("ogCSjYLsrKw", "https://www.youtube.com/watch?v=ogCSjYLsrKw"),
+              ("qaAjJE4Lh8Q", "https://www.youtube.com/watch?v=qaAjJE4Lh8Q"),
+              ("SlTRUpSF7H8", "https://www.youtube.com/watch?v=SlTRUpSF7H8"),
+          ]
+          results = []
+          for video_id, url in rows:
+              body = json.dumps({"youtube": url}).encode("utf-8")
+              request = urllib.request.Request(
+                  "https://freeapi.pro/api/transcribe",
+                  data=body,
+                  headers={
+                      "Content-Type": "application/json",
+                      "Accept": "application/json",
+                      "User-Agent": "youtube-credibility-bot/1.0 (+https://github.com/halloall/youtube-trading-credibility)",
+                  },
+                  method="POST",
+              )
+              started = time.monotonic()
+              status = None
+              data = b""
+              try:
+                  with urllib.request.urlopen(request, timeout=120) as response:
+                      status = int(response.status)
+                      data = response.read()
+              except urllib.error.HTTPError as exc:
+                  status = int(exc.code)
+                  try:
+                      data = exc.read() or b""
+                  except Exception:
+                      data = b""
+              except Exception as exc:
+                  data = f"{type(exc).__name__}: {exc}".encode("utf-8", "replace")
+              seconds = round(time.monotonic() - started, 2)
+              payload = None
+              try:
+                  payload = json.loads(data.decode("utf-8", "replace"))
+              except Exception:
+                  payload = None
+              text = payload.get("text") if isinstance(payload, dict) else None
+              item = {
+                  "video_id": video_id,
+                  "method": "youtube_link",
+                  "status": status,
+                  "seconds": seconds,
+                  "chars": len(text) if isinstance(text, str) else 0,
+                  "body": data.decode("utf-8", "replace")[:500],
+              }
+              results.append(item)
+              print(json.dumps(item, ensure_ascii=False), flush=True)
+          record = {
+              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "runner": "github-actions ubuntu-latest",
+              "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+              "endpoint": "https://freeapi.pro/api/transcribe",
+              "requests": results,
+          }
+          with open("data/youtube/freeapi_probe.json", "w", encoding="utf-8") as handle:
+              json.dump(record, handle, ensure_ascii=False, indent=2)
+              handle.write("\n")
+          PY
+
+      - name: Commit probe result
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube/freeapi_probe.json
+          if git diff --cached --quiet; then echo "no probe change"; exit 0; fi
+          git commit -m "data(youtube): probe freeapi.pro from Actions 2027-01-01 [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
