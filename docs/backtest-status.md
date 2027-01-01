@@ -1,5 +1,30 @@
 # Backtest status and blocked-spec reports (2027-01-01; 14-cluster verification)
 
+## MACD triple-divergence timeframe test (2027-01-01): daily + 1h added beside 4h + 15m; all four lose, 136 counted rules, N = 197
+
+**What changed.** Added rule-card specs `291adf25ce37f936` (BTC-USD 1d, claim record `291adf25ce37f936`) and `cbfc32a8f262d12a` (BTC-USD 1h, claim record `cbfc32a8f262d12a`) for the same 投机实验室 MACD triple-divergence rule as existing `a5db66a995619ea6` (4h) and `0ea51420353dde27` (15m). They copy the existing rule text, stops (`signal_bar_extreme`), target (`r_ladder` 1.1R full exit), exit (`[]`), side (`both`), entry timing (`next_open`), sizing (1% risk, 1x cap), fee (0.05% / 5 bp headline; 2 bp optimistic) and 1-tick slippage; entry, side and hold logic are identical across timeframes. No rule field was unstated at a new timeframe, so no new interpretation or default was added. No threshold, cap, fee rate, weight or band cutoff changed.
+
+**Borrow and funding.** Shorts do not assume free borrow. All four specs set `costs.short_borrow_rate_annual: 0.03` (3.0%/yr on short entry notional while held, equal to repo constant `DEFAULT_SHORT_BORROW_RATE_ANNUAL`), and 4h/15m were rerun so the table is apples-to-apples. Funding does not apply: this is a spot 1x borrow model, not perpetual futures.
+
+**Timeframes that can honestly run with stored data.** The stored Binance BTC-USD 5m file (`data/intraday/interval=5m/symbol=BTC-USD/part.parquet`, 983,477 rows, 2017-08-17..2026-12-28) resamples to **4h, 15m, 1h, 1d and 5m**. Missing: **1m full history** (stored 1m BTC-USD covers only 2026-01-15..2026-12-28, 501,082 bars, so it cannot cover the 2017-08 or creator 2022-07 windows), and **30s, 2h, 3h, 6h and 12h** bars are not stored. Direct stored 1h/4h/15m files and the Yahoo BTC daily file exist, but the rule-card specs use the one 5m source for all four timeframes.
+
+**Results (same window, rule, stops, targets, exits and side across timeframes).**
+
+| Timeframe | Spec | Trades | PF 5 bp | Return 5 bp | Max DD 5 bp | Matched-exit pctl 5 bp | PF 2 bp | Return 2 bp | Max DD 2 bp | Matched-exit pctl 2 bp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4h | `a5db66a995619ea6` | 271 | 0.85 | -13.73% | 20.93% | 98.5% | 0.99 | -1.11% | 18.04% | 98.5% |
+| 15m | `0ea51420353dde27` | 3,272 | 0.60 | -96.57% | 96.64% | 99.0% | 0.78 | -76.04% | 77.48% | 99.0% |
+| 1d (daily) | `291adf25ce37f936` | 52 | 0.78 | -5.61% | 12.71% | 79.5% | 0.85 | -3.73% | 11.69% | 80.5% |
+| 1h | `cbfc32a8f262d12a` | 1,055 | 0.52 | -79.70% | 80.25% | 14.0% | 0.65 | -63.05% | 64.17% | 13.0% |
+
+**Plain finding.** No tested timeframe is profitable at 5 bp or 2 bp. 4h is the least bad and reaches -1.11% (PF 0.99) at 2 bp, but it still loses. Daily also loses (-5.61% / -3.73%), so the creator's claim that only daily and 4h stay profitable does not reproduce here. 1h (-79.70% / -63.05%) and 15m (-96.57% / -76.04%) lose heavily at both costs. The rule works on no tested timeframe under this implementation.
+
+**Scorecards before -> after.** Specs **429 -> 431** (done 195 -> 197, no signal 2, blocked 232); results index 429 -> 431 rows; N **195 -> 197**; counted rules **134 -> 136**; counted trades **97,324 -> 98,431**; passes **56 at 5 bp / 70 at 2 bp / 56 both** (unchanged). Channels **24**, **18 gray / 6 black / 0 red** at both costs before and after; **0 channel band moves**. `投机实验室`: 33 -> 35 tested claims, 32,543 -> 33,650 trades, winning claims 12 at 5 bp / 14 at 2 bp unchanged, score 0.00 black -> 0.00 black at both costs.
+
+**Forward bands before -> after.** **26 channels, 104 channel-horizon cells, 0 band moves**; distributions unchanged: 1w 14 gray / 10 black / 2 red, 1m 16/8/2, 1q 18/6/2, 1y 24/2/0.
+
+**Outputs rebuilt.** Results index, summary, four rule cards/claim cards, `docs/strategies/index.md`, scorecards, forward bands, creator ranking, evidence gaps (430 rule cards, 136 counted, 231 blocked cards, 232 blocked specs), what-survives (136 rules, 56 pass both, 126 distinct, 50 both), strategy families (431 specs -> 111 families = 107 rule + 4 blocked, 69 free variables), site, cards and docs. TODO updated. Full pytest and `scripts/validate.py --samples` green. No paid data, no login, no new download; `data/intraday/`, `data/daily/`, `data/options/` and manifest untouched.
+
 ## Requested 14-cluster verification (2027-01-01): all 14 already covered, 8 done / 6 blocked; counts unchanged
 
 The requested 14 waiting complete clusters for credible channels (Algomatic Trading Database 2, PyQuant News 3, Quantified Strategies 9) match the 2026-12-29 queue snapshot after the 40-spec batch cap was reached. On current `main` all 14 are already covered by existing specs: **8 done, 6 blocked**. No new specs, results, claims, clusters or defaults were added; adding duplicate specs for covered clusters would break the dedup rule. The 6 blocked clusters stay blocked because the stored source gives no executable number/default or the required data is not stored; no threshold, band cutoff, cap, fee, weight or pass rule changed.

@@ -3,19 +3,19 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 429
-  done: 195
+  specs: 431
+  done: 197
   no_signal: 2
   blocked: 232
-  families: 110
-  rule_families: 106
+  families: 111
+  rule_families: 107
   blocked_families: 4
   rule_cards_read: 16839
-  rule_cards_matched: 428
-  variable_entries: 901
-  numeric_variables: 409
-  free_variables: 61
-  numeric_free_variables: 12
+  rule_cards_matched: 430
+  variable_entries: 924
+  numeric_variables: 419
+  free_variables: 69
+  numeric_free_variables: 15
 families:
 - id: calendar-entry-calendar-exit-signal-bar-extreme-none-1d-long-ad2c2314
   kind: rule
@@ -3678,6 +3678,333 @@ families:
       4bf8aad438234c1b: above
       72f7f1619a73a26d: above
       acac1e17008be39c: above
+- id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-both-7cf58921
+  kind: rule
+  name: MACD triple divergence with no separate exit block (1d, both)
+  rule: Trade long and short on 1d bars when MACD triple divergence fires; there is no separate exit signal; stop at the signal-bar
+    extreme; take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: macd_triple_divergence
+    filters: []
+    entry_blocks:
+    - macd_triple_divergence
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 1d
+    direction: both
+  members:
+  - 291adf25ce37f936
+  - a705487a122f33fb
+  - f4e64b9a6d77dce8
+  status_counts:
+    done: 3
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    direction_source: quoted
+    exit: []
+    rule_source: mixed
+    side: both
+    status: ready
+    timeframe: 1d
+  member_fixed:
+    291adf25ce37f936:
+      claim_id: 291adf25ce37f936
+      costs:
+        fee_rate: 0.0005
+        slippage_ticks: 1
+        tick_size: 0.01
+        short_borrow_rate_annual: 0.03
+      data:
+        start: '2017-08-17T00:00:00Z'
+        end: null
+      entry:
+      - block: macd_triple_divergence
+        basis: 'Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons,
+          zero reset and swing pivots are the existing rule-card plain reading.'
+      notes:
+      - 'Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks,
+        lower price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry,
+        stop at confirmation bar low/high, full 1.1R target.'
+      - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
+        rule is used here so results match the existing rule card.
+      - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
+      - 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual:
+        0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model,
+        not perpetual futures; one position at a time.'
+      - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist
+        summary, with 70/30 walk-forward and yearly slices).
+      - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+      sizing:
+        mode: fixed_risk
+        risk_pct: 1.0
+        initial_equity: 10000.0
+        leverage_mode: spot_1x
+        max_leverage: 1.0
+      source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+      stop:
+        block: signal_bar_extreme
+        basis: 'Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card
+          primary plain reading.'
+      target:
+        block: r_ladder
+        basis: 'Transcript: take profit at 1.1x the stop distance; full exit, no partial.'
+        legs:
+        - {}
+      title: 真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1d)
+      venue: binance_btc
+    a705487a122f33fb:
+      claim_id: a705487a122f33fb
+      costs:
+        fee_rate: 0.0005
+        slippage_ticks: 1.0
+        tick_size: 0.01
+      data:
+        start: '1900-01-01T00:00:00Z'
+        end: null
+      entry:
+      - block: macd_triple_divergence
+        basis: 'Cluster representative rule: 不背离就不能做 他认为 一段行情走到头 价格经常会回撤这一段的三分之二 他做的就是回撤的这一段 Plain default MACD parameters
+          12/26/9 because the claim gives no numbers.'
+      notes:
+      - Generated automatically from the top claim cluster representative.
+      - 'Cluster repeat_count: 11.'
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - RSI divergence mention ignored because it has no numeric threshold.
+      - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+      - Target uses a relative price level; plain default 2R target used in basis.
+      sizing:
+        mode: fixed_risk
+        risk_pct: 1.0
+        initial_equity: 10000.0
+        leverage_mode: no_leverage
+        max_leverage: 1.0
+      source_url: https://www.youtube.com/watch?v=80Opy64nU8E
+      stop:
+        block: signal_bar_extreme
+        basis: 'Cluster representative stop rule: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 Plain default: signal-bar
+          extreme stop (the claim gives no exact executable numeric price level).'
+      target:
+        block: r_ladder
+        basis: 'Cluster representative target rule: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 Plain default target:
+          2R because the claim gives a relative price level, not an executable fixed target.'
+        legs:
+        - {}
+      title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
+      venue: nasdaq_intraday
+    f4e64b9a6d77dce8:
+      claim_id: f4e64b9a6d77dce8
+      costs:
+        fee_rate: 0.0005
+        slippage_ticks: 1.0
+        tick_size: 0.01
+      data:
+        start: '2017-08-17T00:00:00Z'
+        end: null
+      entry:
+      - block: macd_triple_divergence
+        basis: 'Cluster representative rule: 的不同颜色柱体变化就会被忽略 设置为0的时候就是之 前的连续背离状态 非常灵活 接着说入场时机 Plain default MACD parameters
+          12/26/9 because the claim gives no numbers.'
+      notes:
+      - Generated automatically from the top claim cluster representative.
+      - 'Cluster repeat_count: 4.'
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - MACD parameters were implicit; plain default 12/26/9 used in basis.
+      - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+      - Target uses a relative price level; plain default 2R target used in basis.
+      sizing:
+        mode: fixed_risk
+        risk_pct: 1.0
+        initial_equity: 10000.0
+        leverage_mode: spot_1x
+        max_leverage: 1.0
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
+      stop:
+        block: signal_bar_extreme
+        basis: 'Cluster representative stop rule: 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 Plain default: signal-bar
+          extreme stop (the claim gives no exact executable numeric price level).'
+      target:
+        block: r_ladder
+        basis: 'Cluster representative target rule: 也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期，最好是相应级别的15—50 根K线 Plain default
+          target: 2R because the claim gives a relative price level, not an executable fixed target.'
+        legs:
+        - {}
+      title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
+      venue: binance_btc
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    - QQQ
+    members:
+      291adf25ce37f936: BTC-USD
+      a705487a122f33fb: QQQ
+      f4e64b9a6d77dce8: BTC-USD
+  - name: entry.macd_triple_divergence.chain_policy
+    default: ignore_higher_low
+    values:
+    - ignore_higher_low
+    - null
+    members:
+      291adf25ce37f936: ignore_higher_low
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.confirmation_bars
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      291adf25ce37f936: 2
+      a705487a122f33fb: 2
+      f4e64b9a6d77dce8: 2
+  - name: entry.macd_triple_divergence.depth_eps
+    default: 0.1
+    values:
+    - 0.1
+    - null
+    range:
+    - 0.1
+    - 0.1
+    members:
+      291adf25ce37f936: 0.1
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.fast
+    default: 12
+    values:
+    - 12
+    range:
+    - 12
+    - 12
+    members:
+      291adf25ce37f936: 12
+      a705487a122f33fb: 12
+      f4e64b9a6d77dce8: 12
+  - name: entry.macd_triple_divergence.price_eps
+    default: 0.001
+    values:
+    - 0.001
+    - null
+    range:
+    - 0.001
+    - 0.001
+    members:
+      291adf25ce37f936: 0.001
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.price_low_mode
+    default: swing
+    values:
+    - swing
+    - null
+    members:
+      291adf25ce37f936: swing
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.signal
+    default: 9
+    values:
+    - 9
+    range:
+    - 9
+    - 9
+    members:
+      291adf25ce37f936: 9
+      a705487a122f33fb: 9
+      f4e64b9a6d77dce8: 9
+  - name: entry.macd_triple_divergence.slow
+    default: 26
+    values:
+    - 26
+    range:
+    - 26
+    - 26
+    members:
+      291adf25ce37f936: 26
+      a705487a122f33fb: 26
+      f4e64b9a6d77dce8: 26
+  - name: entry.macd_triple_divergence.strict_pivot
+    default: false
+    values:
+    - false
+    - null
+    members:
+      291adf25ce37f936: false
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.triple_each
+    default: true
+    values:
+    - true
+    - null
+    members:
+      291adf25ce37f936: true
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry.macd_triple_divergence.zero_reset
+    default: true
+    values:
+    - true
+    - null
+    members:
+      291adf25ce37f936: true
+      a705487a122f33fb: null
+      f4e64b9a6d77dce8: null
+  - name: entry_timing
+    default: next_open
+    values:
+    - close_of_bar
+    - next_open
+    members:
+      291adf25ce37f936: next_open
+      a705487a122f33fb: next_open
+      f4e64b9a6d77dce8: close_of_bar
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      291adf25ce37f936: false
+      a705487a122f33fb: false
+      f4e64b9a6d77dce8: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      291adf25ce37f936: 1.0
+      a705487a122f33fb: 1.0
+      f4e64b9a6d77dce8: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 1.1
+    - 2.0
+    range:
+    - 1.1
+    - 2.0
+    members:
+      291adf25ce37f936: 1.1
+      a705487a122f33fb: 2.0
+      f4e64b9a6d77dce8: 2.0
 - id: opening-range-breakout-session-end-exit-signal-bar-extreme-atr-none-5m-4caa29a7
   kind: rule
   name: Opening-range breakout with the session close (5m, both)
@@ -5227,204 +5554,6 @@ families:
     members:
       2d7fd8dac1e3bcf9: 200
       7be39b3ee9ba48ff: 200
-- id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-both-7cf58921
-  kind: rule
-  name: MACD triple divergence with no separate exit block (1d, both)
-  rule: Trade long and short on 1d bars when MACD triple divergence fires; there is no separate exit signal; stop at the signal-bar
-    extreme; take profit at the R-multiple target ladder.
-  shape:
-    kind: rule
-    entry_signal: macd_triple_divergence
-    filters: []
-    entry_blocks:
-    - macd_triple_divergence
-    exit_signal:
-    - none
-    stop: signal_bar_extreme
-    target: r_ladder
-    timeframe: 1d
-    direction: both
-  members:
-  - a705487a122f33fb
-  - f4e64b9a6d77dce8
-  status_counts:
-    done: 2
-    no_signal: 0
-    blocked: 0
-  fixed:
-    channel: 投机实验室
-    costs:
-      fee_rate: 0.0005
-      slippage_ticks: 1.0
-      tick_size: 0.01
-    direction_source: quoted
-    exit: []
-    rule_source: mixed
-    side: both
-    status: ready
-    timeframe: 1d
-  member_fixed:
-    a705487a122f33fb:
-      claim_id: a705487a122f33fb
-      data:
-        start: '1900-01-01T00:00:00Z'
-        end: null
-      entry:
-      - block: macd_triple_divergence
-        basis: 'Cluster representative rule: 不背离就不能做 他认为 一段行情走到头 价格经常会回撤这一段的三分之二 他做的就是回撤的这一段 Plain default MACD parameters
-          12/26/9 because the claim gives no numbers.'
-      notes:
-      - Generated automatically from the top claim cluster representative.
-      - 'Cluster repeat_count: 11.'
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - RSI divergence mention ignored because it has no numeric threshold.
-      - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
-      - Target uses a relative price level; plain default 2R target used in basis.
-      sizing:
-        mode: fixed_risk
-        risk_pct: 1.0
-        initial_equity: 10000.0
-        leverage_mode: no_leverage
-        max_leverage: 1.0
-      source_url: https://www.youtube.com/watch?v=80Opy64nU8E
-      stop:
-        block: signal_bar_extreme
-        basis: 'Cluster representative stop rule: MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 Plain default: signal-bar
-          extreme stop (the claim gives no exact executable numeric price level).'
-      target:
-        block: r_ladder
-        basis: 'Cluster representative target rule: 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 Plain default target:
-          2R because the claim gives a relative price level, not an executable fixed target.'
-        legs:
-        - {}
-      title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
-      venue: nasdaq_intraday
-    f4e64b9a6d77dce8:
-      claim_id: f4e64b9a6d77dce8
-      data:
-        start: '2017-08-17T00:00:00Z'
-        end: null
-      entry:
-      - block: macd_triple_divergence
-        basis: 'Cluster representative rule: 的不同颜色柱体变化就会被忽略 设置为0的时候就是之 前的连续背离状态 非常灵活 接着说入场时机 Plain default MACD parameters
-          12/26/9 because the claim gives no numbers.'
-      notes:
-      - Generated automatically from the top claim cluster representative.
-      - 'Cluster repeat_count: 4.'
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - MACD parameters were implicit; plain default 12/26/9 used in basis.
-      - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
-      - Target uses a relative price level; plain default 2R target used in basis.
-      sizing:
-        mode: fixed_risk
-        risk_pct: 1.0
-        initial_equity: 10000.0
-        leverage_mode: spot_1x
-        max_leverage: 1.0
-      source_type: video
-      source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
-      stop:
-        block: signal_bar_extreme
-        basis: 'Cluster representative stop rule: 是在第三次价格低点出现后 并且确认红柱缩短 的那天早上的8点 日线收盘 止损方面 顶背离做空时 Plain default: signal-bar
-          extreme stop (the claim gives no exact executable numeric price level).'
-      target:
-        block: r_ladder
-        basis: 'Cluster representative target rule: 也要立即止损 止盈位置要根据行情走势 使用波浪理论或其他技术形态判断 也有有效期，最好是相应级别的15—50 根K线 Plain default
-          target: 2R because the claim gives a relative price level, not an executable fixed target.'
-        legs:
-        - {}
-      title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
-      venue: binance_btc
-  variables:
-  - name: asset
-    default: BTC-USD
-    values:
-    - BTC-USD
-    - QQQ
-    members:
-      a705487a122f33fb: QQQ
-      f4e64b9a6d77dce8: BTC-USD
-  - name: entry.macd_triple_divergence.confirmation_bars
-    default: 2
-    values:
-    - 2
-    range:
-    - 2
-    - 2
-    members:
-      a705487a122f33fb: 2
-      f4e64b9a6d77dce8: 2
-  - name: entry.macd_triple_divergence.fast
-    default: 12
-    values:
-    - 12
-    range:
-    - 12
-    - 12
-    members:
-      a705487a122f33fb: 12
-      f4e64b9a6d77dce8: 12
-  - name: entry.macd_triple_divergence.signal
-    default: 9
-    values:
-    - 9
-    range:
-    - 9
-    - 9
-    members:
-      a705487a122f33fb: 9
-      f4e64b9a6d77dce8: 9
-  - name: entry.macd_triple_divergence.slow
-    default: 26
-    values:
-    - 26
-    range:
-    - 26
-    - 26
-    members:
-      a705487a122f33fb: 26
-      f4e64b9a6d77dce8: 26
-  - name: entry_timing
-    default: close_of_bar
-    values:
-    - close_of_bar
-    - next_open
-    members:
-      a705487a122f33fb: next_open
-      f4e64b9a6d77dce8: close_of_bar
-  - name: target.r_ladder.breakeven_after_first
-    default: false
-    values:
-    - false
-    members:
-      a705487a122f33fb: false
-      f4e64b9a6d77dce8: false
-  - name: target.r_ladder.legs[0].fraction
-    default: 1.0
-    values:
-    - 1.0
-    range:
-    - 1.0
-    - 1.0
-    members:
-      a705487a122f33fb: 1.0
-      f4e64b9a6d77dce8: 1.0
-  - name: target.r_ladder.legs[0].r_multiple
-    default: 2.0
-    values:
-    - 2.0
-    range:
-    - 2.0
-    - 2.0
-    members:
-      a705487a122f33fb: 2.0
-      f4e64b9a6d77dce8: 2.0
 - id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-1d-short-96ace33f
   kind: rule
   name: MACD triple divergence with no separate exit block (1d, short)
@@ -13083,6 +13212,7 @@ families:
       fee_rate: 0.0005
       slippage_ticks: 1
       tick_size: 0.01
+      short_borrow_rate_annual: 0.03
     data:
       start: '2017-08-17T00:00:00Z'
       end: null
@@ -13099,7 +13229,9 @@ families:
     - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
       rule is used here so results match the existing rule card.
     - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
-    - Both long and short are traded; shorts are modeled at 1x notional with no borrow/funding cost; one position at a time.
+    - 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual:
+      0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model,
+      not perpetual futures; one position at a time.'
     - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist
       summary, with 70/30 walk-forward and yearly slices).
     - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
@@ -13395,6 +13527,203 @@ families:
     - 2.0
     members:
       e51a061daccde2a2: 2.0
+- id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-1h-both-09c35a76
+  kind: rule
+  name: MACD triple divergence with no separate exit block (1h, both)
+  rule: Trade long and short on 1h bars when MACD triple divergence fires; there is no separate exit signal; stop at the signal-bar
+    extreme; take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: macd_triple_divergence
+    filters: []
+    entry_blocks:
+    - macd_triple_divergence
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 1h
+    direction: both
+  members:
+  - cbfc32a8f262d12a
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: cbfc32a8f262d12a
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1
+      tick_size: 0.01
+      short_borrow_rate_annual: 0.03
+    data:
+      start: '2017-08-17T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: macd_triple_divergence
+      basis: 'Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons, zero
+        reset and swing pivots are the existing rule-card plain reading.'
+    exit: []
+    notes:
+    - 'Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks, lower
+      price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry, stop
+      at confirmation bar low/high, full 1.1R target.'
+    - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
+      rule is used here so results match the existing rule card.
+    - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
+    - 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual:
+      0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model,
+      not perpetual futures; one position at a time.'
+    - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist
+      summary, with 70/30 walk-forward and yearly slices).
+    - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+    rule_source: mixed
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: spot_1x
+      max_leverage: 1.0
+    source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card
+        primary plain reading.'
+    target:
+      block: r_ladder
+      basis: 'Transcript: take profit at 1.1x the stop distance; full exit, no partial.'
+      legs:
+      - {}
+    timeframe: 1h
+    title: 真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1h)
+    venue: binance_btc
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    members:
+      cbfc32a8f262d12a: BTC-USD
+  - name: entry.macd_triple_divergence.chain_policy
+    default: ignore_higher_low
+    values:
+    - ignore_higher_low
+    members:
+      cbfc32a8f262d12a: ignore_higher_low
+  - name: entry.macd_triple_divergence.confirmation_bars
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      cbfc32a8f262d12a: 2
+  - name: entry.macd_triple_divergence.depth_eps
+    default: 0.1
+    values:
+    - 0.1
+    range:
+    - 0.1
+    - 0.1
+    members:
+      cbfc32a8f262d12a: 0.1
+  - name: entry.macd_triple_divergence.fast
+    default: 12
+    values:
+    - 12
+    range:
+    - 12
+    - 12
+    members:
+      cbfc32a8f262d12a: 12
+  - name: entry.macd_triple_divergence.price_eps
+    default: 0.001
+    values:
+    - 0.001
+    range:
+    - 0.001
+    - 0.001
+    members:
+      cbfc32a8f262d12a: 0.001
+  - name: entry.macd_triple_divergence.price_low_mode
+    default: swing
+    values:
+    - swing
+    members:
+      cbfc32a8f262d12a: swing
+  - name: entry.macd_triple_divergence.signal
+    default: 9
+    values:
+    - 9
+    range:
+    - 9
+    - 9
+    members:
+      cbfc32a8f262d12a: 9
+  - name: entry.macd_triple_divergence.slow
+    default: 26
+    values:
+    - 26
+    range:
+    - 26
+    - 26
+    members:
+      cbfc32a8f262d12a: 26
+  - name: entry.macd_triple_divergence.strict_pivot
+    default: false
+    values:
+    - false
+    members:
+      cbfc32a8f262d12a: false
+  - name: entry.macd_triple_divergence.triple_each
+    default: true
+    values:
+    - true
+    members:
+      cbfc32a8f262d12a: true
+  - name: entry.macd_triple_divergence.zero_reset
+    default: true
+    values:
+    - true
+    members:
+      cbfc32a8f262d12a: true
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      cbfc32a8f262d12a: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      cbfc32a8f262d12a: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      cbfc32a8f262d12a: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 1.1
+    values:
+    - 1.1
+    range:
+    - 1.1
+    - 1.1
+    members:
+      cbfc32a8f262d12a: 1.1
 - id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-4h-both-5358109a
   kind: rule
   name: MACD triple divergence with no separate exit block (4h, both)
@@ -13425,6 +13754,7 @@ families:
       fee_rate: 0.0005
       slippage_ticks: 1
       tick_size: 0.01
+      short_borrow_rate_annual: 0.03
     data:
       start: '2017-08-17T00:00:00Z'
       end: null
@@ -13441,7 +13771,9 @@ families:
     - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
       rule is used here so results match the existing rule card.
     - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
-    - Both long and short are traded; shorts are modeled at 1x notional with no borrow/funding cost; one position at a time.
+    - 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual:
+      0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model,
+      not perpetual futures; one position at a time.'
     - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist
       summary, with 70/30 walk-forward and yearly slices).
     - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.

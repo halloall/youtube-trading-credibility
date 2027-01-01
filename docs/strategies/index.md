@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16411 card only).
+Total cards: 16839 (197 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16409 card only).
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (1)
 
@@ -13452,7 +13452,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](144ba8e64608166c.md) — `144ba8e64608166c` — BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](18f7d5b52e235a8d.md) — `18f7d5b52e235a8d` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](1a5f14b753d9d4d2.md) — `1a5f14b753d9d4d2` — n/a n/a — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](291adf25ce37f936.md) — `291adf25ce37f936` — BTC daily — card only (no spec yet)
+- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1d)](291adf25ce37f936.md) — `291adf25ce37f936` — BTC-USD 1d — 52 trades, profit factor 0.78 (5 bp) / 0.85 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bc0c408da057aec.md) — `2bc0c408da057aec` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bf40b93f3d87b9c.md) — `2bf40b93f3d87b9c` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](3ef2d70027374818.md) — `3ef2d70027374818` — BTC daily — card only (no spec yet)
@@ -13487,7 +13487,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c38779b75e6431b3.md) — `c38779b75e6431b3` — NVDA 1h — blocked: 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c46f294ab4230d8a.md) — `c46f294ab4230d8a` — BTC-USD 4h — 129 trades, profit factor 1.58 (5 bp) / 1.66 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c9371d30a0217ec2.md) — `c9371d30a0217ec2` — BTC 15m — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](cbfc32a8f262d12a.md) — `cbfc32a8f262d12a` — BTC 1h — card only (no spec yet)
+- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1h)](cbfc32a8f262d12a.md) — `cbfc32a8f262d12a` — BTC-USD 1h — 1055 trades, profit factor 0.52 (5 bp) / 0.65 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](d6a796b18b317e37.md) — `d6a796b18b317e37` — NVDA, BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db2662385b4eadaf.md) — `db2662385b4eadaf` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db7c0a5307aaa714.md) — `db7c0a5307aaa714` — BTC 4h — card only (no spec yet)

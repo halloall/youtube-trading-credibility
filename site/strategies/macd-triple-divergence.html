@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="134">Scorecard computed on <strong>2027-01-01</strong> · <strong>134</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="136">Scorecard computed on <strong>2027-01-01</strong> · <strong>136</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <p class="card-links"><a href="../claims/macd-triple-divergence.html">Claim page</a> · <a href="../specs/macd-triple-divergence.html">Spec page</a></p>
@@ -19,6 +19,7 @@
 <p class="cluster-note">1 rule, said in 1 video.</p>
 <h1>Rule card: MACD triple divergence</h1>
 <p>Source claim: video <code>946sFU0XHCc</code> by 投机实验室 (published 2026-12-09), "MACD triple divergence". The creator tests BTC from 2022-07 onward and reports: only daily and 4h stay profitable after fees; 15m and 1h lose; on 4h over 4+ years there were exactly 4 triple divergences and all 4 were winners; on 15m the idea loses about 3x the capital after fees.</p>
+<p>The four general-engine rule-card specs in section 13 (4h, 15m, 1d, 1h) use the matching 投机实验室 video <code>XGprSA41GNA</code> (published 2026-12-08) and its stored claim records; the standalone detector study below uses <code>946sFU0XHCc</code>. The rule text, indicators and thresholds are the same.</p>
 <p>This card is the exact rule set implemented in <code>src/backtest/macd_triple_divergence.py</code>. The creator does not publish code or numeric thresholds, so every ambiguity is resolved below and the main alternatives are tested as robustness variants. Results: <a href="macd-triple-divergence-results.md">macd-triple-divergence-results.md</a>.</p>
 <h2>1. Data and bars</h2>
 <ul><li>Input: the repo's Binance BTCUSDT 5m file <code>data/intraday/interval=5m/symbol=BTC-USD/part.parquet</code></li></ul>
@@ -162,14 +163,17 @@
 <ul><li>Stop width: confirmation bar low/high only (primary) vs 1.0x and 1.5x ATR(14) beyond it.</li><li>Target: 1.1R (primary) vs 2R vs trailing 1.0R (no fixed target).</li><li>Start shift: primary starts, +6 months (2018-02-17, 2023-01-01) and -6 months (2022-01-01, data exists).</li><li>Rule-detail sensitivity (4h, 2022-07 onward, costs on): chain policy, price margin, depth threshold,</li></ul>
 <p>zero-crossing reset, confirmation length (1/2/3), swing low vs trough-bar low, plateau pivot rule, triple-each vs only-third, and a two-way grid of chain policy x depth threshold.</p>
 <ul><li>All robustness runs use costs on; both 1%-risk and fixed-notional metrics are in the JSON.</li></ul>
-<h2>13. Limits / not tested</h2>
+<h2>13. Timeframe test: 4h, 15m, daily, 1h (rule-card specs, general engine)</h2>
+<p>Same rule text, stops, targets, exits, side (<code>both</code>), entry timing (<code>next_open</code>), sizing and costs on all four timeframes; only the timeframe and its resampled bars differ. Entry, side and hold logic (no time stop) are identical; no rule field is unstated at a new timeframe, so no new interpretation or default was added. All four use the same stored Binance BTC-USD 5m file resampled from 2017-08-17 to 2026-12-28 (bars: 4h 20,509 with 52 partial buckets; 15m 327,833 with 15; 1d 3,421 with 36; 1h 81,972 with 31), 0.05% fee per side plus 1 tick adverse slippage at 5 bp and 2 bp per side plus the same tick. Shorts pay <strong>3.0%/yr borrow</strong> on short entry notional while held (<code>costs.short_borrow_rate_annual: 0.03</code>, the repo constant <code>DEFAULT_SHORT_BORROW_RATE_ANNUAL</code>); funding does not apply because this is a spot 1x borrow model, not perpetual futures. Shorts do not assume free borrow.</p>
+<div class="table-wrap"><table><thead><tr><th>Timeframe</th><th>Spec</th><th class="num">Trades</th><th class="num">PF 5 bp</th><th class="num">Return 5 bp</th><th class="num">Max DD 5 bp</th><th class="num">Matched-exit pctl 5 bp</th><th class="num">PF 2 bp</th><th class="num">Return 2 bp</th><th class="num">Max DD 2 bp</th><th class="num">Matched-exit pctl 2 bp</th></tr></thead><tbody><tr><td>4h</td><td><code>a5db66a995619ea6</code></td><td class="num">271</td><td class="num">0.85</td><td class="num">-13.73%</td><td class="num">20.93%</td><td class="num">98.5%</td><td class="num">0.99</td><td class="num">-1.11%</td><td class="num">18.04%</td><td class="num">98.5%</td></tr><tr><td>15m</td><td><code>0ea51420353dde27</code></td><td class="num">3,272</td><td class="num">0.60</td><td class="num">-96.57%</td><td class="num">96.64%</td><td class="num">99.0%</td><td class="num">0.78</td><td class="num">-76.04%</td><td class="num">77.48%</td><td class="num">99.0%</td></tr><tr><td>1d (daily)</td><td><code>291adf25ce37f936</code></td><td class="num">52</td><td class="num">0.78</td><td class="num">-5.61%</td><td class="num">12.71%</td><td class="num">79.5%</td><td class="num">0.85</td><td class="num">-3.73%</td><td class="num">11.69%</td><td class="num">80.5%</td></tr><tr><td>1h</td><td><code>cbfc32a8f262d12a</code></td><td class="num">1,055</td><td class="num">0.52</td><td class="num">-79.70%</td><td class="num">80.25%</td><td class="num">14.0%</td><td class="num">0.65</td><td class="num">-63.05%</td><td class="num">64.17%</td><td class="num">13.0%</td></tr></tbody></table></div>
+<p><strong>Plain result:</strong> the rule is not profitable on any of the four tested timeframes at 5 bp or 2 bp. 4h is the least bad and reaches -1.11% (PF 0.99) at 2 bp, but it still loses. Daily also loses (-5.61% / -3.73%), so the creator's claim that only daily and 4h stay profitable does not reproduce here. 1h and 15m lose heavily at both costs.</p>
+<p><strong>Available and missing timeframes with stored data.</strong> The stored full-history 5m BTC-USD file honestly supports <strong>4h, 15m, 1h, 1d and 5m</strong> (5m directly; no 5m rule-card spec was added). Missing: <strong>1m full history</strong> (the stored 1m BTC-USD file covers only 2026-01-15..2026-12-28, 501,082 bars, so it cannot cover the 2017-08 or creator 2022-07 windows), and <strong>30s, 2h, 3h, 6h and 12h</strong> bars are not stored.</p>
+<h2>14. Limits / not tested</h2>
 <ul><li>The creator's exact MACD settings, data venue and hand-drawn divergence rules are unknown; this is a</li></ul>
 <p>faithful implementation of the rules stated in the transcript with the thresholds above.</p>
-<ul><li>Daily and 1h timeframes were not tested (the task requests 4h and 15m).</li><li>The creator's discretionary ATR stop scale (1/2/3 ATR depending on confirmation-bar range) is not a rule</li></ul>
+<ul><li>The creator's discretionary ATR stop scale (1/2/3 ATR depending on confirmation-bar range) is not a rule</li></ul>
 <p>here; only fixed 1.0x and 1.5x ATR stops are tested in robustness.</p>
-<ul><li>Binance spot 1x with taker fees; no funding, borrow costs, futures basis, partial fills, or market impact</li></ul>
-<p>beyond 1 tick per fill.</p>
-<ul><li>OHLC bars do not reveal intrabar order; the stop-first rule is conservative when stop and target share a</li></ul>
+<ul><li>Binance spot 1x with taker fees; shorts pay 3.0%/yr borrow on short entry notional while held (<code>costs.short_borrow_rate_annual: 0.03</code> = <code>DEFAULT_SHORT_BORROW_RATE_ANNUAL</code>); perp funding does not apply in this spot borrow model; no futures basis, partial fills, or market impact beyond 1 tick per fill.</li><li>OHLC bars do not reveal intrabar order; the stop-first rule is conservative when stop and target share a</li></ul>
 <p>bar.</p>
 <ul><li>Not financial advice.</li></ul>
 </main>

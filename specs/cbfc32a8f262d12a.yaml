@@ -1,0 +1,64 @@
+claim_id: cbfc32a8f262d12a
+channel: 投机实验室
+title: 真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1h)
+source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+status: ready
+rule_source: mixed
+asset: BTC-USD
+venue: binance_btc
+timeframe: 1h
+data:
+  start: '2017-08-17T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: macd_triple_divergence
+  basis: 'Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons, zero reset
+    and swing pivots are the existing rule-card plain reading.'
+  fast: 12
+  slow: 26
+  signal: 9
+  price_eps: 0.001
+  depth_eps: 0.1
+  zero_reset: true
+  confirmation_bars: 2
+  chain_policy: ignore_higher_low
+  price_low_mode: swing
+  strict_pivot: false
+  triple_each: true
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: 'Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card
+    primary plain reading.'
+target:
+  block: r_ladder
+  basis: 'Transcript: take profit at 1.1x the stop distance; full exit, no partial.'
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 1.1
+    fraction: 1.0
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: spot_1x
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1
+  tick_size: 0.01
+  short_borrow_rate_annual: 0.03
+notes:
+- 'Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks, lower
+  price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry, stop at confirmation
+  bar low/high, full 1.1R target.'
+- The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
+  rule is used here so results match the existing rule card.
+- ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
+- 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual: 0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model, not perpetual futures; one position at a time.'
+- Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist summary,
+  with 70/30 walk-forward and yearly slices).
+- 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+direction_source: quoted

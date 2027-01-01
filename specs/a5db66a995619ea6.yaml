@@ -49,6 +49,7 @@ costs:
   fee_rate: 0.0005
   slippage_ticks: 1
   tick_size: 0.01
+  short_borrow_rate_annual: 0.03
 notes:
 - 'Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks, lower
   price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry, stop at confirmation
@@ -56,7 +57,7 @@ notes:
 - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
   rule is used here so results match the existing rule card.
 - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
-- Both long and short are traded; shorts are modeled at 1x notional with no borrow/funding cost; one position at a time.
+- 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual: 0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model, not perpetual futures; one position at a time.'
 - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist summary,
   with 70/30 walk-forward and yearly slices).
 - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
