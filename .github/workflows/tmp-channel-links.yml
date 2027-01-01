@@ -32,7 +32,7 @@ jobs:
           uv sync --frozen --python "3.12"
       - name: Run full pytest and validate samples
         run: |
-          uv run --frozen python -m pytest -q
+          env -u GITHUB_RUN_ID -u GITHUB_ACTIONS uv run --frozen python -m pytest -q
           uv run --frozen python scripts/validate.py --samples
       - name: Commit and push to main
         run: |
