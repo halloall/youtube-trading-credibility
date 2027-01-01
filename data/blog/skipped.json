@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:00:52Z",
+  "updated_at": "2027-01-01T07:11:03Z",
   "skipped": [
     {
       "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
@@ -212,16 +212,6 @@
       "reason": "no written source"
     },
     {
-      "channel_id": "UCxrzgR-F4jG2ISilVvAZZkA",
-      "channel_name": "罗尼的图表",
-      "channel_slug": "luoni-charts",
-      "type": "html_index",
-      "base_url": "https://www.tradingview.com/u/Ronnie_Dong/",
-      "free": "free",
-      "match": "different_content",
-      "reason": "fetch failed: https://web.archive.org/web/20250909020421id_/https://www.tradingview.com/u/Ronnie_Dong/: URLError: <urlopen error [Errno 111] Connection refused>"
-    },
-    {
       "channel_id": "UCQ_ur3qOQhzPLpX5zNk9lWQ",
       "channel_name": "AI賦能:量化交易策略Lab(原財富自由大師的頻道)",
       "channel_slug": "quantrich-lab",
@@ -262,6 +252,16 @@
       "reason": "paid source"
     },
     {
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "channel_name": "美投讲美股",
+      "channel_slug": "meitou",
+      "type": "html_index",
+      "base_url": "https://www.jdbinvesting.com/",
+      "free": "paid",
+      "match": "none",
+      "reason": "paid source"
+    },
+    {
       "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
       "channel_name": "Laofeng Trading",
       "channel_slug": "laofeng-trading",
@@ -270,6 +270,16 @@
       "free": "none",
       "match": "none",
       "reason": "no written source"
+    },
+    {
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "channel_name": "Laofeng Trading",
+      "channel_slug": "laofeng-trading",
+      "type": "sitemap",
+      "base_url": "https://www.laofengtrading.com/post-sitemap.xml",
+      "free": "free",
+      "match": "different_content",
+      "reason": "fetch failed: https://www.laofengtrading.com/post-sitemap.xml: URLError: <urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
@@ -310,16 +320,6 @@
       "free": "login",
       "match": "none",
       "reason": "login wall (X requires login)"
-    },
-    {
-      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
-      "channel_name": "美投讲美股",
-      "channel_slug": "meitou",
-      "type": "html_index",
-      "base_url": "https://www.jdbinvesting.com/",
-      "free": "paid",
-      "match": "none",
-      "reason": "paid source"
     }
   ]
 }
