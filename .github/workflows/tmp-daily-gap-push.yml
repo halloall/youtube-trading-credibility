@@ -42,15 +42,7 @@ jobs:
             echo "No changes to commit."
             exit 1
           fi
-          git commit -m "$(cat <<'EOF'
-data(options): fill 2026-12-31 daily closes for GEX forward base closes
-
-Fill 27 missing daily bars (2026-12-29..31) for SPY, QQQ, IWM, AAPL, GLD, TSLA, AMD, META and NVDA from free Yahoo Finance, keep NDX on the ^NDX index daily series, update manifest/docs/TODO and rerun GEX forward (10/10 base closes, 0/40 returns).
-🤖 Generated with Freebuff
-
-Co-Authored-By: Freebuff <noreply@freebuff.com>
-EOF
-)"
+          git commit -m "data(options): fill 2026-12-31 daily closes for GEX forward base closes" -m "Fill 27 missing daily bars (2026-12-29..31) for SPY, QQQ, IWM, AAPL, GLD, TSLA, AMD, META and NVDA from free Yahoo Finance, keep NDX on the ^NDX index daily series, update manifest/docs/TODO and rerun GEX forward (10/10 base closes, 0/40 returns)." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           for attempt in 1 2 3 4; do
             git fetch origin main
             if ! git rebase origin/main; then
