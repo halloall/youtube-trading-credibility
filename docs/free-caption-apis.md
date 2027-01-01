@@ -5,8 +5,17 @@ with no account, no API key, no login and no proxy. They are transcript
 sources in front of the existing routes for the whisper queue:
 
 ```
-transcribeyoutube -> SocialTap -> Powerfetch -> existing routes
+socialtap -> powerfetch -> transcribeyoutube -> existing routes
 ```
+
+Route order: SocialTap first (smallest daily allowance, 25/day, and best
+measured transcript yield, so its calls are not left after the two 100/day
+routes); Powerfetch second (90/minute, 100/day); transcribeyoutube last
+(5/minute, 30/hour, 100/day) and paced across UTC minutes: when only its
+per-minute window is full and its hour and day budgets remain, the router waits
+for the next UTC minute (1 s buffer, at most 300 s of waits per run) instead of
+skipping it. A 429 cooldown is never waited out; the router moves to the next
+source.
 
 Existing routes (unchanged, used when the three keyless sources are done or
 cannot serve a video): `captions` (yt-dlp / Apify batch), `proxy_captions`
@@ -85,18 +94,22 @@ No failed/no-transcript row is marked terminal by this layer.
 
 ## Fixed fallback order and storage
 
-1. `transcribeyoutube`
-2. `socialtap`
-3. `powerfetch`
+1. `socialtap`
+2. `powerfetch`
+3. `transcribeyoutube`
 4. existing routes: `captions`, `proxy_captions`, `ytdlp_proxy`, `apify`,
    `supadata`, free audio/whisper (`route: whisper`)
 
 The router records each attempt and tries the next source on no-transcript,
 failure, local limit or 429 cooldown. If every source is unavailable (day cap,
-window cap or 429 cooldown), it stops cleanly and reports
+hour cap or 429 cooldown), it stops cleanly and reports
 `all_sources_exhausted`; it never loops or retries a 429 before its cooldown.
-A run is capped at **30 videos** (`--limit` above 30 is rejected); there is no
-automatic repeated run inside one invocation.
+A source blocked only by its per-minute window (`transcribeyoutube` 5/minute)
+while its hour and day budgets remain waits for the next UTC minute instead of
+counting as exhausted; total waits in one run are capped at 300 s. A manual
+run is capped at **30 videos** (`--limit` above 30 is rejected); the scheduled
+run uses the **16-video** cap; there is no automatic repeated run inside one
+invocation.
 
 Successful transcripts use the same storage as Apify/Supadata:
 
@@ -126,7 +139,7 @@ and after every request, atomically). Top-level shape:
   "schema": 1,
   "date": "2026-12-31",
   "updated_at": "2026-12-31T22:15:00Z",
-  "order": ["transcribeyoutube", "socialtap", "powerfetch"],
+  "order": ["socialtap", "powerfetch", "transcribeyoutube"],
   "sources": {
     "transcribeyoutube": {
       "date": "2026-12-31",
@@ -178,23 +191,38 @@ Nominal cap per IP and day:
 | Powerfetch | 90 | - | 100 | 1 request per part (2-part transcript = 2) |
 | **Total** | | | **225** | maximum transcript requests/day if no retries/parts |
 
-Realistic limits from a single run:
+Scheduled settings (6 runs/day at the 16-video cap = 96 video slots/day; each
+route is offered at most 96 requests/day):
 
-- A 30-video run can spend at most 30 requests per source if one source
-  serves all videos; transcribeyoutube's 5/min caps a fast run to 5 videos in
-  the first minute (then the next source is used), and 30/hour caps it to 30
-  across an hour window. Over 3 runs of 30 videos (90 videos max), the cap is
-  the 225/day request budget, not the 90-video run limit.
-- Powerfetch part splitting counts per part: a 30-video batch where every
-  transcript has 2 parts costs 60 of the 100 daily Powerfetch requests.
-  `EXTRACTION_FAILED` retries cost a second transcribeyoutube request.
-- Worst-case requests for 90 videos with all three sources healthy and each
-  video needing no retry/part = 90, well inside 225; with 2-part Powerfetch
-  and transcribeyoutube retries the layer stops when a per-source limit is hit
-  and leaves remaining rows for the existing routes instead of exceeding any
-  limit.
-- While all three are out (all day counters at their limits, or all in
-  cooldown), `all_sources_exhausted` is reported and the run exits cleanly.
+| Route | Allowed per day | New settings use per day | Safe margin |
+|---|---:|---:|---:|
+| SocialTap | 25 | <= 25 (state guard stops at 25) | 0 |
+| Powerfetch | 100 | <= 96 | 4 |
+| transcribeyoutube | 100 | <= 96 | 4 |
+| **Total** | **225** | **<= 217** | **8** |
+
+- SocialTap runs first, so its 25/day allowance (the smallest cap) is spent
+  first and is fully used by the second run of the day at the latest; the
+  state guard stops at 25, leaving a margin of 0 by design.
+- Powerfetch runs second: 16 requests per run is well below its 90/minute
+  limit; 6 x 16 = 96 of 100/day leaves a margin of 4.
+- transcribeyoutube runs last: 16 per run is below its 30/hour limit; its
+  5/minute window needs four UTC minutes for 16 requests (5 + 5 + 5 + 1), so
+  the router waits for the next minute when the minute window is full and the
+  hour/day budgets remain (1 s buffer, at most 300 s of waits per run).
+  6 x 16 = 96 of 100/day leaves a margin of 4. Its 429 cooldown is never
+  waited out.
+- Powerfetch part splitting counts per part and `EXTRACTION_FAILED` retries
+  cost a second transcribeyoutube request, so actual requests can be lower
+  than the nominal per-video count; the state file reserves every request and
+  stops at each source's cap and leaves remaining rows for the existing routes
+  instead of exceeding any limit.
+- A manual run of up to 30 videos can spend at most 30 requests per source if
+  one source serves all videos; the state file still stops at each per-source
+  limit. Per-schedule math above uses the 16-video scheduled batch.
+- While all three are out (all day counters at their limits, hour limits, or
+  all in cooldown, with no minute-waitable source), `all_sources_exhausted` is
+  reported and the run exits cleanly.
 
 ## Schedule (automatic daily drain)
 
@@ -205,24 +233,29 @@ Workflow: `.github/workflows/youtube-free-captions.yml` (on `main`).
   06:00 UTC whisper drain and the backfill cron at `:17`, and the workflow
   shares the `youtube-pipeline` concurrency group with the other YouTube jobs
   (`cancel-in-progress: false`, so a new run waits instead of overlapping).
-- **Per-run video cap: 12.** 6 runs x 12 videos = 72 videos/day; each video
-  normally spends one request per source, so at most 72 requests/day per source
-  (below the 100/day cap of transcribeyoutube and Powerfetch; transcribeyoutube's
-  30/hour cap is also above 12) and at most 6 x 12 x 3 = 216 requests/day in
-  total, inside the 225 nominal daily budget. SocialTap's 25/day can be reached
-  at the earliest in run 3, not in the first run. Powerfetch part splits and the
+- **Per-run video cap: 16 (current order: SocialTap -> Powerfetch ->
+  transcribeyoutube).** 6 runs x 16 videos = 96 video slots/day. Route order
+  SocialTap -> Powerfetch -> transcribeyoutube offers each route at most 96
+  requests/day: SocialTap uses at most its 25/day cap (margin 0, the state
+  guard stops at 25), Powerfetch uses at most 96 of 100/day (margin 4), and
+  transcribeyoutube uses at most 96 of 100/day (margin 4), with 5/minute and
+  30/hour limits kept by UTC-minute waits (at most 16 per hour window, below
+  30/hour). Planned total is at most 25 + 96 + 96 = 217 requests/day against
+  the 225 nominal daily budget (margin 8). Powerfetch part splits and the
   `EXTRACTION_FAILED` retry can add requests; the state file stops at each
   source's limit and the run leaves remaining rows on `route: whisper`.
 - **State and budget honesty:** the run reads and writes
   `data/youtube/caption_api_state.json` exactly as the manual drain does. The
   per-run cap is also limited by the remaining total day budget in that file
-  (`effective_limit = min(12, sum of remaining day requests)`), so a state file
+  (`effective_limit = min(16, sum of remaining day requests)`), so a state file
   already at its day caps gives 0 and the guard skips; with N requests left a
   run attempts at most N videos. Every request is still reserved and saved
   before it is sent, so a fresh runner cannot overspend a limit.
 - **Guard (exits 0 early, no HTTP call):** skip when the queue has no eligible
   row, when every source is out of budget/cooldown for the day
-  (`all_sources_exhausted`), or when the last two attempted runs failed with the
+  (`all_sources_exhausted`; a source blocked only by its per-minute window while
+  its hour and day budgets remain is minute-waitable and not exhausted), or when
+  the last two attempted runs failed with the
   same failure signature (stored in `data/youtube/caption_api_schedule_state.json`;
   a normal run with a transcript, a clean `queue_empty`/`all_sources_exhausted`
   stop, or a manual successful run breaks the streak). `--force` / workflow
@@ -240,14 +273,15 @@ Manual run:
 
 - GitHub: **Actions -> YouTube free caption APIs drain (scheduled) -> Run
   workflow** (optional `force` to bypass the repeated-failure guard, optional
-  `limit` 1-12; the workflow always uses the guard, the 12-video cap and
+  `limit` 1-16; the workflow always uses the guard, the 16-video cap and
   `--live`).
-- Local: `make free-captions-drain LIMIT=12` (or the CLI below with `--live
-  --limit 12`); add `--scheduled --live --force` to test the same guarded
+- Local: `make free-captions-drain LIMIT=16` (or the CLI below with `--live
+  --limit 16`); add `--scheduled --live --force` to test the same guarded
   path.
 
-First real scheduled run (manual dispatch, run `53057920738`, 2026-12-31
-23:50 UTC, data commit `6ad156792`):
+First real scheduled run (historical: old 12-video cap and old order,
+manual dispatch, run `53057920738`, 2026-12-31 23:50 UTC, data commit
+`6ad156792`):
 
 - 12 videos selected (the 12-video cap), **1 transcribed**: `xhhA7sQ_d9A`
   (美股投资网, manual `zh-Hans`, 4,742 chars, `route: transcribeyoutube`),
@@ -263,16 +297,51 @@ First real scheduled run (manual dispatch, run `53057920738`, 2026-12-31
   7 changed `data/youtube` paths with fetch+rebase retry; no claim, spec,
   backtest, scorecard or site file changed.
 
+Real scheduled run (2027-01-01, current 16-video cap and SocialTap ->
+Powerfetch -> transcribeyoutube order, manual local run 11:27-11:29 UTC, command
+`PYTHONPATH=src .venv/bin/python scripts/youtube/captions_free_apis.py
+--scheduled --live --limit 16`):
+
+- 16 videos selected (cap 16, effective limit 16), **3 transcribed**
+  (9,853 chars): `pa-_aKA2RoQ` (Laofeng Trading, manual `zh-Hans`, 910 chars,
+  `route: transcribeyoutube`), `mYl2xydZud4` (Laofeng Trading, auto `en`,
+  5,742 chars, `route: powerfetch`), `774dStL3ZzQ` (Laofeng Trading, auto
+  `en`, 3,201 chars, `route: powerfetch`).
+- **7 no_transcript** and **6 failed**; all stayed on `route: whisper` (no
+  row marked terminal). No-transcript replies were transcribeyoutube
+  `NO_CAPTIONS: This video has no captions or subtitles.` and Powerfetch
+  `Nothing found. This video has no captions, so nobody can read what is said
+  in it.` Failed replies were Powerfetch `No answer right now. Try again in a
+  minute, or look somewhere else.` and transcribeyoutube `NO_CAPTIONS` or a
+  429 cooldown. Queue **195 -> 192**; remaining effective minutes **3087.6 ->
+  3069.8**. Five promoted channels after the run: queue **103** (95 in
+  window); in-window 198 = 71 ok + 95 pending + 32 unavailable.
+- Pacing: transcribeyoutube minute-limit waits of **30.6 s** and **25.1 s**;
+  one HTTP 429 `retryAfter` 3 s cooldown was saved and skipped (no wait).
+  SocialTap started the day at 24/25 and its first request hit the 25/day cap,
+  so the router moved on.
+- State after the run (UTC 2027-01-01): SocialTap **25/25** (out for the day),
+  Powerfetch **31/100** (minute 1/90), transcribeyoutube **14/100** (hour 12/30,
+  minute 2/5).
+- Unavailable check (step 5): no queued video was genuinely unavailable, so no
+  new row was marked. Pre-run oEmbed scan of all 195 queued videos gave 194
+  HTTP 200 and 1 HTTP 401 (`o38k6-twQCg`, The Inner Circle Trader, embed
+  disabled; thumbnail and embed page present, not proven unavailable). All
+  queued IDs of the five promoted channels answered HTTP 200. The catalog has
+  532 rows already marked unavailable with reasons and `route: null`; 0
+  unavailable rows hold a queue slot. No-caption rows stay in the whisper audio
+  queue: free APIs can still find non-English captions.
+
 ## Commands
 
 ```bash
 # dry-run (no HTTP): shows selected videos and remaining budgets
-make free-captions-plan LIMIT=30
+make free-captions-plan LIMIT=16
 
-# live drain: at most 30 videos, pushes nothing by itself
-make free-captions-drain LIMIT=30
+# live drain: at most 30 videos per manual run (scheduled cap is 16), pushes nothing by itself
+make free-captions-drain LIMIT=16
 # or
-PYTHONPATH=src .venv/bin/python scripts/youtube/captions_free_apis.py --live --limit 30
+PYTHONPATH=src .venv/bin/python scripts/youtube/captions_free_apis.py --live --limit 16
 
 # commit/push the data changes from GitHub Actions
 uv run --frozen python scripts/youtube/push_data_changes.py --message "data(youtube): free caption APIs drain"
@@ -281,7 +350,8 @@ uv run --frozen python scripts/youtube/push_data_changes.py --message "data(yout
 Tests with fake HTTP responses are in
 `tests/youtube/test_free_caption_apis.py`: normal transcript, part-split
 Powerfetch answer, 429 with `retryAfter`, `EXTRACTION_FAILED` plus retry,
-exhausted daily counter/clean stop, and state surviving a restart.
+minute-limit pacing and wait behavior, exhausted daily counter/clean stop, and
+state surviving a restart.
 
 ## Real whisper-queue drain (2026-12-31, 3 runs x 30 videos)
 

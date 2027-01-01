@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Drain the whisper queue through keyless free caption APIs.
 
-Sources in fixed order: transcribeyoutube, SocialTap, Powerfetch.  Each source
+Sources in fixed order: SocialTap, Powerfetch, transcribeyoutube.  Each source
 has its own minute/hour/day counters in ``data/youtube/caption_api_state.json``.
 Dry-run is the default; real HTTP calls need ``--live``.  At most 30 videos
-per run.  Failed rows stay on their existing ``whisper`` route for the existing
-free audio/whisper fallback; no paid API, login, secret or proxy is used.
+per run manually; scheduled runs use the 16-video cap in
+``caption_api_schedule.RUN_VIDEO_CAP``.  Failed rows stay on their existing
+``whisper`` route for the existing free audio/whisper fallback; no paid API,
+login, secret or proxy is used.
 """
 
 from __future__ import annotations
@@ -40,7 +42,7 @@ def _log(msg: str) -> None:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Drain the whisper queue through keyless free caption APIs "
-        "(transcribeyoutube -> SocialTap -> Powerfetch, then existing routes).",
+        "(SocialTap -> Powerfetch -> transcribeyoutube, then existing routes).",
     )
     p.add_argument("--data-dir", default=None, help="Data directory (default: data/youtube)")
     p.add_argument("--channels-file", default=None, help="Channel registry (default: <data-dir>/channels.yaml)")

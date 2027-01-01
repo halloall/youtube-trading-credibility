@@ -1,11 +1,20 @@
-"""Keyless free caption APIs: transcribeyoutube, SocialTap and Powerfetch.
+"""Keyless free caption APIs: SocialTap, Powerfetch and transcribeyoutube.
 
 The three sources run in a fixed order before the existing transcript routes:
 
-1. ``transcribeyoutube.com`` (POST ``/api/transcript``; no account/key).
-2. ``socialtap.dev`` (GET ``/v1/youtube/transcript``; no account/key).
-3. ``powerfetch.ai`` (POST ``/mcp``, JSON-RPC ``tools/call`` with the
+1. ``socialtap.dev`` (GET ``/v1/youtube/transcript``; no account/key).
+2. ``powerfetch.ai`` (POST ``/mcp``, JSON-RPC ``tools/call`` with the
    ``youtube.transcript`` tool; no account/key).
+3. ``transcribeyoutube.com`` (POST ``/api/transcript``; no account/key).
+
+SocialTap goes first: it has the smallest daily allowance (25/day) and the
+best measured transcript yield, so its calls are not spent after two larger
+100/day routes have used their own.  Powerfetch (90/minute, 100/day) goes
+second.  transcribeyoutube (5/minute, 30/hour, 100/day) goes last and is paced
+across UTC minute windows: when its daily and hourly budgets remain but its
+5/minute window is full, the router waits for the next minute instead of
+wasting the rest of the run.  A 429 cooldown is never waited out; the router
+moves to the next source.
 
 Every HTTP request is counted in the git-tracked state file
 ``data/youtube/caption_api_state.json`` with a UTC date key, per-source
@@ -25,10 +34,12 @@ Special rules:
   (SocialTap without a value is blocked until the next UTC midnight) and the
   router moves to the next source.
 - Powerfetch joins all parts before a transcript is used.
-- When all three sources are unavailable (daily limit or cooldown), the router
-  returns ``status: exhausted`` and the drain stops cleanly.  A video that no
-  source can transcribe keeps its existing route (``route: whisper``) for the
-  existing pipeline routes; nothing is marked terminal on an API failure.
+- A source blocked only by its per-minute window waits for the next UTC minute
+  when its hour and day budgets remain (at most 300 s of waits per run).
+- When all three sources are unavailable (daily limit, hour limit or cooldown),
+  the router returns ``status: exhausted`` and the drain stops cleanly.  A video
+  that no source can transcribe keeps its existing route (``route: whisper``)
+  for the existing pipeline routes; nothing is marked terminal on an API failure.
 """
 
 from __future__ import annotations
@@ -54,7 +65,7 @@ Sleep = Callable[[float], None]
 NowFn = Callable[[], datetime]
 
 CAPTION_API_STATE_FILENAME = "caption_api_state.json"
-CAPTION_API_ORDER = ("transcribeyoutube", "socialtap", "powerfetch")
+CAPTION_API_ORDER = ("socialtap", "powerfetch", "transcribeyoutube")
 # Existing routes stay after the keyless APIs.  The drain leaves a row on its
 # existing ``whisper`` route when the keyless APIs cannot serve it.
 EXISTING_ROUTE_ORDER = ("captions", "proxy_captions", "ytdlp_proxy", "apify", "supadata", "whisper")
@@ -74,6 +85,8 @@ POWERFETCH_TOOL = "youtube.transcript"
 POWERFETCH_MAX_PARTS = 20
 EXTRACTION_FAILED_RETRY_SECONDS = 60.0
 DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS = 60.0
+MINUTE_WAIT_BUFFER_SECONDS = 1.0
+ROUTER_MAX_TOTAL_WAIT_SECONDS = 300.0
 STATE_SCHEMA = 1
 
 _POWERFETCH_PART_RE = re.compile(r"This is part\s+(\d+)\s+of\s+(\d+)\.", re.IGNORECASE)
@@ -308,6 +321,34 @@ class CaptionAPIState:
                 return False, f"{key}_limit"
         return True, None
 
+    def minute_wait_seconds(self, source: str, now: datetime | None = None) -> float:
+        """Seconds until the next UTC minute when only the minute window blocks a source.
+
+        Returns 0 when the source is free, or when a day/hour limit or a 429
+        cooldown blocks it (those waits are not taken inside a run).
+        """
+        moment = _utc(now) if now is not None else self.now()
+        src = self._refresh_source(source, moment)
+        blocked = src.get("blocked_until")
+        if blocked:
+            until = parse_utc(blocked)
+            if until is not None and until > moment:
+                return 0.0
+        limits = CAPTION_API_LIMITS[source]
+        minute_limit = limits.get("minute")
+        if minute_limit is None:
+            return 0.0
+        counters = src.get("counters") or {}
+        if int(counters.get("minute") or 0) < int(minute_limit):
+            return 0.0
+        for key in ("day", "hour"):
+            limit = limits.get(key)
+            if limit is not None and int(counters.get(key) or 0) >= int(limit):
+                return 0.0
+        next_minute = _floor_minute(moment) + timedelta(minutes=1)
+        wait = (next_minute - moment).total_seconds() + MINUTE_WAIT_BUFFER_SECONDS
+        return max(0.0, wait)
+
     def reserve(self, source: str, now: datetime | None = None) -> tuple[bool, str | None]:
         """Check limits, increment the counters for one HTTP request and save."""
         moment = _utc(now) if now is not None else self.now()
@@ -397,16 +438,23 @@ class CaptionAPIState:
         }
 
     def all_exhausted(self, now: datetime | None = None) -> tuple[bool, dict[str, str | None]]:
-        """True when no source can be called now (day limit, window limit or cooldown)."""
+        """True when no source can be called now, even after a minute-window wait.
+
+        A source blocked only by its minute limit while hour and day budgets
+        remain is waitable, so it does not count as exhausted.
+        """
         moment = _utc(now) if now is not None else self.now()
         reasons: dict[str, str | None] = {}
         available_any = False
+        waitable_any = False
         for source in CAPTION_API_ORDER:
             ok, reason = self.available(source, moment)
             reasons[source] = reason
             if ok:
                 available_any = True
-        return (not available_any), reasons
+            elif self.minute_wait_seconds(source, moment) > 0:
+                waitable_any = True
+        return (not available_any and not waitable_any), reasons
 
 
 # --------------------------------------------------------------------------- HTTP helpers
@@ -1182,6 +1230,7 @@ class FreeCaptionRouter:
         self.transport = transport or _urllib_transport
         self.sleep = sleep
         self.log: Logger = log or (lambda msg: None)
+        self._waited_seconds = 0.0
         common = {
             "transport": self.transport,
             "sleep": sleep,
@@ -1203,6 +1252,13 @@ class FreeCaptionRouter:
     ) -> dict[str, Any]:
         attempts: list[dict[str, Any]] = []
         for source in CAPTION_API_ORDER:
+            wait = self.state.minute_wait_seconds(source, self.state.now())
+            if wait > 0 and self._waited_seconds + wait <= ROUTER_MAX_TOTAL_WAIT_SECONDS:
+                self.log(
+                    f"[free-caption-apis:{source}] {video_id}: minute limit reached; waiting {wait:.1f}s"
+                )
+                self.sleep(wait)
+                self._waited_seconds += wait
             result = self.clients[source].fetch(video_id, lang=lang, duration=duration)
             result["source"] = source
             result["route"] = source

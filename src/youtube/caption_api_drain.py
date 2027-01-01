@@ -1,10 +1,12 @@
 """Drain the whisper queue through the keyless free caption APIs.
 
-This module stores successful transcripts with the same transcript row schema
-and catalog fields as the Apify/Supadata routes.  The catalog ``route`` field
-records which free source produced the transcript (``transcribeyoutube``,
-``socialtap`` or ``powerfetch``).  Failed/no-transcript rows are left untouched
-on their existing ``whisper`` route for the existing audio/whisper fallback.
+The router tries sources in fixed order: SocialTap, Powerfetch, then
+transcribeyoutube (paced across UTC minute windows).  This module stores
+successful transcripts with the same transcript row schema and catalog fields
+as the Apify/Supadata routes.  The catalog ``route`` field records which free
+source produced the transcript (``socialtap``, ``powerfetch`` or
+``transcribeyoutube``).  Failed/no-transcript rows are left untouched on their
+existing ``whisper`` route for the existing audio/whisper fallback.
 """
 
 from __future__ import annotations

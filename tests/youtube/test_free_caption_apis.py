@@ -11,6 +11,7 @@ import pytest
 from youtube.caption_api_drain import MAX_VIDEOS_PER_RUN, drain_whisper_queue
 from youtube.caption_api_schedule import (
     RUN_VIDEO_CAP,
+    SCHEDULE_RUNS_PER_DAY,
     effective_run_limit,
     evaluate_guard,
     failure_signature,
@@ -178,6 +179,10 @@ def test_normal_transcript_stored_like_existing_routes(tmp_path: Path):
     sleeps: list[float] = []
 
     def handler(call):
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
         assert call["method"] == "POST"
         assert call["url"] == TRANSCRIBEYOUTUBE_URL
         assert call["json"] == {"url": YOUTUBE_WATCH_URL.format(video_id="vidNormal01"), "lang": "en"}
@@ -241,8 +246,8 @@ def test_normal_transcript_stored_like_existing_routes(tmp_path: Path):
     assert state["date"] == "2026-12-31"
     assert state["sources"]["transcribeyoutube"]["counters"]["day"] == 1
     assert state["sources"]["transcribeyoutube"]["last_success_at"] == "2026-12-31T22:30:00Z"
-    assert state["sources"]["socialtap"]["counters"]["day"] == 0
-    assert state["sources"]["powerfetch"]["counters"]["day"] == 0
+    assert state["sources"]["socialtap"]["counters"]["day"] == 1
+    assert state["sources"]["powerfetch"]["counters"]["day"] == 1
     assert "last_error" in state["sources"]["transcribeyoutube"]
 
     status = json.loads((data_dir / "whisper_status.json").read_text(encoding="utf-8"))
@@ -254,17 +259,14 @@ def test_normal_transcript_stored_like_existing_routes(tmp_path: Path):
     assert manifest["last_run"]["videos_succeeded"] == 1
 
 
-def test_socialtap_normal_transcript_after_transcribeyoutube_no_captions(tmp_path: Path):
+def test_socialtap_first_transcript_skips_later_sources(tmp_path: Path):
     data_dir = _make_data_dir(tmp_path, [{"video_id": "vidSocTap01"}])
     clock = Clock(T0)
-    calls_by_source = {"transcribeyoutube": 0, "socialtap": 0}
+    calls_by_source = {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 0}
 
     def handler(call):
-        if call["url"] == TRANSCRIBEYOUTUBE_URL:
-            calls_by_source["transcribeyoutube"] += 1
-            return _json_response(200, {"ok": False, "error": "NO_CAPTIONS", "message": "none"})
-        assert call["method"] == "GET"
         assert call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript?")
+        assert call["method"] == "GET"
         assert "url=vidSocTap01" in call["url"]
         assert "lang=en" in call["url"]
         calls_by_source["socialtap"] += 1
@@ -298,7 +300,8 @@ def test_socialtap_normal_transcript_after_transcribeyoutube_no_captions(tmp_pat
     assert result["status"] == "ok"
     assert result["transcripts_by_source"]["socialtap"] == 1
     assert result["transcripts_by_source"]["transcribeyoutube"] == 0
-    assert calls_by_source == {"transcribeyoutube": 1, "socialtap": 1}
+    assert result["transcripts_by_source"]["powerfetch"] == 0
+    assert calls_by_source == {"transcribeyoutube": 0, "socialtap": 1, "powerfetch": 0}
     transcript = _read_transcripts(data_dir)[0]
     assert transcript["text"] == "SocialTap text"
     assert transcript["segments"] == [
@@ -309,7 +312,8 @@ def test_socialtap_normal_transcript_after_transcribeyoutube_no_captions(tmp_pat
     assert row["route"] == "socialtap"
     assert row["transcript_status"] == "ok"
     state = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
-    assert state["sources"]["transcribeyoutube"]["counters"]["day"] == 1
+    assert state["sources"]["transcribeyoutube"]["counters"]["day"] == 0
+    assert state["sources"]["powerfetch"]["counters"]["day"] == 0
     assert state["sources"]["socialtap"]["counters"]["day"] == 1
 
 
@@ -319,10 +323,8 @@ def test_powerfetch_part_split_answer_joined(tmp_path: Path):
     pf_calls = []
 
     def handler(call):
-        if call["url"] == TRANSCRIBEYOUTUBE_URL:
-            return _json_response(200, {"ok": False, "error": "NO_CAPTIONS", "message": "none"})
         if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
-            return _json_response(200, {"error": "no transcript"}, headers={})
+            return _json_response(200, {"data": {"text": "", "segments": []}})
         assert call["method"] == "POST"
         assert call["url"] == POWERFETCH_MCP_URL
         assert call["headers"]["Accept"] == "application/json, text/event-stream"
@@ -371,7 +373,7 @@ def test_powerfetch_part_split_answer_joined(tmp_path: Path):
     assert load_catalog(catalog_path(data_dir))["vidPower001"]["route"] == "powerfetch"
     state = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
     assert state["sources"]["powerfetch"]["counters"]["day"] == 2  # each part counts
-    assert state["sources"]["transcribeyoutube"]["counters"]["day"] == 1
+    assert state["sources"]["transcribeyoutube"]["counters"]["day"] == 0
     assert state["sources"]["socialtap"]["counters"]["day"] == 1
 
 
@@ -379,24 +381,17 @@ def test_429_retry_after_sets_cooldown_without_hammering(tmp_path: Path):
     data_dir = _make_data_dir(tmp_path, [{"video_id": "vid42900001"}])
     clock = Clock(T0)
     sleeps: list[float] = []
-    tb_calls = []
     st_calls = []
+    pf_calls = []
 
     def handler(call):
-        if call["url"] == TRANSCRIBEYOUTUBE_URL:
-            tb_calls.append(call)
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            st_calls.append(call)
             return _json_response(429, {"error": "RATE_LIMITED", "retryAfter": 120, "message": "slow down"})
-        st_calls.append(call)
-        return _json_response(
-            200,
-            {
-                "data": {
-                    "language": "en",
-                    "text": "fallback ok",
-                    "segments": [{"start_ms": 0, "end_ms": 1000, "text": "fallback ok"}],
-                    "is_auto_generated": True,
-                }
-            },
+        pf_calls.append(call)
+        return _powerfetch_text(
+            "language: en, heard by a machine\ntranscript: [00:00] fallback ok\n\n"
+            "This is part 1 of 1."
         )
 
     result = drain_whisper_queue(
@@ -408,29 +403,30 @@ def test_429_retry_after_sets_cooldown_without_hammering(tmp_path: Path):
         now_fn=clock,
     )
     assert result["status"] == "ok"
-    assert len(tb_calls) == 1  # 429 is not retried
-    assert len(st_calls) == 1
+    assert len(st_calls) == 1  # 429 is not retried
+    assert len(pf_calls) == 1
     assert sleeps == []
-    assert result["transcripts_by_source"]["socialtap"] == 1
+    assert result["transcripts_by_source"]["powerfetch"] == 1
     state = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
-    tb_state = state["sources"]["transcribeyoutube"]
-    assert tb_state["counters"]["day"] == 1
-    assert tb_state["blocked_until"] == "2026-12-31T22:32:00Z"
-    assert "429" in tb_state["last_error"]
-    assert "retryAfter" in tb_state["last_error"]
-    assert tb_state["last_status"] == "rate_limited"
+    st_state = state["sources"]["socialtap"]
+    assert st_state["counters"]["day"] == 1
+    assert st_state["blocked_until"] == "2026-12-31T22:32:00Z"
+    assert "429" in st_state["last_error"]
+    assert "retryAfter" in st_state["last_error"]
+    assert st_state["last_status"] == "rate_limited"
 
-    # During the cooldown transcribeyoutube is not called again.
+    # During the cooldown SocialTap is not called again; Powerfetch serves the next try.
     clock.advance(60)
     router = FreeCaptionRouter(data_dir, transport=FakeHTTP(handler), sleep=sleeps.append, now_fn=clock)
-    available, reason = router.state.available("transcribeyoutube")
+    available, reason = router.state.available("socialtap")
     assert available is False
     assert reason == "cooldown_until:2026-12-31T22:32:00Z"
     assert router.try_video("vid42900001")["status"] == "ok"
-    assert len(tb_calls) == 1
+    assert len(st_calls) == 1
+    assert len(pf_calls) == 2
     # After retryAfter it is callable again.
     clock.advance(61)
-    assert router.state.available("transcribeyoutube")[0] is True
+    assert router.state.available("socialtap")[0] is True
 
 
 def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
@@ -440,6 +436,10 @@ def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
     tb_calls = []
 
     def handler(call):
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
         tb_calls.append(call)
         if len(tb_calls) == 1:
             return _json_response(
@@ -475,25 +475,21 @@ def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
     assert "EXTRACTION_FAILED" in tb_state["last_error"]
     assert tb_state["last_status"] == "ok"
     assert tb_state["last_success_at"] == "2026-12-31T22:30:00Z"
+    assert state["sources"]["socialtap"]["counters"]["day"] == 1
+    assert state["sources"]["powerfetch"]["counters"]["day"] == 1
 
     # Once more: only one retry, never a third attempt.
     data_dir2 = _make_data_dir(tmp_path / "second", [{"video_id": "vidRetry002"}])
     calls2 = []
 
     def handler2(call):
-        if call["url"] == TRANSCRIBEYOUTUBE_URL:
-            calls2.append(call)
-            return _json_response(200, {"ok": False, "error": "EXTRACTION_FAILED", "message": "still"})
-        return _json_response(
-            200,
-            {
-                "data": {
-                    "language": "en",
-                    "text": "social after failure",
-                    "segments": [{"start_ms": 0, "end_ms": 500, "text": "social after failure"}],
-                }
-            },
-        )
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
+        assert call["url"] == TRANSCRIBEYOUTUBE_URL
+        calls2.append(call)
+        return _json_response(200, {"ok": False, "error": "EXTRACTION_FAILED", "message": "still"})
 
     sleeps2: list[float] = []
     result2 = drain_whisper_queue(
@@ -506,8 +502,10 @@ def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
     )
     assert len(calls2) == 2
     assert sleeps2 == [60.0]
-    assert result2["transcripts_by_source"]["socialtap"] == 1
-    assert _read_transcripts(data_dir2)[0]["text"] == "social after failure"
+    assert result2["videos_transcribed"] == 0
+    assert result2["videos_failed"] == 1
+    assert result2["transcripts_by_source"] == {"socialtap": 0, "powerfetch": 0, "transcribeyoutube": 0}
+    assert _read_transcripts(data_dir2) == []
 
 
 def test_exhausted_daily_counters_stop_cleanly_and_fall_back(tmp_path: Path):
@@ -572,6 +570,10 @@ def test_state_file_survives_restart_and_enforces_limits(tmp_path: Path):
 
     def handler1(call):
         first_calls.append(call)
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
         assert call["url"] == TRANSCRIBEYOUTUBE_URL
         return _json_response(
             200,
@@ -618,6 +620,10 @@ def test_state_file_survives_restart_and_enforces_limits(tmp_path: Path):
 
     def handler2(call):
         calls2.append(call)
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
         return _json_response(200, {"ok": False, "error": "NO_CAPTIONS", "message": "none"})
 
     # Reset day so we test persisted count increment rather than minute cap.
@@ -649,6 +655,10 @@ def test_never_fetches_terminal_rows_and_rejects_limit_over_30(tmp_path: Path):
 
     def handler(call):
         calls.append(call)
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
         assert call["url"] == TRANSCRIBEYOUTUBE_URL
         return _json_response(
             200,
@@ -669,7 +679,7 @@ def test_never_fetches_terminal_rows_and_rejects_limit_over_30(tmp_path: Path):
     )
     assert result["videos_transcribed"] == 1
     assert result["selected_video_ids"] == ["vidPending1"]
-    assert len(calls) == 1
+    assert len(calls) == 3
     catalog = load_catalog(catalog_path(data_dir))
     assert catalog["vidOkTerm01"]["route"] == "captions"
     assert catalog["vidUnTerm01"]["transcript_status"] == "unavailable"
@@ -763,7 +773,7 @@ def test_schedule_guard_skips_after_two_identical_failures(tmp_path: Path):
 
 
 def test_schedule_run_cap_respects_remaining_daily_budget(tmp_path: Path):
-    # Two requests left in the day: the 12-video cap is reduced to 2 videos and
+    # Two requests left in the day: the 16-video cap is reduced to 2 videos and
     # a 2-part Powerfetch transcript uses both requests (never exceeds the cap).
     data_dir = _make_data_dir(
         tmp_path,
@@ -850,3 +860,124 @@ def test_dry_run_makes_no_http_calls_or_changes(tmp_path: Path):
     assert catalog_path(data_dir).read_text(encoding="utf-8") == before_catalog
     assert json.loads(state_path(data_dir).read_text(encoding="utf-8")) == before_state
     assert not (data_dir / "transcripts").exists()
+
+
+def test_route_order_and_schedule_budget_fill_daily_allowances():
+    assert CAPTION_API_ORDER == ("socialtap", "powerfetch", "transcribeyoutube")
+    assert RUN_VIDEO_CAP == 16
+    assert SCHEDULE_RUNS_PER_DAY == 6
+    offered_per_source = RUN_VIDEO_CAP * SCHEDULE_RUNS_PER_DAY
+    assert offered_per_source == 96
+    planned = {
+        source: min(offered_per_source, CAPTION_API_LIMITS[source]["day"])
+        for source in CAPTION_API_ORDER
+    }
+    assert planned == {"socialtap": 25, "powerfetch": 96, "transcribeyoutube": 96}
+    allowed_total = sum(int(CAPTION_API_LIMITS[source]["day"]) for source in CAPTION_API_ORDER)
+    assert allowed_total == 225
+    assert sum(planned.values()) == 217
+    assert allowed_total - sum(planned.values()) == 8
+    assert CAPTION_API_LIMITS["socialtap"]["day"] - planned["socialtap"] == 0
+    assert CAPTION_API_LIMITS["powerfetch"]["day"] - planned["powerfetch"] == 4
+    assert CAPTION_API_LIMITS["transcribeyoutube"]["day"] - planned["transcribeyoutube"] == 4
+    assert RUN_VIDEO_CAP <= CAPTION_API_LIMITS["transcribeyoutube"]["hour"]
+    assert RUN_VIDEO_CAP <= CAPTION_API_LIMITS["powerfetch"]["minute"]
+
+
+def test_transcribeyoutube_minute_limit_waits_and_uses_batch(tmp_path: Path):
+    data_dir = _make_data_dir(
+        tmp_path,
+        [{"video_id": f"vidPace{i:04d}", "duration": 10} for i in range(8)],
+    )
+    clock = Clock(T0)
+    sleeps: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+        clock.advance(seconds)
+
+    tb_calls: list[dict] = []
+
+    def handler(call):
+        if call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript"):
+            return _json_response(200, {"data": {"text": "", "segments": []}})
+        if call["url"] == POWERFETCH_MCP_URL:
+            return _powerfetch_text("Nothing found. This video has no captions")
+        tb_calls.append(call)
+        return _json_response(
+            200,
+            {
+                "ok": True,
+                "selectedLang": "en",
+                "isAutoGenerated": True,
+                "transcript": [{"text": "paced", "start": 0, "dur": 1}],
+            },
+        )
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=8,
+        execute=True,
+        transport=FakeHTTP(handler),
+        sleep=sleep,
+        now_fn=clock,
+    )
+    assert result["status"] == "ok"
+    assert result["videos_transcribed"] == 8
+    assert len(tb_calls) == 8
+    assert len(sleeps) == 1
+    assert 50.0 <= sleeps[0] <= 61.0
+    assert result["transcripts_by_source"] == {
+        "socialtap": 0,
+        "powerfetch": 0,
+        "transcribeyoutube": 8,
+    }
+
+
+def test_all_sources_minute_limited_waits_instead_of_stopping(tmp_path: Path):
+    data_dir = _make_data_dir(
+        tmp_path,
+        [
+            {"video_id": "vidWait001", "duration": 10},
+            {"video_id": "vidWait002", "duration": 10},
+        ],
+    )
+    state = _seed_state({"transcribeyoutube": 5, "socialtap": 25, "powerfetch": 100})
+    state["sources"]["transcribeyoutube"]["counters"] = {"minute": 5, "hour": 5, "day": 5}
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+    clock = Clock(T0)
+    sleeps: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+        clock.advance(seconds)
+
+    tb_calls: list[dict] = []
+
+    def handler(call):
+        assert call["url"] == TRANSCRIBEYOUTUBE_URL
+        tb_calls.append(call)
+        return _json_response(
+            200,
+            {
+                "ok": True,
+                "selectedLang": "en",
+                "isAutoGenerated": True,
+                "transcript": [{"text": "waited", "start": 0, "dur": 1}],
+            },
+        )
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=2,
+        execute=True,
+        transport=FakeHTTP(handler),
+        sleep=sleep,
+        now_fn=clock,
+    )
+    assert result["status"] == "ok"
+    assert result["videos_attempted"] == 2
+    assert result["videos_transcribed"] == 2
+    assert len(tb_calls) == 2
+    assert len(sleeps) == 1
+    assert 50.0 <= sleeps[0] <= 61.0

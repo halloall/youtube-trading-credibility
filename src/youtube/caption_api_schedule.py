@@ -1,22 +1,25 @@
 """Schedule guard and status line for the daily free-caption drain.
 
 The scheduled workflow runs every 4 hours at minute 40 UTC (6 runs/day) with a
-cap of 12 videos per run:
+cap of 16 videos per run:
 
-- 6 x 12 = 72 videos/day; each video normally costs one request per source, so
-  at most 72 requests/day per source (below the 100/day cap of transcribeyoutube
-  and Powerfetch) and at most 6 x 12 x 3 = 216 requests/day in total (below the
-  225 nominal daily budget).  SocialTap's 25/day cap is reached at the earliest
-  in run 3, not run 1.
+- 6 x 16 = 96 video slots/day.  Route order is SocialTap -> Powerfetch ->
+  transcribeyoutube, so each route is offered at most 96 requests/day:
+  SocialTap uses at most its 25/day cap (margin 0, the guard stops at 25);
+  Powerfetch uses at most 96 of 100/day (margin 4); transcribeyoutube uses at
+  most 96 of 100/day (margin 4), paced across UTC minute windows at 5/minute
+  and at most 16 per hour window (below 30/hour).  Planned total is at most
+  25 + 96 + 96 = 217 requests/day against the 225 nominal daily budget (margin
+  8).
 - The per-run cap is also limited by the remaining daily budget in
   ``data/youtube/caption_api_state.json``: when the state file is already at its
   day caps the guard skips the run, and when only N requests remain the run
   attempts at most N videos.  The source layer still checks and saves every
   request before it is sent, so a fresh runner cannot overspend a limit.
 - The guard exits early (exit 0, no HTTP call) when the queue has no eligible
-  row, when every source is out of budget or in cooldown, or when the last two
-  attempted runs failed with the same failure signature.  ``force=True``
-  bypasses only the repeated-failure guard.
+  row, when every source is out of budget, hour budget or in cooldown, or when
+  the last two attempted runs failed with the same failure signature.
+  ``force=True`` bypasses only the repeated-failure guard.
 
 Run outcomes are kept in ``data/youtube/caption_api_schedule_state.json``
 (git-tracked next to the caption API state file).
@@ -41,7 +44,7 @@ from .report import whisper_work_rows
 from .storage import load_transcript_index
 from .util import atomic_write_json, utcnow
 
-RUN_VIDEO_CAP = 12
+RUN_VIDEO_CAP = 16
 SCHEDULE_CRON = "40 */4 * * *"
 SCHEDULE_RUNS_PER_DAY = 6
 SCHEDULE_STATE_FILENAME = "caption_api_schedule_state.json"
