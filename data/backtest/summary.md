@@ -1,6 +1,6 @@
 # Backtest summary
 
-Generated: 2027-01-01T04:58:58+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Generated: 2027-01-01T05:34:23+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
 Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp in-sample return | 2bp out-of-sample return |
@@ -87,7 +87,6 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 447493867ff60685 | 投机实验室 | TSLA | 1d | mixed | quoted | 94 | 44 | 35 | 25.71% | 1.97 | 28.31% | 13.04% | 75.5% | 35.61% | -5.38% | done | literal | 5 | 2.05 | 29.88% | 12.55% | 75.5% | 36.87% | -5.11% |
 | 55609cfcf04cb1ca | Quantified Strategies | SPY | 1d | mixed | quoted | 488 | 37 | 447 | 19.69% | 0.99 | -1.93% | 32.13% | 75.5% | -21.03% | 24.18% | done | default | 5 | 1.15 | 27.23% | 25.07% | 75.5% | -5.58% | 34.75% |
 | 36b0616e442cdbe1 | 投机实验室 | QQQ | 1d | mixed | quoted | 2 | 0 | 2 | 50.00% | 4.18 | 1.23% | 0.39% | 74.5% | -0.39% | 1.63% | done | literal | 5 | 5.12 | 1.35% | 0.33% | 74.5% | -0.33% | 1.69% |
-| 0ab8021fcb04eb4d | 罗尼交易指南 | CL | 1d | mixed | quoted | 2038 | 95 | 1199 | 30.19% | 0.32 | -98.64% | 98.68% | 73.5% | -97.93% | -36.16% | done | literal | 5 | 0.35 | -97.85% | 97.91% | 73.5% | -97.19% | -24.83% |
 | 740e62e5d7ea3d59 | Quantified Strategies | SPY | 1d | mixed | inferred | 174 | 24 | 149 | 30.20% | 0.95 | -3.50% | 20.09% | 72.5% | -18.34% | 18.17% | done | default | 5 | 1.08 | 5.35% | 15.22% | 72.5% | -13.41% | 21.66% |
 | be9d4d7f6dda0615 | Jonee de Leon | SPY | 1d | mixed | quoted | 657 | 0 | 656 | 44.36% | 0.90 | -5.24% | 13.06% | 72.5% | -6.58% | 1.43% | done | default | 5 | 1.05 | 2.51% | 9.21% | 72.5% | -1.54% | 4.12% |
 | 5cf193d69d7f4b2e | 投机实验室 | BTC-USD | 1d | mixed | quoted | 140 | 92 | 48 | 18.75% | 1.27 | 4.75% | 5.03% | 70.0% | 0.08% | 4.67% | done | literal | 5 | 1.51 | 7.81% | 4.31% | 70.0% | 1.78% | 5.93% |
@@ -106,6 +105,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 9fd477726b3fa164 | Quantified Strategies | QQQ | 1d | mixed | quoted | 441 | 88 | 323 | 34.98% | 0.85 | -19.08% | 26.98% | 63.5% | -21.02% | 2.47% | done | default | 5 | 0.97 | -4.16% | 23.59% | 63.5% | -11.03% | 7.72% |
 | fd12780896a2a9cc | Quantified Strategies | SPY | weekly | mixed | quoted | 93 | 18 | 75 | 25.33% | 1.39 | 18.08% | 14.99% | 63.0% | -7.92% | 28.23% | done | default | 5 | 1.50 | 22.24% | 13.75% | 63.0% | -5.44% | 29.28% |
 | 5e4f11c7bcf7390a | Quantified Strategies | GLD | 1d | mixed | quoted | 292 | 2 | 289 | 35.64% | 0.89 | -11.79% | 27.56% | 62.5% | -27.47% | 20.12% | done | default | 5 | 1.04 | 4.74% | 19.60% | 62.5% | -18.75% | 27.25% |
+| 0ab8021fcb04eb4d | 罗尼交易指南 | CL=F | 1d | mixed | quoted | 819 | 13 | 544 | 31.99% | 0.90 | -33.82% | 44.30% | 60.5% | -7.05% | -28.80% | done | literal | 5 | 0.94 | -20.28% | 36.40% | 60.5% | 6.08% | -24.85% |
 | 24375b97a8c7b7d7 | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | default | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
 | 3e5764b3d4ffed5d | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | literal | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
 | 4160014c91f78678 | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | default | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
@@ -113,10 +113,12 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 8e081a0c5922ecc6 | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | default | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
 | 992699b95352972a | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | literal | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
 | ed1eb955eaef95ce | Quantified Strategies | QQQ | 1d | mixed | quoted | 246 | 59 | 177 | 37.85% | 0.86 | -10.01% | 23.67% | 60.5% | -11.72% | 1.94% | done | default | 5 | 0.97 | -2.14% | 18.27% | 60.5% | -6.01% | 4.11% |
+| 45e03c54e4d4f62c | 罗尼交易指南 | CL=F | 1d | mixed | quoted | 408 | 8 | 346 | 33.82% | 0.96 | -9.14% | 29.08% | 60.0% | -1.77% | -7.51% | done | literal | 5 | 1.01 | 1.71% | 23.15% | 60.0% | 5.87% | -3.93% |
 | a705487a122f33fb | 投机实验室 | QQQ | 1d | mixed | quoted | 5 | 2 | 3 | 33.33% | 1.30 | 0.37% | 1.23% | 58.5% | -1.23% | 1.63% | done | literal | 5 | 1.50 | 0.55% | 1.11% | 58.5% | -1.11% | 1.69% |
 | 9d140ae408cb2c8f | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 478 | 38 | 434 | 43.78% | 0.80 | -25.96% | 28.58% | 57.0% | -19.07% | -8.84% | done | default | 5 | 0.92 | -10.76% | 14.96% | 57.0% | -7.16% | -4.27% |
 | f6f28751b9f7c62d | Algomatic Trading Database | QQQ | 1d | mixed | quoted | 478 | 38 | 434 | 43.78% | 0.80 | -25.96% | 28.58% | 57.0% | -19.07% | -8.84% | done | default | 5 | 0.92 | -10.76% | 14.96% | 57.0% | -7.16% | -4.27% |
 | 981c07f15210dfa6 | Financial Wisdom | QQQ | monthly | quoted | quoted | 231 | 0 | 27 | 44.44% | 7.57 | 615.58% | 36.81% | 56.0% | 167.10% | 168.85% | done | literal | 5 | 7.75 | 626.94% | 36.68% | 56.0% | 170.43% | 169.91% |
+| acac1e17008be39c | Algomatic Trading Database | ES=F | 1d | mixed | quoted | 360 | 12 | 348 | 30.17% | 0.77 | -25.05% | 25.52% | 56.0% | -22.23% | -3.63% | done | literal | 5 | 0.92 | -8.34% | 13.18% | 56.0% | -10.27% | 2.16% |
 | 38c841fa9b3a680e | 罗尼交易指南 | BTC-USD | 4h | mixed | quoted | 3606 | 0 | 11 | 27.27% | 198.25 | 1371.50% | 77.05% | 53.5% | 1936.33% | -15.15% | done | default | 5 | 209.79 | 1378.67% | 77.04% | 53.5% | 1946.24% | -13.59% |
 | 60ed419f58f29bf4 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | -27.77% | -24.72% |
 | 87b1d8fd9b58ec79 | PyQuant News | TLT/SPY | 1d | quoted | quoted | 293 | 0 | 293 | 40.96% | 0.68 | -54.27% | 58.10% | 53.0% | -36.13% | -28.60% | done | literal | 5 | 0.74 | -45.48% | 50.32% | 53.0% | -27.77% | -24.72% |
@@ -172,9 +174,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 6d2989961b8af214 | 投机实验室 | SPY | 1d | mixed | quoted | 2669 | 1184 | 869 | 36.25% | 0.65 | -70.21% | 70.21% | 21.5% | -63.80% | -19.15% | done | default | 5 | 0.76 | -52.22% | 55.09% | 21.5% | -47.99% | -9.64% |
 | 46fa43b22ad6b20d | 投机实验室 | BTC-USD | 1h | mixed | quoted | 92 | 4 | 88 | 43.18% | 0.64 | -13.44% | 15.86% | 20.5% | -8.40% | -5.51% | done | default | 5 | 0.72 | -9.95% | 12.53% | 20.5% | -6.01% | -4.19% |
 | e51a061daccde2a2 | 投机实验室 | QQQ | 1d | mixed | quoted | 50 | 5 | 45 | 26.67% | 0.68 | -9.38% | 16.38% | 20.0% | -10.99% | 1.81% | done | literal | 5 | 0.73 | -7.82% | 15.74% | 20.0% | -9.89% | 2.29% |
-| 45e03c54e4d4f62c | 罗尼交易指南 | CL | 1d | mixed | quoted | 1010 | 55 | 763 | 31.59% | 0.37 | -93.18% | 93.26% | 18.0% | -92.10% | -13.73% | done | literal | 5 | 0.40 | -90.94% | 91.08% | 18.0% | -90.39% | -5.69% |
 | 66fbcf8c11e589a2 | The Rumers | TSLA | 1d | mixed | quoted | 1182 | 8 | 437 | 36.61% | 0.97 | -9.35% | 29.49% | 17.0% | -1.32% | -8.13% | done | default | 5 | 1.00 | -1.38% | 26.37% | 17.0% | 5.27% | -6.31% |
-| acac1e17008be39c | Algomatic Trading Database | ES | 1d | mixed | quoted | 451 | 87 | 362 | 28.73% | 0.66 | -46.15% | 50.22% | 17.0% | -29.04% | -24.11% | done | literal | 5 | 0.75 | -34.21% | 40.15% | 17.0% | -18.70% | -19.08% |
 | 9de8c230f77bfd60 | 投机实验室 | NQ | 1d | mixed | quoted | 80 | 2 | 78 | 17.95% | 0.38 | -25.88% | 27.69% | 15.5% | -19.15% | -7.55% | done | default | 5 | 0.42 | -23.10% | 24.99% | 15.5% | -16.92% | -6.66% |
 | 3036b5f78d82e0a8 | PyQuant News | SPY/TLT | 1d | quoted | quoted | 586 | 0 | 586 | 44.71% | 0.86 | -39.43% | 66.79% | 15.0% | -58.03% | 43.95% | done | literal | 5 | 0.95 | -13.89% | 57.27% | 15.0% | -46.32% | 59.99% |
 | c0db376fafd2b387 | PyQuant News | SPY/TLT | 1d | quoted | quoted | 586 | 0 | 586 | 44.71% | 0.86 | -39.43% | 66.79% | 15.0% | -58.03% | 43.95% | done | literal | 5 | 0.95 | -13.89% | 57.27% | 15.0% | -46.32% | 59.99% |
@@ -209,19 +209,19 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 068316c27a5d07b9 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 06c9dd802ffd914c | 罗尼交易指南 | GOLD | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 073862ac87b03bd5 | 投机实验室 | SPY | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 075f5b1c6a06b2ba | 罗尼交易指南 | CL | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 075f5b1c6a06b2ba | 罗尼交易指南 | CL=F | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 07edb3c6c8cabc84 | 投机实验室 | QQQ | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 0a40d9d2b2e36534 | 已泰 | EURUSD | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 0ad769c4e05ddc45 | The Rumers | ES | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 0d1e7f02ea4e3a74 | The Rumers | YM | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 0ad769c4e05ddc45 | The Rumers | ES=F | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 0d1e7f02ea4e3a74 | The Rumers | YM=F | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 0dade134e3b77712 | The Rumers | NQ | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 0e1ebac63e564586 | Quantified Strategies | ES | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 0e1ebac63e564586 | Quantified Strategies | ES=F | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 1005d2264e55746c | 投机实验室 | BTC | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 10c6937ce7652fcf | Quantified Strategies | QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 10dabebb808a5f7a | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 110c63a2b1dcee31 | 投机实验室 | BTC | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 1188e08f8f00aec1 | 罗尼交易指南 | GOLD | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 12347f0f41fb8cd8 | The Rumers | ES | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 12347f0f41fb8cd8 | The Rumers | ES=F | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 1247869344578033 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 12db3a92b4b0e410 | 投机实验室 | — | 1m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 133d61d8098dad49 | 投机实验室 | BTC | weekly | quoted | inferred | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -266,7 +266,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 379ba5de8f0d8d81 | 投机实验室 | QQQ | 5m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 381dc039380965f2 | The Rumers | TSM | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 3951d81c4139ea9f | 投机实验室 | BTC | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 39e71ecdd2371f00 | The Rumers | YM | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 39e71ecdd2371f00 | The Rumers | YM=F | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 3dac300833062768 | The Rumers | NQ | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 3f4910ea6fc35ff9 | 投机实验室 | — | weekly | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 3f51d77ab744a096 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -328,7 +328,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 7c68c6a3e599114b | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 7dd7a2e59fa9c354 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 7f0e337371e892c5 | 投机实验室 | BTC | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 7fbcd28d7060e30e | 罗尼交易指南 | CL | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 7fbcd28d7060e30e | 罗尼交易指南 | CL=F | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8108a2bd8c1ae68f | 投机实验室 | NQ | 1m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 828481f65ad47b1b | 罗尼交易指南 | ETH | weekly | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 82b09a70151586df | Quantified Strategies | BTC | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -343,7 +343,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 8b0afcdd280dfdaa | 投机实验室 | AMD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8b93d7c58e3d741d | 投机实验室 | BTC | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8bbb9c03af4f2f80 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 8cc20ee4a5e2223e | 罗尼交易指南 | CL | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 8cc20ee4a5e2223e | 罗尼交易指南 | CL=F | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8df7d38883a68b5d | 投机实验室 | — | 1m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8e845fcbc489dd7e | 罗尼交易指南 | BTC | 4h | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 8fa4366805a035b1 | Algomatic Trading Database | GOLD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -355,7 +355,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | 981f993b53252bfe | Quantified Strategies | QQQ | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 9ba4ba09b0d19c74 | Quantified Strategies | QQQ | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 9cf3bd72ebe969ea | 投机实验室 | — | 1m | quoted | inferred | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| 9d0617ff3d1b389d | 投机实验室 | ES | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| 9d0617ff3d1b389d | 投机实验室 | ES=F | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 9d3c02db643496d5 | 已泰 | SPY | 5m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 9e94d679be19444a | Quantified Strategies | QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | 9ff1a89390a267ad | Quantified Strategies | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -374,7 +374,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | b20b3bed1dd401f8 | Quantified Strategies | SPY | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | b37308f83e9507e0 | 投机实验室 | BTC | 4h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | b5ef2243a76d7b93 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| b6c033757dba3b7f | 罗尼交易指南 | CL | weekly | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| b6c033757dba3b7f | 罗尼交易指南 | CL=F | weekly | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | b971e4fa09ce47ef | 投机实验室 | NQ | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | b998bd3bfdc8412c | 投机实验室 | — | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | b9e4267e3ba95657 | Quantified Strategies | SPY | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -382,7 +382,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 | bf41de2ae5001ed0 | The Rumers | — | 15m | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | c1b5c8050ffccf71 | Trade with Pat | EURAUD | — | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | c3032ba381a1b763 | 投机实验室 | AMD | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
-| c3533c6ccf4afa5a | The Rumers | ES | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
+| c3533c6ccf4afa5a | The Rumers | ES=F | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | c38779b75e6431b3 | 投机实验室 | NVDA | 1h | quoted | quoted | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | c439e3fd426bb635 | Quantified Strategies | QQQ | 1d | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
 | c6dd2378ce5e5807 | PyQuant News | TSLA | 1h | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — |
@@ -456,7 +456,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 - `10dabebb808a5f7a` [rule]: 2027-01-01: The rule needs a five-day closing low plus an IBS-below-0.25 filter; the only IBS block (range_band_ibs) also requires a band lookback and range multiple that the claim does not give, and defaults.py has no defaults for them.
 - `110c63a2b1dcee31` [rule]: 2027-01-01: Percentage target is not anchored to entry price in a reproducible way in the claim.
 - `1188e08f8f00aec1` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
-- `12347f0f41fb8cd8` [rule]: 2027-01-01: ES 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
+- `12347f0f41fb8cd8` [rule]: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
 - `1247869344578033` [rule]: 2027-01-01: The post states the boundary inputs (average move from the open over the past 14 days, adjusted for overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - `12db3a92b4b0e410` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `133d61d8098dad49` [rule]: 2027-01-01: BTC daily bars are stored and weekly bars are derivable, but the transcript only lists example timeframes (weekly/daily/4h with 1h/15m/5m) and no single executable pair or rule.
@@ -631,7 +631,7 @@ Total specs: 429; done: 195; no signal: 2; blocked: 232; not run: 0.
 - `bf41de2ae5001ed0` [rule]: 2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
 - `c1b5c8050ffccf71` [rule]: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - `c3032ba381a1b763` [rule]: 2027-01-01: The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
-- `c3533c6ccf4afa5a` [rule]: 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
+- `c3533c6ccf4afa5a` [rule]: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 - `c38779b75e6431b3` [indicator]: 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.
 - `c439e3fd426bb635` [rule]: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
 - `c6dd2378ce5e5807` [rule]: 2027-01-01: The post gives no fast or slow SMA periods, and the 20% trailing-stop definition and shared 1h/4h/1d portfolio allocation (5%/10%/20%) have no matching engine block.

@@ -16,7 +16,7 @@
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>What survives at both cost levels</h1>
 <p><strong>A pass is a factual test of a public claim on stored history, not a recommendation.</strong> It does not predict future returns and it does not tell you whether to trade.</p>
-<p>This page reads the <strong>133 counted rules</strong> in the scorecard computed on 2027-01-01 (<strong>96,656 trades</strong>, <strong>19 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
+<p>This page reads the <strong>133 counted rules</strong> in the scorecard computed on 2027-01-01 (<strong>95,570 trades</strong>, <strong>19 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
 <p class="family-summary"><strong>Every rule is tested at 5 bp and 2 bp per side</strong> (0.05% and 0.02% commission/fee per side) plus one tick of adverse slippage per fill. The 5 bp result stays the headline number. A rule passes at a cost level when its total return is above zero; this is the scorecard's <code>winning</code> flag, and in this set it is the same as profit factor above 1.</p>
 <p class="muted">Counted rule = a done backtest with at least 20 trades that is not a later duplicate by the scorecard duplicate rule. The multiple-testing N stays <strong>195</strong> because this pass tests nothing new.</p>
 
@@ -26,14 +26,14 @@
 <thead><tr><th>Measure</th><th class="num">Rules</th><th>Share of 133 / note</th></tr></thead><tbody>
 <tr><td>Counted rules</td><td class="num">133</td><td>100.0%</td></tr>
 <tr><td>Pass at 5 bp per side</td><td class="num">56</td><td>42.1%</td></tr>
-<tr><td>Pass at 2 bp per side</td><td class="num">68</td><td>51.1%</td></tr>
+<tr><td>Pass at 2 bp per side</td><td class="num">69</td><td>51.9%</td></tr>
 <tr><td>Pass at both cost levels</td><td class="num">56</td><td>42.1%</td></tr>
-<tr><td>Pass only at 2 bp per side</td><td class="num">12</td><td>9.0%</td></tr>
-<tr><td>Fail at both cost levels</td><td class="num">65</td><td>48.9%</td></tr>
+<tr><td>Pass only at 2 bp per side</td><td class="num">13</td><td>9.8%</td></tr>
+<tr><td>Fail at both cost levels</td><td class="num">64</td><td>48.1%</td></tr>
 <tr><td>Distinct results (repeated rows grouped)</td><td class="num">123</td><td>50 pass both (40.7%)</td></tr>
 <tr><td>Adjusted random-control percentile above 0 at N = 195</td><td class="num">12</td><td>10 pass both</td></tr>
 </tbody></table></div>
-<p>Lower costs help, as expected: all 56 rules that pass at 5 bp also pass at 2 bp, and 12 more rules (9.0%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
+<p>Lower costs help, as expected: all 56 rules that pass at 5 bp also pass at 2 bp, and 13 more rules (9.8%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
 <p>The full table of all 133 counted rules is <code>data/backtest/what_survives.csv</code>: claim id, channel, rule name, asset, asset class, timeframe, direction, trades, profit factor and total return at 5 bp and 2 bp, median holding bars, stop type, and whether the rule passes at 5 bp, at 2 bp and at both cost levels. The CSV is sorted by channel, then by profit factor at 5 bp from high to low.</p>
 <p class="muted">Two channels own 83 of the 133 rules (62.4%): Quantified Strategies (50 rules) and 投机实验室 (33 rules). 112 rules are <code>mixed</code> (a creator quote plus our reading or a documented default) and 21 are <code>quoted</code>. The rules are not independent tests of one idea. Read the group numbers as a description of what happened in these tests, not as a law about markets.</p>
 
@@ -48,7 +48,7 @@
 <tr><td>15m</td><td class="num">4</td><td class="num">18,339</td><td class="num">0.58</td><td class="num">0.75</td><td class="num">0/4</td><td class="num">0.0%</td><td>too small</td></tr>
 <tr><td>1h</td><td class="num">9</td><td class="num">2,205</td><td class="num">0.80</td><td class="num">0.89</td><td class="num">2/9</td><td class="num">22.2%</td><td>too small</td></tr>
 <tr><td>4h</td><td class="num">6</td><td class="num">1,798</td><td class="num">1.06</td><td class="num">1.10</td><td class="num">3/6</td><td class="num">50.0%</td><td>too small</td></tr>
-<tr><td>daily (1d)</td><td class="num">99</td><td class="num">48,344</td><td class="num">0.97</td><td class="num">1.06</td><td class="num">47/99</td><td class="num">47.5%</td><td>larger sample</td></tr>
+<tr><td>daily (1d)</td><td class="num">99</td><td class="num">47,258</td><td class="num">0.97</td><td class="num">1.06</td><td class="num">47/99</td><td class="num">47.5%</td><td>larger sample</td></tr>
 <tr><td>weekly</td><td class="num">1</td><td class="num">75</td><td class="num">1.39</td><td class="num">1.50</td><td class="num">1/1</td><td class="num">100.0%</td><td>too small</td></tr>
 <tr><td>monthly</td><td class="num">3</td><td class="num">76</td><td class="num">7.57</td><td class="num">7.75</td><td class="num">3/3</td><td class="num">100.0%</td><td>too small</td></tr>
 </tbody></table></div>
@@ -57,9 +57,9 @@
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>index ETF</td><td class="num">89</td><td class="num">52,875</td><td class="num">0.91</td><td class="num">1.02</td><td class="num">36/89</td><td class="num">40.4%</td><td>larger sample</td></tr>
-<tr><td>single stock</td><td class="num">8</td><td class="num">3,379</td><td class="num">1.06</td><td class="num">1.09</td><td class="num">4/8</td><td class="num">50.0%</td><td>too small</td></tr>
+<tr><td>single stock</td><td class="num">7</td><td class="num">3,017</td><td class="num">1.15</td><td class="num">1.18</td><td class="num">4/7</td><td class="num">57.1%</td><td>too small</td></tr>
 <tr><td>crypto</td><td class="num">23</td><td class="num">24,477</td><td class="num">1.03</td><td class="num">1.10</td><td class="num">12/23</td><td class="num">52.2%</td><td>small</td></tr>
-<tr><td>futures</td><td class="num">4</td><td class="num">2,707</td><td class="num">0.70</td><td class="num">0.75</td><td class="num">2/4</td><td class="num">50.0%</td><td>too small</td></tr>
+<tr><td>futures</td><td class="num">5</td><td class="num">1,983</td><td class="num">0.96</td><td class="num">1.01</td><td class="num">2/5</td><td class="num">40.0%</td><td>too small</td></tr>
 <tr><td>metals</td><td class="num">7</td><td class="num">13,009</td><td class="num">0.82</td><td class="num">0.93</td><td class="num">2/7</td><td class="num">28.6%</td><td>too small</td></tr>
 <tr><td>FX</td><td class="num">1</td><td class="num">131</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0/1</td><td class="num">0.0%</td><td>too small</td></tr>
 </tbody></table></div>
@@ -67,15 +67,15 @@
 <h3>By direction</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
-<tr><td>long</td><td class="num">95</td><td class="num">48,306</td><td class="num">0.94</td><td class="num">1.05</td><td class="num">43/95</td><td class="num">45.3%</td><td>larger sample</td></tr>
+<tr><td>long</td><td class="num">95</td><td class="num">47,875</td><td class="num">0.95</td><td class="num">1.05</td><td class="num">43/95</td><td class="num">45.3%</td><td>larger sample</td></tr>
 <tr><td>short</td><td class="num">17</td><td class="num">11,121</td><td class="num">0.75</td><td class="num">0.84</td><td class="num">5/17</td><td class="num">29.4%</td><td>too small</td></tr>
-<tr><td>both</td><td class="num">21</td><td class="num">37,229</td><td class="num">0.69</td><td class="num">0.80</td><td class="num">8/21</td><td class="num">38.1%</td><td>small</td></tr>
+<tr><td>both</td><td class="num">21</td><td class="num">36,574</td><td class="num">0.85</td><td class="num">0.94</td><td class="num">8/21</td><td class="num">38.1%</td><td>small</td></tr>
 </tbody></table></div>
 <p class="muted">Short (17 rules) and both sides (21 rules) are too small to claim anything. The difference between long, short and both is inside the noise (Fisher p from 0.30 to 0.81).</p>
 <h3>By holding time</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
-<tr><td>1-2 bars</td><td class="num">70</td><td class="num">65,518</td><td class="num">0.82</td><td class="num">0.93</td><td class="num">21/70</td><td class="num">30.0%</td><td>larger sample</td></tr>
+<tr><td>1-2 bars</td><td class="num">70</td><td class="num">64,432</td><td class="num">0.84</td><td class="num">0.95</td><td class="num">21/70</td><td class="num">30.0%</td><td>larger sample</td></tr>
 <tr><td>3-5 bars</td><td class="num">41</td><td class="num">19,070</td><td class="num">1.15</td><td class="num">1.18</td><td class="num">22/41</td><td class="num">53.7%</td><td>larger sample</td></tr>
 <tr><td>6-10 bars</td><td class="num">14</td><td class="num">2,935</td><td class="num">1.75</td><td class="num">1.85</td><td class="num">11/14</td><td class="num">78.6%</td><td>too small</td></tr>
 <tr><td>11-20 bars</td><td class="num">2</td><td class="num">505</td><td class="num">0.88</td><td class="num">1.02</td><td class="num">1/2</td><td class="num">50.0%</td><td>too small</td></tr>
@@ -86,7 +86,7 @@
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th class="num">Pass both share</th><th>Sample</th></tr></thead><tbody>
 <tr><td>no price stop</td><td class="num">27</td><td class="num">12,148</td><td class="num">2.44</td><td class="num">2.62</td><td class="num">20/27</td><td class="num">74.1%</td><td>small</td></tr>
-<tr><td>signal_bar_extreme</td><td class="num">89</td><td class="num">73,421</td><td class="num">0.82</td><td class="num">0.94</td><td class="num">26/89</td><td class="num">29.2%</td><td>larger sample</td></tr>
+<tr><td>signal_bar_extreme</td><td class="num">89</td><td class="num">72,335</td><td class="num">0.85</td><td class="num">0.96</td><td class="num">26/89</td><td class="num">29.2%</td><td>larger sample</td></tr>
 <tr><td>signal_bar_extreme + ATR</td><td class="num">10</td><td class="num">8,902</td><td class="num">1.28</td><td class="num">1.34</td><td class="num">6/10</td><td class="num">60.0%</td><td>too small</td></tr>
 <tr><td>entry minus ATR</td><td class="num">2</td><td class="num">512</td><td class="num">1.48</td><td class="num">1.58</td><td class="num">2/2</td><td class="num">100.0%</td><td>too small</td></tr>
 <tr><td>previous-bar extreme + ATR</td><td class="num">2</td><td class="num">93</td><td class="num">0.68</td><td class="num">0.80</td><td class="num">1/2</td><td class="num">50.0%</td><td>too small</td></tr>
@@ -107,7 +107,7 @@
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Group</th><th class="num">Rules</th><th class="num">Trades</th><th class="num">Median PF 5 bp</th><th class="num">Median PF 2 bp</th><th class="num">Pass both</th><th>Sample</th></tr></thead><tbody>
 <tr><td>timeframe: 5m</td><td class="num">11</td><td class="num">25,819</td><td class="num">0.50</td><td class="num">0.70</td><td class="num">0/11 (0.0%)</td><td>too small</td></tr>
-<tr><td>stop type: signal_bar_extreme</td><td class="num">89</td><td class="num">73,421</td><td class="num">0.82</td><td class="num">0.94</td><td class="num">26/89 (29.2%)</td><td>larger sample</td></tr>
+<tr><td>stop type: signal_bar_extreme</td><td class="num">89</td><td class="num">72,335</td><td class="num">0.85</td><td class="num">0.96</td><td class="num">26/89 (29.2%)</td><td>larger sample</td></tr>
 <tr><td>direction: short</td><td class="num">17</td><td class="num">11,121</td><td class="num">0.75</td><td class="num">0.84</td><td class="num">5/17 (29.4%)</td><td>too small</td></tr>
 </tbody></table></div>
 <p class="muted">If only groups with at least 20 rules count, the best are no price stop (74.1%, n=27), 3-5 bars (53.7%, n=41), crypto (52.2%, n=23); the worst are signal_bar_extreme (29.2%, n=89), 1-2 bars (30.0%, n=70), both (38.1%, n=21). The 6–10 bar group (n=14), the signal_bar_extreme + ATR group (n=10), the 5m group (n=11) and the short group (n=17) in the tables above are small samples.</p>
@@ -120,12 +120,12 @@
 <tr><td>No price stop vs rest</td><td>20/27 (74.1%, 95% CI 55.3–86.8%)</td><td>36/106 (34.0%, 95% CI 25.6–43.4%)</td><td class="num">+40.1 pp</td><td class="num">0.0003</td></tr>
 <tr><td>signal_bar_extreme stop vs rest</td><td>26/89 (29.2%, 95% CI 20.8–39.4%)</td><td>30/44 (68.2%, 95% CI 53.4–80.0%)</td><td class="num">-39.0 pp</td><td class="num"><0.0001</td></tr>
 <tr><td>200 or more trades vs rest</td><td>25/84 (29.8%, 95% CI 21.0–40.2%)</td><td>31/49 (63.3%, 95% CI 49.3–75.3%)</td><td class="num">-33.5 pp</td><td class="num">0.0002</td></tr>
-<tr><td>400 or more trades vs rest</td><td>11/56 (19.6%, 95% CI 11.3–31.8%)</td><td>45/77 (58.4%, 95% CI 47.3–68.8%)</td><td class="num">-38.8 pp</td><td class="num"><0.0001</td></tr>
+<tr><td>400 or more trades vs rest</td><td>11/55 (20.0%, 95% CI 11.6–32.4%)</td><td>45/78 (57.7%, 95% CI 46.6–68.0%)</td><td class="num">-37.7 pp</td><td class="num"><0.0001</td></tr>
 <tr><td>Fewer than 100 trades vs rest</td><td>22/27 (81.5%, 95% CI 63.3–91.8%)</td><td>34/106 (32.1%, 95% CI 24.0–41.5%)</td><td class="num">+49.4 pp</td><td class="num"><0.0001</td></tr>
 <tr><td>Median hold 24 hours or more vs rest</td><td>54/107 (50.5%, 95% CI 41.1–59.8%)</td><td>2/26 (7.7%, 95% CI 2.1–24.1%)</td><td class="num">+42.8 pp</td><td class="num"><0.0001</td></tr>
 <tr><td>Intraday 5m-4h vs rest</td><td>5/30 (16.7%, 95% CI 7.3–33.6%)</td><td>51/103 (49.5%, 95% CI 40.1–59.0%)</td><td class="num">-32.8 pp</td><td class="num">0.0014</td></tr>
 </tbody></table></div>
-<p>In plain words: the passers are mostly <strong>daily or slower rules</strong> (51 of 56, 91.1%): 47 daily, 3 monthly and 1 weekly; 4h adds 3 and 1h adds 2. No counted rule on 5m, 15m or 1m passes. Across rules, passers have a median of 148 trades against 437 for failures (4,000-draw permutation p=0.0002) and a median holding time of 72 hours against 24 hours (p=0.0002). The signal_bar_extreme stop (a stop at the signal bar high for shorts or low for longs) is the clearest failure marker: 26 of 89 pass (29.2%), against 30 of 44 (68.2%) for all other stops; no price stop has the highest pass share, 20 of 27 (74.1%).</p>
+<p>In plain words: the passers are mostly <strong>daily or slower rules</strong> (51 of 56, 91.1%): 47 daily, 3 monthly and 1 weekly; 4h adds 3 and 1h adds 2. No counted rule on 5m, 15m or 1m passes. Across rules, passers have a median of 148 trades against 434 for failures (4,000-draw permutation p=0.0002) and a median holding time of 72 hours against 24 hours (p=0.0002). The signal_bar_extreme stop (a stop at the signal bar high for shorts or low for longs) is the clearest failure marker: 26 of 89 pass (29.2%), against 30 of 44 (68.2%) for all other stops; no price stop has the highest pass share, 20 of 27 (74.1%).</p>
 <h3>Suggestive only (0.05 or lower, but not below the multiple-testing threshold)</h3>
 <div class="table-wrap"><table class="strategy-table">
 <thead><tr><th>Trait</th><th>Pass both when trait is present</th><th>Pass both when trait is absent</th><th class="num">Difference</th><th class="num">Fisher p</th></tr></thead><tbody>
@@ -138,7 +138,7 @@
 <h3>Inside the noise</h3>
 <ul>
 <li><strong>Direction:</strong> long 43/95 (45.3%), short 5/17 (29.4%), both sides 8/21 (38.1%); Fisher p 0.30 to 0.81. Short and both are small samples.</li>
-<li><strong>Asset class:</strong> index ETF 36/89 (40.4%) against all other classes 20/44 (45.5%), p=0.71; crypto 12/23 (52.2%) against the rest 44/110 (40.0%), p=0.35. Single stock (4/8), futures (2/4) and metals (2/7) are too small to claim anything.</li>
+<li><strong>Asset class:</strong> index ETF 36/89 (40.4%) against all other classes 20/44 (45.5%), p=0.71; crypto 12/23 (52.2%) against the rest 44/110 (40.0%), p=0.35. Single stock (4/7), futures (2/5) and metals (2/7) are too small to claim anything.</li>
 <li><strong>Daily against all other timeframes:</strong> 47/99 (47.5%) against 9/34 (26.5%), p=0.04. The intraday 5m–4h group is 5/30 (16.7%) against 51/103 (49.5%), p=0.0014; this is suggestive only.</li>
 <li><strong>Other stop types:</strong> entry minus ATR, previous-bar extreme + ATR, Parabolic SAR and swing trail together are 10/17 (58.8%) against 46/116 (39.7%), p=0.19; each type alone has 1 or 2 rules and is too small.</li>
 <li><strong>Long holds:</strong> more than 10 bars is 2/8 (25.0%) against 54/125 (43.2%), p=0.47. The 11–20 bar (1/2) and more than 20 bar (1/6) bins are too small.</li>

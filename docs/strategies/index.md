@@ -364,7 +364,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](4bf8aad438234c1b.md) — `4bf8aad438234c1b` — QQQ 1d — 373 trades, profit factor 0.71 (5 bp) / 0.82 (2 bp)
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](72f7f1619a73a26d.md) — `72f7f1619a73a26d` — QQQ 1d — 373 trades, profit factor 0.71 (5 bp) / 0.82 (2 bp)
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](85bc10b112c9d6c2.md) — `85bc10b112c9d6c2` — n/a daily — card only (no spec yet)
-- [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](acac1e17008be39c.md) — `acac1e17008be39c` — ES 1d — 362 trades, profit factor 0.66 (5 bp) / 0.75 (2 bp)
+- [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](acac1e17008be39c.md) — `acac1e17008be39c` — ES=F 1d — 348 trades, profit factor 0.77 (5 bp) / 0.92 (2 bp)
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](c075675a2ccc8c49.md) — `c075675a2ccc8c49` — QQQ daily — card only (no spec yet)
 - [Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)](35822b61aaec69d0.md) — `35822b61aaec69d0` — QQQ daily — card only (no spec yet)
 - [Strategy #5: Simple Momentum Strategy (Is 10 Days All You Need?)](976534ca3be492f3.md) — `976534ca3be492f3` — QQQ daily — card only (no spec yet)
@@ -3329,7 +3329,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](ef32e11756d8a7b2.md) — `ef32e11756d8a7b2` — SPY 5m — 1419 trades, profit factor 0.50 (5 bp) / 0.70 (2 bp)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](f8af4eb5f63e5c10.md) — `f8af4eb5f63e5c10` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](f94552fa5c303791.md) — `f94552fa5c303791` — SPY daily — card only (no spec yet)
-- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](0e1ebac63e564586.md) — `0e1ebac63e564586` — ES 1d — blocked: 2027-01-01: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.
+- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](0e1ebac63e564586.md) — `0e1ebac63e564586` — ES=F 1d — blocked: 2027-01-01: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](10c6937ce7652fcf.md) — `10c6937ce7652fcf` — QQQ 1d — blocked: 2027-01-01: The article gives no numeric gap-down threshold and the first-hour rebound study names NQ futures, not QQQ daily; no default supplies the missing gap size, asset or intraday timeframe.
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](15bd8e1514196cba.md) — `15bd8e1514196cba` — SPY 1d — blocked: 2027-01-01: The stored quote discusses gap-fade evaluation and whether a target or stop came first; it states no qualifying gap, entry time, stop or exit rule.
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](51d06d6b8bb68a01.md) — `51d06d6b8bb68a01` — SPY n/a — card only (no spec yet)
@@ -7195,7 +7195,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 
 ## The Rumers (1869)
 
-- [2 Monster Trades. 1 Boring Strategy.](0ad769c4e05ddc45.md) — `0ad769c4e05ddc45` — ES n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [2 Monster Trades. 1 Boring Strategy.](0ad769c4e05ddc45.md) — `0ad769c4e05ddc45` — ES=F n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [2 Monster Trades. 1 Boring Strategy.](0cfbc738ad467a58.md) — `0cfbc738ad467a58` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](0f32cd345447697c.md) — `0f32cd345447697c` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](23816e94e7420847.md) — `23816e94e7420847` — n/a n/a — card only (no spec yet)
@@ -7209,7 +7209,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [2 Monster Trades. 1 Boring Strategy.](6ebd493732022ca0.md) — `6ebd493732022ca0` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](926dfa4c4dd72aaa.md) — `926dfa4c4dd72aaa` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](9cdf8c9901653f34.md) — `9cdf8c9901653f34` — n/a n/a — card only (no spec yet)
-- [2 Monster Trades. 1 Boring Strategy.](c3533c6ccf4afa5a.md) — `c3533c6ccf4afa5a` — ES 1h — blocked: 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
+- [2 Monster Trades. 1 Boring Strategy.](c3533c6ccf4afa5a.md) — `c3533c6ccf4afa5a` — ES=F 1h — blocked: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 - [2 Monster Trades. 1 Boring Strategy.](c972854fd60559be.md) — `c972854fd60559be` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](e963af1a359b1e53.md) — `e963af1a359b1e53` — n/a n/a — card only (no spec yet)
 - [2 Stupid Simple VWAP Trading Strategies](02ea48241db62835.md) — `02ea48241db62835` — n/a n/a — card only (no spec yet)
@@ -7487,7 +7487,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](0d092f6f05961d9a.md) — `0d092f6f05961d9a` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](246a40b18a8a8852.md) — `246a40b18a8a8852` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](287b5078176f41da.md) — `287b5078176f41da` — n/a 15m — card only (no spec yet)
-- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](39e71ecdd2371f00.md) — `39e71ecdd2371f00` — YM 15m — blocked: 2027-01-01: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.
+- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](39e71ecdd2371f00.md) — `39e71ecdd2371f00` — YM=F 15m — blocked: 2027-01-01: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](42748ed568bfb64d.md) — `42748ed568bfb64d` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](54be894fdf6b472b.md) — `54be894fdf6b472b` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](58875b405720a7d0.md) — `58875b405720a7d0` — n/a 15m — card only (no spec yet)
@@ -8587,7 +8587,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [The Only OPENING CANDLE Strategy You Will Ever Need](fe0b24a0c9ff49fd.md) — `fe0b24a0c9ff49fd` — n/a 4h — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](030e940df7c56449.md) — `030e940df7c56449` — ES n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](0a1340b778ec5f47.md) — `0a1340b778ec5f47` — n/a n/a — card only (no spec yet)
-- [The Only Trading Indicator I’ve Used For 20 Years](0d1e7f02ea4e3a74.md) — `0d1e7f02ea4e3a74` — YM 5m — blocked: 2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.
+- [The Only Trading Indicator I’ve Used For 20 Years](0d1e7f02ea4e3a74.md) — `0d1e7f02ea4e3a74` — YM=F 5m — blocked: 2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.
 - [The Only Trading Indicator I’ve Used For 20 Years](12ae1b41daea83ce.md) — `12ae1b41daea83ce` — META daily — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](2bdd2acbfe884c09.md) — `2bdd2acbfe884c09` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](2dcef307385f6e62.md) — `2dcef307385f6e62` — n/a n/a — card only (no spec yet)
@@ -8762,7 +8762,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [This 15-Minute Scalping Strategy Shouldn't Work... But It Made Me Profitable](e22b02c400365481.md) — `e22b02c400365481` — n/a 15m — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](00f1555d70aeabd6.md) — `00f1555d70aeabd6` — n/a n/a — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](09596bba17a1f4d2.md) — `09596bba17a1f4d2` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
-- [This One Indicator Spots Every Big Reversal (Simple & Proven)](12347f0f41fb8cd8.md) — `12347f0f41fb8cd8` — ES 1h — blocked: 2027-01-01: ES 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
+- [This One Indicator Spots Every Big Reversal (Simple & Proven)](12347f0f41fb8cd8.md) — `12347f0f41fb8cd8` — ES=F 1h — blocked: 2027-01-01: ES=F 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](16fde1c5ad4b3092.md) — `16fde1c5ad4b3092` — NQ 1h — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](330b75229c5a781c.md) — `330b75229c5a781c` — n/a n/a — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](41c9ce60ee8d1a18.md) — `41c9ce60ee8d1a18` — SPY, QQQ, DIA 1h — card only (no spec yet)
@@ -12493,7 +12493,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9081addfaa6f0a08.md) — `9081addfaa6f0a08` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](91d5c71291823fd9.md) — `91d5c71291823fd9` — ES, BTC daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](963e082737b104d2.md) — `963e082737b104d2` — BTC daily — card only (no spec yet)
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9d0617ff3d1b389d.md) — `9d0617ff3d1b389d` — ES 1d — blocked: 2027-01-01: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9d0617ff3d1b389d.md) — `9d0617ff3d1b389d` — ES=F 1d — blocked: 2027-01-01: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](ae63523cd73b1d68.md) — `ae63523cd73b1d68` — BTC, SPY daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](b7f7f6aa67d42707.md) — `b7f7f6aa67d42707` — BTC n/a — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](b8b8e386958b5a36.md) — `b8b8e386958b5a36` — BTC n/a — card only (no spec yet)
@@ -14431,11 +14431,11 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [12月23日-比特币小时图冲高回落，4小时震荡坚持区间交易思路](fd28b2b98e4f47f3.md) — `fd28b2b98e4f47f3` — CL 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0575b6666c12cd1f.md) — `0575b6666c12cd1f` — BTC n/a — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0665fe0baeeda459.md) — `0665fe0baeeda459` — GOLD 1d — blocked: 2027-01-01: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger, stop distance or target.
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0ab8021fcb04eb4d.md) — `0ab8021fcb04eb4d` — CL 1d — 1199 trades, profit factor 0.32 (5 bp) / 0.35 (2 bp)
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0ab8021fcb04eb4d.md) — `0ab8021fcb04eb4d` — CL=F 1d — 544 trades, profit factor 0.90 (5 bp) / 0.94 (2 bp)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0bbea590b407ff65.md) — `0bbea590b407ff65` — CL daily — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](15a0e1be6d4ee4e7.md) — `15a0e1be6d4ee4e7` — ETH 4h — blocked: 2027-01-01: The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](41947d42e4817f0f.md) — `41947d42e4817f0f` — ETH 4h — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](45e03c54e4d4f62c.md) — `45e03c54e4d4f62c` — CL 1d — 763 trades, profit factor 0.37 (5 bp) / 0.40 (2 bp)
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](45e03c54e4d4f62c.md) — `45e03c54e4d4f62c` — CL=F 1d — 346 trades, profit factor 0.96 (5 bp) / 1.01 (2 bp)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](5aa6e43374e15c38.md) — `5aa6e43374e15c38` — BTC n/a — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](6dda3f7c3b31c4ca.md) — `6dda3f7c3b31c4ca` — BTC 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](71a036839ceda9d3.md) — `71a036839ceda9d3` — BTC-USD 4h — blocked: 2027-01-01: The 4-hour passage describes a trendline breakdown/retest and range top without a numeric entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC.
@@ -14444,7 +14444,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8d13882e8ef0747e.md) — `8d13882e8ef0747e` — ETH 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8e4d8095155331e3.md) — `8e4d8095155331e3` — GOLD daily — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8e845fcbc489dd7e.md) — `8e845fcbc489dd7e` — BTC 4h — blocked: 2027-01-01: The quote mixes bullish small-timeframe retest remarks with 4-hour range-top short comments and gives no single direction, numeric entry trigger, stop or target.
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](b6c033757dba3b7f.md) — `b6c033757dba3b7f` — CL weekly — blocked: 2027-01-01: The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a weekly chart, and gives no numeric entry trigger, stop or target.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](b6c033757dba3b7f.md) — `b6c033757dba3b7f` — CL=F weekly — blocked: 2027-01-01: The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a weekly chart, and gives no numeric entry trigger, stop or target.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](c5c0144610220eae.md) — `c5c0144610220eae` — BTC daily — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](cf60bb766dc0e44c.md) — `cf60bb766dc0e44c` — BTC, ETH 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](d511411bd3bba8b3.md) — `d511411bd3bba8b3` — BTC daily — card only (no spec yet)
@@ -14452,7 +14452,7 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](f42269e111c8d325.md) — `f42269e111c8d325` — BTC n/a — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](ff247c68bc66a88b.md) — `ff247c68bc66a88b` — CL daily — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](057b80f794275dfc.md) — `057b80f794275dfc` — ETH, BTC 1h — card only (no spec yet)
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](075f5b1c6a06b2ba.md) — `075f5b1c6a06b2ba` — CL 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](075f5b1c6a06b2ba.md) — `075f5b1c6a06b2ba` — CL=F 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](38c841fa9b3a680e.md) — `38c841fa9b3a680e` — BTC-USD 4h — 11 trades, profit factor 198.25 (5 bp) / 209.79 (2 bp)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](47ab738defc93b91.md) — `47ab738defc93b91` — CL 1h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](47f1d1db8cbc37f7.md) — `47f1d1db8cbc37f7` — BTC, ETH 4h — card only (no spec yet)
@@ -14460,8 +14460,8 @@ Total cards: 16839 (195 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](6119a9c3e1bf36c8.md) — `6119a9c3e1bf36c8` — BTC, ETH 4h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](682dd0b291123ef6.md) — `682dd0b291123ef6` — BTC, ETH 4h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](6aeaa3b0c919efa7.md) — `6aeaa3b0c919efa7` — n/a n/a — card only (no spec yet)
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](7fbcd28d7060e30e.md) — `7fbcd28d7060e30e` — CL 1h — blocked: 2027-01-01: The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target.
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](8cc20ee4a5e2223e.md) — `8cc20ee4a5e2223e` — CL 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](7fbcd28d7060e30e.md) — `7fbcd28d7060e30e` — CL=F 1h — blocked: 2027-01-01: The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target.
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](8cc20ee4a5e2223e.md) — `8cc20ee4a5e2223e` — CL=F 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](90d132fdb617a4eb.md) — `90d132fdb617a4eb` — BTC-USD 4h — 391 trades, profit factor 0.97 (5 bp) / 1.01 (2 bp)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](a0570f6d7d2cdf46.md) — `a0570f6d7d2cdf46` — ETH, BTC 1h — card only (no spec yet)
 - [12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会](022c84dda31183f0.md) — `022c84dda31183f0` — n/a 4h — card only (no spec yet)

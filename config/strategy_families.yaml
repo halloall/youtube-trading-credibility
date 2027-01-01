@@ -3589,7 +3589,8 @@ families:
       costs:
         fee_rate: 0.0005
         slippage_ticks: 1.0
-        tick_size: 0.01
+        tick_size: 0.25
+        tick_value: 12.5
         cost_bps_side: 5.0
       entry:
       - block: linreg_hook
@@ -3604,6 +3605,8 @@ families:
       - 'Source videos: 1; latest claim date: 2025-05-28.'
       - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
       - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+      - 'Data note 2027-01-01: asset corrected ES -> ES=F; stored plain ES series is Eversource Energy equity stock, not E-mini
+        S&P 500 futures.'
       stop:
         block: signal_bar_extreme
         basis: 'Cluster representative stop rule: Plain default signal-bar extreme stop because the claim states no explicit
@@ -3615,12 +3618,12 @@ families:
   - name: asset
     default: QQQ
     values:
-    - ES
+    - ES=F
     - QQQ
     members:
       4bf8aad438234c1b: QQQ
       72f7f1619a73a26d: QQQ
-      acac1e17008be39c: ES
+      acac1e17008be39c: ES=F
   - name: entry.linreg_hook.period
     default: 3
     values:
@@ -15923,6 +15926,7 @@ families:
       fee_rate: 0.0005
       slippage_ticks: 1.0
       tick_size: 0.01
+      tick_value: 10.0
     data:
       start: '1900-01-01T00:00:00Z'
       end: null
@@ -15937,6 +15941,8 @@ families:
     - 'Cluster repeat_count: 2.'
     - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
     - Target uses a relative price level; plain default 2R target used in basis.
+    - 'Data note 2027-01-01: asset corrected CL -> CL=F; stored plain CL series is Colgate-Palmolive equity stock, not WTI
+      crude-oil futures.'
     rule_source: mixed
     side: both
     sizing:
@@ -15963,11 +15969,11 @@ families:
   member_fixed: {}
   variables:
   - name: asset
-    default: CL
+    default: CL=F
     values:
-    - CL
+    - CL=F
     members:
-      0ab8021fcb04eb4d: CL
+      0ab8021fcb04eb4d: CL=F
   - name: entry.pullback.level
     default: auto
     values:
@@ -16064,6 +16070,7 @@ families:
       fee_rate: 0.0005
       slippage_ticks: 1.0
       tick_size: 0.01
+      tick_value: 10.0
     data:
       start: '1900-01-01T00:00:00Z'
       end: null
@@ -16079,6 +16086,8 @@ families:
     - Breakout and pullback were stated together; kept the pullback resume entry.
     - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
     - Target uses a relative price level; plain default 2R target used in basis.
+    - 'Data note 2027-01-01: asset corrected CL -> CL=F; stored plain CL series is Colgate-Palmolive equity stock, not WTI
+      crude-oil futures.'
     rule_source: mixed
     side: long
     sizing:
@@ -16105,11 +16114,11 @@ families:
   member_fixed: {}
   variables:
   - name: asset
-    default: CL
+    default: CL=F
     values:
-    - CL
+    - CL=F
     members:
-      45e03c54e4d4f62c: CL
+      45e03c54e4d4f62c: CL=F
   - name: entry.pullback.level
     default: auto
     values:
@@ -18196,8 +18205,8 @@ families:
       source_url: https://www.youtube.com/watch?v=doz72-I2LKM
       title: 8月11日-黄金4400破了，接下来是加速还是回踩？
     12347f0f41fb8cd8:
-      blocked_reason: '2027-01-01: ES 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI
-        period and gives no numeric stop or target level.'
+      blocked_reason: '2027-01-01: ES=F 1h and 15m bars are stored, but the claim states only "standard settings" for the
+        RSI period and gives no numeric stop or target level.'
       channel: The Rumers
       claim_id: 12347f0f41fb8cd8
       direction_source: quoted
@@ -20254,7 +20263,7 @@ families:
       source_url: https://www.youtube.com/watch?v=lEraW1ntbag
       title: 100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！
     c3533c6ccf4afa5a:
-      blocked_reason: '2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric
+      blocked_reason: '2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric
         stop/target beyond "just below" and "previous high".'
       channel: The Rumers
       claim_id: c3533c6ccf4afa5a
@@ -20970,8 +20979,8 @@ families:
     - AMD
     - BTC
     - BTC-USD
-    - CL
-    - ES
+    - CL=F
+    - ES=F
     - ETH
     - EURAUD
     - EURUSD
@@ -20990,7 +20999,7 @@ families:
     - TSLA
     - TSM
     - XRP
-    - YM
+    - YM=F
     - missing — creator did not state an asset or ticker.
     members:
       00858751e26b8a58: missing — creator did not state an asset or ticker.
@@ -21000,18 +21009,18 @@ families:
       068316c27a5d07b9: GOLD
       06c9dd802ffd914c: GOLD
       073862ac87b03bd5: SPY
-      075f5b1c6a06b2ba: CL
+      075f5b1c6a06b2ba: CL=F
       0a40d9d2b2e36534: EURUSD
-      0ad769c4e05ddc45: ES
-      0d1e7f02ea4e3a74: YM
+      0ad769c4e05ddc45: ES=F
+      0d1e7f02ea4e3a74: YM=F
       0dade134e3b77712: NQ
-      0e1ebac63e564586: ES
+      0e1ebac63e564586: ES=F
       1005d2264e55746c: BTC
       10c6937ce7652fcf: QQQ
       10dabebb808a5f7a: SPY
       110c63a2b1dcee31: BTC
       1188e08f8f00aec1: GOLD
-      12347f0f41fb8cd8: ES
+      12347f0f41fb8cd8: ES=F
       '1247869344578033': SPY
       12db3a92b4b0e410: missing — creator did not state an asset or ticker.
       133d61d8098dad49: BTC
@@ -21051,7 +21060,7 @@ families:
       379ba5de8f0d8d81: QQQ
       381dc039380965f2: TSM
       3951d81c4139ea9f: BTC
-      39e71ecdd2371f00: YM
+      39e71ecdd2371f00: YM=F
       3dac300833062768: NQ
       3f4910ea6fc35ff9: missing — creator did not state an asset or ticker.
       3f51d77ab744a096: SPY
@@ -21104,7 +21113,7 @@ families:
       7c68c6a3e599114b: SPY
       7dd7a2e59fa9c354: GOLD
       7f0e337371e892c5: BTC
-      7fbcd28d7060e30e: CL
+      7fbcd28d7060e30e: CL=F
       828481f65ad47b1b: ETH
       82b09a70151586df: BTC
       838a3f34c4da7379: ETH
@@ -21118,7 +21127,7 @@ families:
       8b0afcdd280dfdaa: AMD
       8b93d7c58e3d741d: BTC
       8bbb9c03af4f2f80: GOLD
-      8cc20ee4a5e2223e: CL
+      8cc20ee4a5e2223e: CL=F
       8df7d38883a68b5d: missing — creator did not state an asset or ticker.
       8e845fcbc489dd7e: BTC
       8fa4366805a035b1: GOLD
@@ -21130,7 +21139,7 @@ families:
       981f993b53252bfe: QQQ
       9ba4ba09b0d19c74: QQQ
       9cf3bd72ebe969ea: missing — creator did not state an asset or ticker.
-      9d0617ff3d1b389d: ES
+      9d0617ff3d1b389d: ES=F
       9d3c02db643496d5: SPY
       9e94d679be19444a: QQQ
       9ff1a89390a267ad: GOLD
@@ -21147,7 +21156,7 @@ families:
       b20b3bed1dd401f8: SPY
       b37308f83e9507e0: BTC
       b5ef2243a76d7b93: SPY
-      b6c033757dba3b7f: CL
+      b6c033757dba3b7f: CL=F
       b971e4fa09ce47ef: NQ
       b998bd3bfdc8412c: missing — creator did not state an asset or ticker.
       b9e4267e3ba95657: SPY
@@ -21155,7 +21164,7 @@ families:
       bf41de2ae5001ed0: missing — creator did not state an asset or ticker.
       c1b5c8050ffccf71: EURAUD
       c3032ba381a1b763: AMD
-      c3533c6ccf4afa5a: ES
+      c3533c6ccf4afa5a: ES=F
       c439e3fd426bb635: QQQ
       c6dd2378ce5e5807: TSLA
       c7ea89b2802ed2b8: missing — creator did not state an asset or ticker.

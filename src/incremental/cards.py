@@ -24,6 +24,11 @@ from typing import Any
 
 from backtest.costs import fee_rate_from_cost_bps_side
 from backtest.defaults import CURRENT_COST_BPS_SIDE
+from backtest.instruments import (
+    STOCK_LABEL_FUTURES_ROOTS,
+    contract_symbol_for,
+    default_costs_for_asset,
+)
 from backtest.spec import ALLOWED_RULE_SOURCES, ALLOWED_VENUES, SpecError, validate_spec
 
 CLAIM_ID_RE = re.compile(r"^[0-9a-f]{16}$")
@@ -499,12 +504,20 @@ def _resolve_card_venue(
         tickers = [part.strip() for part in asset.split("/") if part.strip()]
         if not tickers:
             return None
-        for ticker in tickers:
-            stored = "GLD" if ticker in ("GOLD", "XAU", "GC") else ticker
+
+        def _stored(ticker: str) -> str:
+            if ticker in ("GOLD", "XAU"):
+                return "GLD"
+            if ticker in STOCK_LABEL_FUTURES_ROOTS:
+                return contract_symbol_for(ticker) or ticker
+            return ticker
+
+        stored_tickers = [_stored(ticker) for ticker in tickers]
+        for stored in stored_tickers:
             path = root / "data" / "daily" / f"ticker={stored}" / "part.parquet"
             if not path.is_file():
                 return None
-        stored_asset = "GLD" if asset in ("GOLD", "XAU", "GC") else asset
+        stored_asset = "/".join(stored_tickers) if len(stored_tickers) > 1 else stored_tickers[0]
         return stored_asset, venue, timeframe, "1900-01-01T00:00:00Z"
     return None
 
@@ -586,14 +599,7 @@ def build_spec_from_card(
             "costs": {
                 "fee_rate": fee_rate_from_cost_bps_side(CURRENT_COST_BPS_SIDE),
                 "slippage_ticks": 1,
-                "tick_size": 0.25 if asset in ("NQ", "NQ=F", "ES=F", "MNQ", "MNQ=F", "MES", "MES=F") else 0.01,
-                "tick_value": 5.0 if asset in ("NQ", "NQ=F") else (
-                    12.5 if asset == "ES=F" else (
-                        0.5 if asset in ("MNQ", "MNQ=F") else (
-                            1.25 if asset in ("MES", "MES=F") else 0.01
-                        )
-                    )
-                ),
+                **default_costs_for_asset(asset),
             },
             "notes": [
                 f"Built by the claims batch runner from rule card {card_rel_path(card.claim_id)}."

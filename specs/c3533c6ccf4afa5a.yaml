@@ -5,10 +5,10 @@ source_url: https://www.youtube.com/watch?v=dOl7kKPXrnA
 source_type: video
 status: blocked
 rule_source: quoted
-asset: ES
+asset: ES=F
 timeframe: 1h
 blocker: rule
-blocked_reason: '2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".'
+blocked_reason: '2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".'
 direction_source: quoted
 notes:
 - We don't want to start forcing trades or looking for shorts. We want to wait for the price to calm down

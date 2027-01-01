@@ -192,13 +192,13 @@ short numbers line for each channel in the Evidence-only top 10:
 
 ### Counted backtest totals at both costs
 
-The labels and stored results are unchanged. Across the 133 counted tested
-rules (96,656 counted trades):
+The labels are unchanged. Across the 133 counted tested
+rules (95,570 counted trades):
 
-- At **5 bp**: 56 of 133 rules have PF > 1, median PF 0.90, median total return
-  -9.62%.
-- At **2 bp**: 68 of 133 rules have PF > 1, median PF 1.01, median total return
-  +2.07%.
+- At **5 bp**: 56 of 133 rules have PF > 1, median PF 0.91, median total return
+  -9.38%.
+- At **2 bp**: 69 of 133 rules have PF > 1, median PF 1.01, median total return
+  +2.51%.
 
 Every backtest number is reported at both 5 bp and 2 bp, and no result is
 investment advice.

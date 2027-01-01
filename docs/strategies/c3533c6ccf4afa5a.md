@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** breakout / trend
 
-- **Blocked:** 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
+- **Blocked:** 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
+- **Status:** blocked — 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 
 ## Ambiguity
 
@@ -43,7 +43,7 @@
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** stop, target, target_or_exit, asset. The generator used the stored record as-is and added no other values.
 - **Claim record missing field:** No stored ES intraday bars exist and the rule additionally requires 15m confirmation data, so the spec remains data-blocked.
-- **Existing spec blocked reason:** 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
+- **Existing spec blocked reason:** 2027-01-01: ES=F 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

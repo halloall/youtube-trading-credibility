@@ -7,7 +7,7 @@ published_at: '2025-05-28T10:30:53Z'
 status: ready
 rule_source: mixed
 direction_source: quoted
-asset: ES
+asset: ES=F
 venue: yahoo
 timeframe: 1d
 data:
@@ -43,7 +43,8 @@ sizing:
 costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
-  tick_size: 0.01
+  tick_size: 0.25
+  tick_value: 12.5
   cost_bps_side: 5.0
 notes:
 - Generated automatically from the top claim cluster representative.
@@ -51,3 +52,4 @@ notes:
 - 'Source videos: 1; latest claim date: 2025-05-28.'
 - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in basis.
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- 'Data note 2027-01-01: asset corrected ES -> ES=F; stored plain ES series is Eversource Energy equity stock, not E-mini S&P 500 futures.'

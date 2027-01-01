@@ -5,7 +5,7 @@ source_url: https://www.youtube.com/watch?v=pIc7mHp7kUk
 status: ready
 rule_source: mixed
 direction_source: quoted
-asset: CL
+asset: CL=F
 venue: yahoo
 timeframe: 1d
 data:
@@ -45,8 +45,10 @@ costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
   tick_size: 0.01
+  tick_value: 10.0
 notes:
 - Generated automatically from the top claim cluster representative.
 - 'Cluster repeat_count: 2.'
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
+- 'Data note 2027-01-01: asset corrected CL -> CL=F; stored plain CL series is Colgate-Palmolive equity stock, not WTI crude-oil futures.'

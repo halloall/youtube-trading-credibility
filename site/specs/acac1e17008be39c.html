@@ -19,7 +19,7 @@
 <div><dt>Spec ID</dt><dd>acac1e17008be39c</dd></div>
 <div><dt>Channel</dt><dd><a href="../channels/web-algomatictrading.html">Algomatic Trading Database</a></dd></div>
 <div><dt>Status</dt><dd>done</dd></div>
-<div><dt>Asset</dt><dd>ES</dd></div>
+<div><dt>Asset</dt><dd>ES=F</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/acac1e17008be39c.html">acac1e17008be39c claim</a></p>
@@ -34,7 +34,7 @@ published_at: &#x27;2025-05-28T10:30:53Z&#x27;
 status: ready
 rule_source: mixed
 direction_source: quoted
-asset: ES
+asset: ES=F
 venue: yahoo
 timeframe: 1d
 data:
@@ -73,7 +73,8 @@ sizing:
 costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
-  tick_size: 0.01
+  tick_size: 0.25
+  tick_value: 12.5
   cost_bps_side: 5.0
 notes:
 - Generated automatically from the top claim cluster representative.
@@ -82,6 +83,8 @@ notes:
 - Blog claim gives no explicit stop; plain default signal-bar extreme stop used in
   basis.
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+- &#x27;Data note 2027-01-01: asset corrected ES -&gt; ES=F; stored plain ES series is Eversource
+  Energy equity stock, not E-mini S&amp;P 500 futures.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

@@ -10,7 +10,7 @@ import pandas as pd
 import yaml
 
 from . import defaults as dflt
-from .instruments import resolve_instrument
+from .instruments import resolve_instrument, symbol_label_issue
 
 
 class SpecError(ValueError):
@@ -356,6 +356,9 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         out["status"] = "blocked"
         out["rule_source"] = rule_source
         return out
+
+    label_issue = symbol_label_issue(spec.get("asset") if isinstance(spec.get("asset"), str) else None)
+    _require(label_issue is None, str(label_issue))
 
     for field in ("asset", "venue", "timeframe", "side", "data", "entry", "exit", "stop", "target", "sizing", "costs"):
         _require(field in spec, f"missing required field: {field}")

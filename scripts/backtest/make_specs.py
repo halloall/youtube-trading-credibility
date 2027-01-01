@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,11 @@ if str(ROOT / "src") not in sys.path:
 
 from claims.cluster import select_top_clusters  # noqa: E402
 from backtest import defaults as dflt  # noqa: E402
-from backtest.instruments import default_costs_for_asset  # noqa: E402
+from backtest.instruments import (  # noqa: E402
+    STOCK_LABEL_FUTURES_ROOTS,
+    contract_symbol_for,
+    default_costs_for_asset,
+)
 from backtest.priority import build_queue  # noqa: E402
 from backtest.spec import validate_spec  # noqa: E402
 
@@ -1113,8 +1118,12 @@ def _resolve_market(
     if not asset_raw or not timeframe_raw:
         raise SpecBlock("rule", "Asset or timeframe is missing from the rule, so no market data can be selected.")
     asset = str(asset_raw).strip().upper()
-    if asset in ("GOLD", "XAU", "GC"):
+    colliding_root = asset in STOCK_LABEL_FUTURES_ROOTS
+    contract = contract_symbol_for(asset) if colliding_root else None
+    if asset in ("GOLD", "XAU"):
         asset = "GLD"
+    elif colliding_root and contract:
+        asset = contract
     if asset == "ETH":
         asset = "ETH-USD"
     tf_raw = str(timeframe_raw).strip().lower()
@@ -1141,6 +1150,14 @@ def _resolve_market(
         return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
     if tf in ("5m", "15m", "1h", "4h", "1d") and intraday_path.exists():
         return asset, "nasdaq_intraday", tf, "1900-01-01T00:00:00Z"
+    if colliding_root and contract:
+        root_label = str(asset_raw).strip().upper()
+        raise SpecBlock(
+            "data",
+            f"{date.today().isoformat()}: Stored {root_label} series is the wrong asset (stock ticker); "
+            f"{contract} contract series is not stored for {timeframe_raw}.",
+            needed_data=[f"{contract} {tf} bars for the rule window."],
+        )
     if tf not in ("1d", "weekly", "monthly"):
         raise SpecBlock(
             "data",

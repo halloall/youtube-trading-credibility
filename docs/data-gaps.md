@@ -21,8 +21,8 @@ have a rule, engine-block, indicator-definition or paid/unavailable-data blocker
 by their rule/engine side: `1d06f47299b8080d`, `f2eb96cd35bb62a1` (AAPL 15m),
 `4207323825924254`, `6526f7ad1e5b84ea` (TSLA 5m), `6d2d37c2099ab0f1` (META 5m),
 `c81acb0abd8f34c9` (MNQ 5m volume), `4d0bb112c0f237eb` (NVDA 4h) and
-`0e1ebac63e564586` (ES=F daily; the spec asset is `ES`, whose stored daily file is
-Eversource Energy stock, so it still needs `ES=F` and its gap threshold/exit rule).
+`0e1ebac63e564586` (ES=F daily; the spec asset is now `ES=F` after the 2027-01-01
+symbol-label audit, so it still needs only its gap threshold/exit rule).
 **1 newer spec becomes fully openable:** `d4c4f5cf5a775553` (GOLD 4h -> stored GLD 4h
 bars). It is one of the 10 newer blocked specs, not one of the 211 dated specs.
 No blocked spec was run by this pass.
@@ -38,7 +38,7 @@ No blocked spec was run by this pass.
 | 5 | GOLD (uses stored GLD proxy) | 8 / 8 | GLD daily/15m/1h/1m plus new GLD 4h; new GC=F daily/1h/15m/5m added | `ticker=GC=F`, `1h/15m/5m GC=F` (Yahoo GC=F, free); GLD 4h derived | none | none |
 | 6 | GLD (incl. GLD 4h) | 6 / 7 | daily/15m/1h/1m stored; **GLD 4h new** (6,454 rows, 171,217 B); 5m not stored (no spec asks) | `interval=4h/symbol=GLD` derived from stored GLD 15m (2016-01-04..2026-12-30) | `d4c4f5cf5a775553` (newer, not in the 211) | none among the 211 dated specs |
 | 7 | BTC | 5 / 5 | 1d/4h/1h/15m/5m/1m stored | none needed | none | none |
-| 8 | ES futures | 3 / 3 | **ES=F daily new** (6,636 rows, 2000-09-18..2026-12-30); ES=F 1h/15m/5m already stored; `ES` stock files unchanged | `daily/ticker=ES=F` (Yahoo ES=F, free) | none | `0e1ebac63e564586` (daily stored as ES=F; still rule/asset mismatch) |
+| 8 | ES futures | 3 / 3 | **ES=F daily new** (6,636 rows, 2000-09-18..2026-12-30); ES=F 1h/15m/5m already stored; `ES` stock files unchanged; 6 ES-labelled specs re-pointed to `ES=F` by the 2027-01-01 symbol audit (1 done rerun, 5 rule-blocked) | `daily/ticker=ES=F` (Yahoo ES=F, free) | none | `0e1ebac63e564586` (daily and asset now ES=F; still rule) |
 | 9 | FTSE 100 | 3 / 3 | **FTSE daily new** (10,862 rows, 1984-01-03..2026-12-31) | `daily/ticker=FTSE` (Yahoo ^FTSE, free) | none | none (specs are QQQ 1d and missing numeric rules) |
 | 10 | META | 3 / 3 | 15m stored (2016-01-04..2026-10-23); **META 5m new** (4,608 rows, 2026-10-07..2026-12-31, free Yahoo 60d window) | `interval=5m/symbol=META` (Yahoo META) | none | `6d2d37c2099ab0f1` (5m stored; still ATR/VWAP/rule block) |
 | 11 | VIX (daily and intraday) | 2 / 2 | daily stored (1990-01-02..2026-12-22) and 1h stored; **new 15m/5m/1m** | `15m/5m/1m VIX` (Yahoo ^VIX: 3,028 / 9,078 / 3,100 rows) | none | none (breakout threshold/lookback/stop still missing) |
@@ -50,8 +50,8 @@ No blocked spec was run by this pass.
 | 17 | Sector ETFs (generic "sector" mentions) | 2 / 2 | **11 SPDR sector ETFs daily new** (68,411 rows, 1,713,757 B) | `XLK XLE XLF XLV XLI XLY XLP XLU XLB XLRE XLC` daily (Yahoo, free) | none | none (no fixed sector universe/rank/entry rule) |
 | 18 | Micros / MNQ 5m volume | 1 / 1 | **MNQ=F 5m new** (13,337 rows, 2026-10-21..2026-12-31); all 6 micros daily/1h/15m/5m new | 18 micro futures files + 6 daily micro files (Yahoo MES/MNQ/MGC/SIL/MYM/M2K=F, free) | none | `c81acb0abd8f34c9` (MNQ 5m volume stored; still order-flow/options + value-area/POC) |
 | 19 | NVDA 4h | 1 / 1 | **new NVDA 4h** (1,169 rows, 2024-12-31..2026-12-30) derived from stored NVDA 1h | `interval=4h/symbol=NVDA` derived from stored 1h | none | `4d0bb112c0f237eb` (data stored; still Supertrend/AI block and exit/target) |
-| 20 | CL futures | 0 / 0 | **CL=F daily/1h/15m/5m new**; existing CL stock daily (Colgate) and CL 1h/1m futures unchanged | 4 files (Yahoo CL=F, free) | none | none |
-| 21 | YM futures | 0 / 0 | **YM=F daily/1h/15m/5m new**; existing YM 5m unchanged (one YM 5m spec `0d1e7f02ea4e3a74` is rule-blocked and does not name YM in its reason) | 4 files (Yahoo YM=F, free) | none | none |
+| 20 | CL futures | 0 / 0 | **CL=F daily/1h/15m/5m new**; existing CL stock daily (Colgate) and CL 1h/1m futures unchanged; 6 CL-labelled specs re-pointed to `CL=F` by the 2027-01-01 symbol audit (2 done rerun, 4 rule-blocked) | 4 files (Yahoo CL=F, free) | none | none |
+| 21 | YM futures | 0 / 0 | **YM=F daily/1h/15m/5m new**; existing YM 5m unchanged; 2 YM-labelled specs re-pointed to `YM=F` by the 2027-01-01 symbol audit (both rule-blocked) | 4 files (Yahoo YM=F, free) | none | none |
 | 22 | GC futures | 0 / 0 | **GC=F daily/1h/15m/5m new** (GOLD specs above use the GLD proxy) | 4 files (Yahoo GC=F, free) | none | none |
 | 23 | SI futures | 0 / 0 | **SI=F daily/1h/15m/5m new** | 4 files (Yahoo SI=F, free) | none | none |
 | 24 | DXY | 0 / 0 | daily/1h existing; **15m/5m/1m new** | 3 files (Yahoo DX-Y.NYB, free) | none | none |
@@ -86,6 +86,9 @@ No blocked spec was run by this pass.
 - New futures roots use collision-free `=F` stored names (`ES=F`, `CL=F`, `GC=F`,
   `YM=F`, `SI=F`, `MES=F`, `MNQ=F`, `MGC=F`, `SIL=F`, `MYM=F`, `M2K=F`); existing
   `ES`/`CL` stock files and `NQ` futures files are unchanged.
+- 2027-01-01 symbol-label audit: 14 specs with plain stock-ticker labels for futures roots
+  were re-pointed to stored contracts (6 CL -> `CL=F`, 6 ES -> `ES=F`, 2 YM -> `YM=F`);
+  no data file, manifest entry or fee/cost rule changed. Audit: `scripts/backtest/audit_symbol_labels.py`.
 - GLD 4h and NVDA 4h are derived from stored GLD 15m / NVDA 1h bars in UTC-aligned 4h
   buckets (12:00, 16:00, 20:00 UTC for a US session); partial edge and early-close
   buckets are kept as reported (GLD: 2,740 full + 3,714 partial buckets; NVDA: 496

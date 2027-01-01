@@ -19,7 +19,7 @@
 <div><dt>Spec ID</dt><dd>0ab8021fcb04eb4d</dd></div>
 <div><dt>Channel</dt><dd><a href="../channels/UCWRAtzLosbGhVt4-fDDSNPw.html">罗尼交易指南</a></dd></div>
 <div><dt>Status</dt><dd>done</dd></div>
-<div><dt>Asset</dt><dd>CL</dd></div>
+<div><dt>Asset</dt><dd>CL=F</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
 <p><strong>Claim page:</strong> <a href="../claims/0ab8021fcb04eb4d.html">0ab8021fcb04eb4d claim</a></p>
@@ -32,7 +32,7 @@ source_url: https://www.youtube.com/watch?v=pIc7mHp7kUk
 status: ready
 rule_source: mixed
 direction_source: quoted
-asset: CL
+asset: CL=F
 venue: yahoo
 timeframe: 1d
 data:
@@ -74,11 +74,14 @@ costs:
   fee_rate: 0.0005
   slippage_ticks: 1.0
   tick_size: 0.01
+  tick_value: 10.0
 notes:
 - Generated automatically from the top claim cluster representative.
 - &#x27;Cluster repeat_count: 2.&#x27;
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
+- &#x27;Data note 2027-01-01: asset corrected CL -&gt; CL=F; stored plain CL series is Colgate-Palmolive
+  equity stock, not WTI crude-oil futures.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

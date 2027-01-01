@@ -280,7 +280,7 @@ lists.
 
 ## Current snapshot (2027-01-01)
 
-**24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 133 counted rules, 96,656 trades, N = 195; 56 counted rules pass at 5 bp per side, 68 at 2 bp, 56 at both.** Whitman Trading is a new gray row (1 counted rule / 39 trades / 1 pass both); `Darthh/NasdaqBacktests` stays gray at both costs (its NQ 5m spec ran 12 trades, below the 20-trade minimum, not counted). N moved 194 -> 195 with the counted Whitman Donchian spec `2d875f4789aa124c` (39 trades, SPY daily proxy, PF 2.76 / 2.84; random percentile 39.0%); the two NQ tick reruns and noise-band rearm rerun are existing specs and did not change N. The rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged; only per-symbol tick metadata was fixed.
+**24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 133 counted rules, 95,570 trades, N = 195; 56 counted rules pass at 5 bp per side, 69 at 2 bp, 56 at both.** The 2027-01-01 symbol-label audit re-pointed 3 counted specs from wrong stock labels to real contracts (`0ab8021fcb04eb4d` and `45e03c54e4d4f62c` CL -> CL=F; `acac1e17008be39c` ES -> ES=F) and reran them. Counted rules and N stay 133 / 195; trades fell 1,086 from 96,656; 2 bp passes rose 1 (68 -> 69, because `45e03c54e4d4f62c` has PF 1.0072 at 2 bp), while 5 bp passes and both-cost passes stay 56. The bands, rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged.
 
 ## Outputs and commands
 
