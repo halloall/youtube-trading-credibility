@@ -1,0 +1,104 @@
+{
+  "claim_id": "7df1c198e20cb407",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "OkwrhkWfFC0",
+  "source_url": "https://www.youtube.com/watch?v=OkwrhkWfFC0",
+  "published_at": null,
+  "title": "If I Could Only Trade ONE 5 Minute Scalping Strategy, It’d Be This",
+  "language": "en",
+  "quoted_text": "It taps me into the position right there. Starts pushing up. It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes. And this is all because I'm trading from common sense levels. Now, let me teach you my 5-minute three-step scalping strategy.",
+  "context": "So, I mark up this level because I know buyers were willing to step in here earlier. Now, when price comes back to that level, that common-sense level, right here, I'm waiting for a positive reaction. So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade. Because my thinking here is really simple. The buyers that pushed price up originally earlier today may be coming back in when price returns to this level, and there's probably a bunch of traders just like me waiting on this exact same idea. So, I send this trade to my VIP trading room. The price comes lower. It taps me into the position right there. Starts pushing up. And this is all because I'm trading from common sense levels. Now, let me teach you my 5-minute three-step scalping strategy. Just hit the like button and leave a comment for your chance to win one of seven free spots in my VIP room this week. Now, let's get into the three-step 5-minute scalping strategy starting with step one setting our trading range. First, come to the bottom right in your TradingView and just select UTC-4 New York. Then go to the top left and set your time frame to 15 minutes. Now, this is extremely simple. You can see on the chart right now, it's 9:30 and there's no candle there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade.",
+  "exit_rule": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+  "stop_rule": null,
+  "target_rule": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1910,
+    2025
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade.",
+  "context_fill_quotes": {
+    "entry_condition": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade.",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade.",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

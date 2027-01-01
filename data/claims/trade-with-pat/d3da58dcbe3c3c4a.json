@@ -1,0 +1,95 @@
+{
+  "claim_id": "d3da58dcbe3c3c4a",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "OkwrhkWfFC0",
+  "source_url": "https://www.youtube.com/watch?v=OkwrhkWfFC0",
+  "published_at": null,
+  "title": "If I Could Only Trade ONE 5 Minute Scalping Strategy, It’d Be This",
+  "language": "en",
+  "quoted_text": "This is where I do the majority of my trading as you've probably seen in my live streams. From here, all I'm looking for is the price to make a clear move outside of the range and close, which is exactly what we just saw right here. Once I get that closure, that tells me I'm looking for buy trades. But, we don't just jump into a trade right here.",
+  "context": "That is the candle high and the candle low, and this is our trading range for the New York trading session. This candle is 9:30 to 9:45 a.m. in New York, 6:30 to 6:45 a.m. in California, and 7:00 p.m. in India. And now we have our range set, we can move to step two. Step two is our break and close. So, the first thing we do is drop down to the 5-minute time frame. This is where I do the majority of my trading as you've probably seen in my live streams. From here, all I'm looking for is the price to make a clear move outside of the range and close, which is exactly what we just saw right here. But, we don't just jump into a trade right here. I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels. Now, we get to the most important part of this 5-minute scalping strategy, the level where we actually enter the trade. Step one, we set our trading range. Step two, we had the candle break and close outside of that range confirming momentum and direction, but we aren't trading from here. We need to find a common sense level to trade from. So, that all starts with market structure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4229,
+    4404
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels.",
+  "context_fill_quotes": {
+    "entry_condition": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels.",
+      "window": "bounded_1500",
+      "distance_chars": 50
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels.",
+      "window": "bounded_1500",
+      "distance_chars": 50
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I know you've probably seen a lot of people do that, but we need a smart place to enter if we want to have a high win rate, which brings us to step three, common sense levels."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

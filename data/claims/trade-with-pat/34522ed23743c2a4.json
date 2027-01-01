@@ -1,0 +1,99 @@
+{
+  "claim_id": "34522ed23743c2a4",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "_mKdh1pigKY",
+  "source_url": "https://www.youtube.com/watch?v=_mKdh1pigKY",
+  "published_at": null,
+  "title": "If I Started Trading Today, I’d Use This FLIP ZONE Strategy",
+  "language": "en",
+  "quoted_text": "Something I like to use all the time is a bullish engulfing candlestick pattern. That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit. This is the confirmation that I need that the flip zone is actually going to hold.",
+  "context": "And this is where we start to use confirmations. Now, just because price comes all the way down to our flip zone, does not mean we're ready to enter a trade. The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade. And the next thing I need is proof that the buyers are actually stepping in. And that could come in the form of a candlestick pattern. Something I like to use all the time is a bullish engulfing candlestick pattern. This is the confirmation that I need that the flip zone is actually going to hold. But this is only one confirmation that I use in my trading. I'll show you another consistent way a little later in the video.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit.",
+  "exit_rule": "That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit.",
+  "stop_rule": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade.",
+  "target_rule": "That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5376,
+    5597
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade.",
+  "context_fill_quotes": {
+    "stop": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade.",
+      "window": "bounded_1500",
+      "distance_chars": 217
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade.",
+      "window": "bounded_1500",
+      "distance_chars": 217
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

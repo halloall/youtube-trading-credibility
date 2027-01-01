@@ -1,0 +1,72 @@
+{
+  "claim_id": "418da673c3cdb802",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "-PpCT-GEW70",
+  "source_url": "https://www.youtube.com/watch?v=-PpCT-GEW70",
+  "published_at": null,
+  "title": "Why I Had to Kill BTFD Bot... And Rebuild It",
+  "language": "en",
+  "quoted_text": "It has, however, recovered. So, if you held on long enough, this one would have been pretty profitable. We would have made just under 10% buying there. Of course, if you use stop losses, you would have been horribly stopped out here for about 10% loss, only to see it climb back up again. That's not a bad one.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We would have made just under 10% buying there.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, if you held on long enough, this one would have been pretty profitable. We would have made just under 10% buying there.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 10.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "We would have made just under 10% buying there."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

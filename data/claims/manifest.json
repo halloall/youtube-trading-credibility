@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T09:08:19Z",
+  "updated_at": "2027-01-01T11:11:04Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 17020,
+    "claims": 17382,
     "channels": 33,
-    "sources_processed": 3741,
-    "sources_with_claims": 2313,
+    "sources_processed": 3794,
+    "sources_with_claims": 2355,
     "testable": 867,
-    "partly_testable": 7662,
-    "not_testable": 8491,
+    "partly_testable": 7876,
+    "not_testable": 8639,
     "pending": 846,
-    "needs_human": 16153
+    "needs_human": 16515
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -77,12 +77,12 @@
     "day-trading-geek": {
       "channel": "Day Trading Geek",
       "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
-      "total": 484,
+      "total": 543,
       "testable": 0,
-      "partly_testable": 335,
-      "not_testable": 149,
+      "partly_testable": 378,
+      "not_testable": 165,
       "pending": 0,
-      "needs_human": 484
+      "needs_human": 543
     },
     "financial-wisdom": {
       "channel": "Financial Wisdom",
@@ -107,12 +107,12 @@
     "inner-circle-trader": {
       "channel": "The Inner Circle Trader",
       "channel_id": "UCtjxa77NqamhVC8atV85Rog",
-      "total": 2389,
+      "total": 2442,
       "testable": 3,
-      "partly_testable": 1120,
-      "not_testable": 1266,
+      "partly_testable": 1164,
+      "not_testable": 1275,
       "pending": 3,
-      "needs_human": 2386
+      "needs_human": 2439
     },
     "laofeng-trading": {
       "channel": "老冯交易 | Laofeng Trading",
@@ -227,22 +227,22 @@
     "simple-swing-trading": {
       "channel": "Simple Swing Trading",
       "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
-      "total": 148,
+      "total": 188,
       "testable": 0,
-      "partly_testable": 71,
-      "not_testable": 77,
+      "partly_testable": 83,
+      "not_testable": 105,
       "pending": 0,
-      "needs_human": 148
+      "needs_human": 188
     },
     "speculation-lab": {
       "channel": "投机实验室",
       "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
-      "total": 1716,
+      "total": 1751,
       "testable": 549,
-      "partly_testable": 615,
-      "not_testable": 552,
+      "partly_testable": 635,
+      "not_testable": 567,
       "pending": 549,
-      "needs_human": 1167
+      "needs_human": 1202
     },
     "statoasis": {
       "channel": "Ali Casey | StatOasis",
@@ -257,22 +257,22 @@
     "stockwe": {
       "channel": "美股大数据",
       "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
-      "total": 67,
+      "total": 79,
       "testable": 0,
-      "partly_testable": 52,
-      "not_testable": 15,
+      "partly_testable": 60,
+      "not_testable": 19,
       "pending": 0,
-      "needs_human": 67
+      "needs_human": 79
     },
     "swing-trading-and-coffee": {
       "channel": "Swing Trading and Coffee",
       "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
-      "total": 358,
+      "total": 440,
       "testable": 0,
-      "partly_testable": 193,
-      "not_testable": 165,
+      "partly_testable": 239,
+      "not_testable": 201,
       "pending": 0,
-      "needs_human": 358
+      "needs_human": 440
     },
     "the-rumers": {
       "channel": "The Rumers",
@@ -287,12 +287,12 @@
     "trade-with-pat": {
       "channel": "Trade with Pat",
       "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
-      "total": 271,
+      "total": 352,
       "testable": 1,
-      "partly_testable": 221,
-      "not_testable": 49,
+      "partly_testable": 262,
+      "not_testable": 89,
       "pending": 1,
-      "needs_human": 270
+      "needs_human": 351
     },
     "tradingtofreedom7717": {
       "channel": "Trading to Freedom",
@@ -347,81 +347,67 @@
   },
   "by_testability": {
     "testable": 867,
-    "partly_testable": 7662,
-    "not_testable": 8491
+    "partly_testable": 7876,
+    "not_testable": 8639
   },
   "by_source_type": {
-    "blog": 8643,
+    "blog": 8677,
     "post": 2,
     "telegram": 28,
-    "video": 8347
+    "video": 8675
   },
   "by_asset_class": {
-    "crypto": 1183,
-    "equity": 1525,
-    "etf": 1447,
-    "futures": 2080,
+    "crypto": 1205,
+    "equity": 1560,
+    "etf": 1456,
+    "futures": 2132,
     "fx": 254,
-    "unknown": 10531
+    "unknown": 10775
   },
   "by_timeframe": {
-    "15m": 339,
-    "1h": 365,
-    "1m": 139,
+    "15m": 357,
+    "1h": 366,
+    "1m": 145,
     "4h": 279,
-    "5m": 284,
-    "daily": 2571,
+    "5m": 303,
+    "daily": 2605,
     "monthly": 2,
-    "unknown": 12738,
+    "unknown": 13022,
     "weekly": 303
   },
   "by_review": {
     "pending": 846,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 16153
+    "needs_human": 16515
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2027-01-01T08:50:41Z",
-    "source": "youtube",
+    "at": "2027-01-01T11:11:04Z",
+    "source": "all",
     "channel": "all",
-    "ids_filter": [
-      "3Db1QDnORLM",
-      "3Kooa9SlKz0",
-      "7foqLkodFps",
-      "NGFG7pJS-PY",
-      "NO8VB1bhVe0",
-      "Ol2i8dbEGjg",
-      "PBQXRx-E4LE",
-      "WCIP09ISi6Y",
-      "mIDjNOhp8DI",
-      "oEbowQlJcV8",
-      "pQLnlghXqbg",
-      "swldmJKPP_o",
-      "wuRQwu3fLa8"
-    ],
+    "ids_filter": null,
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 13,
-    "sources_excluded": 0,
-    "sources_skipped": 0,
-    "sources_quality_skipped": 0,
-    "sources_processed": 13,
-    "sources_with_claims": 12,
-    "claims_created": 150,
-    "claims_duplicates": 2,
+    "sources_seen": 4759,
+    "sources_excluded": 2642,
+    "sources_skipped": 2062,
+    "sources_quality_skipped": 2,
+    "sources_processed": 53,
+    "sources_with_claims": 42,
+    "claims_created": 362,
+    "claims_duplicates": 45,
     "claims_removed": 0,
     "claims_pruned_excluded": 0
   },
   "review_markdown": {
-    "path": "/workspace/chats/6de365c40e0d9d083047007b/data/claims/review/needs-human.md",
-    "count": 16153
+    "path": "data/claims/review/needs-human.md",
+    "count": 16515
   },
   "testable_by_channel": {
-    "path": "/workspace/chats/6de365c40e0d9d083047007b/data/claims/testable_by_channel.md",
+    "path": "data/claims/testable_by_channel.md",
     "count": 867
   }
 }

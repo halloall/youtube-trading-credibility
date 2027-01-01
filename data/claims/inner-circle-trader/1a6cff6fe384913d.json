@@ -1,0 +1,79 @@
+{
+  "claim_id": "1a6cff6fe384913d",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "uC4-1SYXJFg",
+  "source_url": "https://www.youtube.com/watch?v=uC4-1SYXJFg",
+  "published_at": null,
+  "title": "2025 Lecture Series - NQ Review When 9:30am ET Is 1st Presented FVG May 18, 2025",
+  "language": "en",
+  "quoted_text": "Who Who says you have to be at the low when you're going long? You don't. I don't always get the opportunity to be in front of my computers when the setup's there and I can't enter the trade right at the low or the high. So, I'll use continuation ideas that my PDAs offer me because I'm looking at order flow. I'm trusting that what I'm expecting to be delivered.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I don't always get the opportunity to be in front of my computers when the setup's there and I can't enter the trade right at the low or the high.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "order_flow"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "I don't always get the opportunity to be in front of my computers when the setup's there and I can't enter the trade right at the low or the high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,134 @@
+{
+  "claim_id": "fbed58768a37e40b",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "8oYDovcOb_E",
+  "source_url": "https://www.youtube.com/watch?v=8oYDovcOb_E",
+  "published_at": null,
+  "title": "I Juiced the Win Rate of my Supersold Trading Indicator!",
+  "language": "en",
+  "quoted_text": "If you haven't heard about this before, then I have made a video about it. Or a large gap down of between 3 and 15%. So, when we encounter one of these signals, we don't buy the stock. What we do is we set an alert for 20% below the signal price. If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+  "context": "It's also had a great success rate on Pepsi as well. However, it hasn't done quite so well on Centrica, a UK energy company. Using the super oversold strategy on this stock, we would have lost nearly 12%on every trade we placed. This trade here was one of the worst. We would have lost a hypothetical 60%from this one. What if I told you we could do better? So, first of all, what is the super oversold strategy? We simply look for stock making one of these oversold signals. A 52-week low, a 50-day low, a Williams percent range reading of less than minus 90. If you haven't heard about this before, then I have made a video about it. Or a large gap down of between 3 and 15%. What we do is we set an alert for 20% below the signal price. If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%. So, how can we improve this strategy? One of the parent signals is not performing well. So, if you remember, we were using 52-week lows, 50-day lows, Williams percent range, or large gaps down. Can you guess which one is not performing so well? So, I have data for over 950 stocks and ETFs. And here I've just checked the data from 2010 to mid-2023. That gives all of the trades enough time to complete. So, I've sorted the parent signals for this strategy by the average percentage return and also the win rate.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Or a large gap down of between 3 and 15%. What we do is we set an alert for 20% below the signal price.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%",
+      "20%",
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    703,
+    1151
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+  "context_fill_quotes": {
+    "entry_condition": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+    "target": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+    "timeframe": "A 52-week low, a 50-day low, a Williams percent range reading of less than minus 90."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "A 52-week low, a 50-day low, a Williams percent range reading of less than minus 90.",
+      "window": "bounded_1500",
+      "distance_chars": 118
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "A 52-week low, a 50-day low, a Williams percent range reading of less than minus 90.",
+      "window": "bounded_1500",
+      "distance_chars": 118
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

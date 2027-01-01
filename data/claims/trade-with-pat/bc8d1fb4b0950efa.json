@@ -1,0 +1,130 @@
+{
+  "claim_id": "bc8d1fb4b0950efa",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "WnzC8qnfhUA",
+  "source_url": "https://www.youtube.com/watch?v=WnzC8qnfhUA",
+  "published_at": null,
+  "title": "If I Had to Win My Next Trade, I’d Use This Strategy",
+  "language": "en",
+  "quoted_text": "This is a fair value gap right here, and this is a fair value gap right here. These are imbalances in the market being created by huge buying pressure, which is another indication that the institutions are at these levels. You can see the candle on this wick doesn't come to fill this area here, and the wick on this candle does not come to fill this area right here.",
+  "context": "One, I want to see big green candles like this on the 4-hour or the daily timeframe. This can just be one or two candles. On anything below that, like 1-hour, 15 minutes, 5 minutes, I'm looking for three or four green candles in a row. The second step, I just want to make sure we have a break of structure and that we're in the uptrend, right? So, basically, we want to see that price get taken out by that move upwards. That just tells us we're continuing to trade with the overall trend. And the last thing I'm looking for are fair value gaps, right? This is a fair value gap right here, and this is a fair value gap right here. You can see the candle on this wick doesn't come to fill this area here, and the wick on this candle does not come to fill this area right here. And the same goes for this area right here, and this area right here. And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all I have to do is wait for price to come to my entry level, tap in perfectly, give me the entry that I want, push up, and inevitably smash my take profit.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2593,
+    3829
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can",
+  "context_fill_quotes": {
+    "entry_condition": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can",
+    "target": "set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all",
+    "timeframe": "One, I want to see big green candles like this on the 4-hour or the daily timeframe."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can",
+      "window": "bounded_1500",
+      "distance_chars": 216
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all",
+      "window": "bounded_1500",
+      "distance_chars": 340
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "One, I want to see big green candles like this on the 4-hour or the daily timeframe.",
+      "window": "bounded_1500",
+      "distance_chars": 548
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can",
+      "window": "bounded_1500",
+      "distance_chars": 216
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all",
+      "window": "bounded_1500",
+      "distance_chars": 340
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "One, I want to see big green candles like this on the 4-hour or the daily timeframe.",
+      "window": "bounded_1500",
+      "distance_chars": 548
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "level",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

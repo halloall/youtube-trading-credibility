@@ -1,0 +1,93 @@
+{
+  "claim_id": "ad95a8dd1f4bc428",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "_mKdh1pigKY",
+  "source_url": "https://www.youtube.com/watch?v=_mKdh1pigKY",
+  "published_at": null,
+  "title": "If I Started Trading Today, I’d Use This FLIP ZONE Strategy",
+  "language": "en",
+  "quoted_text": "And this level is incredibly strong because there's a bunch of traders getting in at this level and getting out at this level at the exact same time. First, you have a bunch of sellers that are looking to sell at this level because they think this resistance level is going to continue to hold.",
+  "context": "Like if price comes and breaks through that level to something like this, my level would be invalidated. I wouldn't want to take the trade. But if I had some huge box like this, my level would never be invalidated and I may end up taking a stupid trade. Now, once the price finally breaks through that level of resistance, it can now be used as a level of support, which is why I call it a flip zone. And this level is incredibly strong because there's a bunch of traders getting in at this level and getting out at this level at the exact same time. And those traders want to get out of this trading position on a retrace back to their start of the position. And at the same time, all the break and retest traders that now see this level get broken want to get in at this level right here because that's confirmation that the buyers are in control. So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control. But there is one missing step. Confirmations, when should we actually take a trade at this level? It's the last one. Let's jump into step three, trade entries.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control.",
+  "exit_rule": "First, you have a bunch of sellers that are looking to sell at this level because they think this resistance level is going to continue to hold.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4863,
+    5057
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control.",
+  "context_fill_quotes": {
+    "entry_condition": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control.",
+      "window": "bounded_1500",
+      "distance_chars": 300
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,74 @@
+{
+  "claim_id": "ccf0cad30bdc2689",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "7786cc336d18f97b",
+  "source_url": "https://www.stockwe.com/doc/dcio73969d91",
+  "published_at": "2026-12-31T17:08:33Z",
+  "title": "一念天堂一念地狱？英伟达(NVDA)目标价相差逾167%，2027年AI交易上演“算力新王之争”",
+  "language": "zh-Hans",
+  "quoted_text": "价格及数量均已敲定 据摩根大通研究 2027年HBM平均售价预计上涨96% 三星及SK海力士HBM业务平均营业利润率有望突破70% 有着“全球芯片代工之王”称号的台积电(TSM)的优势在于 无论英伟达GPU、AMD加速器还是云计算巨头自研芯片扩大市场份额 先进制程与CoWoS先进封装需求均有望增长",
+  "context": "美光、三星电子与SK海力士则共同受益于高带宽内存(HBM)升级 美光已宣布2027年HBM产能售罄 价格及数量均已敲定 据摩根大通研究 2027年HBM平均售价预计上涨96%",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "2027年HBM平均售价预计上涨96% 三星及SK海力士HBM业务平均营业利润率有望突破70%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 96.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": "2027年",
+    "raw": [
+      "96%",
+      "70%",
+      "2027年"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,127 @@
+{
+  "claim_id": "eea631837fd354d9",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "2Ux6liDtc_s",
+  "source_url": "https://www.youtube.com/watch?v=2Ux6liDtc_s",
+  "published_at": null,
+  "title": "How to Start Day Trading with ROBOTS",
+  "language": "en",
+  "quoted_text": "So if that sounds good, smash a like button, subscribe to the channel, and let's dive in. So first, what exactly is a trading robot and how does it work? A trading robot is a piece of software that automatically can buy and sell in the financial markets. A robot is constantly monitoring the markets, looking for specific conditions based on the trading strategy it's been programmed to follow.",
+  "context": "I don't always want to trade. After 18 years of trading, sometimes I just want to spend time with my family. And that's when I turned to a trading robot to trade for me. So today I'll show you some of my robot trading results and more importantly, show you how to set up a robot and even show you a live robot trade. So if that sounds good, smash a like button, subscribe to the channel, and let's dive in. So first, what exactly is a trading robot and how does it work? A robot is constantly monitoring the markets, looking for specific conditions based on the trading strategy it's been programmed to follow. And when these conditions are met, it can automatically open a trade, manage that position, and close it in profit, like this trade here on the chart or this trade here on the chart. And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade. Now here's something important to understand. Not all trading robots are made equal. And just because a robot is automated doesn't mean it's guaranteed to profit. Trading is always risky.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "A trading robot is a piece of software that automatically can buy and sell in the financial markets.",
+  "exit_rule": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+  "stop_rule": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+  "target_rule": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    895,
+    1069
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+  "context_fill_quotes": {
+    "stop": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+    "target": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+    "exit": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.",
+      "window": "bounded_1500",
+      "distance_chars": 324
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

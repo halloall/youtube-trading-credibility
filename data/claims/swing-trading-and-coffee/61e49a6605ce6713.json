@@ -1,0 +1,91 @@
+{
+  "claim_id": "61e49a6605ce6713",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KyHWPn8dUHU",
+  "source_url": "https://www.youtube.com/watch?v=KyHWPn8dUHU",
+  "published_at": null,
+  "title": "🚨$3 TRILLION Chip Wipeout! AI Spend Panic Hits Meta & Tesla🚨",
+  "language": "en",
+  "quoted_text": "Now, we should have strong support here. We're going to see if this can hold for a day or two, we see a reaction, then I'm going to start a small position. We break 680, that is confirmation on the trade to go long. For the time being, I'm watching the low of Thursday at about 642. Now, if you lose this, then we could be headed lower back into this region.",
+  "context": "And we do have a gap up to about 384. Now, I do want to get in on a pullback where we have support here, and give this one a couple weeks. I think that we do come up here and fill this gap. If we do lose the trend line, then all bets are off. Now, on to Meta, here's a deal. We had a nasty red candle here, we lost the 50 EMA, we've come down to the 200-day moving average. We have a trend line up here, which was a long-term overhead resistance, and when you break a long-term support or resistance, you flip it. Now, we should have strong support here. We're going to see if this can hold for a day or two, we see a reaction, then I'm going to start a small position. For the time being, I'm watching the low of Thursday at about 642. Now, if you lose this, then we could be headed lower back into this region. We could use our volume profile here and figure out where the majority of the trading happened down at about 611. So, we might actually even get a dip down here and that might set up for a bounce. We'll see. I'll keep my eyes on this, but it's not ready yet. All right, next up is SpaceX and today I did pick up some calls on SpaceX. What I like here is that we are back at this floor and we had a lot of great news. Earnings were absolutely out of this world and the road map just keeps looking better and better.",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "We break 680, that is confirmation on the trade to go long.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8624,
+    8722
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We had a nasty red candle here, we lost the 50 EMA, we've come down to the 200-day moving average.",
+  "context_fill_quotes": {
+    "timeframe": "We had a nasty red candle here, we lost the 50 EMA, we've come down to the 200-day moving average."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We had a nasty red candle here, we lost the 50 EMA, we've come down to the 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 297
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We had a nasty red candle here, we lost the 50 EMA, we've come down to the 200-day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 297
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

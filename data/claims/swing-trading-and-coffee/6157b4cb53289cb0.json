@@ -1,0 +1,107 @@
+{
+  "claim_id": "6157b4cb53289cb0",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ShsXQikrhfs",
+  "source_url": "https://www.youtube.com/watch?v=ShsXQikrhfs",
+  "published_at": null,
+  "title": "🚨Why I'm Loading Up Heavy Tomorrow🚨THE GAMEPLAN",
+  "language": "en",
+  "quoted_text": "I do have a couple positions open, and before we look at that, let's talk about oil here. Oil had a tiny bit of a bump today, and it faded and. I am trying to short oil names, but only using very small size positions, because oil can continue to the upside based off of the headlines but the way I see it is, we are back pretty close to where we were in May.",
+  "context": "Today, we came down, we tested the 9 EMA, and we bounced, so that is good for the RSP. On the spy, I previously pointed out yesterday is that we have this resistance line here, and if we can get through it, this opens up room up to about 780. Today, we came down, and you can see that wick, but after the close, we are back down here. So, tomorrow's reaction in the morning, we're going to see if buyers step in and push it back up, or if we're still going to be stuck in this area. I personally am leaning cautiously bullish here. I do have a couple positions open, and before we look at that, let's talk about oil here. Oil had a tiny bit of a bump today, and it faded and. but the way I see it is, we are back pretty close to where we were in May. Now, that being said, a lot of the oil names are very extended to the upside and I'm not predicting a full breakdown on oil, but I think this is time for it to begin at least pulling back before we get another push to the upside if that's going to happen. Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area. We had a nice push to the upside and then the market got a bit crazy. We had the pullback and we reclaimed the 21 EMA. I pointed out that my targets are 551 and 585. This is my longer-term target on Microsoft.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "I pointed out that my targets are 551 and 585.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6940,
+    7233
+  ],
+  "context_fill_parts": [
+    "target",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I pointed out that my targets are 551 and 585.",
+  "context_fill_quotes": {
+    "target": "I pointed out that my targets are 551 and 585.",
+    "asset": "Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I pointed out that my targets are 551 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 580
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area.",
+      "window": "bounded_1500",
+      "distance_chars": 333
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I pointed out that my targets are 551 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 580
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area.",
+      "window": "bounded_1500",
+      "distance_chars": 333
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I pointed out that my targets are 551 and 585."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

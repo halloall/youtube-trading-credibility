@@ -1,0 +1,91 @@
+{
+  "claim_id": "d68b3b47a17fef76",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "EWZlhtEPEh0",
+  "source_url": "https://www.youtube.com/watch?v=EWZlhtEPEh0",
+  "published_at": null,
+  "title": "🚨Hedge Funds 99% Short — Goldman says Squeeze Risk🚨",
+  "language": "en",
+  "quoted_text": "If Microsoft and Google show the spending is coming out of cash flow, and they're not borrowing, and the cloud growth holds up, then I think the shorts could get squeezed. And if it happens and this is a big if if we get the short squeeze, it could be pretty violent.",
+  "context": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier. And these are all just separate data points. You don't base a trade just off of one thing. Now, I do think that this is going to be a bit of a bounce inside the sector rotation that's happening right now. I am not predicting a massive AI run. If Microsoft and Google show the spending is coming out of cash flow, and they're not borrowing, and the cloud growth holds up, then I think the shorts could get squeezed. Now, if they guide spending higher without the cash to back it up, kind of like Meta did, the borrowers get hit again, and the spy probably test the September 16th low at about 750. So, here's my answer on what's going to happen. Short-term, I think we do get a bit of a squeeze, and then after the squeeze, we get a fade. I do not think that we're going to continue to the upside with oil above $100. Then, of course, there is the wild card after the election. Reports say that the US and Israel could resume strikes on Iran after the midterms. So, are we going to get a short squeeze this week, or are we going to see a massive flush? Let me know down in the comments.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5165,
+    5372
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier.",
+  "context_fill_quotes": {
+    "entry_condition": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier.",
+      "window": "bounded_1500",
+      "distance_chars": 416
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier.",
+      "window": "bounded_1500",
+      "distance_chars": 416
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

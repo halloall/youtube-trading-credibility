@@ -1,0 +1,88 @@
+{
+  "claim_id": "c612c846c7ab3694",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "7GtPY9erF0Y",
+  "source_url": "https://www.youtube.com/watch?v=7GtPY9erF0Y",
+  "published_at": null,
+  "title": "Trading XAUUSD & BTCUSDT Using SLP (Trade recap)",
+  "language": "en",
+  "quoted_text": "only person that was taken out as break even which I was feeling bad then that was like on on Wednesday that was the the first trade that activated for the week which was going to give us full take profit but I was I was just going to follow my I would just say I'm following my plan now notice that after that trade that was on Wednesday there was no other setup",
+  "context": "Then the first sale happened from somewhere here. So where the first sale happened from this order block. Then the second sale was now the one I took right here from this 30 minutes and also 1 hour time frame order block. So from this order block on the 30 minutes time frame and also the same thing on the 1 hour time frame. So the liquidity right there break to downside break to downside. So I took the sale which ended up taking me out. I know many of some of my students who don't use break even they also kept on holding the trade. only person that was taken out as break even which I was feeling bad then that was like on on Wednesday that was the the my I would just say I'm following my plan now notice that after that trade that was on Wednesday there was no other setup I get that Wednesday then Thursday I had a trade I had this BTC sale which I was not looking out for a range on BTC right which did not even come back. Then I had a gold trade. This gold tra was I hit stop loss on this trade. So I lost this very good trade which was this very buy. I tried taking on gold. Notice the buy right around here. So this notice the buy and like I said I I didn't check for a key level. Notice where the gold price got. It got to a twoour time frame order block which is a two time frame key level right here at the top.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "first trade that activated for the week which was going to give us full take profit but I was I was just going to follow",
+  "stop_rule": null,
+  "target_rule": "first trade that activated for the week which was going to give us full take profit but I was I was just going to follow",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11735,
+    11838
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So from this order block on the 30 minutes time frame and also the same thing on the 1 hour time frame.",
+  "context_fill_quotes": {
+    "timeframe": "So from this order block on the 30 minutes time frame and also the same thing on the 1 hour time frame."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "So from this order block on the 30 minutes time frame and also the same thing on the 1 hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 334
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "So from this order block on the 30 minutes time frame and also the same thing on the 1 hour time frame.",
+      "window": "bounded_1500",
+      "distance_chars": 334
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

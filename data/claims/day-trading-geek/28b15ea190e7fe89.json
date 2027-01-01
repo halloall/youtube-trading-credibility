@@ -1,0 +1,83 @@
+{
+  "claim_id": "28b15ea190e7fe89",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "u2tYRHRojtc",
+  "source_url": "https://www.youtube.com/watch?v=u2tYRHRojtc",
+  "published_at": null,
+  "title": "MASTER Liquidity Concepts in 15 Minutes (Full Trading Course)",
+  "language": "en",
+  "quoted_text": "Not at all. Every single high in the market. Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low. And everyone wants to sell and have their stop loss protected above that high. And in this case, the liquidity is provided right there.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low.",
+  "exit_rule": null,
+  "stop_rule": "Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": "target/exit",
+  "short_reason": "No explicit target/exit statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

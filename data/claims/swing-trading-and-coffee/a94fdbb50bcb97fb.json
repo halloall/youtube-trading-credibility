@@ -1,0 +1,100 @@
+{
+  "claim_id": "a94fdbb50bcb97fb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KyHWPn8dUHU",
+  "source_url": "https://www.youtube.com/watch?v=KyHWPn8dUHU",
+  "published_at": null,
+  "title": "🚨$3 TRILLION Chip Wipeout! AI Spend Panic Hits Meta & Tesla🚨",
+  "language": "en",
+  "quoted_text": "So, it all depends on how the market acts around these key levels. SanDisk, as well, took a hit today. It is down at the 200-day moving average, and if it loses this, trade is off. But what I need to see here is a reclaim in the next session or two. Otherwise, our next downside target is roughly here between 1,100 and 1,000.",
+  "context": "Now, earnings are going to be a coin flip, and I hope to be out mostly before earnings off of this trade. All I need is a quick snapback up here. That could give us about 6, 7%. And this one here is really rough. Western Digital, they had great earnings, and they still sold off. However, we are sitting pretty close to support here. And like I was saying earlier, we might get one more flush this week. Could be, you know, Friday, and then into Monday, we begin to snapback. That is speculation. If we do get a close below this area, then we could be headed much lower. So, it all depends on how the market acts around these key levels. SanDisk, as well, took a hit today. But what I need to see here is a reclaim in the next session or two. Otherwise, our next downside target is roughly here between 1,100 and 1,000. All right, one more thing about the semis. The message I want to leave you with here about semis is that we are back down at the 200-day moving average on the SMH. And I don't think we've seen this for a while, since April of 2025. Now, this area back here in April of 2026 is where we had resistance. We had a bit of a pullback, and we broke through, and that was the rest of the bull run. Now, we have been chopping sideways here for a bit and coming back down to the 200 day and to this floor at about 514, 515. This is your line in the sand on semis.",
+  "asset_class": "equity",
+  "assets": [
+    "META",
+    "TSLA"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Otherwise, our next downside target is roughly here between 1,100 and 1,000.",
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13307,
+    13383
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Otherwise, our next downside target is roughly here between 1,100 and 1,000.",
+  "context_fill_quotes": {
+    "target": "Otherwise, our next downside target is roughly here between 1,100 and 1,000."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Otherwise, our next downside target is roughly here between 1,100 and 1,000.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Otherwise, our next downside target is roughly here between 1,100 and 1,000.",
+      "window": "bounded_1500",
+      "distance_chars": 70
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Otherwise, our next downside target is roughly here between 1,100 and 1,000."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

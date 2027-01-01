@@ -1,0 +1,86 @@
+{
+  "claim_id": "a083ffcc15b1dc6c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "fmqaznAPfN4",
+  "source_url": "https://www.youtube.com/watch?v=fmqaznAPfN4",
+  "published_at": null,
+  "title": "🚨$2 Trillion Wiped From Tech - How I'm Trading This Week🚨",
+  "language": "en",
+  "quoted_text": "It is holding the trend line. It did come down for a quick fake out here and then it snapped back up. So, if this actually starts pushing up into Monday, we might have a tiny bit of shorts trapped down here and that could give us a bit more fuel to the upside. As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435.",
+  "context": "I decided to buy a small amount of calls here just to test the waters and so far it's holding. No add into this one waiting till Monday. Next up is Reddit and this one is down today 29%. This one also left behind a massive gap. But, today I didn't really see buyers stepping in, so I decided to steer clear. This one might have to come down a bit more down to about $81, $82 and then off of this area, maybe I'll pick some up if I see a nice reaction. Tesla today actually surprising me because it held up really well. It is holding the trend line. It did come down for a quick fake out here and then it snapped back up. As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435. Next up is SpaceX. Now, SpaceX has lost the floor at about 140, and our next area is down here at about 130. And this is our IPO zone, and I think that this area should hold up. Now, if we break through 130, then that could spell a serious trouble. I'm not foreseeing that. We had a bit more volume, and if we can start working our way back up to the point of control, and this can act as a magnet, we could see a quick push to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8509,
+    8641
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435.",
+  "context_fill_quotes": {
+    "asset": "As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

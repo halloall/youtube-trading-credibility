@@ -1,0 +1,119 @@
+{
+  "claim_id": "0eb4daa0717081a1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "KyHWPn8dUHU",
+  "source_url": "https://www.youtube.com/watch?v=KyHWPn8dUHU",
+  "published_at": null,
+  "title": "🚨$3 TRILLION Chip Wipeout! AI Spend Panic Hits Meta & Tesla🚨",
+  "language": "en",
+  "quoted_text": "So, we also got this trend line here. So, it is up against quite a bit of resistance, and we have this volume node here. I decided to take a short on IWM. I think in the next week or two, if oil continues to stay high, we see yield spike. And yields today did flush pretty hard, and I don't think it's going to last.",
+  "context": "But, right now, in my opinion, this floor right here is likely going to be strong support. Now, going into tomorrow and next week, you want to watch this 702 area here. That is the low of Thursday. If we start breaking below, and we close below, then we could see a much deeper flush, possibly here to about 685. Now, on IWM, small caps, we are trending to the upside here. However, when you zoom out, we are still in a downtrend. We are below the 200-day moving average. And if you zoom in even more, you'll see this light line here, that is our 21-day. And this dark blue line is our 200-day. So, we also got this trend line here. So, it is up against quite a bit of resistance, and we have this volume node here. I think in the next week or two, if oil continues to stay high, we see yield spike. And yields today did flush pretty hard, and I don't think it's going to last. Now, to the downside, my target is about 269, 270, maybe even lower if we break through here. And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area. All right, next up is gold. Now, today I got an alert on gold, and then when I opened up the chart, I was kind of surprised here, because we actually lost the floor. So, we are back into this trading range we had back here. I would not yet pick up gold. I think it needs to flush a bit more.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.",
+  "target_rule": "Now, to the downside, my target is about 269, 270, maybe even lower if we break through here.",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "resistance",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5642,
+    5869
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.",
+  "context_fill_quotes": {
+    "stop": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.",
+    "target": "Now, to the downside, my target is about 269, 270, maybe even lower if we break through here."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Now, to the downside, my target is about 269, 270, maybe even lower if we break through here.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.",
+      "window": "bounded_1500",
+      "distance_chars": 257
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Now, to the downside, my target is about 269, 270, maybe even lower if we break through here.",
+      "window": "bounded_1500",
+      "distance_chars": 163
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Now, to the downside, my target is about 269, 270, maybe even lower if we break through here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

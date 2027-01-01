@@ -1,0 +1,86 @@
+{
+  "claim_id": "815864d016abb446",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ShsXQikrhfs",
+  "source_url": "https://www.youtube.com/watch?v=ShsXQikrhfs",
+  "published_at": null,
+  "title": "🚨Why I'm Loading Up Heavy Tomorrow🚨THE GAMEPLAN",
+  "language": "en",
+  "quoted_text": "And the CFO just warned the squeeze isn't done with 2027 spending set to rise significantly. Now, to fund all those data centers, Google launched a record stock sale back in June. The company that spent years buying back its own shares is now issuing new ones. Now, flip over to Microsoft here and Azure grew 48%, which is better than what Wall Street expected. And it's actually ramping up.",
+  "context": "So, that bypasses the ads, and that's not good for Google. Now, personally, I think this unfortunate trend continues for Google. However, I'm not giving up on it completely, and more on that in just a moment. Then, second part, there's the cash. Google's free cash flow came in at negative $9 and Wall Street was braced for -2. And it's the second quarter in a row in the red for Google. And the CFO just warned the squeeze isn't done with 2027 spending set to rise significantly. Now, to fund all those data centers, Google launched a record stock sale back in June. Now, flip over to Microsoft here and Azure grew 48%, which is better than what Wall Street expected. And it's actually ramping up. But something else to note here, Microsoft spent less than it actually guided. Free cash flow came in at more than double what analysts expected. It's the only hyper-scaler expected to stay cash flow positive next year. And honestly, it took me a while to believe in Microsoft making a comeback after earlier this year with all the mess it went through. But here we are. The demand is actually real here. However, the market's just getting extremely extremely picky about the spenders versus the earners.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The company that spent years buying back its own shares is now issuing new ones.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "48%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1942,
+    2028
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, to fund all those data centers, Google launched a record stock sale back in June.",
+  "context_fill_quotes": {
+    "asset": "Now, to fund all those data centers, Google launched a record stock sale back in June."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now, to fund all those data centers, Google launched a record stock sale back in June.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now, to fund all those data centers, Google launched a record stock sale back in June.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

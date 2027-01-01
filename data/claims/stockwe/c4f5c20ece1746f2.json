@@ -1,0 +1,81 @@
+{
+  "claim_id": "c4f5c20ece1746f2",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "7786cc336d18f97b",
+  "source_url": "https://www.stockwe.com/doc/dcio73969d91",
+  "published_at": "2026-12-31T17:08:33Z",
+  "title": "一念天堂一念地狱？英伟达(NVDA)目标价相差逾167%，2027年AI交易上演“算力新王之争”",
+  "language": "zh-Hans",
+  "quoted_text": "仅两人给予“卖出”或同等级别的最悲观评级 截至12月30日美股收盘 英伟达报136.67美元 华尔街平均目标价为231.90美元 意味着未来12个月的潜在上涨空间约为69.7% 最高目标价360美元对应163.4%的潜在涨幅 最低目标价135美元则意味着仍有约1.2%的下跌空间",
+  "context": "截至12月30日美股收盘 英伟达报136.67美元 意味着未来12个月的潜在上涨空间约为69.7% 最高目标价360美元对应163.4%的潜在涨幅 最低目标价135美元则意味着仍有约1.2%的下跌空间 最高目标价较最低目标价足足高出约167%",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "华尔街平均目标价为231.90美元",
+  "stop_rule": null,
+  "target_rule": "华尔街平均目标价为231.90美元",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "意味着未来12个月的潜在上涨空间约为69.7% 最高目标价360美元对应163.4%的潜在涨幅",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 69.7,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "69.7%",
+      "163.4%",
+      "1.2%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 231.9,
+      "unit": "price",
+      "fraction": null,
+      "text": "华尔街平均目标价为231.90美元"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

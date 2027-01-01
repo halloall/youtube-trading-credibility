@@ -1,0 +1,102 @@
+{
+  "claim_id": "8c1bd4dfb227bd1b",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "rklMk0EB_CM",
+  "source_url": "https://www.youtube.com/watch?v=rklMk0EB_CM",
+  "published_at": null,
+  "title": "Mega Dump - High Win Rate Oversold Indicator",
+  "language": "en",
+  "quoted_text": "So, the recovery will be marked by the rate of change turning positive. Once we see this, we buy the stock and we wait for a small swing trade bounce. In the intro, those results were from seeking a 7.5% profit target. It can also be used for longer-term entry at a really bargain price. So, here's an example and this is the Polaris stock.",
+  "context": "Look at that. So many winners. Ladies and gentlemen, I introduce Mega Dump. First of all, this video is based on the rate of change indicator described by the YouTube channel Serious Backtester. Sadly, the channel is no longer available. Mega Dump is basically the prototype version of this indicator. So, it looks for a 20% or greater fall in a stock's price. The fall must occur over 14 consecutive days. So, we're not looking for it to fall 20% in just 1 day. And then there must be a recovery. So, the recovery will be marked by the rate of change turning positive. Once we see this, we buy the stock and we wait for a small swing trade bounce. It can also be used for longer-term entry at a really bargain price.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Once we see this, we buy the stock and we wait for a small swing trade bounce.",
+  "exit_rule": "In the intro, those results were from seeking a 7.5% profit target.",
+  "stop_rule": null,
+  "target_rule": "In the intro, those results were from seeking a 7.5% profit target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Once we see this, we buy the stock and we wait for a small swing trade bounce. In the intro, those results were from seeking a 7.5% profit target.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 7.5,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    701,
+    779
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Once we see this, we buy the stock and we wait for a small swing trade bounce.",
+  "context_fill_quotes": {
+    "entry_condition": "Once we see this, we buy the stock and we wait for a small swing trade bounce."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Once we see this, we buy the stock and we wait for a small swing trade bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Once we see this, we buy the stock and we wait for a small swing trade bounce.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Once we see this, we buy the stock and we wait for a small swing trade bounce."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 7.5,
+      "unit": "percent",
+      "fraction": null,
+      "text": "In the intro, those results were from seeking a 7.5% profit target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

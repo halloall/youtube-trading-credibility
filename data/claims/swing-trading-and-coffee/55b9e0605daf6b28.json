@@ -1,0 +1,91 @@
+{
+  "claim_id": "55b9e0605daf6b28",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "d62e2c2813df5b1e",
+  "source_url": "https://swingtradingandcoffee.com/blog/ai-algorithmic-trading-masterclass",
+  "published_at": "2026-12-31T21:15:00Z",
+  "title": "AI & Algorithmic Trading Masterclass: Beginner to Advanced",
+  "language": "en",
+  "quoted_text": "Now look at February in the first version. It bought, and the bounce took more than three weeks. The sentence doesn’t say what to do until then. So we added two rules: sell after ten days at the latest, and put a stop under every trade. AI is good at finding gaps like these. Send it your own idea and let it ask. Prompt 1Make my idea exact",
+  "context": "Now look at February in the first version. It bought, and the bounce took more than three weeks. The sentence doesn’t say what to do until then.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "It bought, and the bounce took more than three weeks.",
+  "exit_rule": "So we added two rules: sell after ten days at the latest, and put a stop under every trade.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2527,
+    2580
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It bought, and the bounce took more than three weeks.",
+  "context_fill_quotes": {
+    "entry_condition": "It bought, and the bounce took more than three weeks."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It bought, and the bounce took more than three weeks.",
+      "window": "paragraph",
+      "distance_chars": 49
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It bought, and the bounce took more than three weeks.",
+      "window": "paragraph",
+      "distance_chars": 49
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "It bought, and the bounce took more than three weeks."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

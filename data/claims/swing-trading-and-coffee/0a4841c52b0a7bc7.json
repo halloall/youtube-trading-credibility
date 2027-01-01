@@ -1,0 +1,123 @@
+{
+  "claim_id": "0a4841c52b0a7bc7",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "rAe2eZ9-kgg",
+  "source_url": "https://www.youtube.com/watch?v=rAe2eZ9-kgg",
+  "published_at": null,
+  "title": "🚨This Stock Ripped 8% While The Dow Flushed 650 Points🚨",
+  "language": "en",
+  "quoted_text": "Now, on the RSP, the S&P equal weight, you can see that we are dipping a bit, but it is still holding. We still haven't lost that level at about 216. So, if the 9 EMA here continues to hold the price action to the upside, then we could see a bit of a rebound. Now, on the Qs, we are approaching oversold territory.",
+  "context": "I think they are extended to the downside and we're going to break down those charts in just a moment. The spy today was actually net premium positive. Also, we have SpaceX, a bit of money coming in there, MDB, Marvell, Cloudflare, and Moderna. All right, taking a look at the spy here, we are at the danger zone here, at that 760 area. We closed 759.97. The issue is we have broken through this long-term trend line and we are below all the EMAs. So, here, if we don't get a snapback on Monday, you can expect even more downside here. Now, on the RSP, the S&P equal weight, you can see that we are dipping a bit, but it is still holding. We still haven't lost that level at about 216. Now, on the Qs, we are approaching oversold territory. We could see a little bit more red and then a snapback, but if we lose the $700 area, it's going to get ugly because you lose this area, we're likely headed down to about 685, maybe even lower. That could take us down to the 200-day moving average. I'm not predicting that, but laying out all the scenarios. Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over. We are into some heavy resistance. We have this trend line. We do have the 200-day moving average here, and we also have the 21 EMA here.",
+  "asset_class": "etf",
+  "assets": [
+    "IWM"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2144,
+    2389
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+  "context_fill_quotes": {
+    "entry_condition": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+    "asset": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+    "timeframe": "We do have the 200-day moving average here, and we also have the 21 EMA here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We do have the 200-day moving average here, and we also have the 21 EMA here.",
+      "window": "bounded_1500",
+      "distance_chars": 532
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We do have the 200-day moving average here, and we also have the 21 EMA here.",
+      "window": "bounded_1500",
+      "distance_chars": 532
+    }
+  },
+  "rules_normalised": {
+    "asset": "IWM",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "open",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Now, on IWM, I do have a bit of a short open here just over the weekend to see if this begins to roll over."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

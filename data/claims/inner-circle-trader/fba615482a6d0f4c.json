@@ -1,0 +1,91 @@
+{
+  "claim_id": "fba615482a6d0f4c",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "FjSHAOI-Mok",
+  "source_url": "https://www.youtube.com/watch?v=FjSHAOI-Mok",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Example May 12, 2025",
+  "language": "en",
+  "quoted_text": "The Venom model is on the five-minute chart. So, that's the reason why I framed it with the five minute candlestick for liquidity purposes. Running my stop down below the candlestick that pierces back above the low target. So, again, same thing. drops down, injects the venom into sell stops here, accumulates those cell stops, and then breaks higher.",
+  "context": "But if there's a whole lot of candles on the 15, I might go to the 30 minute first before going into the hourly and see if there's any refinement between the levels and PDA seen between 60 minutes and 30 minutes. But generally that's the the hierarchy of where I go to before I get to a 4 hour then daily chart. But this kind of stuff wears people out. Okay? Okay. And you're just going to have to bite the bullet and say, \"Okay, I'm willing to assume the trade and get in at the price that makes sense.\" So, I saw the setup. The Venom model is on the five-minute chart. So, that's the reason why I framed it with the five minute candlestick for liquidity purposes. So, again, same thing. drops down, injects the venom into sell stops here, accumulates those cell stops, and then breaks higher. You have to have a cibby first and then a bissy leaving it or it's not a venom. You got to enter below the second candle closing price or it's not a venom. Okay? And ultimately the price, you know, starts to run up as I mentioned. Beautiful, beautiful delivery to the first percent gap of this morning. And it's Monday, so it's the first visit of everybody gap of the week. So you want to make sure you denote your your first one of the week like this. So it kind of stands out no matter what. And then it runs up in there's the exit right there.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "You got to enter below the second candle closing price or it's not a venom.",
+  "exit_rule": "Running my stop down below the candlestick that pierces back above the low target.",
+  "stop_rule": null,
+  "target_rule": "Running my stop down below the candlestick that pierces back above the low target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8672,
+    8747
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You got to enter below the second candle closing price or it's not a venom.",
+  "context_fill_quotes": {
+    "entry_condition": "You got to enter below the second candle closing price or it's not a venom."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "You got to enter below the second candle closing price or it's not a venom.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You got to enter below the second candle closing price or it's not a venom.",
+      "window": "bounded_1500",
+      "distance_chars": 210
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "You got to enter below the second candle closing price or it's not a venom."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

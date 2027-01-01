@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2027-01-01T09:08:19Z
-Total needs_human claims: 16153
+Generated: 2027-01-01T11:11:04Z
+Total needs_human claims: 16515
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -8610,6 +8610,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 0f3ba27062d14faa
+- confidence: 0.6
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: So this is a breakout block I'm currently watching closely for the weekend maybe by tomorrow to activate or whenever it wants to stop loss slightly above the breakout then target can be that very level right there which our potential one is to 5 R.
+
+decision: 
+
 ## Day Trading Geek - 2314dbb8512e9aba
 - confidence: 0.6
 - testability: partly_testable
@@ -8688,6 +8697,15 @@ decision:
 - assets: GOLD
 - timeframe: weekly
 - quote: So we can expect more sell to this very weekly time frame possible buy level. Right? So um let's get a sell. We're going to look out for entry now because we have our key level marked out and everything. So from this same four hour time frame, um from this four hour time frame, there's this long week.
+
+decision: 
+
+## Day Trading Geek - 28b15ea190e7fe89
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Not at all. Every single high in the market. Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low. And everyone wants to sell and have their stop loss protected above that high. And in this case, the liquidity is provided right there.
 
 decision: 
 
@@ -8790,6 +8808,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 5a4c8c411fbdd7ca
+- confidence: 0.55
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: This is the setup right here. It's also missed entry. We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block. You can see it now. Market was still bullish.
+
+decision: 
+
 ## Day Trading Geek - 5ad6f1fd1e3e5e3e
 - confidence: 0.55
 - testability: partly_testable
@@ -8799,12 +8826,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 5d2f56150acd4f25
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Now example is this. Everyone wants to sell and they have their stop loss protected above a high and this represent the buy side liquidity where in my stop loss your stop loss and so many other traers stop loss is protected above the high. We have our stop loss at the buy side liquidity.
+
+decision: 
+
 ## Day Trading Geek - 5dd8a59a79437ce6
 - confidence: 0.55
 - testability: partly_testable
 - assets: -
 - timeframe: weekly
 - quote: Stop loss will be protected above that high. Not above the other, above that high. In case price wants to use a a weekly key level, then you can target this this zone is too close. I would love to target that other level below from a weekly time frame. This other about six RR if it targets that level.
+
+decision: 
+
+## Day Trading Geek - 63dfca02ffc96251
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: If price goes up, take me out, get stopped out or you get stopped out. The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out.
 
 decision: 
 
@@ -8988,6 +9033,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - f5f4469ef694247f
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: There are two ways price tend to hunt for this liquidity. There are two ways price tend to get this liquidity. The first way is the buy side liquidity where this liquidity are always above high and an obvious high can represent a pool of buy side liquidity because traders may have their stop-loss position above it. Now example is this.
+
+decision: 
+
 ## Day Trading Geek - ffc8e2ee8ae5e7f2
 - confidence: 0.55
 - testability: partly_testable
@@ -9012,6 +9066,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: We remove this last number right here again I get about 43 pips. So in this very single tune I'm risking 43 pips stop loss and if you pay attention to the next trade on history remove it at 8000 for the decimal remove it at 8000 I'm risking 64 pips on this very trade now knowing that I'm risking for three pips
+
+decision: 
+
+## Day Trading Geek - 46257bba2d258616
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: So what happens if you enter too early you get stopped out. If you fall for the liquidity grabs you get stopped out. If you enter as an obvious high and obvious lows, you get stopped out. You get trapped in false breakouts.
 
 decision: 
 
@@ -9120,6 +9183,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: After market opens, you see. Now from from our from our weekly view, notice that I have to start from my weekly. There's no major buy level around here that the price is going to buy from. So, this is just a fair value gap, the AVG around here. You know, price can use this AVG to buy.
+
+decision: 
+
+## Day Trading Geek - ea66c8da82d85343
+- confidence: 0.45
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: That's a BS to the upside right there. And then we are seeing another break of to the upside which is this break right around here. So my expectation was that price will come down to tap on this breakout block. This is a breakout block. I was trying to buy from come back to the breakout before the buy continues.
 
 decision: 
 
@@ -9267,6 +9339,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 2262fa76bec9443e
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out. I get stopped out 100,000 other traders get stopped out because we sold and then we protected our stop loss above that high.
+
+decision: 
+
 ## Day Trading Geek - 2355200a42621541
 - confidence: 0.4
 - testability: partly_testable
@@ -9285,6 +9366,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 2b379f80fad72dff
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: So in my case, this will be my trap. This at the top right here, I'll regard it as my liquidity or as my inducement. Then I'm buying from this more better and more safer level below. So I expect price to take out this zone. Everyone who buys from there to be stopped out.
+
+decision: 
+
 ## Day Trading Geek - 2c64829d8376763e
 - confidence: 0.4
 - testability: partly_testable
@@ -9300,6 +9390,15 @@ decision:
 - assets: GOLD
 - timeframe: 5m
 - quote: to this buy zone and once it gets to this buy zone I'll give a good change of character that's a good sign that it's gonna buy then I'll start looking for buys why because at that zone it has given the change of character on the same 5 minutes and 15 minutes then I'm looking for buys because we're not seeing break of structure to the upside it's simple as this now
+
+decision: 
+
+## Day Trading Geek - 35a548391c450cfc
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Every single high in the market. Every single low in the market has liquidity because everyone wants to buy and have their stop loss protected below that low. And everyone wants to sell and have their stop loss protected above that high. And in this case, the liquidity is provided right there. And there's liquidity resting at that zone.
 
 decision: 
 
@@ -9375,6 +9474,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 4d2ef1388379e207
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Let's get started. Now firstly, you want to understand what is liquidity. Now liquidity are areas on the chart where a large amount of stop losses are stop-loss from weed traders and some other institutional traders and orders are pending orders are placed. Right? These are areas where our stop losses and pending orders are placed especially around obvious highs and lows.
+
+decision: 
+
 ## Day Trading Geek - 4e6ca8a41878dd75
 - confidence: 0.4
 - testability: partly_testable
@@ -9417,6 +9525,15 @@ decision:
 - assets: GOLD
 - timeframe: 5m
 - quote: But on the 5 minutes, it's now an actual order block like this. Right? This can be a possible entry for us directly on this gold here. Right? This can be a possible entry for us.
+
+decision: 
+
+## Day Trading Geek - 638a3d99e20b01bc
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Right. The stop loss below this very low which there are obviously so many sales side liquidity around here. But this other low at the top, I will not buy from there because there's no other low protecting this very low because there's no other zone that traders will be stopped out from before price gets here.
 
 decision: 
 
@@ -9507,6 +9624,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: It's still the same zone where the weekly key level is at. So you can expect price to get here then maybe give you give us the MSS. And then we can see the buy happening. Right? Or more sales to take out this major low.
+
+decision: 
+
+## Day Trading Geek - 78153f4e456372e9
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Nigeria time. So on Tuesday we went live then we had this set up on BTC. We had this buy set up on BTC which was this very buy right around here. And why was I buying BTC? It was simple.
 
 decision: 
 
@@ -9609,6 +9735,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - a6fdaf1a9a9a514d
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: So notice we also have one on silver. This silver also missed entry. They also the one we had on silver also had a missed entry. Also have a missed entry on silver. It was from somewhere around around here from an other block somewhere around here.
+
+decision: 
+
 ## Day Trading Geek - af1dfc4f487af7de
 - confidence: 0.4
 - testability: partly_testable
@@ -9672,12 +9807,39 @@ decision:
 
 decision: 
 
+## Day Trading Geek - bfb8ab099df69fa5
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 15m
+- quote: We had a setup on gold on was it on on Wednesday. This is the setup right here. It's also missed entry. We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block. You can see it now.
+
+decision: 
+
+## Day Trading Geek - c612c846c7ab3694
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: 1h
+- quote: only person that was taken out as break even which I was feeling bad then that was like on on Wednesday that was the the first trade that activated for the week which was going to give us full take profit but I was I was just going to follow my I would just say I'm following my plan now notice that after that trade that was on Wednesday there was no other setup
+
+decision: 
+
 ## Day Trading Geek - d0b3b18a9c0b29e3
 - confidence: 0.4
 - testability: partly_testable
 - assets: GOLD
 - timeframe: 15m
 - quote: There's this low which price failed to take out as a break to the downside. Then there was an order block around here which I marked out for a possible sell. I had this order block marked out for possible sell, which was a zone I was actually considering to sell from, right? Notice the order block, this 10 minutes timeframe order block.
+
+decision: 
+
+## Day Trading Geek - d39f926acec119ac
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: This one way price we get this liquidity with the buy side liquidity above highs. The second way is the sell side liquidity which is the liquidity below low where our stop loss is protected below a low and then that's the sell side liquidity and this is always an obvious low can represent a pool of sellside liquidity because traders have their stop losses position below that low.
 
 decision: 
 
@@ -9789,12 +9951,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - fcc5073c29112511
+- confidence: 0.4
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: It was from somewhere around around here from an other block somewhere around here. But you notice that price failed to come back. Price did not tap in just kept on buying. So another missed. We had a miss entry on silver as well.
+
+decision: 
+
 ## Day Trading Geek - 58f4e72114c470b6
 - confidence: 0.35
 - testability: partly_testable
 - assets: BTC
 - timeframe: -
 - quote: What they mean? Five minimum of five profitable days, it means you have to make profit for about five days. Make profit of about 0.5% of the account for about five days. That's what they mean. So, this is a BTC bias.
+
+decision: 
+
+## Day Trading Geek - 869504f3bbe16229
+- confidence: 0.35
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: I was risking not up to 5%. not up to 5% on that very account but about let me not say but that was how my week went was still bearish but it's took me out first before it started before it finally hits full take profit but now let me now give you guys what I'm watching for next week right so next over the week I'm still expecting a sale from BTC around this breakout block is a breakout block
 
 decision: 
 
@@ -9915,6 +10095,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 7cf3dc22f76f02ae
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: I sent out a signal to my signal group and I took it personally. So notice that the BTC I was selling from this very breakout block right around here as a re-entry while waiting for my main entry for this main entry to hit full take profit. I had this re-entry from a breakout block and notice that this was my liquidity protected the breakout.
+
+decision: 
+
 ## Day Trading Geek - 8ecc66361f364776
 - confidence: 0.3
 - testability: partly_testable
@@ -9987,12 +10176,39 @@ decision:
 
 decision: 
 
+## Day Trading Geek - cd4ea3a9f5877bab
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: I sent out a signal to my signal group and I took it personally. So notice that the BTC I was selling from this very breakout block right around here as a re-entry while waiting for my main entry for this main entry to hit full take profit. I had this re-entry from a breakout block and notice that this was my liquidity protected the breakout. Liquidity protected the breakout block.
+
+decision: 
+
 ## Day Trading Geek - db1be210a9c83278
 - confidence: 0.3
 - testability: partly_testable
 - assets: -
 - timeframe: 5m
 - quote: Gave this buy. Set up this 5 minutes time frame order block. And then the internal pullback liquidity. You can see that I said it gave a setup. So this was the setup.
+
+decision: 
+
+## Day Trading Geek - df66f1fa4332ffbc
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: me out first before it started before it finally hits full take profit but now let me now give you guys what I'm watching for next week right so next over the week I'm still expecting a sale from BTC around this breakout block is a breakout block I marked out before the video I was trying to analyze so this is a breakout block I'm expecting B to come to if B is able
+
+decision: 
+
+## Day Trading Geek - e67a4e38d895bbaf
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: If you enter as an obvious high and obvious lows, you get stopped out. You get trapped in false breakouts. If you don't understand liquidity, you take low probability, low quality setup and then you end up taking trade against the market in any direction because of the fake breakout that's going to happen, fake reversal that's going to happen. But understand the liquidity with my explanation.
 
 decision: 
 
@@ -10590,6 +10806,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 7514221c85a58c2c
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: Maybe because of that big figure that I funded, that was the reason my emotional came in and I said break even normal account. But this trade took us as a break even. And how did I eventually cause this very sell? It was simple. We're going to notice that we have a two hour time frame key level right here.
+
+decision: 
+
 ## Day Trading Geek - 75891c859c379b41
 - confidence: 0.25
 - testability: partly_testable
@@ -10650,6 +10875,15 @@ decision:
 - assets: -
 - timeframe: 5m
 - quote: Notice how price came so close and then kept on dropping. The liquidity was present on the 5 minutes time frame around here. Right, so it was a missed entry. Price kept on dropping. Then I was now looking for ways to join the sell, which the week was not coming to an end.
+
+decision: 
+
+## Day Trading Geek - 7f6320fb16382837
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: Now on taking this trade my target is the next draw on liquidity which is the nearest sell side liquidity which is sitting right below this low. Now understanding this you notice the approach is simple and understanding the liquidity now you're able to avoid enter the trade too early. You don't get stopped out before the actual move happen.
 
 decision: 
 
@@ -10788,6 +11022,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - a4fd253a65692569
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: This other high I will be selling. And this was another trade I took personally myself earlier this week. Now on taking this trade my target is the next draw on liquidity which is the nearest sell side liquidity which is sitting right below this low. Now understanding this you notice the approach is simple and understanding the liquidity now you're able to avoid enter the trade too early.
+
+decision: 
+
 ## Day Trading Geek - a6fe9e8b685a68d8
 - confidence: 0.25
 - testability: partly_testable
@@ -10902,6 +11145,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: It's a long week on a 15% price, but on a 5% price, and if you check, again, it's that this we have our last opposite end of the loop. So this blue can do right here. The last opposite end before price started going down, that was where the order block was at and that was where the price came back to and then started selling from there. Remember, with the brick of structure.
+
+decision: 
+
+## Day Trading Geek - c02184094d7ccbc6
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: So that's what I I'm expecting on good from next week. But you know I have to see the low be taken out first which is the break to downside then I'll consider selling from here that's from for next week price action. So these are what I'm watching and like I said I'll be going live on this very channel.
 
 decision: 
 
@@ -11130,12 +11382,30 @@ decision:
 
 decision: 
 
+## Day Trading Geek - e93045549200f8e3
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOLD
+- timeframe: -
+- quote: which did not even come back. Then I had a gold trade. This gold tra was I hit stop loss on this trade. So I lost this very good trade which was this very buy. I tried taking on gold.
+
+decision: 
+
 ## Day Trading Geek - e9a83a76ce9afc01
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: 15m
 - quote: Well, I have those level marked out then I'm going to go to my lower time frame which is now my entry time frame. You might have your different entry time frame, your 30 minutes, 15 minutes, 5 minutes depend on you but me I love to use the 15 minutes and the 10 minutes time frame.
+
+decision: 
+
+## Day Trading Geek - e9fe7b67d8343f11
+- confidence: 0.25
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: to take out at least this nearest low from the daily time frame this very low right here. So that's a low I'm expecting B to sell and then take out. So for now I'm looking for ways to join BTC sell for it to take out this nearest low. is able to take out any low then it can give a change of character or we can keep looking for sell or directional bias or my BTC trade is still bearish.
 
 decision: 
 
@@ -11154,6 +11424,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: It can be that we are now bullish on this very gold market, meaning the sell is no longer going to work. Right? So if you still try selling from this PY, you might get caught up in in a bullish move, but you are still bearish. That's just a simple reason. If you are taking out that low here, you know, I won't hesitate.
+
+decision: 
+
+## Day Trading Geek - f191cf67609071f5
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 15m
+- quote: happen and understanding this now with the explanation I'm giving you understanding this will help you avoid all of these things I've listed where you enter the trade too early or you fall for the liquidity grab. This is the liquidity grab where the sell side liquidity or the buy side liquidity gets taken out.
 
 decision: 
 
@@ -11490,6 +11769,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 5673033569b95b23
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It got stopped out before the price finally came back to this other order block I marked out below. And this very buy started happening. So this very order block below now is the actual order block I should be buying from. Why? Because that order block at the top will be the trap protecting this very order block below.
+
+decision: 
+
 ## Day Trading Geek - 5781904cf8be3e48
 - confidence: 0.2
 - testability: partly_testable
@@ -11559,6 +11847,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Right? Sell and then get to this very level. Then from our six hour, we have it the same level around Then for possible sell, there's a sell key level around here from our four hour time frame. Then there's this initial buy key level. This initial buy key level, but this buy level now has failed because price price went up from there and then started dropping again.
+
+decision: 
+
+## Day Trading Geek - 693390feb0e6c519
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: And if you pay attention to this very trade, there's this very trade right here I dropped on this my Telegram for free before it played out. [clears throat] Notice when I posted a screenshot, when I posted when I had this very opportunity. The same as our entry, the same as our stop loss, the same as our take profit. And this very trade gave a 1:7 risk-to-reward ratio.
 
 decision: 
 
@@ -12030,6 +12327,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - ede9c484661e8932
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: No. Cuz price has already used it, so I will now look out for a new order block. Maybe below as the price is going or just look out for a new one that I will be taking the trade from, taking the buy or taking the sell from. Then, remember, the one with with liquidity and also the one that is closer to price. If breaker block are closer, I'll use breaker block.
+
+decision: 
+
 ## Day Trading Geek - ef1d5cf20d171910
 - confidence: 0.2
 - testability: not_testable
@@ -12093,6 +12399,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 08bf796016bb6aa0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Risking 1% now you won't make good money from that not in a week or in a month. So, what you want to do is to take more risk. Start risking up to 5% of the account. Start risking up to 10% of the account. Me personally, I do recommend up to 10% risk on a single trade on that very account.
+
+decision: 
+
 ## Day Trading Geek - 090ea2991860ad6f
 - confidence: 0.15
 - testability: not_testable
@@ -12108,6 +12423,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I'm going to reach this sell or even without a the break to the downside. Right? So, if I'm taking that sell, I want to target a good risk-to-reward ratio. So, my TP is going to be for price to clear this initial low, right somewhere here. For price to clear this initial low right here.
+
+decision: 
+
+## Day Trading Geek - 0cde16febd1884c5
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The same as our entry, the same as our stop loss, the same as our take profit. And this very trade gave a 1:7 risk-to-reward ratio. Now, guys, come to think of it, all you need is just buy or sell. All we do, whatever approach, whatever strategy people are going to teach on YouTube, it is actually to buy and sell. And majority of the time now, we trade similar markets.
+
+decision: 
+
+## Day Trading Geek - 0e9ed16dd146cc61
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, many institutionals they are waiting around that same level, so they can join the sell. That level is a supply level, is a demand level, is a is a support level, is a so resistance level, and they want to buy from a support level. They want to sell from a resistance level. So, what's going to happen? That level where we have large resting orders.
 
 decision: 
 
@@ -12165,6 +12498,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 454262175d8a308d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So I was risking 1% so I was already running up to 200 dollars profit, right? But I did not go over take that profit right there. I did not go over take profit at two RR. So I was waiting for my four RR. Now notice I didn't take any trade the other time.
+
+decision: 
+
 ## Day Trading Geek - 4fc1324c2f2c16e7
 - confidence: 0.15
 - testability: not_testable
@@ -12207,6 +12549,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Oh my bro, how are you able to spot all this liquidity? Um Liquidity are they are they are they are ways I mark them out. Liquidity I use are the first pullback, internal pullback, engineered liquidity. So any trade I take is either one of the liquidity is present. Either you have your first pullback or your internal pullback, but there's going to be one liquidity present.
+
+decision: 
+
+## Day Trading Geek - 84ef274edd95d4c8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And this very trade gave a 1:7 risk-to-reward ratio. Now, guys, come to think of it, all you need is just buy or sell. All we do, whatever approach, whatever strategy people are going to teach on YouTube, it is actually to buy and sell. And majority of the time now, we trade similar markets. We trade either the gold market, the BTC market, the Nasdaq markets, or any other currency pair.
 
 decision: 
 
@@ -12273,6 +12624,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - d6e264927fa438e7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, all of these trades were shared out to the Telegram for free. Notice the wins are always big. Only this single win already covered for about these three losses. Only this one win. So, the wins are always very nice and then they always cover for losses because of the risk to reward ratio I go for.
+
+decision: 
+
 ## Day Trading Geek - d7ff2fa2ea555930
 - confidence: 0.15
 - testability: not_testable
@@ -12324,6 +12684,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Right. Now that's the zone I marked out initially but price did not get there. Currently now we have in this long week as an order block for possible sell right here. And if you also pay attention it has this high which is like an internal pullback that can act as a draw on liquidity. Right.
+
+decision: 
+
+## Day Trading Geek - f7b797a0cc2933cc
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You have a trading plan, you are able to manage your risk, know your lot size you're meant to use on a single trade and then go over trade the account, take more risk. Now, the second way you can grow your account is by scaling up using prop firm. Now, prop firm is something I personally I don't buy it, right? I didn't I was not part of those that do recommend prop firm before earlier on. Why?
 
 decision: 
 
@@ -12381,6 +12750,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 10cf7a9cfc8162c1
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: If buyers are the ones dominating, meaning the market is going up. I want to do everything possible to make sure I'm buying. I can't go there and start selling. If sellers are the ones dominating, that market is going down. If I'm there, I'll be looking for sell.
+
+decision: 
+
 ## Day Trading Geek - 128fc35189712c62
 - confidence: 0.1
 - testability: partly_testable
@@ -12396,6 +12774,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, once I click on it, so this is a buy or I'm planning on selling, so I'm going to go back to the sell icon. Now, if you scroll down again, this is where it shows take profit price. So, here is where you can type your take profit. So, if you have your take profit price, you can type it right here. Then a stop loss price is where you can also type it.
+
+decision: 
+
+## Day Trading Geek - 156c0eed1495951e
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The first trade right here it was a loss. And this very trade now it was due to CPI news. CPI came out that Tuesday and the CPI news crushed my stop loss. Right? It just went against me.
 
 decision: 
 
@@ -12471,12 +12858,39 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 271cc939dd1a11bc
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, I'm a day trader. I use the 30 minutes and the 15 minutes time frame. If I was a swing trader, you see me using 2-hour time frame, 4-hour time frame for my entry or for marking out the break of structure and the order block. But, 30 minutes and 15 minutes time frame, 5 minutes time frame, those are the time frame I use in marking out my order block.
+
+decision: 
+
+## Day Trading Geek - 2732a4e20693ecfb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Yes, I agree. Then we also have another one here. But this other one at the top now, I won't buy from here. Why? Why?
+
+decision: 
+
 ## Day Trading Geek - 2897e283ce7c02e9
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: I said I was going to buy an account this December and then trade it by January. That FTMO I said uh that's what I'm going to do. Maybe buy a 50k account, that's what I'm planning on doing. Maybe 50k or 100k account. FTMO is is like a profit that managers um talk about and then they said it's good.
+
+decision: 
+
+## Day Trading Geek - 2a1d8288476516ae
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: This one now, price is up. I expect price to come down, so I'll buy from here. If the order block is at the top, order block is at the top, meaning it is at the top, you expect price to come up so you can sell. So that's how order block are. Now, what's going to make it valid?
 
 decision: 
 
@@ -12522,6 +12936,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Then, the second sell from this long week as an order block, which I shared this sell on my Telegram for free. Just like last week, everybody made money. So, this was the liquidity protecting that sell, which is also an internal liquidity. And what happened? I've gotten the first sell on this order block, second sell from the second order block, third sell from the second this third order block.
+
+decision: 
+
+## Day Trading Geek - 322893eee27addf3
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, meaning, you can't just buy from everywhere. My entry doesn't permit you to buy from every order block I see, right? So, for me to take my trade from this point of entry, these are my point of entry, but for me to take my trade from this point of entry, I need, first, to determine who is dominating that market. Is buyers dominating that market? Should I look out for buy on that very market?
 
 decision: 
 
@@ -12579,12 +13002,39 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 442c1493bc0fd81f
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Because this one will be my inducement. That one will be my trap. This is where I will buy from. So, if you notice the examples of trades I took, that is the same thing I did and that is the same thing I do in taking my trades. Now, notice it.
+
+decision: 
+
+## Day Trading Geek - 4e98dd8b6c15684d
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Who is in charge of this very market? If buyers are the ones dominating, meaning the market is going up. I want to do everything possible to make sure I'm buying. I can't go there and start selling. If sellers are the ones dominating, that market is going down.
+
+decision: 
+
 ## Day Trading Geek - 528c64bf64575e5a
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: So what I'm going to do or what I'm going to do is to go to my entry time frame. Right? So my entry time frame now to look out for the break of structure, the liquidity, and then I get to take my trade. All right? So earlier on the 15-minute time frame, There's this long week at the top as an order block.
+
+decision: 
+
+## Day Trading Geek - 546ed5426346147f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is how I pick my point of entry to take trades like this, this very type of trades, and also this type of trades right here, and so many other opportunities, so many other trades. This is how I pick my point of entry, where I enter the trade from. And same in this very video, I'm going to give you some rules that I follow.
 
 decision: 
 
@@ -12621,6 +13071,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And also, liquidity has been taken out by the price taking out that high. So, price took out that high. Everybody who took a sell from that zone now were all stopped out. The liquidity has been gotten guided from this high, and that's what the market always wants.
+
+decision: 
+
+## Day Trading Geek - 606c2b5c9c2ebc0e
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: But, that's what a breaker block is. The a filled order block. Now, order block, you're marking it out, you're expecting price to come there, so you sell or you're expecting price to go come there, so you buy. This one now, price is up. I expect price to come down, so I'll buy from here.
 
 decision: 
 
@@ -12741,12 +13200,48 @@ decision:
 
 decision: 
 
+## Day Trading Geek - 9b3f1c59e82ed5a0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We trade either the gold market, the BTC market, the Nasdaq markets, or any other currency pair. Now, the goal is simple. Predict where the price is going to start buying from there you go back and take your trade. In this very video, I'll be teaching you one entry model that's going to change your trading, that's going to make your trading better.
+
+decision: 
+
+## Day Trading Geek - a0081b78fd410905
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price came down, created a low, came up, created a order block then dropped to break that low as a break of structure to the downside. So, this is a break of structure and what happened? Price came back up to that zone to the order block and started selling. So, this break of structure now tells you, okay, this market is actually going down and this order block is valid.
+
+decision: 
+
 ## Day Trading Geek - a08d81ab7796e1df
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: So, these are the two reasons I first go to higher timeframe to get to start getting my bias and everything. So, first reason to know where price is heading, where price is going to, and then second reason to know where reversal can happen. So, once I'm I'm done I'm done knowing those levels, I scale down to my entry timeframe to get my trade. Right? Now, let me show you guys very nice example.
+
+decision: 
+
+## Day Trading Geek - aace5b14c2fcffb9
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: And I do use my right angle to mark it out. Now, we have order blocks everywhere. So, meaning, you can't just buy from everywhere. My entry doesn't permit you to buy from every order block I see, right? So, for me to take my trade from this point of entry, these are my point of entry, but for me to take my trade from this point of entry, I need, first, to determine who is dominating that market.
+
+decision: 
+
+## Day Trading Geek - ad13870d8e0e60f3
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There's an opposite candle right here before the price started going up. So not all of them are valid. You can't just start buying from here, buying from here, selling from here. No. Now, the break of structure needs to be present.
 
 decision: 
 
@@ -12777,6 +13272,15 @@ decision:
 
 decision: 
 
+## Day Trading Geek - b9a7b1a307452d9a
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, if my order block is somewhere here, there should be another order block right here that will be my trap. So, this order block will be my inducement, will be my trap. I won't sell from here, but rather I will sell from the order block at the top. I'll be selling from here. This one will be my trap.
+
+decision: 
+
 ## Day Trading Geek - bb302c0807a406f5
 - confidence: 0.1
 - testability: not_testable
@@ -12792,6 +13296,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, if not, you see me trading maybe USDJPY or which other pair again? Stock, maybe US 30. I saw this sell, but I was scared to enter because I also took same losses last week, I mean. Now, understand that losses are part of trading. Notice something, guys.
+
+decision: 
+
+## Day Trading Geek - bff979cd92cd70ea
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, the goal is simple. Predict where the price is going to start buying from there you go back and take your trade. In this very video, I'll be teaching you one entry model that's going to change your trading, that's going to make your trading better. And then these trades now, we are just in the period of July and August. So, this is not something that will work and then stop working.
 
 decision: 
 
@@ -12828,6 +13341,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: That's not what I'm talking about. Talking about getting an actual setup and then going in. Or you tried buying. I know some of you still went ahead and started looking for buys on gold. Or did you try buying gold?
+
+decision: 
+
+## Day Trading Geek - c8ada21cb4e412b0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I just told you all we do is to look out for buy and sell in the market. If we buy, it goes in our favor, it goes up, we make money. If we sell, it goes down, we make money. But, how are you able to tell, "Okay, this market is going to go up?" With a break of structure, I am able to know who has been dominating this very market. Who is in charge of this very market?
 
 decision: 
 
@@ -12918,6 +13440,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: It didn't break with a full candle body, so just with a tiny long wick. And remember we call this sweep. So everyone that sell from maybe somewhere here, that sell from here and the stop loss is tight, you know, you're having a tight stop loss, you'll be kicked out. You can notice that you were stopped out already from this move that happened.
+
+decision: 
+
+## Day Trading Geek - eb590cefc7ae6916
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price was going up, but the moment it got there, it started selling. Why? Because around there, institutionals were interested in selling that very market, and that's the reason it started selling the moment it got there. Then, order block are now where we have large resting orders. So, many institutionals they are waiting around that same level, so they can join the sell.
 
 decision: 
 
@@ -18834,6 +19365,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 1a6cff6fe384913d
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Who Who says you have to be at the low when you're going long? You don't. I don't always get the opportunity to be in front of my computers when the setup's there and I can't enter the trade right at the low or the high. So, I'll use continuation ideas that my PDAs offer me because I'm looking at order flow. I'm trusting that what I'm expecting to be delivered.
+
+decision: 
+
 ## The Inner Circle Trader - 1be403117c0045d1
 - confidence: 0.45
 - testability: partly_testable
@@ -18987,6 +19527,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 2b722db6eaf0e1b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: I don't have it in front of me. I apologize. But um we had a nice sell off overnight here and we used Tuesday's PM session first of value gap as a London short and we dip down inside of that daily. Let's go through the do the chart real quick cuz I know some of you are like what is going on here. If you recall, we've been bullish bullish.
+
+decision: 
+
 ## The Inner Circle Trader - 2d00ba985759fc5d
 - confidence: 0.45
 - testability: partly_testable
@@ -19002,6 +19551,15 @@ decision:
 - assets: NQ
 - timeframe: daily
 - quote: Like this. And so there's consequent encroachment of that buy-side imbalance sell-side inefficiency. Couldn't get down into it, but if we show Here's that level, institutional order flow entry drill. Institutional order flow entry drill. A strong reaction to the upside.
+
+decision: 
+
+## The Inner Circle Trader - 2fa8f2e574296a6d
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And then we have this up here. So, it's a lot of range still, but with PAL speaking and all other stuff on the plate today, I mean, hey, anything can happen. But um overnight we have the London sell off here. Really really nice. And then uh we have a new day opening gap here.
 
 decision: 
 
@@ -19074,6 +19632,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: The market trading up to here. And I'm anticipating it trading down to that volume of balance on the daily chart. And if it goes through that consequent encroachment of the buy side imbalance sell side efficiency or suspension block on the daily chart. And you can see it delivered there. So, in my mind, we're going up here to go down here.
+
+decision: 
+
+## The Inner Circle Trader - 3f8e95242e0681ce
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: But this right here, that consequent encroachment is that level right there. So it comes up later on, hits it. And if you look real close, there's going to be minor buy side liquidity rating here. So this white box is the opening range gap for the A.M. session.
 
 decision: 
 
@@ -19572,12 +20139,30 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 8e7351275e10ddde
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: And you can see that right there using encroachment of that. So when I open trade down and I'm looking at this level here, wanting to see it rally back above and take out this high. My stop loss was consequent corroion of this buy side and balance outside efficiency. So your volume imbalances. So stop is right there.
+
+decision: 
+
 ## The Inner Circle Trader - 8ffb0c315a2d9a87
 - confidence: 0.45
 - testability: partly_testable
 - assets: NQ
 - timeframe: -
 - quote: By that I mean this candlestick opened with a small little volume imbalance between these candles here. And we rallied up and we have a small little volume imbalance here. So, this is a buy side imbalance sell side inefficiency. If the market was bullish I told you last night we're going lower.
+
+decision: 
+
+## The Inner Circle Trader - 9098078f0ca7099a
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Uh that's what I'm watching. I'm not trying to press it hard obviously uh on the daily chart I'm bullish but for intraday volatility if we can find a way to set up a scenario that leads back down to Tuesday's first percent gap because it really didn't redeliver back to it. It just was a immediate delivery to it like one candle after it's formed.
 
 decision: 
 
@@ -19677,6 +20262,15 @@ decision:
 - assets: NQ
 - timeframe: 1m
 - quote: So, I don't need it to be perfect. Just know that later in the afternoon, this new week opening gap high, which is last Friday's sellment close, uh, that's going to be where buyside is, and eventually you'll see how we draw up into that. But now, let's go over to this candlestick right here from last Friday on a one minute chart.
+
+decision: 
+
+## The Inner Circle Trader - a2a47e20b2820ce8
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: And this right here, this wick, you can break that down into quadrants, and stop loss has to be at least below the low. And the market comes down to about the lower quadrant, and then rips higher and goes to my target up here as I mentioned when we were on the 1-minute chart, but over here on the 15-second chart, you can see that that range has fair value gap and volume imbalance.
 
 decision: 
 
@@ -19911,6 +20505,15 @@ decision:
 - assets: DXY, EURUSD
 - timeframe: daily
 - quote: and right now we're in the daily range at this level here but it's right there and we trade away from it come back up hit it once more break lower we have a bullish fair value gap here that we went back and forth through and now we're below it trades back up to it here so it's an inversion fair value gap.
+
+decision: 
+
+## The Inner Circle Trader - c381513cc8d22751
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, as it reclaimed bullish fair value gap, relative equal lows, it just stabbed below that, and then when we're here, I'm going long while we're inside that, and the stop loss can be right below there. And this right here, this wick, you can break that down into quadrants, and stop loss has to be at least below the low.
 
 decision: 
 
@@ -20190,6 +20793,15 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: That's what we're contending with as traders. So my logic is superior because I'm telling you what it's going to do next and why. It matters not how many people buy or sell at a particular level. I don't care what the volume number is of how many trades there was around a particular level. I don't care about that.
+
+decision: 
+
+## The Inner Circle Trader - e17e950bb1075520
+- confidence: 0.45
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Okay, just because you don't see it doesn't mean I'm not looking at it. If you look over here, when that dropped down at 9:30's candle, I'm entering right inside that. So, as it reclaimed bullish fair value gap, relative equal lows, it just stabbed below that, and then when we're here, I'm going long while we're inside that, and the stop loss can be right below there.
 
 decision: 
 
@@ -20832,6 +21444,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3edd82cfc63f0c48
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: Eastern time to 2:00 Eastern time. So, you look for the range in here to give you your first present, which is here. And as you traded into the final hour trading, market rallies up, falls short. Look at the bodies. Failure swing up here.
+
+decision: 
+
 ## The Inner Circle Trader - 4030a3a8cee92781
 - confidence: 0.4
 - testability: partly_testable
@@ -20946,6 +21567,15 @@ decision:
 - assets: NQ
 - timeframe: 1h
 - quote: And then we got to go into a 1-minute time frame. Okay, and I'll show you the business. So price climbed overnight reaching back towards that 1-hour buy side imbalance, sell side inefficiency. And when we opened at 9:30 right there. We ran above relative equal highs and towards that buy side imbalance, sell side inefficiency on the hourly chart.
+
+decision: 
+
+## The Inner Circle Trader - 4f504140d35ac2be
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: We're zoomed in now. And I want you to see how see all these highs here are just falling short of this area right in here. This ci bounce buy side in efficiency. minor buy side liquidity here. The market stays in this consolidation.
 
 decision: 
 
@@ -21354,6 +21984,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 8150c358fe16bbfe
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Rallied. Scenario. Here is this buy set bounce sell sign efficiency. I added to it permitting. You see the business there right there.
+
+decision: 
+
 ## The Inner Circle Trader - 829996f5f05afcd4
 - confidence: 0.4
 - testability: partly_testable
@@ -21513,6 +22152,15 @@ decision:
 - assets: PM
 - timeframe: daily
 - quote: So whatever wick shares the range that creates the fair value gap, you're going to have to do some grading on that. And that's what we did here. So buy side falls in line with okay, it looks like we're going to go lower because of this business and we posted relative equal highs. We have a sell pull here and here. These are much more jagged versus look how smooth this is.
+
+decision: 
+
+## The Inner Circle Trader - 9f3ba763aba1ffa3
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: It's a gauntlet. That means you're laying down the gauntlet. I'm going to go long on the belief that this low has taken out sufficient liquidity and then it should go higher to reach into this level here where there would be a breaker. You can use it as a breaker entry. There's lots of times where I use this as a mechanism for turtle soup.
 
 decision: 
 
@@ -21828,6 +22476,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Looking to get short in here and trying to actually get the actual high or the swing high in here, it can be frustrating. And it can force you out of the trade or stop you out. And then you'd have to look for another short entry if you're going to be trying to trade the extreme outside of the SIVI. Now you may be asking, why would you want to do that if you're primarily bullish?
+
+decision: 
+
+## The Inner Circle Trader - cc8556fc1d8d77fb
+- confidence: 0.4
+- testability: partly_testable
+- assets: NQ
+- timeframe: daily
+- quote: So, what I'm going to do is I'm going to just take this off because it's too much going on for the uh for the morning and it's the high that Fairbay got on the daily chart. So, I could be wrong about where it's going to go. It may not go up here and clear out the buy stops up here, which I think is a potential scenario if we start to rally. So, I'm watching this area here. Too smooth.
 
 decision: 
 
@@ -22371,6 +23028,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 04384ad6a49c2836
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: We break lower, come back up into midway consequent corrosion of this gap. We break aggressively lower and this bside balance sell side efficiency should act as an inversion fair value gap as well. It does so here and delivering down into the sellside liquidity and the short-term low over here for good measure.
+
+decision: 
+
 ## The Inner Circle Trader - 049a2e581a21a75c
 - confidence: 0.3
 - testability: partly_testable
@@ -22440,6 +23106,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: All the inefficiencies, beautiful little segments of price action. And the market drops off precipitously. As you'll see, that's the same divergence on the SMT breaks aggressively lower, taking out that sellside liquidity pool. That sellside liquidity pool trading down into as I mentioned X. We were up here.
+
+decision: 
+
+## The Inner Circle Trader - 0cef53efa770943c
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, buying, stop here, target here. There's a little entry carrot symbol that shows you where my entry was on this candlestick. And now I'm going to hover over top of this one here, and you'll see that it shows me and exiting the long trade here at that level there. It spends a little bit of time right there and then folds, and goes right down to that daily bullish fair value gap.
 
 decision: 
 
@@ -22605,6 +23280,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 21e59ca3a70ad87e
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: relative equal lows, excuse me. And looking back at 7:00, we opened here. So, where's the buy side here? So, it rallied up, ran above that. There's me entering at that high and inside of ver gap.
+
+decision: 
+
 ## The Inner Circle Trader - 2354f9bc5e873834
 - confidence: 0.3
 - testability: partly_testable
@@ -22665,6 +23349,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Like you look at like this. Normally, if it's bearish, when it trades up to here, it starts to sell off and send it lower. But if it's bullish, like we were looking at earlier, this if it can trade above it, it becomes an inversion fair value gap.
+
+decision: 
+
+## The Inner Circle Trader - 2c7beecf0e8d2604
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: And because I've done something early in the day, I've patted myself out. I would be willing to risk 75 50 to 75% of whatever I earned in that light-handed trading to leverage into what I think is the real move in the afternoon.
 
 decision: 
 
@@ -22776,6 +23469,24 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 372f79b17dbd005f
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: It's going to flip over and run at the very minimum here. Now, it at worst, it could have went just above here and then came back and it filled in or gave an institutional order flow entry drill on any fair value gap from that low up to that point.
+
+decision: 
+
+## The Inner Circle Trader - 39e0cf531b9b7b81
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: It's good. It's good. The buy side and sell side sell side inefficiency here, that's your silver bullet. And this is institutional order flow entry draft right there. And that price running higher tells you that we're moving higher.
+
+decision: 
+
 ## The Inner Circle Trader - 39f9999376a8e70e
 - confidence: 0.3
 - testability: partly_testable
@@ -22800,6 +23511,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: That's now we're below. So it's inversion fair value gap and we drop down hit an order block here bullish should order block rallies up falls just a little bit short of the upper quadrant at uh 1.17550 and then it breaks lower notice the bodies are staying in the lower half of this old daily fa then it gives up the ghost breaks lower comes right back up into an old inefficiency here so when
+
+decision: 
+
+## The Inner Circle Trader - 3a57d81cf4feb8de
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, where's the buy side here? So, it rallied up, ran above that. There's me entering at that high and inside of ver gap. Yeah, anchored the right way. All right, you can see that's the business there.
 
 decision: 
 
@@ -22884,6 +23604,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 453df53131a44354
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: and you let it go and you trust that you'll find another setup or and this is my hope that you'll learn a lot of the continuation patterns that I teach with PD race like volume imbalances um mitigation blocks institutional or entry drills you know that that type of thing that's why it's beneficial for you to know like month four's content in my core content mentorship lessons
+
+decision: 
+
 ## The Inner Circle Trader - 459d30c946d2763b
 - confidence: 0.3
 - testability: partly_testable
@@ -22917,6 +23646,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Daily chart on the left, one minute chart on the right. So we have this premium wick highlighted with these gradient levels. We have a buy side and balance also efficiency fair value gap with the gradient levels added to it as well. Then we have a buy side and balance sell side efficiency busy fair value got there as well. And then we have a discount wick with gradient levels on it.
+
+decision: 
+
+## The Inner Circle Trader - 4957946411edde4a
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: consequent encroachment of that bullish fair gap. Okay. And once price rallied out, the stop loss was raised up and saw you saw where it was at uh at the time of the recording of this presentation here. Then it rallied above Asian sessions two days ago. Asian sessions first% of every bag gap.
 
 decision: 
 
@@ -22962,6 +23700,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: 9:00 session close. So now between 7:00 and 9:00, that part is done. So now we enter the time when it can become trending. It can start having one directional price runs. But usually it just meanders around until 9:30 and then it kick off and then boom, it starts running.
+
+decision: 
+
+## The Inner Circle Trader - 4d67050042d4d1a5
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: We project that forward at fair value gap. Now, we change its character from that of a sellside imbalance buy side in efficiency which is going to be used to sell off further to get down to our target. But now, when the market has done our target, it's going to consolidate and trade above it. Now, it changes its character. Its initial bearish character now becomes bullish.
 
 decision: 
 
@@ -23043,6 +23790,24 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Original consolidation. Smart money reversal. Low risk sell. First stage distribution. Second stage redistribution.
+
+decision: 
+
+## The Inner Circle Trader - 571f03d7718a402d
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Here's model 2022. fair value gap breaks lower trades to PM session first present the fair value gap that's always low hanging fruit and then it trades to the low of it attacking the sell side here and then just just extrapolates to the downside right folks I know some of this might seem complex convoluted you know excessive I'm not going to apologize for that because the results that
+
+decision: 
+
+## The Inner Circle Trader - 58c0685549ef45fc
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: It's good. The buy side and sell side sell side inefficiency here, that's your silver bullet. And this is institutional order flow entry draft right there. And that price running higher tells you that we're moving higher. But this candlestick right here, what I did with Thursday of last week's daily premium wick, we're going to do the same thing right here.
 
 decision: 
 
@@ -23163,6 +23928,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 70187566e45a9a28
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: And that's that's this area over here. And in the afternoon I did a one-for-one risk. Um took some of the profit that was over here, risked it here, and then added to it here for sell side there, and there you go. So uh with the positions from Monday morning, Monday afternoon, and then Tuesday's morning and Tuesday's afternoon, it's 103,000.
+
+decision: 
+
 ## The Inner Circle Trader - 722abf455f085668
 - confidence: 0.3
 - testability: partly_testable
@@ -23208,6 +23982,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 78edcf290af5f23e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: I'm going to show you which will be obvious when we get here. And there is this morning's setup right here. So, we have that low taking up the sell side with this stab below it. So right away whenever I'm looking for a stop run and I have a bias that's bullish or bearish in this case told you we've been looking for higher prices as long as that daily yellow fair gap doesn't have a close below it.
+
+decision: 
+
 ## The Inner Circle Trader - 7b47552412075796
 - confidence: 0.3
 - testability: partly_testable
@@ -23244,6 +24027,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 7e679c764cc8e9cd
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Okay, so this is the gauntlet. It's a very specific fair value gap inside of a price run of a bullish breaker. So, it's the very lowest first sell-side imbalance by side inefficiency. It has to be the sibi. Okay?
+
+decision: 
+
 ## The Inner Circle Trader - 8062d37fa445b50e
 - confidence: 0.3
 - testability: partly_testable
@@ -23268,6 +24060,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: So if it can go down here and be partly unfilled that's actually a a positive. Perfect if it doesn't never goes back down in there but you always got to give an opportunity for institutional order flow entry drill. Which is ideal when it's really really bullish you don't get half of the the the gaps or imbalances filled.
+
+decision: 
+
+## The Inner Circle Trader - 83fd65a9816773f3
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, we're going to moving in to a little bit more of the morning session here. We project that forward at fair value gap. Now, we change its character from that of a sellside imbalance buy side in efficiency which is going to be used to sell off further to get down to our target. But now, when the market has done our target, it's going to consolidate and trade above it.
 
 decision: 
 
@@ -23727,6 +24528,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: We trade lower then back up into the fair value gap. It's bearish. Then we sell off purposely taking out that low. You can see that fill was right there. And then targeting that.
+
+decision: 
+
+## The Inner Circle Trader - cbb9caae5cb1a2bb
+- confidence: 0.3
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: But I just gave you both scenarios that would give me, I guess, the narrative I would operate under if we gap in a lower gap opening. We're looking for that low and that low for the sell side resting below that to remain bullish. I don't want to see it below that low.
 
 decision: 
 
@@ -24288,6 +25098,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 17cb39fb4e0c099e
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Do we have a candle that leaves that low and goes back higher on one singular pass higher? So we have a sell off at least one minimum u number of candles at least one below and then leading it. Well we have one two and then here we have the big buy side sell side efficiency. So, we have Cibby, inject the venom, run away from it. So, here's the two fangs.
+
+decision: 
+
 ## The Inner Circle Trader - 187b8e283aa83b4c
 - confidence: 0.25
 - testability: partly_testable
@@ -24720,6 +25539,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 3e4a3c13cd4e84d1
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, 7:00 in the morning to 9:30, that 90-minute window, we're spanning from the 9:30 opening bell back to 7:00. Where is the pools of liquidity? If you target those, you don't need anything else in ICT's repertoire. You don't need anything else. You don't need new week opening gaps.
+
+decision: 
+
 ## The Inner Circle Trader - 3ed3481958924cfb
 - confidence: 0.25
 - testability: partly_testable
@@ -24843,6 +25671,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Rallies back up to a balanced price range. What makes this a balanced price range? Buy side imbalance sell side efficiency. Sell side imbalance buy side inefficiency. They share the same range.
+
+decision: 
+
+## The Inner Circle Trader - 4905ed13665017c9
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Okay? Now, I'm going to hover over top of both of these arrows so you can see the execution placement. But here's the liquidity after taking this larger pool of sell side there and there at the opening bell. So, I'm watching this candle. It opens, trades below these two equal lows, and as soon as it trades back up into this area here, I know what it's doing.
 
 decision: 
 
@@ -25422,6 +26259,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 749b59e7788b7671
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: But the stop goes immediately right below this by one tick. So, buying, stop here, target here. There's a little entry carrot symbol that shows you where my entry was on this candlestick. And now I'm going to hover over top of this one here, and you'll see that it shows me and exiting the long trade here at that level there.
+
+decision: 
+
 ## The Inner Circle Trader - 74ab5113fca8fed6
 - confidence: 0.25
 - testability: partly_testable
@@ -25446,6 +26292,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: Cuz if it does, once it gets there, then I'm going to load the boat. Start sending in the infantry. You know, start selling short. And again, these are all 1-second candlesticks. So, the entire high and low.
+
+decision: 
+
+## The Inner Circle Trader - 77a48d34c0bccd62
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: All right, you can see that's the business there. So, upper quadrant of that and the old high and the market dropped off aggressively. Um, right in here, the initial stop loss was half of this wick wick right here. Okay. And there's the entry and the market breaks lower.
 
 decision: 
 
@@ -25482,6 +26337,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So, it's it's trying to explore key levels and you can't get any more you know key then inside this inefficiency on the daily chart. And we have a nice little low right here. So, this will be labeled sell side. Minor sell side liquidity. >> bread and more.
+
+decision: 
+
+## The Inner Circle Trader - 7a6c10baca2e1bbd
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Um, right in here, the initial stop loss was half of this wick wick right here. Okay. And there's the entry and the market breaks lower. Consequent encouragement doesn't get back to consequent encouragement. Works the lower half.
 
 decision: 
 
@@ -25563,6 +26427,15 @@ decision:
 - assets: NQ
 - timeframe: -
 - quote: There's that, okay? So, if you look right in here, you'll see that's the fill. Now, because of that I have to have now a stop loss that's just above this wick. Why? Because it's gone to a key level.
+
+decision: 
+
+## The Inner Circle Trader - 832af08deb6be118
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: That's what this price engine does. There is absolutely one algorithm on every instrument that is delivering price. It's not buying and selling pressure. It's this engine that keeps pushing, offering higher prices. No matter how many people want to sell it, that's going to keep ticking and keep ticking, keep ticking, offering higher prices.
 
 decision: 
 
@@ -25746,6 +26619,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 9af083fca8710246
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: So, what is that going to do? That's going to lull you into and prime you to be a buyer until we get up and hit that level. When in fact, what they're doing is they're selling into that in smaller blocks as it's going up there. But right before it gets close enough, they pull that order away. That's spoofing.
+
+decision: 
+
 ## The Inner Circle Trader - 9b09b47c574e4dc5
 - confidence: 0.25
 - testability: partly_testable
@@ -25797,6 +26679,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So it's utilizing the change in the state of delivery right there. That's not a demand zone. [laughter] It's a very specific price and it hits it and runs aggressively clearing this high and the buy side here and rips all the way up into the high of that daily bearish bag I just showed you. It's shaded in pink.
+
+decision: 
+
+## The Inner Circle Trader - 9d6d057fe00ded22
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Sorry, but that's perfect. That's an algorithmic price delivery signature, proving to you that the buying and selling pressure did not dis- agree to stop right there and agree and say that's the lowest this the kittens want to go and it's going to higher from there.
 
 decision: 
 
@@ -26664,6 +27555,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - e506c71f885d2a5a
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: I would have showed you it. But the stop goes immediately right below this by one tick. So, buying, stop here, target here. There's a little entry carrot symbol that shows you where my entry was on this candlestick. And now I'm going to hover over top of this one here, and you'll see that it shows me and exiting the long trade here at that level there.
+
+decision: 
+
 ## The Inner Circle Trader - e61fb38892aad902
 - confidence: 0.25
 - testability: partly_testable
@@ -26841,6 +27741,15 @@ decision:
 - assets: -
 - timeframe: weekly
 - quote: If it fails to get there, like say this level was a weekly high. It's not, but I'm saying this is say it was. If it can't get there, you can put a sell stop order. Like for instance, you're long, that would be an area we could trail a stop loss to get you out and lock you in to some kind of a profit and not let it erode that open unrealized profit.
+
+decision: 
+
+## The Inner Circle Trader - f94e0cab91f6973a
+- confidence: 0.25
+- testability: partly_testable
+- assets: NQ
+- timeframe: -
+- quote: Think about that. It's It's interesting, isn't it? You're going to tell me that's buying and selling pressure. Everybody that doesn't follow what I teach somehow agreed to be buying and selling to afford the opening price and the closing prices of these two candles to reflect the respect of that Tuesday PM session first value. You're you're going to push real hard to to make that argument.
 
 decision: 
 
@@ -27951,6 +28860,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 5aa8980a159b8ae0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So you want to make sure you denote your your first one of the week like this. So it kind of stands out no matter what. And then it runs up in there's the exit right there. So just a really nice little uh wait and see. Wait until it gets down to a discount range.
+
+decision: 
+
 ## The Inner Circle Trader - 5aad06d38ef960fe
 - confidence: 0.2
 - testability: not_testable
@@ -28293,6 +29211,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 76ffa727ce710192
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: drops down, injects the venom into sell stops here, accumulates those cell stops, and then breaks higher. You have to have a cibby first and then a bissy leaving it or it's not a venom. You got to enter below the second candle closing price or it's not a venom. Okay? And ultimately the price, you know, starts to run up as I mentioned.
+
+decision: 
+
 ## The Inner Circle Trader - 780c6e2f8a8f38f9
 - confidence: 0.2
 - testability: not_testable
@@ -28326,6 +29253,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Because it's outside the scope of this buy side imbalance sell side inefficiency. You got to include that volume imbalance that's there. The two buy means here. This open is slightly higher than that candlestick's close. So, this candlestick is the last one we spent time outside of it.
+
+decision: 
+
+## The Inner Circle Trader - 7d2be62b64c9f04b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So that's what we're seeing this year. Gap risk. Gap risk is where we settled previous day and then when we open up, are we settled and we open up? Are we settled when we open up? So we're seeing lots of big gaps like this.
 
 decision: 
 
@@ -28605,6 +29541,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: You may have been long and you probably thought that level or maybe all-time highs were going to be hit and you never got your limit order off. And maybe came back and stopped you on a trailing stop or stopped you at your entry. This is where using a sell stop as an entry mechanism works.
+
+decision: 
+
+## The Inner Circle Trader - 9122271df407c9f7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So just a really nice little uh wait and see. Wait until it gets down to a discount range. Wait for the sell off when you're bullish. Look for your entry models. And if you were not going to use um the venom type model in here, you could have used a inversion fair value gap right here.
 
 decision: 
 
@@ -29382,6 +30327,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - ca741633cedadff2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You go on here on YouTube channel and and look up Venom example and you'll see me explaining what I just showed you here. Uh it's just a another form of using a deferred entry on a turtle suit long or turtle suit short. You don't have to be in there where the actual stop hunt is occurring.
+
+decision: 
+
 ## The Inner Circle Trader - cbcef5026e06c309
 - confidence: 0.2
 - testability: not_testable
@@ -29886,6 +30840,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - fba615482a6d0f4c
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The Venom model is on the five-minute chart. So, that's the reason why I framed it with the five minute candlestick for liquidity purposes. Running my stop down below the candlestick that pierces back above the low target. So, again, same thing. drops down, injects the venom into sell stops here, accumulates those cell stops, and then breaks higher.
+
+decision: 
+
 ## The Inner Circle Trader - fcaae874153c13e6
 - confidence: 0.2
 - testability: not_testable
@@ -29985,6 +30948,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 01814b3065124850
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Okay. And you can see how it used first value gap in the 315 to 345 macro finally hour trading. [Music] And here's that sell side runs below leaves it. Now, if I was going to use the one minute chart, I would had the benefit of looking for an o opening of a new long position at that closing price or less, which would have been offered to me here. May have may have missed it here.
+
+decision: 
+
 ## The Inner Circle Trader - 018b522955d8567b
 - confidence: 0.15
 - testability: not_testable
@@ -30072,6 +31044,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: The that we spent so much time in here. Treat this like a big trading range, okay? I'm not a breakout trader, but when this finally leaves it, it's going to be a lot of energy that follows behind it and that'll propel down to at least half gap. >> Well, it should be very strong, long black stretched out candles to the downside. That's what I expect to see.
+
+decision: 
+
+## The Inner Circle Trader - 0b3ddc9314b49bbe
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Consequent cursor in here and it's staying obviously away from the lower half and the market rallies up. Now you can do several things in here. You can use the volume imbalance in here as an entry there and then or this was your catalyst saying okay we are now turning higher. So now we can attack these relative equal highs over here into the PM session. Use the first percent gap as a long here.
 
 decision: 
 
@@ -32721,6 +33702,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 106db98644d113d7
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Uh my entry was just simply just getting in trusting that the the information that I've outlined thus far as it relates to the Venom model would stand true and you can see it tested out.
+
+decision: 
+
 ## The Inner Circle Trader - 107e87cd3aed1090
 - confidence: 0.1
 - testability: not_testable
@@ -35133,6 +36123,15 @@ decision:
 
 decision: 
 
+## The Inner Circle Trader - 841cb717f84e26c2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Extend out in time and you want to see price start to rally up and you can see right there. I'll draw it out right now. So, you're going to have to defer your entry until a time that the market has proven to you that has turned around. Actually, this is going to look different. So, let me take this uh border white and we'll do a background color of inversion.
+
+decision: 
+
 ## The Inner Circle Trader - 842bbc66ade8dc4b
 - confidence: 0.1
 - testability: not_testable
@@ -35238,6 +36237,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: I want them to leave because those are the people that are never going to get it, even with the five-minute trader versions that people sell through learning from me and then going out there and creating their little, you know, sub communities and then talk smack about me and and try to, you know, make you feel like you're part of the in-crowd that's found their way
+
+decision: 
+
+## The Inner Circle Trader - 8717533475bc55b8
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And getting out on the high candle as it pokes above this high and this sells at a bounce by sign efficiency. Aiming for that. There's my exit right there. There you go. And let's go into a one minute chart.
 
 decision: 
 
@@ -82725,6 +83733,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - fbed58768a37e40b
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: If you haven't heard about this before, then I have made a video about it. Or a large gap down of between 3 and 15%. So, when we encounter one of these signals, we don't buy the stock. What we do is we set an alert for 20% below the signal price. If the stock reaches this price within 1 year, then we will buy the stock and we'll set a profit target of 5 to 10%.
+
+decision: 
+
 ## Simple Swing Trading - 12597ad6194e626c
 - confidence: 0.55
 - testability: partly_testable
@@ -82752,6 +83769,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 5c0381e99c95eeee
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Let's have a look at some example swing trades I did. This is Tritax Big Box, a UK listed REIT. So, I bought on I think this was a 50-day low. So, I bought here around here on this green candle and I sold here for about 5% profit. This is an ETF I bought, US insurance companies, a UK listed ETF.
+
+decision: 
+
 ## Simple Swing Trading - 7ed391b2e2e796f5
 - confidence: 0.45
 - testability: partly_testable
@@ -82770,6 +83796,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 143f3c5d614d6033
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So, when one of these signals appears, we set an alert for 20%below the signal price. So, that's the price of each of these. And we don't yet buy the stock. If our alert is triggered within 1 year, then we buy the stock. We then set a profit target of between 5%and 10%.
+
+decision: 
+
 ## Simple Swing Trading - 1478d48f9ef2d625
 - confidence: 0.4
 - testability: partly_testable
@@ -82785,6 +83820,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: So in conclusion, it's kind of looking good for BTFD bots, and I'll keep testing them with real money. I am focusing on the best entry signals now from all my back testing and real money tests. So so the good ones are large gaps down, super oversold, super duper oversold, mega dump, which is the original rate of change indicator, and rate of change, which is a new one.
+
+decision: 
+
+## Simple Swing Trading - 1da7074c3fe906cd
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: And we don't yet buy the stock. If our alert is triggered within 1 year, then we buy the stock. We then set a profit target of between 5%and 10%. So, stock picking is really important with this strategy. So, it works a lot better with quality stocks or ETFs.
 
 decision: 
 
@@ -83031,6 +84075,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 287c60ff218a1ce7
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So, what advice signals I use? I started with 52-week lows. Then I started buying 50-day lows. So, I did a bit more back testing and I did realize that Williams percent R is also a good signal. So, when it's less than minus 90, I will buy a stock.
+
+decision: 
+
 ## Simple Swing Trading - 534a79a0fc781701
 - confidence: 0.25
 - testability: partly_testable
@@ -83055,6 +84108,24 @@ decision:
 - assets: NFLX
 - timeframe: -
 - quote: I just bought Netflix. It's the first time I've ever bought this stock. I was a little bit wary of buying up here, but I think it will come good. Shall we look at Nvidia? I'm sure that's gapped down quite a bit.
+
+decision: 
+
+## Simple Swing Trading - 8f11aa1b70d75895
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: I have mechanical entry criteria, so that eliminates any thinking or guessing. You You have to use up here at all. As I said before, I was buying 52-week lows, 50-day lows, and I have a couple of other strategies. So, you don't have to think about entries at all. I didn't sell anything in any of the panics.
+
+decision: 
+
+## Simple Swing Trading - 97b16e3c4dfe465c
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: And the entry signals, we're going to buy everything that's in my database. We'll set a limit sell order for 7 and 1/2%. And if it doesn't sell in 90 days, we'll just sell it. So, this is my new time-based stop loss system. There are just under 2,500 stocks and ETFs in my database, so there's plenty to choose from.
 
 decision: 
 
@@ -83112,6 +84183,24 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 0c491d74bb966563
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Swing trading is much easier if you follow a trend, like a long-term trend here. So, we'll normally have a very high success rate with a stock like this simply because the stock is going in our direction. So, why do I choose 5.5% profit target? Why not 10% or 20% or even 50%? So, a lower profit target is much more likely to be achieved.
+
+decision: 
+
+## Simple Swing Trading - 118c9c8d58858f08
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Then I started buying 50-day lows. So, I did a bit more back testing and I did realize that Williams percent R is also a good signal. So, when it's less than minus 90, I will buy a stock. I've also done a bit of experimentation with gaps down. Uh this is an interesting one and I'll try and make another video about this.
+
+decision: 
+
 ## Simple Swing Trading - 149c5dfb7425cc67
 - confidence: 0.2
 - testability: not_testable
@@ -83148,6 +84237,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 248341e1ea89054b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And we have an 87% win rate. Actually, I'll put the profit target down because it's so cheap to deal ETFs in the UK, there's no stamp duty to pay. I normally go for a 5% profit target. So, there look we have a theoretical 93% win rate. If you think backtesting's not very good, I do actually have a 94% win rate with real money in ETFs.
+
+decision: 
+
 ## Simple Swing Trading - 2cf0b092ad64cae7
 - confidence: 0.2
 - testability: partly_testable
@@ -83163,6 +84261,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, a red candle is a down day when the close price is lower than the opening price. Easy, huh? So, how many red candles before we can buy? And does it even matter how many red candles there are? Let's do some research.
+
+decision: 
+
+## Simple Swing Trading - 418da673c3cdb802
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It has, however, recovered. So, if you held on long enough, this one would have been pretty profitable. We would have made just under 10% buying there. Of course, if you use stop losses, you would have been horribly stopped out here for about 10% loss, only to see it climb back up again. That's not a bad one.
 
 decision: 
 
@@ -83226,6 +84333,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 6% is my current favorite target. It's usually achieved quite quickly and gives a good return after dealing costs and currency fluctuations, etc. Once I bought stocks, I don't tend to look at the underlying holdings. I just let them do their thing. Incidentally, of all the buy signals, the gaps down are most time sensitive.
+
+decision: 
+
+## Simple Swing Trading - 720ce58fc6186304
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So first of all, what is my trading strategy? Let's have a look. So I buy oversold stocks and ETFs at a specific entry signal. I hold them for a fixed profit and I don't use stop losses. There's absolutely no panic selling.
 
 decision: 
 
@@ -83319,6 +84435,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 8c1bd4dfb227bd1b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, the recovery will be marked by the rate of change turning positive. Once we see this, we buy the stock and we wait for a small swing trade bounce. In the intro, those results were from seeking a 7.5% profit target. It can also be used for longer-term entry at a really bargain price. So, here's an example and this is the Polaris stock.
+
+decision: 
+
 ## Simple Swing Trading - 902cb92fbd34e3c1
 - confidence: 0.2
 - testability: not_testable
@@ -83343,6 +84468,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, five candles in a row only occurs about 2.4% of the entry signals. And 10 red candles in a row is extremely rare. So, only 0.1% of entry signals. So, if we were to combine 9 to 13 red candles in a row, we would get 0.41% of the entry signals would be those. So, that's kind of rare, but it is just under one in 200 signals.
+
+decision: 
+
+## Simple Swing Trading - 957b2f480a88921b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's only approximate. More on that later. And I wager about 20 lb per position. So that gives us about 50 total positions. Each position is about 2% of the portfolio though, so if something goes to zero, then we won't get completely wiped out.
 
 decision: 
 
@@ -83472,6 +84606,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - c2f87d173c62ad0e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is some nice momentum here. So, I am confident that this one would probably end up a break-even or maybe even a profitable one. Ironically, I could have had a nice swing trade here for nearly 6%, but I was seeking a larger profit target. I'll go into this briefly a bit later. So, what did I do right in 1 year of swing trading?
+
+decision: 
+
 ## Simple Swing Trading - c6f4afe05ca53327
 - confidence: 0.2
 - testability: not_testable
@@ -83523,6 +84666,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So I was just testing things out here. So I ended up with a win rate of less than 60%. So the problem here is that I used to get very excited as soon as a trade became profitable and I was selling way too early. So I quickly got over that, and now I don't really look at the underlying holdings in my portfolio. I just focus on buying.
+
+decision: 
+
+## Simple Swing Trading - e8caef9810338ed6
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: There's absolutely no panic selling. If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even. If there's still no profit after 1 year, I'll sell the stock at whatever price is the current price. So once sold, I'll buy something else and then repeat the process. So I started with a small account and I had about 1,000 lb starting portfolio size.
 
 decision: 
 
@@ -83598,6 +84750,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 4284c6673b2ca81c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This one is probably the most useful. This is the new AI model. So, they will generally be low unless we're in a bear market or pullback, and then we'll see some high ones. I haven't seen any high ones lately. We're in a small pullback at the moment.
+
+decision: 
+
 ## Simple Swing Trading - 534a0d80e5f9c08e
 - confidence: 0.15
 - testability: not_testable
@@ -83613,6 +84774,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And it's the same for the profit or expectancy. And surprisingly, the CAGR is a lot higher on those as well. So I haven't bought quite so many low risk. Most everyday stocks have a medium score. So the low ones are somewhat rare.
+
+decision: 
+
+## Simple Swing Trading - 69a831a1a3bfc4cf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hopefully, there won't be any cheating this time. ML8 is a generalized additive model, GAM for short. This is a different machine learning technique, and I found it's better for scoring certain entry signals than others. Both of these are quite bearish now, and we will only see high rated signals in a bear market or a sharp pullback.
 
 decision: 
 
@@ -83697,6 +84867,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - be9a2fa105bd3ad6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's the same as ML5 was using. Hopefully, there won't be any cheating this time. ML8 is a generalized additive model, GAM for short. This is a different machine learning technique, and I found it's better for scoring certain entry signals than others. Both of these are quite bearish now, and we will only see high rated signals in a bear market or a sharp pullback.
+
+decision: 
+
 ## Simple Swing Trading - c426253387c0e935
 - confidence: 0.15
 - testability: not_testable
@@ -83742,6 +84921,33 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - e08048b3dc9a5e36
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we are now 100%profitable over this time range. So, to conclude, the super oversold strategy can be super optimized. I'll build these findings into btfd-bot.com so that it highlights really attractive potential entry points on stocks. So, I'll carry on researching swing trading, especially swing trading of oversold stocks. I do have a video about the rate of change indicator.
+
+decision: 
+
+## Simple Swing Trading - e8c6083df2fe4269
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, let's look at some performance over time. We use the same strategy as before. For accounting reasons, profit and loss is booked the week that the stock was bought, not when it was sold. So, if you're looking at the dates of financial crashes and pullbacks, then they will have been shifted a little bit. So, here are the results.
+
+decision: 
+
+## Simple Swing Trading - 00be212f649321d5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All the others, we would have picked up dividends. So, really these losses would probably have been break even or even profit. If you're more into scalping, then you could just set a fixed profit target. And this is what I do. I just use limit sell orders so I can automate selling.
+
+decision: 
+
 ## Simple Swing Trading - 010912567c7746c0
 - confidence: 0.1
 - testability: not_testable
@@ -83769,6 +84975,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 07ab1d30f22d0ccd
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Uh this is an interesting one and I'll try and make another video about this. And when do we sell a stock? I sell a stock when it has bounced 5 to 10%. The good thing about this is it allows me to fully automate the selling. So, I use limit sell orders and I set them when I buy the stock and then I don't have to do anything about selling.
+
+decision: 
+
 ## Simple Swing Trading - 0ecde8f3087989f3
 - confidence: 0.1
 - testability: not_testable
@@ -83787,12 +85002,48 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 1a8dabfa4616340c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's way too many trades, but I have generated an awful lot of data, and I'll start info dumping a bit more of it on this channel. So, going forward, what do I need to focus on to get better? I changed the main entry signal, so I'm using Williams % R and also gaps down. I made a video about Williams % R, so go check that out. I'm doing a lot more fundamental analysis to screen out poor stocks.
+
+decision: 
+
+## Simple Swing Trading - 2353cf55df3643d7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That includes the great financial crash in 2008 and the COVID crash of 2020. It's also had a great record on Pepsi. It made us avoid the unexpected crash in 2023 and identified a really good entry point in 2024. It's been pretty good on Exxon, too. We've had eight profitable swing trades and only one break even.
+
+decision: 
+
 ## Simple Swing Trading - 30627d94bf2e1aae
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: Recently this has happened in France and Brazil. I bought both country ETFs and they both sold for really good swing trade profits. Another good time to buy can be when stocks are in the news for all the wrong reasons. And just recently Nvidia has been in the news for all the very wrong reasons.
+
+decision: 
+
+## Simple Swing Trading - 3a56e956ed2734eb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Of course, that includes the 2022 bear market. And the entry signals, we're going to buy everything that's in my database. We'll set a limit sell order for 7 and 1/2%. And if it doesn't sell in 90 days, we'll just sell it. So, this is my new time-based stop loss system.
+
+decision: 
+
+## Simple Swing Trading - 412adec3fe944f2a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't really have enough stocks for these. And again, I only trade oversold stocks. So, if you're telling me, "Oh, technology is really good for swing trading." Well, I only buy oversold things, so maybe it's not quite so good for that. So, let's look at some performance over time. We use the same strategy as before.
 
 decision: 
 
@@ -83805,6 +85056,24 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 5596619f80bba597
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't have UK stocks on there. So, you just need to go to btfd bots.com and then there's this panel here with the recent buy signals. Obviously, do your own research before you actually buy them. So, we just had a super oversold for Booz Allen Hamilton. This one is so ridiculously oversold now.
+
+decision: 
+
+## Simple Swing Trading - 58d065dc8b8c1e81
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I sell a stock when it has bounced 5 to 10%. The good thing about this is it allows me to fully automate the selling. So, I use limit sell orders and I set them when I buy the stock and then I don't have to do anything about selling. It will automatically sell for me. So, here are the results.
+
+decision: 
+
 ## Simple Swing Trading - 6198d31cb55f6181
 - confidence: 0.1
 - testability: not_testable
@@ -83814,12 +85083,30 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 631b9b1a32b4f7d9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And we'll back test buying oversold stocks and ETFs from 2021 to 2026. Of course, that includes the 2022 bear market. And the entry signals, we're going to buy everything that's in my database. We'll set a limit sell order for 7 and 1/2%. And if it doesn't sell in 90 days, we'll just sell it.
+
+decision: 
+
 ## Simple Swing Trading - 66666c5cbb1dc63f
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: That's way more than the S&P 500. So BTFD bot has to take most of the credit. Can you guess where I started scoring my entry signals? It was right about here. So there's a few things I want to talk about because I have been working day and night on BTFD bot.
+
+decision: 
+
+## Simple Swing Trading - 6d2507e01c588c59
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, if you were scanning for a 20% fall, then you would have found this one. So, you could have entered when the coast was clear, and it started climbing the wall of worry back up again. A major problem with Mega Dump is it can be really stressful buying stocks when they crash and burn. A big example is right now, I've been buying quite a few software stocks. I don't know if you have.
 
 decision: 
 
@@ -83868,6 +85155,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - 7c9163d8fbff5d03
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Whereas these are probably about 5%. It's really apparent on the drawdown, and all my machine learning algorithms are really good at finding the trades where we'll have generally a lot less drawdown. So, we need to be buying these ones, really, and discarding these. So, then we'll have a drawdown average of probably about 6 or 7%. Whereas here is between like 8 and 12%.
+
+decision: 
+
 ## Simple Swing Trading - 7e5ca79eed6e2678
 - confidence: 0.1
 - testability: partly_testable
@@ -83901,6 +85197,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So, has anything changed? So, as you can see, everything is still largely red. And red is bad if it comes to buying oversold stocks because it means that most sectors are overbought. It reckons that biotech is currently oversold, but it's not particularly oversold. I would like to see this 80% or ideally 100%.
+
+decision: 
+
+## Simple Swing Trading - 88a32b77497f1628
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I've got quite a large holding of this one, so I believe it will bounce. And I'll see if there's any others. Pool Corporation, I've been buying this one. Uh Clorox, this one has been very oversold at the time of recording. So, Pool Corporation does have a good record, so they've all the previous ones have worked, so no reason to think that this one won't bounce back up.
+
+decision: 
+
+## Simple Swing Trading - 9008bbba6973b834
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, we're really underwater at the moment. But, obviously I don't just buy tech stocks. I will buy other things. So, let's do financials. They've done somewhat better.
 
 decision: 
 
@@ -83946,6 +85260,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: This is for technical analysis and it should find us really good chart patterns. It's scored on a similar percentage scale to the other ones. So, it is suddenly thinking that data centers are really a good entry point here. So, the AI model is quite conservative, but it does have a high rating here. And the technical analysis looks good as well.
+
+decision: 
+
+## Simple Swing Trading - b0cdef8c7e69736e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I showed Polaris earlier. Let's look at Globe Life in April 2024. So, the mega dump signal is in here, and this massive fall actually was due to a short seller report, which was later discredited. But, look at that. The price went from nearly 130 all the way down to 50.
+
+decision: 
+
+## Simple Swing Trading - b8b8e4fb9ff0450d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, you don't have to think about entries at all. I didn't sell anything in any of the panics. As you saw earlier with the Steve Madden one, I didn't sell that stock or any of the others that went down hideously a load. As I've just shown in the Steve Madden example, I didn't sell even when the stock was plunging and seemingly on its way to zero. I just huddled on for dear life.
 
 decision: 
 
@@ -84003,6 +85335,24 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - dec177a6cb08c200
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I just bought some of this today. But, if the sector is high and AI model is low, then the sector will win. So, at some point, I'll try and put an overall score here and maybe put a description in to say what's good or not so good about this buy signal. So, in summary, I hope I've demonstrated the importance of being in the right sector at the right time.
+
+decision: 
+
+## Simple Swing Trading - e0f253e4bd925239
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Of course, it's not all good. This is about my worst disaster. I had a little phase of buying US stocks in this account, and it went really badly. So, I bought here and then obviously the tariffs news came in. Actually, I think this was a bit before the tariffs.
+
+decision: 
+
 ## Simple Swing Trading - e31dadcbf8d0db4c
 - confidence: 0.1
 - testability: not_testable
@@ -84039,6 +85389,15 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - fbdb4c0b591594df
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We'll set a limit sell order for 7 and 1/2%. And if it doesn't sell in 90 days, we'll just sell it. So, this is my new time-based stop loss system. There are just under 2,500 stocks and ETFs in my database, so there's plenty to choose from. And there aren't a huge number of small caps.
+
+decision: 
+
 ## Simple Swing Trading - fc07cd1af134ebc6
 - confidence: 0.1
 - testability: not_testable
@@ -84057,12 +85416,30 @@ decision:
 
 decision: 
 
+## Simple Swing Trading - ffd953b058734de1
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This generally appears to influence stock prices much more than the chart technicals themselves. And BTFT bot would generally show us a couple of opportunities a year when stocks are on sale. Then we'll see a lot of high-rated entry signals. It's also likely to trigger in bear markets. The only major issue is that it can be too early to the party.
+
+decision: 
+
 ## 投机实验室 - 13d8eea866ea351f
 - confidence: 0.85
 - testability: partly_testable
 - assets: BTC
 - timeframe: daily
 - quote: 因为参与的人越多 图表越可信 他这个账户四年的盈利 百分之九十五都是这两个币赚的 小币只拿千分之一的钱做一做 但他的胜率不高 新手他认为只做比特币最好 第一次做合约 拿三十万韩元就够 亏光了会肉疼 正好测测自己 心态就两条 一是别死抱着一个仓位不放 进场就当这个判断随时会错 二是 FOMO 也就是怕踏空 看别人赚钱就忍不住追 这比恐慌还可怕 防 FOMO 他有个办法 方向拿不准的时候 留三四成资产拿比特币现货 这样涨了就不急着追 跌了也不会慌 他还会看论坛的气氛 涨的时候大家还在担心或等回调 这种行情多半还会继续走
+
+decision: 
+
+## 投机实验室 - 23ace42380278773
+- confidence: 0.85
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 也可能会在突破5分钟高点时加仓 以获得更多的确认和更大的仓位 有时侯很容易错过1分钟的开盘区间信号 那就可以买入5分钟高点或60分钟高点 没有必要第一个入场 因为有明确催化剂的缘故 盈利空间极大 如果这支股票表现良好 在当天的走势中继续加仓也都可以 止损范围只要控制在不超过1倍 或最多1.5倍的日均波动范围ADR 或平均真实波幅ATR的值就可以 好了 娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 以免错过下期更强大的抛物线反转交易策略 祝你早安午安晚安
 
 decision: 
 
@@ -84126,6 +85503,15 @@ decision:
 - assets: BTC
 - timeframe: daily
 - quote: 还经常是另一轮趋势的起点 用高杠杆进行交易的同时 必须要严格控制 每次交易投入的资金比例 分散风险 比如我们有1万美元的本金 准备交易比特币 首先就是要确定投入比例 我们可以规定每次在交易中 只投入总仓位的1% 也就是100美元 接着是选择合适的杠杆 比如20倍 就意味着 每次交易都可以持有价值 2 000美元的比特币 符合入场信号的就可以开仓 单次开仓的个数不要超过3个 每天的开仓次数不要超过10次
+
+decision: 
+
+## 投机实验室 - a37bc881bb458b12
+- confidence: 0.85
+- testability: partly_testable
+- assets: BTC
+- timeframe: 5m
+- quote: 甚至更快达到 如果在盘前或盘后交易中出现巨大的成交量就更好 但这种比较少见 Christian习惯是等第一个1分钟的K线形态完成 并持续观察成交量 如果开盘后立刻出现大成交量 他会在突破开盘区间的高点时入场 很多时候如果他在1分钟高点入场后 也可能会在突破5分钟高点时加仓 以获得更多的确认和更大的仓位 有时侯很容易错过1分钟的开盘区间信号 那就可以买入5分钟高点或60分钟高点 没有必要第一个入场 因为有明确催化剂的缘故 盈利空间极大 如果这支股票表现良好 在当天的走势中继续加仓也都可以 止损范围只要控制在不超过1倍 或最多1.5倍的日均波动范围ADR
 
 decision: 
 
@@ -84558,6 +85944,15 @@ decision:
 - assets: BTC
 - timeframe: 15m
 - quote: 用法是先选一个领先指标出信号 再勾几个确认指标 三根 K 线之内 确认指标也都跟上了 图上才标做多或做空 等不齐这次就作废 比如做 Vegas 的趋势 可以拿半趋势指标当领先 再用一百六十九均线和另一个动量指标当确认 它只管什么时候进 止损还得自己放 照前面 ATR 那个分档来就行 确认指标也别挑算法差不多的 像 MACD 和 RSI 都只用收盘价算 十次里有七次都是一个方向 叠在一起等于数了两遍 这十个指标 有的管进场 有的管止损 有的管方向和位置 各位可以挑两三个管不同事情的配起来用 会比加满一屏幕有用得多
+
+decision: 
+
+## 投机实验室 - f822371d9fe48608
+- confidence: 0.8
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 那么止损范围就不应该超过100 如果止损幅度很大 就要把仓位调小 这些在开仓前就要计算好 确保风险回报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候 如果价格突破了一些关键位置 就可以把三分之一的仓位止盈 锁定这些利润 然后将止损价格移到入场价位置 这就可以关闭风险 剩余部分在跌破EMA10的时候止盈三分之一 跌破EMA20的时候就止盈全部仓位 这种突破策略的潜力非常大 它提供了巨量的风险回报 但是如果你考虑使用这套策略 就要做好低胜率的准备
 
 decision: 
 
@@ -85029,6 +86424,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 00d0a4fc41f0c21e
+- confidence: 0.7
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 这就可以关闭风险 剩余部分在跌破EMA10的时候止盈三分之一 跌破EMA20的时候就止盈全部仓位 这种突破策略的潜力非常大 它提供了巨量的风险回报 但是如果你考虑使用这套策略 就要做好低胜率的准备 也就是说止损的情况会经常出现 据Qullamaggie说 他的胜率只有35%左右 想要提高胜率 也可以用突破策略的变种EP跳空策略 这个策略是Christian目前最常用的策略 缺点就是交易机会会减少 优点是噪音小 持仓时间长 盈亏比极佳
+
+decision: 
+
 ## 投机实验室 - 0c8d4fca181a9cc5
 - confidence: 0.7
 - testability: partly_testable
@@ -85053,6 +86457,15 @@ decision:
 - assets: ETH
 - timeframe: -
 - quote: 亏得只剩三千多 但他没有停 强平完才十几分钟 就用剩下的三千多又开了仓 接着又往账户里补钱 前前后后一共充了十二万五 这就是他全部的本金 之后以太坊开始一路涨 他就一路浮盈滚仓 账面上赚的钱叫浮盈 因为还没卖掉 但可以直接拿去当保证金 再买更多的以太坊 保证金就是开仓时押在交易所的钱 到五月 账户第一次到了一百万 那时候杠杆还只有两倍多 以太坊要跌差不多四成才会被强平 还算安全 但他赚得越多 加得越多 仓位越来越大 杠杆越来越高 六月底七月初以太坊回调 他又被强平过几回 能撑到八月
+
+decision: 
+
+## 投机实验室 - 2b96750ba79d8b3e
+- confidence: 0.7
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 但真碰到一次就是大亏 所以仓位一定要小 二零二五年六月二十四号的 Nano Labs 就是这样 开盘前它宣布要融资五亿美元去买币 股价从十块八毛九 一路拉到了三十四块七 开盘在二十八块九 往上冲了一下就掉头了 一个小时就跌到了二十一块多 成交量也越来越少 Kris 在开盘附近就空了 看到这里 就知道可以接着拿 后面每跌一段他先平一点 弹上去再空回来 一直做到收盘 这时候股价只剩十四块八毛五 差不多是开盘的一半 他这一天赚了一万多美元 那要是开盘以后它不跌 反而从二十块一口气冲到了四十块
 
 decision: 
 
@@ -85497,6 +86910,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 5aa8540ce362aa29
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 优点是噪音小 持仓时间长 盈亏比极佳 通常都会有数倍的收益 EP的核心逻辑是 由一条意外的新闻迫使市场重新评估标的的价值 这就像火箭的燃料 推动价格快速上涨突破震荡区间 大机构入场肯定不会在一天内买完 而是会持续数十天来达到他们的仓位目标 所以最好的EP通常出现在横盘震荡3到6个月以上的标的中 所以观察到这种类型的震荡跳空突破后 我们就要检查导致这次跳空的新闻或催化剂 不同类型的EP包括
+
+decision: 
+
 ## 投机实验室 - 6078deeeea9e182b
 - confidence: 0.65
 - testability: partly_testable
@@ -85521,6 +86943,15 @@ decision:
 - assets: -
 - timeframe: 1m
 - quote: 她说这根阴线要是守不住 价格多半也会去扫最低点 放近一点就少亏一点 止盈分两处 各一手 第一处两万九千二百二 是上面一个大缺口的下沿 第二处两万九千二百六十三 就在午夜开盘价下面 盈亏比是两点六倍 这里也差不多是开盘缺口百分之七十五的位置 九点半一开盘 第一分钟价格就冲过了第一处 她马上把止损挪上来 接着挪到保本 九点三十一分第二处也成交 两手赚了两千七百多美元 前后也就十六分钟 有一笔 A+
+
+decision: 
+
+## 投机实验室 - 70480e8c383e7ef2
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 那这类就要避开 因为第二次EP的成功率通常会比较低 同时需要关注一些重要的条件 比如年同比YoY盈利和销售额增长要达到三位数 中高的双位数增长也可以 有些股票没有盈利数据 但如果它的销售额增长迅猛也可以考虑 表现异常强劲 类似于上世纪90年代末的互联网泡沫时期 最关键的因素是成交量 这是必须关注的核心指标 当标的价格跳空上涨10%或者更多去突破的时候 在开盘附近必须伴随着巨大的成交量 理想情况下 股票在前15到20分钟内的成交量就应该达到近期日均的成交量 甚至更快达到 如果在盘前或盘后交易中出现巨大的成交量就更好 但这种比较少见 Christian习惯是等第一个1分钟的K线形态完成
 
 decision: 
 
@@ -85557,6 +86988,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 一张七全加仓 加到最后 也不能超过总资金的一成 比如账户有五万块 一张最多放5000 刚起步只有1000块的时候 一张只能放100 爆价3毛的护金期权 一手就要300 根本放不下 开赛头半个月 他也确实一手护金都没碰 做的是养化铝 生猪这些期权 账户过了1万才开始做护金 他管止损叫遗损定量 就是开仓钱 先定好这笔最多亏多少 比如1000块买的 最多亏200 到了就砍 不用去看什么支撑压力 走势一不对 就先把仓位至少减掉一半 大部分仓位当天就平掉 另一个原因是结算价 每天收盘以后 雕一所会给没卖掉的期权 算一个价来计账就叫结算价
+
+decision: 
+
+## 投机实验室 - 9dec75e093d8afea
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: 5m
+- quote: 扁平通道 对称三角和下降三角这些形态 那价格突破整理区间的时候就是最理想的买入时机 Christian就是围绕这种典型表现 构建了一套强大的突破策略 突破后的均线EMA10 EMA20 EMA50会从缠绕状态呈现由上而下的多头排列 可以使用5分钟或1小时的收盘价入场 也可以直接关注日线级别的突破 当价格突破关键价位时立刻就买入 仓位分配在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1%之间 不要在单笔交易中出现超过账户1%的风险 不同阶段的风险承受力也可以有所不同
 
 decision: 
 
@@ -85665,6 +87105,15 @@ decision:
 - assets: SPY, QQQ, BTC
 - timeframe: 1m
 - quote: 再加一句 每个数都写上来源和时间 拿不到的直接写拿不到 免得它拿旧数据凑数 比如十三号早上这一份 开头写的是标普 纳指隔夜都小跌 比特币一天跌了百分之三点五 到了七万一千五 中间提醒我 晚上九点半美国公布十月的 PPI 最后一条是 演示账户那笔比特币多单离止损不到百分之一 止损别往下挪 第三级是让它直接做东西 先在设置的功能里 把跑代码和做文件那个开关打开 不开的话 后面这些小工具和表格都做不出来 然后跟它说 做一个仓位计算器 输入账户金额 这笔最多亏多少 进场价和止损价 算出该买多少 等一分钟左右
+
+decision: 
+
+## 投机实验室 - cd0192557643520c
+- confidence: 0.65
+- testability: partly_testable
+- assets: BTC
+- timeframe: daily
+- quote: 构建了一套强大的突破策略 突破后的均线EMA10 EMA20 EMA50会从缠绕状态呈现由上而下的多头排列 可以使用5分钟或1小时的收盘价入场 也可以直接关注日线级别的突破 当价格突破关键价位时立刻就买入 仓位分配在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1%之间 不要在单笔交易中出现超过账户1%的风险 不同阶段的风险承受力也可以有所不同 在资金较小 比如低于一百万美元的时候 风险承受能力可以稍高一些 通常可以将0.5%到1.5%的账户资金用于单笔交易的风险
 
 decision: 
 
@@ -85845,6 +87294,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 他说自己骨子里就喜欢抄底 跌了就想买 涨了就想卖 以前股票涨他就不敢买 总觉得已经涨过头了 后来慢慢改了过来 涨得强的股票也敢买了 而且是在它涨得更强的时候买 现在两样合在一起 就是只买本来就强的股票 但还是会等它回调一下 回得浅就买 不等那种跌一成多的大回调 做多一共分四步 第一步是选股 选股是从板块往下找 先看各个行业的板块 ETF 也就是把一个行业的股票打包在一起交易的基金 有哪个板块突破了横了很久的位置 之后价格一直守在上面 说明这个行业一直有人在买 那就盯着这个板块 然后打开这个 ETF 的前十大持仓
+
+decision: 
+
+## 投机实验室 - 36497db27e6e7f58
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 要是换到现在 他还会再多等几根阴线 等它弹一下再进 第三种就更激进一些 就是一路涨到交易所都要叫停 美股有个规定 股价几分钟之内涨跌得太猛 就要暂停交易 一次至少五分钟 也就是大家说的熔断 有些股票能买卖的数量特别少 用很少的钱就能把它拉到熔断 恢复交易以后接着拉 再熔断 这里面有个坑 专门坑做空的人 每次一恢复交易 股价经常先往下砸一下 很多人以为终于要跌了 赶紧去空 结果它马上掉头 又冲进了下一次熔断 这些人就全被套在里面 Kris 测过 一般连着熔断四五次就能到头 到这个时候 前面空的人已经扛不住 不管多少钱都要买回来
 
 decision: 
 
@@ -86379,6 +87837,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 74cf797c492a3eec
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 就要把仓位调小 这些在开仓前就要计算好 确保风险回报比的合理性 防止盈亏比失衡 在走势爆发5天左右的时候 如果价格突破了一些关键位置 就可以把三分之一的仓位止盈 锁定这些利润 然后将止损价格移到入场价位置 这就可以关闭风险 剩余部分在跌破EMA10的时候止盈三分之一 跌破EMA20的时候就止盈全部仓位 这种突破策略的潜力非常大 它提供了巨量的风险回报 但是如果你考虑使用这套策略 就要做好低胜率的准备 也就是说止损的情况会经常出现 据Qullamaggie说 他的胜率只有35%左右 想要提高胜率
+
+decision: 
+
 ## 投机实验室 - 7ee5cae4528f6b06
 - confidence: 0.55
 - testability: partly_testable
@@ -86475,6 +87942,15 @@ decision:
 - assets: -
 - timeframe: 15m
 - quote: 就要立即止损离场 如果是盘中操作 可以参考小级别的时间图表 比如30分钟15分钟这种 当发现价格站上前一日收盘价上方后 出现了一些头肩底/双底这类形态 或者反弹回前一日收盘价上方之后 出现了买盘的大幅放量 这种也可以说明空头逻辑可能失败 稳妥点就要止损出场 因为当时来看 并不知道哪里是顶 在本身就是强势市场的情况下 如果空头逻辑失效就意味着价格可能继续暴涨 就很容易产生大量损失 尤其是有时候止损单都无法匹配成交 所以止损不能模糊 必须硬性执行并持续观察止损有没有被触发
+
+decision: 
+
+## 投机实验室 - e5c67c94c321763d
+- confidence: 0.55
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 类似于上世纪90年代末的互联网泡沫时期 最关键的因素是成交量 这是必须关注的核心指标 当标的价格跳空上涨10%或者更多去突破的时候 在开盘附近必须伴随着巨大的成交量 理想情况下 股票在前15到20分钟内的成交量就应该达到近期日均的成交量 甚至更快达到 如果在盘前或盘后交易中出现巨大的成交量就更好 但这种比较少见 Christian习惯是等第一个1分钟的K线形态完成 并持续观察成交量 如果开盘后立刻出现大成交量 他会在突破开盘区间的高点时入场 很多时候如果他在1分钟高点入场后 也可能会在突破5分钟高点时加仓 以获得更多的确认和更大的仓位 有时侯很容易错过1分钟的开盘区间信号
 
 decision: 
 
@@ -86610,6 +88086,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 我写了三种方式 各位可以自由组合 第一种止损方式是最贴近 Larry 的想法 就是设置在前高前低附近 也就是多单的止损设置在前一根K线的最低价 空单止损设在前一根K线的最高价 为了避免价格出现假突破或者被轻易扫掉 策略中加入了一个可调参数buffer_multi缓冲倍数 它的作用是在原本的止损价基础上 再额外增加一段缓冲 默认情况下 这个缓冲值等于周期为14的ATR的0.2倍 我们可以根据不同品种和市场波动率自行调整 第二种止损策略是ATR动态止损 策略会计算长度为14的Atr值 再乘以一个可以调节的Atr倍数
+
+decision: 
+
+## 投机实验室 - 386b061d79453b00
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 每笔交易的风险控制在0.25%到1%之间 不要在单笔交易中出现超过账户1%的风险 不同阶段的风险承受力也可以有所不同 在资金较小 比如低于一百万美元的时候 风险承受能力可以稍高一些 通常可以将0.5%到1.5%的账户资金用于单笔交易的风险 也就是如果账户有100万美金 做单一品种的时候仓位就不要超过20万 止损不超过3万 如果预期止损超过这个数的交易机会 最好就不要参与 他的止损通常设置在当日的最低价附近 但是止损的宽度不能超过平均日波动幅度ADR或平均真实波幅ATR的值 也就是如果一支股票的ADR是5% 那么止损的范围就不应该超过5% 如果一支股票的ATR是100美金
 
 decision: 
 
@@ -86802,6 +88287,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 9f71e06a543e7ad5
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: 1m
+- quote: 通常都会有数倍的收益 EP的核心逻辑是 由一条意外的新闻迫使市场重新评估标的的价值 这就像火箭的燃料 推动价格快速上涨突破震荡区间 大机构入场肯定不会在一天内买完 而是会持续数十天来达到他们的仓位目标 所以最好的EP通常出现在横盘震荡3到6个月以上的标的中 所以观察到这种类型的震荡跳空突破后 我们就要检查导致这次跳空的新闻或催化剂 不同类型的EP包括 政治和监管类 比如特朗普赢得选举时银行和加密货币的走势 FDA审批和生物技术类 合同和合作伙伴关系类
+
+decision: 
+
 ## 投机实验室 - a4f3f459da056cf0
 - confidence: 0.5
 - testability: partly_testable
@@ -86910,6 +88404,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - df9e744f95cf63cf
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 也就是说 这些股票往往会先上涨20%到50%以上 然后回调并横盘整理一段时间 接着才会突破启动新一轮的上涨 这是大多数领涨股的典型表现 这个典型表现有两个时间和空间限制 第一个是 在过去一到三个月中的涨幅要在30%到100%之间 上涨部分的持续时间通常是几天到几周 然后就进入到有序的回调整理期 第二个是整理期最好能持续两周到两个月的时间 整理区的价格通常会形成更高的低点 并且价格区间逐渐收窄 越标准越好 这就表示卖方的抛压正在减弱 买方的力量在逐渐增加 如果整理区间的形态在日线或周线图上形成了高紧旗形
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - e3a0f02702bc79fb
 - confidence: 0.5
 - testability: partly_testable
@@ -86943,6 +88446,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: 看到了把握更大 可以多下一点 刚学的人先别做开盘那一段 波动太大 每天的亏损上限 至少要留够两三笔止损的钱 当天赚到了目标就不要再交易 一定不能贪 RSI 从超卖区出来 MACD 金叉死叉 都不能单独拿来下单 隐藏背离可以用同一套来做顺势单 上涨途中回调 价格的低点比上一个低点高 MACD 的低点却比上一个低 指标被打下去了 价格却没跌下去 原来的涨势还要继续 斐波那契从两个低点中间的最高点 拉到第二个低点 后面照做 如果是下跌途中就反过来 还有一种他叫 MACD 失败 这种不常见 他说碰上了就是市场白送钱给他
+
+decision: 
+
+## 投机实验室 - ea56be45e033767c
+- confidence: 0.5
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 一旦抓住 每笔交易都会给他带来巨额利润 他说他的图表中 有成千上万条这样的笔记 他几乎研究了过去所有大涨幅股票的图表 通过对这些图表的深入研究 他发现了一种特定的重复形态 几乎每当一个标的出现大幅上涨的时候 都会在日线图或周线图上形成这种独特的形态 帮他赚到上亿美元的突破策略 EP策略 都是围绕这种形态构建的 这让他走上了极其稳定的盈利之路 稳定到什么地步 2011年到现在 十几年的时间依然高效 接下来我就把它全部泄露给各位 尤其是加密货币圈的币友一定多看几遍
 
 decision: 
 
@@ -87576,6 +89088,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - e7458f6388d476a8
+- confidence: 0.45
+- testability: partly_testable
+- assets: SMCI
+- timeframe: -
+- quote: 五三是可选项 5代表下跌卖空的时间应该是持续5天或者更长时间 这时候如果价格突然上涨 空头可能会恐慌性平仓引发空头挤压 导致价格上涨加速 3指的是至少3名以上的分析师上调合理的价格预估 如果一家公司的基本面突然发生改变 分析师们通常就会提高目标价 就像SMCI公布利好消息后 就有12家分析师立即调高了合理的价格预估 如果你想找到一些更具有爆炸性的走势 那就需要添加一个CAP10乘10的上限条件 也就是要选择市值低于100亿美元的股票 市值小于100亿美元的更容易翻倍或翻几倍 而百亿千亿美元市值的即便有催化剂 短期的涨幅也会很有限
+
+decision: 
+
 ## 投机实验室 - e84787384b423d8d
 - confidence: 0.45
 - testability: partly_testable
@@ -87816,6 +89337,15 @@ decision:
 - assets: AAPL
 - timeframe: -
 - quote: 中文叫看涨期权 你就把它理解成一张锁死买入价的券 举个例子 你手里有苹果 现价两百五十块 你觉得涨到两百八就该卖了 一般的做法是挂一个两百八的限价卖单 然后干等 等到了就成交 等不到就什么都没有 段永平的做法是 卖出一张两百八十的call 当场先收你一笔钱 比如一股十块 两种结局 第一 到期没涨到两百八十 这张券作废 十块钱白揣兜里
+
+decision: 
+
+## 投机实验室 - 7ac984d7128d7ced
+- confidence: 0.4
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 如果价格突破了一些关键位置 就可以把三分之一的仓位止盈 锁定这些利润 然后将止损价格移到入场价位置 这就可以关闭风险 剩余部分在跌破EMA10的时候止盈三分之一 跌破EMA20的时候就止盈全部仓位 这种突破策略的潜力非常大 它提供了巨量的风险回报 但是如果你考虑使用这套策略 就要做好低胜率的准备 也就是说止损的情况会经常出现 据Qullamaggie说 他的胜率只有35%左右 想要提高胜率 也可以用突破策略的变种EP跳空策略 这个策略是Christian目前最常用的策略 缺点就是交易机会会减少
 
 decision: 
 
@@ -88140,6 +89670,15 @@ decision:
 - assets: BTC
 - timeframe: -
 - quote: 价格接下来会怎么走 进场以后 走势跟剧本对不上 哪怕只亏百分之一也要马上砍单 剧本没问题 价格反向百分之三还能扛 到百分之五就要认错 心态开始乱了 也要砍掉 开两倍杠杆的话 亏百分之五就是亏掉账户的一成 亏的时候不能临时改计划 也尽量不要往里加保证金 因为空仓的时候人才最清醒 那时候定的止损才最准 止盈有三种情况 箱体里做的 涨到上沿太贵了就卖 和以前相似的那一段走完了就走 比预想的更快到了目标 也要马上走 拿不准还要不要拿 就先平一半仓位 波段单赚到总资金的百分之五 其实就可以走了 他统计过 拿十天以上的单子 胜率只有三成多
+
+decision: 
+
+## 投机实验室 - 5260cc83d48c3239
+- confidence: 0.35
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: 也可以直接关注日线级别的突破 当价格突破关键价位时立刻就买入 仓位分配在大多数情况下 单笔交易的仓位占账户的10%到20% 每笔交易的风险控制在0.25%到1%之间 不要在单笔交易中出现超过账户1%的风险 不同阶段的风险承受力也可以有所不同 在资金较小 比如低于一百万美元的时候 风险承受能力可以稍高一些 通常可以将0.5%到1.5%的账户资金用于单笔交易的风险 也就是如果账户有100万美金 做单一品种的时候仓位就不要超过20万 止损不超过3万 如果预期止损超过这个数的交易机会 最好就不要参与 他的止损通常设置在当日的最低价附近 但是止损的宽度不能超过平均日波动幅度ADR或平均真实波幅ATR的值
 
 decision: 
 
@@ -89034,6 +90573,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - ba5c5b1a7a385135
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: 连公司都出来发公告 说不知道为什么会涨 这要是拿着过夜 肯定就被套在上面 前面三种都是一天之内的事 后面三种 做的是连着涨了好几天的股票 还是刚才那只十块的股票 这次它连着涨了四天 一天比一天涨得猛 成交量也一天比一天大 昨天最高冲到了四十五 收盘收在四十 那今天最要紧的 就是四十块这条线 因为买这种股票的大多是散户 他们平时要上班 也不看 K 线 就是拿出手机看一眼今天是涨还是跌 这个涨跌 是跟昨天收盘价比的 所以只要还在四十块上面 手机上看到的就是涨 没有人会慌 可一旦跌破了四十块
+
+decision: 
+
 ## 投机实验室 - bb431461f48f19d1
 - confidence: 0.3
 - testability: partly_testable
@@ -89529,6 +91077,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 06a18b02e9b39682
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 如果股价突破关键点位但没能持续上涨 就要迅速退场并重新评估 在入场前 要提前设定一个客观合理的盈利目标 比如预计一支股票会涨40%到50% 那么在上涨到40%后 就要开始逐步减仓 如果股票表现不符合预期 就立即退出 通常表现最好的股票在入场后几乎不会回头 如果走势犹豫不决 也应该尽早离场 本垒打策略是一种动量突破策略 这是一种积少成多的短线方法 经常是持仓3到5天 大概8%到20%的回报就走 标的要选择波动性较低、市值较大的 走势会更平稳可靠
+
+decision: 
+
 ## 投机实验室 - 0765667d9c68809a
 - confidence: 0.2
 - testability: not_testable
@@ -89895,6 +91452,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 也叫结构高点和结构低点 价格涨出前一天的价值区 一直涨到的最高点就是结构高点 后面做多最远只看到这里 结构低点要从涨出价值区的那根 K 线往回找 找离它最近的一根有效阴线 有效就是实体比最长的影线还长
+
+decision: 
+
+## 投机实验室 - 21a69714d411a0ea
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 尤其是前五年涨幅最大 可以用briefing这类网站去找到这些信息 如果一只股票同时满足了MAGNA五三加CAP10乘10 那恭喜你 你找到宝了 这时候就要考虑如何入场 对于强催化剂 可以直接在开盘价买入 如果不确定催化剂的强度 可以观察观察市场反应然后决定是否进场 如果标的涨幅过大 就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10%
 
 decision: 
 
@@ -90780,6 +92346,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 5d96408e74cf7a58
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 比如预计一支股票会涨40%到50% 那么在上涨到40%后 就要开始逐步减仓 如果股票表现不符合预期 就立即退出 通常表现最好的股票在入场后几乎不会回头 如果走势犹豫不决 也应该尽早离场 本垒打策略是一种动量突破策略 这是一种积少成多的短线方法 经常是持仓3到5天 大概8%到20%的回报就走 标的要选择波动性较低、市值较大的 走势会更平稳可靠 美股加密货币都可以 本垒打策略也有一套交易标准 名叫2Lynch 2是指标的不应连续两天上涨
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - 5db2cc6de3aaa6f0
 - confidence: 0.2
 - testability: not_testable
@@ -91086,6 +92661,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 6edc6c9fd769c0ba
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 的标准 是不超过自己平均两天赚的钱 比如平时一天能赚一百美元 那就设两百 这样最坏也就是白干两天 很多人还算不出自己平均能赚多少 那就照 Kyle 说的 一笔最多亏账户的百分之一 比如账户有一万美元 一笔最多亏一百 十块钱空的 止损放在十一块 一股最多亏一块 那就只能空一百股 好了娱乐节目没有任何投资建议 检查一下是否点击了订阅按钮 祝你早安午安晚安拜拜
+
+decision: 
+
 ## 投机实验室 - 6fc15172bd292ac2
 - confidence: 0.2
 - testability: not_testable
@@ -91101,6 +92685,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 日早上 一根 K 线收盘跌出方框下沿 跟推动反着出 这就是做空的信号 第四步 止损放在方框上面 两万六千五百二十七以上 目标是这段推动开始的 两万六千一百七十 正好也是价值区下沿 盈亏比大约四倍 6 日上午 价格就到了目标 这一单做完 后面还有两个机会 价格是从上沿 一路跌到价值区下沿的 这里可以做多 这是不等方框 直接可以在区域做的情况 7 日德指又涨回到方框边上 这一下可以再做空一次 再看一个美油多单的例子 第一步 区域 这周美油价值区的下沿 在七十四块五左右 第二步是方框
+
+decision: 
+
+## 投机实验室 - 7147ac69fb7f684f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这跟裁员、资产剥离这些不持续性的因素完全不同 能很好的反映公司基本面情况良好 大资金机构也就更愿意入场 MAGNA部分是必选项 五三是可选项 5代表下跌卖空的时间应该是持续5天或者更长时间 这时候如果价格突然上涨 空头可能会恐慌性平仓引发空头挤压 导致价格上涨加速 3指的是至少3名以上的分析师上调合理的价格预估 如果一家公司的基本面突然发生改变 分析师们通常就会提高目标价 就像SMCI公布利好消息后 就有12家分析师立即调高了合理的价格预估
 
 decision: 
 
@@ -91164,6 +92757,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 这种刚卖飞就立马认错高价追回的操作 极度的反人性 但它不会因为纠结成本而去违反自己的交易逻辑 随后它一直持仓到3月23日 当股价反弹无力且确认无法再创出新高的时候 它就果断清空了所有仓位 之后股价一路回调 直到4月27日 市场再次走出加速涨停板 陈小群判断这是龙头身条后的二波启动信号 于是再次介入 并且一路滚仓 在5月11日的高点 它抛售掉1亿的仓位 单股获利就超过了50% 陈小群的恐怖之措 在于他像一台没有感情的交易机器 即使资金体量已经超过10亿级别 依然还是延续着自己的交易逻辑
+
+decision: 
+
+## 投机实验室 - 76c11d95996c1dad
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 催化剂可以是真实催化剂 比如真实收益 真实销售额 大资金机构进场 ETF获批 交易所上币 新技术突破等等 催化剂也可以是故事 比如马斯克川普发推 比如团队在做事 比如某个改变行业的概念出现等等 都能产生巨大的波动 所以这种故事型催化剂的标的涨的快 落的也快 对于这类型的标的 投入一定不能超过总仓位的25%
 
 decision: 
 
@@ -91644,6 +93246,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 93e973ad63979bcf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 你找到宝了 这时候就要考虑如何入场 对于强催化剂 可以直接在开盘价买入 如果不确定催化剂的强度 可以观察观察市场反应然后决定是否进场 如果标的涨幅过大 就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10% 一般催化剂的交易 止损设定为2.5% 如果股价突破关键点位但没能持续上涨 就要迅速退场并重新评估 在入场前 要提前设定一个客观合理的盈利目标
+
+decision: 
+
 ## 投机实验室 - 942d13f4d14ab7bc
 - confidence: 0.2
 - testability: not_testable
@@ -91716,6 +93327,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 9acaca60d339f348
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 可以观察观察市场反应然后决定是否进场 如果标的涨幅过大 就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10% 一般催化剂的交易 止损设定为2.5% 如果股价突破关键点位但没能持续上涨 就要迅速退场并重新评估 在入场前 要提前设定一个客观合理的盈利目标 比如预计一支股票会涨40%到50%
+
+decision: 
+
 ## 投机实验室 - 9b859b9d395bd304
 - confidence: 0.2
 - testability: not_testable
@@ -91761,6 +93381,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 9dab77ac085c7f28
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 收盘再买回来 但是现在骗人的也多 刚跌一下 又被拉了回去 所以 Kris 给自己加了一条 开盘半小时以后 一定要再看一眼 要是股价还在二十块上面 就减仓或者直接砍掉 他拿历史数据测过 这种再拿下去大概率是亏钱的 要是已经跌到了十七块以下 也就是比开盘低了百分之十五 成交量还越来越小 就说明没什么人接了 这种可以一直拿到收盘 很多人会把止损放在盘前的最高点 但这种股票最喜欢先往上冲一下 把这些止损全部扫掉 然后才开始跌 所以 Kris 把止损放得特别宽 二十块做空 止损要放到三十五块以上 这样十次里有九次都碰不到
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - 9dd28ef725c80584
 - confidence: 0.2
 - testability: not_testable
@@ -91785,6 +93414,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 吞没识别 看跌吞没 是当前k线的收盘价 低于等于前一根k线的最低价 也可以在设置中 将看跌条件的最低改为开盘 得到更宽泛的看跌吞没形态 当出现看跌吞没形态时 k线下方出现红色叉号 同时共振表吞没形态栏 会出现表示做空的红灯 第五个和第六个分别是 RSI和OBV指标 这两个指标主要也是用背离方法 跟半神MACD类似 出现信号后也会出现多空背离 标签就不再赘述 只有一点需要注意 RSI和OBV与MACD都属于副图指标 同时添加会因为坐标参数问题 不能正常显示 所以 各位只能同时打开三个之中的一个 去使用第七个是FVG公允价值区
+
+decision: 
+
+## 投机实验室 - a1da3ddabfa263e2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 这样可以避免追高 L指的是必须呈现规律的线性走势 挑选的标的不应该总是剧烈波动或上下摇摆 越规律越好 N/是下跌或者窄幅震荡 标的突破前一天的价格走势应该是下跌或者波动范围很小 最好是走的下降棋形这种形态 这样容易在波段起始点入场 C是震荡整理的质量 突破前的盘整应该有序、成交量逐渐降低、波动性收缩 H是指价格突破后应该在接近最高点收盘 如果在突破后价格出现快速回落 就说明上涨力度不够 趋势不够稳固 Pradeep Bonde喜欢交易盘整期少于10天的标的 如果盘整期较长 比如超过了1
 
 decision: 
 
@@ -92220,6 +93858,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - c0b2e0ee9d1a3464
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 觉得都连涨三天了 第四天总该跌了吧 可到底是第三天 第四天还是第五天跌 根本没人知道 后来他发现 最简单的办法 就是等它真的跌破四十块 再把大仓位打进去 在这之前要是实在手痒 最多先放一成 止损放在当天最高点上面 跌破以后 股价又站回了四十块 就说明看错了 马上全部走掉 走对了 就在跌的路上先平掉一部分 因为中间肯定会有反弹 钱先落袋了一些 后面的才拿得住 最后留一成过夜就够了 这种机会他说一年也就四次左右 平时就是等 等到了就下最大的仓位 二零二二年二月底 俄乌局势一紧张 油价就开始暴涨 有家印尼的小油气公司叫
+
+decision: 
+
 ## 投机实验室 - c17ca27f7b5e4161
 - confidence: 0.2
 - testability: partly_testable
@@ -92235,6 +93882,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 在两万六千四百五十左右 下沿在两万六千一百八十左右 实盘的时候 看的是这一周已经走出来的部分 第二步 是画方框 8 月 4 日中午起 德指从两万六千一百七十左右 一路涨到夜里 然后在两万六千四百五十六 到两万六千五百二十七 之间横了一夜 这是一个 P 正好压在价值区上沿上方 第三步 进场 5 日早上 一根 K 线收盘跌出方框下沿 跟推动反着出 这就是做空的信号 第四步 止损放在方框上面 两万六千五百二十七以上 目标是这段推动开始的 两万六千一百七十 正好也是价值区下沿 盈亏比大约四倍
+
+decision: 
+
+## 投机实验室 - c343c9471f6fe405
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 会跌到三十块下面 Kyle Alex 和 Steven 最喜欢用的就是这种方法 差别只是在什么时候动手 第四种说 Kyle 的 动手最早 四十块还没跌破他就先空了 道理很简单 一只股票要跌 得先涨不上去 昨天最高到过四十五 今天冲到四十四就上不去了 那就先做空一点 止损放在四十五上面 看错了 也就亏一块多 后面跌出了当天的新低 再加一笔 等到跌破四十块 就是最后的确认 动手越早 空的位置越好 但看错的次数也越多 而且股票得先涨够 至少连涨两天 加起来涨了八成到一倍以上 他才会去试 这一招他已经用了八年
 
 decision: 
 
@@ -93183,6 +94839,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - 3b922258298d3251
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 美股加密货币都可以 本垒打策略也有一套交易标准 名叫2Lynch 2是指标的不应连续两天上涨 这样可以避免追高 L指的是必须呈现规律的线性走势 挑选的标的不应该总是剧烈波动或上下摇摆 越规律越好 N/是下跌或者窄幅震荡 标的突破前一天的价格走势应该是下跌或者波动范围很小 最好是走的下降棋形这种形态 这样容易在波段起始点入场 C是震荡整理的质量 突破前的盘整应该有序、成交量逐渐降低、波动性收缩 H是指价格突破后应该在接近最高点收盘 如果在突破后价格出现快速回落 就说明上涨力度不够
+
+decision: 
+
 ## 投机实验室 (Speculation Lab) - 41eaedeef868f4a7
 - confidence: 0.15
 - testability: not_testable
@@ -93804,6 +95469,15 @@ decision:
 
 decision: 
 
+## 投机实验室 - c6b5e47740959236
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 排第四的 Kyle 赚了九百三十多万 排第十二的 Kris 胜率有百分之八十一 他最拿手的也都是做空 我把这四个人的策略全部梳理了一遍 然后整理成了六种好用的策略 看完你就会知道 为什么你一空它就接着涨 他们却能经常空的非常准 一空价格就跌 接下来 我就把它们全部泄露给各位 这些大空头做空都有一个共同的特点 就是专门盯着那些没什么业绩 靠一条消息就能涨上去一倍甚至好几倍的股票 这种股票早晚要跌 因为它能涨上去 靠的就是一直有人追 追的人一少 前面买进去的人就会抢着卖 公司自己也会趁着股价高 赶紧增发新股来换钱
+
+decision: 
+
 ## 投机实验室 - c7c293743887cd3b
 - confidence: 0.15
 - testability: not_testable
@@ -93828,6 +95502,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 开盘前扫一遍 按盘前涨幅从高到低排 这个是给第三种买法用的 这个要进名单他还看两样 一是 ADR 他主要做百分之五以上、动得快的股票 二是一天的成交额 一般要过一亿美元 同一个板块有三四只一起走强 他要是只买一两只 就挑最强、动得最快、成交额最大的 第一种买法是回调 按他自己估计 二零二五年一半以上的单子都是这一种 这一年 开盘后头三十分钟假突破特别多 高开的强势股经常先被砸下去 连开盘头几分钟的低点都跌破 然后才找到支撑、拐头往上 所以他不追
+
+decision: 
+
+## 投机实验室 - cfa1422c19eaca4c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 他们却能经常空的非常准 一空价格就跌 接下来 我就把它们全部泄露给各位 这些大空头做空都有一个共同的特点 就是专门盯着那些没什么业绩 靠一条消息就能涨上去一倍甚至好几倍的股票 这种股票早晚要跌 因为它能涨上去 靠的就是一直有人追 追的人一少 前面买进去的人就会抢着卖 公司自己也会趁着股价高 赶紧增发新股来换钱 这种股票怎么找 要看三个条件 一是最近涨了多少 二是公司赚不赚钱 三是现在的股价贵不贵 涨幅看行情软件就行 赚不赚钱要翻财报 贵不贵需要自己算估值 分开查的话美股有几千种 一个一个查肯定查不过来 而且平时GPT
 
 decision: 
 
@@ -94668,6 +96351,15 @@ decision:
 
 decision: 
 
+## 美股大数据 - 677bb1e0b5b7029b
+- confidence: 0.45
+- testability: partly_testable
+- assets: BAC
+- timeframe: -
+- quote: 此次为第二次小幅下修 花旗明确指出 更高的股权成本（cost of equity）是此次调整的直接原因 在采用折现剩余收益模型测算 12 个月目标价时 模型设定了 3 年明确盈利预测期、7 年衰减期及第 10 年稳态终值 核心输入参数中 股权成本被设定为 10.5%
+
+decision: 
+
 ## 美股大数据 - 7a717709f2042905
 - confidence: 0.45
 - testability: partly_testable
@@ -94713,12 +96405,39 @@ decision:
 
 decision: 
 
+## 美股大数据 - c4f5c20ece1746f2
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 仅两人给予“卖出”或同等级别的最悲观评级 截至12月30日美股收盘 英伟达报136.67美元 华尔街平均目标价为231.90美元 意味着未来12个月的潜在上涨空间约为69.7% 最高目标价360美元对应163.4%的潜在涨幅 最低目标价135美元则意味着仍有约1.2%的下跌空间
+
+decision: 
+
+## 美股大数据 - cd00f07330f98dab
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 谁能分享英伟达之外的增长红利? 英伟达仍拥有领先的AI训练生态 但华尔街已开始重新评估监管风险、定制芯片竞争及算力客户融资压力应当对应多大的估值折价 高盛分析师James Schneider维持英伟达“买入”评级及220美元目标价 看好其AI训练技术优势及云计算巨头持续上调资本开支带来的增长机会 但警告其股价短期可能跑输其他算力芯片企业 美国银行半导体硬件分析师团队则将目标价从280美元下调至180美元
+
+decision: 
+
 ## 美股大数据 - d6328af31488ebe4
 - confidence: 0.45
 - testability: partly_testable
 - assets: BSX
 - timeframe: -
 - quote: 该股周二收跌2.2% 延续年内跌超50%的弱势 花旗估值以2027年预期每股收益14—15倍市盈率推导 给出47美元目标价、区间44—47美元 真正压制股价的不是召回 而是2027“谷底年” 把这次召回放回基本面
+
+decision: 
+
+## 美股大数据 - d724582a07ce9b2f
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 其他AI算力产业链龙头正获得华尔街更多关注 AMD(AMD)方面 富国银行将其列为2027年算力芯片首选股之一 给予650美元目标价 该机构的资深科技行业分析师Joseph Quatrochi预计 受益于MI400系列加速器及Helios机架系统放量 AMD数据中心GPU营收将在2027年同比激增177%至447亿美元
 
 decision: 
 
@@ -94785,6 +96504,15 @@ decision:
 
 decision: 
 
+## 美股大数据 - 5ce99cf1c933e8d3
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 公司治理问题压过了基本面 ”Malik表示 曾做空英伟达的迈克尔·伯里则在平仓看跌期权、短暂买入长期看涨期权后 于12月21日宣布清仓 “目前我没有持有任何英伟达头寸 ” 与此同时
+
+decision: 
+
 ## 美股大数据 - 5ef1e01b835580e8
 - confidence: 0.4
 - testability: partly_testable
@@ -94809,6 +96537,15 @@ decision:
 - assets: BSX
 - timeframe: -
 - quote: 不过 卖方评级并不一边倒 近三个月22位分析师评级中 买入占63.64%、持有36.36%、卖出为零 目标价均值50.32美元(最高57、最低45美元) 仍高于花旗的47美元 这也意味着
+
+decision: 
+
+## 美股大数据 - 7f213d6715ff11ab
+- confidence: 0.4
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 综合评级为“持有”(Hold) 平均目标价为15.60美元 较周三的交易价格低约36% 即使是调查中最乐观的目标价20美元 也低于该股目前的价格 股价涨势与分析师预期之间的差距 凸显出市场可能已经提前计入了多少AI安全业务增长预期
 
 decision: 
 
@@ -94890,6 +96627,15 @@ decision:
 - assets: AMZN, SPCX
 - timeframe: -
 - quote: 亚马逊能否扭转战局? 进入12月 亚马逊密集扩大商业航天投资 试图同时突破卫星制造及火箭运力瓶颈 亚马逊宣布投资近20亿美元扩建卫星制造及研发设施 预计2028年新工厂投产后 卫星产能将增至目前三倍以上
+
+decision: 
+
+## 美股大数据 - ccf0cad30bdc2689
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: 价格及数量均已敲定 据摩根大通研究 2027年HBM平均售价预计上涨96% 三星及SK海力士HBM业务平均营业利润率有望突破70% 有着“全球芯片代工之王”称号的台积电(TSM)的优势在于 无论英伟达GPU、AMD加速器还是云计算巨头自研芯片扩大市场份额 先进制程与CoWoS先进封装需求均有望增长
 
 decision: 
 
@@ -94992,6 +96738,15 @@ decision:
 
 decision: 
 
+## 美股大数据 - aaea319efc4510b8
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: “现阶段 公司治理问题压过了基本面 ”Malik表示 曾做空英伟达的迈克尔·伯里则在平仓看跌期权、短暂买入长期看涨期权后 于12月21日宣布清仓 “目前我没有持有任何英伟达头寸 ”
+
+decision: 
+
 ## 美股大数据 - ae71f526f3d8ce04
 - confidence: 0.25
 - testability: partly_testable
@@ -95082,6 +96837,24 @@ decision:
 
 decision: 
 
+## 美股大数据 - 84c2b13072c55671
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 双双跻身标普500年度涨幅榜前列 早在 2026 年 9 月 1 日 我们就在VIP群里提示了 身份安全龙头 Okta（OKTA） 在 165 美元附近建仓 仓位 20%–25% 中长线目标看 300 美元 本周三 OKTA 盘中股价涨到了约 263 美元
+
+decision: 
+
+## 美股大数据 - 8c2d199c1128a7c9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 部分早期投资者的持股成本仅为14.10美元 目前仍拥有约10倍的账面价值 存在较强的获利了结动机 虽然解禁不意味着全部卖出 但如此庞大的潜在供应量 可能促使部分资金提前减仓避险 与此同时
+
+decision: 
+
 ## 美股大数据 - 9075ad4daaad79e5
 - confidence: 0.2
 - testability: not_testable
@@ -95097,6 +96870,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 却在美国金融市场上连续三次出手 短短几个交易日 三个原本几乎没有什么人关注的美国国债期权行权价 未平仓合约数量从6000份飙升到了230万份 增加了将近400倍 而当华尔街的交易员把这几笔交易拼凑在一起 仔细算了一下之后
+
+decision: 
+
+## 美股大数据 - d9d9c76548341869
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 早在 2026 年 9 月 1 日 我们就在VIP群里提示了 身份安全龙头 Okta（OKTA） 在 165 美元附近建仓 仓位 20%–25% 中长线目标看 300 美元 本周三 OKTA 盘中股价涨到了约 263 美元 按 165 美元成本算
 
 decision: 
 
@@ -95142,6 +96924,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: 但 12 月 23 日當天 CMPS 盤前漲了 5% 收盤卻只微漲 0.09% 次日收漲 2.95% 報 11.51 美元 總市值約 16.31 億美元 這恰恰暴露了華爾街最現實的一面 科學故事講得再動聽 審批信號給得再順暢 只要還沒解決“怎麼把藥賣出去” 資金就不會輕易買單 市場眼下真正在掂量的 是獲批之後擋在商業化面前的兩道硬門檻 第一道門檻在 DEA FDA 負責審查藥物的安全性和有效性 但裸蓋菇素目前仍是聯邦《受控物質法案》附表一管制物質 即便 FDA 放行 COMP360 正式上市前
+
+decision: 
+
+## 美股大数据 - 160ff7d3d3f7a5ec
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: or too little could unduly weaken economic activity and employment in considering the extent and timing of additional adjustments to the target range for the federal funds rate the committee will assess incoming data the evolving Outlook and the balance of risks we're not on any preset course in our summary of economic projections fomc participants wrote down their individual
 
 decision: 
 
@@ -95217,6 +97008,42 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 05d8a80e3cd3ca1d
+- confidence: 0.6
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: daily
+- quote: It is down at the 200-day moving average, and if it loses this, trade is off. But what I need to see here is a reclaim in the next session or two. Otherwise, our next downside target is roughly here between 1,100 and 1,000. All right, one more thing about the semis. The message I want to leave you with here about semis is that we are back down at the 200-day moving average on the SMH.
+
+decision: 
+
+## Swing Trading and Coffee - 0a4841c52b0a7bc7
+- confidence: 0.6
+- testability: partly_testable
+- assets: IWM
+- timeframe: daily
+- quote: Now, on the RSP, the S&P equal weight, you can see that we are dipping a bit, but it is still holding. We still haven't lost that level at about 216. So, if the 9 EMA here continues to hold the price action to the upside, then we could see a bit of a rebound. Now, on the Qs, we are approaching oversold territory.
+
+decision: 
+
+## Swing Trading and Coffee - 0eb4daa0717081a1
+- confidence: 0.6
+- testability: partly_testable
+- assets: IWM
+- timeframe: -
+- quote: So, we also got this trend line here. So, it is up against quite a bit of resistance, and we have this volume node here. I decided to take a short on IWM. I think in the next week or two, if oil continues to stay high, we see yield spike. And yields today did flush pretty hard, and I don't think it's going to last.
+
+decision: 
+
+## Swing Trading and Coffee - 20ba3bc2e2db4220
+- confidence: 0.6
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: daily
+- quote: And I don't think we've seen this for a while, since April of 2025. Now, this area back here in April of 2026 is where we had resistance. We had a bit of a pullback, and we broke through, and that was the rest of the bull run. Now, we have been chopping sideways here for a bit and coming back down to the 200 day and to this floor at about 514, 515. This is your line in the sand on semis.
+
+decision: 
+
 ## Swing Trading and Coffee - 5136f09b69b9f287
 - confidence: 0.6
 - testability: partly_testable
@@ -95262,6 +97089,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - a94fdbb50bcb97fb
+- confidence: 0.6
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: daily
+- quote: So, it all depends on how the market acts around these key levels. SanDisk, as well, took a hit today. It is down at the 200-day moving average, and if it loses this, trade is off. But what I need to see here is a reclaim in the next session or two. Otherwise, our next downside target is roughly here between 1,100 and 1,000.
+
+decision: 
+
 ## Swing Trading and Coffee - aa9001bf5b0d5915
 - confidence: 0.6
 - testability: partly_testable
@@ -95286,6 +97122,24 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: Nvidia today traded over five times its normal volume. That could, in my opinion, signal capitulation. At the bottom of a trend you typically get a crazy dip on very high volume and it gets bought up the same day, and it can mark the bottom. So is the bad news already baked in here? Well, Wall Street basically took a chainsaw to Nvidia's price targets today.
+
+decision: 
+
+## Swing Trading and Coffee - e21708cca57c6342
+- confidence: 0.6
+- testability: partly_testable
+- assets: IWM
+- timeframe: daily
+- quote: We do have the 200-day moving average here, and we also have the 21 EMA here. So, we're going to see next week if IWM, the small caps, begin to roll over some more. I am not fully short on the market, just small caps. And flipping over to the 10-year here, we are, in my opinion, near the floor. I think we will begin to tick up again.
+
+decision: 
+
+## Swing Trading and Coffee - e31a59bd7c4e41c4
+- confidence: 0.6
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: -
+- quote: I think in the next week or two, if oil continues to stay high, we see yield spike. And yields today did flush pretty hard, and I don't think it's going to last. Now, to the downside, my target is about 269, 270, maybe even lower if we break through here. And if we can get through this trend line here, I would say it would be invalidated if we can close above this roughly 278, 280 area.
 
 decision: 
 
@@ -95376,6 +97230,15 @@ decision:
 - assets: SPY
 - timeframe: daily
 - quote: It’s anybody’s guess if he’s bluffing. Personally, I don’t think it has any impact on the market moving forward. The S&P 500 death cross, and why this one is weird On Tuesday, the S&P 500 is set to get a death cross. It just means the short-term trend dropped under the long-term trend. On a chart, that’s the 50-day average falling below the 200-day. Most of the time, it’s no big deal.
+
+decision: 
+
+## Swing Trading and Coffee - 087cfb747e3a3103
+- confidence: 0.45
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: daily
+- quote: Now, we did get a bit of a bounce here on Palo Alto off this bottom trend line right there. And we do have a gap up to about 384. Now, I do want to get in on a pullback where we have support here, and give this one a couple weeks. I think that we do come up here and fill this gap. If we do lose the trend line, then all bets are off.
 
 decision: 
 
@@ -95514,6 +97377,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 5bea93900fa4724e
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: We had the pullback and we reclaimed the 21 EMA. I pointed out that my targets are 551 and 585. This is my longer-term target on Microsoft. And in the after hours, we are holding up near the all-time highs. We'll see tomorrow if we come back down to fill some gaps and then begin our way back to the upside.
+
+decision: 
+
+## Swing Trading and Coffee - 61e49a6605ce6713
+- confidence: 0.45
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: daily
+- quote: Now, we should have strong support here. We're going to see if this can hold for a day or two, we see a reaction, then I'm going to start a small position. We break 680, that is confirmation on the trade to go long. For the time being, I'm watching the low of Thursday at about 642. Now, if you lose this, then we could be headed lower back into this region.
+
+decision: 
+
 ## Swing Trading and Coffee - 6285c8bd56f7e963
 - confidence: 0.45
 - testability: partly_testable
@@ -95574,6 +97455,42 @@ decision:
 - assets: MU
 - timeframe: daily
 - quote: Small capsIWM−13.5%Correction DowDJI−9.9%Just above the line S&P 500SPX−9.6%Just above the line The S&P also closed below its 200-day moving average, the line most traders use to tell an uptrend from a downtrend. That leaves the index boxed in by three levels. The S&P is boxed in Oct 6 closing high7,819+10.7%
+
+decision: 
+
+## Swing Trading and Coffee - a384e53d90cdbc74
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: The off switch is at 8%. October 10, 2025, after the close BUY 5 shares at Monday’s open SPY is 8% above its 200-day average, and its 2-day RSI is 5.8. Both rules are true. The stop goes $17.90 under the price you pay. That’s three ATR.
+
+decision: 
+
+## Swing Trading and Coffee - a56bb9465e16903e
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: I would think that our first area of resistance would be up here at about 92-93 dollars where we came up here and we rejected. So, watch this area here and that gives us about 7 to 8%if we can clear this area. Our next target would be up around 99 dollars. All right, and next is Tesla here. And we have broken out of this one-year channel we've been stuck in.
+
+decision: 
+
+## Swing Trading and Coffee - ac0d263b8dd80e6c
+- confidence: 0.45
+- testability: partly_testable
+- assets: IBM
+- timeframe: daily
+- quote: Back here, you can see we peaked out once, twice, and then it rolled over. So, if this continues to reject here, we could see a deeper flush to the downside to about $84. Next up is IBM and IBM is just crossing above the 200-day moving average. We've been seeing tech stocks get beat down. However, IBM is holding pretty strong here.
+
+decision: 
+
+## Swing Trading and Coffee - b532907d7ba09e3e
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Buy a sharp drop in an uptrend and sell the bounce. Nvidia, January 2024 Buy the breakout Buy when price leaves the range it was stuck in. Meta, February 2024 Trade the reaction Trade after earnings or other big news.
 
 decision: 
 
@@ -95667,6 +97584,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - f9b018c6baa346fe
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area. We had a nice push to the upside and then the market got a bit crazy. We had the pullback and we reclaimed the 21 EMA. I pointed out that my targets are 551 and 585. This is my longer-term target on Microsoft.
+
+decision: 
+
 ## Swing Trading and Coffee - 00bca8a6bfbd9731
 - confidence: 0.4
 - testability: partly_testable
@@ -95691,6 +97617,15 @@ decision:
 - assets: NVDA
 - timeframe: daily
 - quote: Plain English, no hype. That is the report. Now see the plans. In the VIP room, trade ideas are posted with entry, stop and targets, with daily commentary and one-on-one help with your own charts. 7 days free, then $100 a month until you cancel. Education only, not financial advice.
+
+decision: 
+
+## Swing Trading and Coffee - 27881b050f6230ca
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT, GOOGL
+- timeframe: -
+- quote: I am not predicting a massive AI run. If Microsoft and Google show the spending is coming out of cash flow, and they're not borrowing, and the cloud growth holds up, then I think the shorts could get squeezed. And if it happens and this is a big if if we get the short squeeze, it could be pretty violent.
 
 decision: 
 
@@ -95745,6 +97680,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: No earnings until Dec. 10, so no big surprise this week. What I’m watching: It tagged 1,021 Friday and pulled back. A dip toward the 9-day (about 987) is the buy zone. A close above 1,021 restarts the run toward the 1,096 high. What I’m keeping light: Chips and the AI power names until Big Tech reports.
+
+decision: 
+
+## Swing Trading and Coffee - 6157b4cb53289cb0
+- confidence: 0.4
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: I do have a couple positions open, and before we look at that, let's talk about oil here. Oil had a tiny bit of a bump today, and it faded and. I am trying to short oil names, but only using very small size positions, because oil can continue to the upside based off of the headlines but the way I see it is, we are back pretty close to where we were in May.
 
 decision: 
 
@@ -95835,6 +97779,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: And this area here is where I would expect buyers to possibly step in. Now in the after hours, we are getting a bit of a bounce and that's to be expected because you had some very heavy shorting and there is a bit of short covering and a bit of dip buyers in the after hours. We could open up in Friday's range right in the middle and then continue to the downside.
+
+decision: 
+
+## Swing Trading and Coffee - 104f464022cd4eb7
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: It had an almost 11%day to the downside. And we've had a full reset here from this double top that we had. Now, we had the first move, we had the pullback and now we had the second flush. What I'm looking for here is a snapback. I think it can get roughly up here to about 463.
 
 decision: 
 
@@ -95973,6 +97926,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 1e17714a3e3a8dd6
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: We have broken through the trend line, and volume today, I want to say was just slightly below average, nothing really crazy. So, Monday, we're going to see if this area can hold here at about 1222. We lose this area, and we lose the 200-day moving average, that would tell me that we are headed down to about 1,000 to test the flow right here. All right, everybody.
+
+decision: 
+
+## Swing Trading and Coffee - 26a3194755232671
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: Next up is Fortinet and I still have my position in this. I picked some up on Thursday off of this dip down here. When I started seeing buyers stepping in, and we had a colossal gap here, a really insane overreaction in my opinion. I decided to buy a small amount of calls here just to test the waters and so far it's holding. No add into this one waiting till Monday.
+
+decision: 
+
 ## Swing Trading and Coffee - 276814ef7fcec135
 - confidence: 0.3
 - testability: partly_testable
@@ -96015,6 +97986,15 @@ decision:
 - assets: -
 - timeframe: daily
 - quote: Now, onto the SMH here, looking at the bottom, you can see that we do have a trend line, which goes all the way back to September of 2025. 1.23, and this is the fourth point of control. We are, however, below the 200-day moving average, and that is very bearish. So, tomorrow watch on the SMH how we act in this 442 area. Also, Nvidia today is sitting right at the point of control.
+
+decision: 
+
+## Swing Trading and Coffee - 2de24b1fd7b3479a
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: -
+- quote: In my opinion, not yet and here's why. Let's break down the charts. So, on the S&P, we are again below the 50 EMA, which is very bearish, of course, and if we put down a trend line like that, you can see that we have come down once, twice, three times to this area. And I said something in a previous video is that as long as we continue to hold 760 on the spy, I'm going to continue to be bullish.
 
 decision: 
 
@@ -96099,6 +98079,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 4931b397643df7f7
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: If we come down here, I'm going to start dollar cost averaging into it. Now, onto some of the mega caps here. Let's start off with Intel, and Intel has left behind a colossal gap, and I do think that this gap will at least fill partially before we start to fall even lower. Now, I'm not predicting that the market's going to crash for sure. I'm not one of those guys.
+
+decision: 
+
 ## Swing Trading and Coffee - 4d93d83b2720d9ce
 - confidence: 0.3
 - testability: partly_testable
@@ -96180,6 +98169,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 6b668f2d37b5de92
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: -
+- quote: Now, at the same time today, oil jumped again on attacks in Saudi Arabia and talk of possible strikes on Iran after the midterms, and it might actually come before the midterms. We don't know. Now, oil is in a strong breakout right now, but we are closing in on resistance, as you can see. We are just above it, and we're going to see into tomorrow if this move holds.
+
+decision: 
+
 ## Swing Trading and Coffee - 7453ec9e85e2806e
 - confidence: 0.3
 - testability: partly_testable
@@ -96213,6 +98211,24 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: It's possible. However, I don't think it's going to happen in a straight line. We could have a bit of a pullback here just to fake people out and then a snap back to the upside, but this is the scenario that I'm looking out for where I'm really going to lean into it. If we come up here, have the breakout, we get the retest to confirm this trend line, then I would be really heavy on my longs.
+
+decision: 
+
+## Swing Trading and Coffee - 8ada38a20abd2a8a
+- confidence: 0.3
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: This is where we previously had resistance flip support and down here we had an overextension and then we rebounded to the upside. When you have a move like this, you trap some shorts and then you get the squeeze. Now, tomorrow, I'm not saying that we're setting up for the same thing, but what I'm going to be watching out for is for Google to settle around 287.
+
+decision: 
+
+## Swing Trading and Coffee - 8bbafb6d7329107d
+- confidence: 0.3
+- testability: partly_testable
+- assets: IBM
+- timeframe: -
+- quote: This is where we had resistance here. Here we had support, so you clear this area and we should be headed up here to fill this gap. If we take off the moving averages, you'll see how big of a gap we have to fill here on IBM. So, I'm liking this trade. Next is Broadcom.
 
 decision: 
 
@@ -96252,12 +98268,48 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - a083ffcc15b1dc6c
+- confidence: 0.3
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: It is holding the trend line. It did come down for a quick fake out here and then it snapped back up. So, if this actually starts pushing up into Monday, we might have a tiny bit of shorts trapped down here and that could give us a bit more fuel to the upside. As long as buyers can hold it up above this area at about 392, I think that Tesla can come up to this point of control at about 435.
+
+decision: 
+
+## Swing Trading and Coffee - a251269422947d49
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The main area it needs to cross is up here at about 114 because this area has a lot of volume and when you have a lot of volume here in this area, it dips down, that means you have trapped buyers. As we come back up, we're going to see a bit of resistance, but if we can clear this area, our next stop would be the 200-day moving average. All right, next up is Netflix and I am on the weekly here.
+
+decision: 
+
 ## Swing Trading and Coffee - a503f4c59bf0f156
 - confidence: 0.3
 - testability: partly_testable
 - assets: NVDA
 - timeframe: -
 - quote: Hold it longer and its return can drift a long way from what you'd expect. This report is general education, not financial advice. Nothing here is a recommendation to buy or sell any security. Trading stocks and options involves substantial risk, including the loss of your entire investment. We may hold positions in the securities mentioned.
+
+decision: 
+
+## Swing Trading and Coffee - aa13acb2eb110069
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: RSI under Sell above the day average RSI under 10, sell above the 10-day average made 3.6% a year. This is ours. All 64 versions made money, and the good ones sit next to each other. If only one square were bright, it would probably be luck.
+
+decision: 
+
+## Swing Trading and Coffee - ae9ebc0d6e5ef27c
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This is one of the industry leaders, as you all probably know, and look at how beat down it's gotten. We are back down at this long-term support area, and we have already shown some kind of reaction. I would think that we should get a bounce up to 98, maybe even 115 here up to this 200-day moving average. Now, one thing to note is that we do have earnings on the 5th of November.
 
 decision: 
 
@@ -96279,12 +98331,39 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - bdd37e98cafee8d7
+- confidence: 0.3
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: -
+- quote: I'm okay with that because my entry here on Broadcom is pretty much near the bottom of the trend line. And next up is Bloom Energy. Bloom Energy did really well with earnings and it still sold off. So, we're going to see tomorrow if this sentiment is going to flip on Bloom Energy or not. The issue is we have now fallen below the 200-day and fallen below this point of control.
+
+decision: 
+
+## Swing Trading and Coffee - bed0a8c1dcdeb18c
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: One sentence, eight algorithms 8 trades in 2025 Buy SPY when it’s in an uptrend and has a sharp dip. Sell when it bounces. In an uptrend A sharp dip Bounces
+
+decision: 
+
 ## Swing Trading and Coffee - c09427c2e6c4c260
 - confidence: 0.3
 - testability: partly_testable
 - assets: SPY
 - timeframe: -
 - quote: But Trump called it Phase 1, whatever that means, and said it’s not the end. It’s anybody’s guess if he’s bluffing. Personally, I don’t think it has any impact on the market moving forward. The S&P 500 death cross, and why this one is weird On Tuesday, the S&P 500 is set to get a death cross. It just means the short-term trend dropped under the long-term trend.
+
+decision: 
+
+## Swing Trading and Coffee - c1b6262e904ef9c5
+- confidence: 0.3
+- testability: partly_testable
+- assets: AVGO
+- timeframe: -
+- quote: We have this area down here at about 315, where there was a lot of trading volume. It could come down and dip here, come back up. I'm okay with that because my entry here on Broadcom is pretty much near the bottom of the trend line. And next up is Bloom Energy. Bloom Energy did really well with earnings and it still sold off.
 
 decision: 
 
@@ -96306,6 +98385,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - c38ade6b8e9d616f
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC, ETH
+- timeframe: -
+- quote: So, I do think that crypto might continue to struggle here even after the elections, but we'll see what happens. What I can say, however, is that once crypto, Bitcoin, Ethereum, the big ones get above the 50 EMA, then I'll consider going long again. But right now we are below a critical area and this could flush in an instant and it's pretty thin here.
+
+decision: 
+
 ## Swing Trading and Coffee - c3ecb3e65672358f
 - confidence: 0.3
 - testability: partly_testable
@@ -96321,6 +98409,24 @@ decision:
 - assets: GOLD
 - timeframe: -
 - quote: Right now Bitcoin is beat down pretty heavily, so we'll see if it gets another leg down or if we can actually snap back, but considering that it's one of the highest risk assets out there, I would not be swinging long on Bitcoin just yet until things cool down. And before I head out, just want to cover gold as well. Gold is still in absolute free fall here.
+
+decision: 
+
+## Swing Trading and Coffee - c7cf9f473d091b32
+- confidence: 0.3
+- testability: partly_testable
+- assets: NVDA, META
+- timeframe: -
+- quote: It is sitting at a critical level near support. We're going to look at that chart as well. Nvidia today taking a bit of a sell-off and Meta. Now, taking a look at the indices here, the triple Qs are pulling back in the after hours. However, you know, we did have this big flush and it wasn't just one flush.
+
+decision: 
+
+## Swing Trading and Coffee - cc0d2c5b749a98c3
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Now, overhead resistance here, you have 355, your 50-day moving average, and also you have this descending trend line here. Now, at this area, at about 355, you have your 50 EMA, which can act as resistance, and we also have this trend line here. Now, if we can break through this area tomorrow or Friday, this could set up for a very, very decent move up to about 380.
 
 decision: 
 
@@ -96414,6 +98520,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - f965fc19aa0a44e4
+- confidence: 0.3
+- testability: partly_testable
+- assets: BTC
+- timeframe: -
+- quote: Now, I didn't want to jump in the other day because we had a fake out over here. This could have been a fake out as well. However, today we had slightly above-average volume and we had the breakout. So, tomorrow I'm going to be watching this one. We do have a bit of resistance at about $92, but if we can crack through this area, we could be headed back up here to about 97 to $99.
+
+decision: 
+
 ## Swing Trading and Coffee - fb5fc58db21c0cff
 - confidence: 0.3
 - testability: partly_testable
@@ -96447,6 +98562,33 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: You might ask, is that some kind of disaster going from 75 % down to 71 or 72? I would say no, not at all. But this market is basically looking for any reason to sell off AI names right now. And number two, and this is the much bigger one in my opinion, is that nobody right now trusts what's going on at the top.
+
+decision: 
+
+## Swing Trading and Coffee - 0778038ba9de7e8a
+- confidence: 0.25
+- testability: partly_testable
+- assets: META, TSLA
+- timeframe: -
+- quote: Now, I did pick this one up somewhere down here, and we did have the chop around a bit. This was a patience trade, and then we started breaking out today. We got a nice push, and I sold about three quarters of my options. Now, I'm leaving on just a quarter here as a runner because I think that if we come up here to 290 and we break free, Adobe could have a long way to go up to the upside.
+
+decision: 
+
+## Swing Trading and Coffee - 077a8320d724887c
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: This is our whole algorithm. Pick a rule to see its lines. The whole algorithm With a file from Nasdaq.com your numbers will be different, because it covers ten years and ours goes back to 1993. Lesson 6Read the backtest This is what our algorithm would have done with $10,000. $10,000 in SPY since 1993
+
+decision: 
+
+## Swing Trading and Coffee - 0be86449e5433fb5
+- confidence: 0.25
+- testability: partly_testable
+- assets: USO
+- timeframe: -
+- quote: And of course there is a shortage in oil, but does it really justify a 117 118 dollars a barrel, or is this just a premium because they see things possibly getting worse? I think it's the latter and I also think that if oil starts to come up here and begins to reject off of this 119 120 dollar area, I think it could set up for a bit of a short off of USO, but it's too early for that.
 
 decision: 
 
@@ -96486,12 +98628,30 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 3b608a181c662031
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: So, we're going to see if this market begins to snap back or not. And I do think that the market is overextended. A mean reversion play is not setting up just quite yet on the spy and on the cues, but if we get one more push to the downside tomorrow, that is usually the buy signal for a mean reversion play. All right, next up is Google.
+
+decision: 
+
 ## Swing Trading and Coffee - 3cfa074ff2ce2933
 - confidence: 0.25
 - testability: partly_testable
 - assets: -
 - timeframe: daily
 - quote: Start with paper trades or very small size, and learn one setup well before you add another. Gains on positions held a year or less are short-term capital gains, taxed at your ordinary income rate. Losses can offset gains, and the wash sale rule can delay a loss if you buy the same stock within 30 days before or after the sale. A tax professional can tell you how it applies to you.
+
+decision: 
+
+## Swing Trading and Coffee - 4eb27d336a1d39d2
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Return per year on SPY, 1993 to 2026, from 1.0% (dark) to 4.4% (pale gold). Worse conditions As testedOurs, unchanged Double the costsEvery buy and sell costs twice as much A day lateEvery trade happens one day after it should No uptrend ruleIt buys every dip, in bad markets too No stopIt waits for the bounce or the tenth day
 
 decision: 
 
@@ -96528,6 +98688,15 @@ decision:
 - assets: NVDA
 - timeframe: -
 - quote: Nvidia: another red flag The same day, Nvidia's delayed quarterly report warned for the first time that some AI cloud partners are struggling to raise money and to secure land and power. Nvidia doesn't just sell these partners chips. It also guarantees payments on its partners' data center projects, up to $118 billion.
+
+decision: 
+
+## Swing Trading and Coffee - 5acb585d6053b07d
+- confidence: 0.25
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: And they found that security budgets are actually getting stronger in two years end. And they named CrowdStrike and Palo Alto the biggest winners of the AI-driven security spending. And also added in a price target raise from Mizuho and an expanded Nvidia partnership this week. So, you get a lot of fuel for the bounce. Now, here's why I think this move is going to get even stronger.
 
 decision: 
 
@@ -96573,6 +98742,15 @@ decision:
 - assets: MSCI
 - timeframe: -
 - quote: Now, Anthropic on the other hand ran today about 16% even though they mentioned that they're going to be delaying their next model by at least 6 weeks. So, you kind of got bad news here and it ripped to the upside anyway. Today was MSCI inclusion day, so index funds had to buy at the close. And the stock took off right before the bell anyway, so it was a good day for Anthropic holders.
+
+decision: 
+
+## Swing Trading and Coffee - 815864d016abb446
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: And the CFO just warned the squeeze isn't done with 2027 spending set to rise significantly. Now, to fund all those data centers, Google launched a record stock sale back in June. The company that spent years buying back its own shares is now issuing new ones. Now, flip over to Microsoft here and Azure grew 48%, which is better than what Wall Street expected. And it's actually ramping up.
 
 decision: 
 
@@ -96675,6 +98853,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - e2c14011c6e834c7
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: That gets annoying, especially if you're swing trading. Now, I'm personally not giving up on Google and I think this is actually a decent opportunity to buy long-term, but I'm going to wait for a couple days to let the dust settle. Now, Amazon reports tomorrow after the close and Amazon is expected to burn cash next year, too.
+
+decision: 
+
 ## Swing Trading and Coffee - e3abe6ee8b4ef972
 - confidence: 0.25
 - testability: partly_testable
@@ -96774,6 +98961,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 2273cd0380c44b44
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And Lumentum moved up on rumors that Marvell wanted to buy them out. And it's back down at 867. So this might be an opportunity here to buy some up as long as we don't lose this point of control here where we had the most volume. Now on to Amazon. This one is very disappointing.
+
+decision: 
+
 ## Swing Trading and Coffee - 24338c8cef7fd95e
 - confidence: 0.2
 - testability: not_testable
@@ -96852,6 +99048,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Most analysts still rate Oracle a buy, and the stock now trades below even the lowest price target. Wall Street’s price targets vs. the stock Highest price target$400 Average price target$224 Lowest price target$100 ORCL’s Dec 14 close$98.60
+
+decision: 
+
+## Swing Trading and Coffee - 306d5036f040a967
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It's likely baked into the prices right now, but we also have high oil, and high oil is a major problem here. My base case is that tech is going to bounce next week, and the shorts are very crowded right now, and history shows that chips usually bounce within a week of that Berkshire signal that I mentioned earlier. And these are all just separate data points.
 
 decision: 
 
@@ -96999,12 +99204,48 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 53bd425006c8d315
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Together that’s 1,901 trades. Other numbers RSI under Sell above the day average RSI under 10, sell above the 10-day average made 3.6% a year. This is ours.
+
+decision: 
+
+## Swing Trading and Coffee - 55b9e0605daf6b28
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now look at February in the first version. It bought, and the bounce took more than three weeks. The sentence doesn’t say what to do until then. So we added two rules: sell after ten days at the latest, and put a stop under every trade. AI is good at finding gaps like these. Send it your own idea and let it ask. Prompt 1Make my idea exact
+
+decision: 
+
+## Swing Trading and Coffee - 57aaebbd5ca4957b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: See the full disclaimer. Keep reading Options What a call option is, why its price moves faster than the stock, how time decay works against you, and the two numbers to check before you buy one. Dec 10, 20262 min read Swing trading basics The complete guide: how swing trading works, how it compares with day trading, four setups worth learning, position sizing, options, real risks and how to start.
+
+decision: 
+
 ## Swing Trading and Coffee - 5affe5e0c1973a09
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: That window gives the trade enough time to play out without getting destroyed by . Here are the four numbers to keep in your head as you go through the modules. Notice something? A 120 percent target against a 60 percent max loss is exactly two to one. We aim to make a lot more than we risk losing. That's not an accident, and the next section shows why it matters so much.
+
+decision: 
+
+## Swing Trading and Coffee - 5cd976add80337f1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Lesson 1What is algorithmic trading, and what does AI add? A trading algorithm is a list of exact rules. If this happens, buy. If that happens, sell. It doesn’t have to be fast or complicated. The one in this class makes one decision a day, after the market closes. AI can do three very different jobs here, so decide first which one you’re giving it.
 
 decision: 
 
@@ -97134,6 +99375,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 7857a4f9e2b14cde
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What happens when an option expires? If it’s in the money, it’s usually exercised for you. A call buys you 100 shares, so you need the cash. A put sells 100 shares, so you need the shares. If it’s out of the money, it expires worthless. Most options never get that far, because someone closes them first. How options end
+
+decision: 
+
 ## Swing Trading and Coffee - 78fb85064ad4370e
 - confidence: 0.2
 - testability: partly_testable
@@ -97188,6 +99438,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 8f1b6aa6fe3ce0cf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, you have a bunch of shorts that are trapped down here. So, I think that shorts are probably going to start panicking here, going to start covering and we're going to see a bigger squeeze to the upside. My first target is 262, second target is 286. If we can clear that, we could be headed even higher.
+
+decision: 
+
 ## Swing Trading and Coffee - 8f5b8784c9c5ecf3
 - confidence: 0.2
 - testability: not_testable
@@ -97221,6 +99480,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Now also, Anthropic's IPO was on Thursday and that was the biggest in history and it came very close to its IPO price today. Now, I posted on X just yesterday that I'm possibly a buyer at $82 and today's low was actually 83, so pretty close to the downside buy target, but it has not triggered just yet.
+
+decision: 
+
+## Swing Trading and Coffee - 988d5e537d78ef0f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, you get a lot of fuel for the bounce. Now, here's why I think this move is going to get even stronger. Now, when you have a stock that undercuts support like that and you have a lot of shorts jumping in thinking they can drive it down, you get a headliner two and you get a reversal. Now, you have a bunch of shorts that are trapped down here.
 
 decision: 
 
@@ -97395,6 +99663,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - d68b3b47a17fef76
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If Microsoft and Google show the spending is coming out of cash flow, and they're not borrowing, and the cloud growth holds up, then I think the shorts could get squeezed. And if it happens and this is a big if if we get the short squeeze, it could be pretty violent.
+
+decision: 
+
 ## Swing Trading and Coffee - dbe49a54820291ec
 - confidence: 0.2
 - testability: partly_testable
@@ -97485,6 +99762,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - eb583ba72df57a25
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, the main area I'm watching is at about 283. If it can break through 283, it might stand a chance for a much bigger push up to about $4.20. This is where we had quite a bit of trading and I would expect this is where you would see a bit of resistance because the people that bought up here are trapped. So, when it begins to come back into this area, you would start seeing selling pressure.
+
+decision: 
+
 ## Swing Trading and Coffee - ec1b49dae1b2eff9
 - confidence: 0.2
 - testability: not_testable
@@ -97530,6 +99816,24 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 01813c3566280c66
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: They pay too much. When everyone expects a big move, it’s already in the price. The spread is wide. That’s the gap between what you can buy at and what you can sell at. On the cheap weekly options small traders like most, it averaged more than 12% in the US study. They go too big. An option can go to zero, so one oversized trade can take most of an account with it.
+
+decision: 
+
+## Swing Trading and Coffee - 03b27d90e5f9977b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, we got two groups and one of them is about to be very wrong this week. Now, first off, Goldman Sachs said hedge funds short positions are at the 99th percentile of the last 5 years. And what that means is bearish bets have only been bigger about 1%of the time in that stretch.
+
+decision: 
+
 ## Swing Trading and Coffee - 07498c2dd6cc554a
 - confidence: 0.15
 - testability: not_testable
@@ -97557,12 +99861,30 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 0d7cf40402675c1b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, I didn't want to get too aggressive today on this trade. I opened up a half-size position. That way, next week if we get a little bit of a pullback to the 21 EMA and we see buyers stepping in again, I could add into it. Lots of fake outs in this market, but considering that we had decent volume, I think this is going to be doing okay. Now, another one here that is pretty similar, Palo Alto.
+
+decision: 
+
 ## Swing Trading and Coffee - 0e899b25ed75a1a6
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: It's just stuck. And this white line right there is our nine EMA. That is our fast moving average, and we came up into it once, twice, three times, and we failed all of these. So I'm going to be watching gold next week, and the range to mark down here is 330 at the bottom and at the top, roughly at about 341. So depending on which way this breaks out, it's going to give us a bit more of a clue.
+
+decision: 
+
+## Swing Trading and Coffee - 1375fd595b1222b0
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And one day, two days, three days, four days later, we had that snapback. Down here, this was a more extreme sell-off. We had the first sell-off, we had the pullback, then we had the big flush. So, right now we've had one push to the downside, we chopped around a bit, and then we got the second flush. Now, the market can work its way through this area next week.
 
 decision: 
 
@@ -97581,6 +99903,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And I know that there are some perma bears out there that are trying to take shorts here. And a short here could work because we could get a bit of a pullback. But as long as we continue to hold this long-term trend line, and I'm going to zoom out here so you can see what I'm talking about, we go all the way back to April of 2025.
+
+decision: 
+
+## Swing Trading and Coffee - 208c2f7d37e94493
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: You don't want to be too tech heavy because it's been acting pretty crazy. Now, what I've been watching on United is this area roughly at about 402 403. And if you take a look at this white line here, this is our 9 EMA. We have had a nice move to the upside, and we've had the pullback down to 402. This is where we had resistance back in May, and here it acted as a bit of support.
 
 decision: 
 
@@ -97773,6 +100104,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 53d626d7c6c37e2e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 88.1% lost money in the year to March 2026, and 91.1% the year before. Counting everyone, it was 87.7%. Its study says to be careful with the results for small groups, like the people who mostly sold. The US study. Bryzgalova, Pavlova and Sikorskaya, Retail Trading in Options and the Rise of the Big Three Wholesalers, The Journal of Finance, 2023.
+
+decision: 
+
 ## Swing Trading and Coffee - 54183c679765b869
 - confidence: 0.15
 - testability: not_testable
@@ -97797,6 +100137,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: There was a setback. There was a second movement, but we were unable to pass the level, the historical maximum. After we dropped to the 50- day moving average, we are rising again. So keep a close eye on Visa. I only have a starting position at Visa.
+
+decision: 
+
+## Swing Trading and Coffee - 59f6ec2429df6619
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, what I'm watching out for here is if this area holds on Monday, this could set up a quick long up to about 704, 705 up to 731. And these are my fib extension levels. All right, next up is Lululemon and I'm looking at this as a short. We are rejecting here off the 50 EMA. Back here, you can see we peaked out once, twice, and then it rolled over.
 
 decision: 
 
@@ -97845,6 +100194,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 64682222e117fa8e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I picked some up on Thursday off of this dip down here. When I started seeing buyers stepping in, and we had a colossal gap here, a really insane overreaction in my opinion. I decided to buy a small amount of calls here just to test the waters and so far it's holding. No add into this one waiting till Monday. Next up is Reddit and this one is down today 29%.
+
+decision: 
+
 ## Swing Trading and Coffee - 6c7a5799c5c42e43
 - confidence: 0.15
 - testability: not_testable
@@ -97860,6 +100218,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Dec 25, 202610 min read Indicators The 9, 21, 50 and 200-day moving averages, tested on 20 years of stocks. What each one is good for, EMA vs SMA, and how to trade a pullback. Dec 25, 20266 min read Record sales, AI memory sold out for 2027 and a $36 billion buyback. What Micron said on the call, why the stock fell after hours and the levels that matter now.
+
+decision: 
+
+## Swing Trading and Coffee - 7babab5adb19a9c4
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Buyers make money when they sell the option for more than they paid, or when it’s worth more than that at expiration. Sellers make money when it loses value, and they keep the whole premium if it expires worthless. Not while you’re holding one you bought. If it turns into shares, you have the risk of owning those.
 
 decision: 
 
@@ -97887,6 +100254,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: we got all these overhead EMAs coming down. So zooming out, what we want to see is a breakout of this channel we're in. Alright, next up is Door Dash and what I like about this one is that we've come back down into this buy area. Right here we had a double bottom, we've dipped back below into it and now we're working our way up.
+
+decision: 
+
+## Swing Trading and Coffee - 8d7bb286d9679476
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There might be more downside, but I think that we do get a snapback in the next three to four sessions. Now, flipping back to the cues here, I just want to show you something. When you have the two RSI coming down below 10, especially when it comes down to five, that's an even stronger signal. And then you want to find some kind of confluence on the charts.
 
 decision: 
 
@@ -97932,6 +100308,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So I'm thinking that Caterpillar should start grinding up pretty slowly. We get a fill of that gap and then we'll see how it acts afterwards. Now, I do have a trade also in Visa and Visa was doing pretty well and then it sold off pretty hard. I mean, this was a nasty quick sell off.
+
+decision: 
+
+## Swing Trading and Coffee - a0f7b105d195f17d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If we lose the floor here at 410, then we could be headed much lower. Now, given that the market might still be choppy next week, and we could see a bit of turbulence, I'm looking for some short ideas as well. Dick's Sporting Goods is one of those, and we are here rejecting off the 50 EMA.
+
+decision: 
+
+## Swing Trading and Coffee - a3ee390ab7a26aab
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: [snorts] And here we are trading in this wide range, but there is a bit of silver lining here because this area at about 514 we we are actually still holding on to this area. We snap back up here. We came back above the 21 EMA. And also this is the nine. When you're above the nine, that is bullish.
 
 decision: 
 
@@ -98007,6 +100401,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - cb990ae893854098
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The account is 0.8% below its high. The off switch is at 8%. October 10, 2025, after the close BUY 5 shares at Monday’s open SPY is 8% above its 200-day average, and its 2-day RSI is 5.8. Both rules are true. The stop goes $17.90 under the price you pay.
+
+decision: 
+
 ## Swing Trading and Coffee - d11df215bb0bb784
 - confidence: 0.15
 - testability: not_testable
@@ -98040,6 +100443,33 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Here’s our preview. One more heads-up. Unless stocks rip, the 50-day moving average will likely cross below the 200-day sometime between Dec 22 and Dec 31, right as Santa’s window opens. Expect “death cross” headlines. It’s a lagging signal that mostly describes the drop we already had. Three paths from here Put it all together and I see three roads from here.
+
+decision: 
+
+## Swing Trading and Coffee - dcbbeb2ed69b2616
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All right, next up is Google, and Google has a massive gap here, as you can see. And we are starting to see a little bit of buying pressure stepping in, but I don't think it's ready just yet. This area on the right-hand side is where we had quite a bit of volume and this is the edge of our value area.
+
+decision: 
+
+## Swing Trading and Coffee - ddc17efe54d74fb8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The first one here is Lumentum and I just opened this one up 2 days ago and pretty crazy that we had almost a 10%move to the upside, and we are headed up to about 10:45. Now, when you leave a big gap like this, you might see a fade, and I think that off any pullback here that forms a base, I think this could set up for its next push to the upside.
+
+decision: 
+
+## Swing Trading and Coffee - ddf2607643e0788e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Test this only on news from after the AI’s training ended. It may remember how older stories turned out. Prompt 9Turn news into numbers Lesson 13Set your position size and off switch Two lines on the card are still open: how much you risk, and when you switch it off. Start with what you’d lose on one trade if the stop is hit.
 
 decision: 
 
@@ -98115,6 +100545,15 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - ec2f123bd131f1c3
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is where we had quite a bit of trading and I would expect this is where you would see a bit of resistance because the people that bought up here are trapped. So, when it begins to come back into this area, you would start seeing selling pressure. Now, if it does break through this, we're talking quite a bit here, 40 45%.
+
+decision: 
+
 ## Swing Trading and Coffee - f358eee461679a59
 - confidence: 0.15
 - testability: not_testable
@@ -98148,6 +100587,42 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Record sales, AI memory sold out for 2027 and a $36 billion buyback. What Micron said on the call, why the stock fell after hours and the levels that matter now. Dec 17, 202610 min read Fear is high enough for a Santa rally, but the pros are still buying. What the fear gauges, the Fed, geopolitics and 76 years of Decembers say about the next six weeks. Dec 15, 202612 min read
+
+decision: 
+
+## Swing Trading and Coffee - 21d4c5ab4fa8d181
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The few people in the India study who mostly sold options lost less often, but they lost far more money on average. How much money do you need to trade options? To buy one, enough to pay for it. Selling takes a lot more. Do you need $25,000 to trade options? No. That was the old pattern day trader rule for margin accounts, and it ended on June 4, 2026.
+
+decision: 
+
+## Swing Trading and Coffee - 2ebe12c9f96f59aa
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: An option that expires out of the money can’t. Buyers can lose what they paid, and sellers can lose far more than they were paid. Buyers make money when they sell the option for more than they paid, or when it’s worth more than that at expiration. Sellers make money when it loses value, and they keep the whole premium if it expires worthless. Not while you’re holding one you bought.
+
+decision: 
+
+## Swing Trading and Coffee - 350c2024e2c171d5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: shift(-1) is tomorrow’s close. The minus sign is what to look for. It peeks. It buys in the morning because of a close that comes in the evening. There’s a second trap that only comes with AI: it remembers. Researchers found that AI models can recall exact market and economic numbers from before their training ended, even when they’re told not to use them.
+
+decision: 
+
+## Swing Trading and Coffee - 37d3e7e21b232e92
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The stock can go their way and the option can still lose value. What happens when an option expires? If it’s in the money, it’s usually exercised for you. A call buys you 100 shares, so you need the cash. A put sells 100 shares, so you need the shares. If it’s out of the money, it expires worthless. Most options never get that far, because someone closes them first.
 
 decision: 
 
@@ -98223,12 +100698,30 @@ decision:
 
 decision: 
 
+## Swing Trading and Coffee - 676eedc83051d3ea
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, it is a big security issue, but from what I'm reading, it is getting resolved. Now, the second thing is a survey that came out from Evercore about the people who actually sell security software to big companies. And they found that security budgets are actually getting stronger in two years end.
+
+decision: 
+
 ## Swing Trading and Coffee - 693d3cb8f5842899
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: But the bulls are backing up. The bulls Last week’s Fed meeting was peak hawkishness. Buy the dip. (A big-bank strategist who still sees 8,700 by the end of 2027.) Profits should still grow by double digits in 2027, even at the most cautious big bank. All 13 year-end 2027 targets we tracked still sit above today’s price.
+
+decision: 
+
+## Swing Trading and Coffee - 732511920a926f60
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Options are contracts that give you the right, but not the obligation, to buy or sell a stock at a set price by a set date. A call lets you buy. A put lets you sell. You’d buy a call if you think the stock is going up, and a put if you think it’s going down. The price is called the premium. You pay it up front, and it’s the most you can lose as the buyer.
 
 decision: 
 
@@ -98247,6 +100740,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And remember, shares don't have time constraints but options definitely do. And if you're using 2x ETFs, remember that those can compound over time. So even if you get back to the entry price on the underlying contract, you're still likely going to be down. Now if the thesis is still valid, you can stay in the trade.
+
+decision: 
+
+## Swing Trading and Coffee - 7fca4f898acb58d9
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Today, we're debating both sides based on where the money's actually flowing and some historical data. Last week, traders poured in more than $6 billion into a 3X chip fund, the SOXL. This was the biggest week of buying that fund has ever had. And it lost about a third of its value that same week.
 
 decision: 
 
@@ -98274,6 +100776,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And Citadel, securities on the other hand, put out a note saying that this looks just like 2018 all over again. Now what happened in 2018, well, the S&P fell almost 20% from its September high by December, and Citadel warned that people are tempted to think that the recent sell-off already priced in the full damage.
+
+decision: 
+
+## Swing Trading and Coffee - 89c9fc8be416b59b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Right now, the Mag 7 looks like the safe part of tech. However, they have huge cash flow and they can fund their own AI spending. Now, stat number two explains a big part of the sell-off. Meta just spent more on data centers than its entire business brought in. Let that sink in.
 
 decision: 
 
@@ -98310,6 +100821,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Buy more time than the trade needs Expected hold Illustration for a trade you expect to take 2 to 4 weeks. Most swing traders also sell well before the final weeks, when time decay is steepest. New to options? Start with call options, explained without the jargon, or the options lesson in the free guide. Is swing trading profitable?
+
+decision: 
+
+## Swing Trading and Coffee - 984e813ebe0a4952
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That’s called look-ahead bias, and it’s easy to miss. Here’s what it does to one simple rule. One simple rule, three results Done rightBuys and sells after the signal, with costs Costs forgottenSame trades, but trading is free Peeks at the closeTrades in the morning on how the day will end When a result looks too good, check this first.
 
 decision: 
 
@@ -98373,6 +100893,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: In 15 of the last 19 midterm years, stocks were higher 3 months after Oct. 31. But here’s the catch. Crowded shorts are the fuel, not the spark. Goldman added that question mark for a reason. Inflation is still sticky and nobody knows yet if the massive AI spending pays off or ends up being overkill. A lot of those shorts are also hedges protecting stocks funds already own.
+
+decision: 
+
+## Swing Trading and Coffee - f7c12091c0eb4eb2
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: They go too big. An option can go to zero, so one oversized trade can take most of an account with it. Selling doesn’t fix it. The few people in the India study who mostly sold options lost less often, but they lost far more money on average. How much money do you need to trade options? To buy one, enough to pay for it. Selling takes a lot more.
 
 decision: 
 
@@ -114792,6 +117321,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - bc8d1fb4b0950efa
+- confidence: 0.6
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This is a fair value gap right here, and this is a fair value gap right here. These are imbalances in the market being created by huge buying pressure, which is another indication that the institutions are at these levels. You can see the candle on this wick doesn't come to fill this area here, and the wick on this candle does not come to fill this area right here.
+
+decision: 
+
 ## Trade with Pat - c052abde0fc7aee4
 - confidence: 0.6
 - testability: partly_testable
@@ -114807,6 +117345,15 @@ decision:
 - assets: GOLD
 - timeframe: 15m
 - quote: So this is a level of demand and it's also a level of support because it's the bottom of the trading range. So if price went against me, I would consider re-entering the trading position there, maybe even making the trade size a little larger. And let's say that didn't work out.
+
+decision: 
+
+## Trade with Pat - 7df1c198e20cb407
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: It taps me into the position right there. Starts pushing up. It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes. And this is all because I'm trading from common sense levels. Now, let me teach you my 5-minute three-step scalping strategy.
 
 decision: 
 
@@ -114834,6 +117381,24 @@ decision:
 - assets: GOLD, NQ
 - timeframe: 1h
 - quote: So I'm hoping the by the we can get above that white line for the hourly here and reject it and then we get a push up. And then we can, you re-enter somewhere around here, right? This swing this swing level can get re-tested and then go down above the 50%, right?
+
+decision: 
+
+## Trade with Pat - c58077d8831f3570
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: So, I mark up this level because I know buyers were willing to step in here earlier. Now, when price comes back to that level, that common-sense level, right here, I'm waiting for a positive reaction. So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade. Because my thinking here is really simple.
+
+decision: 
+
+## Trade with Pat - ca5610717770fdad
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: Now, at this point right here, I would take a partial profit or I would close the whole position. If I was taking a partial profit, let's say I close half of the position right here, I would take my stop loss, I would move it up to break even. So, if price came down here, I'd be out at break even, but I'd have half an R, and then I would let the rest of the trade ride.
 
 decision: 
 
@@ -115098,12 +117663,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - f6bb3cd761e7b8ca
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: It was used as resistance here, used as resistance here again, and now we have broken outside of that level aggressively. And so, what I'm thinking is that's the common sense level for us to use as support. Again, this is what I call a flip zone, and it's my common sense level number one for entering a trading position. So, let's zoom in a little bit more.
+
+decision: 
+
 ## Trade with Pat - f70291ad276f4f05
 - confidence: 0.45
 - testability: partly_testable
 - assets: GOLD
 - timeframe: -
 - quote: Uh with the DXY pushing down a little bit right here now, that is going to push gold up and that might get me into my trading position here very soon. And then if it, you know, if it comes back down to the bottom of the range, maybe I could use that as support and push the price of the dollar up and then gold down as I enter the trading position. We're waiting.
+
+decision: 
+
+## Trade with Pat - 041e8f3b7819264e
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: So, I decided to get in a little bit higher, which was off of this flip zone right here. So, I entered the trade. A couple candles went against me, and it went all the way to my take profit right there, targeting this flip zone right here. And that's really the entire strategy. If you want to learn more about it, watch my live streams.
+
+decision: 
+
+## Trade with Pat - 091ed057dbf092f8
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: Maybe I would target a recent high, something like this. Put my target up there, have a stop loss below the range here, and then I would see if price could pull back, tap into the position like it did right there, and then inevitably push that position all the way up and smash my take profit right about at some point here coming soon to you, I would imagine. Right about.
 
 decision: 
 
@@ -115125,12 +117717,30 @@ decision:
 
 decision: 
 
+## Trade with Pat - 28ff1476beaa8a40
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: And what I would do here is I would set my long position inside of this level just like that. Maybe I would target a recent high, something like this. Put my target up there, have a stop loss below the range here, and then I would see if price could pull back, tap into the position like it did right there, and then inevitably push that position all the way up and smash my take profit right about
+
+decision: 
+
 ## Trade with Pat - 3775c53a3709b7e3
 - confidence: 0.4
 - testability: partly_testable
 - assets: GOLD, NQ
 - timeframe: -
 - quote: We'll see. We shall see. I will re-enter the top of the range here for my second grid if need be. What's going on, Chase? Thank you, brother.
+
+decision: 
+
+## Trade with Pat - 43a992bfcae70b3d
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: So, when price came down, giving me that next break right here, I decided I would enter on the next touch of that flip zone, which is exactly what I did. And then you could see price shot down almost immediately here, all the way to my take profit. And you can check that stream if you want.
 
 decision: 
 
@@ -115260,6 +117870,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 87adc6f065f1d01d
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: We are able to get momentum, get the break outside of the range, and then tap in at a common sense level, a flip zone. Now, before I completely exit step three, I want to show you my common sense level number two for entering trades. Now, let me take you back to a trade I showed you earlier in this video from my VIP trading room that uses my second common sense level, a demand zone.
+
+decision: 
+
 ## Trade with Pat - 8aaa7a53ea4e3310
 - confidence: 0.4
 - testability: partly_testable
@@ -115356,6 +117975,15 @@ decision:
 - assets: GOLD, NQ
 - timeframe: -
 - quote: I saw that supply. I took a I took a dive at it and you know, obviously it didn't pay off. Now, I'm going to be looking to uh re-enter probably somewhere around here uh which [music] is kind of my next level of supply here, which is untested. And then I have another level of supply as well as a flip zone up here if necessary.
+
+decision: 
+
+## Trade with Pat - d3da58dcbe3c3c4a
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: This is where I do the majority of my trading as you've probably seen in my live streams. From here, all I'm looking for is the price to make a clear move outside of the range and close, which is exactly what we just saw right here. Once I get that closure, that tells me I'm looking for buy trades. But, we don't just jump into a trade right here.
 
 decision: 
 
@@ -115518,6 +118146,15 @@ decision:
 - assets: GOLD, NQ
 - timeframe: -
 - quote: every day. Uh, I've made today I've made over 1,000 and I'm floating a,000 still. Uh, I had about 300 on the first position and I'm about 800 on the second position right now. So, uh, I'm looking real good and I'm break even set. So, I'm already, you know, I'm risk-free.
+
+decision: 
+
+## Trade with Pat - 2d51faf2e48a660e
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: If we scroll out a little bit right here, you can see price recently reacted off of this higher time frame level of support. Price pushed up off of this level right here and came back and started to push off of this level right here. This is a good sign because it indicates to us that this current pullback right here might be finished. So, now let's look at the current trend.
 
 decision: 
 
@@ -116016,6 +118653,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 4b8b7785b682194b
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: Now, let's jump to our 5-minute time frame right here. You can see my current streak, winning this trade here this week, winning this trade here, this trade here, just missing this trade here. But then I had this sell here and this sell here as well. So, winning a ton of trades, okay? So, why don't we jump in with this trade here and you can see first we have our orb setup.
+
+decision: 
+
 ## Trade with Pat - 4dff31e58aaa11bb
 - confidence: 0.25
 - testability: partly_testable
@@ -116160,6 +118806,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 6392222110adf70d
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: Sell here, they lose. Buy here, they lose. And sell here and lose again. And by the end of the day, they've lost all five trades they've placed in a choppy market, losing hundreds of dollars. And then they come to me to bail them out.
+
+decision: 
+
 ## Trade with Pat - 639c7421a99c6495
 - confidence: 0.25
 - testability: partly_testable
@@ -116274,6 +118929,15 @@ decision:
 - assets: GOLD, NQ
 - timeframe: -
 - quote: Okay? I've got a limit order active. I'm going to buy this thing up. Okay. Uh, I'm playing a risky entry here.
+
+decision: 
+
+## Trade with Pat - 980d8705c6ff2792
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: 5m
+- quote: This is the problem with 95% of traders. Everyone comes into my community doing the exact same crap. Throw a few indicators on their charts, and then they just want to follow all of the buy and sell signals every single day. They buy here, they lose. They sell here, they lose.
 
 decision: 
 
@@ -116592,6 +119256,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 04965704f67b7474
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And just like that, we are back, baby. The first entry didn't work, the second entry didn't work, the third entry did. We pushed up, we smashed take profit, and I carried this position all the way up to here for a massive, massive win. So, if I had to win my next day trade, this is the strategy that I would use.
+
+decision: 
+
 ## Trade with Pat - 05c051ad22d9e242
 - confidence: 0.2
 - testability: partly_testable
@@ -116607,6 +119280,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And by looking at some of the pictures here, we can see that the strategy is based on Bollinger Bands. The Bollinger Bands is a very simple indicator. [music] When price comes to the top of the Bollinger Bands, the software looks to sell. When price comes to the bottom of the Bollinger Bands, the robot looks to buy.
+
+decision: 
+
+## Trade with Pat - 0c8517d51e8e66d6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And when these conditions are met, it can automatically open a trade, manage that position, and close it in profit, like this trade here on the chart or this trade here on the chart. And all the way down here, you can see all of the trades the robot has already taken, including the entry price, exit price, and the take profit or stop loss from each trade.
 
 decision: 
 
@@ -116628,6 +119310,24 @@ decision:
 
 decision: 
 
+## Trade with Pat - 1b0688d2c14fd673
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now why was this move so explosive? Why does this work? Because at this level of resistance, there are traders that want to go short. Because this level was holding, a bunch of traders want to go short at this level. And when the price goes against them, they're looking for a place to get out.
+
+decision: 
+
+## Trade with Pat - 2c2679deaf89dee6
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, it's a risk-free trade anyways. I'm always doing that when I'm managing my positions. And you could see, if I'm selling and price came against me, I had another level of supply right here. If I was buying and price went against me, I had a level of support. I would have entered right here.
+
+decision: 
+
 ## Trade with Pat - 33d001e64026a054
 - confidence: 0.2
 - testability: partly_testable
@@ -116646,12 +119346,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - 34522ed23743c2a4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Something I like to use all the time is a bullish engulfing candlestick pattern. That's when the body of a red candle is fully engulfed by a big bullish green candle, and that tells me momentum is in the markets, and I can enter my trading position, and that will help push the price up and smash my take profit. This is the confirmation that I need that the flip zone is actually going to hold.
+
+decision: 
+
 ## Trade with Pat - 365360d660756505
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: Well, it's the reaction. When this candle doesn't close above the supply and gives me a huge wick reaction, that's an indication that sellers are stepping in and price is pushing down. Then I put my stop loss above the supply and I target recent price lows. And if all goes well, price smashes down and smashes my take profit.
+
+decision: 
+
+## Trade with Pat - 370327af35e8b8ee
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I have to do is wait for price to come to my entry level, tap in perfectly, give me the entry that I want, push up, and inevitably smash my take profit. Now, there's specific things I look for as entry confirmations, which I'll teach you next, but first I have to show you a sell example and then get into flip zones.
+
+decision: 
+
+## Trade with Pat - 39fa393dd979682d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, let's do this again. Now, normally the robot is going to set a trading range. Then when price breaks out of that trading range and retests, it can enter a trading position and hopefully smash the take profit. [music] But right now we are nowhere near the trading range and I'm recording the video right now. So, watch this.
 
 decision: 
 
@@ -116709,6 +119436,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 5b24067bcb219d5b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, the only caveat that I have here is that I want to make sure that I enter from the body, okay? So, if I'm going to use this entry, I want to enter from this candle body right here because that's where the biggest move is going to come from. So, that's going to give me the sharpest entry, right?
+
+decision: 
+
 ## Trade with Pat - 5bff917afef958fd
 - confidence: 0.2
 - testability: partly_testable
@@ -116724,6 +119460,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: And this is the main reason I don't like using robots that are completely indicator-based, which is why later in the video, when I show you the number one robot, I'll explain how its strategy doesn't use indicators to determine buying and selling.
+
+decision: 
+
+## Trade with Pat - 5f16c71d038909d4
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: And if all of my conditions are met, I can wait for the price to come to my level of demand, I can enter a buy trade, I can set my stop loss below the level of demand, I can set my take profit targeting the recent price right here, and then all I have to do is wait for price to come to my entry level, tap in perfectly, give me the entry that I want, push up, and inevitably
+
+decision: 
+
+## Trade with Pat - 5f19c28909ef2839
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That's too simple. That's why I use entry confirmation which I'm going to show you in a second. But before we get into that, I have to teach you flip zones, the second type of level I enter trades from. Now let's get into flip zones. If you watch me on live stream, you've probably seen me take trades from these all the time.
 
 decision: 
 
@@ -116745,12 +119499,48 @@ decision:
 
 decision: 
 
+## Trade with Pat - 6c1ed81af3db55f3
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Put the stop loss below this level right here, and we get to target a higher risk reward ratio than we normally would because price was in an extended downtrend beforehand, and we tried to catch that bottom once we got the break right there, and this level took out that high.
+
+decision: 
+
+## Trade with Pat - 6c95c7f4aa604c07
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Move one, we push down. Move two, we pull back, and move three, we push down again, giving us that break of structure, creating a level of supply on the push down and giving us the opportunity to get into our short trading position at a level of supply. Now, hit the like button if this is helping you at all, and let's go into step three entry conditions.
+
+decision: 
+
+## Trade with Pat - 6cc23402b89ca90b
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I'm always doing that when I'm managing my positions. And you could see, if I'm selling and price came against me, I had another level of supply right here. If I was buying and price went against me, I had a level of support. I would have entered right here. Now, let's move into the position we had yesterday.
+
+decision: 
+
 ## Trade with Pat - 6f2619b5755b3afe
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: Let's zoom in a little bit here, but I'm doing this with no analysis. Usually I'm doing this I have levels of support, levels of demand, where I'm going to enter the trading positions from. So, maybe I would be more interested in a level down here, and that's where I would set my entry, but I'm showing you exactly how I would do this.
+
+decision: 
+
+## Trade with Pat - 707cd82023650177
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Right, the wick came in and it closed beneath. That is confirmation that my level is good. Okay, that is enough for me to enter the position at the closed candle or sometimes after the candle closes, I'll wait for price to tap the level one more time. Once I get that tap, I'll be into my trading position right there. Then price can start to push down and smash my takerit.
 
 decision: 
 
@@ -116763,12 +119553,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - 7438acb399d36eeb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And this is where we start to use confirmations. Now, just because price comes all the way down to our flip zone, does not mean we're ready to enter a trade. The first thing I want to make sure is that the price doesn't close beneath the flip zone, which in this case it hasn't because if it closes down here, this would be an invalidated flip zone and I wouldn't take the trade.
+
+decision: 
+
 ## Trade with Pat - 78db7851f16e4907
 - confidence: 0.2
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: I'm buying. Stop loss below the fake out low. Target the top of the range. Then let the trade play out. And this one just secured my take profit.
+
+decision: 
+
+## Trade with Pat - 7da2899fda46da1a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I got into the trade, price pushed up perfectly, ticked in and smashed my take profit. And as usual, look, I left a little bit of profit on the table. I could have made much more than the six, maybe I could have made over 10, but you know I like to target recent price, right? That was recent price right there and my stop loss was tight.
+
+decision: 
+
+## Trade with Pat - 8e7c2ca38077b59a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We are now in the uptrend. And if you want, you could swing this zone all the way across right here. This level that was used as resistance here can now be flipped back to support and used for buy trade opportunities because the trend has reversed. It is no longer in the downtrend. It is now in the uptrend because we took out this high when this candle right here closed above it.
 
 decision: 
 
@@ -116826,12 +119643,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - ad95a8dd1f4bc428
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And this level is incredibly strong because there's a bunch of traders getting in at this level and getting out at this level at the exact same time. First, you have a bunch of sellers that are looking to sell at this level because they think this resistance level is going to continue to hold.
+
+decision: 
+
 ## Trade with Pat - b44994cd92ba02a8
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: So right at the bottom of this move, I took another partial profit. So I'm taking money off of the table throughout the trading position so that I have some profits. And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream. But that's only one of many trades I've taken since I've come on vacation.
+
+decision: 
+
+## Trade with Pat - b8b9afcd153b99c9
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: And that's exactly what happens here. That is an bullish engulfing candlestick pattern, and that is the most conservative entry on a supply and demand trade. And once I have that set up, I will enter on the candle close. I will put my stop loss below the level here, and you're just not going to get a really good risk reward ratio on a trade like this. Not as good as the other ones.
+
+decision: 
+
+## Trade with Pat - bca6ba4b5a3dd923
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I was wrong, it came up to supply, that would have been a better entry, but look, I didn't even open my second trading position. I just waited, price came down, I smashed my take profit. Now, if the price came all the way up to the top of this box right here, I'll enter again at three lots, okay? I'll double my lots, I'll enter again.
 
 decision: 
 
@@ -116850,6 +119694,15 @@ decision:
 - assets: -
 - timeframe: -
 - quote: Now right here is my highest risk entry. Prices pull back a little bit, but ideally I'd like to have it pull back some more, maybe even some more. But it's possible if I enter at my highest risk entry, price can shoot all the way up and smash my take profit. And if I don't take that entry, I miss the move. But what happens if price keeps dropping?
+
+decision: 
+
+## Trade with Pat - cd5165c5f8ffa3df
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: And if it does, I can generally avoid it by picking good levels. So, if I enter my trade here, and it fails, and I enter here, it's very likely that this level is going to hold. But, if this level and this level fail, then this level here is very likely to hold as long as you're setting up good levels.
 
 decision: 
 
@@ -116880,12 +119733,30 @@ decision:
 
 decision: 
 
+## Trade with Pat - de40e784b29286e0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And at the same time, all the break and retest traders that now see this level get broken want to get in at this level right here because that's confirmation that the buyers are in control. So, you have sellers buying at this level to get out of their positions and you have buyers buying at this level because they see this break as a confirmation that the buyers are now in control.
+
+decision: 
+
 ## Trade with Pat - df8a83f83b5b4f5d
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: On a position like this, we have the trend line break. Maybe we'd be looking for buys right now. Normally, I'd be looking for price to come down to a level like this, maybe 4018 because I'm a pullback trader. And if I was doing that, I would come select new order. I would come to limit order and I would type 4018.
+
+decision: 
+
+## Trade with Pat - eea631837fd354d9
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So if that sounds good, smash a like button, subscribe to the channel, and let's dive in. So first, what exactly is a trading robot and how does it work? A trading robot is a piece of software that automatically can buy and sell in the financial markets. A robot is constantly monitoring the markets, looking for specific conditions based on the trading strategy it's been programmed to follow.
 
 decision: 
 
@@ -116898,12 +119769,30 @@ decision:
 
 decision: 
 
+## Trade with Pat - 0016f7b33125f0ba
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Let's pull the zone across and see if we can get a better opportunity, right? Now, it's looking a little bit better right here. We're getting a nice little pullback to an area of demand on the lower timeframe, and then what happens right here, we get an aggressive play. We wick outside of the zone, and we close above it. Right there, that's enough for me to enter a trade.
+
+decision: 
+
 ## Trade with Pat - 0bfc3c712e3973e7
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: We had the fair value gap here, the fair value gap here. So this was my next level of supply I was interested in. So I got into my first trading position right here for 1.5 lots, and I decided I would get into another trading position for about three lots. But in order to do that, I had to watch the price action. So you can see I was watching this candle right here.
+
+decision: 
+
+## Trade with Pat - 236a5cbdb4332446
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And it's the same thing for sells. You could see we have this level being used as a support right here over and over. We break through that level aggressively with this move right here, and then we can get into a sell trading position at the flip zone right there for what is a massive massive win. So, those are the two main levels I take trades from every single day. But, what is the confirmation?
 
 decision: 
 
@@ -116916,12 +119805,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - 34a921b95c0dd2a7
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I'm going to enter in the middle of the candle body. So, on this trade, price is going to come down, tap in, and puts us into the trade immediately. My stop loss on this one is below this wick right here, trying to be somewhat safe. And for my take profit, I chose this level right here because look, the risk reward ratio was already one to three, so it was very, very solid.
+
+decision: 
+
 ## Trade with Pat - 3b11175fc483e472
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: I wait for price to come back into the gap, create a bullish engulfing candle, and I'm in. Stop loss around the middle of the range, and remember the Asian high we marked earlier? That's my take profit, and if we get there, I smash it.
+
+decision: 
+
+## Trade with Pat - 3d74f18b73414d48
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, this is my reversal flip zone. And I can get short from this area right here. Target a big chunk stop loss above maybe a recent wick, something like this. And we're getting that trend reversal. Basically, we're in the uptrend and then what happens?
+
+decision: 
+
+## Trade with Pat - 43370a0b501c267c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, you can see we have our 1 2 3 move right here. That's establishing the downtrend, right? We've got the impulse, we've got the pullback, and then we have the next impulse that is breaking structure. So obviously I'm looking for sell positions on this one. I was looking at this level right here.
 
 decision: 
 
@@ -116934,12 +119850,75 @@ decision:
 
 decision: 
 
+## Trade with Pat - 5495d272996a1c95
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And for my take profit, I chose this level right here because look, the risk reward ratio was already one to three, so it was very, very solid. And so, we play the trading position out and it smashes my take profit. I could have targeted a little bit higher here, absolutely fine, but this is the aggressive entry model right here.
+
+decision: 
+
+## Trade with Pat - 63cf3e43943ee433
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I thought it was too soft, so I went for the next breakout and retest, and then it came down, okay? Not a level of supply or demand there, just using an open range breakout. Watch my other videos on how I enter all my trades. And then this trade right here, this is exactly what we wanted, right? This is our flip zone.
+
+decision: 
+
+## Trade with Pat - 6cfecd35bb042a5e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Every day before I take a trade, the first thing I look for is an obvious trend because I always want to trade in the direction the market is already moving. I establish the trend by spotting a 1 2 3 move in the markets. An impulse, a pullback, and another impulse that breaks previous structure. This one, two, three move establishes that the buyers are in control of the market.
+
+decision: 
+
+## Trade with Pat - 734682e99e672e1e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Price closed above that break of structure. So on this trade, it pretty much had everything. If I use my Fibonacci and mark from the bottom to the top here, can see the price was below my 50% retracement right here, which means I'm getting price at a discount. And so I actually went with the aggressive entry here and I waited for price to pull back to my level right here.
+
+decision: 
+
+## Trade with Pat - 7479e71d45cca21b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I've used it to win 24 trades in a row live on stream in front of hundreds of thousands of traders. I simply buy from demand and sell from supply, but here's the key. I set up multiple levels where I can enter so that if I mark up my chart properly, I give myself more than one opportunity to find a winning trade. Two months ago, my streams were only getting 7,000 views.
+
+decision: 
+
+## Trade with Pat - 7678987b1f21c266
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: That is an bullish engulfing candlestick pattern, and that is the most conservative entry on a supply and demand trade. And once I have that set up, I will enter on the candle close. I will put my stop loss below the level here, and you're just not going to get a really good risk reward ratio on a trade like this. Not as good as the other ones.
+
+decision: 
+
 ## Trade with Pat - 786f0a7b0a8af2f1
 - confidence: 0.15
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: Once we get a break outside of the range, now we know we have momentum in the markets. The robot's going to look to place a trade. It waits for a pullback. It gets into a trading position. You can see it can use a trailing stop to secure profits.
+
+decision: 
+
+## Trade with Pat - 9a36243f3d911650
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, what do we do? For example, here, let's say you normally trade one lot on every single trade that you placed. Well, instead of placing one lot on your first position, you would set your lot size at .15. Now, if position one failed, and we move to position two, position two, we would enter at lots. And if that position failed, we would open the last position right here at at .60 lots.
 
 decision: 
 
@@ -116952,6 +119931,69 @@ decision:
 
 decision: 
 
+## Trade with Pat - a59e1e01571f6e23
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: so long. It lets us get higher risk reward ratio trades. So, I've got my stop loss. I'll put it below this wick right here, right? That's the wick right there.
+
+decision: 
+
+## Trade with Pat - ba02510f6fa6c6e1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So even though our first move up here didn't hit our takerit, as long as it didn't close beneath this level right here, it's actually just an extended pullback. So instead of the pullback just being kind of this short little move we see here, the pullback is actually all of this right here. By now, you could see how trading with the trend helps me consistently win trades like these.
+
+decision: 
+
+## Trade with Pat - bacde7829b595229
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This candle wicks into the level of demand or the flip zone, whatever it is, and then that candle closes, okay? So, it wicked in, and then it closed above the zone. That is an entry confirmation in itself. At this point, I can go long right there if I want to. Maybe I wait for a little bit of a pullback to the beginning of that candle and go long right here.
+
+decision: 
+
+## Trade with Pat - bda45bd7b8e59d1b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That 503% gain account was my account. You can see I have a bunch of verified trading accounts here as well as member trading some of which are retired and withdrawn. But I'm not here to sell it. I'm just going to use my robot for the rest of the tutorial so you can see exactly how a trading robot works.
+
+decision: 
+
+## Trade with Pat - d8182fdc4237ba07
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If I had to win my next [music] trade, I would use this strategy. I've used it to win 24 trades in a row live on stream in front of hundreds of thousands of traders. I simply buy from demand and sell from supply, but here's the key. I set up multiple levels where I can enter so that if I mark up my chart properly, I give myself more than one opportunity to find a winning trade.
+
+decision: 
+
+## Trade with Pat - dc24b4b5a1ed65f6
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So we are still in that uptrend. So we can actually take another buy position right here. And if you come to the left side of your screen here and you take the Fibonacci retracement tool and measure it from the bottom of the recent move up to the top, you can see that this recent retracement right here is a very deep pullback almost
+
+decision: 
+
+## Trade with Pat - e9b4bce0f94ea380
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, it wicked in, and then it closed above the zone. That is an entry confirmation in itself. At this point, I can go long right there if I want to. Maybe I wait for a little bit of a pullback to the beginning of that candle and go long right here. That is exactly what I'll do in the live markets.
+
+decision: 
+
 ## Trade with Pat - e9f4fb95198c90f7
 - confidence: 0.15
 - testability: not_testable
@@ -116961,12 +120003,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - 0f309d684ac8d6d6
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, we've got the smaller candle and then the bigger candle right there engulfs it. This is a bullish engulfing candle pattern. And what I'll do is I'll either enter here as that's the confirmation that I want to get into a buy trade or I will enter still in my zone waiting for that retest. And so price can come back to that level, tap me into the trading position, push up and smash my takerit.
+
+decision: 
+
 ## Trade with Pat - 10b2d44d1251b140
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: And for that one I got around 450. And then I continued to let this trade play out, but I also set my take profit to break even. So at this point, sorry, I mean my stop loss. I pulled my stop loss to break even. So at this point if price came up, it would have knocked me out right here and I'd already be up 450.
+
+decision: 
+
+## Trade with Pat - 1151b04085798c81
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Price comes back, taps in, smashes our take profit. And if we come back to our buy example, I'm sure you wanted to see this play out as well. Set up our trade, wait for price to pull back to that level of demand, zoom out a little bit right there, let that trade play out and smash our take profit. But finding a zone is only the beginning.
+
+decision: 
+
+## Trade with Pat - 1743d6ebb4d5ea6b
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Absolutely. The last candle right there breaks and closes beneath that level. So we can set up our short position. Price comes back, taps in, smashes our take profit. And if we come back to our buy example, I'm sure you wanted to see this play out as well.
 
 decision: 
 
@@ -116997,6 +120066,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 34630b7b81f4e406
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: That's the wick right there. Put my stop loss just below that, and then I'm into the trading position, and we're getting a pretty significant push up right away because that's what flip zones do. They provide that power, and we smash the take profit right there. All of our steps were met. We were in the downtrend like this.
+
+decision: 
+
 ## Trade with Pat - 376bd2580f8c30b0
 - confidence: 0.1
 - testability: not_testable
@@ -117006,12 +120084,57 @@ decision:
 
 decision: 
 
+## Trade with Pat - 3a362fa92585dc21
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, at the start of this big move, I draw a demand zone on the red candle wick to wick right before the move up. This level becomes my area of interest because the institutions are showing us they previously bought aggressively at this level, so it's very possible they'll buy aggressively at this level again. Now, in order for this to be a strong demand zone, I'm looking for three things.
+
+decision: 
+
+## Trade with Pat - 3b8afd868c89dda2
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: they should like that price again. That's where I'll take the position from. I'll put my stop loss below the level of demand. Generally, I will target either this level or the highest level and then smash my takeprofit. Now, I need additional confirmations when we get to the zone and that's what will be covered in step four.
+
+decision: 
+
 ## Trade with Pat - 3e4df8518f2136e8
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: A candle closes back inside the range. That's the fake out. Faked out the bottom, we buy. Faked out the top, we sell. Stop loss beyond the fake out.
+
+decision: 
+
+## Trade with Pat - 4cb11a992645a91d
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So today, I'm going to give you my complete [music] supply and demand trading strategy in three simple steps. I'll show you how I find the zones, the type of market trends I trade with, the exact confirmations I wait for, and where I enter my winning trades. I'll even show you real trades I've taken using this trading strategy.
+
+decision: 
+
+## Trade with Pat - 507f960726c973eb
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Now, before we get into the live trades, I'm going to show you just two confirmations, things that I look for when price comes to my level of interest. So, right here, we have our one, two, three move establishing our downtrend and we have a flip zone as our point of interest. So, we want to go short here, right? We're in a downtrend. We've got a nice looking flip zone.
+
+decision: 
+
+## Trade with Pat - 5b55c0c89d3c8ab4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I could literally walk away. >> A few moments later. >> So, if I'm wrong and the price comes back to this green line right here, the robot will open another trading position and it will automatically adjust the take profit level for me. So, let's just watch it play out. So, right there the trade went against me.
 
 decision: 
 
@@ -117030,6 +120153,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: At 23, I couldn't see how this entire story was going to unfold. And at seven years old, when I made that promise to my grandparents, I had absolutely no idea what the path would look like. I just told them I'd buy a mansion and that we'd all live in it together. They kept bringing it up year after year, and I wish they could be here to see it. But sitting here today, I feel complete.
+
+decision: 
+
+## Trade with Pat - 618319fabb8c1a21
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But this is only one confirmation that I use in my trading. I'll show you another consistent way a little later in the video. But before we go find a trade together using this strategy and all the steps, let's quickly go through a sell example so you've really got this down. Now, we've gone very, very in-depth in our reversal model, but we can also use flip zones for continuation.
+
+decision: 
+
+## Trade with Pat - 6b7d7c18851ebaed
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So we can set up our short position. Price comes back, taps in, smashes our take profit. And if we come back to our buy example, I'm sure you wanted to see this play out as well. Set up our trade, wait for price to pull back to that level of demand, zoom out a little bit right there, let that trade play out and smash our take profit. But finding a zone is only the beginning.
 
 decision: 
 
@@ -117069,6 +120210,15 @@ decision:
 
 decision: 
 
+## Trade with Pat - 7c7946fec5e137f2
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Number two, fresh zones are better. Okay, look, when price comes up right here, if this price comes down and taps into the zone right there, the zone is used. I will enter a buy trade right here, okay? That's what I'll do. Now, if it comes down again here, I'm not entering the trade.
+
+decision: 
+
 ## Trade with Pat - 7d415a96d187cf8a
 - confidence: 0.1
 - testability: not_testable
@@ -117105,12 +120255,30 @@ decision:
 
 decision: 
 
+## Trade with Pat - a6ff391a191938c2
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: It is no longer in the downtrend. It is now in the uptrend because we took out this high when this candle right here closed above it. And so now we know we want to buy in the uptrend, we want to sell in the downtrend, and we want to keep our eye out for these reversals so that we're always on the right side of the market. But where are we placing our trade? What's the point of interest?
+
+decision: 
+
 ## Trade with Pat - a972c70fc83e23e7
 - confidence: 0.1
 - testability: partly_testable
 - assets: -
 - timeframe: -
 - quote: After the reaction to the flip zone, it's an impulsive move creating displacement. When I saw this little move right here, it was so small, so I didn't really think the sellers were in control yet. But when I got the big candle, now I know sellers are in control and I want to get my entry. And so now we can start getting into the exact position that I placed. This is it right here.
+
+decision: 
+
+## Trade with Pat - a9927857d2fed098
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, when this candle comes into the zone right here, you could see it came into the zone right there. It could close in the zone, it could wick in the zone, it doesn't matter. Same as the last entry. All I want to see is the next candle engulf that candle, right? I want that bullish engulfing candle pattern.
 
 decision: 
 
@@ -117141,6 +120309,51 @@ decision:
 
 decision: 
 
+## Trade with Pat - c7581d3a9a987a2e
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: That's where I'll take the position from. I'll put my stop loss below the level of demand. Generally, I will target either this level or the highest level and then smash my takeprofit. Now, I need additional confirmations when we get to the zone and that's what will be covered in step four. So, that's demand.
+
+decision: 
+
+## Trade with Pat - cadfdaf2ea578963
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: So, that's going to give me the sharpest entry, right? I'm not going to enter at the top of the demand zone or the bottom of the demand zone. I'm going to enter in the middle of the candle body. So, on this trade, price is going to come down, tap in, and puts us into the trade immediately. My stop loss on this one is below this wick right here, trying to be somewhat safe.
+
+decision: 
+
+## Trade with Pat - cc5cacf05299da50
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The last candle right there breaks and closes beneath that level. So we can set up our short position. Price comes back, taps in, smashes our take profit. And if we come back to our buy example, I'm sure you wanted to see this play out as well.
+
+decision: 
+
+## Trade with Pat - d1dbda54bb7ff16f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So, I'm going to randomly jump into a trade right now. I'm not even going to look at it. I'll just take another buy position right here, and then I've just got to set myself a take profit level. And now the robot is going to manage this position. I could literally walk away.
+
+decision: 
+
+## Trade with Pat - d7bcade009ff146a
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Move two, we pull back, and move three, we push down again, giving us that break of structure, creating a level of supply on the push down and giving us the opportunity to get into our short trading position at a level of supply. Now, hit the like button if this is helping you at all, and let's go into step three entry conditions.
+
+decision: 
+
 ## Trade with Pat - db9463de300df9cc
 - confidence: 0.1
 - testability: not_testable
@@ -117159,12 +120372,39 @@ decision:
 
 decision: 
 
+## Trade with Pat - dfb46ff0900434c7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: smash my take profit. Now, there's specific things I look for as entry confirmations, which I'll teach you next, but first I have to show you a sell example and then get into flip zones.
+
+decision: 
+
+## Trade with Pat - e1c97bec4741c163
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: I don't bail out on my trades. I believe in the process. And so I continued on with the trading position and then price pushed down and did smash my takeprofit here inevitably. And you can see I was targeting this recent level right here. Be a small level of demand and I expected maybe a reaction off of that level.
+
+decision: 
+
 ## Trade with Pat - e232ffe563ebd034
 - confidence: 0.1
 - testability: not_testable
 - assets: -
 - timeframe: -
 - quote: I would make my decisions by what the price is actually doing as the trade developed. I didn't want to hold on to a pre-existing idea just because I mapped it out before entering a trade. I wanted to respond what was actually happening, what I was actually seeing.
+
+decision: 
+
+## Trade with Pat - e2d3bc2830201b9d
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And when the price goes against them, they're looking for a place to get out. So as price pulls back, they're leaving their positions. And they have to start buying in order to leave those sell positions, which is going to push the price up. And you also have the traders that are seeing the break and are just waiting for the retest cuz that's their trading strategy.
 
 decision: 
 
@@ -117183,6 +120423,24 @@ decision:
 - assets: -
 - timeframe: -
 - quote: So we just want to look for buy trades in the uptrend and make it as easy as possible. So I've got a nice setup right there to get into a trading position and another setup around here to get into a trading position. But what we don't want to do is look for sell trades. You got a little level of supply right there. We want to avoid that.
+
+decision: 
+
+## Trade with Pat - e9ffd055b281fe71
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This supply and demand strategy is the foundation behind all of my biggest trades. The concept is simple, buy from demand, sell from supply. Just understanding this alone is the main thing that's made me a profitable trader. Now, I've been trading for 18 years.
+
+decision: 
+
+## Trade with Pat - ef3940bf7f18ac93
+- confidence: 0.1
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: I'll put it below this wick right here, right? That's the wick right there. Put my stop loss just below that, and then I'm into the trading position, and we're getting a pretty significant push up right away because that's what flip zones do. They provide that power, and we smash the take profit right there. All of our steps were met.
 
 decision: 
 

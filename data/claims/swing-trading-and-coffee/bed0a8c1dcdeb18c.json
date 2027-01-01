@@ -1,0 +1,86 @@
+{
+  "claim_id": "bed0a8c1dcdeb18c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "d62e2c2813df5b1e",
+  "source_url": "https://swingtradingandcoffee.com/blog/ai-algorithmic-trading-masterclass",
+  "published_at": "2026-12-31T21:15:00Z",
+  "title": "AI & Algorithmic Trading Masterclass: Beginner to Advanced",
+  "language": "en",
+  "quoted_text": "One sentence, eight algorithms 8 trades in 2025 Buy SPY when it’s in an uptrend and has a sharp dip. Sell when it bounces. In an uptrend A sharp dip Bounces",
+  "context": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Sell when it bounces.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "8 trades in 2025",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 8,
+    "period": null,
+    "raw": [
+      "8 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2229,
+    2281
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+  "context_fill_quotes": {
+    "asset": "Buy SPY when it’s in an uptrend and has a sharp dip."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

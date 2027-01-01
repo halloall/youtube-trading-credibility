@@ -1,0 +1,104 @@
+{
+  "claim_id": "c58077d8831f3570",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "OkwrhkWfFC0",
+  "source_url": "https://www.youtube.com/watch?v=OkwrhkWfFC0",
+  "published_at": null,
+  "title": "If I Could Only Trade ONE 5 Minute Scalping Strategy, It’d Be This",
+  "language": "en",
+  "quoted_text": "So, I mark up this level because I know buyers were willing to step in here earlier. Now, when price comes back to that level, that common-sense level, right here, I'm waiting for a positive reaction. So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade. Because my thinking here is really simple.",
+  "context": "And then they come to me to bail them out. Well, I'm happy to do so. Just smash the like button, subscribe to the channel, and let me show you something incredibly simple that can fix one of the biggest problems most traders make. This is what traders should actually be doing. This is a live trade I sent to my VIP trading room just this morning. First, I watched price push aggressively out of this area earlier in the day. So, I mark up this level because I know buyers were willing to step in here earlier. Now, when price comes back to that level, that common-sense level, right here, I'm waiting for a positive reaction. Because my thinking here is really simple. The buyers that pushed price up originally earlier today may be coming back in when price returns to this level, and there's probably a bunch of traders just like me waiting on this exact same idea. So, I send this trade to my VIP trading room. The price comes lower. It taps me into the position right there. Starts pushing up. It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes. And this is all because I'm trading from common sense levels. Now, let me teach you my 5-minute three-step scalping strategy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2398,
+    2514
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+  "context_fill_quotes": {
+    "target": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes.",
+      "window": "bounded_1500",
+      "distance_chars": 373
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, when I see the price come into that level and give a positive reaction, I can start thinking about a buy trade."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "It goes up and up and up until inevitably it goes all the way to my take profit for 19 pips in less than 60 minutes."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

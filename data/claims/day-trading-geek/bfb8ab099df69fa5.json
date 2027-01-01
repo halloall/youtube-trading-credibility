@@ -1,0 +1,88 @@
+{
+  "claim_id": "bfb8ab099df69fa5",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "7GtPY9erF0Y",
+  "source_url": "https://www.youtube.com/watch?v=7GtPY9erF0Y",
+  "published_at": null,
+  "title": "Trading XAUUSD & BTCUSDT Using SLP (Trade recap)",
+  "language": "en",
+  "quoted_text": "We had a setup on gold on was it on on Wednesday. This is the setup right here. It's also missed entry. We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block. You can see it now.",
+  "context": "Some weeks are bad, some months are bad, but overall I'm generally profitable. Profitable week, you're going to see me pulling off $2,000 profit. Unprofitable week, you're going to see me losing about $500, $200 max, right? So, that's how it is. And that's how profitability looks like. And I can probably say I'm profitable. That was it. I told them to delet and this telegram is 100% free. Link is right in the description. This way I post majority of my trades for free for them. So you can join and then get trades from me for free. So and that was like on on Tuesday. Then on Wednesday we had a setup on gold. This setup I get is also missed entry. We had a setup on gold on was it on on Wednesday. This is the setup right here. We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block. You can see it now. Market was still bullish. We have B and that's what I work with. I have a time frame I trade on which are my 30 minutes and 15 minutes time frame. On those time frame, wherever the market is breaking structure to, that's what I follow. If it's break to the upside, I'm going to follow it suit. Keep following the break to the upside. Right? If it breaks to the downside, that's the same thing I'm going to do. So, it's break to the upside. So, I have to follow by. Then there was something I did wrong on this go which made me lose money which I'm going to also talk about.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It's also missed entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3433,
+    3528
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block.",
+  "context_fill_quotes": {
+    "timeframe": "We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We had this buy on good from this very 30 minutes time frame 15 minutes time frame order block.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

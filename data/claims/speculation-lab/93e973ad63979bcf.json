@@ -1,0 +1,84 @@
+{
+  "claim_id": "93e973ad63979bcf",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "2wVuCJvb3zY",
+  "source_url": "https://www.youtube.com/watch?v=2wVuCJvb3zY",
+  "published_at": null,
+  "title": "【只做大增幅暴利策略！！】一亿美金交易者导师Pradeep Bonde策略全泄漏，900万交易量EP策略和本垒打动量策略太绝了！就那个8000赚到3.6亿的瑞典交易员Qullamaggie的导师！",
+  "language": "zh-Hans",
+  "quoted_text": "你找到宝了 这时候就要考虑如何入场 对于强催化剂 可以直接在开盘价买入 如果不确定催化剂的强度 可以观察观察市场反应然后决定是否进场 如果标的涨幅过大 就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10% 一般催化剂的交易 止损设定为2.5% 如果股价突破关键点位但没能持续上涨 就要迅速退场并重新评估 在入场前 要提前设定一个客观合理的盈利目标",
+  "context": "尽量寻找被市场长期忽视价格长期低迷的股票 比如过去几个月甚至一年都没有过大涨 这里的忽视不只是价格 也包括很少有机构介入 很少人讨论",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10%",
+  "exit_rule": null,
+  "stop_rule": "就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10%",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10% 一般催化剂的交易 止损设定为2.5%",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%",
+      "2.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10%"
+      }
+    ],
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 10.0,
+      "unit": "percent",
+      "text": "就要延迟等待 等回调后再入场 强催化剂的股票止损可以设定为10%"
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

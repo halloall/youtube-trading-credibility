@@ -1,0 +1,96 @@
+{
+  "claim_id": "5bea93900fa4724e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "ShsXQikrhfs",
+  "source_url": "https://www.youtube.com/watch?v=ShsXQikrhfs",
+  "published_at": null,
+  "title": "🚨Why I'm Loading Up Heavy Tomorrow🚨THE GAMEPLAN",
+  "language": "en",
+  "quoted_text": "We had the pullback and we reclaimed the 21 EMA. I pointed out that my targets are 551 and 585. This is my longer-term target on Microsoft. And in the after hours, we are holding up near the all-time highs. We'll see tomorrow if we come back down to fill some gaps and then begin our way back to the upside.",
+  "context": "but the way I see it is, we are back pretty close to where we were in May. Now, that being said, a lot of the oil names are very extended to the upside and I'm not predicting a full breakdown on oil, but I think this is time for it to begin at least pulling back before we get another push to the upside if that's going to happen. Now, taking a look at the Microsoft chart here, I first pointed out Microsoft down here while we were compressing in this area. We had a nice push to the upside and then the market got a bit crazy. We had the pullback and we reclaimed the 21 EMA. I pointed out that my targets are 551 and 585. And in the after hours, we are holding up near the all-time highs. We'll see tomorrow if we come back down to fill some gaps and then begin our way back to the upside. So, Microsoft is up about 2 and 1/2%. It was up a bit more. We'll see how it acts tomorrow. Now, Google, this one is the unfortunate one here and we are all the way back down here, this blue line. Now, you can see that I have this area marked at about 287. Why is this of interest? Because here we have a volume node here. This is where we previously had resistance flip support and down here we had an overextension and then we rebounded to the upside. When you have a move like this, you trap some shorts and then you get the squeeze.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "This is my longer-term target on Microsoft.",
+  "stop_rule": null,
+  "target_rule": "I pointed out that my targets are 551 and 585.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7187,
+    7233
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I pointed out that my targets are 551 and 585.",
+  "context_fill_quotes": {
+    "target": "I pointed out that my targets are 551 and 585."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "I pointed out that my targets are 551 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "I pointed out that my targets are 551 and 585.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "I pointed out that my targets are 551 and 585."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,114 @@
+{
+  "claim_id": "720ce58fc6186304",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "N_UgI9OTxzw",
+  "source_url": "https://www.youtube.com/watch?v=N_UgI9OTxzw",
+  "published_at": null,
+  "title": "My 1 Year Swing Trading Results (Real Money Trading)",
+  "language": "en",
+  "quoted_text": "So first of all, what is my trading strategy? Let's have a look. So I buy oversold stocks and ETFs at a specific entry signal. I hold them for a fixed profit and I don't use stop losses. There's absolutely no panic selling.",
+  "context": "One year of swing trading, did I make a profit? Let's dive in and find out. So first of all, what is my trading strategy? Let's have a look. I hold them for a fixed profit and I don't use stop losses. There's absolutely no panic selling. If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even. If there's still no profit after 1 year, I'll sell the stock at whatever price is the current price. So once sold, I'll buy something else and then repeat the process. So I started with a small account and I had about 1,000 lb starting portfolio size. That's only approximate. More on that later. And I wager about 20 lb per position. So that gives us about 50 total positions. Each position is about 2% of the portfolio though, so if something goes to zero, then we won't get completely wiped out.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    300,
+    409
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+  "context_fill_quotes": {
+    "entry_condition": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+    "target": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even.",
+      "window": "bounded_1500",
+      "distance_chars": 98
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If there's no profit after 1 year, I will just the sell target to the buy price so that we try to break even."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,93 @@
+{
+  "claim_id": "9122271df407c9f7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "FjSHAOI-Mok",
+  "source_url": "https://www.youtube.com/watch?v=FjSHAOI-Mok",
+  "published_at": null,
+  "title": "2025 Lecture Series - ICT Venom Example May 12, 2025",
+  "language": "en",
+  "quoted_text": "So just a really nice little uh wait and see. Wait until it gets down to a discount range. Wait for the sell off when you're bullish. Look for your entry models. And if you were not going to use um the venom type model in here, you could have used a inversion fair value gap right here.",
+  "context": "You have to have a cibby first and then a bissy leaving it or it's not a venom. You got to enter below the second candle closing price or it's not a venom. Okay? And ultimately the price, you know, starts to run up as I mentioned. Beautiful, beautiful delivery to the first percent gap of this morning. And it's Monday, so it's the first visit of everybody gap of the week. So you want to make sure you denote your your first one of the week like this. So it kind of stands out no matter what. And then it runs up in there's the exit right there. So just a really nice little uh wait and see. Wait until it gets down to a discount range. Look for your entry models. And if you were not going to use um the venom type model in here, you could have used a inversion fair value gap right here. You draw that one out with the with this candlesticks low. Sorry, this candlesticks high. Extend out in time and you want to see price start to rally up and you can see right there. I'll draw it out right now. So, you're going to have to defer your entry until a time that the market has proven to you that has turned around. Actually, this is going to look different. So, let me take this uh border white and we'll do a background color of inversion. Keep that in line. Pick it up a little bit. All right. So, here we had this consolidation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "You got to enter below the second candle closing price or it's not a venom.",
+  "exit_rule": "Wait for the sell off when you're bullish.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8672,
+    8747
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You got to enter below the second candle closing price or it's not a venom.",
+  "context_fill_quotes": {
+    "entry_condition": "You got to enter below the second candle closing price or it's not a venom."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "You got to enter below the second candle closing price or it's not a venom.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "You got to enter below the second candle closing price or it's not a venom.",
+      "window": "bounded_1500",
+      "distance_chars": 483
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "You got to enter below the second candle closing price or it's not a venom."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

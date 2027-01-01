@@ -1,0 +1,94 @@
+{
+  "claim_id": "1da7074c3fe906cd",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "dMdahA29OlA",
+  "source_url": "https://www.youtube.com/watch?v=dMdahA29OlA",
+  "published_at": null,
+  "title": "I Made An Easy to Use Super Oversold Indicator!",
+  "language": "en",
+  "quoted_text": "And we don't yet buy the stock. If our alert is triggered within 1 year, then we buy the stock. We then set a profit target of between 5%and 10%. So, stock picking is really important with this strategy. So, it works a lot better with quality stocks or ETFs.",
+  "context": "According to the expectancy calculation though, we would still have made a profit. So, we would have made an average of 7.43%on every trade, including this loss here of nearly 23%. So, what is this strategy? We need to look for a stock making one of these oversold signals. A 52-week low, a 50-day low, or a Williams%range reading of less than minus 90. I've made a video about this. Finally, a large gap down of between 3% and 15%. So, when one of these signals appears, we set an alert for 20%below the signal price. So, that's the price of each of these. And we don't yet buy the stock. If our alert is triggered within 1 year, then we buy the stock. So, stock picking is really important with this strategy. So, it works a lot better with quality stocks or ETFs. They should be in a very long-term uptrend. However, as you've seen, it was profitable even with Sainsbury's when it was in a very long-term downtrend. It's best to avoid cyclicals or very unpredictable sectors, e.g. natural gas.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We then set a profit target of between 5%and 10%.",
+  "stop_rule": null,
+  "target_rule": "We then set a profit target of between 5%and 10%.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "We then set a profit target of between 5%and 10%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%",
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1030,
+    1109
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A 52-week low, a 50-day low, or a Williams%range reading of less than minus 90.",
+  "context_fill_quotes": {
+    "timeframe": "A 52-week low, a 50-day low, or a Williams%range reading of less than minus 90."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "A 52-week low, a 50-day low, or a Williams%range reading of less than minus 90.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "A 52-week low, a 50-day low, or a Williams%range reading of less than minus 90.",
+      "window": "bounded_1500",
+      "distance_chars": 301
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "We then set a profit target of between 5%and 10%."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

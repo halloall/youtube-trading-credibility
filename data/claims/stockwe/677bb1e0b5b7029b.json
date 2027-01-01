@@ -1,0 +1,80 @@
+{
+  "claim_id": "677bb1e0b5b7029b",
+  "channel": "美股大数据",
+  "channel_id": "UCZrzu9pvaTEvxITTATBq2fQ",
+  "source_type": "blog",
+  "source_id": "81cda826d92fa449",
+  "source_url": "https://www.stockwe.com/doc/dciof0a8efc3",
+  "published_at": "2026-12-31T16:04:11Z",
+  "title": "花旗(C)下调美国银行(BAC)目标价至-57-美元，息差扩张对冲投行承压",
+  "language": "zh-Hans",
+  "quoted_text": "此次为第二次小幅下修 花旗明确指出 更高的股权成本（cost of equity）是此次调整的直接原因 在采用折现剩余收益模型测算 12 个月目标价时 模型设定了 3 年明确盈利预测期、7 年衰减期及第 10 年稳态终值 核心输入参数中 股权成本被设定为 10.5%",
+  "context": "目标价的下调主要源于估值参数的收紧 而非盈利预期的恶化 回顾历史 花旗曾在 2026 年 6 月 22 日给出 66 美元的目标价 随后于 2026 年 10 月 14 日首次下调至 60 美元 此次为第二次小幅下修 花旗明确指出 更高的股权成本（cost of equity）是此次调整的直接原因 模型设定了 3 年明确盈利预测期、7 年衰减期及第 10 年稳态终值 核心输入参数中 股权成本被设定为 10.5% 由 5.0% 的无风险利率、3.8% 的股权风险溢价以及 1.45 的 Beta 值构成",
+  "asset_class": "equity",
+  "assets": [
+    "BAC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "在采用折现剩余收益模型测算 12 个月目标价时",
+  "stop_rule": null,
+  "target_rule": "在采用折现剩余收益模型测算 12 个月目标价时",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "此次为第二次小幅下修 更高的股权成本（cost of equity）是此次调整的直接原因",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 2,
+    "period": null,
+    "raw": [
+      "10.5%",
+      "二次"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "BAC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "在采用折现剩余收益模型测算 12 个月目标价时"
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

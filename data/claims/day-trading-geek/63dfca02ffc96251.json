@@ -1,0 +1,83 @@
+{
+  "claim_id": "63dfca02ffc96251",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "u2tYRHRojtc",
+  "source_url": "https://www.youtube.com/watch?v=u2tYRHRojtc",
+  "published_at": null,
+  "title": "MASTER Liquidity Concepts in 15 Minutes (Full Trading Course)",
+  "language": "en",
+  "quoted_text": "If price goes up, take me out, get stopped out or you get stopped out. The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out.",
+  "exit_rule": null,
+  "stop_rule": "The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "imbalance",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "imbalance",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The buy side liquidity has been gotten and this is how price tend to get this liquidity where you have an obvious high which our stop loss will protected right above that high and then price get to take out that high which you get stopped out."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

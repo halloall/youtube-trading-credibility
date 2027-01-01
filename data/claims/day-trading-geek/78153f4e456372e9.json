@@ -1,0 +1,93 @@
+{
+  "claim_id": "78153f4e456372e9",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "7GtPY9erF0Y",
+  "source_url": "https://www.youtube.com/watch?v=7GtPY9erF0Y",
+  "published_at": null,
+  "title": "Trading XAUUSD & BTCUSDT Using SLP (Trade recap)",
+  "language": "en",
+  "quoted_text": "Nigeria time. So on Tuesday we went live then we had this set up on BTC. We had this buy set up on BTC which was this very buy right around here. And why was I buying BTC? It was simple.",
+  "context": "And on Monday, I didn't find any setup, right? No trade on Monday on the pairs I trade. You guys know I trade just four currency pair. I trade just four pair four pair on my watch list. So on Monday there was no setup. So I have to just relax that Monday. And I went live with my students but we didn't find any setup. So I told them to just relax that Monday. Then on Tuesday I went live on this very YouTube channel. So if you new to this very YouTube channel, you're welcome. Subscribe to the channel and turn your notification. I do go live here every Tuesday and Thursday by during London session by 8:00 a.m. Nigeria time. So on Tuesday we went live then we had this set up on BTC. And why was I buying BTC? It was simple. We are seeing breakoff to the upside. We have this high and market came up and broke past that very high. That's a BS to the upside right there. And then we are seeing another break of to the upside which is this break right around here. So my expectation was that price will come down to tap on this breakout block. This is a breakout block. I was trying to buy from come back to the breakout before the buy continues. But if you notice it got to my takerit which was somewhere around here and then it did not come back to the breakout. So it was a missed entry. So we deleted our limit for that buy. So my direction buyers on was still bullish. Why?",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I was trying to buy from come back to the breakout before the buy continues.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1470,
+    1546
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I was trying to buy from come back to the breakout before the buy continues.",
+  "context_fill_quotes": {
+    "entry_condition": "I was trying to buy from come back to the breakout before the buy continues."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "I was trying to buy from come back to the breakout before the buy continues.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "I was trying to buy from come back to the breakout before the buy continues.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "I was trying to buy from come back to the breakout before the buy continues."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

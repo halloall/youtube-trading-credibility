@@ -1,0 +1,95 @@
+{
+  "claim_id": "b532907d7ba09e3e",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "blog",
+  "source_id": "d62e2c2813df5b1e",
+  "source_url": "https://swingtradingandcoffee.com/blog/ai-algorithmic-trading-masterclass",
+  "published_at": "2026-12-31T21:15:00Z",
+  "title": "AI & Algorithmic Trading Masterclass: Beginner to Advanced",
+  "language": "en",
+  "quoted_text": "Buy a sharp drop in an uptrend and sell the bounce. Nvidia, January 2024 Buy the breakout Buy when price leaves the range it was stuck in. Meta, February 2024 Trade the reaction Trade after earnings or other big news.",
+  "context": "There’s a good reason for that. In a 2026 study, AI models that traded on their own made very different trades from one run to the next, with the same data in front of them. Code gives the same answer every time, so you can try it on past prices first. That’s called a backtest. Lesson 2Pick a trading idea worth testing Most trading algorithms start from one of these four ideas. Whichever you pick, know the reason behind it. If you can’t say why it should work, a good backtest won’t tell you much either. SPY, fall 2017 Follow the trend Buy what’s going up and stay until it turns. SPY, fall 2025 Buy the dip Buy a sharp drop in an uptrend and sell the bounce. Nvidia, January 2024 Buy the breakout Meta, February 2024 Trade the reaction Trade after earnings or other big news. We’ll take the dip. It fits in one sentence, and it isn’t new: Larry Connors and Cesar Alvarez published a version of it in their 2008 book Short Term Trading Strategies That Work. That helps us, because we can check how it did in all the years after that. Lesson 3Turn it into exact rules Here’s the idea in one sentence. Pick how you’d read each part, and watch the trades change. One sentence, eight algorithms 8 trades in 2025 Buy SPY when it’s in an uptrend and has a sharp dip. Sell when it bounces. In an uptrend A sharp dip Bounces Buy Sell In the trade 200-day average",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": "range",
+  "entry_rule": "Buy when price leaves the range it was stuck in.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2229,
+    2281
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+  "context_fill_quotes": {
+    "asset": "Buy SPY when it’s in an uptrend and has a sharp dip."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+      "window": "bounded_1500",
+      "distance_chars": 520
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Buy SPY when it’s in an uptrend and has a sharp dip.",
+      "window": "bounded_1500",
+      "distance_chars": 520
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy when price leaves the range it was stuck in."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}
