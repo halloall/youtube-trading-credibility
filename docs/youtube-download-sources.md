@@ -348,3 +348,62 @@ Totals after four runs: 57 videos, 353.1 audio min, 75.9 wall min, average realt
 | Total | 3 transcripts | **57.79** | **21.62** | **0.374x** | **19,379** | cache | **12** |
 
 Each batch ran in a background command so the 5-minute tool limit did not cut it; actual wall was 5.83-9.27 min on the shared 4-core VM (CPU share 224-249%). Queue after is 12 pending `route: whisper` rows, 232.6 effective audio minutes left. The concurrent scheduled run **52743963038** on latest main also transcribed 4 whisper rows (`oZKiAfWfQso`, `D24jFFyBJCE`, `Gaz0j4idCZo`, `5kL2vTdHqk0`) via proxy: **77.54 audio min, 18.35 wall min, 0.237x, 25,845 chars, route proxy**. The merged main keeps the scheduled run's 4 remote transcript rows (our 3 local transcripts overlap the same IDs; remote rows kept), rebuilds the queue to **12 pending + 2 terminal excluded**, and has 1,559 catalog rows / 886 transcripts / 93 whisper.
+
+## Local mihomo proxy route (2027-01-01)
+
+**Verdict: mihomo wins in this test.** Through local mihomo, one node at a time, the shortest pending whisper rows gave **5 full audio downloads / 7 yt-dlp attempts (71.4%) and 5 transcripts (51.2 audio min)** in **5.0 batch wall min** (362.26 s = 6.04 process min). The current HTTP proxy path gave **0 full downloads / 1 attempt, 0 transcripts, 0.0 audio min** after two clean refreshes found 1 and then 0 audio-capable proxies. Wired as an optional preferred audio route with the HTTP pool kept as fallback.
+
+### Setup
+
+- Core: **MetaCubeX/mihomo amd64 v1.19.36 release binary directly** (`.tmp/mihomo/bin/mihomo`, GPL-3.0), not the `wnlen/clash-for-linux` wrapper (MIT). Config: `mixed-port: 7890`, `allow-lan: false`, `mode: global`, external controller `127.0.0.1:9090`, `log-level: warning`. **No TUN, no root networking, no system proxy change.** Node choice was changed one node at a time with `PUT /proxies/GLOBAL`.
+- Same warning as below: a public node can read and change its traffic. Only public watch/audio requests go through it; never a login, API key, cookie or payment data.
+
+### Node sources (all public, refreshed or self-tested; licence noted)
+
+| Source | Licence | Refresh / self-test | Clash YAML | Listed -> kept |
+| --- | --- | --- | --- | ---: |
+| `735754647/Free-Nodes` | MIT | Twice daily, publish self-test | https://735754647.github.io/Free-Nodes/clash.yaml | 71 -> 66 |
+| `nilvox/node-subscription` | MIT | About hourly/2 h, self-tested sample of 500 | https://raw.githubusercontent.com/nilvox/node-subscription/main/dist/clash.yaml | 1,794 -> 1,792 |
+| `mahdibland/V2RayAggregator` | GPL-3.0 | About every 12 h, tested | https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml | 201 -> 201 |
+| `wzmwayne/proxy-node` | The Unlicense | Every 4 h, tested | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio/clash.yaml | 4,300 -> 4,128 |
+| `snakem982/proxypool` | GPL-3.0 | 4 times a day; client url-test, server self-test not confirmed | https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml | 63 -> 53 |
+
+Total 6,429 list entries -> **6,240 unique valid nodes** (duplicates, invalid entries and unsupported types skipped). A sixth candidate (`Ruk1ng001/freeSub`) was skipped because it has no licence file. Node mix: Shadowsocks 2,472, VMess 2,402, VLESS 1,180, Hysteria2 89, Hysteria 64, SOCKS5 21, Trojan 8, AnyTLS 3, TUIC 1.
+
+### Node tests in mihomo
+
+- `https://www.youtube.com/generate_204` through each node in mihomo: **383 reached YouTube** in 13.7 s (VLESS 211, Shadowsocks 155, VMess 15, Trojan 2; nilvox 179, wzm 163, mahdi 26, snakem 9, f735 6).
+- Watch-page probe (`946sFU0XHCc`) on those 383: **360 reached** in 15.1 s (VLESS 207, Shadowsocks 141, VMess 10, Trojan 2; nilvox 172, wzm 154, mahdi 23, f735 6, snakem 5).
+- Real one-node-at-a-time yt-dlp full audio test on the first 120 watch-ok nodes through the mixed port (`4a_80du_GCg`, 34 s): **7 of 120 delivered audio** (Shadowsocks 5, VLESS 2; wzm 4, mahdi 1, nilvox 1, snakem 1). No VMess or Trojan node in this 120-node sample delivered audio; most failures were `bot_blocked` or HTTP 403. The 7 working nodes were `wzm-2982` (VLESS), `wzm-2042` (SS), `mahdi-98` (SS), `wzm-410` (SS), `wzm-2460` (SS), `nilvox-996` (SS, 84.57 s) and `snakem-43` (VLESS).
+
+### Drain test: HTTP proxy path vs mihomo
+
+Both arms started from separate copies of the real `data/youtube` queue (**240 pending rows**, shortest first) and used the same yt-dlp settings, one video per batch, `--source whisper --whisper --resume --proxy-max-tries 8 --proxy-pool-size 120 --webdl-max-requests 0 --whisper-max 0 --whisper-max-audio-minutes 0 --whisper-max-wall-minutes 4.0 --whisper-realtime-factor 0.10 --whisper-max-videos 1 --max-transcripts 1 --upgrade-ytdlp-on-fail`. Webdl, Apify, Supadata and TubeAlfred were off; no paid spend; commands ran one at a time.
+
+**HTTP path:**
+
+- Clean refresh 1 (`--refresh --verify-audio --probe-limit 120 --audio-timeout 60`): **332.61 s**, 3,561 tested, 9 reached YouTube, **1 audio-capable** (`http://188.132.222.141:8080`, 21.66 s test, 548,362 bytes); audio failures `proxy_dead 4, slow_download 2, bot_blocked 1, other 1`.
+- Batch 1 on shortest row `hu-6j80J1Bk` (298 s): **0 full downloads / 1 yt-dlp attempt, 0 transcripts, 0 chars, 0.0 audio min**; batch wall 0.7 min, process wall 56 s; `proxy_dead` (`ConnectTimeout`) on the first try; row became `unavailable` after failure 3/3, queue 240 -> 239 (no transcript), `failures_by_reason {audio_unavailable: 1}`.
+- Clean refresh 2: **353.81 s**, 3,573 tested, 10 reached YouTube, **0 audio-capable** (0 usable; audio failures `proxy_dead 6, slow_download 2, bot_blocked 1, other 1`). No HTTP audio could be tried after that refresh.
+
+**Mihomo mixed port (one node at a time, pre-wiring experiment; the log route label then was `proxy`):**
+
+| Batch | Node (type) | Row | Audio min | Batch wall min | Process wall s | yt-dlp attempts | Bytes | Chars | Queue after |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `wzm-2982` (VLESS) | `hu-6j80J1Bk` (299 s) | 5.0 | 0.4 | 34.43 | 2 (403, then ok) | 4,823,689 | 732 | 239 |
+| 2 | `wzm-2042` (SS) | `xYwpOLTZ2aA` (879 s) | 14.6 | 1.2 | 81.47 | 1 | 14,206,134 | 4,004 | 238 |
+| 3 | `snakem-43` (VLESS) | `WmW5fQjK5Qg` (484 s) | 8.1 | 0.8 | 63.09 | 1 | 7,824,851 | 2,772 | 237 |
+| 4 | `wzm-410` (SS) | `7yXB9GNGDG0` (298 s) | 5.0 | 0.4 | 38.84 | 1 | 4,818,443 | 976 | 236 |
+| 5 | `mahdi-98` (SS) | `HeQiNekCZng` (1108 s) | 18.5 | 2.2 | 144.43 | 2 (403, then ok) | 17,909,481 | 6,522 | 235 |
+| **Total** | **5 nodes (2 VLESS, 3 SS)** | **5 rows** | **51.2** | **5.0** | **362.26 (6.04 min)** | **7 (5 full = 71.4%)** | **49,582,598** | **15,006** | **235** |
+
+- Rows drained: **mihomo 5 transcripts** (queue 240 -> 235 in the test copy) vs **HTTP 0 transcripts** (queue 240 -> 239 only by marking 1 row unavailable).
+- Audio per wall minute: mihomo **10.24 audio min per batch wall min** (51.2 / 5.0) and **8.48 per process wall min** (51.2 / 6.04); HTTP **0.0** on both measures. Full audio downloads per yt-dlp attempt: mihomo **5/7 (71.4%)**; HTTP **0/1 (0%)**.
+- Node-type result: **Shadowsocks and VLESS really did beat plain HTTP proxies here.** The 360 watch-alive nodes were VLESS 207, Shadowsocks 141, VMess 10 and Trojan 2; the 7 audio-capable nodes were Shadowsocks 5 and VLESS 2; the 5 drain rows used two VLESS nodes (batches 1, 3) and three Shadowsocks nodes (batches 2, 4, 5). VMess and Trojan reached YouTube but delivered no full audio in the 120-node test; Hysteria, Hysteria2, TUIC, AnyTLS and SOCKS5 nodes reached 0 in the `generate_204` test. This is a small sample, not a guarantee that other node types cannot work.
+
+### Wiring and real queue drain
+
+- `src/youtube/constants.py` adds `MIHOMO_PROXY_ENV = "YOUTUBE_MIHOMO_PROXY"`. `ProxyPool` takes `preferred_proxies` (or reads the env var, comma-separated; plain `host:port` gets `http://`). Preferred proxies are tried **before** the saved HTTP pool; a failed preferred proxy is dropped for the rest of that run and the HTTP pool is the fallback. A preferred success sets `last_used_preferred` and is **not** written into `data/youtube/proxy_pool.json` (the saved pool stays HTTP-only). With the env var unset, behavior is unchanged.
+- `src/youtube/runner.py` labels a preferred-route transcript as **`mihomo`** (`whisper:mihomo` in logs, `mihomo_transcripts` in totals, `route_used: mihomo` in `whisper_status.json`); fallback HTTP downloads stay `proxy`. Tests added in `tests/youtube/test_proxy_pool.py` (preferred-first, dead preferred fallback to HTTP, env without pool entry) and `tests/youtube/test_whisper.py` (end-to-end mihomo route label).
+- Real queue run with the wired route (`YOUTUBE_MIHOMO_PROXY=http://127.0.0.1:7890`, node `wzm-2982` VLESS, same one-video args): `hu-6j80J1Bk` drained as **whisper:mihomo**, 299 s audio, 4,823,689 bytes, 732 chars, **5.0 audio min / 0.4 batch wall min** (36 s process), queue **240 -> 239**, remaining 3,852.2 effective min, `whisper_status.json` `route_used: mihomo`, status `ok`, failures none. The 2 previous audio failures on that row were cleared by the success.
+- Scheduled workflow still runs the HTTP path unless a local mihomo is started and `YOUTUBE_MIHOMO_PROXY` is set; the Actions runner has neither the binary nor that env var. No frozen threshold, cap, cost, cron or workflow change.
