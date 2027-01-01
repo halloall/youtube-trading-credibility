@@ -231,8 +231,8 @@ def render_markdown(result: dict[str, Any]) -> str:
             f"- **Optimistic run ({_num(LOW_COST_BPS_SIDE, 0)} bp per side):** {lm.get('trades')} trades, "
             f"win rate {_pct(lm.get('win_rate'))}, profit factor {_pf(lm.get('profit_factor'))}, "
             f"total return {_pct(lm.get('total_return'))}, max drawdown {_pct(lm.get('max_drawdown'))}, "
-            f"random-control percentile {_num(None if lrc.get('percentile') is None else 100.0 * lrc['percentile'], 1)}%, "
-            f"matched-exit percentile {_num(None if lmrc.get('percentile') is None else 100.0 * lmrc['percentile'], 1)}%, "
+            f"legacy random-control percentile {_num(None if lrc.get('percentile') is None else 100.0 * lrc['percentile'], 1)}%, "
+            f"matched-exit percentile (scored: percentile vs random entries with the same exits) {_num(None if lmrc.get('percentile') is None else 100.0 * lmrc['percentile'], 1)}%, "
             f"in-sample {_pct(lis.get('total_return'))}, out-of-sample {_pct(loos.get('total_return'))}."
         )
         lines.append("")
@@ -240,7 +240,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append("")
         lines.append("Headline stays the published number. A rule that only works at 2 bp per side is not a good rule.")
         lines.append("")
-        lines.append("| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Random percentile | Matched-exit percentile | In-sample return | Out-of-sample return | Total fees |")
+        lines.append("| Cost (fee per side) | Trades | Profit factor | Total return | Max drawdown | Legacy random percentile | Matched-exit percentile (scored) | In-sample return | Out-of-sample return | Total fees |")
         lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
         for label, sc in (
             (f"{_num(cost_bps, 0)} bp + 1 tick (headline)", scenarios.get(cost_scenario_key(cost_bps), {})),
@@ -274,15 +274,15 @@ def render_markdown(result: dict[str, Any]) -> str:
     rc_ret = rc.get("total_return", {})
     rc_wr = rc.get("win_rate", {})
     lines.append(
-        f"- **Random-entry control ({rc.get('runs')} runs):** random median total return {_pct(rc_ret.get('median'))} "
-        f"(p05 {_pct(rc_ret.get('p05'))} .. p95 {_pct(rc_ret.get('p95'))}); actual result is at percentile "
+        f"- **Random-entry control (legacy, not scored, {rc.get('runs')} runs):** random median total return {_pct(rc_ret.get('median'))} "
+        f"(p05 {_pct(rc_ret.get('p05'))} .. p95 {_pct(rc_ret.get('p95'))}); actual result is at legacy random percentile "
         f"{_num(None if rc_ret.get('percentile') is None else 100.0 * rc_ret['percentile'], 1)} of random runs; "
         f"random median win rate {_pct(rc_wr.get('median'))}."
     )
     mrc_ret = mrc.get("total_return", {})
     mrc_wr = mrc.get("win_rate", {})
     lines.append(
-        f"- **Matched-exit random-entry control ({mrc.get('runs', 'n/a')} runs):** random median total return {_pct(mrc_ret.get('median'))} "
+        f"- **Matched-exit random-entry control (scored: percentile vs random entries with the same exits, {mrc.get('runs', 'n/a')} runs):** random median total return {_pct(mrc_ret.get('median'))} "
         f"(p05 {_pct(mrc_ret.get('p05'))} .. p95 {_pct(mrc_ret.get('p95'))}); actual result is at matched-exit percentile "
         f"{_num(None if mrc_ret.get('percentile') is None else 100.0 * mrc_ret['percentile'], 1)} of random runs; "
         f"random median win rate {_pct(mrc_wr.get('median'))}. This control uses the rule's own stop, target, trail and time/session exits."
@@ -633,7 +633,7 @@ def render_summary_markdown(summary: dict[str, Any]) -> str:
         f"Generated: {summary.get('generated_at')}. Sorted by random-control percentile (high to low); blocked and unrun specs are last.",
         f"Total specs: {summary.get('count', 0)}; done: {summary.get('done_count', 0)}; no signal: {summary.get('no_signal_count', 0)}; blocked: {summary.get('blocked_count', 0)}; not run: {summary.get('not_run_count', 0)}.",
         "",
-        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | random-control percentile | matched-exit percentile | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp random percentile | 2bp matched-exit percentile | 2bp in-sample return | 2bp out-of-sample return |",
+        "| claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |",
         "| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in summary.get("specs", []):

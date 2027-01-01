@@ -59,9 +59,12 @@ def _row(
     total_return: float = 0.0,
     max_drawdown: float = 0.25,
     percentile: float | None = 0.5,
+    matched_percentile: float | None = None,
     oos_return: float = 0.0,
     status: str = "done",
 ) -> dict:
+    if matched_percentile is None:
+        matched_percentile = percentile
     return {
         "claim_id": claim_id,
         "channel": channel,
@@ -76,6 +79,7 @@ def _row(
         "total_return": total_return if status == "done" else None,
         "max_drawdown": max_drawdown if status == "done" else None,
         "random_control_percentile": percentile if status == "done" else None,
+        "matched_exit_random_control_percentile": matched_percentile if status == "done" else None,
         "in_sample_return": 0.0 if status == "done" else None,
         "out_of_sample_return": oos_return if status == "done" else None,
         "title": f"claim {claim_id}",

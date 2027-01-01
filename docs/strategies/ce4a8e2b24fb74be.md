@@ -55,7 +55,7 @@
 
 - **Primary run:** 0 trades, 0 wins, win rate —, profit factor inf, expectancy —R, total return 0.00% at 1.0% risk per trade, max drawdown 0.00%, average hold — bars (— h), exposure 0.00%.
 - **Buy-and-hold benchmark (same window):** total return 1043.96%, max drawdown 83.20%, annualised 29.72%; strategy annualised return 0.00%.
-- **Random-entry control (200 runs):** random median total return — (p05 — .. p95 —); actual result is at percentile — of random runs; random median win rate —.
+- **Random-entry control (legacy, not scored, 200 runs):** random median total return — (p05 — .. p95 —); actual result is at legacy random percentile — of random runs; random median win rate —.
 - **Walk-forward 70/30:** in-sample (to 2024-03-08 00:00:00) 0 trades, return 0.00%, PF inf; out-of-sample 0 trades, return 0.00%, PF inf.
 - **Year by year:** 0/10 positive years; best 2017 0.00%, worst 2017 0.00%.
 - **Blocked:** no — this spec is `status: ready`; every input is OHLCV-derived from stored repo data.
@@ -115,7 +115,7 @@ Each year is simulated independently with fresh initial equity; an open position
 | 2025 | 365 | 0 | — | inf | — | — | 0.00% | 0.00% | -6.43% |
 | 2026 | 362 | 0 | — | inf | — | — | 0.00% | 0.00% | -44.43% |
 
-## Random-entry control (200 runs)
+## Random-entry control (legacy, not scored, 200 runs)
 
 Method: Random entry bars drawn uniformly in the same window, same side mix and same hold-time multiset as actual trades; fixed exit after matched hold; no stop/target; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Seed: 20261229. Positive random runs: None/200.
 Percentile = share of random runs at or below the actual result (higher means the actual entry timing beat more random runs).
@@ -128,7 +128,7 @@ Percentile = share of random runs at or below the actual result (higher means th
 | Expectancy (R) | — | — | — | — | — | — |
 | Max drawdown | 0.00% | — | — | — | — | — |
 
-## Matched-exit random-entry control (200 runs)
+## Matched-exit random-entry control (scored: percentile vs random entries with the same exits, 200 runs)
 
 Method: Matched-exit control: same random entry draws, side mix, hold-time draw bounds, seed and run count as the random-entry control; each random trade uses the rule's own stop, target, trailing stop, time/session exit and other exit blocks; same fees/slippage/risk sizing, 1x cap, compounded in entry-date order. Seed: 20261229. Positive random runs: None/200.
 Each random entry uses the same draw as the random-entry control above, but exits with the rule's own stop, target, trailing stop and time/session exits. Percentile = share of matched-exit random runs at or below the actual result.

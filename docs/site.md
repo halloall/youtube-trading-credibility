@@ -58,8 +58,10 @@ The site has two clear parts so a reader never mixes them.
    One row per tested strategy, ordered by evidence strength, best first.
    Evidence strength is the claim score from 0 to 100 (higher is better):
    profit factor 25%, total return 20%, max drawdown 15%, adjusted
-   random-control percentile 25%, out-of-sample return 15%. Ties break on
-   adjusted percentile, profit factor, total return, then `claim_id`.
+   matched-exit percentile 25% (percentile vs random entries with the same
+   exits), out-of-sample return 15%. The legacy random-control percentile is
+   kept in the scorecard JSON. Ties break on adjusted matched-exit percentile,
+   profit factor, total return, then `claim_id`.
    Each row shows the rank, the strategy link (`strategies/<claim_id>.html`),
    the family, the rule in one line, the numbers that can be changed and the
    value used (engine block parameters plus spec `defaults`), the trade count,

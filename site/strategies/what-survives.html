@@ -31,7 +31,7 @@
 <tr><td>Pass only at 2 bp per side</td><td class="num">14</td><td>10.4%</td></tr>
 <tr><td>Fail at both cost levels</td><td class="num">64</td><td>47.8%</td></tr>
 <tr><td>Distinct results (repeated rows grouped)</td><td class="num">124</td><td>50 pass both (40.3%)</td></tr>
-<tr><td>Adjusted random-control percentile above 0 at N = 195</td><td class="num">13</td><td>10 pass both</td></tr>
+<tr><td>Adjusted matched-exit percentile above 0 at N = 195</td><td class="num">23</td><td>20 pass both</td></tr>
 </tbody></table></div>
 <p>Lower costs help, as expected: all 56 rules that pass at 5 bp also pass at 2 bp, and 14 more rules (10.4%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
 <p>The full table of all 134 counted rules is <code>data/backtest/what_survives.csv</code>: claim id, channel, rule name, asset, asset class, timeframe, direction, trades, profit factor and total return at 5 bp and 2 bp, median holding bars, stop type, and whether the rule passes at 5 bp, at 2 bp and at both cost levels. The CSV is sorted by channel, then by profit factor at 5 bp from high to low.</p>
@@ -164,11 +164,11 @@
 <tr><td>price stop</td><td>&gt;=100</td><td class="num">87</td><td class="num">21</td><td class="num">24.1%</td><td>larger sample</td></tr>
 </tbody></table></div>
 <h2>What survives the multiple-testing rule</h2>
-<p>The repo's scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × (1 − raw percentile))</code>, with N = 195 done specs that have a random-control percentile (unchanged in this pass). A rule keeps an adjusted percentile above zero only when its raw random-control percentile is at least 1 − 1/195 (about 0.9949).</p>
+<p>The repo's scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × (1 − raw percentile))</code>, with N = 195 done specs that have a matched-exit percentile (percentile vs random entries with the same exits). A rule keeps an adjusted percentile above zero only when its raw matched-exit percentile is at least 1 − 1/195 (about 0.9949). The legacy random percentile is kept in the scorecard JSON.</p>
 <ul>
-<li><strong>13 of 134 rules keep an adjusted percentile above zero:</strong> 9 at 1.00 and 4 at 0.03. 121 rules are at 0. <strong>10 of the 13 pass both cost levels.</strong> Three of the nine rules at 1.00 are the same SPY result repeated in three articles.</li>
+<li><strong>23 of 134 rules keep an adjusted percentile above zero:</strong> 21 at 1.00 and 2 at 0.03. 111 rules are at 0. <strong>20 of the 23 pass both cost levels.</strong> Three of the 21 rules at 1.00 are the same SPY result repeated in three articles.</li>
 <li><strong>Repeated results:</strong> the 134 counted rows contain 124 distinct results. 19 rows in 9 groups repeat the exact trades, profit factor and total return of another counted rule from a different source article (for example three SPY 1d rules with 313 trades and profit factor 2.89, and two SPY 200-day rules with 114 trades and profit factor 2.78). They stay counted because the scorecard duplicate rule only removes the same source article plus the same test set. <strong>50 of 124 distinct results (40.3%) pass both cost levels.</strong> Full counts stay 56 of 134 counted rows.</li>
-<li><strong>Consistency checks (not rule traits):</strong> 52 of 56 passers (92.9%) have a positive out-of-sample return, against 18 of 78 failures (23.1%). 21 of 25 rules with a raw random-control percentile of 0.95 or more pass both. Both are stored result fields, not extra tests.</li>
+<li><strong>Consistency checks (not rule traits):</strong> 52 of 56 passers (92.9%) have a positive out-of-sample return, against 18 of 78 failures (23.1%). 30 of 38 rules with a raw matched-exit percentile (percentile vs random entries with the same exits) of 0.95 or more pass both. Both are stored result fields, not extra tests.</li>
 </ul>
 
 <h2>Rules that pass at both cost levels (56)</h2>

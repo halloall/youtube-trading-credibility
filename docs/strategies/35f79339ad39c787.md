@@ -29,12 +29,12 @@
 - **Costs at 2 bp per side (optimistic):** 2 bp commission/fee per side + the same 1.0 tick(s) of 0.01 adverse slippage per fill.
 - **Sizing:** fixed_risk, 1.0% equity risk per trade, notional cap 1.0.
 
-| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile | Matched-exit percentile |
+| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Legacy random percentile | Matched-exit percentile (scored) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 5 bp (headline) | 242 | 1.41 | 25.29% | 67.51% | 42.65% | 96.0% | 76.5% |
 | 2 bp (optimistic) | 242 | 1.48 | 28.45% | 80.74% | 41.84% | 96.0% | 76.0% |
 
-- **Matched-exit control:** random entries use this rule's own stop, target, trail and time/session exits; percentile 76.5% at 5 bp and 76.0% at 2 bp (random-entry control: 96.0% at 5 bp, 96.0% at 2 bp).
+- **Matched-exit control (scored: percentile vs random entries with the same exits):** random entries use this rule's own stop, target, trail and time/session exits; percentile 76.5% at 5 bp and 76.0% at 2 bp (legacy random-entry control, not scored: 96.0% at 5 bp, 96.0% at 2 bp).
 - **Trade count:** 242 trades; profit factor 1.41 at 5 bp per side and 1.48 at 2 bp per side.
 - **Average return:** 25.29% per trade at 5 bp per side (total return 67.51% at 5 bp, 80.74% at 2 bp).
 - **Buy-and-hold comparison (same window):** total return 36204.25%, max drawdown 81.83%, annualised 24.41%; strategy annualised 1.93% at 5 bp.

@@ -45,6 +45,7 @@ def _claim(
         "total_return": total_return,
         "max_drawdown": max_drawdown,
         "random_control_percentile": percentile,
+        "matched_exit_random_control_percentile": percentile,
         "adjusted_percentile": 0.0,
         "out_of_sample_return": 0.0,
         "score": 50.0,
@@ -70,6 +71,7 @@ def _summary_row(claim_id: str, title: str, **extra) -> dict:
         "total_return": 0.1,
         "max_drawdown": 0.05,
         "random_control_percentile": 0.9,
+        "matched_exit_random_control_percentile": 0.9,
         "out_of_sample_return": 0.0,
         "title": title,
     }

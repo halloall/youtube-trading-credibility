@@ -40,15 +40,22 @@ result judges our documented default reading as much as the creator's claim.
 
 ## Multiple-testing correction
 
-The random-control percentile compares the actual entry timing with random
-entries. When many claims are tested, a high raw percentile is weaker than it
-looks because one lucky test is more likely.
+The scored percentile is the matched-exit random-control percentile: it
+compares the actual entry timing with random entries that use the same exits
+(the rule's own stop, target, trail and time/session exits) — "percentile vs
+random entries with the same exits". The earlier random-entry percentile, which
+exits at the close after the matched hold time, is kept in the JSON as the
+legacy number (`random_control_percentile`, `low_cost_random_control_percentile`)
+and shown as legacy in the result docs. It no longer feeds the score.
+
+When many claims are tested, a high raw percentile is weaker than it looks
+because one lucky test is more likely.
 
 Let `N` be the number of `status: done` rows in `summary.json` that have a
-random-control percentile. Every backtest attempt counts in `N`, including
+matched-exit percentile. Every backtest attempt counts in `N`, including
 duplicates and rows excluded for having fewer than 20 trades.
 
-For a raw percentile `p` (between 0 and 1), the adjusted percentile is:
+For a raw matched-exit percentile `p` (between 0 and 1), the adjusted percentile is:
 
 ```
 p_adj = max(0, 1 - N * (1 - p))
@@ -57,7 +64,7 @@ p_adj = max(0, 1 - N * (1 - p))
 This is a Bonferroni-style correction on the upper-tail probability. With
 `N = 1` the adjusted percentile equals the raw percentile. Each extra test
 makes the adjusted percentile smaller. The code applies this correction before
-computing the percentile part of a claim score. If a row has no random-control
+computing the percentile part of a claim score. If a row has no matched-exit
 percentile, its percentile component is 0.
 
 ## Per-claim score (0 to 100)
@@ -71,8 +78,9 @@ Each metric is turned into a 0 to 100 component:
   -50% or worse gives 0; 0% gives 50; +50% or better gives 100.
 - **Max drawdown:** `100 * clip(1 - DD / 0.5, 0, 1)`. Drawdown 0% gives 100;
   25% gives 50; 50% or worse gives 0. Lower drawdown is better.
-- **Random-control percentile:** `100 * p_adj` using the adjusted percentile
-  from the multiple-testing correction above.
+- **Matched-exit percentile (scored; percentile vs random entries with the
+  same exits):** `100 * p_adj` using the adjusted matched-exit percentile from
+  the multiple-testing correction above.
 - **Out-of-sample return:** the same scale as total return:
   `100 * clip((OOS + 0.5) / 1.0, 0, 1)`.
 
@@ -83,7 +91,7 @@ The claim score is the weighted sum of these components:
 | Profit factor | 25% |
 | Total return after costs | 20% |
 | Max drawdown | 15% |
-| Adjusted random-control percentile | 25% |
+| Adjusted matched-exit percentile | 25% |
 | Out-of-sample return | 15% |
 
 The weights add to 100%. The score is rounded to two decimals for display.
@@ -100,7 +108,7 @@ risk of **1% of current equity** per trade with notional capped at **1x equity**
 futures basis, taxes, partial fills or price adjustments. See
 `docs/backtest-methods.md` for the full execution assumptions.
 
-**Ties** between claim scores break in this order: higher adjusted percentile,
+**Ties** between claim scores break in this order: higher adjusted matched-exit percentile,
 higher profit factor, higher total return, lower max drawdown, then smaller
 `claim_id`.
 
@@ -282,6 +290,8 @@ lists.
 
 **24 scorecard channels (18 gray / 6 black at both cost levels, 0 red), 134 counted rules, 97,321 trades, N = 195; 56 counted rules pass at 5 bp per side, 70 at 2 bp, 56 at both.** The 2027-01-01 noise-band rerun (`0ad0489a1d882c31`) on the full 843,192-bar NQ 5m file turned 12 uncounted trades into 1,751 counted trades (PF 0.76 at 5 bp / 1.05 at 2 bp). Counted rules rose 133 -> 134 and counted trades 95,570 -> 97,321; the rule passes at 2 bp only, so 5 bp and both-cost passes stay 56 while 2 bp passes rose 69 -> 70. The Darthh/NasdaqBacktests channel moved from 0 to 1 tested claim and 1,751 trades, score 38.82 / 69.42, band gray at both costs (still under the 3-test-claim minimum); no channel band changed. The rules, weights, thresholds, fee/cost rules, caps and N formula on this page are unchanged.
 
+**Matched-exit scoring snapshot (2027-01-01):** adopted `matched_exit_random_control_percentile` as the scored percentile at both 5 bp and 2 bp; `random_control_percentile` is kept as the legacy number. Only the percentile input changed: weights, band cutoffs (40/65), caps, pass rules and costs are unchanged. N stays 195. **25 of 195** claim scores changed; channel scores changed for **8 channels at 5 bp and 9 at 2 bp** (largest moves: Rayner Teo 62.06 -> 87.06, Trading to Freedom 57.92 -> 82.92, Critical Trading 53.79 -> 78.79, Project Trade 77.54 -> 89.24, Algorithmic Trading With Jeff Swanson 73.31 -> 61.65 at 5 bp). Official channel bands did **not** move: 24 channels, **18 gray / 6 black / 0 red** before and after at both costs. **11 specs** cross the 40/65 score cutoffs (all gray -> red at the claim level). Counted pass rules stay **56 at 5 bp, 70 at 2 bp, 56 at both**. Forward bands stay unchanged (26 channels, 104 channel-horizon cells, 0 band moves).
+
 ## Outputs and commands
 
 `scripts/scoring/build_scorecards.py` reads `data/backtest/summary.json`, the
@@ -289,7 +299,12 @@ specs and the claims index for channel ids. It writes:
 
 - `data/scorecards/index.json`: one entry per channel with name, channel id,
   tested claims, total trades, per-claim rows, score, band, one-sentence reason
-  and the date computed, plus the rules used.
+  and the date computed, plus the rules used. Top-level metadata records
+  `percentile_input`, `legacy_percentile_input` and `percentile_label`; each
+  claim row keeps `random_control_percentile` / `_2bp` as the legacy number
+  beside `legacy_adjusted_percentile` / `_2bp`, and records
+  `matched_exit_random_control_percentile` / `_2bp` beside the scored
+  `adjusted_percentile` / `_2bp`.
 - `data/scorecards/index.md`: a short readable table for a human.
 
 Options:

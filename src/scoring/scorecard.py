@@ -15,10 +15,15 @@ import yaml
 
 from backtest.defaults import CURRENT_COST_BPS_SIDE, LOW_COST_BPS_SIDE
 
+PERCENTILE_FIELD = "matched_exit_random_control_percentile"
+LEGACY_PERCENTILE_FIELD = "random_control_percentile"
+PERCENTILE_LABEL = "percentile vs random entries with the same exits"
+
 WEIGHTS = {
     "profit_factor": 0.25,
     "total_return": 0.20,
     "max_drawdown": 0.15,
+    # Historical weight key; this 25% component now uses the matched-exit percentile.
     "random_control_percentile": 0.25,
     "out_of_sample_return": 0.15,
 }
@@ -118,8 +123,13 @@ def _drawdown_component(value: float | None) -> float:
 
 
 def claim_components(row: dict[str, Any], n_attempts: int) -> dict[str, float]:
-    """Return the five 0..100 components and the adjusted percentile."""
-    raw_pct = row.get("random_control_percentile")
+    """Return the five 0..100 components and the adjusted percentile.
+
+    The percentile component uses the matched-exit random-entry percentile
+    (percentile vs random entries with the same exits). The historical
+    ``random_control_percentile`` key stays as the weight key for compatibility.
+    """
+    raw_pct = row.get(PERCENTILE_FIELD)
     adj_pct = adjusted_percentile(raw_pct, n_attempts)
     return {
         "profit_factor": _profit_factor_component(row.get("profit_factor"), row),
@@ -134,7 +144,7 @@ def claim_components(row: dict[str, Any], n_attempts: int) -> dict[str, float]:
 def claim_score(row: dict[str, Any], n_attempts: int) -> tuple[float, float | None, dict[str, float]]:
     comps = claim_components(row, n_attempts)
     score = sum(WEIGHTS[k] * comps[k] for k in WEIGHTS)
-    raw_pct = row.get("random_control_percentile")
+    raw_pct = row.get(PERCENTILE_FIELD)
     adj = adjusted_percentile(raw_pct, n_attempts)
     return round(score, 2), adj, comps
 
@@ -251,7 +261,11 @@ def _load_spec(root: Path, rel_path: str | None, claim_id: str) -> dict[str, Any
 
 def _row_for_low_cost(row: dict[str, Any]) -> dict[str, Any]:
     """Return a row with 2 bp fields substituted when the summary has them."""
-    if "low_cost_total_return" not in row and "low_cost_random_control_percentile" not in row:
+    if (
+        "low_cost_total_return" not in row
+        and "low_cost_random_control_percentile" not in row
+        and "low_cost_matched_exit_random_control_percentile" not in row
+    ):
         return row
     out = dict(row)
     for key in (
@@ -260,6 +274,7 @@ def _row_for_low_cost(row: dict[str, Any]) -> dict[str, Any]:
         "total_return",
         "max_drawdown",
         "random_control_percentile",
+        "matched_exit_random_control_percentile",
         "in_sample_return",
         "out_of_sample_return",
     ):
@@ -296,7 +311,7 @@ def build_scorecards(
     claims_index = _load_claims_index(root)
 
     done_rows = [r for r in specs_rows if r.get("status") == "done"]
-    n_attempts = sum(1 for r in done_rows if r.get("random_control_percentile") is not None)
+    n_attempts = sum(1 for r in done_rows if r.get(PERCENTILE_FIELD) is not None)
     n_attempts = max(1, n_attempts)
 
     # Detect duplicates across all done rows, earlier = smaller claim_id.
@@ -358,8 +373,10 @@ def build_scorecards(
             if spec is None:
                 spec = _load_spec(root, row.get("spec_path"), cid)
             score, adj, _ = claim_score(row, n_attempts)
+            legacy_adj = adjusted_percentile(row.get(LEGACY_PERCENTILE_FIELD), n_attempts)
             low_row = _row_for_low_cost(row)
             score_2bp, adj_2bp, _ = claim_score(low_row, n_attempts)
+            legacy_adj_2bp = adjusted_percentile(low_row.get(LEGACY_PERCENTILE_FIELD), n_attempts)
             interpretation = "default" if spec and spec.get("interpretation") == "default" else "literal"
             defaults = dict(spec.get("defaults") or {}) if interpretation == "default" else {}
             trades = row.get("trades")
@@ -388,17 +405,21 @@ def build_scorecards(
                     "profit_factor": row.get("profit_factor"),
                     "total_return": row.get("total_return"),
                     "max_drawdown": row.get("max_drawdown"),
-                    "random_control_percentile": row.get("random_control_percentile"),
+                    "random_control_percentile": row.get(LEGACY_PERCENTILE_FIELD),
+                    "legacy_adjusted_percentile": round(legacy_adj, 6) if legacy_adj is not None else None,
+                    "matched_exit_random_control_percentile": row.get(PERCENTILE_FIELD),
                     "adjusted_percentile": round(adj, 6) if adj is not None else None,
                     "out_of_sample_return": row.get("out_of_sample_return"),
                     "score": score,
                     "winning": bool((row.get("total_return") or 0.0) > 0.0),
                     "score_2bp": score_2bp,
                     "adjusted_percentile_2bp": round(adj_2bp, 6) if adj_2bp is not None else None,
+                    "legacy_adjusted_percentile_2bp": round(legacy_adj_2bp, 6) if legacy_adj_2bp is not None else None,
                     "profit_factor_2bp": low_row.get("profit_factor"),
                     "total_return_2bp": low_row.get("total_return"),
                     "max_drawdown_2bp": low_row.get("max_drawdown"),
-                    "random_control_percentile_2bp": low_row.get("random_control_percentile"),
+                    "random_control_percentile_2bp": low_row.get(LEGACY_PERCENTILE_FIELD),
+                    "matched_exit_random_control_percentile_2bp": low_row.get(PERCENTILE_FIELD),
                     "out_of_sample_return_2bp": low_row.get("out_of_sample_return"),
                     "winning_2bp": bool((low_row.get("total_return") or 0.0) > 0.0),
                     "counted": counted,
@@ -520,6 +541,9 @@ def build_scorecards(
         "min_claims": int(min_claims),
         "min_trades": MIN_TOTAL_TRADES,
         "min_claim_trades": MIN_TESTED_TRADES,
+        "percentile_input": PERCENTILE_FIELD,
+        "legacy_percentile_input": LEGACY_PERCENTILE_FIELD,
+        "percentile_label": PERCENTILE_LABEL,
         "multiple_testing_attempts": n_attempts,
         "cost_bps_side": CURRENT_COST_BPS_SIDE,
         "low_cost_bps_side": LOW_COST_BPS_SIDE,
@@ -557,6 +581,10 @@ def render_markdown(index: dict[str, Any]) -> str:
         f"Minimum tested claims: {index.get('min_claims')}; minimum total trades: "
         f"{index.get('min_trades')}; multiple-testing attempts N: "
         f"{index.get('multiple_testing_attempts')}.",
+        "",
+        f"Scored percentile: {index.get('percentile_input', PERCENTILE_FIELD)} "
+        f"({index.get('percentile_label', PERCENTILE_LABEL)}). "
+        f"Legacy number kept in the JSON: {index.get('legacy_percentile_input', LEGACY_PERCENTILE_FIELD)}.",
         "",
         "| Channel | Channel ID | Tested claims | Total trades | Score | Band | Reason | Score (2 bp) | Band (2 bp) | Reason (2 bp) |",
         "| --- | --- | ---: | ---: | ---: | --- | --- | ---: | --- | --- |",

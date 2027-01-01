@@ -1132,8 +1132,10 @@ def channel_link_html(
 
 STRENGTH_WORDING = (
     "Evidence strength is the claim score from 0 to 100 (higher is better): profit factor 25%, "
-    "total return 20%, max drawdown 15%, adjusted random-control percentile 25%, out-of-sample "
-    "return 15%. A strategy is counted when it has at least 20 trades and is not a later duplicate "
+    "total return 20%, max drawdown 15%, adjusted matched-exit percentile 25% "
+    "(percentile vs random entries with the same exits), out-of-sample return 15%. "
+    "The legacy random-control percentile is kept in the scorecard JSON. "
+    "A strategy is counted when it has at least 20 trades and is not a later duplicate "
     "of the same test set; only counted strategies feed the creator label."
 )
 FAMILY_PLUG_NOTE = (
@@ -2728,9 +2730,12 @@ def render_channel_page(
             "<th>Rule</th><th>Asset</th><th>Timeframe</th><th class=\"num\">Trades</th>"
             "<th class=\"num\">Win rate</th><th class=\"num\">Profit factor</th>"
             "<th class=\"num\">Return</th><th class=\"num\">Max drawdown</th>"
-            "<th class=\"num\">Random percentile</th>"
+            "<th class=\"num\">Legacy random percentile</th>"
+            "<th class=\"num\">Matched-exit percentile (scored)</th>"
             "<th class=\"num\">Score (5 bp)</th><th class=\"num\">Return (2 bp)</th>"
-            "<th class=\"num\">Profit factor (2 bp)</th><th class=\"num\">Random percentile (2 bp)</th>"
+            "<th class=\"num\">Profit factor (2 bp)</th>"
+            "<th class=\"num\">Legacy random percentile (2 bp)</th>"
+            "<th class=\"num\">Matched-exit percentile (2 bp, scored)</th>"
             "<th class=\"num\">Score (2 bp)</th><th>Rule source</th>"
             "<th>Result / why it failed</th><th>Rule card</th>"
             "</tr></thead><tbody>"
@@ -2751,6 +2756,11 @@ def render_channel_page(
                 claim.get("random_control_percentile"),
                 summary_row.get("random_control_percentile"),
             )
+            matched_percentile = pick(
+                claim.get("matched_exit_random_control_percentile"),
+                summary_row.get("matched_exit_random_control_percentile"),
+                percentile,
+            )
             score_5bp = pick(claim.get("score"), summary_row.get("claim_score"))
             total_return_2bp = pick(
                 claim.get("total_return_2bp"),
@@ -2766,6 +2776,13 @@ def render_channel_page(
                 claim.get("random_control_percentile_2bp"),
                 summary_row.get("low_cost_random_control_percentile"),
                 percentile,
+            )
+            matched_percentile_2bp = pick(
+                claim.get("matched_exit_random_control_percentile_2bp"),
+                summary_row.get("low_cost_matched_exit_random_control_percentile"),
+                claim.get("matched_exit_random_control_percentile"),
+                summary_row.get("matched_exit_random_control_percentile"),
+                percentile_2bp,
             )
             score_2bp = pick(claim.get("score_2bp"), score_5bp)
             rule_source = pick(
@@ -2794,10 +2811,12 @@ def render_channel_page(
             parts.append(f'<td class="num">{esc(fmt_pct(total_return))}</td>')
             parts.append(f'<td class="num">{esc(fmt_pct(max_drawdown))}</td>')
             parts.append(f'<td class="num">{esc(fmt_percentile(percentile))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_percentile(matched_percentile))}</td>')
             parts.append(f'<td class="num">{esc(fmt_score(score_5bp))}</td>')
             parts.append(f'<td class="num">{esc(fmt_pct(total_return_2bp))}</td>')
             parts.append(f'<td class="num">{esc(fmt_pf(profit_factor_2bp))}</td>')
             parts.append(f'<td class="num">{esc(fmt_percentile(percentile_2bp))}</td>')
+            parts.append(f'<td class="num">{esc(fmt_percentile(matched_percentile_2bp))}</td>')
             parts.append(f'<td class="num">{esc(fmt_score(score_2bp))}</td>')
             parts.append(f"<td>{esc(rule_source)}</td>")
             parts.append(f"<td>{esc(claim_result_text(claim))}</td>")
@@ -2999,7 +3018,7 @@ def render_methods(index: dict[str, Any], scoring_md: str) -> str:
         f"<li><strong>Red threshold:</strong> score at least {esc(red)} with at least {esc(min_winning)} counted winning claims (one winning claim never makes a channel red).</li>",
         f"<li><strong>Gray default:</strong> fewer than {esc(min_claims)} tested claims or fewer than {esc(min_trades)} total trades stays gray; a score between the thresholds or fewer than {esc(min_winning)} winning claims is also gray.</li>",
         f"<li><strong>Duplicate penalty:</strong> {esc(dup)} points per extra repeat of the same rule from the same video, capped at {esc(dup_cap)} points per channel.</li>",
-        f"<li><strong>Multiple-testing correction:</strong> N = {esc(attempts)} backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>",
+        f"<li><strong>Multiple-testing correction:</strong> N = {esc(attempts)} backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)) where p is the matched-exit percentile (percentile vs random entries with the same exits). The legacy random percentile is kept in the scorecard JSON as the old control.</li>",
         "<li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>",
         "<li><strong>Two cost levels:</strong> headline = 5 bp commission/fee per side plus 1 tick adverse slippage per fill; optimistic = 2 bp per side plus the same 1 tick slippage (round-trip fee 4 bp). A rule that only works at 2 bp is not a good rule. Headline stays the published number.</li>",
         "<li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>",
@@ -3804,10 +3823,14 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
                 '<p class="costs-note"><strong>Cost check:</strong> '
                 f"5 bp headline: return {esc(fmt_pct(card_row.get('total_return')))}, "
                 f"profit factor {esc(fmt_pf(card_row.get('profit_factor')))}, "
-                f"random percentile {esc(fmt_percentile(card_row.get('random_control_percentile')))} · "
+                f"matched-exit percentile {esc(fmt_percentile(card_row.get('matched_exit_random_control_percentile', card_row.get('random_control_percentile'))))} "
+                "(scored: percentile vs random entries with the same exits; "
+                f"legacy random percentile {esc(fmt_percentile(card_row.get('random_control_percentile')))}) · "
                 f"2 bp optimistic: return {esc(fmt_pct(card_row.get('low_cost_total_return', card_row.get('total_return'))))}, "
                 f"profit factor {esc(fmt_pf(card_row.get('low_cost_profit_factor', card_row.get('profit_factor'))))}, "
-                f"random percentile {esc(fmt_percentile(card_row.get('low_cost_random_control_percentile', card_row.get('random_control_percentile'))))}. "
+                f"matched-exit percentile {esc(fmt_percentile(card_row.get('low_cost_matched_exit_random_control_percentile', card_row.get('matched_exit_random_control_percentile', card_row.get('low_cost_random_control_percentile', card_row.get('random_control_percentile'))))))} "
+                "(scored; "
+                f"legacy random percentile {esc(fmt_percentile(card_row.get('low_cost_random_control_percentile', card_row.get('random_control_percentile'))))}. "
                 "A rule that only works at 2 bp is not a good rule.</p>"
             )
         if is_default:

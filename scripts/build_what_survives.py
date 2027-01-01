@@ -388,7 +388,11 @@ def load_dataset(root: str | Path | None = None) -> dict[str, Any] | None:
                 "passes_both": passes_5bp and passes_2bp,
                 "rule_source": str(claim.get("rule_source") or ""),
                 "interpretation": str(claim.get("interpretation") or ""),
-                "raw_percentile": claim.get("random_control_percentile"),
+                "raw_percentile": claim.get(
+                    "matched_exit_random_control_percentile",
+                    claim.get("random_control_percentile"),
+                ),
+                "legacy_percentile": claim.get("random_control_percentile"),
                 "adjusted_percentile": float(claim.get("adjusted_percentile") or 0.0),
                 "out_of_sample_return": float(claim.get("out_of_sample_return") or 0.0),
             }
@@ -719,7 +723,7 @@ def render_body(data: dict[str, Any]) -> str:
             f"{distinct['distinct_pass']} pass both ({fpct(distinct['distinct_pass'] / distinct['distinct'] if distinct['distinct'] else None)})",
         ],
         [
-            f"Adjusted random-control percentile above 0 at N = {n_attempts}",
+            f"Adjusted matched-exit percentile above 0 at N = {n_attempts}",
             str(len(adj_rows)),
             f"{adj_pass} pass both",
         ],
@@ -1149,9 +1153,9 @@ def render_body(data: dict[str, Any]) -> str:
     threshold = 1 - 1 / n_attempts if n_attempts else 0.0
     lines.append(
         '<p>The repo\'s scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × '
-        f"(1 − raw percentile))</code>, with N = {n_attempts} done specs that have a random-control percentile "
-        f"(unchanged in this pass). A rule keeps an adjusted percentile above zero only when its raw "
-        f"random-control percentile is at least 1 − 1/{n_attempts} (about {threshold:.4f}).</p>"
+        f"(1 − raw percentile))</code>, with N = {n_attempts} done specs that have a matched-exit percentile "
+        f"(percentile vs random entries with the same exits). A rule keeps an adjusted percentile above zero only when its raw "
+        f"matched-exit percentile is at least 1 − 1/{n_attempts} (about {threshold:.4f}). The legacy random percentile is kept in the scorecard JSON.</p>"
     )
     lines.append("<ul>")
     adj_values = Counter(f"{r['adjusted_percentile']:.2f}" for r in adj_rows)
@@ -1164,7 +1168,7 @@ def render_body(data: dict[str, Any]) -> str:
         failing_text = (
             f" The one that fails is {esc(f['channel'])} {esc(f['asset'])} {esc(f['timeframe'])} "
             f"({fint(f['trades'])} trades, profit factor {fpf(f['pf5'])}, total return "
-            f"−{abs(f['ret5']) * 100:.1f}%; raw percentile {float(f['raw_percentile'] or 0):.3f})."
+            f"−{abs(f['ret5']) * 100:.1f}%; raw matched-exit percentile {float(f['raw_percentile'] or 0):.3f})."
         )
     one_groups = [g for g in distinct["repeats"].values() if len(g) == 3 and all(r["asset"] == "SPY" and r["adjusted_percentile"] == 1.0 for r in g)]
     ones_total = sum(1 for r in rows if round(r["adjusted_percentile"], 2) == 1.0)
@@ -1234,7 +1238,7 @@ def render_body(data: dict[str, Any]) -> str:
         "<li><strong>Consistency checks (not rule traits):</strong> "
         f"{oos_pass} of {both} passers ({fpct(oos_pass / both if both else None)}) have a positive out-of-sample "
         f"return, against {oos_fail} of {n_fail} failures ({fpct(oos_fail / n_fail if n_fail else None)}). "
-        f"{raw_hi_pass} of {len(raw_hi)} rules with a raw random-control percentile of 0.95 or more pass both. "
+        f"{raw_hi_pass} of {len(raw_hi)} rules with a raw matched-exit percentile (percentile vs random entries with the same exits) of 0.95 or more pass both. "
         "Both are stored result fields, not extra tests.</li>"
     )
     lines.append("</ul>")

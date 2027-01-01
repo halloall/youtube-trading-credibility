@@ -358,7 +358,7 @@ def render_card(result: dict[str, Any], spec: dict[str, Any] | None = None) -> s
             percentile = (result.get("matched_exit_random_control") or {}).get("total_return", {}).get("percentile")
         return percentile
 
-    lines.append("| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Random percentile | Matched-exit percentile |")
+    lines.append("| Cost (fee per side) | Trades | Profit factor | Average return per trade | Total return | Max drawdown | Legacy random percentile | Matched-exit percentile (scored) |")
     lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for label, metrics, sc in (
         ("5 bp (headline)", head_m, head_sc or {"metrics": head_m, "random_control": result.get("random_control")}),
@@ -374,11 +374,11 @@ def render_card(result: dict[str, Any], spec: dict[str, Any] | None = None) -> s
         )
     lines.append("")
     lines.append(
-        "- **Matched-exit control:** random entries use this rule's own stop, target, "
+        "- **Matched-exit control (scored: percentile vs random entries with the same exits):** random entries use this rule's own stop, target, "
         "trail and time/session exits; percentile "
         f"{_pct(scenario_matched_percentile(head_sc or {'metrics': head_m, 'random_control': result.get('random_control'), 'matched_exit_random_control': result.get('matched_exit_random_control')}), 1)} at 5 bp "
         f"and {_pct(scenario_matched_percentile(low_sc), 1)} at 2 bp "
-        f"(random-entry control: {_pct(scenario_percentile(head_sc or {'metrics': head_m, 'random_control': result.get('random_control'), 'matched_exit_random_control': result.get('matched_exit_random_control')}), 1)} at 5 bp, "
+        f"(legacy random-entry control, not scored: {_pct(scenario_percentile(head_sc or {'metrics': head_m, 'random_control': result.get('random_control'), 'matched_exit_random_control': result.get('matched_exit_random_control')}), 1)} at 5 bp, "
         f"{_pct(scenario_percentile(low_sc), 1)} at 2 bp)."
     )
     lines.append("")
