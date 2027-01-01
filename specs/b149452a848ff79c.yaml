@@ -8,9 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: The target is "10% of the day's decline", which is not anchored to the entry price, and the small-cap
-  rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching
-  default.
+blocked_reason: '2027-01-01: The target is "10% of the day''s decline", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default.'
 direction_source: quoted
 notes:
 - 冒很小的风险博取一段下跌空间 右侧确认点是等暴跌已经发生 等价格第一次反弹的时候 在距离绝对防守线附近 预阻的时候入场 或者等价格 跌破前一日的收盘价时入场 也就是说 当价格反弹失败 一路向下 击穿前一日收盘价这个散户的恐慌

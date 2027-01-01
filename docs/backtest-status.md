@@ -1,6 +1,71 @@
-# Backtest status and blocked-spec reports (2026-12-31; numeric-rule default pass)
+# Backtest status and blocked-spec reports (2027-01-01; blocked-spec sort and free-series unblock)
 
 > Site split (2026-12-31): the public site now has two separate parts, **Creators: who to follow** (`site/creators.html`) and **Strategies and ideas: what tested well** (`site/strategies.html`). The home page opens with those two entry points only, the page header of every page links both parts, creator pages and strategy pages cross-link in both directions, and Part 2 groups tested strategies by family (`config/strategy_families.yaml`; 83 families have a tested strategy) and shows the engine block fields per family. See `docs/site.md`. No rule, spec, fee, cost, threshold or cap changed, and no backtest ran for this split; all result numbers below are unchanged.
+
+## Blocked-spec sort and free-series unblock (2027-01-01): 404 specs = 191 done, 2 no signal, 211 blocked; 1 spec unblocked
+
+All **212** blocked specs were sorted against stored free data and existing engine blocks. **1 spec moved to ready and ran** (`9de8c230f77bfd60`); **211 stay blocked**, each with a plain one-line reason dated `2027-01-01:` that names the real missing field, block or dataset. No default, threshold, cost, cap, `scan:` switch or engine block was changed; no paid API, login, new secret or Apify was used; `data/youtube/`, `data/claims/`, `docs/strategies/` and `site/` were not touched.
+
+- Group (a), unblockable from stored data or an existing engine feature: **1 spec** — `9de8c230f77bfd60` (投机实验室, NQ 1d short, MACD triple divergence). Stored NQ daily bars (`data/daily/ticker=NQ`, 6,636 rows, 2000-09-18..2026-12-30) already cover the window, and the engine already has `macd_triple_divergence`. It keeps the stated MACD 12/26/9 parameters, `confirmation_bars` 2, `signal_bar_extreme` stop and 2R target, matching the four ready QQQ cards from the same video (`36b0616e442cdbe1`, `a705487a122f33fb`, `e51a061daccde2a2`, `03f9535c9f3f7d33`).
+- Group (b), stays blocked: **211 specs** — the claim lacks a field, needs an options/order-flow/two-position feature, or needs an engine block under no existing name. No blocked spec got invented values, partial-claim fields or defaulted thresholds. `blocker` and `needed_data` were corrected to match the current reason; **11** blocked specs retain explicit `needed_data` and all 211 reasons start `2027-01-01:` and fit on one line.
+
+### Summary change
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Specs | 404 | 404 |
+| Done | 190 | 191 |
+| No signal | 2 | 2 |
+| Blocked | 212 | 211 |
+| Not run | 0 | 0 |
+| Blocked reason `rule` / `data` / `both` / `indicator` | 177 / 14 / 9 / 12 | 192 / 1 / 10 / 8 |
+| Blocked specs with dated one-line reason | 0 | 211 |
+
+### Unblocked spec result (5 bp / 2 bp per side)
+
+| Spec | Channel | Asset / timeframe / side | Rule and defaults | Trades | Return 5 bp / 2 bp | PF 5 bp / 2 bp | Max DD 5 bp / 2 bp | Random pctl | Counted? |
+| --- | --- | --- | --- | ---: | --- | --- | --- | ---: | --- |
+| `9de8c230f77bfd60` | 投机实验室 | NQ / 1d / short | `macd_triple_divergence` MACD 12/26/9, `confirmation_bars` 2; `signal_bar_extreme` stop; `r_ladder` 2R (fraction 1.0); `next_open` fill | 78 | -25.16% / -22.35% | 0.3936 / 0.4342 | 26.99% / 24.26% | 15.5% | Yes (>=20 trades) |
+
+### Scorecard and rebuilt outputs
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Scorecard channels | 21 | 21 |
+| Counted rules | 129 | 130 |
+| Counted trades | 92,451 | 92,529 |
+| Multiple-testing N | 190 | 191 |
+| Passes at 5 bp / 2 bp / both | 55 / 67 / 55 | 55 / 67 / 55 |
+| Band counts at both costs (gray / black / red) | 15 / 6 / 0 | 15 / 6 / 0 |
+
+`投机实验室`: tested claims **30 -> 31**, total trades **28,377 -> 28,455**, counted rules **30 -> 31**; score **0.00 black** at both costs (unchanged), winning claims **12 -> 12** at 5 bp / **14 -> 14** at 2 bp. No other channel moved.
+
+| Channel | Counted before -> after | Trades before -> after | Score 5 bp before -> after | Band 5 bp | Score 2 bp before -> after | Band 2 bp |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| 投机实验室 | 30 -> 31 | 28,377 -> 28,455 | 0.00 -> 0.00 | black -> black | 0.00 -> 0.00 | black -> black |
+
+- Results index: **404 rows**; `data/backtest/summary.json` and `data/backtest/summary.md` rebuilt.
+- Scorecards: **21 channels, 130 counted rules, 92,529 trades, N = 191**, passes **55 at 5 bp / 67 at 2 bp / 55 both**; forward bands: **26 channels**; what-survives: **130 rules**, **55 pass both**, **120 distinct (49 pass both)**.
+- Evidence gaps rebuilt: **403** rule cards, **130** counted rules, **210** blocked rule cards, **211** blocked specs, **1** blocked spec without a card. Current blocked-reason groups:
+
+| Reason group | Specs | Cards |
+| --- | ---: | ---: |
+| Missing engine block or indicator definition | 44 | 44 |
+| Mechanical rule missing a numeric threshold, period, stop or target | 28 | 28 |
+| Needs paid data | 28 | 28 |
+| No executable entry action | 26 | 25 |
+| Ambiguous timeframe | 21 | 21 |
+| Discretionary commentary, narrative, summary or portfolio example | 19 | 19 |
+| Missing executable exit or target definition | 17 | 17 |
+| Missing scan-universe policy fields | 9 | 9 |
+| Stored data plus engine/rule value both missing | 8 | 8 |
+| Missing asset or direction | 7 | 7 |
+| No stored price data | 3 | 3 |
+| Buy-and-hold exit convention | 1 | 1 |
+| **Total** | **211** | **210** |
+
+- Strategy families rebuilt: **404 specs -> 106 families (102 rule + 4 blocked), 58 free variables**.
+- Tests: **2 new tests** (`9de8...` keeps MACD 12/26/9, `confirmation_bars` 2, 2R, NQ 1d short; `4207323825924254` stays blocked with its dated reason and `needed_data`) plus updated hardcoded count assertions. `docs/strategies/index.md` keeps its old `Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal, 13641 card only).` line because `docs/strategies/` was not touched.
 
 ## Numeric-rule default pass (2026-12-31): 366 specs = 155 done, 2 no signal, 209 blocked; 8 specs moved out of blocked
 

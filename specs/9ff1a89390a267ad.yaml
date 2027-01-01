@@ -9,8 +9,7 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no
-  stored GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset.
+blocked_reason: '2027-01-01: The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, SMA periods or holding-period length; GLD daily proxy is stored.'
 notes:
 - 9. Buy an SMA cross downward and exit after a fixed holding period The downward cross starts a fixed holding period.
   Once the clock starts, the exit date can arrive even if price remains below the moving average. Buy an SMA cross

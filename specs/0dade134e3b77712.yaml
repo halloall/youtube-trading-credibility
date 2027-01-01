@@ -8,8 +8,8 @@ status: blocked
 rule_source: quoted
 asset: NQ
 timeframe: 1h
-blocker: data
-blocked_reason: No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.
+blocker: rule
+blocked_reason: '2027-01-01: NQ 1h bars are stored, but the quote gives no entry trigger, box lookback, stop buffer or target level beyond "lower part of the box".'
 direction_source: quoted
 notes:
 - Remember, we want to connect the previous swing high and the previous swing low on the 1-hour chart.
@@ -18,5 +18,4 @@ notes:
   to buy or sell. So, in this example, we have lower lows, lower highs, and we're in a downtrend.
 - 'Context review 2026-12-30: field_source quote — Remember, we want to connect the previous swing high
   and the previous swing low on the 1-hour chart.'
-needed_data:
 - NQ 1h OHLCV bars

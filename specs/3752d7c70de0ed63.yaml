@@ -9,8 +9,7 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: The VIX-breakout section states no breakout threshold or lookback window for the SPY short and the
-  engine has no VIX-breakout entry block; defaults.py has no VIX default.
+blocked_reason: '2027-01-01: The VIX-breakout section states no breakout threshold, lookback window or stop for the SPY short, and the stored vix_term_entry block is a different RSI/VIX-term signal.'
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-11-23.'

@@ -7,9 +7,8 @@ status: blocked
 rule_source: quoted
 asset: TSM
 timeframe: null
-blocker: both
-blocked_reason: The TSM example never states a chart timeframe, and the stored data has no TSM intraday
-  bars.
+blocker: rule
+blocked_reason: '2027-01-01: The claim never states a chart timeframe or executable entry, stop and exit for TSM, so no dataset can be selected.'
 direction_source: quoted
 notes:
 - I marked the highs and lows of the previous day and much like we saw there with AMD. It is above the
@@ -17,5 +16,4 @@ notes:
   buying shouldn't be the principle right at the open. Okay, but let's kind of move this down to where
   everybody can see it. And I fast forwarded through.
 - 'Context review 2026-12-30: field_source quote — Let''s take a look at this TSM.'
-needed_data:
 - TSM intraday OHLCV bars for the stated timeframe

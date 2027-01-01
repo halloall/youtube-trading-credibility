@@ -8,8 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: rule
-blocked_reason: The entry requires order-flow footprint/delta imbalance and value-area signals that the
-  engine and stored data do not provide.
+blocked_reason: '2027-01-01: The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide.'
 direction_source: quoted
 notes:
 - 价格一直在它的价值区里面来回 就不能做 价格要有一根五分钟 K 线收在价值区外面 才算走出去 这叫失衡 失衡才有趋势 往上走出去就只做多 往下走出去就只做空 第一次冲出去不追 因为可能是假突破 要等价格回踩一下

@@ -8,9 +8,8 @@ status: blocked
 rule_source: quoted
 asset: SPY
 timeframe: 1d
-blocker: indicator
-blocked_reason: The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the
-  entry confirmation trigger undefined; defaults.py has no confirmation default.
+blocker: rule
+blocked_reason: '2027-01-01: The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default.'
 direction_source: quoted
 indicator: RSI
 notes:

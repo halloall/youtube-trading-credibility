@@ -9,8 +9,7 @@ rule_source: quoted
 asset: AAPL
 timeframe: 1d
 blocker: rule
-blocked_reason: The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk
-  trade without inventing one.
+blocked_reason: '2027-01-01: The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one.'
 direction_source: quoted
 notes:
 - SetHoldings("AAPL", 1.0) tells QuantConnect to target a portfolio weight of 100% in Apple, subject to

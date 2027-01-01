@@ -7,9 +7,8 @@ status: blocked
 rule_source: quoted
 asset: ES
 timeframe: 1h
-blocker: both
-blocked_reason: No stored ES intraday bars exist and the rule additionally requires 15m confirmation data,
-  so the spec remains data-blocked.
+blocker: rule
+blocked_reason: '2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".'
 direction_source: quoted
 notes:
 - We don't want to start forcing trades or looking for shorts. We want to wait for the price to calm down
@@ -18,5 +17,4 @@ notes:
   at that zone.
 - 'Context review 2026-12-30: field_source quote — This right here is the ES futures and the one-hour
   chart.'
-needed_data:
 - ES 1h and 15m OHLCV bars

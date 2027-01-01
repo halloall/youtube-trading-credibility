@@ -8,8 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: rule
-blocked_reason: The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL
-  block, which the engine lacks and the transcript does not turn into a clean single-asset trigger.
+blocked_reason: '2027-01-01: The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL block, which the engine lacks and the transcript does not turn into a clean single-asset trigger.'
 direction_source: inferred
 notes:
 - 首先是标注关键位置 也就是前一日的高点区域 然后等价格突破 价格必须强势突破关键位后再回落 我们就可以打开2分钟或5分钟图表 等价格回彩的同时 观察这个整体的上涨形态 是否是一个标准的牛气形态 并且是否在关键位附近

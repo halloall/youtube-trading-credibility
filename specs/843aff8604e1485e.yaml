@@ -7,11 +7,9 @@ status: blocked
 rule_source: quoted
 asset: NQ
 timeframe: 5m
-blocker: data
-blocked_reason: No stored NQ 5-minute price series exists.
+blocker: rule
+blocked_reason: '2027-01-01: NQ 5m bars are stored, but the claim needs a fixed 50-point stop / 76-point target block and the second entry-signal definition (FVG/displacement) is incomplete.'
 direction_source: quoted
-needed_data:
-- NQ 5m bars for the rule window.
 notes:
 - 开盘这根 K 线要是从开到收就走了二十五点以上 比止损还长 他就把止损放到五十点 止盈放到七十六点 手数只做一半 这样亏的钱还是一样 顺势单只在开盘头五分钟里做 过了五分钟就不做了 顺势这一笔做完 剩下的时间就只往回做
   价格在公允价上面 就等做空的信号 在公允价下面 就等做多的信号 信号只有两种 都要等这根 K 线走完 收盘了才算 第一种叫位移 K 线 拿做空来说 一根阴线要把前一根阳线比下去 它的实体 也就是从开盘到收盘那一段粗的部分

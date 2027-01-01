@@ -9,9 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: indicator
-blocked_reason: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
-  and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the
-  indicator cannot be configured (and the article is about FTSE 100, not QQQ).
+blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).'
 notes:
 - 'A bullish RSI Divergence signal appears (using ProRealCode''s indicator with settings [3, 40, 70, 20]).
   Short Entry: 40-day Moving Average is lower today than yesterday. A bearish RSI Divergence signal appears

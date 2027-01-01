@@ -9,9 +9,7 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: The post states neither the RSI lookback nor the oversold threshold ("sharply oversold"); defaults.py
-  has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default
-  stop exist.
+blocked_reason: '2027-01-01: The post states neither the RSI lookback nor the oversold threshold ("sharply oversold"); defaults.py has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default stop exist.'
 notes:
 - A sharply oversold RSI reading can flag a promising dip, but it doesn’t tell you when the rebound has run its
   course. This setup buys weakness and waits for SPY to close above the previous session’s high (the QS Exit). The

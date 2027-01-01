@@ -8,8 +8,7 @@ rule_source: quoted
 asset: RKLB
 timeframe: null
 blocker: indicator
-blocked_reason: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD
-  is structural only and defaults.py has no EMA-distance default.
+blocked_reason: '2027-01-01: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.'
 direction_source: quoted
 indicator: EMA
 notes:

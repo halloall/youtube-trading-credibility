@@ -9,8 +9,7 @@ rule_source: quoted
 asset: ES
 timeframe: 1d
 blocker: rule
-blocked_reason: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying
-  gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.
+blocked_reason: '2027-01-01: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.'
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-11-22.'

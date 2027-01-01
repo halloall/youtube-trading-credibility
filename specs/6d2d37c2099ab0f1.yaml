@@ -6,9 +6,11 @@ source_type: video
 status: blocked
 rule_source: quoted
 blocker: both
-blocked_reason: No stored META 5m bars exist (only 15m), the ATR period is not stated, and the stop/target
-  include VWAP/2:1 alternatives.
+blocked_reason: '2027-01-01: META 5m bars are not stored (free Yahoo 5m history is limited to 60 days), the ATR period is not stated, and the stop/target include daily-high/low and VWAP/2:1 alternatives.'
 direction_source: quoted
+needed_data:
+- 'META 5m OHLCV bars'
+- 'ATR period for the 20% daily ATR VWAP extension'
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.'
 - 'Context review 2026-12-30: field_source quote — Now, the first example we''re going to be using for
@@ -16,6 +18,3 @@ notes:
   chart.'
 asset: META
 timeframe: 5m
-needed_data:
-- META 5m OHLCV bars
-- ATR period for the 20% daily ATR VWAP extension

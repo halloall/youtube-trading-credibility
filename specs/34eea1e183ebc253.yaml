@@ -8,9 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box
-  length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move
-  lookback open; defaults.py covers none of these.
+blocked_reason: '2027-01-01: No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback open; defaults.py covers none of these.'
 direction_source: quoted
 notes:
 - 成交量很大 一天跌很多的那种都不行 每天的涨跌都要比平时小 三是收盘不能跌破五十日均线 也就是过去五十天收盘价的平均线 强的股票会一直贴着十日线或者二十日线走 四是至少要横一个星期 五是越往后 每天涨跌的幅度越小 成交量也越小

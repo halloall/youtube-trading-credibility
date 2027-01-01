@@ -9,7 +9,7 @@ rule_source: quoted
 asset: SPY
 timeframe: 1h
 blocker: rule
-blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+blocked_reason: '2027-01-01: Direction is missing and cannot be inferred from the entry rule.'
 notes:
 - 'Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place
   your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height

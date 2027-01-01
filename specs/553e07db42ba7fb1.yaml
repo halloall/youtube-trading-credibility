@@ -7,11 +7,9 @@ status: blocked
 rule_source: quoted
 asset: GOLD
 timeframe: 15m
-blocker: data
-blocked_reason: No stored '15m' data for GLD; the engine has no intraday series for this asset.
+blocker: rule
+blocked_reason: '2027-01-01: GLD 15m bars are stored, but the claim gives no direction, defines the fake-breakout confirmation only vaguely and leaves the stop, partial exit and trailing exit unquantified.'
 direction_source: inferred
-needed_data:
-- GLD 15m bars for the rule window.
 notes:
 - 就没有空档 这种位做了多半会失败 有了空档 价格再回来就是第一次碰 他说过自己最喜欢的 就是这种还没被碰过的新鲜位置 关键位常常不止一个 具体挑哪个 他说要留到以后的课里再讲 第三步是等确认 价格回到关键位 不能直接挂单等着 因为价格碰到这个位置
   经常还会再冲过去一段 直接挂单 止损就得放得很宽 所以要切到十五分钟以下的小周期 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场

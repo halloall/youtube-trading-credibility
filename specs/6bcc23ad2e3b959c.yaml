@@ -8,7 +8,7 @@ rule_source: quoted
 asset: TSLA
 timeframe: weekly
 blocker: rule
-blocked_reason: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
+blocked_reason: '2027-01-01: The quote gives only a 1% account-risk sizing example and a 5% ADR filter, not an entry base, breakout trigger or price stop level; percent_from_entry exists but no stop percentage is stated.'
 direction_source: quoted
 notes:
 - 他会放的大一些 大概是百分之零点五到一点五 一只股票一般买账户的一成到两成 隔夜最多三成 十万美元以下的小账户 每只最多买账户的四分之一 同时最多拿四只 不用杠杆 按这几条规则 股数可以倒着算 比如十万美元的账户 一笔最多亏百分之一 就是一千

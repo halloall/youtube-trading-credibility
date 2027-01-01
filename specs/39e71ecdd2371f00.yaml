@@ -8,8 +8,7 @@ rule_source: quoted
 asset: YM
 timeframe: 15m
 blocker: rule
-blocked_reason: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close
-  above the prior high), and no matching engine block exists.
+blocked_reason: '2027-01-01: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.'
 direction_source: quoted
 notes:
 - When the price crossed that 15-minute candle, which was 49 521, that is the entry. The moment it pushes

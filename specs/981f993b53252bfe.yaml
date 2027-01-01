@@ -9,8 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: The post says to buy an added stock at the next open and sell at the close of day N, testing
-  1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.
+blocked_reason: '2027-01-01: The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.'
 direction_source: quoted
 notes:
 - 'We buy when it is included and sell after N days. When do we know a stock gets included? According

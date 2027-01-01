@@ -8,7 +8,7 @@ rule_source: quoted
 asset: null
 timeframe: 1h
 blocker: rule
-blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
 direction_source: quoted
 notes:
 - If the price starts going below the low of this red candlestick, I will get back in the short and re-enter and I will put

@@ -8,7 +8,7 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: 'Scan-universe fields missing: the transcript gives a stock filter (30-100% gain over 1-3 months, then 2 weeks-2 months of consolidation) but names no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule; the extracted claim quote is an exit/risk sentence and gives no complete entry or asset. Missing: universe watchlist, rank, max_holdings, rebalance.'
+blocked_reason: '2027-01-01: Scan-universe fields missing: the transcript gives a stock filter (30-100% gain over 1-3 months, then 2 weeks-2 months of consolidation) but names no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule; the extracted claim quote is an exit/risk sentence and gives no complete entry or asset. Missing: universe watchlist, rank, max_holdings, rebalance.'
 direction_source: quoted
 field_source: quote
 field_source_sentence: '第一个是在过去1-3个月中的涨幅 要在30%到100%之间 上涨部分的持续时间 通常是几天到几周 然后就进入有序的回调整理期'

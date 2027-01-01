@@ -8,7 +8,7 @@ rule_source: quoted
 asset: BTC
 timeframe: 15m
 blocker: rule
-blocked_reason: No existing backtest exit condition matches the claim target rule (price).
+blocked_reason: '2027-01-01: The rule needs a floor-pivot P/S1/R1 block (Pivot Points) and leaves the stop as S1 or a short-term low; no engine block computes the Pivot Points values.'
 direction_source: quoted
 notes:
 - 以15分钟级别的比特币美元交易队为例 对于15分钟内的日内交易 诸州时间框架可以设置为一天 当输牛点指标的P点和S1点 连续全部高于前一个P点时 表示短期趋势向上 当价格落到P点 就可以顺势做多 止损放在SE或短期低点附近 指营最好放在营亏比2比1以上的位置

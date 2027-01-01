@@ -7,8 +7,8 @@ status: blocked
 rule_source: quoted
 asset: NQ
 timeframe: 1h
-blocker: data
-blocked_reason: No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.
+blocker: rule
+blocked_reason: '2027-01-01: NQ 1h bars are stored, but the quote only describes re-entry below a red candle low and a break-even stop after a partial close; the target rule is empty and the candle identifiers are undefined.'
 direction_source: quoted
 notes:
 - We broke straight through that resistance area and now I want to see if we get a confirmation. If the
@@ -17,5 +17,4 @@ notes:
   I'm just going to drag the stop loss here slightly above and let this trade play out.
 - 'Context review 2026-12-30: field_source quote — So, that right here is the NQ futures and the one-hour
   chart.'
-needed_data:
 - NQ 1h OHLCV bars

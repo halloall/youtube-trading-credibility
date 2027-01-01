@@ -9,9 +9,7 @@ rule_source: quoted
 asset: FTSE
 timeframe: 1d
 blocker: indicator
-blocked_reason: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit
-  and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the
-  indicator cannot be configured.
+blocked_reason: '2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator''s plot/pivot lookback definition or code, so the indicator cannot be configured.'
 direction_source: quoted
 indicator: RSI
 notes:

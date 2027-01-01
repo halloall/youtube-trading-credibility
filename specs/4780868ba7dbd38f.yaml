@@ -9,9 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: The article tests entry points from 1 to 21 trading days before inclusion using Norgate
-  historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted
-  constituents.
+blocked_reason: '2027-01-01: The article tests entry points from 1 to 21 trading days before inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.'
 direction_source: quoted
 notes:
 - Sell at the close on the last trading day before official index inclusion. We test entry points ranging

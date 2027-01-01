@@ -7,9 +7,11 @@ status: blocked
 rule_source: quoted
 asset: TSLA
 timeframe: 5m
-blocker: data
-blocked_reason: No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked.
+blocker: both
+blocked_reason: '2027-01-01: TSLA 5m bars are not stored (free Yahoo 5m history is limited to 60 days), and the claim leaves "this type of candle", the stop low and the high target discretionary.'
 direction_source: quoted
+needed_data:
+- 'TSLA 5m intraday OHLCV bars'
 notes:
 - I don't care what you say or what you think, it's not going to be easy because the big buyer has announced
   their intentions and bought that dip. Now, this is not an entry class, but I just want to give you a
@@ -17,5 +19,3 @@ notes:
   want to buy whenever that candle is breached on the following one.
 - 'Context review 2026-12-30: field_source quote — At one point in time, now by the way, this is a 5-minute
   chart on Tesla.'
-needed_data:
-- TSLA 5m intraday OHLCV bars

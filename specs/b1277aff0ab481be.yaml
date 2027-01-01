@@ -9,8 +9,7 @@ rule_source: quoted
 asset: BTC
 timeframe: 1m
 blocker: indicator
-blocked_reason: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80
-  exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.
+blocked_reason: '2027-01-01: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80 exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.'
 direction_source: quoted
 indicator: RSI
 notes:

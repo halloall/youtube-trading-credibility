@@ -226,3 +226,43 @@ def test_brando_price_action_duplicate_spec_validates():
     target = spec["target"]
     assert target["block"] == "swing_level"
     assert (target["lookback"], target["pivot"]) == (20, 3)
+
+
+def test_macd_triple_divergence_nq_daily_spec_keeps_stated_thresholds():
+    spec = load_spec(ROOT / "specs" / "9de8c230f77bfd60.yaml")
+    assert spec["status"] == "ready"
+    assert spec["interpretation"] == "default"
+    assert spec["defaults"] == {
+        "macd_params": [12, 26, 9],
+        "confirmation_bars": 2,
+        "default_stop": "signal_bar_extreme",
+        "default_target_r": 2.0,
+    }
+    assert (spec["asset"], spec["venue"], spec["timeframe"], spec["side"]) == (
+        "NQ",
+        "yahoo",
+        "1d",
+        "short",
+    )
+    entry = spec["entry"][0]
+    assert entry["block"] == "macd_triple_divergence"
+    assert (entry["fast"], entry["slow"], entry["signal"], entry["confirmation_bars"]) == (
+        12,
+        26,
+        9,
+        2,
+    )
+    assert spec["exit"] == []
+    assert spec["stop"]["block"] == "signal_bar_extreme"
+    assert spec["target"]["block"] == "r_ladder"
+    assert spec["target"]["legs"] == [{"r_multiple": 2.0, "fraction": 1.0}]
+
+
+def test_missing_free_series_spec_stays_blocked_with_dated_reason():
+    spec = load_spec(ROOT / "specs" / "4207323825924254.yaml")
+    assert spec["status"] == "blocked"
+    assert spec["blocker"] == "both"
+    assert spec["blocked_reason"].startswith("2027-01-01:")
+    assert "\n" not in spec["blocked_reason"].strip()
+    assert "free Yahoo 5m history is limited to 60 days" in spec["blocked_reason"]
+    assert "TSLA 5m intraday OHLCV bars" in spec["needed_data"]

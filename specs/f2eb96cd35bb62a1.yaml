@@ -7,9 +7,11 @@ status: blocked
 rule_source: quoted
 asset: AAPL
 timeframe: 15m
-blocker: data
-blocked_reason: No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d.
+blocker: both
+blocked_reason: '2027-01-01: This setup duplicates 1d06f47299b8080d and needs an exact power-of-tower/John Wick entry setup, ATR period and single numeric target; AAPL 15m bars are also not stored.'
 direction_source: quoted
+needed_data:
+- 'AAPL 15m bars for the 15-minute setup window'
 notes:
 - In this case, what I want to see is I want to see the price go below the body of that candle right here.
   Okay, I just need to see the next candle move into this area and that would create my short, right?
@@ -17,5 +19,3 @@ notes:
   see that the very next candle has blown right through the base there.
 - 'Context review 2026-12-30: field_source quote — So, for this one, I''m going to be using Apple. What''s
   the first thing we do? What is step number one? We move whatever we''re trading to a 15-minute chart.'
-needed_data:
-- AAPL 15m or 5m OHLCV bars

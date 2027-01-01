@@ -9,8 +9,7 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block;
-  the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
+blocked_reason: '2027-01-01: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.'
 notes:
 - 'Here''s the key: We''re using the MACD indicator to find momentum upticks in gold. The strategy buys when: The
   MACD line is above 0 The MACD histogram forms a "hook" (changes direction after a pullback) A Hull Moving Average

@@ -9,8 +9,7 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no
-  Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).
+blocked_reason: '2027-01-01: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).'
 direction_source: quoted
 notes:
 - Our Bitcoin breakout spent roughly one day in three in the market. It still lost nearly two-thirds of its value

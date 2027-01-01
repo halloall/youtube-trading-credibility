@@ -8,8 +8,8 @@ status: blocked
 rule_source: quoted
 asset: SPY
 timeframe: 5m
-blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: EMA.'
+blocker: rule
+blocked_reason: '2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter are not fixed.'
 indicator: EMA
 notes:
 - 'Is the histogram building or flat? Trend Day Rules (SPY moving with conviction): Enter in the trend direction on a pullback

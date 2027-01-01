@@ -7,11 +7,10 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: both
-blocked_reason: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC
-  and options GEX data.
+blocked_reason: '2027-01-01: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.'
 needed_data:
-- Micro E-mini Nasdaq-100 (MNQ) futures 5m volume for 2025-10-28..2026-12-28 for the 20k-contract filter;
-  no proxy data (NQ volume is not MNQ volume).
+- 'Micro E-mini Nasdaq-100 5m volume'
+- 'order-flow footprint/delta, value-area/POC and options GEX data'
 notes:
 - 'Data note 2026-12-29: filled QQQ 5m missing sessions from HF syncster QQQ 1m resampled to 5m (derived
   bars only, license other); existing QQQ 5m rows kept on overlap.'

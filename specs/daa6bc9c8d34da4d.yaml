@@ -15,10 +15,8 @@ data:
 side: long
 entry_timing: next_open
 entry:
-- block: price_action
   basis: 'Cluster representative rule: 也就是在哪里进场 上升结构里只在折扣区做多不能在高处追 价值区下方叫折扣区上方叫溢价区 具体位置可以用斐波那契来画'
   pattern: close_beyond_range
-- block: breakout
   basis: 'Cluster representative rule: 而且最好是之前价格很快冲过去后 成交量很少的地方 价格要是跌破零点八八六 这笔交易就不做了 Plain default 20-bar
     breakout lookback when the claim gives no number.'
   lookback: 20
@@ -53,5 +51,4 @@ notes:
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
 blocker: rule
-blocked_reason: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow
-  block) before the stated absorption setup is executable.
+blocked_reason: '2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.'

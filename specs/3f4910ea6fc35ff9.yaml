@@ -8,8 +8,7 @@ rule_source: quoted
 asset: null
 timeframe: weekly
 blocker: rule
-blocked_reason: No single asset is named (examples are WTI crude and DAX futures), and the PBD value-area/box
-  logic needs a volume-profile block the engine lacks.
+blocked_reason: '2027-01-01: No single asset is named (examples are WTI crude and DAX futures), and the PBD value-area/box logic needs a volume-profile block the engine lacks.'
 direction_source: quoted
 notes:
 - 往上冲出去又收回来的 那种就不做 很有意思的一种箱体做法 再说一直不出方框的 就是 D 也就是那种很宽 能来回走好几趟的方框 等价格来回碰过三次 在下沿挂多单 上沿挂空单 可以来回做 最后是不等到方框

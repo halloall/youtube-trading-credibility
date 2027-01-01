@@ -8,8 +8,7 @@ rule_source: quoted
 asset: null
 timeframe: 5m
 blocker: rule
-blocked_reason: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only
-  as a general model.
+blocked_reason: '2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.'
 direction_source: inferred
 notes:
 - 消耗掉这里的流动性 第三步是切换到5分钟图表 等待趋势结构发生转变 价格只跌回升 并直接突破前一个波段的高点 这表示下跌趋势中更低的高点 与更低的低点的结构已经被破坏 价格大概率由空转多 条件满足后

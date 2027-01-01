@@ -8,8 +8,7 @@ rule_source: quoted
 asset: EURUSD
 timeframe: null
 blocker: rule
-blocked_reason: The transcript names EURUSD/USDJPY and the New York session but no chart timeframe, and
-  its entry needs live order-flow/low-volume-node confirmation the engine cannot evaluate.
+blocked_reason: '2027-01-01: The transcript names EURUSD/USDJPY and the New York session but no chart timeframe, and its entry needs live order-flow/low-volume-node confirmation the engine cannot evaluate.'
 direction_source: inferred
 notes:
 - 是识别市场是否正在盘整 标记出一个清晰的盘整区间 然后用成交量分布图覆盖这个区间 这就可以界定出明确的盘整区和控制点POC 第二步是识别入场结构 不能在价格第一次触及 或突破盘整边界的时候入场 我们要等一个特定的突破失败结构

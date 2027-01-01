@@ -9,9 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration),
-  but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not
-  stored.
+blocked_reason: '2027-01-01: The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration), but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.'
 direction_source: quoted
 notes:
 - Unlike the pre-inclusion backtest, the entry signal does not require advance knowledge of future index

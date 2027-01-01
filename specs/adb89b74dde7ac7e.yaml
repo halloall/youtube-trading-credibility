@@ -8,8 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 5m
 blocker: rule
-blocked_reason: The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side
-  target block, and neither exists.
+blocked_reason: '2027-01-01: The QQQ 5m box uses the previous day''s high/low, but the claim leaves the entry as "upper/lower part", the stop slightly beyond high/low of day and the target as midpoint or opposite side; range_midpoint exists but no block takes a prior-day box with those stop/target choices.'
 direction_source: quoted
 notes:
 - And then I'm going to move the chart over here where we can see and kind of open it up nice and big

@@ -7,8 +7,8 @@ status: blocked
 rule_source: quoted
 asset: QQQ
 timeframe: 1d
-blocker: indicator
-blocked_reason: 'Rule needs indicator(s) the existing backtest engine does not support: VWAP.'
+blocker: rule
+blocked_reason: '2027-01-01: The quote mixes Qullamaggie filter examples, an EP setup and a parabolic VWAP short without selecting one entry, exit or threshold; VWAP blocks exist but the claim does not fix a single rule.'
 direction_source: quoted
 indicator: VWAP
 notes:

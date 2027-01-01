@@ -9,8 +9,7 @@ rule_source: quoted
 asset: BTC
 timeframe: 1d
 blocker: rule
-blocked_reason: The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule;
-  defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.
+blocked_reason: '2027-01-01: The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.'
 notes:
 - Bitcoin lower-band short with middle-average exit study. 31. Modified Turtle breakout with 200-day trend filter
   In the modified Turtle study, price must be above the long average before a qualifying breakout. Falling below

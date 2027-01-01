@@ -9,8 +9,7 @@ rule_source: quoted
 asset: TLT
 timeframe: 1d
 blocker: rule
-blocked_reason: The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py
-  has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).
+blocked_reason: '2027-01-01: The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).'
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2026-01-01.'

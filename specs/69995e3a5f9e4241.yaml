@@ -9,9 +9,10 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: data
-blocked_reason: The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels
-  cannot be rebuilt from stored OHLCV.
+blocked_reason: '2027-01-01: The support/resistance levels come from unstored MenthorQ Gamma data, which is not in any free source the repo uses, so the entry levels cannot be rebuilt from OHLCV.'
 direction_source: quoted
+needed_data:
+- 'MenthorQ Gamma support/resistance levels (not a free source the repo uses)'
 notes:
 - Next, we define our trading strategy based on support and resistance levels. We create a copy of our
   data and add a 'position' column. We set our position to -1 (sell) when SPY price is above resistance
@@ -20,5 +21,3 @@ notes:
 - 'Context review 2026-12-30: field_source quote — We set our position to -1 (sell) when SPY price is
   above resistance and 1 (buy) when it''s below support. We then forward-fill our positions to maintain
   them until the next signal.'
-needed_data:
-- SPY support/resistance levels from the MenthorQ Gamma chart

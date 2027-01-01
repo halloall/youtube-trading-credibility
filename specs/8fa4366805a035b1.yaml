@@ -9,8 +9,7 @@ rule_source: quoted
 asset: GOLD
 timeframe: 1d
 blocker: rule
-blocked_reason: The post only summarizes the linear-regression hook strategy and gives no numeric period,
-  exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.
+blocked_reason: '2027-01-01: The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.'
 notes:
 - The goal? Detect momentum exhaustion before price snaps back. Identify a “hook” in the linear regression
   slope Enter after controlled pullbacks Multiple exit variants (trend-based & price-based) Works across

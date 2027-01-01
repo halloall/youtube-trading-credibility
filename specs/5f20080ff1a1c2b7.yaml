@@ -9,9 +9,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1d
 blocker: rule
-blocked_reason: The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical
-  constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily
-  bars.
+blocked_reason: '2027-01-01: The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily bars.'
 direction_source: quoted
 notes:
 - 'In this article, we only look at the Nasdaq-100. Trading rules We backtest two strategies: We buy delisted

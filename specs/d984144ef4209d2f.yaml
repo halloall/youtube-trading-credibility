@@ -9,8 +9,7 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: rule
-blocked_reason: The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold
-  or recovery exit level; defaults.py has no RSI threshold default.
+blocked_reason: '2027-01-01: The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold or recovery exit level; defaults.py has no RSI threshold default.'
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 2; source videos: 1; latest claim date: 2025-10-15.'

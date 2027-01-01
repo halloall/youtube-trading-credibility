@@ -7,8 +7,7 @@ published_at: null
 status: blocked
 rule_source: quoted
 blocker: rule
-blocked_reason: No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume
-  value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
+blocked_reason: '2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.'
 asset: NQ
 timeframe: 15m
 notes:

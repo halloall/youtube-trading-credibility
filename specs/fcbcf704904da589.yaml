@@ -8,8 +8,7 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1h
 blocker: rule
-blocked_reason: The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry
-  block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h.
+blocked_reason: '2027-01-01: The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h.'
 direction_source: quoted
 notes:
 - And for that, I use the so-called pitchfork candlestick formation. How does that look like? If the price

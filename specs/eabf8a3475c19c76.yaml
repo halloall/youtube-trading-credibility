@@ -8,7 +8,7 @@ rule_source: quoted
 asset: null
 timeframe: 1d
 blocker: rule
-blocked_reason: 'Scan-universe fields missing: the quote states the daily outside-bar rule but names no tradeable asset, watchlist/universe or rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
+blocked_reason: '2027-01-01: Scan-universe fields missing: the quote states the daily outside-bar rule but names no tradeable asset, watchlist/universe or rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.'
 direction_source: quoted
 field_source: quote
 field_source_sentence: '当前k线的最高点 需要高于前一根k线的最高点 最低点也要跌破 前一根k线的最低点 这样形成一种外包形态'

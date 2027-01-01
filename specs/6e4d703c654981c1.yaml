@@ -7,8 +7,8 @@ status: blocked
 rule_source: quoted
 asset: QQQ
 timeframe: 1d
-blocker: indicator
-blocked_reason: 'The claim maps an intraday parabolic short to daily QQQ: the engine has no intraday VWAP block for the failed-bounce entry, the stated prior-gain and lookback thresholds are not fixed, and the 10/20-day MA exits are daily; QQQ 5m bars exist, so the missing piece is the block and mapping, not data.'
+blocker: rule
+blocked_reason: '2027-01-01: The parabolic short gives three entry choices and gain thresholds (50-100% large caps, 3-10x small caps) with no selected variant and no 1m/5m intraday spec; QQQ 5m VWAP and MA exits exist but the daily mapping is not fixed.'
 direction_source: quoted
 indicator: VWAP
 notes:

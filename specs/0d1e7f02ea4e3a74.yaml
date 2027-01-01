@@ -8,9 +8,7 @@ rule_source: quoted
 asset: YM
 timeframe: 5m
 blocker: rule
-blocked_reason: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent),
-  and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing
-  entry block.
+blocked_reason: '2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.'
 direction_source: quoted
 notes:
 - 'Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.'
