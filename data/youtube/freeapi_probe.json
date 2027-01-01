@@ -1,34 +1,32 @@
 {
-  "at": "2026-12-31T03:09:54Z",
+  "at": "2027-01-01T15:51:38Z",
   "runner": "github-actions ubuntu-latest",
-  "link_rows": [
+  "run_id": "53161405740",
+  "endpoint": "https://freeapi.pro/api/transcribe",
+  "requests": [
     {
-      "video_id": "1QVRfxziw1I",
+      "video_id": "ogCSjYLsrKw",
       "method": "youtube_link",
       "status": 502,
-      "seconds": 2.09,
-      "body": "error code: 502\n"
+      "seconds": 9.3,
+      "chars": 0,
+      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af41ae7e96ba\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af41ae7e96ba\",\"timestamp\":\"2027-01-01T15:51:27Z\",\"zone\""
     },
     {
-      "video_id": "a_YWF3hWDCg",
+      "video_id": "qaAjJE4Lh8Q",
       "method": "youtube_link",
-      "status": 502,
-      "seconds": 1.43,
-      "body": "error code: 502\n"
+      "status": 200,
+      "seconds": 1.14,
+      "chars": 27165,
+      "body": "{\n  \"text\": \"[music] Yesterday, we had a bull channel and pretty much yesterday bar nine set the tone, okay? But it was a double top, so bears try to swing, but they failed, okay? So, it's but because bar nine took out the bar one high, got to the moving average, and now bears sold with three legs and failed, that turned into a bull channel. But it was basically high one, high two, high three, high four, high five is a bull channel, bear flag, okay? Then we came down. This is where market actual"
     },
     {
-      "video_id": "1WT2BJgjU54",
+      "video_id": "SlTRUpSF7H8",
       "method": "youtube_link",
       "status": 502,
-      "seconds": 1.4,
-      "body": "error code: 502\n"
+      "seconds": 9.62,
+      "chars": 0,
+      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af827a84ff0f\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af827a84ff0f\",\"timestamp\":\"2027-01-01T15:51:37Z\",\"zone\""
     }
-  ],
-  "audio": {
-    "method": "audio_data_url",
-    "filesize": 32044,
-    "status": 401,
-    "seconds": 2.18,
-    "body": "{\n  \"error\": \"All backup keys were rejected.\"\n}"
-  }
+  ]
 }
