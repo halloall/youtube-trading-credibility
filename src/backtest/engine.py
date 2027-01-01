@@ -22,6 +22,9 @@ import pandas as pd
 from . import defaults as dflt
 from .instruments import resolve_instrument
 from . import indicators as ind
+from . import order_block_retest as order_block_retest_block
+from . import price_level as price_level_block
+from . import wedge as wedge_block
 from .macd_triple_divergence import StrategyParams as MacdStrategyParams
 from .macd_triple_divergence import detect_signals as detect_macd_signals
 from .spec import SpecError, validate_spec
@@ -83,6 +86,9 @@ OHLC_ENTRY_BLOCKS = frozenset(
         "choppiness",
         "session_vwap_reversion",
         "last_hour_extreme_entry",
+        "wedge_breakout",
+        "order_block_retest",
+        "absolute_price_entry",
     }
 )
 OHLC_EXIT_BLOCKS = frozenset(
@@ -106,9 +112,10 @@ OHLC_STOP_BLOCKS = frozenset(
         "atr_trail",
         "swing_trail",
         "parabolic_sar",
+        "wedge_structural_stop",
     }
 )
-OHLC_TARGET_BLOCKS = frozenset({"swing_level", "range_midpoint"})
+OHLC_TARGET_BLOCKS = frozenset({"swing_level", "range_midpoint", "measured_move"})
 CLOSE_ONLY_TIMEFRAMES = frozenset({"1d", "weekly", "monthly"})
 
 
@@ -2148,6 +2155,12 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         return _trendline_mask(block, ctx, side)
     if kind == "order_block":
         return _order_block_mask(block, ctx, side)
+    if kind == "wedge_breakout":
+        return wedge_block.wedge_entry_mask(block, ctx, side)
+    if kind == "order_block_retest":
+        return order_block_retest_block.order_block_retest_mask(block, ctx, side)
+    if kind == "absolute_price_entry":
+        return price_level_block.absolute_level_entry_mask(block, ctx, side)
     if kind == "range_midpoint":
         return _range_midpoint_entry_mask(block, ctx, side)
     if kind == "pullback_depth":
@@ -2777,6 +2790,16 @@ def _stop_price(
             float(stop.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)),
         )
         return float(sar[sig_bar]) if 0 <= sig_bar < len(sar) else float("nan")
+    if kind == "wedge_structural_stop":
+        wedge_entry = next(
+            (b for b in ctx["spec"]["entry"] if b.get("block") == "wedge_breakout"),
+            None,
+        )
+        if wedge_entry is None:
+            return float("nan")
+        return wedge_block.wedge_stop_price(wedge_entry, ctx, side, sig_bar)
+    if kind == "absolute_price_stop":
+        return price_level_block.absolute_level_stop_price(stop, ctx, side)
     if kind == "none":
         return float("nan")
     raise ValueError(f"unknown stop block: {kind}")
@@ -2850,6 +2873,38 @@ def _target_ladder(
                 "filled": False,
             }
         )
+        return legs
+    if kind == "measured_move":
+        wedge_entry = next(
+            (b for b in ctx["spec"]["entry"] if b.get("block") == "wedge_breakout"),
+            None,
+        )
+        if wedge_entry is None:
+            return []
+        price = wedge_block.wedge_target_price(wedge_entry, ctx, side, sig_bar)
+        above = price > float(entry_ref) if side == "long" else price < float(entry_ref)
+        if np.isfinite(price) and above:
+            legs.append(
+                {
+                    "price": float(price),
+                    "r_multiple": float(abs(price - entry_ref) / risk) if risk > 0 else None,
+                    "fraction": 1.0,
+                    "filled": False,
+                }
+            )
+        return legs
+    if kind == "absolute_price_target":
+        price = price_level_block.absolute_level_target_price(target, ctx, side)
+        above = price > float(entry_ref) if side == "long" else price < float(entry_ref)
+        if np.isfinite(price) and above:
+            legs.append(
+                {
+                    "price": float(price),
+                    "r_multiple": float(abs(price - entry_ref) / risk) if risk > 0 else None,
+                    "fraction": 1.0,
+                    "filled": False,
+                }
+            )
         return legs
     if kind == "range_midpoint":
         lookback = int(target.get("lookback", dflt.RANGE_MIDPOINT_LOOKBACK))

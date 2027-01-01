@@ -470,7 +470,7 @@ def test_check_roundtrip_matches_every_spec_on_disk_and_fails_loudly(repo_data, 
     assert report["total"] == len(repo_data["specs"]) == 448
     assert report["identical"] == 448
     assert report["unmapped"] == []
-    assert len(report["families"]) == len(repo_data["config"]["families"]) == 114
+    assert len(report["families"]) == len(repo_data["config"]["families"]) == 115
     for family_id, family_report in report["families"].items():
         assert family_report["total"] > 0
         assert family_report["identical"] == family_report["total"], family_id
@@ -580,7 +580,7 @@ def test_check_roundtrip_cli_reports_per_spec_and_fields(repo_data):
     result = _run_cli("--check-roundtrip")
     assert result.returncode == 0, result.stderr
     lines = result.stdout.splitlines()
-    assert lines[0] == "roundtrip: 448/448 specs rebuild identical across 114 families; 0 differ"
+    assert lines[0] == "roundtrip: 448/448 specs rebuild identical across 115 families; 0 differ"
     assert f"family {MA_FAMILY}: {len(family['members'])}/{len(family['members'])} identical" in lines
     assert f"  OK   {member_id}" in lines
     assert "DIFF" not in result.stdout
@@ -604,5 +604,5 @@ def test_fixed_fields_and_doc_explain_roundtrip(repo_data):
     assert "--set FAMILY_ID VAR=VALUE" in doc_text
     assert "--check-roundtrip" in doc_text
     assert "## Roundtrip result" in doc_text
-    assert "**448 of 448 specs rebuild identical** across 114 families; 0 differ" in doc_text
+    assert "**448 of 448 specs rebuild identical** across 115 families; 0 differ" in doc_text
     assert "Roundtrip" in doc_text

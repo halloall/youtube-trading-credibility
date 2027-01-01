@@ -422,9 +422,9 @@ def test_committed_csv_matches_current_stored_data():
     assert [row["evidence_only_rank"] for row in rows] == list(range(1, 42))
     main_rows = [row for row in rows if row["evidence_gate"] == "main"]
     too_rows = [row for row in rows if row["evidence_gate"] == "too_little"]
-    assert len(main_rows) == 7
-    assert len(too_rows) == 34
-    assert [row["rank"] for row in main_rows] == list(range(1, 8))
+    assert len(main_rows) == 8
+    assert len(too_rows) == 33
+    assert [row["rank"] for row in main_rows] == list(range(1, 9))
     assert all(row["rank"] is None for row in too_rows)
     assert all(row["counted_rules"] >= MIN_MAIN_RULES for row in main_rows)
     assert all(row["counted_rules"] < MIN_MAIN_RULES for row in too_rows)
@@ -438,15 +438,15 @@ def test_committed_csv_matches_current_stored_data():
     assert all(row["sample_flag"] for row in csv_rows)
     assert all("evidence_only_rank" in row and "evidence_gate" in row for row in csv_rows)
     agreement = label_agreement(rows)
-    assert agreement["label_counts"] == {"red": 0, "gray": 35, "black": 6}
-    assert agreement["main_count"] == 7
-    assert agreement["too_little_count"] == 34
-    assert agreement["main_label_counts"] == {"red": 0, "gray": 1, "black": 6}
-    assert agreement["too_little_label_counts"] == {"red": 0, "gray": 34, "black": 0}
+    assert agreement["label_counts"] == {"red": 0, "gray": 34, "black": 7}
+    assert agreement["main_count"] == 8
+    assert agreement["too_little_count"] == 33
+    assert agreement["main_label_counts"] == {"red": 0, "gray": 1, "black": 7}
+    assert agreement["too_little_label_counts"] == {"red": 0, "gray": 33, "black": 0}
     assert agreement["top10_label_counts"] == {"red": 0, "gray": 8, "black": 2}
     assert agreement["counted_rule_channels"] == 20
-    assert agreement["counted_rule_channels_in_main"] == 7
-    assert agreement["too_little_rule_channels"] == 13
-    assert agreement["gray_black_pairs"] == 210
-    assert agreement["gray_above_black_pairs"] == 44
+    assert agreement["counted_rule_channels_in_main"] == 8
+    assert agreement["too_little_rule_channels"] == 12
+    assert agreement["gray_black_pairs"] == 238
+    assert agreement["gray_above_black_pairs"] == 52
     assert agreement["label_verdict_spearman"] < 0

@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16409 card only).
+Total cards: 16840 (201 done, 0 ready/pending backtest, 244 blocked, 2 no signal, 16393 card only).
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (1)
 
@@ -1912,7 +1912,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [PyQuant News: Building a Log-Linear Trend Model for Stock Prices—and How to Trade with It](6b9d504d1055a3f5.md) — `6b9d504d1055a3f5` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Building a Log-Linear Trend Model for Stock Prices—and How to Trade with It](6e74de0313329c27.md) — `6e74de0313329c27` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Building a Log-Linear Trend Model for Stock Prices—and How to Trade with It](9058bd329455c0e0.md) — `9058bd329455c0e0` — n/a n/a — card only (no spec yet)
-- [PyQuant News: Building and Backtesting Trading Strategies with Python](3ace55e26575b86a.md) — `3ace55e26575b86a` — AAPL 1d — 13 trades, profit factor 16.39 (5 bp) / 17.28 (2 bp)
+- [PyQuant News: Building and Backtesting Trading Strategies with Python](3ace55e26575b86a.md) — `3ace55e26575b86a` — AAPL 1d — 13 trades, profit factor 16.04 (5 bp) / 16.91 (2 bp)
 - [PyQuant News: Building and Backtesting Trading Strategies with Python](57797230594ecb33.md) — `57797230594ecb33` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Building and Backtesting Trading Strategies with Python](adeea89af70de9fe.md) — `adeea89af70de9fe` — AAPL daily — card only (no spec yet)
 - [PyQuant News: Building Basic Trading Algorithms with Python](1153ffb4b3edf354.md) — `1153ffb4b3edf354` — n/a daily — card only (no spec yet)
@@ -3504,7 +3504,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [A Gold Strategy](0a6698b0ebeeebe8.md) — `0a6698b0ebeeebe8` — GOLD, GLD n/a — card only (no spec yet)
 - [A Gold Strategy](c5312c904bba44c8.md) — `c5312c904bba44c8` — GOLD n/a — card only (no spec yet)
 - [A Gold Strategy](c8bd2ba37d80be31.md) — `c8bd2ba37d80be31` — GLD, GOLD n/a — card only (no spec yet)
-- [A Quantitative Look at the Gold Overnight Strategy](930afb32a1e0d7f1.md) — `930afb32a1e0d7f1` — GLD 1d — 4350 trades, profit factor 0.66 (5 bp) / 0.82 (2 bp)
+- [A Quantitative Look at the Gold Overnight Strategy](930afb32a1e0d7f1.md) — `930afb32a1e0d7f1` — GLD 1d — 4353 trades, profit factor 0.66 (5 bp) / 0.82 (2 bp)
 - [A Quantitative Look at the Gold Overnight Strategy](a3b91fc14c0c9bbe.md) — `a3b91fc14c0c9bbe` — GLD 1d — 5531 trades, profit factor 0.76 (5 bp) / 0.93 (2 bp)
 - [A Quantitative Look at the Gold Overnight Strategy](a994380eb9154446.md) — `a994380eb9154446` — GOLD n/a — card only (no spec yet)
 - [A Quantitative Look at the Gold Overnight Strategy](aefc8f4d55e04355.md) — `aefc8f4d55e04355` — GOLD n/a — card only (no spec yet)
@@ -3771,7 +3771,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas](b02faa926dbe452b.md) — `b02faa926dbe452b` — n/a weekly — card only (no spec yet)
 - [The Options Expiration Week Effect: Backtested Evidence and Trading Strategy Ideas](d2d9bf1272112636.md) — `d2d9bf1272112636` — SPY 1d — 279 trades, profit factor 0.34 (5 bp) / 0.42 (2 bp)
 - [The Risk of Losing Money in the Stock Market](dbf4b196c5ca5ae0.md) — `dbf4b196c5ca5ae0` — n/a n/a — card only (no spec yet)
-- [The Santa Claus Rally In Stocks](1b3648078f29bd3e.md) — `1b3648078f29bd3e` — SPY 1d — 33 trades, profit factor 1.57 (5 bp) / 1.78 (2 bp)
+- [The Santa Claus Rally In Stocks](1b3648078f29bd3e.md) — `1b3648078f29bd3e` — SPY 1d — 33 trades, profit factor 1.47 (5 bp) / 1.66 (2 bp)
 - [The Ultimo Effect In Stocks](9c5f8d684510157a.md) — `9c5f8d684510157a` — SPY 1d — 403 trades, profit factor 0.85 (5 bp) / 0.96 (2 bp)
 - [This Simple Trading Rule Can Make You Money](066299cf3dc5d91d.md) — `066299cf3dc5d91d` — MLM 1d — 1232 trades, profit factor 0.69 (5 bp) / 0.77 (2 bp)
 - [This Simple Trading Rule Can Make You Money](235c3a42cf1d211d.md) — `235c3a42cf1d211d` — SPY, MLM n/a — card only (no spec yet)
@@ -12262,7 +12262,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](ada93eca2a288031.md) — `ada93eca2a288031` — n/a n/a — card only (no spec yet)
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](d647b4088b1eb75c.md) — `d647b4088b1eb75c` — n/a daily — card only (no spec yet)
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](d986fbc650919556.md) — `d986fbc650919556` — NVDA, SPY n/a — card only (no spec yet)
-- [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](06510f62dace7168.md) — `06510f62dace7168` — SPY 1h — blocked: 2027-01-01: Direction is missing and cannot be inferred from the entry rule.
+- [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](06510f62dace7168.md) — `06510f62dace7168` — SPY 1h — 604 trades, profit factor 0.90 (5 bp) / 1.02 (2 bp)
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](71105373ed840e07.md) — `71105373ed840e07` — QQQ 1h — card only (no spec yet)
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](7b35effdd2de6a40.md) — `7b35effdd2de6a40` — n/a n/a — card only (no spec yet)
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](8d371f2547fe1b01.md) — `8d371f2547fe1b01` — n/a n/a — card only (no spec yet)
@@ -12481,7 +12481,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](ccf613cd5d54e205.md) — `ccf613cd5d54e205` — BTC 1d — blocked: 2027-01-01: The quote compares hit rates for an any-day entry control and says its stop and exit follow the outside-bar system; it does not state an executable entry, stop or exit rule of its own, and defaults.py has no any-day stop/exit values.
 - [11376%收益率的交易冠军！！... Larry 外包线策略](93f4fb89a10d5b58.md) — `93f4fb89a10d5b58` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）](df5415f05762e4e7.md) — `df5415f05762e4e7` — BTC-USD 1d — 1260 trades, profit factor 1.10 (5 bp) / 1.14 (2 bp)
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](0afcee4038ae1024.md) — `0afcee4038ae1024` — ES, BTC daily — card only (no spec yet)
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](0afcee4038ae1024.md) — `0afcee4038ae1024` — ES=F 1d — blocked: 2027-01-01: Original ES rule has no fixed-dollar stop amount and no open-below-signal-close entry block; the BTC adaptation cuts off at the 14-day ATR fragment and repeats the same-video tested BTC specs.
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](0c703e12c0abfb9d.md) — `0c703e12c0abfb9d` — SPY, BTC n/a — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](2b1524c4fd8858ba.md) — `2b1524c4fd8858ba` — n/a daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](36cdc124a40575dd.md) — `36cdc124a40575dd` — BTC daily — card only (no spec yet)
@@ -12514,7 +12514,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [120多万人围观的日本宝妈Choruko，把3万美元做到了300多万美元！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](be2790ee44b96b6b.md) — `be2790ee44b96b6b` — n/a n/a — card only (no spec yet)
 - [120多万人围观的日本宝妈Choruko，把3万美元做到了300多万美元！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](c3c4a7a8bc8d08d8.md) — `c3c4a7a8bc8d08d8` — TSM 1m — card only (no spec yet)
 - [120多万人围观的日本宝妈Choruko，把3万美元做到了300多万美元！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](cad683c0fe71cda8.md) — `cad683c0fe71cda8` — TSM 1m — card only (no spec yet)
-- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](12d8a46c7d4eba79.md) — `12d8a46c7d4eba79` — QQQ 5m — card only (no spec yet)
+- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](12d8a46c7d4eba79.md) — `12d8a46c7d4eba79` — QQQ 5m — blocked: 2027-01-01: The rule needs footprint/Delta bars, POC/value-area and GEX data plus numeric absorption thresholds; none of those data or engine blocks exist, so the entry, stop and target cannot be built.
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](1fcc6b1895bb236b.md) — `1fcc6b1895bb236b` — n/a 1h — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](212e6dc25ff51f40.md) — `212e6dc25ff51f40` — QQQ 5m — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](3ac82edaf67bdee0.md) — `3ac82edaf67bdee0` — QQQ 5m — card only (no spec yet)
@@ -12967,7 +12967,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](a98ddae1f4ac80ba.md) — `a98ddae1f4ac80ba` — BTC n/a — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](ba009c6fd0228536.md) — `ba009c6fd0228536` — BTC daily — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](bac37783a70299e9.md) — `bac37783a70299e9` — BTC 1h — card only (no spec yet)
-- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](bf5eb1791572f10f.md) — `bf5eb1791572f10f` — BTC 4h — card only (no spec yet)
+- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](bf5eb1791572f10f.md) — `bf5eb1791572f10f` — BTC-USD 4h — 872 trades, profit factor 0.98 (5 bp) / 1.05 (2 bp)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](c3e6cc569c51b55a.md) — `c3e6cc569c51b55a` — BTC 1h — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](e503601752aadc71.md) — `e503601752aadc71` — BTC 4h — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](e8b597751710d27e.md) — `e8b597751710d27e` — BTC daily — card only (no spec yet)
@@ -12992,7 +12992,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](44d5983f48fd224e.md) — `44d5983f48fd224e` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](46cd8879453e77e9.md) — `46cd8879453e77e9` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](921b04b5d62ebc15.md) — `921b04b5d62ebc15` — n/a daily — card only (no spec yet)
-- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](bf497850a62a8caa.md) — `bf497850a62a8caa` — n/a 5m — card only (no spec yet)
+- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](bf497850a62a8caa.md) — `bf497850a62a8caa` — n/a 5m — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](da164cb4c76de685.md) — `da164cb4c76de685` — n/a 5m — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](e18b116fdcda977c.md) — `e18b116fdcda977c` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](edc44f6043dcd743.md) — `edc44f6043dcd743` — n/a 5m — blocked: 2027-01-01: The stored quote names no asset and covers only the bearish stochastic-divergence short plus the start of the EMA rider setup with no numeric stop or target; no engine block models stochastic divergence or the EMA rider pattern.
@@ -13004,7 +13004,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](6b31ffa95cd9cd62.md) — `6b31ffa95cd9cd62` — SPY, QQQ daily — card only (no spec yet)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](6d2989961b8af214.md) — `6d2989961b8af214` — SPY 1d — 869 trades, profit factor 0.65 (5 bp) / 0.76 (2 bp)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](80bc5a02afde1d7a.md) — `80bc5a02afde1d7a` — SPY, QQQ daily — card only (no spec yet)
-- [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](99bbc62da4f8d46e.md) — `99bbc62da4f8d46e` — SPY, QQQ daily — card only (no spec yet)
+- [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](99bbc62da4f8d46e.md) — `99bbc62da4f8d46e` — SPY 1d — blocked: No existing backtest exit condition matches the claim target rule (close).
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](a2dff34cebd80753.md) — `a2dff34cebd80753` — n/a 5m — card only (no spec yet)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](b817c3fcbca749bd.md) — `b817c3fcbca749bd` — n/a n/a — card only (no spec yet)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](d5fef7db40da309e.md) — `d5fef7db40da309e` — SPY, QQQ daily — card only (no spec yet)
@@ -13017,7 +13017,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](1476abb0f1665be8.md) — `1476abb0f1665be8` — QQQ 1m — blocked: 2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](210e2f2cec649acc.md) — `210e2f2cec649acc` — n/a 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](22b08e10938dec3d.md) — `22b08e10938dec3d` — QQQ 5m — card only (no spec yet)
-- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](2394bc67b18b7e39.md) — `2394bc67b18b7e39` — NQ, QQQ 5m — card only (no spec yet)
+- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](2394bc67b18b7e39.md) — `2394bc67b18b7e39` — NQ 5m — blocked: Direction is missing and cannot be inferred from the entry rule.
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](2451b597e3e2f822.md) — `2451b597e3e2f822` — QQQ 5m — 1742 trades, profit factor 0.43 (5 bp) / 0.65 (2 bp)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](36c8b856bbe5a0f3.md) — `36c8b856bbe5a0f3` — QQQ, NQ 5m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](375407a4c4ff5c7c.md) — `375407a4c4ff5c7c` — QQQ 1m — card only (no spec yet)
@@ -13049,7 +13049,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](15e79c833c56a883.md) — `15e79c833c56a883` — BTC 15m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](1e2d532509b6e242.md) — `1e2d532509b6e242` — BTC n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](2096229fd45df80b.md) — `2096229fd45df80b` — BTC, ETH daily — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](20f35e0ec77a749e.md) — `20f35e0ec77a749e` — BTC, ETH daily — card only (no spec yet)
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](20f35e0ec77a749e.md) — `20f35e0ec77a749e` — BTC 1d — blocked: 2027-01-01: The two-week box and 3x 7-day volume are quoted, but the box high/low, post-breakout pullback trigger, numeric stop and second target are missing; the quote also says not to chase the breakout.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](2d129d859db79c05.md) — `2d129d859db79c05` — BTC 15m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](2ded2c9f804f7658.md) — `2ded2c9f804f7658` — BTC, ETH 5m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](4233a1dfb52ffd1a.md) — `4233a1dfb52ffd1a` — BTC, ETH 5m — card only (no spec yet)
@@ -13072,7 +13072,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](b5e50138d68f83d4.md) — `b5e50138d68f83d4` — BTC n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](b6303b2784f99fa5.md) — `b6303b2784f99fa5` — BTC-USD 5m — 4107 trades, profit factor 0.54 (5 bp) / 0.69 (2 bp)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](b8b115cac06502cd.md) — `b8b115cac06502cd` — BTC n/a — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](bcd863156adcee88.md) — `bcd863156adcee88` — BTC 15m — card only (no spec yet)
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](bcd863156adcee88.md) — `bcd863156adcee88` — BTC 15m — blocked: Entry sentence describes market behavior but gives no executable buy or sell action.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](bd8c0be5b6bcd6aa.md) — `bd8c0be5b6bcd6aa` — BTC n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](bfa23dcc82708566.md) — `bfa23dcc82708566` — n/a n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](c1a9ea4426f9f064.md) — `c1a9ea4426f9f064` — BTC n/a — card only (no spec yet)
@@ -13080,7 +13080,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](d490b61b6142728c.md) — `d490b61b6142728c` — n/a n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](dc2d448985aca927.md) — `dc2d448985aca927` — n/a daily — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](df6ee03eacc9c24f.md) — `df6ee03eacc9c24f` — BTC, ETH 5m — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e0db8c0630c261d1.md) — `e0db8c0630c261d1` — BTC, ETH daily — card only (no spec yet)
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e0db8c0630c261d1.md) — `e0db8c0630c261d1` — BTC 1d — blocked: 2027-01-01: Exit-only quote with no entry, side or stop definition; the prior-high/chip-zone lookback and stop percentage are unspecified, so the generator side, 20-bar level and 2R target would be invented.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e1ed971c13d7138b.md) — `e1ed971c13d7138b` — n/a daily — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e46ae39640ab27e8.md) — `e46ae39640ab27e8` — BTC n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](f355067c5b299187.md) — `f355067c5b299187` — ETH 1d — blocked: 2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.
@@ -13186,7 +13186,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](8f3bdf422b8b8dae.md) — `8f3bdf422b8b8dae` — SPY, QQQ daily — card only (no spec yet)
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](9c530027789b2521.md) — `9c530027789b2521` — SPY daily — card only (no spec yet)
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](a38bc21d2172ad57.md) — `a38bc21d2172ad57` — n/a n/a — card only (no spec yet)
-- [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](c58681b8d4a58612.md) — `c58681b8d4a58612` — SPY, QQQ daily — card only (no spec yet)
+- [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](c58681b8d4a58612.md) — `c58681b8d4a58612` — SPY 1d — blocked: 2027-01-01: Options-spread short commentary with no numeric trigger, exit, target, strike or expiry; SPY daily is context-filled and the quote says he does not short stock directly, so no stock-short rule or options block exists.
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](cb39299d0a528ea4.md) — `cb39299d0a528ea4` — n/a daily — card only (no spec yet)
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](d892f6f0beb126ec.md) — `d892f6f0beb126ec` — n/a n/a — card only (no spec yet)
 - [小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！](e90bb3fdc62004d7.md) — `e90bb3fdc62004d7` — SPY daily — card only (no spec yet)
@@ -13315,7 +13315,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](6ab2b0b2623a9a1b.md) — `6ab2b0b2623a9a1b` — n/a 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](70c36406b590b85f.md) — `70c36406b590b85f` — n/a daily — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](72c0caf1eb91e68b.md) — `72c0caf1eb91e68b` — NQ 1m — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](7e9213ab4b02c5cd.md) — `7e9213ab4b02c5cd` — n/a 1h — card only (no spec yet)
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](7e9213ab4b02c5cd.md) — `7e9213ab4b02c5cd` — n/a 1h — blocked: 2027-01-01: No traded asset or venue is stated; the sweep entry has no numeric trigger or lookback, and the liquidity-pool target, 5-10% partial exit and trailing stop are discretionary.
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](8d1f118e90367ec0.md) — `8d1f118e90367ec0` — n/a 1h — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](9020170dae573105.md) — `9020170dae573105` — n/a 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](99514ed169545bc0.md) — `99514ed169545bc0` — NQ 1m — card only (no spec yet)
@@ -13326,7 +13326,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](c3cb5f6078e26527.md) — `c3cb5f6078e26527` — n/a daily — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](c7bdcdc8eb025695.md) — `c7bdcdc8eb025695` — n/a n/a — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](d21597be02fa9c53.md) — `d21597be02fa9c53` — NQ daily — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](d9f1c8a98381c4ac.md) — `d9f1c8a98381c4ac` — n/a daily — card only (no spec yet)
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](d9f1c8a98381c4ac.md) — `d9f1c8a98381c4ac` — n/a 1d — blocked: 2027-01-01: Retrospective journal of one trade with fixed example prices; no asset, side or repeatable entry, stop or target is stated, and the narrative charts are 1h while the stored daily timeframe is context-filled.
 - [揭秘Web3银行NEXO，如何借币不卖币，超高年化的秘密！？#nexo #web3](393ab0806e55c7b6.md) — `393ab0806e55c7b6` — BTC n/a — card only (no spec yet)
 - [揭露The Com团伙的终极诈骗手法，20岁新加坡人几个月骗了 263,000,000（两亿六千三百万）美元，连黑吃黑的币圈教父也一锅端！！](23d24a8b028094c1.md) — `23d24a8b028094c1` — n/a n/a — card only (no spec yet)
 - [揭露The Com团伙的终极诈骗手法，20岁新加坡人几个月骗了 263,000,000（两亿六千三百万）美元，连黑吃黑的币圈教父也一锅端！！](28dfa3d547b7d36d.md) — `28dfa3d547b7d36d` — n/a n/a — card only (no spec yet)
@@ -13412,7 +13412,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？](eccb16689634be47.md) — `eccb16689634be47` — ETH n/a — card only (no spec yet)
 - [现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？](f93c147caed68f1a.md) — `f93c147caed68f1a` — ETH n/a — card only (no spec yet)
 - [现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？](fa986267c0a693e4.md) — `fa986267c0a693e4` — ETH n/a — card only (no spec yet)
-- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](112753a266df1794.md) — `112753a266df1794` — QQQ daily — card only (no spec yet)
+- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](112753a266df1794.md) — `112753a266df1794` — QQQ 1d — 264 trades, profit factor 0.73 (5 bp) / 0.81 (2 bp)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](2898e44b7bd296ec.md) — `2898e44b7bd296ec` — NQ 15m — blocked: 2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](3e3b2f52ad48d87f.md) — `3e3b2f52ad48d87f` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](46316d1846e535b3.md) — `46316d1846e535b3` — n/a n/a — card only (no spec yet)
@@ -13446,6 +13446,8 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](f72b79b1f7db1248.md) — `f72b79b1f7db1248` — GOLD, BTC n/a — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉](2aa9e63198d017e3.md) — `2aa9e63198d017e3` — BTC-USD 1h — 131 trades, profit factor 0.69 (5 bp) / 0.83 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (15m)](0ea51420353dde27.md) — `0ea51420353dde27` — BTC-USD 15m — 3272 trades, profit factor 0.60 (5 bp) / 0.78 (2 bp)
+- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1d)](291adf25ce37f936.md) — `291adf25ce37f936` — BTC-USD 1d — 52 trades, profit factor 0.78 (5 bp) / 0.85 (2 bp)
+- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1h)](cbfc32a8f262d12a.md) — `cbfc32a8f262d12a` — BTC-USD 1h — 1055 trades, profit factor 0.52 (5 bp) / 0.65 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)](a5db66a995619ea6.md) — `a5db66a995619ea6` — BTC-USD 4h — 271 trades, profit factor 0.85 (5 bp) / 0.99 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (5m)](b0bbaed167d70704.md) — `b0bbaed167d70704` — BTC-USD 5m — 8116 trades, profit factor 0.51 (5 bp) / 0.74 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](0a87a59dfa79cecb.md) — `0a87a59dfa79cecb` — BTC 1h — card only (no spec yet)
@@ -13453,7 +13455,6 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](144ba8e64608166c.md) — `144ba8e64608166c` — BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](18f7d5b52e235a8d.md) — `18f7d5b52e235a8d` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](1a5f14b753d9d4d2.md) — `1a5f14b753d9d4d2` — n/a n/a — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1d)](291adf25ce37f936.md) — `291adf25ce37f936` — BTC-USD 1d — 52 trades, profit factor 0.78 (5 bp) / 0.85 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bc0c408da057aec.md) — `2bc0c408da057aec` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bf40b93f3d87b9c.md) — `2bf40b93f3d87b9c` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](3ef2d70027374818.md) — `3ef2d70027374818` — BTC daily — card only (no spec yet)
@@ -13488,7 +13489,6 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c38779b75e6431b3.md) — `c38779b75e6431b3` — NVDA 1h — blocked: 2027-01-01: Rule needs indicator(s) the existing backtest engine does not support: MA.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c46f294ab4230d8a.md) — `c46f294ab4230d8a` — BTC-USD 4h — 129 trades, profit factor 1.58 (5 bp) / 1.66 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c9371d30a0217ec2.md) — `c9371d30a0217ec2` — BTC 15m — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (1h)](cbfc32a8f262d12a.md) — `cbfc32a8f262d12a` — BTC-USD 1h — 1055 trades, profit factor 0.52 (5 bp) / 0.65 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](d6a796b18b317e37.md) — `d6a796b18b317e37` — NVDA, BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db2662385b4eadaf.md) — `db2662385b4eadaf` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db7c0a5307aaa714.md) — `db7c0a5307aaa714` — BTC 4h — card only (no spec yet)
@@ -13591,13 +13591,13 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](ca89839ad3700962.md) — `ca89839ad3700962` — n/a daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](cfcf51a148a003d2.md) — `cfcf51a148a003d2` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d0dafc0a5b1b7d83.md) — `d0dafc0a5b1b7d83` — BTC weekly — card only (no spec yet)
-- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d1017bbd67f6c7a7.md) — `d1017bbd67f6c7a7` — BTC daily — card only (no spec yet)
+- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d1017bbd67f6c7a7.md) — `d1017bbd67f6c7a7` — BTC 1d — blocked: Entry rule is only a generic mention with no executable condition.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d56b06f410aeee8e.md) — `d56b06f410aeee8e` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d6e1ca592c69baab.md) — `d6e1ca592c69baab` — n/a n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](daf9ffa034ac3465.md) — `daf9ffa034ac3465` — BTC 1d — blocked: 2027-01-01: The quoted passage is a trader story about a discretionary bull-flag bet with no explicit entry trigger, stop or exit.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](dcae2479bfdb516b.md) — `dcae2479bfdb516b` — BTC 15m — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](dfd796b6ce19b0a2.md) — `dfd796b6ce19b0a2` — BTC daily — card only (no spec yet)
-- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](e0f24744accb9ae6.md) — `e0f24744accb9ae6` — BTC 15m — card only (no spec yet)
+- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](e0f24744accb9ae6.md) — `e0f24744accb9ae6` — BTC 15m — blocked: 2027-01-01: The stabilization-inflection breakout is qualitative with no numeric convergence, trigger, stop or exit; the 20-bar breakout, signal-bar stop and 2R target are generator defaults, not stated in the claim.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](e4b07784660b027b.md) — `e4b07784660b027b` — BTC n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](e664ea5246303197.md) — `e664ea5246303197` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](eccf2179c6654246.md) — `eccf2179c6654246` — BTC daily — card only (no spec yet)
@@ -13911,7 +13911,7 @@ Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](553e07db42ba7fb1.md) — `553e07db42ba7fb1` — GOLD 15m — blocked: 2027-01-01: GLD 15m bars are stored, but the claim gives no direction, defines the fake-breakout confirmation only vaguely and leaves the stop, partial exit and trailing exit unquantified.
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](658fd67dfc9ca8f9.md) — `658fd67dfc9ca8f9` — GOLD n/a — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](674a89d5618846e7.md) — `674a89d5618846e7` — GOLD 1m — card only (no spec yet)
-- [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](6cfaa7badadffa98.md) — `6cfaa7badadffa98` — GOLD 1m — card only (no spec yet)
+- [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](6cfaa7badadffa98.md) — `6cfaa7badadffa98` — GOLD 1m — blocked: No stored '1m' data for GLD; the engine has no intraday series for this asset.
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](79fee0c610651d3d.md) — `79fee0c610651d3d` — GOLD n/a — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](a714c799ac3ab13d.md) — `a714c799ac3ab13d` — GOLD daily — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](b197b088eb6d3014.md) — `b197b088eb6d3014` — GLD 15m — 2346 trades, profit factor 0.56 (5 bp) / 0.79 (2 bp)

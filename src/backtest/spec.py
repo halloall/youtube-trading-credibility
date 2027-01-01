@@ -88,6 +88,9 @@ ALLOWED_ENTRY_BLOCKS = (
     "efficiency_ratio",
     "noise_band",
     "entry_time_window",
+    "wedge_breakout",
+    "order_block_retest",
+    "absolute_price_entry",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -138,8 +141,18 @@ ALLOWED_STOP_BLOCKS = (
     "entry_minus_atr",
     "atr_trail",
     "parabolic_sar",
+    "wedge_structural_stop",
+    "absolute_price_stop",
 )
-ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
+ALLOWED_TARGET_BLOCKS = (
+    "none",
+    "r_ladder",
+    "swing_level",
+    "percent_target",
+    "range_midpoint",
+    "measured_move",
+    "absolute_price_target",
+)
 ALLOWED_LEVERAGE_MODES = ("spot_1x", "no_leverage")
 ALLOWED_ATR_METHODS = ("sma", "wilder")
 ALLOWED_SCAN_WATCHLISTS = ("sp500", "nasdaq100", "stored_daily", "stored_crypto_daily")
@@ -723,6 +736,27 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         elif kind == "order_block":
             _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
             _require(_is_int(block.get("pivot_length", 3)) and block.get("pivot_length", 3) >= 1, f"{prefix}.pivot_length must be a positive integer")
+        elif kind == "wedge_breakout":
+            try:
+                from .wedge import validate_wedge_breakout
+
+                validate_wedge_breakout(block, prefix)
+            except ValueError as exc:
+                raise SpecError(str(exc)) from exc
+        elif kind == "order_block_retest":
+            try:
+                from .order_block_retest import validate_order_block_retest
+
+                validate_order_block_retest(block, prefix)
+            except ValueError as exc:
+                raise SpecError(str(exc)) from exc
+        elif kind == "absolute_price_entry":
+            try:
+                from .price_level import validate_price_level
+
+                validate_price_level(block, prefix)
+            except ValueError as exc:
+                raise SpecError(str(exc)) from exc
         elif kind == "range_midpoint":
             _require(_is_int(block.get("lookback", 20)) and block.get("lookback", 20) >= 2, f"{prefix}.lookback must be >= 2")
         elif kind == "pullback_depth":
@@ -936,6 +970,18 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         max_step = stop.get("max_step", dflt.PARABOLIC_SAR_MAX_STEP)
         _require(_is_number(step) and 0 < float(step) <= 1, "stop.step must be in (0, 1]")
         _require(_is_number(max_step) and float(step) <= float(max_step) <= 1, "stop.max_step must be in [step, 1]")
+    if stop_kind == "wedge_structural_stop":
+        _require(
+            any(b.get("block") == "wedge_breakout" for b in entry),
+            "stop.wedge_structural_stop requires an entry wedge_breakout block",
+        )
+    if stop_kind == "absolute_price_stop":
+        try:
+            from .price_level import validate_price_level
+
+            validate_price_level(stop, "stop")
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
 
     target = spec["target"]
     _require(isinstance(target, dict), "target must be a mapping")
@@ -952,8 +998,35 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         _require(_is_int(target.get("pivot", 2)) and target.get("pivot", 2) >= 1, "target.pivot must be a positive integer")
     if target_kind == "range_midpoint":
         _require(_is_int(target.get("lookback", 20)) and target.get("lookback", 20) >= 2, "target.lookback must be >= 2")
+    if target_kind == "measured_move":
+        _require(
+            any(b.get("block") == "wedge_breakout" for b in entry),
+            "target.measured_move requires an entry wedge_breakout block",
+        )
+    if target_kind == "absolute_price_target":
+        try:
+            from .price_level import validate_price_level
+
+            validate_price_level(target, "target")
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
     if stop_kind == "none" and target_kind in ("r_ladder", "swing_level", "range_midpoint"):
         _require(False, f"target block {target_kind!r} requires a price stop")
+    abs_entry = next((b for b in entry if b.get("block") == "absolute_price_entry"), None)
+    if abs_entry is not None and (
+        stop_kind == "absolute_price_stop" or target_kind == "absolute_price_target"
+    ):
+        try:
+            from .price_level import validate_level_relation
+
+            validate_level_relation(
+                float(abs_entry["price"]),
+                float(stop["price"]) if stop_kind == "absolute_price_stop" else None,
+                float(target["price"]) if target_kind == "absolute_price_target" else None,
+                side,
+            )
+        except ValueError as exc:
+            raise SpecError(str(exc)) from exc
     if target_kind == "r_ladder":
         legs = target.get("legs")
         _require(isinstance(legs, list) and len(legs) > 0, "target.legs must be a non-empty list")

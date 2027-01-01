@@ -85,9 +85,9 @@ def test_report_counts_match_files_and_rank():
     channels = report["channels"]
 
     assert summary["tracked_channels"] == 41
-    assert summary["main_channels"] == 7
-    assert summary["too_little_channels"] == 34
-    assert summary["main_black_channels"] == 6
+    assert summary["main_channels"] == 8
+    assert summary["too_little_channels"] == 33
+    assert summary["main_black_channels"] == 7
     assert len(channels) == 41
     claims_path = ROOT / "data" / "claims" / "index.jsonl"
     live_claims = [
@@ -99,20 +99,20 @@ def test_report_counts_match_files_and_rank():
     live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
     assert summary["testable_claims"] == live_testable
     assert summary["rule_cards"] == 447
-    assert summary["counted_rules"] == 139
-    assert summary["counted_cards"] == 139
-    assert summary["blocked_rule_cards"] == 245
-    assert summary["blocked_specs"] == 246
+    assert summary["counted_rules"] == 140
+    assert summary["counted_cards"] == 140
+    assert summary["blocked_rule_cards"] == 244
+    assert summary["blocked_specs"] == 245
     assert summary["specs_total"] == 448
-    assert summary["done_specs"] == 200
+    assert summary["done_specs"] == 201
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
     assert summary["source_or_rank_name_labels"] == 43
 
-    # Nine channels have 2 counted rules; four channels have 1 counted rule.
+    # Eight channels have 2 counted rules; four channels have 1 counted rule.
     one_short = summary["one_rule_short_channels"]
-    assert len(one_short) == 9
+    assert len(one_short) == 8
     assert set(one_short) == {
         "Financial Wisdom",
         "Rayner Teo",
@@ -122,7 +122,6 @@ def test_report_counts_match_files_and_rank():
         "Critical Trading",
         "Pursuit of Edge",
         "Jonee de Leon",
-        "已泰",
     }
     two_short = summary["two_rules_short_channels"]
     assert len(two_short) == 4
@@ -169,8 +168,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 246
-    assert sum(group["cards"] for group in groups) == 245
+    assert sum(group["specs"] for group in groups) == 245
+    assert sum(group["cards"] for group in groups) == 244
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -187,7 +186,7 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     report = build_evidence_gaps(ROOT)
     too = [row for row in report["channels"] if row["gate"] == "too_little"]
-    assert len(too) == 34
+    assert len(too) == 33
     assert all(row["cheapest_step"] == "Creator statement missing" for row in too)
     assert all(row["step_detail"] for row in too)
 
@@ -215,11 +214,13 @@ def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     twp = by_name["Trade with Pat"]
     assert twp["blocked_specs"] == 1
     assert "EURAUD stored: 1d" in twp["step_detail"]
-    yitai = by_name["已泰"]
-    assert yitai["counted_rules"] == 2
-    assert yitai["distance"] == 1
+    all_by_name = {row["channel"]: row for row in report["channels"]}
+    yitai = all_by_name["已泰"]
+    assert yitai["gate"] == "main"
+    assert yitai["counted_rules"] == 3
+    assert yitai["distance"] == 0
     assert yitai["owner_decision"] is False
-    assert yitai["blocked_specs"] == 6
+    assert yitai["blocked_specs"] == 5
 
 
 def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
@@ -227,7 +228,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [17, 10, 8, 6, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [16, 10, 8, 5, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]
@@ -237,13 +238,13 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
         assert item["detail"]
 
     assert "one missing field" in work[0]["step"]
-    assert work[0]["channel_count"] == 17
+    assert work[0]["channel_count"] == 16
     assert "scan:false" in work[2]["step"]
-    assert "blocked specs" in work[3]["step"]
-    assert work[3]["channel_count"] == 6
+    assert work[3]["owner_decision"] is True
+    assert work[3]["channel_count"] == 5
+    assert "blocked specs" in work[4]["step"]
     assert work[4]["channel_count"] == 5
-    assert work[4]["owner_decision"] is True
-    blocked_files = " ".join(work[3]["files_data"])
+    blocked_files = " ".join(work[4]["files_data"])
     for spec_id in (
         "aaa1f0e18e509eea",
         "fb8c15a17904ee0f",
@@ -251,9 +252,10 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
         "73e9d41f62ddd389",
         "775eef2485eeb021",
         "c1b5c8050ffccf71",
-        "1685cf36fe43c450",
     ):
         assert f"specs/{spec_id}.yaml" in blocked_files
+    # 已泰 moved to the main list, so its blocked spec is no longer in the Too-little step.
+    assert "specs/1685cf36fe43c450.yaml" not in blocked_files
 
 
 def test_markdown_report_and_page_renderer_are_complete():
@@ -279,7 +281,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## Too little evidence: distance to 3 counted rules and cheapest step" in markdown
     assert "## Ranked work list: 10 steps" in markdown
     assert "## What is needed from Just" in markdown
-    assert "**9 channels are 1 counted rule from 3**" in markdown
+    assert "**8 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
     assert "Missing engine block or indicator definition | 52 | 52 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown

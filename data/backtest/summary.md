@@ -1,7 +1,7 @@
 # Backtest summary
 
-Generated: 2027-01-01T20:41:57+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 448; done: 200; no signal: 2; blocked: 246; not run: 0.
+Generated: 2027-01-01T22:09:50+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 448; done: 201; no signal: 2; blocked: 245; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -64,6 +64,7 @@ Total specs: 448; done: 200; no signal: 2; blocked: 246; not run: 0.
 | 09596bba17a1f4d2 | The Rumers | IWM | 1h | mixed | quoted | 1227 | 22 | 470 | 36.81% | 0.82 | -33.00% | 40.40% | 88.5% | 98.5% | -20.22% | -20.24% | done | literal | 5 | 0.94 | -12.17% | 31.32% | 88.5% | 99.0% | -3.66% | -12.82% |
 | 6c1dc7bcac0e9d74 | The Rumers | IWM | 1h | mixed | quoted | 1227 | 22 | 470 | 36.81% | 0.82 | -33.00% | 40.40% | 88.5% | 98.5% | -20.22% | -20.24% | done | default | 5 | 0.94 | -12.17% | 31.32% | 88.5% | 99.0% | -3.66% | -12.82% |
 | d214beb0af74c2c3 | The Rumers | IWM | 1h | mixed | inferred | 1227 | 22 | 470 | 36.81% | 0.82 | -33.00% | 40.40% | 88.5% | 98.5% | -20.22% | -20.24% | done | literal | 5 | 0.94 | -12.17% | 31.32% | 88.5% | 99.0% | -3.66% | -12.82% |
+| 06510f62dace7168 | 已泰 | SPY | 1h | quoted | quoted | 3299 | 29 | 604 | 15.40% | 0.90 | -24.54% | 30.98% | 88.0% | 1.5% | -7.89% | -18.10% | done | literal | 5 | 1.02 | 6.17% | 21.39% | 88.0% | 85.0% | 15.58% | -7.90% |
 | d80724427ae8b260 | Quantified Strategies | SPY | 1d | mixed | quoted | 611 | 46 | 544 | 22.79% | 1.00 | 0.15% | 34.35% | 88.0% | 97.5% | -11.39% | 13.02% | done | literal | 5 | 1.16 | 38.70% | 24.25% | 88.0% | 98.0% | 10.96% | 25.00% |
 | 4848ec3bd05ff6d4 | 投机实验室 | XRP | 1d | mixed | quoted | 131 | 86 | 45 | 4.44% | 0.09 | -48.05% | 49.53% | 87.0% | 0.0% | -47.45% | -1.14% | done | literal | 5 | 0.09 | -47.38% | 49.04% | 87.0% | 0.0% | -47.04% | -0.64% |
 | 930afb32a1e0d7f1 | Quantified Strategies | GLD | 1d | mixed | quoted | 5564 | 1210 | 4353 | 35.72% | 0.66 | -98.24% | 98.26% | 87.0% | 0.0% | -94.69% | -67.16% | done | literal | 5 | 0.82 | -82.43% | 82.73% | 87.0% | 10.0% | -73.49% | -34.30% |
@@ -209,7 +210,6 @@ Total specs: 448; done: 200; no signal: 2; blocked: 246; not run: 0.
 | ce4a8e2b24fb74be | 投机实验室 | BTC-USD | 1d | mixed | quoted | 0 | 0 | 0 | — | inf | 0.00% | 0.00% | — | — | 0.00% | 0.00% | no_signal | literal | 5 | inf | — | — | — | — | — | — |
 | 00858751e26b8a58 | 投机实验室 | — | 1h | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 019f11cf75bc2bfb | The Rumers | QQQ | — | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
-| 06510f62dace7168 | 已泰 | SPY | 1h | quoted | — | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 0665fe0baeeda459 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 068316c27a5d07b9 | 罗尼交易指南 | GOLD | 1d | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
 | 06c9dd802ffd914c | 罗尼交易指南 | GOLD | 15m | quoted | quoted | — | — | — | — | — | — | — | — | — | — | — | blocked | literal | — | inf | — | — | — | — | — | — |
@@ -458,7 +458,6 @@ Total specs: 448; done: 200; no signal: 2; blocked: 246; not run: 0.
 
 - `00858751e26b8a58` [rule]: 2027-01-01: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
 - `019f11cf75bc2bfb` [rule]: 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
-- `06510f62dace7168` [rule]: 2027-01-01: Direction is missing and cannot be inferred from the entry rule.
 - `0665fe0baeeda459` [rule]: 2027-01-01: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger, stop distance or target.
 - `068316c27a5d07b9` [rule]: 2027-01-01: Entry rule is only a generic mention with no executable condition.
 - `06c9dd802ffd914c` [rule]: 2027-01-01: GLD 15m bars are stored, but the discretionary 15-minute gold commentary gives no executable entry trigger, stop or target.

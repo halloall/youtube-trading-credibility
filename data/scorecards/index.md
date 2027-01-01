@@ -2,7 +2,7 @@
 
 Computed on 2027-01-01 from `data/backtest/summary.json`. Generated file: do not edit by hand. Rules: `docs/scoring.md`.
 
-Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 200.
+Minimum tested claims: 3; minimum total trades: 100; multiple-testing attempts N: 201.
 
 Scored percentile: matched_exit_random_control_percentile (percentile vs random entries with the same exits). Legacy number kept in the JSON: random_control_percentile.
 
@@ -19,9 +19,9 @@ Scored percentile: matched_exit_random_control_percentile (percentile vs random 
 | LiberatedStockTrader | web-liberatedstocktrader | 2 | 202 | 57.84 | gray | Gray: 2 tested claims (minimum 3) and 202 total trades (minimum 100) are too small a sample. | 57.97 | gray | Gray: 2 tested claims (minimum 3) and 202 total trades (minimum 100) are too small a sample. |
 | Ali Casey | StatOasis | web-statoasis | 4 | 793 | 54.60 | gray | Gray: score 54.60 is between the 40 black threshold and the 65 red threshold, so there is no clear signal after a 10-point duplicate-rule penalty. | 55.83 | gray | Gray: score 55.83 is between the 40 black threshold and the 65 red threshold, so there is no clear signal after a 10-point duplicate-rule penalty. |
 | Darthh/NasdaqBacktests | — | 1 | 1751 | 38.82 | gray | Gray: 1 tested claims (minimum 3) and 1751 total trades (minimum 100) are too small a sample. | 69.42 | gray | Gray: 1 tested claims (minimum 3) and 1751 total trades (minimum 100) are too small a sample. |
-| 已泰 | UCLIFrck8EUhjRySvJAALa9Q | 2 | 585 | 37.90 | gray | Gray: 2 tested claims (minimum 3) and 585 total trades (minimum 100) are too small a sample. | 43.70 | gray | Gray: 2 tested claims (minimum 3) and 585 total trades (minimum 100) are too small a sample. |
 | Pursuit of Edge | youtube-pursuitofedge | 2 | 1018 | 32.79 | gray | Gray: 2 tested claims (minimum 3) and 1018 total trades (minimum 100) are too small a sample. | 36.46 | gray | Gray: 2 tested claims (minimum 3) and 1018 total trades (minimum 100) are too small a sample. |
 | Jonee de Leon | youtube-1minutemarketmastery | 2 | 1211 | 32.69 | gray | Gray: 2 tested claims (minimum 3) and 1211 total trades (minimum 100) are too small a sample. | 37.23 | gray | Gray: 2 tested claims (minimum 3) and 1211 total trades (minimum 100) are too small a sample. |
+| 已泰 | UCLIFrck8EUhjRySvJAALa9Q | 3 | 1189 | 32.30 | black | Black: score 32.30 is below the 40 black threshold across 3 tested claims and 1189 trades. | 41.27 | gray | Gray: score 41.27 is between the 40 black threshold and the 65 red threshold, so there is no clear signal. |
 | 罗尼交易指南 | UCWRAtzLosbGhVt4-fDDSNPw | 3 | 1281 | 22.34 | black | Black: score 22.34 is below the 40 black threshold across 3 tested claims and 1281 trades after a 5-point duplicate-rule penalty. | 27.58 | black | Black: score 27.58 is below the 40 black threshold across 3 tested claims and 1281 trades after a 5-point duplicate-rule penalty. |
 | Algomatic Trading Database | web-algomatictrading | 5 | 1708 | 17.02 | black | Black: score 17.02 is below the 40 black threshold across 5 tested claims and 1708 trades after a 10-point duplicate-rule penalty. | 25.91 | black | Black: score 25.91 is below the 40 black threshold across 5 tested claims and 1708 trades after a 10-point duplicate-rule penalty. |
 | PyQuant News | web-pyquantnews | 9 | 3534 | 14.08 | black | Black: score 14.08 is below the 40 black threshold across 9 tested claims and 3534 trades after a 20-point duplicate-rule penalty. | 18.51 | black | Black: score 18.51 is below the 40 black threshold across 9 tested claims and 3534 trades after a 20-point duplicate-rule penalty. |

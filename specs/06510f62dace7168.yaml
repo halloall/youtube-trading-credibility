@@ -4,14 +4,46 @@ title: 'Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog'
 source_url: https://chartmini.com/blog/wedge-pattern-trading-guide
 source_type: blog
 published_at: '2026-11-03T00:00:00Z'
-status: blocked
+status: ready
 rule_source: quoted
+direction_source: quoted
 asset: SPY
+venue: nasdaq_intraday
 timeframe: 1h
-blocker: rule
-blocked_reason: '2027-01-01: Direction is missing and cannot be inferred from the entry rule.'
+data:
+  start: '1900-01-01T00:00:00Z'
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: wedge_breakout
+  min_bars: 15
+  max_bars: 50
+  min_touches: 2
+  min_reward_risk: 2.0
+  basis: 'Stored article: "The pattern should develop across 15 to 50 candles." "A valid wedge requires at least two distinct reaction highs and two distinct reaction lows." "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary." "Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio."'
+exit: []
+stop:
+  block: wedge_structural_stop
+  basis: 'Stored article: "Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme." and "For a falling wedge breakout, place the protective stop below the lowest swing pivot inside the wedge or below the breakout candle low. For a rising wedge breakdown, place the stop above the highest swing pivot."'
+target:
+  block: measured_move
+  basis: 'Stored article: "Calculate measured target: Add the base height to the breakout price" and "For a falling wedge breakout: Target Price = Breakout Price + H_base; For a rising wedge breakdown: Target Price = Breakout Price - H_base."'
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
 notes:
-- 'Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place
-  your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height
-  to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying and executing
-  wedge patterns using ChartMini:'
+- 'Stored claim quote: "Await confirmed close: Enter only after a candle closes fully outside the trendline boundary. Set structural stop: Place your protective stop loss beyond the most recent internal swing extreme. Calculate measured target: Add the base height to the breakout price and verify that the setup offers at least a 1:2 risk-reward ratio. Practice identifying and executing wedge patterns using ChartMini:"'
+- 'Rebuilt 2027-01-01 with the wedge_breakout, wedge_structural_stop and measured_move blocks. Pattern duration 15-50 candles, minimum 2 reaction highs and 2 reaction lows, 1:2 minimum reward/risk and the rising/falling wedge directions come from the stored full article (data/blog/yitalks/5490dc95135ed716.json).'
+- 'Volume contraction on approach and volume surge on breakout are described in the stored article but give no numeric threshold, so no volume filter is applied.'
+- 'The article says the breakout typically occurs 60%-75% of the way from base to apex; this is descriptive rather than a numeric entry threshold in the stored rule, so it is not enforced.'
+- 'Long triggers on a close above a falling wedge upper line; short triggers on a close below a rising wedge lower line; entries use next open. Structural stop = most recent internal reaction low/high or breakout bar extreme; measured target = breakout close +/- base height (pattern high - low).'
+- 'Model limitations: reaction highs/lows are strict one-bar local extremes and trendlines use the first and last reaction points in each 15-50 bar window; touching is tested against the bar range, not a separate tolerance.'
