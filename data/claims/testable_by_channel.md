@@ -1,6 +1,6 @@
 # Testable claims by channel
 
-Generated: 2027-01-01T08:50:41Z
+Generated: 2027-01-01T09:08:19Z
 Total testable claims: 867
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable

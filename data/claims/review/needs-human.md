@@ -1,6 +1,6 @@
 # Claims that need human review
 
-Generated: 2027-01-01T08:50:41Z
+Generated: 2027-01-01T09:08:19Z
 Total needs_human claims: 16153
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
@@ -12966,6 +12966,15 @@ decision:
 
 decision: 
 
+## Financial Wisdom - 9b516f8d2642e337
+- confidence: 0.8
+- testability: partly_testable
+- assets: DAX
+- timeframe: daily
+- quote: Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.
+
+decision: 
+
 ## Financial Wisdom - b1f55c61ac82ef8f
 - confidence: 0.8
 - testability: partly_testable
@@ -12990,6 +12999,15 @@ decision:
 - assets: SPY
 - timeframe: daily
 - quote: Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average. Its simplicity falls into the category of if it was that simple then everybody would be doing it which is precisely why many dismiss the idea. The results however are undeniable.
+
+decision: 
+
+## Financial Wisdom - 8582ff2390a81f69
+- confidence: 0.75
+- testability: partly_testable
+- assets: DAX
+- timeframe: daily
+- quote: 0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules.
 
 decision: 
 
@@ -13038,15 +13056,6 @@ decision:
 
 decision: 
 
-## Financial Wisdom - 9b516f8d2642e337
-- confidence: 0.65
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules.
-
-decision: 
-
 ## Financial Wisdom - 05d24cf5effba99c
 - confidence: 0.6
 - testability: partly_testable
@@ -13071,15 +13080,6 @@ decision:
 - assets: TSLA
 - timeframe: -
 - quote: This was easily a 15 R trade for him. He took similar trades in Tesla and Anthropic, which delivered similar results. The logic for longs works in reverse for shorts. He targets lagging list stocks bouncing weekly into declining daily or hourly nine, 21 or 50 EMAs and uses an AV WAP as overhead resistance.
-
-decision: 
-
-## Financial Wisdom - 8582ff2390a81f69
-- confidence: 0.6
-- testability: partly_testable
-- assets: -
-- timeframe: daily
-- quote: 0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules.
 
 decision: 
 

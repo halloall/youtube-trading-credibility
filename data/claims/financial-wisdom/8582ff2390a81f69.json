@@ -10,8 +10,10 @@
   "language": "en",
   "quoted_text": "0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. These range rules work across all markets and provide precise entry and exit guidelines that were impossible with the classic MACD. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules.",
   "context": "99.4% of all readings stay above minus 100. Therefore, within the bullish stage, the -50 to - 150 range becomes a new oversold level, capturing 5% of the downside data. This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities. In the bearish regime below the 200 day moving average for the S&P 500, 100% of extreme oversold readings below minus 150 occur in bare markets. 0% of extreme overbought readings above 150 occur in bare markets. 99.8% of readings stay below plus 100. To demonstrate practical application, Spiro tested a simple momentum system on DAX futures from 1991 to 2021. System rules. Enter long when the MACDV exceeds 70. Strong upward momentum. Exit at 2.85% 85% profit target or after 15 days if profitable. The maximum hold period was set at 77 days. The results 201 profitable trades over 30 years, 95 trades, 77.23% reached their profit target, consistent performance across different market cycles, and clear risk management with defined exit rules. Alex says this system is not a tradable system on its own but serves as inspiration for further strategy idea development.",
-  "asset_class": null,
-  "assets": [],
+  "asset_class": "futures",
+  "assets": [
+    "DAX"
+  ],
   "timeframe": "daily",
   "direction": "neutral",
   "regime": "range",
@@ -45,8 +47,8 @@
     "entry_condition",
     "timeframe"
   ],
-  "field_source": "context",
-  "field_source_sentence": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
+  "field_source": "stored_text",
+  "field_source_sentence": "Spiro tested a simple momentum system on DAX futures from 1991 to 2021.",
   "context_fill_quotes": {
     "entry_condition": "This also means that in bull markets, any MACD reading below minus 100 is extraordinarily rare and often marks significant buying opportunities.",
     "timeframe": "Exit at 2.85% 85% profit target or after 15 days if profitable."
@@ -77,10 +79,19 @@
       "quote": "Exit at 2.85% 85% profit target or after 15 days if profitable.",
       "window": "bounded_1500",
       "distance_chars": 187
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "Spiro tested a simple momentum system on DAX futures from 1991 to 2021.",
+      "span": [
+        10456,
+        10527
+      ],
+      "span_source": "source_text"
     }
   },
   "rules_normalised": {
-    "asset": null,
+    "asset": "DAX",
     "timeframe": "daily",
     "direction": "long",
     "entry_blocks": [
@@ -111,7 +122,7 @@
   "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
   "policy_reason": null,
   "merged_count": 1,
-  "confidence": 0.6,
+  "confidence": 0.75,
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "review": "needs_human",
