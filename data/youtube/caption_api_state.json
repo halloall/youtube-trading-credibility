@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-12-31",
-  "updated_at": "2026-12-31T23:51:27Z",
+  "date": "2027-01-01",
+  "updated_at": "2027-01-01T00:57:40Z",
   "order": [
     "transcribeyoutube",
     "socialtap",
@@ -9,59 +9,59 @@
   ],
   "sources": {
     "transcribeyoutube": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "counters": {
-        "minute": 5,
-        "hour": 5,
-        "day": 13
+        "minute": 1,
+        "hour": 1,
+        "day": 1
       },
       "windows": {
-        "minute_start": "2026-12-31T23:51:00Z",
-        "hour_start": "2026-12-31T23:00:00Z"
+        "minute_start": "2027-01-01T00:57:00Z",
+        "hour_start": "2027-01-01T00:00:00Z"
       },
       "limits": {
         "minute": 5,
         "hour": 30,
         "day": 100
       },
-      "blocked_until": "2026-12-31T23:51:30Z",
-      "last_error": "HTTP 429 RATE_LIMITED retryAfter 8s",
-      "last_error_at": "2026-12-31T23:51:22Z",
-      "last_attempt_at": "2026-12-31T23:51:21Z",
-      "last_success_at": "2026-12-31T23:51:21Z",
+      "blocked_until": "2027-01-01T00:57:52Z",
+      "last_error": "HTTP 429 RATE_LIMITED retryAfter 28s",
+      "last_error_at": "2027-01-01T00:57:24Z",
+      "last_attempt_at": "2027-01-01T00:57:21Z",
+      "last_success_at": null,
       "last_status": "rate_limited"
     },
     "socialtap": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "counters": {
-        "minute": 0,
-        "hour": 0,
-        "day": 25
+        "minute": 12,
+        "hour": 12,
+        "day": 12
       },
       "windows": {
-        "minute_start": "2026-12-31T23:51:00Z",
-        "hour_start": "2026-12-31T23:00:00Z"
+        "minute_start": "2027-01-01T00:57:00Z",
+        "hour_start": "2027-01-01T00:00:00Z"
       },
       "limits": {
         "day": 25
       },
       "blocked_until": null,
-      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (38 credits).",
-      "last_error_at": "2026-12-31T22:37:52Z",
-      "last_attempt_at": "2026-12-31T22:37:52Z",
-      "last_success_at": "2026-12-31T22:37:53Z",
+      "last_error": "no_transcript: There are no captions to return. Send transcribe_audio=true to transcribe the audio (12 credits).",
+      "last_error_at": "2027-01-01T00:57:38Z",
+      "last_attempt_at": "2027-01-01T00:57:39Z",
+      "last_success_at": "2027-01-01T00:57:39Z",
       "last_status": "ok"
     },
     "powerfetch": {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "counters": {
-        "minute": 11,
-        "hour": 11,
-        "day": 96
+        "minute": 7,
+        "hour": 7,
+        "day": 7
       },
       "windows": {
-        "minute_start": "2026-12-31T23:51:00Z",
-        "hour_start": "2026-12-31T23:00:00Z"
+        "minute_start": "2027-01-01T00:57:00Z",
+        "hour_start": "2027-01-01T00:00:00Z"
       },
       "limits": {
         "minute": 90,
@@ -69,9 +69,9 @@
       },
       "blocked_until": null,
       "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
-      "last_error_at": "2026-12-31T23:51:27Z",
-      "last_attempt_at": "2026-12-31T23:51:26Z",
-      "last_success_at": "2026-12-31T22:43:05Z",
+      "last_error_at": "2027-01-01T00:57:39Z",
+      "last_attempt_at": "2027-01-01T00:57:38Z",
+      "last_success_at": null,
       "last_status": "no_transcript"
     }
   }
