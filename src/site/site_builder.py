@@ -535,6 +535,58 @@ def _inline(text: str) -> str:
     return text
 
 
+def _fix_card_markdown_links(
+    html_text: str,
+    cards: dict[str, str],
+    summary_by_id: dict[str, Any],
+    specs: dict[str, Any],
+    root: Path,
+) -> str:
+    """Point card-to-card links at generated pages and drop dead card links.
+
+    Links to an existing rule card use its generated ``<stem>.html`` page. Links
+    to a claim or spec page that is not generated, to a sibling file that is
+    not published on the site (for example a JSON result), or to a repository
+    file that is missing are removed while their label text is kept.
+    """
+    claim_ids = set(summary_by_id) | set(specs)
+
+    def replace(match: re.Match[str]) -> str:
+        url = html.unescape(match.group(1))
+        label = match.group(2)
+        if not url or url.startswith(("http://", "https://", "mailto:", "#", "/")):
+            return match.group(0)
+        path = url.split("#", 1)[0].split("?", 1)[0]
+        if path.endswith(".md"):
+            stem_candidate = Path(path).stem
+            if stem_candidate in cards:
+                return f'<a href="{html.escape(stem_candidate + ".html", quote=True)}">{label}</a>'
+            return label
+        if path.startswith("../claims/"):
+            target = Path(path).name
+            if target.endswith(".html") and target[:-5] in claim_ids:
+                return match.group(0)
+            return label
+        if path.startswith("../specs/"):
+            target = Path(path).name
+            if target.endswith(".html") and target[:-5] in specs:
+                return match.group(0)
+            return label
+        if "/" not in path:
+            target = Path(path).name
+            if target.endswith(".html") and target[:-5] in cards:
+                return match.group(0)
+            return label
+        if path.startswith("../../"):
+            target = (root / "docs" / "strategies" / path).resolve()
+            if target.exists():
+                return match.group(0)
+            return label
+        return match.group(0)
+
+    return re.sub(r'<a href="([^"]+)">(.*?)</a>', replace, html_text, flags=re.DOTALL)
+
+
 def render_markdown(markdown_text: str) -> str:
     lines = markdown_text.replace("\r\n", "\n").split("\n")
     out: list[str] = []
@@ -3775,26 +3827,21 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         for ch in channels
     }
     for stem in sorted(cards):
-        card_html = render_markdown(cards[stem])
+        card_html = _fix_card_markdown_links(
+            render_markdown(cards[stem]), cards, summary_by_id, specs, root_path
+        )
         card_spec = specs.get(stem) or {}
         is_default = card_spec.get("interpretation") == "default"
         card_parts = [
             '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
         ]
-        if re.fullmatch(r"[0-9a-f]{16}", stem):
-            card_links: list[str] = []
-            if stem in summary_by_id or stem in specs:
-                card_links.append(f'<a href="../claims/{esc(stem)}.html">Claim page</a>')
-            if stem in specs:
-                card_links.append(f'<a href="../specs/{esc(stem)}.html">Spec page</a>')
-            if card_links:
-                card_parts.append('<p class="card-links">' + " · ".join(card_links) + "</p>")
-        else:
-            # Keep legacy non-hex card links exactly as they were.
-            card_parts.append(
-                f'<p class="card-links"><a href="../claims/{esc(stem)}.html">Claim page</a> · '
-                f'<a href="../specs/{esc(stem)}.html">Spec page</a></p>'
-            )
+        card_links: list[str] = []
+        if stem in summary_by_id or stem in specs:
+            card_links.append(f'<a href="../claims/{esc(stem)}.html">Claim page</a>')
+        if stem in specs:
+            card_links.append(f'<a href="../specs/{esc(stem)}.html">Spec page</a>')
+        if card_links:
+            card_parts.append('<p class="card-links">' + " · ".join(card_links) + "</p>")
         card_row = summary_by_id.get(stem) or {}
         card_channel_name = card_spec.get("channel") or card_row.get("channel")
         card_channel_id = card_spec.get("channel_id") or card_row.get("channel_id")

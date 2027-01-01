@@ -14,13 +14,12 @@
 <div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="137">Scorecard computed on <strong>2027-01-01</strong> · <strong>137</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
-<p class="card-links"><a href="../claims/macd-triple-divergence.html">Claim page</a> · <a href="../specs/macd-triple-divergence.html">Spec page</a></p>
 <p class="family-link"><strong>Family:</strong> Other or mixed</p>
 <p class="cluster-note">1 rule, said in 1 video.</p>
 <h1>Rule card: MACD triple divergence</h1>
 <p>Source claim: video <code>946sFU0XHCc</code> by 投机实验室 (published 2026-12-09), "MACD triple divergence". The creator tests BTC from 2022-07 onward and reports: only daily and 4h stay profitable after fees; 15m and 1h lose; on 4h over 4+ years there were exactly 4 triple divergences and all 4 were winners; on 15m the idea loses about 3x the capital after fees.</p>
 <p>The five general-engine rule-card specs in section 13 (4h, 15m, 1d, 1h, 5m) use the matching 投机实验室 video <code>XGprSA41GNA</code> (published 2026-12-08). The 4h, 15m, 1d and 1h specs use stored claim records; the 5m spec (<code>b0bbaed167d70704</code>) is a spec-only extension with no separate stored 5m claim record. The standalone detector study below uses <code>946sFU0XHCc</code>. The rule text, indicators and thresholds are the same.</p>
-<p>This card is the exact rule set implemented in <code>src/backtest/macd_triple_divergence.py</code>. The creator does not publish code or numeric thresholds, so every ambiguity is resolved below and the main alternatives are tested as robustness variants. Results: <a href="macd-triple-divergence-results.md">macd-triple-divergence-results.md</a>.</p>
+<p>This card is the exact rule set implemented in <code>src/backtest/macd_triple_divergence.py</code>. The creator does not publish code or numeric thresholds, so every ambiguity is resolved below and the main alternatives are tested as robustness variants. Results: <a href="macd-triple-divergence-results.html">macd-triple-divergence-results.md</a>.</p>
 <h2>1. Data and bars</h2>
 <ul><li>Input: the repo's Binance BTCUSDT 5m file <code>data/intraday/interval=5m/symbol=BTC-USD/part.parquet</code></li></ul>
 <p>(983,477 rows, 2017-08-17 04:00 UTC .. 2026-12-28 23:15 UTC). No market data is downloaded.</p>

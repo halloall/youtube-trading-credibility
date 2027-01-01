@@ -2,6 +2,10 @@
 
 Living log of project state. Newest entries at the top.
 
+## 2027-01-01 (Fix broken MACD rule-card links on the site)
+
+- Fixed all 7 broken links on the two legacy non-hex MACD card pages (macd-triple-divergence and macd-triple-divergence-results: dead claim/spec pages, the JSON result link dropped keeping text, and `.md` card links now point at the generated `.html` card pages), plus the missing XTrader claim-record link; added `test_generated_card_links_have_matching_card_files` in `tests/test_site.py`, updated `docs/site.md`, rebuilt `site/`; no threshold, cap, cost, band, pass-rule, protected-path or paid-spend change.
+
 ## 2027-01-01 (Free keyless transcript/audio routes: freeapi.pro wired as last-resort 10/day; 3 other keyless routes rejected; real free-caption drain)
 
 - Retested `freeapi.pro/transcribe` (`POST https://freeapi.pro/api/transcribe`, JSON `{"youtube": "https://www.youtube.com/watch?v=<id>"}`, no key, no signup, no proxy) on 3 blocked-caption queue rows (`ogCSjYLsrKw`, `qaAjJE4Lh8Q`, `SlTRUpSF7H8`). Cloud shell: **HTTP 502** Cloudflare `origin_bad_gateway` in 11.66 s; **HTTP 200 real transcript 27,165 chars in 15.89 s** (`qaAjJE4Lh8Q`, text starts `[music] Yesterday, we had a bull channel...`); HTTP 502 in 9.68 s. GitHub Actions run `53161405740` (`ubuntu-latest`, result in `data/youtube/freeapi_probe.json`): 502 in 9.30 s; **200 27,165 chars in 1.14 s**; 502 in 9.62 s. Same 1/3 success from both places.

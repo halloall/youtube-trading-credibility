@@ -165,8 +165,11 @@ stay visible together.
   + `strategies/what-survives.html`.
 - Whole site: **15,009 HTML pages**, including `index.html`, `methods.html`,
   404 claim pages and 404 spec pages.
-- Card-only hex cards get no claim/spec page links because those pages do not
-  exist; the legacy non-hex MACD card links are left as they were.
+- Card-only cards get no claim/spec page links because those pages do not
+  exist. Legacy non-hex card pages (the two MACD cards) link to the generated
+  card page when a matching card file exists, and drop dead links while
+  keeping their text. `tests/test_site.py` checks that every generated rule,
+  family and strategy page link resolves to an existing file.
 
 ## Litmustrade cross-check page
 

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 import yaml
@@ -837,6 +839,48 @@ def test_family_pages_absent_without_config(tmp_path: Path):
     part2 = (root / "site" / "strategies.html").read_text(encoding="utf-8")
     assert "The site tests 4 different rules grouped into 1 family." in part2
     assert "strategies/families/" not in part2
+
+
+def test_generated_card_links_have_matching_card_files(tmp_path: Path):
+    root = _make_root(tmp_path)
+    strategies = root / "docs" / "strategies"
+    (strategies / "legacy-rule.md").write_text(
+        "# Legacy rule\n\nSee [legacy results](legacy-results.md) and "
+        "[legacy-results.json](legacy-results.json).\n",
+        encoding="utf-8",
+    )
+    (strategies / "legacy-results.md").write_text(
+        "# Legacy results\n\nRule card: [legacy-rule.md](legacy-rule.md).\n",
+        encoding="utf-8",
+    )
+    build_site(root)
+    out = root / "site"
+
+    page = (out / "strategies" / "legacy-rule.html").read_text(encoding="utf-8")
+    assert 'href="legacy-results.html"' in page
+    assert 'href="legacy-results.json"' not in page
+    assert "legacy-results.json" in page
+    assert 'href="../claims/legacy-rule.html"' not in page
+    assert 'href="../specs/legacy-rule.html"' not in page
+    results = (out / "strategies" / "legacy-results.html").read_text(encoding="utf-8")
+    assert 'href="legacy-rule.html"' in results
+
+    pages = [out / "strategies.html", out / "strategies" / "index.html"]
+    pages += sorted((out / "strategies").glob("*.html"))
+    pages += sorted((out / "strategies" / "families").glob("*.html"))
+    broken = []
+    for page_path in pages:
+        if not page_path.is_file():
+            continue
+        for href in re.findall(r'href="([^"]+)"', page_path.read_text(encoding="utf-8")):
+            target = unquote(href.split("#", 1)[0].split("?", 1)[0])
+            if not target or target.startswith(
+                ("http://", "https://", "mailto:", "javascript:", "data:", "/", "#")
+            ):
+                continue
+            if not (page_path.parent / target).resolve().exists():
+                broken.append((str(page_path.relative_to(out)), href))
+    assert broken == []
 
 
 def test_default_interpretation_badge_and_counts(tmp_path: Path):
