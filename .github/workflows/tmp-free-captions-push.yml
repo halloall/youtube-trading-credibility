@@ -17,12 +17,12 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Apply free captions patch
+      - name: Apply non-workflow free captions patch
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL "https://envs.sh/q5wJdjef.xz" -o /tmp/free_captions.patch.xz
-          echo "74a51e3c082fea5c79222ae9dbc670a74403e16aebe3cef1d561816d97ec43d3  /tmp/free_captions.patch.xz" | sha256sum -c -
+          curl -fsSL "https://envs.sh/4G8X7G1u.xz" -o /tmp/free_captions.patch.xz
+          echo "51b93ae846e2f47f0461052056d4ad14713064d553e553dae2053884d7184121  /tmp/free_captions.patch.xz" | sha256sum -c -
           xz -dc /tmp/free_captions.patch.xz > /tmp/free_captions.patch
           git apply --binary --check /tmp/free_captions.patch
           git apply --binary /tmp/free_captions.patch
