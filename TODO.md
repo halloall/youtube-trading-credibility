@@ -264,3 +264,4 @@ Working rules for every agent
 - [x] Ran all 8 free-stated Proof rules at 5 bp and 2 bp; comparison table filled: 6 agree, 2 disagree, 0 too few trades, 17 not runnable
 - [x] Rebuilt strategy families (97 families) with roundtrip green
 - [ ] Decide whether to use split-adjusted TQQQ prices with a percentage tick for the Pursuit rule (cost assumptions were kept unchanged this pass)
+- [x] Whisper free-audio drain (2027-01-01): promoted-first oldest-first queue, wall-sized chunked audio batches with resumable parts, webdl off for source=whisper, 3-strike permanent failure marking; real drain 192 -> 190 queue (103 -> 101 five-channel), 2 transcripts, 17.02 audio min, 0 failures; after rebase with concurrent auto-backfill 247 queue rows (111 five-channel, 3,935.9 min); full pytest and validate --samples green.

@@ -22,6 +22,7 @@ from .constants import (
     DEFAULT_MONITOR_MAX_TRANSCRIPTS,
     FAILURE_THRESHOLD,
     MAX_RETRIES,
+    PERMANENT_AUDIO_FAILURE_REASONS,
     SLEEP_MAX_SECONDS,
     SLEEP_MIN_SECONDS,
     SUPADATA_API_KEY_ENV,
@@ -40,6 +41,8 @@ from .constants import (
     WHISPER_MAX_CLIP_SECONDS,
     WHISPER_MAX_PER_RUN,
     WHISPER_MODEL,
+    WHISPER_PARTS_DIRNAME,
+    WHISPER_PERMANENT_FAILURE_LIMIT,
     YOUTUBE_WATCH_URL,
     YTDLP_PINNED_VERSION,
     default_channels_file,
@@ -62,7 +65,7 @@ from .supadata import (
     SupadataError,
     estimate_credits as supadata_estimate_credits,
 )
-from .proxy_pool import PROXY_POOL_MAX_ENTRIES, ProxyPool
+from .proxy_pool import PROXY_POOL_MAX_ENTRIES, ProxyPool, media_duration_seconds
 from .webdl import (
     STOP_KINDS as WEBDL_STOP_KINDS,
     DownloadClient as WebdlClient,
@@ -72,12 +75,12 @@ from .webdl import (
 from .manifest import build_manifest, load_uploads_cache, save_manifest, save_uploads_cache
 from .report import (
     plan_whisper_batch,
+    whisper_audio_budget_seconds,
     read_whisper_status,
     webdl_monthly_guard_reason,
     whisper_effective_seconds,
     whisper_plan_realtime_factor,
     whisper_status_payload,
-    whisper_wall_window_too_small,
     whisper_work_rows,
     write_whisper_queue,
     write_whisper_status,
@@ -258,6 +261,9 @@ class Fetcher:
         self.whisper_broken = False
         self.whisper_error = ""
         self.whisper_download_deadline: float | None = None
+        self.whisper_chunk_limit: float | None = None
+        self.whisper_audio_routes: set[str] = set()
+        self.whisper_chunks_run = 0
         self.blocked_threshold = max(1, int(blocked_threshold))
         self.failure_threshold = max(1, int(failure_threshold))
         self.consecutive_blocks = 0
@@ -1328,7 +1334,117 @@ class Fetcher:
             return None
         return self._whisper_video(video_id, channel, row, stats, first_request=False)
 
-    def _whisper_video(self, video_id: str, channel: Channel, row: dict, stats: dict, *, first_request: bool) -> str | None:
+    def _whisper_part_path(self, video_id: str) -> Path:
+        return self.data_dir / WHISPER_PARTS_DIRNAME / f"{video_id}.json"
+
+    def _load_whisper_part(self, video_id: str) -> dict:
+        path = self._whisper_part_path(video_id)
+        if not path.is_file():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    def _save_whisper_part(self, video_id: str, payload: dict) -> Path:
+        path = self._whisper_part_path(video_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(path, payload, indent=None)
+        return path
+
+    def _clear_whisper_part(self, video_id: str) -> None:
+        try:
+            self._whisper_part_path(video_id).unlink(missing_ok=True)
+        except OSError:
+            pass
+
+    def _whisper_failure(
+        self,
+        video_id: str,
+        channel: Channel,
+        row: dict,
+        stats: dict,
+        *,
+        reason: str,
+        message: str,
+    ) -> str:
+        """Record one audio/whisper failure; a permanent reason is marked after 3 attempts."""
+        limit = WHISPER_PERMANENT_FAILURE_LIMIT
+        countable = reason in PERMANENT_AUDIO_FAILURE_REASONS or reason == "audio_unavailable"
+        prior = int(row.get("audio_failure_count") or 0)
+        if row.get("audio_failure_reason") != reason:
+            prior = 0
+        count = prior + 1 if countable else prior
+        stamp = utcnow_iso()
+        detail = str(message or reason).strip()
+        error_text = (
+            f"{reason} ({count}/{limit}): {detail}" if countable else f"{reason}: {detail}"
+        )[:400]
+        if countable and count >= limit:
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": row.get("channel_name") or channel.name,
+                        "transcript_status": "unavailable",
+                        "transcript_reason": reason,
+                        "transcript_error": error_text,
+                        "route": None,
+                        "audio_failure_count": count,
+                        "audio_failure_reason": reason,
+                        "updated_at": stamp,
+                    }
+                ]
+            )
+            self._persist_after_transcript()
+            self._clear_whisper_part(video_id)
+            stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
+            self.consecutive_failures = 0
+            self.consecutive_blocks = 0
+            self.log(
+                f"[unavailable] {channel.name} | {video_id} | {reason} after {count}/{limit} | {detail[:160]}"
+            )
+            return "unavailable"
+        kept_status = row.get("transcript_status")
+        if kept_status not in ("pending", "failed"):
+            kept_status = "pending"
+        update = {
+            "video_id": video_id,
+            "channel_id": channel.id,
+            "channel_name": row.get("channel_name") or channel.name,
+            "transcript_status": kept_status,
+            "transcript_reason": row.get("transcript_reason") or "no_captions",
+            "transcript_error": error_text,
+            "route": "whisper" if self.source == "whisper" or row.get("route") == "whisper" else row.get("route"),
+            "updated_at": stamp,
+        }
+        if countable:
+            update["audio_failure_count"] = count
+            update["audio_failure_reason"] = reason
+        self._merge([update])
+        self._persist_after_transcript()
+        stats["failed"] = int(stats.get("failed") or 0) + 1
+        self.log(
+            f"[audio-failure] {channel.name} | {video_id} | {reason} ({count}/{limit}) | {detail[:160]}"
+            if countable
+            else f"[audio-failure] {channel.name} | {video_id} | {reason} | {detail[:160]}"
+        )
+        return "unavailable"
+
+    def _whisper_video(
+        self,
+        video_id: str,
+        channel: Channel,
+        row: dict,
+        stats: dict,
+        *,
+        first_request: bool,
+        chunk_limit: float | None = None,
+    ) -> str | None:
+        if chunk_limit is None:
+            chunk_limit = self.whisper_chunk_limit
         if first_request:
             self.client.sleep_between_videos()
         else:
@@ -1345,14 +1461,27 @@ class Fetcher:
         )
         used_webdl = False
         used_proxy = False
+        used_cache = False
         keep_audio = False
         duration_seconds = row.get("duration")
-        max_seconds = None
+        video_clipped = False
+        target_end: float | None = None
         try:
-            if duration_seconds is not None and float(duration_seconds) > WHISPER_LONG_VIDEO_SECONDS:
-                max_seconds = float(WHISPER_MAX_CLIP_SECONDS)
+            if duration_seconds is not None and float(duration_seconds) > 0:
+                raw_duration = float(duration_seconds)
+                video_clipped = raw_duration > WHISPER_LONG_VIDEO_SECONDS
+                target_end = float(WHISPER_MAX_CLIP_SECONDS) if video_clipped else raw_duration
         except (TypeError, ValueError):
-            max_seconds = None
+            target_end = None
+        result: dict | None = None
+        chunk_seconds = 0.0
+        complete = False
+        route_label = "direct"
+        start = 0.0
+        acc_segments: list[dict] = []
+        acc_text = ""
+        acc_language: str | None = None
+        acc_route: str | None = None
         try:
             audio_path = existing_audio[0] if existing_audio else None
             used_cache = audio_path is not None
@@ -1416,105 +1545,195 @@ class Fetcher:
                     last_proxy_error = str(getattr(self.proxy_pool, "last_error", "") or "").strip()
                     last_proxy_kind = str(getattr(self.proxy_pool, "last_error_kind", "") or "").strip()
                     proxy_attempts = int(getattr(self.proxy_pool, "attempts_per_proxy", 1) or 1)
-                    if last_proxy_kind in ("members_only", "age_restricted"):
-                        # A permanent video restriction (not a proxy failure): stop
-                        # re-trying it on every drain batch.
-                        reason = last_proxy_kind
-                        error_text = (f"{reason}: {last_proxy_error}" if last_proxy_error else reason)[:400]
-                        self._merge(
-                            [
-                                {
-                                    "video_id": video_id,
-                                    "channel_id": channel.id,
-                                    "channel_name": row.get("channel_name") or channel.name,
-                                    "transcript_status": "unavailable",
-                                    "transcript_reason": reason,
-                                    "transcript_error": error_text,
-                                    "route": None,
-                                    "updated_at": utcnow_iso(),
-                                }
-                            ]
+                    if last_proxy_kind in PERMANENT_AUDIO_FAILURE_REASONS:
+                        return self._whisper_failure(
+                            video_id,
+                            channel,
+                            row,
+                            stats,
+                            reason=last_proxy_kind,
+                            message=last_proxy_error or last_proxy_kind,
                         )
-                        self._persist_after_transcript()
-                        stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
-                        self.consecutive_failures = 0
-                        self.consecutive_blocks = 0
-                        self.log(
-                            f"[unavailable] {channel.name} | {video_id} | {reason} | {last_proxy_error[:160]}"
-                        )
-                        return "unavailable"
+                    proxy_attempts_total = max(1, int(getattr(self.proxy_pool, "max_tries", 1) or 1))
+                    wall_guard_stopped = bool(getattr(self.proxy_pool, "wall_guard_stopped", False))
+                    last_attempts = int(getattr(self.proxy_pool, "last_attempts", 0) or 0)
+                    no_fresh_left = False
+                    fresh_fn = getattr(self.proxy_pool, "fresh_proxies", None)
+                    if callable(fresh_fn):
+                        try:
+                            no_fresh_left = last_attempts > 0 and not fresh_fn()
+                        except Exception:  # noqa: BLE001
+                            no_fresh_left = False
                     if (
                         self.source == "whisper"
-                        and row.get("transcript_reason") != "captions_blocked"
-                        and int(getattr(self.proxy_pool, "last_attempts", 0) or 0) >= max(1, int(self.proxy_pool.max_tries))
+                        and not wall_guard_stopped
+                        and last_attempts > 0
+                        and (last_attempts >= proxy_attempts_total or no_fresh_left)
                     ):
                         error_text = (
                             f"no audio after {self.proxy_pool.last_attempts} proxies "
                             f"x {proxy_attempts} tries each"
                             + (f": {last_proxy_error}" if last_proxy_error else "")
-                        )[:400]
-                        self._merge(
-                            [
-                                {
-                                    "video_id": video_id,
-                                    "channel_id": channel.id,
-                                    "channel_name": row.get("channel_name") or channel.name,
-                                    "transcript_status": "unavailable",
-                                    "transcript_reason": "audio_unavailable",
-                                    "transcript_error": error_text,
-                                    "route": None,
-                                    "updated_at": utcnow_iso(),
-                                }
-                            ]
                         )
-                        self._persist_after_transcript()
-                        stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
-                        self.consecutive_failures = 0
-                        self.consecutive_blocks = 0
-                        self.log(
-                            f"[unavailable] {channel.name} | {video_id} | no audio after {self.proxy_pool.last_attempts} proxies "
-                            f"x {proxy_attempts} tries | {last_proxy_error[:160]}"
+                        return self._whisper_failure(
+                            video_id,
+                            channel,
+                            row,
+                            stats,
+                            reason="audio_unavailable",
+                            message=error_text,
                         )
-                        return "unavailable"
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
                 audio_path = self.client.download_audio(video_id, workdir)
             if audio_path is None:
                 return None
             keep_audio = True
-            result = transcribe_audio(
-                audio_path,
-                workdir,
-                model_name=self.whisper_model,
-                compute_type=self.whisper_compute_type,
-                language_hint=channel.lang or None,
-                channel_lang=channel.lang or None,
-                max_seconds=max_seconds,
-                log=self.log,
-            )
+            route_label = "cache" if used_cache else "proxy" if used_proxy else "webdl" if used_webdl else "direct"
+            self.whisper_audio_routes.add(route_label)
+            if target_end is None:
+                probed = media_duration_seconds(audio_path)
+                if probed is not None and probed > 0:
+                    video_clipped = probed > WHISPER_LONG_VIDEO_SECONDS
+                    target_end = float(WHISPER_MAX_CLIP_SECONDS) if video_clipped else float(probed)
+            part = self._load_whisper_part(video_id)
+            if part:
+                start = max(0.0, float(part.get("next_start_seconds") or 0.0))
+                acc_segments = list(part.get("segments") or [])
+                acc_text = str(part.get("text") or "")
+                acc_language = str(part.get("language") or "") or None
+                acc_route = str(part.get("audio_route") or "") or None
+            remaining_target = (target_end - start) if target_end is not None else None
+            if target_end is not None and remaining_target is not None and remaining_target <= 0.5 and acc_segments:
+                result = {
+                    "text": "",
+                    "segments": [],
+                    "language": acc_language,
+                    "partial": False,
+                    "chunk_seconds": 0.0,
+                    "transcribed_seconds": start,
+                }
+                chunk_seconds = 0.0
+                complete = True
+            else:
+                call_limit: float | None = None
+                chunk_partial = False
+                if (
+                    chunk_limit is not None
+                    and float(chunk_limit) > 0
+                    and (remaining_target is None or float(chunk_limit) < remaining_target - 0.5)
+                ):
+                    call_limit = float(chunk_limit)
+                    chunk_partial = True
+                elif target_end is not None and (start > 0 or video_clipped):
+                    call_limit = remaining_target
+                transcribe_kwargs: dict = {
+                    "model_name": self.whisper_model,
+                    "compute_type": self.whisper_compute_type,
+                    "language_hint": channel.lang or None,
+                    "channel_lang": channel.lang or None,
+                    "max_seconds": call_limit,
+                    "log": self.log,
+                }
+                if start > 0:
+                    transcribe_kwargs["start_seconds"] = start
+                result = transcribe_audio(audio_path, workdir, **transcribe_kwargs)
+                raw_chunk = result.get("chunk_seconds")
+                if raw_chunk is not None:
+                    chunk_seconds = max(0.0, float(raw_chunk))
+                else:
+                    end_abs = result.get("transcribed_seconds")
+                    if end_abs is not None:
+                        chunk_seconds = max(0.0, float(end_abs) - start)
+                    elif call_limit is not None:
+                        chunk_seconds = float(call_limit)
+                    elif target_end is not None:
+                        chunk_seconds = max(0.0, target_end - start)
+                end_pos = start + chunk_seconds
+                if chunk_seconds <= 0 and call_limit is not None:
+                    chunk_seconds = float(call_limit)
+                    end_pos = start + chunk_seconds
+                if target_end is not None:
+                    complete = end_pos >= target_end - max(1.0, 0.005 * target_end)
+                elif chunk_partial and call_limit is not None:
+                    complete = chunk_seconds < float(call_limit) - 1.0
+                else:
+                    complete = True
         except YtdlpError as exc:
             return self._handle_error(exc, video_id, channel, stats, stage="audio")
         except WhisperError as exc:
             self.whisper_broken = True
             self.whisper_error = str(exc)
             self.log(f"[whisper] disabled for this run: {exc}")
+            if self.source == "whisper":
+                return self._whisper_failure(
+                    video_id, channel, row, stats, reason="whisper_error", message=str(exc)
+                )
             return self._record_failure(str(exc), video_id, channel, stats, kind="whisper")
         except Exception as exc:  # noqa: BLE001
+            if self.source == "whisper":
+                return self._whisper_failure(
+                    video_id, channel, row, stats, reason="whisper_error", message=f"whisper error: {exc}"
+                )
             return self._record_failure(f"whisper error: {exc}", video_id, channel, stats, kind="whisper")
         finally:
             if not keep_audio:
                 shutil.rmtree(workdir, ignore_errors=True)
 
-        partial = bool(result.get("partial"))
-        transcribed_seconds = result.get("transcribed_seconds")
-        if transcribed_seconds is not None:
-            self.whisper_audio_seconds += float(transcribed_seconds)
-        if partial:
-            self.whisper_partial += 1
-        if not result.get("text") or not result.get("segments"):
+        assert result is not None
+        if chunk_seconds > 0:
+            self.whisper_audio_seconds += float(chunk_seconds)
+        new_segments = list(result.get("segments") or [])
+        new_text = str(result.get("text") or "").strip()
+        merged_segments = acc_segments + new_segments
+        merged_text = " ".join(part for part in (acc_text.strip(), new_text) if part).strip()
+        language = str(result.get("language") or acc_language or channel.lang or "").strip() or None
+        end_pos = start + chunk_seconds
+        route_used = acc_route or route_label
+        if not complete:
+            part_payload = {
+                "video_id": video_id,
+                "next_start_seconds": round(end_pos, 3),
+                "target_end_seconds": round(target_end, 3) if target_end is not None else None,
+                "segments": merged_segments,
+                "text": merged_text,
+                "language": language,
+                "audio_route": route_used,
+                "updated_at": utcnow_iso(),
+            }
+            self._save_whisper_part(video_id, part_payload)
+            kept_status = row.get("transcript_status")
+            if kept_status not in ("pending", "failed"):
+                kept_status = "pending"
+            self._merge(
+                [
+                    {
+                        "video_id": video_id,
+                        "channel_id": channel.id,
+                        "channel_name": row.get("channel_name") or channel.name,
+                        "transcript_status": kept_status,
+                        "transcript_reason": row.get("transcript_reason") or "no_captions",
+                        "transcript_error": None,
+                        "route": "whisper" if self.source == "whisper" or row.get("route") == "whisper" else row.get("route"),
+                        "audio_failure_count": 0,
+                        "audio_failure_reason": None,
+                        "updated_at": utcnow_iso(),
+                    }
+                ]
+            )
+            self._persist_after_transcript()
+            self.whisper_chunks_run += 1
+            self.consecutive_failures = 0
+            target_text = f"/{int(target_end)}s" if target_end is not None else ""
+            self.log(
+                f"[chunk] {channel.name} | {video_id} | {route_used} | "
+                f"{int(end_pos)}s{target_text} | {len(merged_text)} chars so far"
+            )
+            return "partial"
+
+        if not merged_text or not merged_segments:
             # Whisper ran on real audio and found no speech (for example a silent
             # chart-only example video).  Mark the row terminal so it leaves the
             # whisper queue instead of being retried at the head on every batch.
-            audio_route = "cache" if used_cache else "proxy" if used_proxy else "webdl" if used_webdl else "direct"
             fetched_at = utcnow_iso()
             self._merge(
                 [
@@ -1524,26 +1743,30 @@ class Fetcher:
                         "channel_name": row.get("channel_name") or channel.name,
                         "transcript_status": "unavailable",
                         "transcript_reason": "no_speech",
-                        "transcript_error": f"whisper found no speech in audio ({audio_route})",
+                        "transcript_error": f"whisper found no speech in audio ({route_used})",
                         "route": None,
+                        "audio_failure_count": 0,
+                        "audio_failure_reason": None,
                         "updated_at": fetched_at,
                     }
                 ]
             )
             self._persist_after_transcript()
+            self._clear_whisper_part(video_id)
             shutil.rmtree(workdir, ignore_errors=True)
             stats["unavailable_videos"] = int(stats.get("unavailable_videos") or 0) + 1
             self.consecutive_failures = 0
             self.consecutive_blocks = 0
             self.log(
                 f"[no-speech] {channel.name} | {video_id} | whisper found no speech "
-                f"({audio_route}, {int(transcribed_seconds or 0)}s)"
+                f"({route_used}, {int(end_pos)}s)"
             )
             return "unavailable"
 
         fetched_at = utcnow_iso()
-        language = result.get("language") or channel.lang or None
-        reason = "generated_from_audio" if (used_webdl or used_proxy or used_cache) else None
+        partial = bool(video_clipped)
+        transcribed_seconds = round(end_pos, 3) if end_pos > 0 else (round(target_end, 3) if target_end is not None else None)
+        reason = "generated_from_audio" if (used_webdl or used_proxy or used_cache or acc_route) else None
         transcript_row = build_transcript_row(
             video_id=video_id,
             channel_id=channel.id,
@@ -1557,8 +1780,8 @@ class Fetcher:
             transcript_source="whisper",
             transcript_reason=reason,
             fetched_at=fetched_at,
-            text=result["text"],
-            segments=result["segments"],
+            text=merged_text,
+            segments=merged_segments,
             partial=partial,
             transcribed_seconds=transcribed_seconds,
         )
@@ -1575,15 +1798,18 @@ class Fetcher:
                     "transcript_error": None,
                     "language": language,
                     "fetched_at": fetched_at,
+                    "audio_failure_count": 0,
+                    "audio_failure_reason": None,
                     "updated_at": fetched_at,
                 }
             ]
         )
         self._persist_after_transcript()
+        self._clear_whisper_part(video_id)
         shutil.rmtree(workdir, ignore_errors=True)
         self.whisper_remaining -= 1
         self.whisper_used += 1
-        self.whisper_chars_run += len(result["text"])
+        self.whisper_chars_run += len(merged_text)
         stats["transcripts_new"] += 1
         stats["whisper"] += 1
         if used_webdl:
@@ -1594,13 +1820,15 @@ class Fetcher:
             stats["proxy_transcripts"] += 1
         if used_cache:
             stats["cache_transcripts"] += 1
+        if partial:
+            self.whisper_partial += 1
         self.consecutive_failures = 0
         source_tag = (
             "whisper:cache" if used_cache else "whisper:proxy" if used_proxy else "whisper:webdl" if used_webdl else "whisper"
         )
         self.log(
-            f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(result['text'])} chars"
-            + (f" | partial {int(transcribed_seconds)}s" if partial and transcribed_seconds is not None else f" | full {int(transcribed_seconds)}s" if transcribed_seconds is not None else "")
+            f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(merged_text)} chars"
+            + (f" | partial {int(transcribed_seconds or 0)}s" if partial and transcribed_seconds is not None else f" | full {int(transcribed_seconds or 0)}s" if transcribed_seconds is not None else "")
             + (
                 f" | webdl {self.webdl_budget.run_requests}/{self.webdl_budget.max_requests} this run, "
                 f"{self.webdl_budget.month_spent}/{self.webdl_budget.monthly_cap} this month"
@@ -2054,7 +2282,10 @@ def _setup_webdl(
         "monthly_remaining": max(0, int(monthly_cap)),
         "stop_reason": "",
     }
-    if source not in ("auto", "apify", "whisper"):
+    if source == "whisper":
+        info["disabled_reason"] = "source=whisper uses the free yt-dlp proxy audio route only"
+        return None, None, info
+    if source not in ("auto", "apify"):
         info["disabled_reason"] = f"source={source} does not use webdl"
         return None, None, info
     if int(max_requests) <= 0:
@@ -2958,13 +3189,20 @@ def run_backfill(
         apify_batch_mode = fetcher.apify is not None and source == "apify"
 
         if source == "whisper":
-            # Audio-time batch mode: process the remaining whisper queue shortest first
-            # until about whisper_max_audio_minutes of audio (clipped videos count 45 min).
+            # Time-budgeted batch mode: drain promoted channels first, then oldest first.
+            # The wall window (default 5 min) is turned into an audio budget with the
+            # measured realtime factor; a row longer than the batch is split into chunks
+            # that fit the window and resumes on the next run.
             batch_started = time.monotonic()
             budget_seconds = max(0.0, float(whisper_max_audio_minutes)) * 60.0
             wall_budget_seconds = max(0.0, float(whisper_max_wall_minutes)) * 60.0
             measured_rtf = whisper_plan_realtime_factor(
                 read_whisper_status(data_dir), override=whisper_realtime_factor
+            )
+            audio_budget_seconds = whisper_audio_budget_seconds(
+                budget_seconds,
+                wall_budget_seconds=wall_budget_seconds,
+                realtime_factor=measured_rtf,
             )
             queue_rows = whisper_work_rows(fetcher.catalog)
             channels_by_id = {ch.id: ch for ch in channels}
@@ -2987,23 +3225,13 @@ def run_backfill(
             batch_plan_fields = {
                 "max_wall_minutes": float(whisper_max_wall_minutes),
                 "realtime_factor_used": round(measured_rtf, 3),
+                "audio_budget_minutes": round(audio_budget_seconds / 60.0, 2),
                 "planned_audio_minutes": round(planned_seconds / 60.0, 2),
                 "predicted_wall_minutes": round(planned_seconds * measured_rtf / 60.0, 2),
             }
 
             if not planned:
-                if not queue_rows:
-                    reason = "queue_empty"
-                elif whisper_wall_window_too_small(
-                    queue_rows,
-                    transcript_ids=transcript_ids,
-                    channel_ids=channel_ids,
-                    wall_budget_seconds=wall_budget_seconds,
-                    realtime_factor=measured_rtf,
-                ):
-                    reason = "wall_window_too_small"
-                else:
-                    reason = "nothing_pending"
+                reason = "queue_empty" if not queue_rows else "nothing_pending"
                 summary["status"] = "skipped"
                 summary["skip_reason"] = reason
                 summary["whisper_batch"] = {
@@ -3014,6 +3242,7 @@ def run_backfill(
                     "videos_done": 0,
                     "chars_written": 0,
                     "partial_transcripts": 0,
+                    "partial_chunks": 0,
                     "wall_seconds": 0.0,
                     "wall_minutes": 0.0,
                     "realtime_factor": None,
@@ -3042,6 +3271,7 @@ def run_backfill(
                         "videos_done": 0,
                         "chars_written": 0,
                         "partial_transcripts": 0,
+                        "partial_chunks": 0,
                         "wall_seconds": 0.0,
                         "wall_minutes": 0.0,
                         "realtime_factor": None,
@@ -3060,12 +3290,14 @@ def run_backfill(
             log(
                 f"[whisper-batch] resume={bool(resume)} | queue {len(queue_rows)} | batch {len(planned)} videos | "
                 f"audio cap {float(whisper_max_audio_minutes):g} min | wall cap {float(whisper_max_wall_minutes):g} min "
-                f"| measured rtf {measured_rtf:.3f} | planned {planned_seconds/60:.1f} audio min "
-                f"(~{planned_seconds*measured_rtf/60:.1f} wall min) | order shortest_first"
+                f"| measured rtf {measured_rtf:.3f} | audio budget {audio_budget_seconds/60:.1f} min "
+                f"| planned {planned_seconds/60:.1f} audio min (~{planned_seconds*measured_rtf/60:.1f} wall min) "
+                f"| order promoted_first_oldest_first"
             )
             attempts = 0
             processed_audio = 0.0
             videos_done = 0
+            partial_chunks = 0
             audio_failures = 0
             consecutive_audio_failures = 0
             rows_started = 0
@@ -3077,12 +3309,53 @@ def run_backfill(
                 ch = channels_by_id.get(str(qrow.get("channel_id") or ""))
                 if ch is None:
                     continue
-                eff_s = float(whisper_effective_seconds(qrow) or 0)
-                row_download_deadline: float | None = None
-                if wall_budget_seconds > 0:
-                    elapsed = time.monotonic() - batch_started
+                eff_value = whisper_effective_seconds(qrow)
+                eff_s = float(eff_value or 0.0)
+                cached_part = fetcher._load_whisper_part(vid)
+                start_offset = float(cached_part.get("next_start_seconds") or 0.0) if cached_part else 0.0
+                row_remaining = max(0.0, eff_s - start_offset) if eff_value is not None else None
+                remaining_audio = (
+                    max(0.0, audio_budget_seconds - processed_audio) if audio_budget_seconds > 0 else None
+                )
+                if remaining_audio is not None and remaining_audio <= 1.0:
+                    break
+                elapsed = time.monotonic() - batch_started
+                wall_left = wall_budget_seconds - elapsed if wall_budget_seconds > 0 else None
+                if wall_left is not None and rows_started > 0 and wall_left <= 1.0:
+                    wall_cap_stopped = True
+                    log(f"[whisper-batch] wall cap reached before {vid} (elapsed {elapsed:.0f}s)")
+                    break
+                allowed_audio: float = remaining_audio if remaining_audio is not None else float("inf")
+                if row_remaining is not None and row_remaining > 0.5:
+                    allowed_audio = min(allowed_audio, row_remaining)
+                if wall_left is not None:
+                    workdir = data_dir / "audio_cache" / vid
+                    has_cached = (
+                        workdir.is_dir()
+                        and any(
+                            p.is_file() and p.stat().st_size > 0 for p in workdir.glob(f"{vid}*")
+                        )
+                    )
+                    download_reserve = 0.0 if has_cached else min(100.0, max(30.0, wall_left * 0.4))
+                    wall_allowed = max(0.0, wall_left - download_reserve) / measured_rtf
+                    allowed_audio = min(allowed_audio, wall_allowed)
+                chunk_limit: float | None = None
+                if allowed_audio == float("inf"):
                     predicted_next = eff_s * measured_rtf
-                    remaining = wall_budget_seconds - elapsed - predicted_next
+                else:
+                    if allowed_audio <= 1.0:
+                        if rows_started > 0:
+                            wall_cap_stopped = True
+                        break
+                    if row_remaining is None or row_remaining > allowed_audio + 0.5:
+                        chunk_limit = allowed_audio
+                    predicted_next = min(
+                        row_remaining if row_remaining is not None and row_remaining > 0.5 else allowed_audio,
+                        allowed_audio,
+                    ) * measured_rtf
+                row_download_deadline: float | None = None
+                if wall_left is not None:
+                    remaining = wall_left - predicted_next
                     if rows_started > 0 and remaining <= 0:
                         wall_cap_stopped = True
                         log(
@@ -3097,12 +3370,18 @@ def run_backfill(
                 before_used = fetcher.whisper_used
                 before_audio = fetcher.whisper_audio_seconds
                 fetcher.whisper_download_deadline = row_download_deadline
+                fetcher.whisper_chunk_limit = chunk_limit
                 outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
                 fetcher.whisper_download_deadline = None
+                fetcher.whisper_chunk_limit = None
                 delta_audio = max(0.0, fetcher.whisper_audio_seconds - before_audio)
                 if outcome == "transcript" and fetcher.whisper_used > before_used:
                     videos_done += 1
                     processed_audio += delta_audio if delta_audio > 0 else eff_s
+                    consecutive_audio_failures = 0
+                elif outcome == "partial":
+                    partial_chunks += 1
+                    processed_audio += delta_audio
                     consecutive_audio_failures = 0
                 else:
                     processed_audio += delta_audio
@@ -3118,7 +3397,10 @@ def run_backfill(
                     break
                 if budget_seconds > 0 and processed_audio >= budget_seconds:
                     break
+                if audio_budget_seconds > 0 and processed_audio >= audio_budget_seconds - 1.0:
+                    break
             fetcher.whisper_download_deadline = None
+            fetcher.whisper_chunk_limit = None
             wall_seconds = time.monotonic() - batch_started
             remaining_rows = whisper_work_rows(fetcher.catalog)
             remaining_eff = sum(float(whisper_effective_seconds(r) or 0) for r in remaining_rows)
@@ -3133,8 +3415,17 @@ def run_backfill(
                 route_parts.append("proxy")
             if route_cache:
                 route_parts.append("cache")
+            if not route_parts:
+                for route_name in ("webdl", "proxy", "cache", "direct"):
+                    if route_name in fetcher.whisper_audio_routes:
+                        route_parts.append(route_name)
             route_used = "+".join(route_parts) if route_parts else ("direct" if videos_done > 0 else "none")
-            routes_failed_skip = videos_done == 0 and fetcher.whisper_used == 0 and audio_failures > 0
+            routes_failed_skip = (
+                videos_done == 0
+                and partial_chunks == 0
+                and fetcher.whisper_used == 0
+                and audio_failures > 0
+            )
             skip_reason = None
             if routes_failed_skip:
                 webdl_errors = sum(int(s.get("webdl_errors") or 0) for s in stats.values())
@@ -3154,6 +3445,7 @@ def run_backfill(
                 "videos_done": videos_done,
                 "chars_written": fetcher.whisper_chars_run,
                 "partial_transcripts": fetcher.whisper_partial,
+                "partial_chunks": partial_chunks,
                 "wall_seconds": round(wall_seconds, 1),
                 "wall_minutes": round(wall_seconds / 60.0, 2),
                 "realtime_factor": round(wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
@@ -3168,8 +3460,9 @@ def run_backfill(
             summary["whisper_audio_seconds"] = round(fetcher.whisper_audio_seconds, 1)
             write_whisper_status(data_dir, whisper_status_payload(summary, run_id=run_id))
             log(
-                f"[whisper-batch] {summary['status']}: videos {videos_done} | audio {processed_audio/60:.1f} min | "
-                f"wall {wall_seconds/60:.1f} min | realtime {summary['whisper_batch']['realtime_factor']}x | "
+                f"[whisper-batch] {summary['status']}: videos {videos_done} | partial chunks {partial_chunks} | "
+                f"audio {processed_audio/60:.1f} min | wall {wall_seconds/60:.1f} min | "
+                f"realtime {summary['whisper_batch']['realtime_factor']}x | "
                 f"chars {fetcher.whisper_chars_run} | route {route_used} | remaining {len(remaining_rows)}"
                 + (f" | reason {skip_reason}" if skip_reason else "")
             )

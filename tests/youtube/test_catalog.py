@@ -154,3 +154,38 @@ def test_catalog_route_normalization_and_merge():
     assert merged2["v3"]["transcript_status"] == "pending"
     assert merged2["v3"]["transcript_reason"] == "no_captions"
     assert merged2["v3"]["route"] == "whisper"
+
+
+def test_catalog_keeps_audio_failure_fields():
+    assert normalize_catalog_row({})["audio_failure_count"] == 0
+    assert normalize_catalog_row({})["audio_failure_reason"] is None
+    assert normalize_catalog_row({"audio_failure_count": "2", "audio_failure_reason": "members_only"})[
+        "audio_failure_count"
+    ] == 2
+    existing = {
+        "v1": {
+            "video_id": "v1",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "audio_failure_count": 2,
+            "audio_failure_reason": "members_only",
+        }
+    }
+    merged, _ = merge_catalog(
+        existing,
+        [{"video_id": "v1", "title": "plain refresh", "transcript_status": "pending"}],
+    )
+    assert merged["v1"]["audio_failure_count"] == 2
+    assert merged["v1"]["audio_failure_reason"] == "members_only"
+    merged2, _ = merge_catalog(
+        existing,
+        [
+            {
+                "video_id": "v1",
+                "transcript_status": "pending",
+                "audio_failure_count": 3,
+                "audio_failure_reason": "members_only",
+            }
+        ],
+    )
+    assert merged2["v1"]["audio_failure_count"] == 3

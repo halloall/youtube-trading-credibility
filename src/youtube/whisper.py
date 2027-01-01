@@ -34,15 +34,26 @@ def resolve_ffmpeg() -> str:
     return candidate
 
 
-def extract_wav(audio_path: str | Path, wav_path: str | Path, *, max_seconds: float | None = None) -> Path:
-    """Convert any audio file to 16 kHz mono PCM WAV with ffmpeg.
+def extract_wav(
+    audio_path: str | Path,
+    wav_path: str | Path,
+    *,
+    max_seconds: float | None = None,
+    start_seconds: float = 0.0,
+) -> Path:
+    """Convert any audio file (or a slice) to 16 kHz mono PCM WAV with ffmpeg.
 
-    When ``max_seconds`` is set, only the first part of the audio is kept.
+    When ``max_seconds`` is set, at most that many seconds are kept; when
+    ``start_seconds`` is set, decoding starts at that offset.
     """
     ffmpeg = resolve_ffmpeg()
     wav = Path(wav_path)
     wav.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(audio_path)]
+    start = max(0.0, float(start_seconds or 0.0))
+    cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y"]
+    if start > 0:
+        cmd += ["-ss", f"{start:.3f}"]
+    cmd += ["-i", str(audio_path)]
     if max_seconds is not None and float(max_seconds) > 0:
         cmd += ["-t", f"{float(max_seconds):.3f}"]
     cmd += ["-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav)]
@@ -90,6 +101,7 @@ def transcribe_audio(
     language_hint: str | None = None,
     channel_lang: str | None = None,
     max_seconds: float | None = None,
+    start_seconds: float = 0.0,
     vad_filter: bool = WHISPER_VAD_FILTER,
     beam_size: int = WHISPER_BEAM_SIZE,
     condition_on_previous_text: bool = WHISPER_CONDITION_ON_PREVIOUS_TEXT,
@@ -107,10 +119,14 @@ def transcribe_audio(
     """
     workdir = Path(workdir)
     clipped = max_seconds is not None and float(max_seconds) > 0
+    start = max(0.0, float(start_seconds or 0.0))
+    extract_kwargs: dict = {"max_seconds": float(max_seconds) if clipped else None}
+    if start > 0:
+        extract_kwargs["start_seconds"] = start
     wav = extract_wav(
         audio_path,
         workdir / (Path(audio_path).stem + ".16k.wav"),
-        max_seconds=float(max_seconds) if clipped else None,
+        **extract_kwargs,
     )
     model = get_model(model_name, compute_type, cpu_threads)
     hint = None
@@ -121,6 +137,7 @@ def transcribe_audio(
             f"[whisper] transcribing {Path(audio_path).name} "
             f"(model={model_name}, compute={compute_type}, hint={hint}, "
             f"threads={int(cpu_threads) if cpu_threads else max(1, os.cpu_count() or 1)}, "
+            f"start={int(start) if start > 0 else 0}, "
             f"max_seconds={int(max_seconds) if clipped else 'full'})"
         )
     segments_iter, info = model.transcribe(
@@ -136,7 +153,13 @@ def transcribe_audio(
         text = (seg.text or "").strip()
         if not text:
             continue
-        segments.append({"start": round(float(seg.start), 3), "end": round(float(seg.end), 3), "text": text})
+        segments.append(
+            {
+                "start": round(start + float(seg.start), 3),
+                "end": round(start + float(seg.end), 3),
+                "text": text,
+            }
+        )
     plain = " ".join(seg["text"] for seg in segments).strip()
     detected = str(getattr(info, "language", "") or hint or "")
     if detected == "zh" and channel_lang in ("zh-Hans", "zh-Hant"):
@@ -151,12 +174,15 @@ def transcribe_audio(
         info_duration = None
     if info_duration is None and segments:
         info_duration = max(float(seg["end"]) for seg in segments)
+    chunk_seconds = None
     if clipped:
         partial = True
-        transcribed_seconds = min(info_duration or float(max_seconds), float(max_seconds))
+        chunk_seconds = min(info_duration or float(max_seconds), float(max_seconds))
+        transcribed_seconds = start + chunk_seconds
     else:
         partial = False
-        transcribed_seconds = info_duration
+        chunk_seconds = info_duration
+        transcribed_seconds = start + info_duration if info_duration is not None else None
     try:
         wav.unlink(missing_ok=True)
     except OSError:
@@ -166,5 +192,7 @@ def transcribe_audio(
         "segments": segments,
         "language": detected,
         "partial": partial,
+        "chunk_seconds": round(float(chunk_seconds), 3) if chunk_seconds is not None else None,
+        "start_seconds": round(start, 3),
         "transcribed_seconds": round(float(transcribed_seconds), 3) if transcribed_seconds is not None else None,
     }

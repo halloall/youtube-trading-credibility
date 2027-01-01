@@ -671,11 +671,11 @@ def test_fallback_order_both_audio_sources_fail_leaves_no_row(tmp_path, monkeypa
     assert fetcher._whisper_video("4a_80du_GCg", channel, row, fetcher.stats, first_request=False) == "unavailable"
     assert transcribe_calls == []
     assert not (data_dir / "transcripts").exists()
-    assert fetcher.catalog["4a_80du_GCg"]["transcript_status"] == "unavailable"
-    assert fetcher.catalog["4a_80du_GCg"]["transcript_reason"] == "audio_unavailable"
-    error_text = fetcher.catalog["4a_80du_GCg"]["transcript_error"]
-    assert "TLS error" in error_text
-    assert "2 tries" in error_text
+    # One failure is not terminal: the row stays queued with its failure count.
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "pending"
+    assert kept["audio_failure_count"] == 1
+    assert kept["audio_failure_reason"] == "audio_unavailable"
     assert fetcher.stats["webdl_errors"] == 1
     assert budget.run_requests == 1
     from youtube.webdl import load_usage
@@ -829,12 +829,22 @@ def test_members_only_proxy_error_marks_captions_blocked_row_terminal(tmp_path, 
     fetcher.catalog["4a_80du_GCg"].update(
         {"transcript_status": "failed", "transcript_reason": "captions_blocked", "route": "whisper"}
     )
-    outcome = fetcher.process_video("4a_80du_GCg", channel)
-    assert outcome == "unavailable"
+    # Three failures for the same permanent reason mark the row terminal.
+    assert fetcher.process_video("4a_80du_GCg", channel) == "unavailable"
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "failed"
+    assert kept["route"] == "whisper"
+    assert kept["audio_failure_count"] == 1
+    assert fetcher.process_video("4a_80du_GCg", channel) == "unavailable"
+    kept = fetcher.catalog["4a_80du_GCg"]
+    assert kept["transcript_status"] == "failed"
+    assert kept["audio_failure_count"] == 2
+    assert fetcher.process_video("4a_80du_GCg", channel) == "unavailable"
     assert transcribe_calls == []
     kept = fetcher.catalog["4a_80du_GCg"]
     assert kept["transcript_status"] == "unavailable"
     assert kept["transcript_reason"] == "members_only"
+    assert kept["audio_failure_count"] == 3
     assert kept["route"] is None
     assert "members-only" in kept["transcript_error"]
 

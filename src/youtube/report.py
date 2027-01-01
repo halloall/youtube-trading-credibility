@@ -15,12 +15,13 @@ from .catalog import catalog_path, catalog_sort_key, load_catalog
 from .constants import (
     WHISPER_LONG_VIDEO_SECONDS,
     WHISPER_MAX_CLIP_SECONDS,
+    WHISPER_PRIORITY_CHANNEL_IDS,
     WHISPER_REALTIME_FACTOR_DEFAULT,
     WEBDL_MONTHLY_SAFETY_MARGIN,
     WHISPER_STATUS_FILENAME,
     default_data_dir,
 )
-from .util import atomic_write_json, utcnow_iso
+from .util import atomic_write_json, parse_utc, utcnow_iso
 
 WHISPER_QUEUE_ROUTE = "whisper"
 # Size estimate for the audio download: 64 kbps audio only (~8 KB per second).
@@ -104,10 +105,24 @@ def whisper_duration_sort_key(row: dict) -> tuple:
     return (0 if known else 1, seconds, tuple(-ord(ch) for ch in published), str(row.get("video_id") or ""))
 
 
+def whisper_queue_sort_key(row: dict) -> tuple:
+    """Drain order: the five promoted channels first, then the rest, oldest first.
+
+    Rows without a usable upload date sort after dated rows inside their group.
+    """
+    channel_id = str(row.get("channel_id") or "")
+    promoted = 0 if channel_id in WHISPER_PRIORITY_CHANNEL_IDS else 1
+    published = row.get("published_at")
+    moment = parse_utc(published) if published else None
+    if moment is not None:
+        return (promoted, 0, moment.timestamp(), str(row.get("video_id") or ""))
+    return (promoted, 1, 0.0, str(row.get("video_id") or ""))
+
+
 def whisper_work_rows(catalog: dict[str, dict]) -> list[dict]:
-    """Remaining whisper queue rows in processing order: shortest first."""
+    """Remaining whisper queue rows in processing order: promoted channels first, oldest first."""
     rows = [row for row in catalog.values() if is_whisper_queue_row(row)]
-    rows.sort(key=whisper_duration_sort_key)
+    rows.sort(key=whisper_queue_sort_key)
     return rows
 
 
@@ -179,7 +194,7 @@ def build_whisper_queue(catalog: dict[str, dict], *, generated_at: str | None = 
     return {
         "generated_at": generated_at or utcnow_iso(),
         "route": WHISPER_QUEUE_ROUTE,
-        "order": "shortest_first",
+        "order": "promoted_first_oldest_first",
         "items": ordered_items,
         "audio_size_estimate": {
             "assumed_bitrate_kbps": WHISPER_AUDIO_KBPS,
@@ -241,18 +256,7 @@ def whisper_wall_window_too_small(
     wall_budget_seconds: float = 0.0,
     realtime_factor: float = 0.0,
 ) -> bool:
-    """True when the shortest eligible row alone cannot fit the wall window."""
-    if wall_budget_seconds <= 0 or realtime_factor <= 0:
-        return False
-    skip_ids = transcript_ids or set()
-    for row in queue_rows:
-        video_id = str(row.get("video_id") or "")
-        if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
-            continue
-        if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
-            continue
-        effective = float(whisper_effective_seconds(row) or 0)
-        return effective * float(realtime_factor) > float(wall_budget_seconds)
+    """Kept for compatibility: long rows are split into chunks, so a positive window fits."""
     return False
 
 
@@ -265,14 +269,13 @@ def plan_whisper_batch(
     wall_budget_seconds: float = 0.0,
     realtime_factor: float = 0.0,
 ) -> tuple[list[dict], float]:
-    """Select the next whisper batch from shortest-first queue rows.
+    """Select the next whisper batch in drain order (promoted first, then oldest).
 
-    Skips rows already in the transcript index or outside the selected channels.
-    Adds videos until the next one would push effective audio past the audio cap
-    (``budget_seconds``) or the wall window (``wall_budget_seconds`` divided by the
-    measured ``realtime_factor``).  A row that alone cannot fit the wall window is
-    never started; returns ([], 0.0) so the caller can report wall_window_too_small.
-    Returns (rows, effective_seconds).
+    Skips rows already done, already unavailable, outside route whisper or outside
+    the selected channels.  The returned audio total counts the planned part of the
+    last row, which may be a chunk of a long video.  The runner splits that row at
+    the wall/audio budget, saves its progress, and resumes it on the next run.
+    Returns (rows, planned_effective_seconds).
     """
     skip_ids = transcript_ids or set()
     planned: list[dict] = []
@@ -282,22 +285,36 @@ def plan_whisper_batch(
         wall_budget_seconds=wall_budget_seconds,
         realtime_factor=realtime_factor,
     )
-    wall_enabled = bool(wall_budget_seconds and wall_budget_seconds > 0 and realtime_factor and realtime_factor > 0)
     for row in queue_rows:
         video_id = str(row.get("video_id") or "")
         if not video_id or video_id in skip_ids or row.get("transcript_status") == "ok":
             continue
+        if row.get("transcript_status") not in ("pending", "failed"):
+            continue
+        if row.get("route") != WHISPER_QUEUE_ROUTE:
+            continue
         if channel_ids is not None and str(row.get("channel_id") or "") not in channel_ids:
             continue
-        effective = float(whisper_effective_seconds(row) or 0)
-        if wall_enabled and (total + effective) * float(realtime_factor) > float(wall_budget_seconds):
-            if not planned:
-                return [], 0.0
+        remaining = audio_budget - total if audio_budget > 0 else None
+        if remaining is not None and remaining <= 0:
             break
-        if audio_budget > 0 and planned and total + effective > audio_budget:
+        effective = whisper_effective_seconds(row)
+        if effective is None:
+            # Unknown duration: give this row the rest of the window (it is the last row in this batch).
+            planned.append(row)
+            if remaining is not None:
+                total += remaining
+            break
+        known_effective = float(effective)
+        if remaining is not None and known_effective > remaining:
+            # A long row at the head (or after shorter rows) is split to fit the window.
+            planned.append(row)
+            total += remaining
             break
         planned.append(row)
-        total += effective
+        total += known_effective
+        if remaining is not None and total >= audio_budget:
+            break
     return planned, total
 
 
@@ -340,8 +357,10 @@ def whisper_status_payload(
         "realtime_factor": batch.get("realtime_factor"),
         "chars_written": int(batch.get("chars_written") or 0),
         "partial_transcripts": int(batch.get("partial_transcripts") or 0),
+        "partial_chunks": int(batch.get("partial_chunks") or 0),
         "route_used": batch.get("route_used") or "none",
         "max_audio_minutes": batch.get("max_audio_minutes"),
+        "audio_budget_minutes": batch.get("audio_budget_minutes"),
         "max_wall_minutes": batch.get("max_wall_minutes"),
         "realtime_factor_used": batch.get("realtime_factor_used"),
         "planned_audio_minutes": batch.get("planned_audio_minutes"),
@@ -351,9 +370,19 @@ def whisper_status_payload(
 
 
 def write_whisper_status(data_dir: str | Path, payload: dict) -> Path:
-    """Write data_dir/whisper_status.json (compact JSON)."""
+    """Write data_dir/whisper_status.json (compact JSON), keeping unrelated blocks.
+
+    Existing keys that the whisper payload does not own (for example
+    ``free_caption_apis``) are preserved.  A run with no measured timing keeps the
+    last non-null ``realtime_factor`` so the next batch does not size against the
+    fallback by mistake.
+    """
     target = Path(data_dir) / WHISPER_STATUS_FILENAME
-    atomic_write_json(target, payload, indent=None)
+    existing = read_whisper_status(data_dir)
+    merged = {**existing, **payload}
+    if payload.get("realtime_factor") is None and existing.get("realtime_factor") is not None:
+        merged["realtime_factor"] = existing["realtime_factor"]
+    atomic_write_json(target, merged, indent=None)
     return target
 
 
@@ -378,7 +407,7 @@ def update_whisper_status(data_dir: str | Path, fields: dict) -> Path:
 
 
 def write_whisper_queue(data_dir: str | Path, catalog: dict[str, dict]) -> Path:
-    """Write the remaining whisper queue (shortest first) to data_dir/whisper_queue.json.
+    """Write the remaining whisper queue (promoted first, then oldest) to data_dir/whisper_queue.json.
 
     Compact JSON keeps the file small (it is rewritten after every transcript).
     """

@@ -170,11 +170,11 @@ def test_whisper_queue_keeps_route_whisper_rows_and_excludes_terminal_rows():
     assert is_whisper_queue_row(catalog["vMid"]) is True
     assert whisper_effective_seconds(catalog["vLong"]) == 45 * 60
     rows = whisper_work_rows(catalog)
-    assert [row["video_id"] for row in rows] == ["vMid", "vLong"]
+    assert [row["video_id"] for row in rows] == ["vLong", "vMid"]
     queue = build_whisper_queue(catalog, generated_at="2026-12-29T00:00:00Z")
-    assert queue["order"] == "shortest_first"
-    assert [item["video_id"] for item in queue["items"]] == ["vMid", "vLong"]
-    assert queue["items"][-1]["partial_clip_seconds"] == 45 * 60
+    assert queue["order"] == "promoted_first_oldest_first"
+    assert [item["video_id"] for item in queue["items"]] == ["vLong", "vMid"]
+    assert queue["items"][0]["partial_clip_seconds"] == 45 * 60
     assert queue["items"][0]["route"] == "whisper"
     assert queue["items"][0]["transcript_reason"] == "no_captions"
     assert queue["totals"]["videos"] == 2
@@ -199,35 +199,57 @@ def test_write_whisper_queue_updates_file(tmp_path):
     assert [item["video_id"] for item in data["items"]] == ["v1"]
 
 
-def test_whisper_order_prefers_shorter_effective_audio():
+def test_whisper_order_promoted_channels_first_then_oldest():
+    from youtube.constants import WHISPER_PRIORITY_CHANNEL_IDS
     from youtube.report import whisper_work_rows
 
+    promoted = WHISPER_PRIORITY_CHANNEL_IDS[0]
     catalog = {
-        "vThreeHour": {
-            "video_id": "vThreeHour",
-            "channel_id": "UCa",
+        "vNewPromoted": {
+            "video_id": "vNewPromoted",
+            "channel_id": promoted,
             "transcript_status": "pending",
             "route": "whisper",
-            "duration": 10800,  # clipped to 45 min
-            "published_at": "2026-12-05T00:00:00Z",
+            "duration": 100,
+            "published_at": "2026-12-20T00:00:00Z",
         },
-        "vTwoHour": {
-            "video_id": "vTwoHour",
-            "channel_id": "UCa",
+        "vOldPromoted": {
+            "video_id": "vOldPromoted",
+            "channel_id": promoted,
             "transcript_status": "pending",
             "route": "whisper",
-            "duration": 7200,  # clipped to 45 min
-            "published_at": "2026-12-06T00:00:00Z",
-        },
-        "vShort": {
-            "video_id": "vShort",
-            "channel_id": "UCa",
-            "transcript_status": "pending",
-            "route": "whisper",
-            "duration": 200,
+            "duration": 3600,
             "published_at": "2026-12-01T00:00:00Z",
+        },
+        "vOldOther": {
+            "video_id": "vOldOther",
+            "channel_id": "UCother",
+            "transcript_status": "pending",
+            "route": "whisper",
+            "duration": 50,
+            "published_at": "2025-01-01T00:00:00Z",
+        },
+        "vDonePromoted": {
+            "video_id": "vDonePromoted",
+            "channel_id": promoted,
+            "transcript_status": "ok",
+            "route": "whisper",
+            "duration": 50,
+            "published_at": "2024-01-01T00:00:00Z",
+        },
+        "vUnavailablePromoted": {
+            "video_id": "vUnavailablePromoted",
+            "channel_id": promoted,
+            "transcript_status": "unavailable",
+            "transcript_reason": "members_only",
+            "route": None,
+            "duration": 50,
+            "published_at": "2024-01-01T00:00:00Z",
         },
     }
     rows = whisper_work_rows(catalog)
-    # Shortest effective audio first; clipped long videos tie and fall back to newest.
-    assert [row["video_id"] for row in rows] == ["vShort", "vTwoHour", "vThreeHour"]
+    assert [row["video_id"] for row in rows] == [
+        "vOldPromoted",
+        "vNewPromoted",
+        "vOldOther",
+    ]

@@ -333,24 +333,60 @@ def test_wall_window_cap_sizes_batch_from_measured_rtf_and_resumes(tmp_path, mon
     assert summary2["whisper_batch"]["remaining"] == 0
 
 
-def test_wall_window_too_small_skips_batch_without_starting(tmp_path, monkeypatch):
-    rows = [_row("vid1", duration=120)]
+def test_small_wall_window_splits_row_into_chunks_and_resumes(tmp_path, monkeypatch):
+    rows = [_row("vid1", duration=180)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
     (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
-    calls: list[str] = []
-    monkeypatch.setattr(
-        runner_mod,
-        "transcribe_audio",
-        lambda audio_path, workdir, **kwargs: calls.append(Path(audio_path).stem) or _fake_result(),
-    )
-    summary, exit_code = _run(tmp_path, channels_file, whisper_max_wall_minutes=0.5, resume=True)
+    calls: list[tuple[float, float | None]] = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        start = float(kwargs.get("start_seconds", 0.0) or 0.0)
+        limit = kwargs.get("max_seconds")
+        calls.append((start, limit))
+        chunk = min(180.0 - start, float(limit)) if limit is not None else 180.0 - start
+        text = f"chunk {int(start)}"
+        return {
+            "text": text,
+            "segments": [{"start": start, "end": start + chunk, "text": text}],
+            "language": "en",
+            "partial": limit is not None,
+            "chunk_seconds": chunk,
+            "transcribed_seconds": start + chunk,
+        }
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+
+    # 1 min wall / 0.5 rtf = 120 audio s, minus 30 s download reserve = 60 s chunk.
+    summary, exit_code = _run(tmp_path, channels_file, whisper_max_wall_minutes=1.0, resume=True)
     assert exit_code == 0
-    assert summary["status"] == "skipped"
-    assert summary["skip_reason"] == "wall_window_too_small"
-    assert summary["whisper_batch"]["videos_done"] == 0
-    assert summary["whisper_batch"]["remaining"] == 1
-    assert calls == []
+    assert len(calls) == 1
+    assert calls[0][0] == 0.0 and calls[0][1] == pytest.approx(60.0, abs=0.05)
+    batch = summary["whisper_batch"]
+    assert batch["videos_done"] == 0
+    assert batch["partial_chunks"] == 1
+    assert batch["audio_minutes"] == 1.0
+    assert batch["remaining"] == 1
+    part = json.loads((tmp_path / "whisper_parts" / "vid1.json").read_text(encoding="utf-8"))
+    assert part["next_start_seconds"] == pytest.approx(60.0, abs=0.05)
+    assert len(part["segments"]) == 1
+    assert load_all_transcripts(tmp_path) == []
+
+    # The audio stays cached; the next run continues from 60 s and finishes.
+    client.downloads.clear()
+    summary2, exit_code2 = _run(tmp_path, channels_file, whisper_max_wall_minutes=1.0, resume=True)
+    assert exit_code2 == 0
+    assert len(calls) == 2
+    assert calls[1][0] == pytest.approx(60.0, abs=0.05)
+    assert calls[1][1] == pytest.approx(120.0, abs=0.05)
+    assert summary2["whisper_batch"]["videos_done"] == 1
+    assert summary2["whisper_batch"]["remaining"] == 0
     assert client.downloads == []
+    assert not (tmp_path / "whisper_parts" / "vid1.json").exists()
+    transcripts = load_all_transcripts(tmp_path)
+    assert len(transcripts) == 1
+    assert transcripts[0]["transcribed_seconds"] == pytest.approx(180.0)
+    assert len(transcripts[0]["segments"]) == 2
+    assert transcripts[0]["text"].startswith("chunk 0 chunk 5")
 
 
 def test_wall_guard_stops_before_next_row_when_window_is_used(tmp_path, monkeypatch):
@@ -578,6 +614,60 @@ def test_both_audio_routes_failing_whole_batch_ends_as_skipped(tmp_path, monkeyp
     assert status["route_used"] == "none"
 
 
+def test_write_whisper_status_keeps_free_caption_block_and_last_rtf(tmp_path):
+    from youtube.report import read_whisper_status, whisper_status_payload, write_whisper_status
+
+    write_whisper_status(
+        tmp_path,
+        {
+            "realtime_factor": 0.42,
+            "free_caption_apis": {"queue_before": 195, "queue_after": 192},
+        },
+    )
+    write_whisper_status(
+        tmp_path,
+        whisper_status_payload(
+            {
+                "status": "skipped",
+                "skip_reason": "audio_routes_failed",
+                "whisper_batch": {"realtime_factor": None, "remaining": 192},
+            },
+            run_id="1",
+        ),
+    )
+    kept = read_whisper_status(tmp_path)
+    assert kept["status"] == "skipped"
+    assert kept["realtime_factor"] == 0.42
+    assert kept["free_caption_apis"] == {"queue_before": 195, "queue_after": 192}
+    write_whisper_status(
+        tmp_path,
+        whisper_status_payload(
+            {
+                "status": "ok",
+                "whisper_batch": {"realtime_factor": 0.2, "remaining": 190},
+            },
+            run_id="2",
+        ),
+    )
+    latest = read_whisper_status(tmp_path)
+    assert latest["realtime_factor"] == 0.2
+    assert latest["free_caption_apis"] == {"queue_before": 195, "queue_after": 192}
+
+
+def test_whisper_source_disables_paid_webdl_audio(tmp_path):
+    client, budget, info = runner_mod._setup_webdl(
+        tmp_path,
+        source="whisper",
+        max_requests=25,
+        monthly_cap=500,
+        api_key="test-key",
+        log=lambda message: None,
+    )
+    assert client is None and budget is None
+    assert info["enabled"] is False
+    assert "proxy audio route only" in info["disabled_reason"]
+
+
 def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     import yaml
 
@@ -599,6 +689,7 @@ def test_backfill_workflow_has_4_hourly_schedule_and_single_job_concurrency():
     assert "schedule' && '90'" in script
     assert "schedule' && '30'" in script
     assert "--webdl-max-requests" in script and "'439'" not in script
+    assert "inputs.source == 'whisper'" in script
     assert "--webdl-monthly-cap" in script and "'500'" in script
     inputs = triggers["workflow_dispatch"]["inputs"]
     assert "whisper_max_wall_minutes" in inputs

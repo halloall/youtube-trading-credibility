@@ -27,6 +27,8 @@ CATALOG_FIELDS = (
     "transcript_reason",
     "transcript_error",
     "route",
+    "audio_failure_count",
+    "audio_failure_reason",
     "fetched_at",
     "updated_at",
 )
@@ -78,13 +80,20 @@ def normalize_catalog_row(row: dict) -> dict:
         out[field] = row.get(field)
 
     out["video_id"] = str(out.get("video_id") or "").strip()
-    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "transcript_error", "route", "fetched_at", "updated_at"):
+    for field in ("channel_id", "channel_name", "title", "url", "language", "transcript_source", "transcript_reason", "transcript_error", "route", "audio_failure_reason", "fetched_at", "updated_at"):
         if out.get(field) is not None:
             out[field] = str(out[field]).strip()
         if out.get(field) == "":
-            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "transcript_error", "route", "fetched_at", "updated_at") else ""
+            out[field] = None if field in ("language", "transcript_source", "transcript_reason", "transcript_error", "route", "audio_failure_reason", "fetched_at", "updated_at") else ""
     if out.get("transcript_error"):
         out["transcript_error"] = out["transcript_error"][:500]
+    if out.get("audio_failure_reason"):
+        out["audio_failure_reason"] = out["audio_failure_reason"][:60]
+    try:
+        failure_count = int(out.get("audio_failure_count") or 0)
+    except (TypeError, ValueError):
+        failure_count = 0
+    out["audio_failure_count"] = max(0, failure_count)
 
     out["published_at"] = to_utc_iso(out.get("published_at")) if out.get("published_at") else None
     out["fetched_at"] = to_utc_iso(out.get("fetched_at")) if out.get("fetched_at") else None
@@ -199,6 +208,9 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
         vid = row["video_id"]
         if not vid:
             continue
+        incoming_has_failure_fields = any(
+            key in raw for key in ("audio_failure_count", "audio_failure_reason")
+        )
         if vid not in merged:
             if not row.get("updated_at"):
                 row["updated_at"] = now
@@ -236,6 +248,9 @@ def merge_catalog(existing: dict[str, dict], incoming: Iterable[dict]) -> tuple[
                 # (for example route whisper on pending/no_captions, cleared again on ok).
                 cur["transcript_reason"] = row.get("transcript_reason") or None
                 cur["route"] = row.get("route") if row.get("route") in TRANSCRIPT_ROUTES else None
+        if incoming_has_failure_fields:
+            cur["audio_failure_count"] = row.get("audio_failure_count") or 0
+            cur["audio_failure_reason"] = row.get("audio_failure_reason") or None
         if row.get("updated_at"):
             cur["updated_at"] = row["updated_at"]
 

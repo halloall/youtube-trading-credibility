@@ -70,6 +70,19 @@ WHISPER_MAX_WALL_MINUTES_DEFAULT = 5.0
 WHISPER_REALTIME_FACTOR_DEFAULT = 0.3
 WHISPER_STATUS_FILENAME = "whisper_status.json"
 WHISPER_MAX_CONSECUTIVE_AUDIO_FAILURES = 3
+# A permanent audio/video failure gets this many attempts before the row is
+# marked unavailable with that reason and leaves the whisper queue.
+WHISPER_PERMANENT_FAILURE_LIMIT = 3
+PERMANENT_AUDIO_FAILURE_REASONS = ("members_only", "age_restricted", "video_unavailable", "no_audio_stream")
+# Promoted channels whose whisper rows go first (order within the group is oldest first).
+WHISPER_PRIORITY_CHANNEL_IDS = (
+    "UCLIFrck8EUhjRySvJAALa9Q",  # 已泰
+    "UC6WClMPoj6kuZCG556SWnBg",  # Laofeng Trading
+    "UC3z9dDPBBClk-9IJJlXuMQg",  # Financial Wisdom
+    "UCwIsRM8qBXobpAnzVJ0c4IQ",  # Data Trader
+    "UCGTDHRerNo4eIyaliexDxtA",  # 交易倫 - AT
+)
+WHISPER_PARTS_DIRNAME = "whisper_parts"
 # Keep this many requests of the monthly savenow cap unused as a safety margin.
 WEBDL_MONTHLY_SAFETY_MARGIN = 20
 
