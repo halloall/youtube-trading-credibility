@@ -14,12 +14,20 @@ RESULTS_INDEX = ROOT / "data" / "backtest" / "results_index.parquet"
 
 TRADE_COUNT_RE = re.compile(r"\*\*Trade count:\*\*\s*(\d+)\s+trades")
 PF_RE = re.compile(r"profit factor\s+([0-9.]+|inf|n/a)\s+at 5 bp per side")
+PRIMARY_TRADES_RE = re.compile(r"\*\*Primary run \(5 bp per side\):\*\*\s*(\d+)\s+trades")
+PRIMARY_PF_RE = re.compile(r"\*\*Primary run \(5 bp per side\):\*\*[^\n]*?profit factor\s+([0-9.]+|inf|n/a)")
 
 
 def _row_cells(text: str, label: str) -> list[str]:
-    for line in text.splitlines():
-        if line.startswith(f"| {label}"):
-            return [cell.strip() for cell in line.strip().strip("|").split("|")]
+    labels = [label]
+    if label == "5 bp (headline)":
+        labels.append("5 bp + 1 tick (headline)")
+    elif label == "2 bp (optimistic)":
+        labels.append("2 bp + 1 tick (optimistic)")
+    for wanted in labels:
+        for line in text.splitlines():
+            if line.startswith(f"| {wanted}"):
+                return [cell.strip() for cell in line.strip().strip("|").split("|")]
     raise AssertionError(f"missing cost row: {label}")
 
 
@@ -50,7 +58,7 @@ def test_every_done_spec_has_rule_card_and_matching_metrics():
         assert _match_pf(row_5bp[2], row["profit_factor_5bp"]), claim_id
         assert _match_pf(row_2bp[2], row["profit_factor_2bp"]), claim_id
 
-        trade_match = TRADE_COUNT_RE.search(text)
-        pf_match = PF_RE.search(text)
+        trade_match = TRADE_COUNT_RE.search(text) or PRIMARY_TRADES_RE.search(text)
+        pf_match = PF_RE.search(text) or PRIMARY_PF_RE.search(text)
         assert trade_match and int(trade_match.group(1)) == int(row["trades"]), claim_id
         assert pf_match and _match_pf(pf_match.group(1), row["profit_factor_5bp"]), claim_id

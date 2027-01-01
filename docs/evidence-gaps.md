@@ -12,10 +12,10 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Too little evidence channels | 34 |
 | Extracted claims (tracked channels) | 18685 |
 | Testable claims extracted | 876 |
-| Claims with a rule card (markdown cards) | 431 |
-| Rule cards that produced a counted tested result | 137 |
-| Blocked rule cards (markdown cards) | 231 |
-| Blocked specs (all blocked rule units) | 232 |
+| Claims with a rule card (markdown cards) | 439 |
+| Rule cards that produced a counted tested result | 139 |
+| Blocked rule cards (markdown cards) | 237 |
+| Blocked specs (all blocked rule units) | 238 |
 | Blocked specs without a markdown card page | 1 |
 | Channels with 2 counted rules (1 rule short of 3) | 9 |
 | Channels with 1 counted rule (2 rules short) | 4 |
@@ -151,7 +151,7 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | 美股大数据 | Too little evidence | gray | 86 | 0 | 0 | 0 | 0 | 0 | 10 |
 | Algorithmic Trading With Jeff Swanson | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Critical Trading | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| 投机实验室 | Main | black | 1859 | 555 | 140 | 36 | 92 | 92 | 147 |
+| 投机实验室 | Main | black | 1859 | 555 | 148 | 38 | 98 | 98 | 147 |
 | Algomatic Trading Database | Main | black | 409 | 34 | 14 | 5 | 8 | 8 | 25 |
 | Day Trading Geek | Too little evidence | gray | 765 | 2 | 0 | 0 | 0 | 0 | 57 |
 | Pursuit of Edge | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
@@ -182,9 +182,9 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **18685** | **876** | **431** | **137** | **231** | **232** | **1770** |
+| **Total** | | | **18685** | **876** | **439** | **139** | **237** | **238** | **1770** |
 
-Note: the repo has 432 specs on tracked channels: 198 done (of which 137 counted tested results), 2 no signal and 232 blocked. The 431 markdown rule cards split into done/blocked/no-signal; 231 blocked cards plus 1 blocked specs without a card page make the 232 blocked specs below.
+Note: the repo has 440 specs on tracked channels: 200 done (of which 139 counted tested results), 2 no signal and 238 blocked. The 439 markdown rule cards split into done/blocked/no-signal; 237 blocked cards plus 1 blocked specs without a card page make the 238 blocked specs below.
 
 ## Blocked rule cards by reason
 
@@ -193,18 +193,18 @@ Reason groups use the headings and review wording already in `docs/backtest-stat
 | Reason group | Blocked specs | Blocked rule cards | Channels |
 | --- | ---: | ---: | --- |
 | Missing engine block or indicator definition | 50 | 50 | 投机实验室 (28); The Rumers (9); Algomatic Trading Database (6); Quantified Strategies (3); 罗尼交易指南 (2); PyQuant News (1); Whitman Trading (1) |
-| No executable entry action | 32 | 31 | 投机实验室 (12); 已泰 (5); The Rumers (4); Whitman Trading (4); Quantified Strategies (3); 罗尼交易指南 (3); Financial Wisdom (1) |
+| No executable entry action | 35 | 34 | 投机实验室 (15); 已泰 (5); The Rumers (4); Whitman Trading (4); Quantified Strategies (3); 罗尼交易指南 (3); Financial Wisdom (1) |
 | Mechanical rule missing a numeric threshold, period, stop or target | 29 | 29 | Quantified Strategies (23); 投机实验室 (4); Algomatic Trading Database (1); The Rumers (1) |
 | Needs paid data | 28 | 28 | 投机实验室 (14); Quantified Strategies (13); PyQuant News (1) |
-| Ambiguous timeframe | 25 | 25 | The Rumers (12); 投机实验室 (8); The Inner Circle Trader (2); Financial Wisdom (1); Trade with Pat (1); 罗尼交易指南 (1) |
+| Ambiguous timeframe | 26 | 26 | The Rumers (12); 投机实验室 (9); The Inner Circle Trader (2); Financial Wisdom (1); Trade with Pat (1); 罗尼交易指南 (1) |
 | Discretionary commentary, narrative, summary or portfolio example | 20 | 20 | Quantified Strategies (8); 罗尼交易指南 (6); 投机实验室 (5); Algomatic Trading Database (1) |
 | Missing executable exit or target definition | 17 | 17 | Quantified Strategies (7); 投机实验室 (6); 罗尼交易指南 (3); The Rumers (1) |
+| Missing asset or direction | 9 | 9 | 投机实验室 (3); Quantified Strategies (2); The Inner Circle Trader (1); The Rumers (1); 已泰 (1); 老冯交易 \| Laofeng Trading (1) |
 | Missing scan-universe policy fields | 9 | 9 | 投机实验室 (6); The Rumers (3) |
-| Missing asset or direction | 8 | 8 | Quantified Strategies (2); 投机实验室 (2); The Inner Circle Trader (1); The Rumers (1); 已泰 (1); 老冯交易 \| Laofeng Trading (1) |
 | Stored data plus engine/rule value both missing | 8 | 8 | The Rumers (5); 投机实验室 (3) |
-| No stored price data | 5 | 5 | 投机实验室 (4); 罗尼交易指南 (1) |
+| No stored price data | 6 | 6 | 投机实验室 (5); 罗尼交易指南 (1) |
 | Buy-and-hold exit convention | 1 | 1 | PyQuant News (1) |
-| **Total** | **232** | **231** | |
+| **Total** | **238** | **237** | |
 
 ## Too little evidence: distance to 3 counted rules and cheapest step
 

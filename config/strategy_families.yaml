@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 432
-  done: 198
+  specs: 440
+  done: 200
   no_signal: 2
-  blocked: 232
-  families: 112
-  rule_families: 108
+  blocked: 238
+  families: 114
+  rule_families: 110
   blocked_families: 4
   rule_cards_read: 16840
-  rule_cards_matched: 431
-  variable_entries: 940
-  numeric_variables: 427
+  rule_cards_matched: 439
+  variable_entries: 957
+  numeric_variables: 434
   free_variables: 69
   numeric_free_variables: 15
 families:
@@ -10133,6 +10133,130 @@ families:
     - 2.0
     members:
       b197b088eb6d3014: 2.0
+- id: breakout-none-signal-bar-extreme-r-ladder-1d-both-04cd9b1d
+  kind: rule
+  name: Breakout with no separate exit block (1d, both)
+  rule: Trade long and short on 1d bars when breakout fires; there is no separate exit signal; stop at the signal-bar extreme;
+    take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: breakout
+    filters: []
+    entry_blocks:
+    - breakout
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 1d
+    direction: both
+  members:
+  - 112753a266df1794
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: 112753a266df1794
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      tick_value: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '1900-01-01T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: breakout
+      basis: 'Cluster representative rule: 跌破以后再出的信号基本是亏钱的 第三步是等进场信号 价格要先回落到前一天的价值区里 影线碰到也算 Plain default 20-bar breakout
+        lookback when the claim gives no number.'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: 2026-11-20.'
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    rule_source: mixed
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: no_leverage
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=ZGjR6tzCJa8
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: 最低点就是结构低点 价格跌破前一天价值区的下沿不要紧 但跌破结构低点 这一轮就作废了 因为他测过 Plain default: signal-bar
+        extreme stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 Plain default target: 2R
+        because the claim gives a relative price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 1d
+    title: 用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！
+    venue: yahoo
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: QQQ
+    values:
+    - QQQ
+    members:
+      112753a266df1794: QQQ
+  - name: entry.breakout.level
+    default: low
+    values:
+    - low
+    members:
+      112753a266df1794: low
+  - name: entry.breakout.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      112753a266df1794: 20
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      112753a266df1794: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      112753a266df1794: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      112753a266df1794: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      112753a266df1794: 2.0
 - id: breakout-none-signal-bar-extreme-r-ladder-1d-short-ce97eb1c
   kind: rule
   name: Breakout with no separate exit block (1d, short)
@@ -16719,6 +16843,152 @@ families:
     - 2.0
     members:
       45e03c54e4d4f62c: 2.0
+- id: pullback-none-signal-bar-extreme-r-ladder-4h-long-75528b40
+  kind: rule
+  name: Pullback entry with no separate exit block (4h, long)
+  rule: Go long on 4h bars when pullback entry fires; there is no separate exit signal; stop at the signal-bar extreme; take
+    profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: pullback
+    filters: []
+    entry_blocks:
+    - pullback
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 4h
+    direction: long
+  members:
+  - bf5eb1791572f10f
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: bf5eb1791572f10f
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1.0
+      tick_size: 0.01
+      tick_value: 0.01
+      cost_bps_side: 5.0
+    data:
+      start: '2017-08-17T00:00:00Z'
+      end: null
+    direction_source: inferred
+    entry:
+    - block: pullback
+      basis: 'Cluster representative rule: 就是在结构回调中找到入场信号 进入交易的第一步是确认趋势结构 判断趋势是不是延续或反转 取决于结构是否被破坏 Plain default nearest swing
+        support/resistance with a 20-bar lookback.'
+    exit: []
+    notes:
+    - Generated automatically from the top claim cluster representative.
+    - 'Cluster repeat_count: 2.'
+    - 'Source videos: 1; latest claim date: unknown.'
+    - Breakout and pullback were stated together; kept the pullback resume entry.
+    - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
+    - Target uses a relative price level; plain default 2R target used in basis.
+    rule_source: mixed
+    side: long
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: spot_1x
+      max_leverage: 1.0
+    source_type: video
+    source_url: https://www.youtube.com/watch?v=3Xfb-U-E5iQ
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Cluster representative stop rule: 每一人认为 通常市场会先扫掉外部的流动性 清除一批止损 然后再回到内部流动性给出交易机会 小时间周期的作用 Plain default: signal-bar
+        extreme stop (the claim gives no exact executable numeric price level).'
+    target:
+      block: r_ladder
+      basis: 'Cluster representative target rule: 直损要放在被扫的高点或低点之外 指营的第一目标总是大时间周期的外部流动性 也就是前一个波段的高点或低点 Plain default target:
+        2R because the claim gives a relative price level, not an executable fixed target.'
+      legs:
+      - {}
+    timeframe: 4h
+    title: '从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略'
+    venue: binance_btc
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    members:
+      bf5eb1791572f10f: BTC-USD
+  - name: entry.pullback.level
+    default: auto
+    values:
+    - auto
+    members:
+      bf5eb1791572f10f: auto
+  - name: entry.pullback.lookback
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      bf5eb1791572f10f: 20
+  - name: entry.pullback.ma_period
+    default: 20
+    values:
+    - 20
+    range:
+    - 20
+    - 20
+    members:
+      bf5eb1791572f10f: 20
+  - name: entry.pullback.ma_type
+    default: sma
+    values:
+    - sma
+    members:
+      bf5eb1791572f10f: sma
+  - name: entry.pullback.target
+    default: level
+    values:
+    - level
+    members:
+      bf5eb1791572f10f: level
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      bf5eb1791572f10f: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      bf5eb1791572f10f: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      bf5eb1791572f10f: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 2.0
+    values:
+    - 2.0
+    range:
+    - 2.0
+    - 2.0
+    members:
+      bf5eb1791572f10f: 2.0
 - id: rsi-cross-rsi-exit-signal-bar-extreme-none-weekly-long-5702eaa8
   kind: rule
   name: RSI level cross with the RSI exit level (weekly, long)
@@ -18307,6 +18577,7 @@ families:
   - 20b226096625e9ae
   - 21d287080f1fc529
   - 22114ca0e58188ff
+  - 2394bc67b18b7e39
   - 23ab820e82e2e962
   - 24079844098813ae
   - 25df7b25bb46ab8f
@@ -18404,6 +18675,7 @@ families:
   - 977cced420f866c0
   - 97b185bb14f4d296
   - 981f993b53252bfe
+  - 99bbc62da4f8d46e
   - 9ba4ba09b0d19c74
   - 9cf3bd72ebe969ea
   - 9d0617ff3d1b389d
@@ -18428,7 +18700,9 @@ families:
   - b998bd3bfdc8412c
   - b9e4267e3ba95657
   - ba1d93ebe1fd19db
+  - bcd863156adcee88
   - bf41de2ae5001ed0
+  - bf497850a62a8caa
   - c1b5c8050ffccf71
   - c3032ba381a1b763
   - c3533c6ccf4afa5a
@@ -18443,6 +18717,7 @@ families:
   - ccf613cd5d54e205
   - ce1d765fa6135c04
   - d0257dfadc332837
+  - d1017bbd67f6c7a7
   - d107a6244f95cd06
   - d30d097c57720926
   - d5bd66e125fa8865
@@ -18480,7 +18755,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 208
+    blocked: 213
   fixed:
     blocker: rule
     status: blocked
@@ -19030,6 +19305,18 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/pullback-trading-strategies
       title: 57 Pullback Trading Strategies for Buying Weakness
+    2394bc67b18b7e39:
+      blocked_reason: Direction is missing and cannot be inferred from the entry rule.
+      channel: 投机实验室
+      claim_id: 2394bc67b18b7e39
+      notes:
+      - 结果大多都站不住 活下来的只有Fabio的IVB策略 IVB策略就是开盘区间突破 他说大家认识他 也都是因为这一套 现在他主要拿它定当天的方向 再看大单真实成交了多少 也就是用订单流来挑进场的位置 纽约开盘后的半小时 是一天里成交最多的一场多空之战
+        先突破哪一边 就说明哪一方赢了这一仗 当天往往会往这边走 纽约九点半开盘 对应北京时间晚上九点半 大约十一月到三月美国冬令时 是十点半 等开盘后的三十分钟走完 标出这半小时的最高点和最低点 再从这个最高点拉到最低点 画一个成交量分布
+        成交量分布就是把每个价位成交了多少横着画出来
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=EucLjn0Wdnw
+      title: 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！
     23ab820e82e2e962:
       blocked_reason: '2027-01-01: The post states a three-day RSI study with a next-open entry and a close-based recovery
         exit, but gives neither the oversold entry threshold nor the recovery exit level.'
@@ -20421,6 +20708,19 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    99bbc62da4f8d46e:
+      blocked_reason: No existing backtest exit condition matches the claim target rule (close).
+      channel: 投机实验室
+      claim_id: 99bbc62da4f8d46e
+      direction_source: inferred
+      notes:
+      - 第三步是定止损 进场之前就得想好 价格到哪就说明你看错了 这个价要具体到数字 比如在一百美元的支撑上买 收盘跌回一百下面就走 不能是感觉不对再说 也不能是跌多了再走 很多人单子一亏 就开始跟自己商量 价格一会儿说不定还会涨回来
+        然后就把止损往下挪 或者再买一点摊低成本 小亏就这么变成了大亏 所以止损在进场前就定死 到了就走 不在单子里讨价还价 判断跌没跌破 他也是看收盘价 不看盘中 因为盘中价格常常会扎穿这条线又弹回来 这不算真的跌破 影线扎下去可以
+        但收盘收下去就不行 收下去这一刻起就当这条线已经破了
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=yk5BM95J5YY
+      title: 传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！
     9ba4ba09b0d19c74:
       blocked_reason: '2027-01-01: The quote states a 5-day hold after inclusion and the context gives the entry rules, but
         the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.'
@@ -20759,6 +21059,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=BEyGeWTbK_Y
       title: '交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易'
+    bcd863156adcee88:
+      blocked_reason: Entry sentence describes market behavior but gives no executable buy or sell action.
+      channel: 投机实验室
+      claim_id: bcd863156adcee88
+      direction_source: inferred
+      notes:
+      - 价格冲过了3月的前高零点零七 到零点零七二又砸回零点零六三 他在零点零六五上下减掉了一半 当晚10点 价格重新踩稳往上走 他在零点零六七又加了一笔仓 这次加仓他复盘的时候说 是一个非常危险的动作 按理应该接在下面 只是仗着自己成本好
+        5月24日 价格涨到了零点零八八 这一单算上后面的加仓 开仓均价拉到了零点零六二九 平仓均价零点零八二八 5倍杠杆 一共赚了118万U 再看一个二波的例子 2023年10月底 大饼涨到3万5以后在高位横盘 SOL是他当时排在第一位的龙头
+        SOL大涨以后在34下面横了五天
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
+      title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
     bf41de2ae5001ed0:
       blocked_reason: '2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe
         and no rank, and gives no max-holdings count or rebalance schedule.'
@@ -20771,6 +21084,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/shorts/VsUcC5kEQbo
       title: 'Do you trade these flag patterns? #trading #daytrading #futurestrading'
+    bf497850a62a8caa:
+      blocked_reason: Asset or timeframe is missing from the rule, so no market data can be selected.
+      channel: 投机实验室
+      claim_id: bf497850a62a8caa
+      direction_source: quoted
+      notes:
+      - 然后价格要回调到20EMA或50EMA附近 然后是快速的93随机指标 已经回落到了20超卖线附近 接着是慢速的60随机指标 保持在85以上 最好是90以上 这个条件很重要 因为它确认了宏观趋势的强度 一个高位运行的慢速指标 意味着回调只是暂时的
+        大资金依然掌控着上升的趋势 最后是当价格触及20EMA 并且93指标触及20超卖现实 就入场做多 当快速的93指标再次向上穿过80超卖现实 获取部分利润 并将其余仓位的止损一致盈亏平衡的位置 这种设计的逻辑就是 在以确认的强劲上升趋势中
+        利用短暂的回调进行顺势加仓
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=HRCwZPlBATQ
+      title: '以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略'
     c1b5c8050ffccf71:
       blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
       channel: Trade with Pat
@@ -20951,6 +21277,18 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=xtN0U-j_4Jc
       title: The One Line Indicator That Flat Out Delivers
+    d1017bbd67f6c7a7:
+      blocked_reason: Entry rule is only a generic mention with no executable condition.
+      channel: 投机实验室
+      claim_id: d1017bbd67f6c7a7
+      direction_source: quoted
+      notes:
+      - 就是短期大概率出现反转的信号 尤其是连续两波天量 大K线出现的时候 效果会更好 在这里搏一个价格的快速反弹 盈亏比会非常可观 这种逆势交易的风险较大 就像接刀子一样 属于绝对的高风险高收益 关键区域可以是阻力或者支撑位置 阻力或者支撑是一个统称
+        比如结构位、供给需求区、斐波那契 回撤线、趋势线、前高前低附近等等 这些区域都有很多 资金依据这些位置做单 这里存在着非常多 的买入挂单和主动 多单 也有止盈的订单 可以对价格形成明显的阻止作用 这些关键区域的时间周期越大 价格短期的波动幅度也越大
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
+      title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
     d107a6244f95cd06:
       blocked_reason: '2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py
         has no Bollinger default.'
@@ -21574,6 +21912,7 @@ families:
       20b226096625e9ae: SPY
       21d287080f1fc529: SPY
       22114ca0e58188ff: SPY
+      2394bc67b18b7e39: NQ
       23ab820e82e2e962: SPY
       24079844098813ae: QQQ
       25df7b25bb46ab8f: missing — creator did not state an asset or ticker.
@@ -21671,6 +22010,7 @@ families:
       977cced420f866c0: QQQ
       97b185bb14f4d296: missing — creator did not state an asset or ticker.
       981f993b53252bfe: QQQ
+      99bbc62da4f8d46e: SPY
       9ba4ba09b0d19c74: QQQ
       9cf3bd72ebe969ea: missing — creator did not state an asset or ticker.
       9d0617ff3d1b389d: ES=F
@@ -21695,7 +22035,9 @@ families:
       b998bd3bfdc8412c: missing — creator did not state an asset or ticker.
       b9e4267e3ba95657: SPY
       ba1d93ebe1fd19db: missing — creator did not state an asset or ticker.
+      bcd863156adcee88: BTC
       bf41de2ae5001ed0: missing — creator did not state an asset or ticker.
+      bf497850a62a8caa: missing — creator did not state an asset or ticker.
       c1b5c8050ffccf71: EURAUD
       c3032ba381a1b763: AMD
       c3533c6ccf4afa5a: ES=F
@@ -21710,6 +22052,7 @@ families:
       ccf613cd5d54e205: BTC
       ce1d765fa6135c04: BTC
       d0257dfadc332837: RKLB
+      d1017bbd67f6c7a7: BTC
       d107a6244f95cd06: BTC-USD
       d30d097c57720926: GOLD
       d5bd66e125fa8865: missing — creator did not state an asset or ticker.
@@ -21773,6 +22116,7 @@ families:
       b998bd3bfdc8412c: 'null'
       ba1d93ebe1fd19db: 'null'
       bf41de2ae5001ed0: absent
+      bf497850a62a8caa: 'null'
       c7ea89b2802ed2b8: 'null'
       c9a1ebcb3045e4bb: absent
       cc1846b029c1f5b3: 'null'
@@ -21830,6 +22174,7 @@ families:
       20b226096625e9ae: long
       21d287080f1fc529: long
       22114ca0e58188ff: long
+      2394bc67b18b7e39: missing — creator did not state a direction (long or short).
       23ab820e82e2e962: missing — creator did not state a direction (long or short).
       24079844098813ae: both
       25df7b25bb46ab8f: both
@@ -21927,6 +22272,7 @@ families:
       977cced420f866c0: short
       97b185bb14f4d296: neutral
       981f993b53252bfe: both
+      99bbc62da4f8d46e: missing — creator did not state a direction (long or short).
       9ba4ba09b0d19c74: long
       9cf3bd72ebe969ea: missing — creator did not state a direction (long or short).
       9d0617ff3d1b389d: both
@@ -21951,7 +22297,9 @@ families:
       b998bd3bfdc8412c: both
       b9e4267e3ba95657: long
       ba1d93ebe1fd19db: missing — creator did not state a direction (long or short).
+      bcd863156adcee88: neutral
       bf41de2ae5001ed0: long
+      bf497850a62a8caa: long
       c1b5c8050ffccf71: long
       c3032ba381a1b763: missing — creator did not state a direction (long or short).
       c3533c6ccf4afa5a: long
@@ -21966,6 +22314,7 @@ families:
       ccf613cd5d54e205: short
       ce1d765fa6135c04: missing — creator did not state a direction (long or short).
       d0257dfadc332837: short
+      d1017bbd67f6c7a7: long
       d107a6244f95cd06: both
       d30d097c57720926: long
       d5bd66e125fa8865: long
@@ -22039,6 +22388,7 @@ families:
       20b226096625e9ae: absent
       21d287080f1fc529: absent
       22114ca0e58188ff: absent
+      2394bc67b18b7e39: absent
       23ab820e82e2e962: absent
       24079844098813ae: absent
       25df7b25bb46ab8f: absent
@@ -22135,6 +22485,7 @@ families:
       977cced420f866c0: absent
       97b185bb14f4d296: absent
       981f993b53252bfe: absent
+      99bbc62da4f8d46e: absent
       9ba4ba09b0d19c74: absent
       9cf3bd72ebe969ea: absent
       9d0617ff3d1b389d: absent
@@ -22159,7 +22510,9 @@ families:
       b998bd3bfdc8412c: absent
       b9e4267e3ba95657: absent
       ba1d93ebe1fd19db: absent
+      bcd863156adcee88: absent
       bf41de2ae5001ed0: absent
+      bf497850a62a8caa: absent
       c1b5c8050ffccf71: absent
       c3032ba381a1b763: absent
       c3533c6ccf4afa5a: absent
@@ -22174,6 +22527,7 @@ families:
       ccf613cd5d54e205: absent
       ce1d765fa6135c04: absent
       d0257dfadc332837: absent
+      d1017bbd67f6c7a7: absent
       d107a6244f95cd06: absent
       d30d097c57720926: absent
       d5bd66e125fa8865: absent
@@ -22256,6 +22610,7 @@ families:
       20b226096625e9ae: 1d
       21d287080f1fc529: 1d
       22114ca0e58188ff: 1d
+      2394bc67b18b7e39: 5m
       23ab820e82e2e962: 1d
       24079844098813ae: 1d
       25df7b25bb46ab8f: 1d
@@ -22353,6 +22708,7 @@ families:
       977cced420f866c0: 5m
       97b185bb14f4d296: weekly
       981f993b53252bfe: 1d
+      99bbc62da4f8d46e: 1d
       9ba4ba09b0d19c74: 1d
       9cf3bd72ebe969ea: 1m
       9d0617ff3d1b389d: 1d
@@ -22377,7 +22733,9 @@ families:
       b998bd3bfdc8412c: 1d
       b9e4267e3ba95657: 1d
       ba1d93ebe1fd19db: 5m
+      bcd863156adcee88: 15m
       bf41de2ae5001ed0: 15m
+      bf497850a62a8caa: 5m
       c1b5c8050ffccf71: missing — creator did not state a timeframe.
       c3032ba381a1b763: 1d
       c3533c6ccf4afa5a: 1h
@@ -22392,6 +22750,7 @@ families:
       ccf613cd5d54e205: 1d
       ce1d765fa6135c04: 1d
       d0257dfadc332837: missing — creator did not state a timeframe.
+      d1017bbd67f6c7a7: 1d
       d107a6244f95cd06: 1d
       d30d097c57720926: 1d
       d5bd66e125fa8865: 1d
@@ -23007,12 +23366,13 @@ families:
     blocker: data
   members:
   - 69995e3a5f9e4241
+  - 6cfaa7badadffa98
   - 8108a2bd8c1ae68f
   - d4c4f5cf5a775553
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 3
+    blocked: 4
   fixed:
     blocker: data
     rule_source: quoted
@@ -23036,6 +23396,20 @@ families:
       source_type: blog
       source_url: https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels
       title: 'PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels'
+    6cfaa7badadffa98:
+      blocked_reason: No stored '1m' data for GLD; the engine has no intraday series for this asset.
+      channel: 投机实验室
+      claim_id: 6cfaa7badadffa98
+      direction_source: inferred
+      needed_data:
+      - GLD 1m bars for the rule window.
+      notes:
+      - 看到价格真的掉头了再进场 这样止损可以放得最小 确认具体看什么 他只公开演示过一种 叫假突破 就是价格先冲过关键位 但没站住 很快又收了回来 就在收回来的地方进场 止损他早期是固定放二十到三十个点 按他的算法 就是金价反着走两三美元
+        赚到三十个点就看前面最近的那个位 价格收不过去就平仓 收过去了就把止损挪到保本 接着拿 后来金价翻了一倍还多 波动大了很多 他就改成每一笔看着图来放止损 不再用固定的点数 再说仓位 他刚开始那种打法 在马来西亚叫翻账户 就是拿小账户冒大风险
+        短时间翻上好几倍 他自己也说这样很不健康
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=PdK0L0h8Dek
+      title: 马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！
     8108a2bd8c1ae68f:
       blocked_reason: '2027-01-01: No stored ''1m'' data for NQ; the engine has no intraday series for this asset.'
       channel: 投机实验室
@@ -23073,6 +23447,7 @@ families:
     - SPY
     members:
       69995e3a5f9e4241: SPY
+      6cfaa7badadffa98: GOLD
       8108a2bd8c1ae68f: NQ
       d4c4f5cf5a775553: GOLD
   - name: direction
@@ -23082,19 +23457,22 @@ families:
     - missing — creator did not state a direction (long or short).
     members:
       69995e3a5f9e4241: both
+      6cfaa7badadffa98: missing — creator did not state a direction (long or short).
       8108a2bd8c1ae68f: both
       d4c4f5cf5a775553: missing — creator did not state a direction (long or short).
     field_states:
       69995e3a5f9e4241: absent
+      6cfaa7badadffa98: absent
       8108a2bd8c1ae68f: absent
       d4c4f5cf5a775553: absent
   - name: timeframe
-    default: 1d
+    default: 1m
     values:
     - 1d
     - 1m
     - 4h
     members:
       69995e3a5f9e4241: 1d
+      6cfaa7badadffa98: 1m
       8108a2bd8c1ae68f: 1m
       d4c4f5cf5a775553: 4h

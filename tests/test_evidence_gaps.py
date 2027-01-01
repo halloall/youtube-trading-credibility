@@ -98,13 +98,13 @@ def test_report_counts_match_files_and_rank():
     assert summary["extracted_claims"] == len(live_claims)
     live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
     assert summary["testable_claims"] == live_testable
-    assert summary["rule_cards"] == 431
-    assert summary["counted_rules"] == 137
-    assert summary["counted_cards"] == 137
-    assert summary["blocked_rule_cards"] == 231
-    assert summary["blocked_specs"] == 232
-    assert summary["specs_total"] == 432
-    assert summary["done_specs"] == 198
+    assert summary["rule_cards"] == 439
+    assert summary["counted_rules"] == 139
+    assert summary["counted_cards"] == 139
+    assert summary["blocked_rule_cards"] == 237
+    assert summary["blocked_specs"] == 238
+    assert summary["specs_total"] == 440
+    assert summary["done_specs"] == 200
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
@@ -169,8 +169,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 232
-    assert sum(group["cards"] for group in groups) == 231
+    assert sum(group["specs"] for group in groups) == 238
+    assert sum(group["cards"] for group in groups) == 237
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
