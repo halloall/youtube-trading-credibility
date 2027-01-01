@@ -74,6 +74,7 @@ from .constants import (
     PROXY_PROBE_URL,
     PROXY_PROBE_VIDEO_ID,
     PROXY_PROBE_WORKERS,
+    MIHOMO_PROXY_ENV,
     PROXY_SOURCES,
     PROXY_SOURCE_LICENSES,
     PROXY_USER_AGENT,
@@ -621,6 +622,34 @@ class ProxyPoolError(RuntimeError):
         super().__init__(message)
         self.kind = kind
         self.message = message
+
+
+def _normalize_preferred_proxies(values: object) -> list[str]:
+    """Normalize optional local proxy URLs (comma-separated env value or list)."""
+    if values is None:
+        return []
+    raw_values = [values] if isinstance(values, str) else list(values or [])
+    proxies: list[str] = []
+    for raw in raw_values:
+        for part in str(raw or "").split(","):
+            item = part.strip()
+            if not item:
+                continue
+            if "://" not in item:
+                item = f"http://{item}"
+            parsed = urllib.parse.urlsplit(item)
+            if parsed.scheme not in ("http", "https", "socks5") or not parsed.hostname:
+                continue
+            try:
+                port = parsed.port
+            except ValueError:
+                continue
+            if not port or not (0 < port < 65536):
+                continue
+            normalized = f"{parsed.scheme}://{parsed.hostname}:{port}"
+            if normalized not in proxies:
+                proxies.append(normalized)
+    return proxies
 
 
 def _default_proxy_http_status(url: str, proxy: str, timeout: float) -> int:
@@ -1316,6 +1345,7 @@ class ProxyPool:
         recheck_seconds: float = PROXY_POOL_RECHECK_SECONDS,
         list_url: str | None = None,
         sources: tuple[tuple[str, str, str], ...] | None = None,
+        preferred_proxies: list[str] | str | None = None,
         list_fetcher: Callable[[str], list[str]] | None = None,
         probe_fn: Callable[[str, str], bool] | None = None,
         attempt_fn: Callable[[str, str, Path], Path] | None = None,
@@ -1348,6 +1378,11 @@ class ProxyPool:
         else:
             self.sources = tuple(PROXY_SOURCES)
         self.list_url = self.sources[0][1] if self.sources else PROXY_LIST_URL
+        if preferred_proxies is None:
+            preferred_proxies = os.environ.get(MIHOMO_PROXY_ENV, "")
+        self.preferred_proxies = _normalize_preferred_proxies(preferred_proxies)
+        self._preferred_failed: set[str] = set()
+        self.last_used_preferred = False
         self.list_fetcher = list_fetcher or fetch_proxy_list
         self.probe_fn = probe_fn or (lambda proxy, vid: probe_proxy(proxy, vid, timeout=self.probe_timeout))
         self.attempt_fn = attempt_fn or _run_ytdlp_proxy
@@ -1467,9 +1502,10 @@ class ProxyPool:
             return []
         if refresh:
             return self.probe_list(video_id, refresh=True)
-        fresh = self.fresh_proxies()
-        if fresh:
-            return fresh
+        preferred = [proxy for proxy in self.preferred_proxies if proxy not in self._preferred_failed]
+        fresh = [proxy for proxy in self.fresh_proxies() if proxy not in preferred]
+        if preferred or fresh:
+            return preferred + fresh
         return self.probe_list(video_id, refresh=False)
 
     # ------------------------------------------------------------ download
@@ -1517,6 +1553,7 @@ class ProxyPool:
         self.last_error = ""
         self.last_error_kind = ""
         self.wall_guard_stopped = False
+        self.last_used_preferred = False
         if self.max_tries <= 0:
             return None
         tries = max(1, self.max_tries if max_tries is None else int(max_tries))
@@ -1547,6 +1584,7 @@ class ProxyPool:
             proxy_kind = ""
             completed_failure = False
             stop_video = False
+            is_preferred = proxy in self.preferred_proxies
             proxy_attempts = self.attempts_per_proxy
             for attempt_index in range(1, proxy_attempts + 1):
                 left = time_left()
@@ -1576,7 +1614,10 @@ class ProxyPool:
                         )
                         shutil.rmtree(workdir, ignore_errors=True)
                         continue
-                    self.mark_ok(proxy)
+                    if is_preferred:
+                        self.last_used_preferred = True
+                    else:
+                        self.mark_ok(proxy)
                     self.downloads += 1
                     self.last_attempts = attempted
                     self.last_error = ""
@@ -1625,7 +1666,10 @@ class ProxyPool:
                 last_proxy_error = proxy_error
                 last_proxy_kind = proxy_kind
             if completed_failure:
-                self.mark_failed(proxy, proxy_error or "download failed", kind=proxy_kind)
+                if is_preferred:
+                    self._preferred_failed.add(proxy)
+                else:
+                    self.mark_failed(proxy, proxy_error or "download failed", kind=proxy_kind)
                 self.failures += 1
             if self.wall_guard_stopped or stop_video:
                 break
@@ -1653,6 +1697,8 @@ class ProxyPool:
             "attempt_timeout": self.attempt_timeout,
             "pool_size": self.pool_size,
             "max_entries": self.max_entries,
+            "preferred_proxies": list(self.preferred_proxies),
+            "last_used_preferred": self.last_used_preferred,
             "pool_entries": len(self._pool.get("proxies") or {}),
             "probed_working": len(self.fresh_proxies()),
             "tested": int((self.last_refresh or {}).get("tested") or 0),

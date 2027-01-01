@@ -347,6 +347,10 @@ PROXY_PROBE_VIDEO_ID = "946sFU0XHCc"
 PROXY_AUDIO_TEST_VIDEO_ID = "4a_80du_GCg"
 PROXY_AUDIO_TEST_TIMEOUT_SECONDS = 90.0
 PROXY_AUDIO_TEST_WORKERS = 8
+# Optional local mihomo mixed-port HTTP proxy (for example http://127.0.0.1:7890).
+# When set, the whisper audio route tries it before the saved HTTP proxy pool;
+# the HTTP pool stays the fallback if it fails.
+MIHOMO_PROXY_ENV = "YOUTUBE_MIHOMO_PROXY"
 
 # Free captions-through-proxy route: youtube-transcript-api (pinned 1.2.6) through
 # free HTTP proxies.  Separate from the yt-dlp proxy pool above.

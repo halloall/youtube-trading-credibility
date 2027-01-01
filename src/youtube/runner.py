@@ -134,6 +134,7 @@ def _new_channel_stats() -> dict:
         "webdl_transcripts": 0,
         "webdl_errors": 0,
         "proxy_transcripts": 0,
+        "mihomo_transcripts": 0,
         "cache_transcripts": 0,
         "tubealfred_transcripts": 0,
         "tubealfred_no_captions": 0,
@@ -1464,6 +1465,7 @@ class Fetcher:
         )
         used_webdl = False
         used_proxy = False
+        used_mihomo = False
         used_cache = False
         keep_audio = False
         duration_seconds = row.get("duration")
@@ -1533,6 +1535,7 @@ class Fetcher:
                 )
                 if audio_path is not None:
                     used_proxy = True
+                    used_mihomo = bool(getattr(self.proxy_pool, "last_used_preferred", False))
                     # Keep the verified audio at the top of the cache workdir so a
                     # later run can reuse it after an interrupted transcription.
                     src = Path(audio_path)
@@ -1591,7 +1594,9 @@ class Fetcher:
             if audio_path is None:
                 return None
             keep_audio = True
-            route_label = "cache" if used_cache else "proxy" if used_proxy else "webdl" if used_webdl else "direct"
+            route_label = (
+                "cache" if used_cache else "mihomo" if used_mihomo else "proxy" if used_proxy else "webdl" if used_webdl else "direct"
+            )
             self.whisper_audio_routes.add(route_label)
             if target_end is None:
                 probed = media_duration_seconds(audio_path)
@@ -1820,14 +1825,17 @@ class Fetcher:
             if self.webdl_budget is not None:
                 self.webdl_budget.record_transcript()
         if used_proxy:
-            stats["proxy_transcripts"] += 1
+            if used_mihomo:
+                stats["mihomo_transcripts"] += 1
+            else:
+                stats["proxy_transcripts"] += 1
         if used_cache:
             stats["cache_transcripts"] += 1
         if partial:
             self.whisper_partial += 1
         self.consecutive_failures = 0
         source_tag = (
-            "whisper:cache" if used_cache else "whisper:proxy" if used_proxy else "whisper:webdl" if used_webdl else "whisper"
+            "whisper:cache" if used_cache else "whisper:mihomo" if used_mihomo else "whisper:proxy" if used_proxy else "whisper:webdl" if used_webdl else "whisper"
         )
         self.log(
             f"[ok] {channel.name} | {video_id} | {source_tag} | {language} | {len(merged_text)} chars"
@@ -1849,6 +1857,7 @@ def _base_summary(command: str, started_at: str, params: dict, stats: dict[str, 
         "transcripts_new", "manual", "auto", "whisper", "apify_transcripts", "apify_no_captions", "apify_errors",
         "supadata_transcripts", "supadata_no_captions", "supadata_errors", "webdl_transcripts", "webdl_errors",
         "proxy_transcripts",
+        "mihomo_transcripts",
         "cache_transcripts",
         "tubealfred_transcripts", "tubealfred_no_captions", "tubealfred_errors", "no_captions", "unavailable_videos", "failed",
         "blocked_errors", "rate_limited_errors", "attempts", "rss_new",
@@ -3421,16 +3430,19 @@ def run_backfill(
             remaining_raw = sum(float(r.get("duration") or 0) for r in remaining_rows)
             route_webdl = sum(int(s.get("webdl_transcripts") or 0) for s in stats.values())
             route_proxy = sum(int(s.get("proxy_transcripts") or 0) for s in stats.values())
+            route_mihomo = sum(int(s.get("mihomo_transcripts") or 0) for s in stats.values())
             route_cache = sum(int(s.get("cache_transcripts") or 0) for s in stats.values())
             route_parts = []
             if route_webdl:
                 route_parts.append("webdl")
+            if route_mihomo:
+                route_parts.append("mihomo")
             if route_proxy:
                 route_parts.append("proxy")
             if route_cache:
                 route_parts.append("cache")
             if not route_parts:
-                for route_name in ("webdl", "proxy", "cache", "direct"):
+                for route_name in ("webdl", "mihomo", "proxy", "cache", "direct"):
                     if route_name in fetcher.whisper_audio_routes:
                         route_parts.append(route_name)
             route_used = "+".join(route_parts) if route_parts else ("direct" if videos_done > 0 else "none")

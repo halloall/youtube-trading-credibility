@@ -680,6 +680,46 @@ def test_write_whisper_status_keeps_free_caption_block_and_last_rtf(tmp_path):
     assert latest["free_caption_apis"] == {"queue_before": 195, "queue_after": 192}
 
 
+def test_whisper_backfill_reports_mihomo_route_from_env(tmp_path, monkeypatch):
+    import youtube.proxy_pool as proxy_mod
+
+    rows = [_row("vidMihomo", duration=60)]
+    channels_file, _client = _setup_backfill(tmp_path, monkeypatch, rows)
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://127.0.0.1:7890")
+    attempted: list[str] = []
+
+    def fake_run(proxy, video_id, workdir, **kwargs):
+        attempted.append(proxy)
+        path = Path(workdir) / f"{video_id}.m4a"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\x00\x00\x00\x20ftypM4A " + b"\x00" * (200 * 1024))
+        return path
+
+    monkeypatch.setattr(proxy_mod, "_run_ytdlp_proxy", fake_run)
+    monkeypatch.setattr(
+        runner_mod,
+        "transcribe_audio",
+        lambda audio_path, workdir, **kwargs: _fake_result("mihomo text", transcribed_seconds=60.0),
+    )
+    messages: list[str] = []
+    summary, exit_code = _run(
+        tmp_path,
+        channels_file,
+        proxy_max_tries=1,
+        proxy_pool_size=1,
+        whisper_max_audio_minutes=0,
+        log=messages.append,
+    )
+    assert exit_code == 0
+    assert attempted == ["http://127.0.0.1:7890"]
+    assert summary["whisper_batch"]["route_used"] == "mihomo"
+    assert summary["totals"]["mihomo_transcripts"] == 1
+    assert summary["totals"]["proxy_transcripts"] == 0
+    assert any("whisper:mihomo" in message for message in messages)
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["route_used"] == "mihomo"
+
+
 def test_whisper_source_disables_paid_webdl_audio(tmp_path):
     client, budget, info = runner_mod._setup_webdl(
         tmp_path,

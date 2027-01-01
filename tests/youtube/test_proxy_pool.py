@@ -10,6 +10,7 @@ import pytest
 
 from youtube.proxy_pool import (
     ProxyPool,
+    ProxyPoolError,
     check_pool,
     classify_error_reason,
     is_benched,
@@ -316,6 +317,78 @@ def test_download_records_verified_download_and_drops_failed_proxy(tmp_path):
     assert saved["http://p2:2"]["successes"] == 2
     assert pool_obj.summary()["downloads"] == 1
     assert pool_obj.summary()["failures"] == 1
+
+
+def test_preferred_mihomo_proxy_falls_back_to_http_pool_on_dead(tmp_path):
+    save_pool(
+        tmp_path,
+        {
+            "proxies": {
+                "http://http:1": {
+                    "last_ok": STAMP,
+                    "last_checked": STAMP,
+                    "successes": 1,
+                    "downloads": 0,
+                    "failures": 0,
+                    "consecutive_failures": 0,
+                }
+            }
+        },
+        now=NOW,
+    )
+    attempted: list[str] = []
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        if proxy == "http://127.0.0.1:7890":
+            raise ProxyPoolError("proxy_dead", "Unable to connect to proxy")
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=2,
+        pool_size=10,
+        preferred_proxies=["http://127.0.0.1:7890"],
+        attempt_fn=attempt_fn,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    path = pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34)
+    assert path is not None
+    # Dead preferred route is dropped at once; the saved HTTP proxy is the fallback.
+    assert attempted == ["http://127.0.0.1:7890", "http://http:1"]
+    assert pool_obj.last_used_preferred is False
+    saved = load_pool(tmp_path)["proxies"]
+    assert "http://127.0.0.1:7890" not in saved
+    assert saved["http://http:1"]["downloads"] == 1
+
+
+def test_mihomo_env_preferred_proxy_works_without_pool_entry(tmp_path, monkeypatch):
+    monkeypatch.setenv("YOUTUBE_MIHOMO_PROXY", "http://127.0.0.1:7890")
+    attempted: list[str] = []
+
+    def list_fetcher(url):
+        raise AssertionError("list fetch must not run when the preferred route works")
+
+    def attempt_fn(proxy, video_id, workdir):
+        attempted.append(proxy)
+        return make_audio(workdir / f"{video_id}.m4a")
+
+    pool_obj = ProxyPool(
+        tmp_path,
+        max_tries=1,
+        pool_size=10,
+        list_fetcher=list_fetcher,
+        attempt_fn=attempt_fn,
+        duration_probe=lambda p: 34.0,
+        now=lambda: NOW,
+    )
+    assert pool_obj.candidates("vid") == ["http://127.0.0.1:7890"]
+    path = pool_obj.download_audio("vid", tmp_path / "work", expected_duration=34)
+    assert path is not None
+    assert attempted == ["http://127.0.0.1:7890"]
+    assert pool_obj.last_used_preferred is True
+    assert load_pool(tmp_path)["proxies"] == {}
 
 
 def test_parse_proxy_list_accepts_plain_and_scheme_lines():
