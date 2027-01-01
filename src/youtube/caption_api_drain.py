@@ -1,12 +1,14 @@
 """Drain the whisper queue through the keyless free caption APIs.
 
-The router tries sources in fixed order: SocialTap, Powerfetch, then
-transcribeyoutube (paced across UTC minute windows).  This module stores
+The router tries sources in fixed order: SocialTap, Powerfetch,
+transcribeyoutube (paced across UTC minute windows), then freeapi.pro as the
+last-resort audio transcriber (10 requests/day cap).  This module stores
 successful transcripts with the same transcript row schema and catalog fields
 as the Apify/Supadata routes.  The catalog ``route`` field records which free
-source produced the transcript (``socialtap``, ``powerfetch`` or
-``transcribeyoutube``).  Failed/no-transcript rows are left untouched on their
-existing ``whisper`` route for the existing audio/whisper fallback.
+source produced the transcript (``socialtap``, ``powerfetch``,
+``transcribeyoutube`` or ``freeapi``).  Failed/no-transcript rows are left
+untouched on their existing ``whisper`` route for the existing audio/whisper
+fallback.
 """
 
 from __future__ import annotations

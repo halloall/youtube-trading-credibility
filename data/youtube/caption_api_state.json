@@ -1,23 +1,24 @@
 {
   "schema": 1,
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T11:29:13Z",
+  "updated_at": "2027-01-01T15:58:20Z",
   "order": [
     "socialtap",
     "powerfetch",
-    "transcribeyoutube"
+    "transcribeyoutube",
+    "freeapi"
   ],
   "sources": {
     "socialtap": {
       "date": "2027-01-01",
       "counters": {
         "minute": 0,
-        "hour": 1,
+        "hour": 0,
         "day": 25
       },
       "windows": {
-        "minute_start": "2027-01-01T11:29:00Z",
-        "hour_start": "2027-01-01T11:00:00Z"
+        "minute_start": "2027-01-01T15:58:00Z",
+        "hour_start": "2027-01-01T15:00:00Z"
       },
       "limits": {
         "day": 25
@@ -33,12 +34,12 @@
       "date": "2027-01-01",
       "counters": {
         "minute": 1,
-        "hour": 16,
-        "day": 31
+        "hour": 12,
+        "day": 43
       },
       "windows": {
-        "minute_start": "2027-01-01T11:29:00Z",
-        "hour_start": "2027-01-01T11:00:00Z"
+        "minute_start": "2027-01-01T15:58:00Z",
+        "hour_start": "2027-01-01T15:00:00Z"
       },
       "limits": {
         "minute": 90,
@@ -46,21 +47,21 @@
       },
       "blocked_until": null,
       "last_error": "Nothing found. This video has no captions, so nobody can read what is said in it.",
-      "last_error_at": "2027-01-01T11:29:07Z",
-      "last_attempt_at": "2027-01-01T11:29:06Z",
-      "last_success_at": "2027-01-01T11:28:28Z",
+      "last_error_at": "2027-01-01T15:58:02Z",
+      "last_attempt_at": "2027-01-01T15:58:00Z",
+      "last_success_at": "2027-01-01T15:57:43Z",
       "last_status": "no_transcript"
     },
     "transcribeyoutube": {
       "date": "2027-01-01",
       "counters": {
-        "minute": 2,
-        "hour": 12,
-        "day": 14
+        "minute": 1,
+        "hour": 10,
+        "day": 24
       },
       "windows": {
-        "minute_start": "2027-01-01T11:29:00Z",
-        "hour_start": "2027-01-01T11:00:00Z"
+        "minute_start": "2027-01-01T15:58:00Z",
+        "hour_start": "2027-01-01T15:00:00Z"
       },
       "limits": {
         "minute": 5,
@@ -69,10 +70,31 @@
       },
       "blocked_until": null,
       "last_error": "NO_CAPTIONS: This video has no captions or subtitles.",
-      "last_error_at": "2027-01-01T11:29:13Z",
-      "last_attempt_at": "2027-01-01T11:29:07Z",
-      "last_success_at": "2027-01-01T11:27:22Z",
+      "last_error_at": "2027-01-01T15:58:08Z",
+      "last_attempt_at": "2027-01-01T15:58:02Z",
+      "last_success_at": "2027-01-01T15:56:10Z",
       "last_status": "no_transcript"
+    },
+    "freeapi": {
+      "date": "2027-01-01",
+      "counters": {
+        "minute": 1,
+        "hour": 9,
+        "day": 9
+      },
+      "windows": {
+        "minute_start": "2027-01-01T15:58:00Z",
+        "hour_start": "2027-01-01T15:00:00Z"
+      },
+      "limits": {
+        "day": 10
+      },
+      "blocked_until": null,
+      "last_error": "HTTP 502: The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.",
+      "last_error_at": "2027-01-01T15:58:19Z",
+      "last_attempt_at": "2027-01-01T15:58:08Z",
+      "last_success_at": null,
+      "last_status": "error"
     }
   }
 }

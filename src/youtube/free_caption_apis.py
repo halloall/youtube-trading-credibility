@@ -1,20 +1,23 @@
-"""Keyless free caption APIs: SocialTap, Powerfetch and transcribeyoutube.
+"""Keyless free caption/transcription APIs: SocialTap, Powerfetch, transcribeyoutube and freeapi.pro.
 
-The three sources run in a fixed order before the existing transcript routes:
+The four sources run in a fixed order before the existing transcript routes:
 
 1. ``socialtap.dev`` (GET ``/v1/youtube/transcript``; no account/key).
 2. ``powerfetch.ai`` (POST ``/mcp``, JSON-RPC ``tools/call`` with the
    ``youtube.transcript`` tool; no account/key).
 3. ``transcribeyoutube.com`` (POST ``/api/transcript``; no account/key).
+4. ``freeapi.pro`` (POST ``/api/transcribe`` with ``{"youtube": URL}``; no
+   account/key) as the last-resort audio transcription route.
 
 SocialTap goes first: it has the smallest daily allowance (25/day) and the
-best measured transcript yield, so its calls are not spent after two larger
-100/day routes have used their own.  Powerfetch (90/minute, 100/day) goes
-second.  transcribeyoutube (5/minute, 30/hour, 100/day) goes last and is paced
-across UTC minute windows: when its daily and hourly budgets remain but its
-5/minute window is full, the router waits for the next minute instead of
-wasting the rest of the run.  A 429 cooldown is never waited out; the router
-moves to the next source.
+best measured transcript yield, so its calls are not spent after larger
+routes have used their own.  Powerfetch (90/minute, 100/day) goes second.
+transcribeyoutube (5/minute, 30/hour, 100/day) is paced across UTC minute
+windows: when its daily and hourly budgets remain but its 5/minute window is
+full, the router waits for the next minute instead of wasting the rest of the
+run.  freeapi.pro goes last with a small self-imposed cap of 10 requests/day;
+its server returned HTTP 502 on 2 of 3 measured rows, so it must never block
+the caption APIs.  A 429 cooldown is never waited out; the router moves on.
 
 Every HTTP request is counted in the git-tracked state file
 ``data/youtube/caption_api_state.json`` with a UTC date key, per-source
@@ -25,6 +28,7 @@ fresh runner continues where the last one stopped:
 - transcribeyoutube: 5/minute, 30/hour, 100/day per IP.
 - SocialTap: 25/day per IP.
 - Powerfetch: 90/minute, 100/day per IP (each part is one request).
+- freeapi.pro: self-imposed 10/day cap (the service publishes no keyless daily limit).
 
 Special rules:
 
@@ -36,7 +40,7 @@ Special rules:
 - Powerfetch joins all parts before a transcript is used.
 - A source blocked only by its per-minute window waits for the next UTC minute
   when its hour and day budgets remain (at most 300 s of waits per run).
-- When all three sources are unavailable (daily limit, hour limit or cooldown),
+- When all four sources are unavailable (daily limit, hour limit or cooldown),
   the router returns ``status: exhausted`` and the drain stops cleanly.  A video
   that no source can transcribe keeps its existing route (``route: whisper``)
   for the existing pipeline routes; nothing is marked terminal on an API failure.
@@ -65,7 +69,7 @@ Sleep = Callable[[float], None]
 NowFn = Callable[[], datetime]
 
 CAPTION_API_STATE_FILENAME = "caption_api_state.json"
-CAPTION_API_ORDER = ("socialtap", "powerfetch", "transcribeyoutube")
+CAPTION_API_ORDER = ("socialtap", "powerfetch", "transcribeyoutube", "freeapi")
 # Existing routes stay after the keyless APIs.  The drain leaves a row on its
 # existing ``whisper`` route when the keyless APIs cannot serve it.
 EXISTING_ROUTE_ORDER = ("captions", "proxy_captions", "ytdlp_proxy", "apify", "supadata", "whisper")
@@ -75,6 +79,8 @@ CAPTION_API_LIMITS: dict[str, dict[str, int]] = {
     "transcribeyoutube": {"minute": 5, "hour": 30, "day": 100},
     "socialtap": {"day": 25},
     "powerfetch": {"minute": 90, "day": 100},
+    # Small self-imposed daily cap for the last-resort transcription route.
+    "freeapi": {"day": 10},
 }
 CAPTION_API_TIMEOUT_SECONDS = 45.0
 TRANSCRIBEYOUTUBE_URL = "https://transcribeyoutube.com/api/transcript"
@@ -83,6 +89,7 @@ SOCIALTAP_TRANSCRIPT_PATH = "/v1/youtube/transcript"
 POWERFETCH_MCP_URL = "https://powerfetch.ai/mcp"
 POWERFETCH_TOOL = "youtube.transcript"
 POWERFETCH_MAX_PARTS = 20
+FREEAPI_URL = "https://freeapi.pro/api/transcribe"
 EXTRACTION_FAILED_RETRY_SECONDS = 60.0
 DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS = 60.0
 MINUTE_WAIT_BUFFER_SECONDS = 1.0
@@ -888,6 +895,54 @@ def is_powerfetch_no_transcript(text: str) -> bool:
     return "has no captions, so nobody can read" in low or "this video has no captions" in low
 
 
+def parse_freeapi_payload(
+    payload: Any,
+    *,
+    lang: str = "en",
+    duration: float | None = None,
+) -> dict[str, Any]:
+    """Parse a freeapi.pro/api/transcribe answer (plain text and optional language)."""
+    if not isinstance(payload, dict):
+        return {"status": "failed", "error": "freeapi.pro response is not a JSON object"}
+    text = _clean_text(payload.get("text"))
+    if not text:
+        return {
+            "status": "no_transcript",
+            "reason": "no_captions",
+            "error": "freeapi.pro returned no text",
+        }
+    segments: list[dict[str, Any]] = []
+    raw_segments = payload.get("segments")
+    if isinstance(raw_segments, list):
+        for item in raw_segments:
+            if not isinstance(item, dict):
+                continue
+            part = _clean_text(item.get("text"))
+            if not part:
+                continue
+            start = _float_value(item.get("start")) or 0.0
+            end = _float_value(item.get("end"))
+            if end is None:
+                end = start
+            segments.append(
+                {
+                    "start": round(max(0.0, start), 3),
+                    "end": round(max(0.0, start, end), 3),
+                    "text": part,
+                }
+            )
+    if not segments:
+        end = float(duration) if duration and float(duration) > 0 else 0.0
+        segments = [{"start": 0.0, "end": round(end, 3), "text": text}]
+    return _transcript_result(
+        text=text,
+        segments=segments,
+        language_code=payload.get("language") or lang,
+        lang=lang,
+        is_auto_generated=True,
+    )
+
+
 # --------------------------------------------------------------------------- clients
 
 
@@ -1211,8 +1266,65 @@ def route_order() -> list[str]:
     return list(ROUTE_ORDER)
 
 
+class FreeAPIClient(_BaseClient):
+    """Last-resort freeapi.pro/transcribe link transcriber (small daily cap)."""
+
+    source = "freeapi"
+
+    def __init__(self, state: CaptionAPIState, *, url: str = FREEAPI_URL, **kwargs: Any):
+        super().__init__(state, **kwargs)
+        self.url = url
+
+    def fetch(self, video_id: str, *, lang: str = "en", duration: float | None = None) -> dict[str, Any]:
+        now = self.state.now()
+        ok, reason = self.state.reserve(self.source, now)
+        if not ok:
+            return self._limited(reason)
+        watch_url = YOUTUBE_WATCH_URL.format(video_id=video_id)
+        body = json.dumps({"youtube": watch_url}, ensure_ascii=False).encode("utf-8")
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": USER_AGENT,
+        }
+        try:
+            status, response_headers, response_body = self._call("POST", self.url, headers, body)
+        except CaptionAPIError as exc:
+            self.state.record_error(self.source, str(exc), now=self.state.now(), status="network")
+            return {"status": "failed", "error": str(exc)}
+        payload = _decode_json(response_body)
+        if int(status) == 429:
+            retry_after = _retry_after_value(payload, response_headers)
+            if retry_after is None:
+                retry_after = DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS
+            error = f"HTTP 429 RATE_LIMITED retryAfter {retry_after:g}s"
+            self.state.record_error(
+                self.source,
+                error,
+                now=self.state.now(),
+                cooldown_seconds=retry_after,
+                status="rate_limited",
+            )
+            return {"status": "rate_limited", "retry_after": retry_after, "error": error}
+        if not (200 <= int(status) < 300):
+            error = f"HTTP {status}: {_error_message(payload, int(status))}"
+            self.state.record_error(self.source, error, now=self.state.now(), status="error")
+            return {"status": "failed", "error": error}
+        if not isinstance(payload, dict):
+            error = f"HTTP {status}: invalid JSON from freeapi.pro"
+            self.state.record_error(self.source, error, now=self.state.now(), status="protocol")
+            return {"status": "failed", "error": error}
+        result = parse_freeapi_payload(payload, lang=lang, duration=duration)
+        if result.get("status") == "ok":
+            self.state.record_success(self.source, now=self.state.now())
+            return result
+        error = str(result.get("error") or result.get("reason") or "no transcript")
+        self.state.record_error(self.source, error, now=self.state.now(), status="no_transcript")
+        return result
+
+
 class FreeCaptionRouter:
-    """Try the three keyless caption APIs in fixed order, then fall back."""
+    """Try the four keyless caption/transcription APIs in fixed order, then fall back."""
 
     def __init__(
         self,
@@ -1241,6 +1353,7 @@ class FreeCaptionRouter:
             "transcribeyoutube": TranscribeYouTubeClient(self.state, **common),
             "socialtap": SocialTapClient(self.state, **common),
             "powerfetch": PowerfetchClient(self.state, **common),
+            "freeapi": FreeAPIClient(self.state, **common),
         }
 
     def try_video(

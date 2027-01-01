@@ -4,13 +4,14 @@ The scheduled workflow runs every 4 hours at minute 40 UTC (6 runs/day) with a
 cap of 16 videos per run:
 
 - 6 x 16 = 96 video slots/day.  Route order is SocialTap -> Powerfetch ->
-  transcribeyoutube, so each route is offered at most 96 requests/day:
+  transcribeyoutube -> freeapi, so each route is offered at most 96 requests/day:
   SocialTap uses at most its 25/day cap (margin 0, the guard stops at 25);
   Powerfetch uses at most 96 of 100/day (margin 4); transcribeyoutube uses at
   most 96 of 100/day (margin 4), paced across UTC minute windows at 5/minute
-  and at most 16 per hour window (below 30/hour).  Planned total is at most
-  25 + 96 + 96 = 217 requests/day against the 225 nominal daily budget (margin
-  8).
+  and at most 16 per hour window (below 30/hour); freeapi.pro is a last-resort
+  audio transcriber with a self-imposed 10/day cap, so it uses at most 10
+  requests/day.  Planned total is at most 25 + 96 + 96 + 10 = 227 requests/day
+  against the 235 nominal daily budget (margin 8).
 - The per-run cap is also limited by the remaining daily budget in
   ``data/youtube/caption_api_state.json``: when the state file is already at its
   day caps the guard skips the run, and when only N requests remain the run

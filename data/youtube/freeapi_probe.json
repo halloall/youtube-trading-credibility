@@ -1,32 +1,71 @@
 {
-  "at": "2027-01-01T15:51:38Z",
-  "runner": "github-actions ubuntu-latest",
-  "run_id": "53161405740",
+  "tested_at": "2027-01-01",
   "endpoint": "https://freeapi.pro/api/transcribe",
-  "requests": [
-    {
-      "video_id": "ogCSjYLsrKw",
-      "method": "youtube_link",
-      "status": 502,
-      "seconds": 9.3,
-      "chars": 0,
-      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af41ae7e96ba\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af41ae7e96ba\",\"timestamp\":\"2027-01-01T15:51:27Z\",\"zone\""
-    },
-    {
-      "video_id": "qaAjJE4Lh8Q",
-      "method": "youtube_link",
-      "status": 200,
-      "seconds": 1.14,
-      "chars": 27165,
-      "body": "{\n  \"text\": \"[music] Yesterday, we had a bull channel and pretty much yesterday bar nine set the tone, okay? But it was a double top, so bears try to swing, but they failed, okay? So, it's but because bar nine took out the bar one high, got to the moving average, and now bears sold with three legs and failed, that turned into a bull channel. But it was basically high one, high two, high three, high four, high five is a bull channel, bear flag, okay? Then we came down. This is where market actual"
-    },
-    {
-      "video_id": "SlTRUpSF7H8",
-      "method": "youtube_link",
-      "status": 502,
-      "seconds": 9.62,
-      "chars": 0,
-      "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af827a84ff0f\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af827a84ff0f\",\"timestamp\":\"2027-01-01T15:51:37Z\",\"zone\""
-    }
-  ]
+  "rows": [
+    "ogCSjYLsrKw",
+    "qaAjJE4Lh8Q",
+    "SlTRUpSF7H8"
+  ],
+  "cloud_shell": {
+    "at": "2027-01-01T15:46:31Z",
+    "runner": "cloud-shell",
+    "requests": [
+      {
+        "row": "ogCSjYLsrKw",
+        "method": "youtube_link",
+        "status": 502,
+        "seconds": 11.66,
+        "body_snippet": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732a8411cb8cd37\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732a8411cb8cd37\",\"timestamp\":\"2027-01-01T15:46:42Z\",\"zone\""
+      },
+      {
+        "row": "qaAjJE4Lh8Q",
+        "method": "youtube_link",
+        "status": 200,
+        "seconds": 15.89,
+        "body_snippet": "{\n  \"text\": \"[music] Yesterday, we had a bull channel and pretty much yesterday bar nine set the tone, okay? But it was a double top, so bears try to swing, but they failed, okay? So, it's but because bar nine took out the bar one high, got to the moving average, and now bears sold with three legs and failed, that turned into a bull channel. But it was basically high one, high two, high three, high four, high five is a bull channel, bear flag, okay? Then we came down. This is where market actual",
+        "has_text": true,
+        "chars": 27165
+      },
+      {
+        "row": "SlTRUpSF7H8",
+        "method": "youtube_link",
+        "status": 502,
+        "seconds": 9.68,
+        "body_snippet": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732a8ed48511f9a\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732a8ed48511f9a\",\"timestamp\":\"2027-01-01T15:47:08Z\",\"zone\""
+      }
+    ]
+  },
+  "actions": {
+    "at": "2027-01-01T15:51:38Z",
+    "runner": "github-actions ubuntu-latest",
+    "run_id": "53161405740",
+    "endpoint": "https://freeapi.pro/api/transcribe",
+    "requests": [
+      {
+        "video_id": "ogCSjYLsrKw",
+        "method": "youtube_link",
+        "status": 502,
+        "seconds": 9.3,
+        "chars": 0,
+        "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af41ae7e96ba\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af41ae7e96ba\",\"timestamp\":\"2027-01-01T15:51:27Z\",\"zone\""
+      },
+      {
+        "video_id": "qaAjJE4Lh8Q",
+        "method": "youtube_link",
+        "status": 200,
+        "seconds": 1.14,
+        "chars": 27165,
+        "body": "{\n  \"text\": \"[music] Yesterday, we had a bull channel and pretty much yesterday bar nine set the tone, okay? But it was a double top, so bears try to swing, but they failed, okay? So, it's but because bar nine took out the bar one high, got to the moving average, and now bears sold with three legs and failed, that turned into a bull channel. But it was basically high one, high two, high three, high four, high five is a bull channel, bear flag, okay? Then we came down. This is where market actual"
+      },
+      {
+        "video_id": "SlTRUpSF7H8",
+        "method": "youtube_link",
+        "status": 502,
+        "seconds": 9.62,
+        "chars": 0,
+        "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\":502,\"detail\":\"The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.\",\"instance\":\"a732af827a84ff0f\",\"error_code\":502,\"error_name\":\"origin_bad_gateway\",\"error_category\":\"origin\",\"ray_id\":\"a732af827a84ff0f\",\"timestamp\":\"2027-01-01T15:51:37Z\",\"zone\""
+      }
+    ]
+  },
+  "verdict": "partial: qaAjJE4Lh8Q returned text (27,165 chars) from both cloud shell (15.89 s) and GitHub Actions (1.14 s); ogCSjYLsrKw and SlTRUpSF7H8 returned Cloudflare HTTP 502; audio data-URL route returned HTTP 401 on 2026-12-31. Wired as last-resort freeapi route with 10 requests/day cap."
 }

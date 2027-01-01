@@ -26,6 +26,7 @@ from youtube.constants import YOUTUBE_WATCH_URL
 from youtube.free_caption_apis import (
     CAPTION_API_LIMITS,
     CAPTION_API_ORDER,
+    FREEAPI_URL,
     POWERFETCH_MCP_URL,
     POWERFETCH_TOOL,
     SOCIALTAP_BASE_URL,
@@ -210,7 +211,7 @@ def test_normal_transcript_stored_like_existing_routes(tmp_path: Path):
     )
     assert result["status"] == "ok"
     assert result["videos_transcribed"] == 1
-    assert result["transcripts_by_source"] == {"transcribeyoutube": 1, "socialtap": 0, "powerfetch": 0}
+    assert result["transcripts_by_source"] == {"transcribeyoutube": 1, "socialtap": 0, "powerfetch": 0, "freeapi": 0}
     assert result["queue_before"] == 1
     assert result["queue_after"] == 0
     assert result["remaining_effective_minutes_before"] == 2.0
@@ -262,7 +263,7 @@ def test_normal_transcript_stored_like_existing_routes(tmp_path: Path):
 def test_socialtap_first_transcript_skips_later_sources(tmp_path: Path):
     data_dir = _make_data_dir(tmp_path, [{"video_id": "vidSocTap01"}])
     clock = Clock(T0)
-    calls_by_source = {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 0}
+    calls_by_source = {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 0, "freeapi": 0}
 
     def handler(call):
         assert call["url"].startswith(f"{SOCIALTAP_BASE_URL}/v1/youtube/transcript?")
@@ -301,7 +302,7 @@ def test_socialtap_first_transcript_skips_later_sources(tmp_path: Path):
     assert result["transcripts_by_source"]["socialtap"] == 1
     assert result["transcripts_by_source"]["transcribeyoutube"] == 0
     assert result["transcripts_by_source"]["powerfetch"] == 0
-    assert calls_by_source == {"transcribeyoutube": 0, "socialtap": 1, "powerfetch": 0}
+    assert calls_by_source == {"transcribeyoutube": 0, "socialtap": 1, "powerfetch": 0, "freeapi": 0}
     transcript = _read_transcripts(data_dir)[0]
     assert transcript["text"] == "SocialTap text"
     assert transcript["segments"] == [
@@ -361,7 +362,7 @@ def test_powerfetch_part_split_answer_joined(tmp_path: Path):
         now_fn=clock,
     )
     assert result["status"] == "ok"
-    assert result["transcripts_by_source"] == {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 1}
+    assert result["transcripts_by_source"] == {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 1, "freeapi": 0}
     assert len(pf_calls) == 2
     assert pf_calls[0].get("part") is None
     assert pf_calls[1]["part"] == 2
@@ -487,6 +488,8 @@ def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
             return _json_response(200, {"data": {"text": "", "segments": []}})
         if call["url"] == POWERFETCH_MCP_URL:
             return _powerfetch_text("Nothing found. This video has no captions")
+        if call["url"] == FREEAPI_URL:
+            return _json_response(200, {"text": ""})
         assert call["url"] == TRANSCRIBEYOUTUBE_URL
         calls2.append(call)
         return _json_response(200, {"ok": False, "error": "EXTRACTION_FAILED", "message": "still"})
@@ -504,7 +507,7 @@ def test_extraction_failed_gets_one_retry_after_60_seconds(tmp_path: Path):
     assert sleeps2 == [60.0]
     assert result2["videos_transcribed"] == 0
     assert result2["videos_failed"] == 1
-    assert result2["transcripts_by_source"] == {"socialtap": 0, "powerfetch": 0, "transcribeyoutube": 0}
+    assert result2["transcripts_by_source"] == {"socialtap": 0, "powerfetch": 0, "transcribeyoutube": 0, "freeapi": 0}
     assert _read_transcripts(data_dir2) == []
 
 
@@ -559,7 +562,7 @@ def test_exhausted_daily_counters_stop_cleanly_and_fall_back(tmp_path: Path):
     )
     assert result2["status"] == "ok"
     assert urls == [POWERFETCH_MCP_URL]
-    assert result2["transcripts_by_source"] == {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 1}
+    assert result2["transcripts_by_source"] == {"transcribeyoutube": 0, "socialtap": 0, "powerfetch": 1, "freeapi": 0}
     assert load_catalog(catalog_path(data_dir2))["vidFallback"]["route"] == "powerfetch"
 
 
@@ -624,6 +627,8 @@ def test_state_file_survives_restart_and_enforces_limits(tmp_path: Path):
             return _json_response(200, {"data": {"text": "", "segments": []}})
         if call["url"] == POWERFETCH_MCP_URL:
             return _powerfetch_text("Nothing found. This video has no captions")
+        if call["url"] == FREEAPI_URL:
+            return _json_response(200, {"text": ""})
         return _json_response(200, {"ok": False, "error": "NO_CAPTIONS", "message": "none"})
 
     # Reset day so we test persisted count increment rather than minute cap.
@@ -639,7 +644,8 @@ def test_state_file_survives_restart_and_enforces_limits(tmp_path: Path):
     assert r2["status"] == "ok"
     final_state = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
     assert final_state["sources"]["transcribeyoutube"]["counters"]["day"] == 2
-    assert len(calls2) == 3  # transcribeyoutube + socialtap + powerfetch all NO_CAPTIONS
+    assert final_state["sources"]["freeapi"]["counters"]["day"] == 1
+    assert len(calls2) == 4  # transcribeyoutube + socialtap + powerfetch + freeapi all NO_CAPTIONS
 
 
 def test_never_fetches_terminal_rows_and_rejects_limit_over_30(tmp_path: Path):
@@ -779,7 +785,7 @@ def test_schedule_run_cap_respects_remaining_daily_budget(tmp_path: Path):
         tmp_path,
         [{"video_id": "vidCapOne01", "duration": 10}, {"video_id": "vidCapTwo02", "duration": 10}],
     )
-    state = _seed_state({"transcribeyoutube": 100, "socialtap": 25, "powerfetch": 98})
+    state = _seed_state({"transcribeyoutube": 100, "socialtap": 25, "powerfetch": 98, "freeapi": 10})
     state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
     clock = Clock(T0)
     api_state = CaptionAPIState(data_dir, now_fn=clock)
@@ -863,7 +869,7 @@ def test_dry_run_makes_no_http_calls_or_changes(tmp_path: Path):
 
 
 def test_route_order_and_schedule_budget_fill_daily_allowances():
-    assert CAPTION_API_ORDER == ("socialtap", "powerfetch", "transcribeyoutube")
+    assert CAPTION_API_ORDER == ("socialtap", "powerfetch", "transcribeyoutube", "freeapi")
     assert RUN_VIDEO_CAP == 16
     assert SCHEDULE_RUNS_PER_DAY == 6
     offered_per_source = RUN_VIDEO_CAP * SCHEDULE_RUNS_PER_DAY
@@ -872,14 +878,15 @@ def test_route_order_and_schedule_budget_fill_daily_allowances():
         source: min(offered_per_source, CAPTION_API_LIMITS[source]["day"])
         for source in CAPTION_API_ORDER
     }
-    assert planned == {"socialtap": 25, "powerfetch": 96, "transcribeyoutube": 96}
+    assert planned == {"socialtap": 25, "powerfetch": 96, "transcribeyoutube": 96, "freeapi": 10}
     allowed_total = sum(int(CAPTION_API_LIMITS[source]["day"]) for source in CAPTION_API_ORDER)
-    assert allowed_total == 225
-    assert sum(planned.values()) == 217
+    assert allowed_total == 235
+    assert sum(planned.values()) == 227
     assert allowed_total - sum(planned.values()) == 8
     assert CAPTION_API_LIMITS["socialtap"]["day"] - planned["socialtap"] == 0
     assert CAPTION_API_LIMITS["powerfetch"]["day"] - planned["powerfetch"] == 4
     assert CAPTION_API_LIMITS["transcribeyoutube"]["day"] - planned["transcribeyoutube"] == 4
+    assert CAPTION_API_LIMITS["freeapi"]["day"] - planned["freeapi"] == 0
     assert RUN_VIDEO_CAP <= CAPTION_API_LIMITS["transcribeyoutube"]["hour"]
     assert RUN_VIDEO_CAP <= CAPTION_API_LIMITS["powerfetch"]["minute"]
 
@@ -931,6 +938,7 @@ def test_transcribeyoutube_minute_limit_waits_and_uses_batch(tmp_path: Path):
         "socialtap": 0,
         "powerfetch": 0,
         "transcribeyoutube": 8,
+        "freeapi": 0,
     }
 
 
@@ -981,3 +989,106 @@ def test_all_sources_minute_limited_waits_instead_of_stopping(tmp_path: Path):
     assert len(tb_calls) == 2
     assert len(sleeps) == 1
     assert 50.0 <= sleeps[0] <= 61.0
+
+
+def test_freeapi_last_resort_transcript_and_state(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [{"video_id": "vidFreeApi1", "duration": 30}])
+    state = _seed_state({"socialtap": 25, "powerfetch": 100, "transcribeyoutube": 100})
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+    clock = Clock(T0)
+    calls: list[dict] = []
+
+    def handler(call):
+        calls.append(call)
+        assert call["method"] == "POST"
+        assert call["url"] == FREEAPI_URL
+        assert call["json"] == {"youtube": YOUTUBE_WATCH_URL.format(video_id="vidFreeApi1")}
+        return _json_response(200, {"text": "FreeAPI  transcript\nline two", "language": "en", "model": "turbo"})
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=1,
+        execute=True,
+        transport=FakeHTTP(handler),
+        sleep=lambda _s: None,
+        now_fn=clock,
+    )
+    assert result["status"] == "ok"
+    assert result["transcripts_by_source"] == {"socialtap": 0, "powerfetch": 0, "transcribeyoutube": 0, "freeapi": 1}
+    assert len(calls) == 1
+    transcript = _read_transcripts(data_dir)[0]
+    assert transcript["text"] == "FreeAPI transcript line two"
+    assert transcript["segments"] == [{"start": 0.0, "end": 30.0, "text": "FreeAPI transcript line two"}]
+    assert transcript["language"] == "en"
+    assert transcript["transcript_source"] == "auto"
+    assert transcript["transcript_reason"] is None
+    row = load_catalog(catalog_path(data_dir))["vidFreeApi1"]
+    assert row["route"] == "freeapi"
+    assert row["route"] in TRANSCRIPT_ROUTES
+    saved = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
+    assert saved["order"] == ["socialtap", "powerfetch", "transcribeyoutube", "freeapi"]
+    assert saved["sources"]["freeapi"]["counters"]["day"] == 1
+    assert saved["sources"]["freeapi"]["last_status"] == "ok"
+    assert result["state"]["sources"]["freeapi"]["limits"] == {"day": 10}
+
+
+def test_freeapi_502_failure_leaves_row_on_whisper(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [{"video_id": "vidFreeApi2", "duration": 30}])
+    state = _seed_state({"socialtap": 25, "powerfetch": 100, "transcribeyoutube": 100})
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+    clock = Clock(T0)
+
+    def handler(call):
+        assert call["url"] == FREEAPI_URL
+        return _json_response(
+            502,
+            {
+                "title": "Error 502: Bad gateway",
+                "detail": "The origin web server returned an invalid or incomplete response to Cloudflare.",
+                "error_code": 502,
+            },
+        )
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=1,
+        execute=True,
+        transport=FakeHTTP(handler),
+        sleep=lambda _s: None,
+        now_fn=clock,
+    )
+    assert result["status"] == "ok"
+    assert result["videos_transcribed"] == 0
+    assert result["videos_failed"] == 1
+    assert _read_transcripts(data_dir) == []
+    row = load_catalog(catalog_path(data_dir))["vidFreeApi2"]
+    assert row["route"] == "whisper"
+    assert row["transcript_status"] == "pending"
+    saved = json.loads(state_path(data_dir).read_text(encoding="utf-8"))
+    assert saved["sources"]["freeapi"]["counters"]["day"] == 1
+    assert "HTTP 502" in saved["sources"]["freeapi"]["last_error"]
+    assert saved["sources"]["freeapi"]["last_status"] == "error"
+
+
+def test_freeapi_daily_cap_is_enforced(tmp_path: Path):
+    data_dir = _make_data_dir(tmp_path, [{"video_id": "vidFreeApi3"}])
+    state = _seed_state(
+        {"socialtap": 25, "powerfetch": 100, "transcribeyoutube": 100, "freeapi": 10}
+    )
+    state_path(data_dir).write_text(json.dumps(state), encoding="utf-8")
+
+    def fail_if_called(call):
+        raise AssertionError("no HTTP call expected when the freeapi day cap is reached")
+
+    result = drain_whisper_queue(
+        data_dir,
+        limit=1,
+        execute=True,
+        transport=FakeHTTP(fail_if_called),
+        sleep=lambda _s: None,
+        now_fn=Clock(T0),
+    )
+    assert result["status"] == "all_sources_exhausted"
+    assert result["videos_attempted"] == 0
+    assert "freeapi=day_limit" in str(result["stop_reason"])
+    assert load_catalog(catalog_path(data_dir))["vidFreeApi3"]["route"] == "whisper"
