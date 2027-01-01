@@ -1,0 +1,97 @@
+{
+  "claim_id": "0fd95b09333b0f03",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "b1e8535c878c43b0",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/engulfing-candle/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Engulfing Candle Strategy: 24 Versions Tested Since 2014",
+  "language": "en",
+  "quoted_text": "It holds one trade per stock at a time. The sale comes at the open after the first of these: the stock closes above its highest close of the last 10 days (the bounce), it closes 10% or more below the buy price (the stop), it has been held for 20 trading days (the time limit). There is no trend rule. That surprised us, and the section on settings below shows why it stayed out.",
+  "context": "Only the bodies count, not the thin wicks. Engulfing candle strategy: the buy and the sell The buy needs four things on the same day: Yesterday was a red candle and today is a green one. The green body opens at or below the red close, and closes at or above the red open. The green body is bigger than the average body of the ten days before it. Today’s low is the lowest of the last 20 days. Then the rule buys $10,000 at the next open. It holds one trade per stock at a time. The sale comes at the open after the first of these: the stock closes above its highest close of the last 10 days (the bounce), it has been held for 20 trading days (the time limit). There is no trend rule. That surprised us, and the section on settings below shows why it stayed out. NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days. MAA, which rents out apartments, never bounced. After 20 days the rule gave up with a loss of 6.0%. What part of the pattern makes the money? We took the pattern apart to find out. Each row uses the same 20-day low and the same three ways out. Buying a 20-day low was already better than buying at random. The engulfing candle came on top with a small extra. In 2014 to 2020 the full pattern also came first: $116, $91, $91 and $45.",
+  "asset_class": "equity",
+  "assets": [
+    "NVR"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "it closes 10% or more below the buy price (the stop),",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It holds one trade per stock at a time. it closes 10% or more below the buy price (the stop),",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1503,
+    1620
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days.",
+  "context_fill_quotes": {
+    "asset": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days.",
+      "window": "bounded_1500",
+      "distance_chars": 161
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days.",
+      "window": "bounded_1500",
+      "distance_chars": 161
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVR",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "it closes 10% or more below the buy price (the stop),"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

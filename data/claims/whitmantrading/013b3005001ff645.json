@@ -1,0 +1,94 @@
+{
+  "claim_id": "013b3005001ff645",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "70e08aef1090651f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/auto-trendline-break/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Trendline Trading: Break or Retest? 1,417 Trades Tested",
+  "language": "en",
+  "quoted_text": "Costs are 0.02% on each side. At 0.05%, the break rule makes $27,986 and the retest rule loses $3,367. Wide spreads, slippage and taxes are not counted. Buys only. Breaks below rising lines and short sales were not tested. Hypothetical or simulated performance results have certain limitations. They look back",
+  "context": "Breaks below rising lines and short sales were not tested.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Breaks below rising lines and short sales were not tested.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.02%",
+      "0.05%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6844,
+    6902
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Breaks below rising lines and short sales were not tested.",
+  "context_fill_quotes": {
+    "entry_condition": "Breaks below rising lines and short sales were not tested."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Breaks below rising lines and short sales were not tested.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Breaks below rising lines and short sales were not tested.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_below",
+        "period": null,
+        "value": null,
+        "text": "Breaks below rising lines and short sales were not tested."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

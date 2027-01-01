@@ -1,0 +1,81 @@
+{
+  "claim_id": "9661e7f9d4f2cade",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "72f63b1564e3c747",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/macd-12-26-5-cross/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "MACD 12/26/5 Crossover Strategy: 3,262 Daily Trades on 20 Stocks",
+  "language": "en",
+  "quoted_text": "On 20 large US stocks from 2014 to 2026 it made 3,262 trades, and 40.2% closed with a gain. The average trade made only $60. The short answer: the MACD 12/26/5 cross made 3,262 trades, won 1,311 and lost 1,951, a 40.2% share of gains after costs. It netted $196,678 at $10,000 a trade, which is 98.3% of the $200,000 it needed with 20 crosses open at once.",
+  "context": "It netted $196,678 at $10,000 a trade, which is 98.3% of the $200,000 it needed with 20 crosses open at once. Its worst fall was -8.57%, from late 2015 into early 2016. You can check every one of those trades in the MACD 12/26/5 trade log.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The short answer: the MACD 12/26/5 cross made 3,262 trades, won 1,311 and lost 1,951, a 40.2% share of gains after costs.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "On 20 large US stocks from 2014 to 2026 it made 3,262 trades, and 40.2% closed with a gain. The average trade made only $60.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 262,
+    "period": null,
+    "raw": [
+      "40.2%",
+      "98.3%",
+      "262 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": 12.0,
+        "value": null,
+        "text": "The short answer: the MACD 12/26/5 cross made 3,262 trades, won 1,311 and lost 1,951, a 40.2% share of gains after costs."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

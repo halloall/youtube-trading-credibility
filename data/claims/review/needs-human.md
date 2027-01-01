@@ -1,7 +1,7 @@
 # Claims that need human review
 
-Generated: 2027-01-01T02:54:35Z
-Total needs_human claims: 15669
+Generated: 2027-01-01T04:02:08Z
+Total needs_human claims: 15962
 
 For each claim set `decision:` to `accept` or `reject` (with a short reason if useful).
 Claim files: `data/claims/<channel_slug>/<claim_id>.json`.
@@ -116286,12 +116286,2649 @@ decision:
 
 decision: 
 
-## XTrader猫姐美股 - 23c732a5db5d1792
+## Whitman Trading - d63591f8f395e76a
+- confidence: 0.7
+- testability: partly_testable
+- assets: MGM
+- timeframe: daily
+- quote: In real time that low needs two more days to be confirmed, and price has often moved by then. Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%.
+
+decision: 
+
+## Whitman Trading - c021a1a78740f590
+- confidence: 0.65
+- testability: partly_testable
+- assets: NVR
+- timeframe: daily
+- quote: it has been held for 20 trading days (the time limit). There is no trend rule. That surprised us, and the section on settings below shows why it stayed out. NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days. MAA, which rents out apartments, never bounced. After 20 days the rule gave up with a loss of 6.0%.
+
+decision: 
+
+## Whitman Trading - 3d83ea86d4688788
+- confidence: 0.6
+- testability: partly_testable
+- assets: FANG
+- timeframe: daily
+- quote: Only you can say whether the extra return is worth that. Our later years have no fall as sudden as that one, so they do not show this risk well. Why another of our pages shows $33. The price action comparison buys at a 10-day low, only in an uptrend, and sells sooner. Since 2021 that version made $24 a trade, about the same as random days at $21. Results by year
+
+decision: 
+
+## Whitman Trading - 56ddbcf95c35993c
+- confidence: 0.6
+- testability: partly_testable
+- assets: QQQ
+- timeframe: daily
+- quote: The QQQ to TQQQ switch rule, step by step The 2-day RSI is the same short setting behind the RSI 2 strategy. The HYG check keeps the rule out when riskier bonds are selling off. How did the dip switch compare with holding QQQ? The extra growth came with no deeper worst fall. Both fell 35.12% at worst, from late December 2021 to
+
+decision: 
+
+## Whitman Trading - 8132abcedf1f6727
+- confidence: 0.6
+- testability: partly_testable
+- assets: NFLX
+- timeframe: daily
+- quote: down. Two years lost money in total the other one, 2019, lost only $520. Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal.
+
+decision: 
+
+## Whitman Trading - 082290e44ec34f84
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This rule buys when a fast moving average crosses above a slower one on a daily chart. It sets a profit target and a stop based on how much the stock usually moves in a day. On 20 large US stocks from 2014 to 2026 it made 1,414 trades, and 43.5% closed with a gain. The total was positive, but small for the risk taken. The 9/21 EMA cross with ATR exits made money, but barely: $74 a trade.
+
+decision: 
+
+## Whitman Trading - 204fced4c6a88f18
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In round numbers: you buy at $100 and the ATR is $2. The target is then $106 and the stop $95. If the price touches neither, you sell once the 9-day line falls back under the 21-day line. The ATR calculator works out the ATR of any stock. Read the 9 EMA strategy for the fast line alone, or moving average crossovers for how such pairs work.
+
+decision: 
+
+## Whitman Trading - 318f98f7df63bb70
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: A swing low here is a low that is under the three lows before it and not above the three after it. If one candle touches both the stop and the target, the test counts the stop. A win and a loss from the fair value gap test We picked these two because their gaps are tall and easy to see. That also makes both results larger than usual: the average win was 2.3% and the average loss 1.4%.
+
+decision: 
+
+## Whitman Trading - 37ffd8db49387f6e
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: MACD compares a fast and a slow average of a stock's price. This rule buys each time the MACD line crosses above its signal line, and sells on the cross back down. It uses the standard 12 and 26 with a faster signal line of 5. On 20 large US stocks from 2014 to 2026 it made 3,262 trades, and 40.2% closed with a gain. The average trade made only $60.
+
+decision: 
+
+## Whitman Trading - 3961884ea6903733
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A newer break replaces an older block. Buy $10,000 of the stock when the market opens the next day. Stop: after a close under the block, sell at the next open. Target: after a close at least three times the planned risk above your buy price, sell at the next open. The planned risk is the distance from the buy price down to the low of the block.
+
+decision: 
+
+## Whitman Trading - 527f8df74f35bc0c
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In the 20 trading days after a buy, the stock rose 1.34% on average. After any day it rose 1.01%. That gap is small enough to be chance, and after 60 days it was gone: 2.91% against 3.02%. The sell is where the money went. We kept the rule’s own buy days and shuffled only its holding times. The middle result rose
+
+decision: 
+
+## Whitman Trading - 8b51b8ece052d113
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: RSI is a score that shows how hard a price has risen or fallen lately. This classic rule buys when the 14-day RSI climbs back over 30 and sells when it reaches 70. A close 15% under the buy price ends the trade early. On 20 large US stocks from 2014 to 2026 it made 343 trades, and 72.0% closed with a gain.
+
+decision: 
+
+## Whitman Trading - cfeee1fc205dfd3c
+- confidence: 0.55
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Stocks above their 200-day average rarely fall to an RSI under 30, so that version has very few trades. With looser limits it was about level with ordinary days. RSI divergence results by year 2015 and 2022 lost money. All 524 later trades together made $39,378. Both were years of long, slow falls, when one lower low followed another.
+
+decision: 
+
+## Whitman Trading - 01dbea6de549de1a
+- confidence: 0.5
+- testability: partly_testable
+- assets: MGM
+- timeframe: -
+- quote: A drawing made afterwards seems to buy at the exact low. In real time that low needs two more days to be confirmed, and price has often moved by then. Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us.
+
+decision: 
+
+## Whitman Trading - 0b3e6e5c2dc9ff20
+- confidence: 0.5
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: The definition page counts 6,392 gaps on SPY, bitcoin and gold on daily charts and asks whether price comes back to them. (SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target. On daily charts that made 0.97% in 20 trading days, against 1.18% for any 20 days.
+
+decision: 
+
+## Whitman Trading - 2c2c91c2636388f8
+- confidence: 0.5
+- testability: partly_testable
+- assets: CSGP
+- timeframe: -
+- quote: A new low after the signal is the normal way to lose. It ended 261 of 524 trades. The stop reads the close and sells the next morning, so it can slip. CoStar (CSGP), bought on 2 February 2022, cost 30.1%. The profit is not spread out. 152 of 298 stocks made money in the later years. The ten best brought in 67% of the total, led by Super Micro Computer.
+
+decision: 
+
+## Whitman Trading - 389ff9258928e67b
+- confidence: 0.5
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: If you had been on vacation for a few of the right mornings, you would have owned a very ordinary strategy. In all, 297 names were traded and 198 of them made money. The gap-down bounce on two real charts WY is the pattern working. The trade was up 11.21% when its time ran out. AIG had the same candle on 2 March 2020.
+
+decision: 
+
+## Whitman Trading - 9661e7f9d4f2cade
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: On 20 large US stocks from 2014 to 2026 it made 3,262 trades, and 40.2% closed with a gain. The average trade made only $60. The short answer: the MACD 12/26/5 cross made 3,262 trades, won 1,311 and lost 1,951, a 40.2% share of gains after costs. It netted $196,678 at $10,000 a trade, which is 98.3% of the $200,000 it needed with 20 crosses open at once.
+
+decision: 
+
+## Whitman Trading - b882072483158c13
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This test can’t say. It only covers 20 US stocks on daily charts. Look up the lowest low of the last 20 days before you buy a breakout. That line is your exit, and the loss at that line is the one you have to be able to take. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - c017dd1e9542cd4b
+- confidence: 0.5
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: came from the stop, and a stop exit cost more than a typical winner made. RSI 30/70 trades on real charts The GE trade is the worst in the test. RSI turned up through 30 at the end of February 2020, the rule bought, and a week later the crash had taken the close under the stop line. The next open was lower still. Did every stock make money with the RSI rule?
+
+decision: 
+
+## Whitman Trading - f5ff97ce9dc1742b
+- confidence: 0.5
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: fills as soon as price touches it. In a real market some of those orders would not fill. Another dip rule that did better than fair value gaps The Fibonacci 50% pullback test also buys a dip, on the same 20 stocks and with the same costs. It uses daily candles and runs from 2014. It made 621 trades, won 51.7% and averaged $181 a
+
+decision: 
+
+## Whitman Trading - 0fd95b09333b0f03
+- confidence: 0.45
+- testability: partly_testable
+- assets: NVR
+- timeframe: -
+- quote: It holds one trade per stock at a time. The sale comes at the open after the first of these: the stock closes above its highest close of the last 10 days (the bounce), it closes 10% or more below the buy price (the stop), it has been held for 20 trading days (the time limit). There is no trend rule. That surprised us, and the section on settings below shows why it stayed out.
+
+decision: 
+
+## Whitman Trading - 16c55bb2567ef178
+- confidence: 0.45
+- testability: partly_testable
+- assets: WST
+- timeframe: -
+- quote: The worst fast stochastic 5 trades All three were over in a week or less, and all three lost about three times what a 10% stop suggests. The stop reads the closing price and sells the next morning. When bad news lands overnight, the stock opens far below the line, and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.
+
+decision: 
+
+## Whitman Trading - 1a8b3a6010e8c8d4
+- confidence: 0.45
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: Two of the three came from the March 2020 crash, when a stop read on the close and filled the next morning could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Where the RSI 30/70 rule falls short Few trades, long waits.
+
+decision: 
+
+## Whitman Trading - 1ba7f96f72bb7e69
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: A win in SKYD comes first. Below it is CCL, which had bounced on heavy volume like the rest, and then lost 71.53% by the end of its 20 sessions. Did the oversold bounce beat buying at random? A test like this needs a yardstick, because stocks tend to rise over four weeks anyway. So every stock on the list was also “bought” on every day since 2011 and sold on the same schedule, costs included.
+
+decision: 
+
+## Whitman Trading - 1dcb7f664b7ef0d2
+- confidence: 0.45
+- testability: partly_testable
+- assets: GE
+- timeframe: daily
+- quote: The MACD calculator works out both from your own prices. The MACD crossover page and the MACD how-to cover the lines and the settings panel. How did the MACD 12/26/5 cross trade? Six in ten trades lost, yet the average trade still made $60. Small losses, bigger wins. A cross down usually comes soon after a failed cross up, so losers are cut
+
+decision: 
+
+## Whitman Trading - 2450b1df521fd003
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Costs are 0.05% a side. The figures are as of 19 Nov 2026, the end of the test window. Past results do not promise future results. Bollinger dip with a fear filter: the full rule set Five things have to be true at the same close. If one is missing, there is no trade. January 2022: when every check said yes
+
+decision: 
+
+## Whitman Trading - 368767a043cc800f
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In both years, stocks that still sat over their 200-day average looked like bargains just as the market turned, and the rule bought them by the hundred. February 2020 was the most costly month of all to buy in. Yet 2020 finished well ahead. Once the crash had pulled most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.
+
+decision: 
+
+## Whitman Trading - 3d047ebff8a44888
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The month-end trade’s worst drawdown -6.88% from 25 Jun 2008 to 29 Sep 2008, or $6,943, recovered by 28 Oct 2008. Basis: every open fund trade is valued at each daily close, the dollar results are added (not compounded), and the fall is measured on $100,000, the cash needed when all 10 funds are bought in one month. Holding the 10 funds fell much further, -49.82% from 19 May 2008 to 9 Mar 2009.
+
+decision: 
+
+## Whitman Trading - 5a1779ce512b6e84
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The middle result rose from about $140,000 to about $190,000, close to fully random buying. (All five trend rules got the same check, on closed trades only.) The rule waits for a new 20-day low, so it sells after a drop. In trades held at least 15 days, the stock fell 5.0% on average in the last 10 trading days before the sell. And selling did not avoid a bigger fall.
+
+decision: 
+
+## Whitman Trading - 64e67cfac3dd4d2c
+- confidence: 0.45
+- testability: partly_testable
+- assets: PLTR
+- timeframe: daily
+- quote: As long as about seven in ten trades win, that is fine. In a month like January 2022, it is not. Which tech stocks carried the Bollinger dip results? No single name did. NVDA leads with $11,032, about a tenth of the total, and 26 of the 34 stocks made money. The three leaders are all chip stocks.
+
+decision: 
+
+## Whitman Trading - 657b8ae33f232b94
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Questions people ask Does trading support and resistance work? This version made money and still did worse than chance. It tests buying a break on daily charts. Buying a bounce at support is a different rule, and it was not tested here. Should I wait for a retest of the broken level?
+
+decision: 
+
+## Whitman Trading - 78ca76a6fd984ed6
+- confidence: 0.45
+- testability: partly_testable
+- assets: MU, RDDT
+- timeframe: daily
+- quote: Costs are light. The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87. Not counted: ordinary dividends, taxes, the gap between buying and selling prices, and interest on cash. Hypothetical or simulated performance results have certain limitations. They are made with hindsight, and they assume every order fills at the stated price.
+
+decision: 
+
+## Whitman Trading - 80419e0bd2ea62b4
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A newer gap replaces an older one. Get out at the stop or the target. The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days. One trade at a time per stock, $10,000 each. Gaps that form while a trade is open are ignored. The rule never sells short.
+
+decision: 
+
+## Whitman Trading - ab374a5d169e66e2
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: It buys the five most oversold names and sells each one 20 trading days later. From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time. Verdict: the bounce was real but thin. The screen made 1,066 trades: 638 won and 428 lost after costs, or 59.8% winners.
+
+decision: 
+
+## Whitman Trading - c45c6754e49bb9a0
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: We redrew whole months 5,000 times to see how far chance could move that lead. The likely range is $6 to $204, so it just clears zero. Which RSI divergence settings held up? Good settings from the first years were usually above average later, but the best one fell back to the middle. We tried every mix of three swing sizes, three RSI limits, two exits,
+
+decision: 
+
+## Whitman Trading - d0113e5421695ace
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did. So the trend filter works, but late. The first wave of dips in a new decline gets bought every time. Which stocks helped and hurt? Of 508 stocks that traded, 409 ended ahead. The winner is an odd one.
+
+decision: 
+
+## Whitman Trading - d27a25aa0ba5ff1e
+- confidence: 0.45
+- testability: partly_testable
+- assets: SPY
+- timeframe: daily
+- quote: The gap-down bounce rule, condition by condition New to gaps? The gap trading page shows the different kinds. How did the gap-down bounce compare with random 25-day holds? An average of $327 against $158 is a wide gap, wider than the plain screen managed over its own random buys. Be careful with it, though.
+
+decision: 
+
+## Whitman Trading - e5f09c3f2b4e3086
+- confidence: 0.45
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: Michael on wide stops and slow averages Two passages from the captions of “BEST Free Backtester on TradingView? I Tested It on 20 Stocks”: A wider stop loss is gonna give your trades room to breathe, which is exactly what we need in these volatile times. Now, here’s the one thing that no setting can fix. Moving averages are very slow. So the EMA cross shows up after the move has already started.
+
+decision: 
+
+## Whitman Trading - e9c0843b9f3cdd73
+- confidence: 0.45
+- testability: partly_testable
+- assets: MGM
+- timeframe: daily
+- quote: Wait two days. Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock. Sell at the next open after the first of these: RSI closes above 60, price closes under the second low, or 20 trading days have passed. Step 4 is where many divergence charts cheat. A drawing made afterwards seems to buy at the exact low. In real time that low
+
+decision: 
+
+## Whitman Trading - f6897b96797a34b8
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Two years lost money in total the other one, 2019, lost only $520. Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal. Earnings came on 20
+
+decision: 
+
+## Whitman Trading - f90d1ddb96b6933f
+- confidence: 0.45
+- testability: partly_testable
+- assets: MSFT
+- timeframe: -
+- quote: The loss. Microsoft broke out on 5 October 2026, and its block was the candle of 2 October. The price returned on 8 October, and the rule bought the next day. It never reached the target. On 2 November it closed under the block, and the rule sold on 3 November, down 3.7%. The planned risk had been 2.8%. Both are close to average.
+
+decision: 
+
+## Whitman Trading - f93a0991c2b3894e
+- confidence: 0.45
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Past results do not promise future results. This test buys the break, not the retest that our video on support and resistance teaches. The support and resistance trading strategy, step by step The levels and the buy signal copy a popular free TradingView script, Support and Resistance Levels with Breaks by LuxAlgo. All of it runs on daily candles. Mark resistance.
+
+decision: 
+
+## Whitman Trading - 042c2e13a676c840
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Our Heikin Ashi page has the formula. The best version of the test works like this: Use a daily chart and wait until the day is over. Buy signal: the candle is green, and the one before was not. Buy at the next day’s open, at the real market price. Hold through weak red candles. A red candle that still has a wick on top does not count.
+
+decision: 
+
+## Whitman Trading - 14862476674a9fac
+- confidence: 0.4
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: The next largest rides were in XOM, AMZN, AAPL and WMT, so the big wins were spread over several names. Someone who quit after a run of small losses could easily have been out when the GE signal came. The 52-week-low anchor, the line and the exit The anchor is the unusual part. Each new 52-week low restarts the average from that day, so a falling stock keeps
+
+decision: 
+
+## Whitman Trading - 2066a584a2ca69b4
+- confidence: 0.4
+- testability: partly_testable
+- assets: MU, RDDT
+- timeframe: daily
+- quote: The sector fund trades are listed too. Questions people ask Does the Keltner Channel work for buying dips? It did better than random days in this test, on daily charts of large stocks above their 200-day average. In 2020 and 2026 it did worse than ordinary uptrend days, so the edge comes and goes.
+
+decision: 
+
+## Whitman Trading - 2ecbac147f2941ac
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: One trade in PCG brought in $12,592. That is the top row of the table, from a single signal. Take away the ten best trades and the other trades average $197, not far above the $158 of a random buy. If you had been on vacation for a few of the right mornings, you would have owned a very ordinary strategy. In all, 297 names were traded and 198 of them made money.
+
+decision: 
+
+## Whitman Trading - 3446bdaba7c0645b
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The video teaches a different rule. On a 15-minute chart, it waits for price to pierce the outer band and for the next candle to close back inside. Our test buys daily closes that are still under the band, so these results don’t measure the rule in the video. The Keltner channel strategy, step by step It uses daily candles and only buys.
+
+decision: 
+
+## Whitman Trading - 41c400275d5624fe
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The depth of the low made the biggest difference. A long wick after a small dip is just a day with a long wick. The price action page shows the version with a 20-day low, a wick of 2 times the body and a quicker exit over all years: $46 a trade. Its average since 2021 was the same. Hammer results by year Two of the six later years lost money.
+
+decision: 
+
+## Whitman Trading - 5e557f6ffd17fa40
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The worst fall was 9.61%, through 2022. Each trade is in the point of control trade log. With Michael’s 2 filters (added Dec 2026: price above the 200-day average and the monthly MACD histogram, a momentum reading, rising): 643 trades, 78.5% won (505 won, 138 lost), +$122,430 net. The filters mean fewer trades, more of them winners, and less profit in total.
+
+decision: 
+
+## Whitman Trading - 6258c96291cfebff
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Never buy until the arrow prints at the close. Both lines have to agree, and the candle has to be closed. Questions people ask Is this the same as buying when %R is under -80? No. A plain %R rule buys the first reading under -80. This one waits until both the fast and slow lines have
+
+decision: 
+
+## Whitman Trading - aab5f653ab27785c
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The trades are simulated, and the results are as of 19 November 2026. Past results do not promise future results. The order block strategy, step by step The chart is daily, and the rule never sells short. Find the last swing high: a day whose high was not beaten in the five days before it or the five days after it. Wait for the break. The stock must close above that high.
+
+decision: 
+
+## Whitman Trading - ac3814a6f187d032
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The stock must close above the line after closing at or below it the day before. Each line gets one break. A newer swing high replaces the line. Buy, in one of two ways. Break: buy at the next day’s open. Retest: wait up to 10 days for a day whose low touches the line and whose close stays above it. Buy at the next open.
+
+decision: 
+
+## Whitman Trading - b33d14c4ec0773fb
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: On the 107 days when QQQ itself was under its lower band and over its 200-day average, it was above the line on 106. Why exit at the 10-day average instead of the middle band? To get out sooner. The middle band is a 20-day average, and after a drop the 10-day line is usually closer to the price.
+
+decision: 
+
+## Whitman Trading - c398f2e757e3fbcb
+- confidence: 0.4
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: On 1-hour charts it made 0.09% in 20 candles, against 0.11%. Another entry and another exit, but the same answer: the gap did not beat ordinary buying by more than luck allows. What this fair value gap test can’t show Less than three years of data. The free 1-hour data starts in December 2023, and these stocks mostly rose.
+
+decision: 
+
+## Whitman Trading - c5c564f5a1e254f3
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: What is the best ADX setting for swing trading? This test used the default length of 14. A line at 20 and a line at 25 gave about the same average trade, so neither one stands out. Can ADX tell you when to buy? No. It has no direction, so it needs a buy rule beside it. In this test eight of 13 rules had a better average with it, but only one gain looked like more than luck.
+
+decision: 
+
+## Whitman Trading - cc29013495670142
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The best version of the test works like this: Use a daily chart and wait until the day is over. Buy signal: the candle is green, and the one before was not. Buy at the next day’s open, at the real market price. Hold through weak red candles. A red candle that still has a wick on top does not count. Sell signal: a red candle with no upper wick.
+
+decision: 
+
+## Whitman Trading - dbd06bd59234e335
+- confidence: 0.4
+- testability: partly_testable
+- assets: MGM
+- timeframe: -
+- quote: after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%. Does the divergence add anything? On the years that count, hardly. We ran the rule again with one change: price makes the lower low, RSI is under 30, but RSI is lower too. That is a plain oversold low, with no divergence.
+
+decision: 
+
+## Whitman Trading - e33eaf468b7b2928
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The RSI 30/70 rule’s largest drawdown -15.61% from 2 Jan 2020 to 23 Mar 2020, $42,711 down from the high, regained by 5 Jun 2020. The RSI trades were valued at every daily close and their dollar results added, not compounded. The fall is a share of a $190,000 account, the peak money in use. The stop did not prevent this one: the crash gapped through it, as the worst-trades table shows.
+
+decision: 
+
+## Whitman Trading - e4a8cec7e51b581a
+- confidence: 0.4
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: $118,502 to $21,419. Smaller losses had a price, and the AI’s first answers did not say how high it would be. The second Supertrend rule shows the cost of a filter alone. It takes the same trades as the plain rule, except buys below the 200-day average. Those 317 skipped trades had made $51,960 together. The 12 rules in full A signal counts at the close, and the trade is made at the next open.
+
+decision: 
+
+## Whitman Trading - 282e505b38283581
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Hypothetical or simulated performance results have certain limitations. The rule was chosen with hindsight, and the test fills every order at the open. Check the 255 breakout trades yourself The list of all 255 trades has the stock, both dates, the days held and the percent result. You can also open the 2,000 random runs.
+
+decision: 
+
+## Whitman Trading - 2c56431534feb389
+- confidence: 0.35
+- testability: partly_testable
+- assets: CCL, RCL
+- timeframe: -
+- quote: The hold is also five days longer. Most of these 461 trades sit in the plain screen’s log too. Four names show what the extra filter did and did not do: Carnival and Royal Caribbean (CCL and RCL) were the plain screen’s two worst trades, both bought in early March 2020. Neither passed the gap rule that week. It bought both later the same month, and both trades won.
+
+decision: 
+
+## Whitman Trading - 47d0df15b5078242
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side. We counted the results as of 12 Nov 2026. Past results do not promise future results. Which of the three ATR exits ended the trade? The most common ending was neither the target nor the stop. In 613 trades the averages simply crossed back, and 568 of those lost.
+
+decision: 
+
+## Whitman Trading - 615bdef600cc8d62
+- confidence: 0.35
+- testability: partly_testable
+- assets: NFLX
+- timeframe: -
+- quote: Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal. Earnings came on 20 January after the close, and the next open was far under the stop, so the loss was 27.76% and not 15%.
+
+decision: 
+
+## Whitman Trading - 838ab2796f8f81c0
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It kept only 195 of the 548 EMA 20/50 trades. Did the ADX filter hold up on newer data? We chose on the first half and judged on the second. The first half has the buys before 10 March 2021. With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997. So that is the rule to judge. It still made money on newer data, and the filter still raised the average.
+
+decision: 
+
+## Whitman Trading - 8dcda97b5f26ded6
+- confidence: 0.35
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: January 2022: when every check said yes One line in that table stands out. In 2022 only 3 of 16 trades won. All 16 were bought in January. The stocks had dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow. Seven
+
+decision: 
+
+## Whitman Trading - a37fabf1ce7529a8
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: A random 20-day buy won 57.3% of the time, and simply holding all 502 stocks with data returned +1,002.76% on each dollar put in. Every trade is in the oversold bounce trade file (CSV). What the signal looks like: a big company has been sold for days, then one evening it shows up green, with more than twice its normal volume. Many traders hunt for that picture on a free screener at night.
+
+decision: 
+
+## Whitman Trading - b30580dd6e5af41f
+- confidence: 0.35
+- testability: partly_testable
+- assets: NVDA
+- timeframe: -
+- quote: A filter can’t fix a falling stock The worst trades stayed in. With the filter, the pullback rule’s biggest loss was 27.6%, on TSLA, bought 29 January 2021 and sold 8 March 2021. The RSI(14) dip rule lost 40.2% on one NVDA trade in 2018. Neither rule has a stop. You can see one win and one loss with this filter on real charts on our algorithmic trading page.
+
+decision: 
+
+## Whitman Trading - e2d47537a8ff86e5
+- confidence: 0.35
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: GL, in 2024, was a single company with bad news of its own and no market panic around it. No filter built on price and volume can warn you about that, so keep each position small enough to survive it. How much money the gap-down bounce needed The busiest day was 2020-03-24, with 29 trades open and $290,000 in the market. Measured on that sum, $150,517 is a gain of 51.90% over the whole test.
+
+decision: 
+
+## Whitman Trading - f7b04d9da937eb8a
+- confidence: 0.35
+- testability: partly_testable
+- assets: TSLA
+- timeframe: -
+- quote: The 20/50 cross even lost $72 a trade, on just 65 trades. A filter can’t fix a falling stock The worst trades stayed in. With the filter, the pullback rule’s biggest loss was 27.6%, on TSLA, bought 29 January 2021 and sold 8 March 2021. The RSI(14) dip rule lost 40.2% on one NVDA trade in 2018. Neither rule has a stop.
+
+decision: 
+
+## Whitman Trading - 116da0afc5617d7d
+- confidence: 0.3
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: About 16% of the wins were at least as big as the first trade, and about 27% of the losses at least as big as the second. Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the morning the rule sold. Did it beat buying on random days? Yes on average, but the lead shrinks when the comparison gets harder.
+
+decision: 
+
+## Whitman Trading - 1244e8633fe78413
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The Williams percent range shows where today's close sits in a stock's recent price range. This rule trades the arrows of a popular script built on it, left on its default settings. It buys when a deep oversold spell ends and sells when an overbought spell ends. On 20 large US stocks from 2014 to 2026 it made only 194 trades, and 84.0% closed with a gain. The middle trade lasted about four months.
+
+decision: 
+
+## Whitman Trading - 21815df1e77c9787
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: 1h
+- quote: 1.4%. Losses came more often, in about six of ten trades. TradingView’s hourly bars differ slightly from the data of our test. With the buy price shown in the JPMorgan picture, the loss would be about 0.02 percentage points bigger. Results by year: the edge faded Each year made less than the one before.
+
+decision: 
+
+## Whitman Trading - 314fc546ea13ea05
+- confidence: 0.3
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: credit markets are calm, does it trade QQQ for TQQQ, a fund built to move three times as much each day. A few days later it switches back. The question is whether those short bursts of leverage add enough to be worth the risk. Bottom line: 63 switches into TQQQ, 47 that gained and 16 that lost (74.6%, before the switch costs).
+
+decision: 
+
+## Whitman Trading - 3a657b09e4fdff41
+- confidence: 0.3
+- testability: partly_testable
+- assets: MU, RDDT
+- timeframe: -
+- quote: every order fills at the stated price. Repeat the Keltner test The list of all 6,808 trades has the stock, both dates, the days held, the result in percent and why it was sold. The results by stock run from MU, at $10,766, down to RDDT, at -$6,042 on four trades. The
+
+decision: 
+
+## Whitman Trading - 40e83a9a8d3c3471
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: Ten days after a retest buy, the stock was down 0.18% on average. An average 10 days in the same stocks gained 0.58%. Did either rule beat random buying? Each rule was compared with 2,000 runs that bought the same stocks on random days. Every run used the same number of trades and the same holding times.
+
+decision: 
+
+## Whitman Trading - 553bbd196f49d4dc
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: the rule in the video. The Keltner channel strategy, step by step It uses daily candles and only buys. It never sells short. Draw the channel. The middle line is a 20-day exponential moving average (EMA). The lower band sits 2 average true ranges under it.
+
+decision: 
+
+## Whitman Trading - 58fccb5c8d23a452
+- confidence: 0.3
+- testability: partly_testable
+- assets: WST
+- timeframe: -
+- quote: Pay a few dollars more on every buy and sell, and $36 shrinks fast. Fast stochastic 5 trades on real charts ZS bounced and was sold after 7 sessions. WST opened far below its stop, so the stop could not hold the loss to 10%. The worst fast stochastic 5 trades All three were over in a week or less, and all three lost about three times what a 10% stop suggests.
+
+decision: 
+
+## Whitman Trading - 625f3c79aae8fcfe
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: benefit of hindsight and do not reflect real fills or real nerves. How the RSI test’s stocks were picked The RSI rule ran on the 20 largest S&P 500 companies by market value at the close of 2013: AAPL XOM GOOGL MSFT BRK-B GE JNJ WMT WFC CVX JPM PG PFE IBM AMZN T KO ORCL BAC C.
+
+decision: 
+
+## Whitman Trading - 69bdf8b63a93f533
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Our RSI divergence page explains all four kinds. The RSI divergence strategy, step by step It uses daily candles and only buys. Find two swing lows. A swing low is a day whose low is the lowest of five days: itself, two before and two after. The second low comes 5 to 60 trading days after the one before it.
+
+decision: 
+
+## Whitman Trading - 6d1b6df243e9dbf8
+- confidence: 0.3
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: The ranking used 2013 data only (SEC-reported shares times the 31 Dec 2013 close, and a published 2013 top-20 list for GOOGL and BRK-B). The 20 were fixed before the test window opened on 2 Jan 2014 and kept to its end on 19 Nov 2026, so the RSI results include stocks that did badly, like GE. The first RSI trade came on 29 Jan 2014.
+
+decision: 
+
+## Whitman Trading - 6da85fb86ada6395
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Buy at the next day’s open with $10,000. One trade at a time per stock, and never short. Hold while the stock stays above the lower line. Sell at the next open after a close below the lower line, the lowest low of the 20 days before. After a sell, the next close above the upper line is a new buy. There is no stop, no profit target and no trend filter.
+
+decision: 
+
+## Whitman Trading - 7cd21849d3ad7f31
+- confidence: 0.3
+- testability: partly_testable
+- assets: ORCL
+- timeframe: -
+- quote: The three biggest RSI 30/70 losses Two of the three came from the March 2020 crash, when a stop read on the close and filled the next morning could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Where the RSI 30/70 rule falls short Few trades, long waits.
+
+decision: 
+
+## Whitman Trading - 7e387026d3d9cb58
+- confidence: 0.3
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: To draw one by hand, see anchored VWAP. The ordinary VWAP starts fresh every day instead. The years when the long VWAP rides began A trade counts in the year it was bought, even if the gain came later. That is why 2020 shows $80,844: the March 2020 crash left most of these stocks with a fresh low to anchor from, and many then climbed far above
+
+decision: 
+
+## Whitman Trading - 860672e34e7387a2
+- confidence: 0.3
+- testability: partly_testable
+- assets: PG, PCG
+- timeframe: -
+- quote: Neither passed the gap rule that week. It bought both later the same month, and both trades won. United (UAL) got through both screens that month and lost heavily in both. PG&E (PCG) was bought by both on the same January morning in 2019. The longer hold turned a big win into this test’s best trade, 126.14%. So the filter dodged some disasters and not others.
+
+decision: 
+
+## Whitman Trading - 8712b59d6e1077c7
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Traders read it as selling that is running out of force. Our RSI divergence page explains all four kinds. The RSI divergence strategy, step by step It uses daily candles and only buys. Find two swing lows. A swing low is a day whose low is the lowest of five days: itself, two before and two after.
+
+decision: 
+
+## Whitman Trading - 8b23306243a70a72
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Our test buys daily closes that are still under the band, so these results don’t measure the rule in the video. The Keltner channel strategy, step by step It uses daily candles and only buys. It never sells short. Draw the channel. The middle line is a 20-day exponential moving average (EMA).
+
+decision: 
+
+## Whitman Trading - 917da287c7519d33
+- confidence: 0.3
+- testability: partly_testable
+- assets: AMZN
+- timeframe: -
+- quote: profit came in 2026 alone. The results by year have the trade counts. Trendline results by stock Without Amazon, buying the break made $20,390. Most retest rows have only 4 to 15 trades, too few to judge one stock. Three other versions All five versions were written down before the test ran.
+
+decision: 
+
+## Whitman Trading - 993944977b18e359
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The worst later trade was AppLovin, bought on 27 February 2025 and sold on 7 March, down 26.1%. Limits of the hammer test Holding beat it easily. Buying all 508 names in January 2021, or on their first trading day if that came later, and doing nothing gained $11,090 for each $10,000, before dividends. The middle stock gained $5,715. All hammer trades together made $75,294, or $148 per name.
+
+decision: 
+
+## Whitman Trading - a413d6e56a79ae80
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: So the first question for this rule is not whether the signal is good. It is whether you would have got the price, and a section below looks at that. Connors RSI results by year The buys come in bunches, often on the worst days of the market. On 24 August 2015 it bought 99 stocks in one day. In the later years the busiest day was 4 April 2025, with 28.
+
+decision: 
+
+## Whitman Trading - aa4d5e68da5e0b37
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It loads private data caches and local file paths, so it needs a cleaned copy before release the pseudo-code holds every rule it applies. RSI 30/70 costs, counted and not Counted: 0.02% on each buy and each sell. Counted: dividends, which sit inside the adjusted bars. Not counted: spread or slippage past 0.02%, taxes, and interest on cash between RSI trades. From the video
+
+decision: 
+
+## Whitman Trading - ab711f4a963cce4b
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Sellers pushed the price far down during the day, and buyers brought it back before the close. The hammer candlestick strategy in five rules It reads daily candles and never sells short. Place and trend pull against each other, which makes this rare. A stock at a 50-day low is often under its 200-day average already. The rule fired about
+
+decision: 
+
+## Whitman Trading - b04d6cf2f2b33247
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Prudential bounced over its 10-day high and the rule took 3.6%. Public Storage had an equally clean hammer. It drifted lower, never reached the 10% stop, and was sold after 20 days for a loss of 6.0%. On the hammer day itself the two looked the same. Is it the hammer, or just the dip? Mostly the dip.
+
+decision: 
+
+## Whitman Trading - b2af941032c1eaec
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: An Ichimoku win and an Ichimoku loss The win. Chevron’s conversion line crossed over the base line on 15 January 2026, well above the cloud. The rule bought the next morning and held for 58 trading days. On 10 April the stock closed under the base line, and the rule sold on 13 April with a gain of 16.0%. By then the stock had already dropped a long way from its high. The loss.
+
+decision: 
+
+## Whitman Trading - c3e44a3a378e86f2
+- confidence: 0.3
+- testability: partly_testable
+- assets: GOOGL
+- timeframe: -
+- quote: In a falling market, pullbacks go on through the old low. The big year was 2020, with $26,899. Which stocks suited the fan pullback? T came out $680 short of zero, and the other 19 of 20 were positive. WFC shows how small the margin is. It won most of its fans, yet kept only $906,
+
+decision: 
+
+## Whitman Trading - c740dcf73f36eab4
+- confidence: 0.3
+- testability: partly_testable
+- assets: IBM
+- timeframe: -
+- quote: a lasting trend, which is when a color-flip rule buys high and sells low over and over. The Hull Suite 34 on two real charts The IBM trade in July 2026 is the worst in the test. The band turned green, the rule bought, and the stock dropped sharply before the color could turn red again. With no stop, the rule waited for the flip. Every stock was positive, but some barely
+
+decision: 
+
+## Whitman Trading - c79e1f079b371794
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: WaveTrend is a line that drops far below zero when a price falls hard. After a sharp rise it climbs far above zero. This rule buys when it turns up from the bottom and sells when it turns down from the top. It uses lengths of 9 and 12 on daily bars. On 20 large US stocks from 2014 to 2026 it made 417 trades, and 77.5% closed with a gain. It has no stop, and its worst trade lost about half.
+
+decision: 
+
+## Whitman Trading - d3a3d87f79b28f1d
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: This test runs it with no filters at all on daily bars, with one change from the default: a 5-period signal line instead of 9, so crosses come sooner. Every cross up is a buy, every cross down a sell. Figures are as of 11 Nov 2026, the end of this test’s data. Past results do not promise future results. The MACD 12/26/5 rule
+
+decision: 
+
+## Whitman Trading - db791d53c0d6e76a
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: After a sell, the next close above the upper line is a new buy. There is no stop, no profit target and no trend filter. We call this version 20/20: 20 days to get in, 20 days to get out. Two breakout trades on the chart: a win and a loss The channel on the chart already includes today’s candle. That is why no close ever ends outside it. Compare each close with the
+
+decision: 
+
+## Whitman Trading - e777ce1ecb46d7d0
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: AIG had the same candle on 2 March 2020. The buy went in the next morning, and the stock was down 48.94% when the 25 sessions ran out. The biggest gap-down bounce losses There are two ways to lose here. AIG and UAL went down with everything else in March 2020. That
+
+decision: 
+
+## Whitman Trading - e79f8ae02998ad46
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It still lost to 99% of its random runs, and a shorter or longer line did not help. Does this work on crypto or futures? This test can’t say. It only covers 20 US stocks on daily charts. Look up the lowest low of the last 20 days before you buy a breakout. That line is your exit, and the loss at that line is the one you have to be able to take. This page is educational, not financial advice.
+
+decision: 
+
+## Whitman Trading - e7fbc61ae3ecd918
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: The first row matters most here. Think of a retailer that bounced on big volume, slid for another year and was dropped from the index. A screen like this could well have bought it, and it is not in the test. Hypothetical or simulated performance results have certain limitations, and a list of survivors is a kind one for a dip buyer. The 503 stocks behind the oversold bounce test
+
+decision: 
+
+## Whitman Trading - ea0cef73a264f4f2
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: On its default setting it gave no lead on daily charts here. The 40-day version did, with trades that lasted about 41 trading days on average. Does a 200-day trend filter help the CCI? Not at the usual setting: the version bought only in an uptrend made $98 a trade, and ordinary days $107. Look at how long the trades last. Forty trading days is two months.
+
+decision: 
+
+## Whitman Trading - ebd286a447a5d335
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: If MACD was under it the day before, this is a cross up, and the rule buys the next morning. The MACD calculator works out both from your own prices. The MACD crossover page and the MACD how-to cover the lines and the settings panel. How did the MACD 12/26/5 cross trade? Six in ten trades lost, yet the average trade still made $60.
+
+decision: 
+
+## Whitman Trading - ecfe4327f2d76516
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: weekly
+- quote: A close target wins more often and makes less. Which timeframe is best for an order block strategy? This page only uses daily candles. The order block page compares weekly, daily and hourly ones, and none beat ordinary buying. Before you buy at an order block, measure the gap from your real buy price to the stop. The next open can be far from the block, and sometimes it is already under it.
+
+decision: 
+
+## Whitman Trading - f7b375aa0d512ee1
+- confidence: 0.3
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: trade file has 1,066 rows with dates, ticker, days held and the result as a % of $10,000. It flags the 3 trades still open on 19 Nov 2026 and leaves prices out. Costs: each buy and each sell paid 0.05%, and dividends are in the adjusted bars. A wide spread on a panic morning, taxes and interest on spare cash are not in the numbers. From the video
+
+decision: 
+
+## Whitman Trading - ff58531c3de16fc0
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Price must be lower. The second low is below the first. RSI must be higher. The 14-day RSI on the second low is above its reading on the first, and still under 30. Wait two days. Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock.
+
+decision: 
+
+## Whitman Trading - ffbfa0dbcb60626d
+- confidence: 0.3
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: traders use the color as a simple in-or-out switch. This test does exactly that on daily bars, with the script’s Hma mode and a length of 34, and lets the color decide every buy and sell for almost 13 years. The verdict in numbers: 2,121 Hull Suite 34 trades, 926 winners and 1,195 losers, so 43.7% closed with a gain after costs.
+
+decision: 
+
+## Whitman Trading - 2fa84b5c27510ccc
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: It does not tell you when to get out. Trading videos often skip that part, so this test borrows the exits of a popular strategy-backtester script. The target sits three average daily ranges above the buy and the stop two and a half below. When neither is touched, the cross back down closes the trade. The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side.
+
+decision: 
+
+## Whitman Trading - 34c6d60251b11a58
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: same time, which happens only after a long, steady fall. We also ranked it against 15 other free scripts on the same stocks. See 16 buy sell indicators tested. Treat a high share of winners on fewer than two hundred trades with care. Look at what the rule does when it is wrong: here it held a losing stock for more than two years with no exit.
+
+decision: 
+
+## Whitman Trading - 4267db9ec8817e16
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: In round numbers: over five days a stock moved between $95 and $105, and tonight it closes at $95.50. That is 5% of the way up the range, so %K is 5. If its 200-day average is lower, say $90, the rule buys the next morning. The stochastic calculator does the sum for you. To put this line on a TradingView chart, set the length to 5 and the smoothing to 1.
+
+decision: 
+
+## Whitman Trading - 50dffcec78dcc8b0
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: Michael’s own words, quoted from the captions of “The Embarrassingly Simple Way to Beat the Nasdaq”: And we’re doing this because junk bonds are a fear check. HYG holds the riskiest companies’ debt. When big investors get scared, junk bonds are some of the first things to sell. And notice what you are not doing. You’re not guessing the bottom. You’re not watching the chart all day.
+
+decision: 
+
+## Whitman Trading - 5b58e82fe3ace9ad
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: Only giants. The list is the 20 largest S&P 500 companies at the end of 2013, fixed with data from that time: AAPL, XOM, GOOGL, MSFT, BRK-B, GE, JNJ, WMT, WFC, CVX, JPM, PG, PFE, IBM, AMZN, T, KO, ORCL, BAC and C. All 20 still trade, which helps any rule that buys. Only buying, only daily candles. We did not test short sales, faster charts, crypto or forex here. Not one account.
+
+decision: 
+
+## Whitman Trading - 5b98fbe13aaa7316
+- confidence: 0.25
+- testability: partly_testable
+- assets: GE
+- timeframe: -
+- quote: Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the morning the rule sold. Did it beat buying on random days? Yes on average, but the lead shrinks when the comparison gets harder. We made four sets of 2,000 random runs. Each
+
+decision: 
+
+## Whitman Trading - 8011fe02bb0ea5b7
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL, BRK-B
+- timeframe: -
+- quote: AAPL XOM GOOGL MSFT BRK-B GE JNJ WMT WFC CVX JPM PG PFE IBM AMZN T KO ORCL BAC C. They were ranked from 2013 data alone, SEC cover-page shares times the year-end close, with GOOGL and BRK-B taken from a published list of 2013’s top 20. Nothing was added or removed once the POC test began on 2 Jan 2014, which is why weak stretches in GE and PFE are in the results.
+
+decision: 
+
+## Whitman Trading - 89781ecc40bf38c2
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: Hypothetical or simulated performance results have certain limitations, and a month-end effect that is well known can fade as more traders act on it. Why these 10 sector funds The rule buys all 10 Select Sector SPDR funds, which together split the S&P 500 into its sectors: XLB XLC XLF XLI XLK XLP XLRE XLU XLV XLY. It is a whole-market basket, not a pick of winners.
+
+decision: 
+
+## Whitman Trading - 990324094b45f347
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: The idea is simple. A stock rises, gives back half of the move, and then climbs again. We tested exactly that on daily bars. A buy comes on the first close through the halfway line. From there only two things can end the trade: a close at the old high or a close under the old low.
+
+decision: 
+
+## Whitman Trading - aa4e6ca3d40b4e27
+- confidence: 0.25
+- testability: partly_testable
+- assets: XOM, GE, WFC
+- timeframe: -
+- quote: Every result here is as of 19 Nov 2026. Past results do not promise future results. The three worst crash trades a 20/1.5 dip buyer sat through XOM, GE and WFC were all bought in January or February 2020, before the worst of the crash. The rule sells at the middle line, and that line is an average of recent closes. As prices sank, it sank too.
+
+decision: 
+
+## Whitman Trading - d3bd1dc3f9a3e98e
+- confidence: 0.25
+- testability: partly_testable
+- assets: GOOGL, BRK-B
+- timeframe: -
+- quote: AAPL XOM GOOGL MSFT BRK-B GE JNJ WMT WFC CVX JPM PG PFE IBM AMZN T KO ORCL BAC C. Each was ranked on 2013 figures only, with SEC share counts times the 2013 year-end close and a published 2013 top-20 list covering GOOGL and BRK-B. The %R list was frozen at the start of the window on 2 Jan 2014 and never changed through 19 Nov 2026, so the long GE and XOM losses stay in the totals.
+
+decision: 
+
+## Whitman Trading - d4cb30cae1345aff
+- confidence: 0.25
+- testability: partly_testable
+- assets: QQQ
+- timeframe: -
+- quote: The worst QQQ to TQQQ switches What the QQQ to TQQQ test does not show The leveraged ETF page explains the daily reset, the leverage decay calculator puts numbers on it, and the QQQ page covers the fund this rule holds the rest of the time. Hypothetical or simulated performance results have certain limitations this one also assumes every switch filled at the
+
+decision: 
+
+## Whitman Trading - e77b3e395e9e2486
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY, TLT
+- timeframe: -
+- quote: XLB XLC XLF XLI XLK XLP XLRE XLU XLV XLY. It is a whole-market basket, not a pick of winners. Two funds joined later because they did not exist in 2008: XLRE from its first trading day, 8 Oct 2015, and XLC from 19 Jun 2018. SPY and TLT are read for the signal only and are never bought. The test window is 25 Jan 2008 to 19 Nov 2026. The month-end trade’s worst drawdown
+
+decision: 
+
+## Whitman Trading - ec06e43016b10688
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: A cross tells you when to get in. It does not tell you when to get out. Trading videos often skip that part, so this test borrows the exits of a popular strategy-backtester script. The target sits three average daily ranges above the buy and the stop two and a half below. When neither is touched, the cross back down closes the trade.
+
+decision: 
+
+## Whitman Trading - f2aee6ea89456e80
+- confidence: 0.25
+- testability: partly_testable
+- assets: SPY
+- timeframe: -
+- quote: SPY was higher 20 trading days after 65.32% of the breaks above a falling line, and after 63.72% of all days, counted from the close of the break. So the break added next to nothing there either. This page tests the same kind of break on single stocks, with a stop, a target and costs. Our videos teach the retest on flat levels. On daily trendlines it lost money in this test.
+
+decision: 
+
+## Whitman Trading - f4f32fa846001422
+- confidence: 0.25
+- testability: partly_testable
+- assets: -
+- timeframe: daily
+- quote: All 20 still trade, which helps any rule that buys. Only buying, only daily candles. We did not test short sales, faster charts, crypto or forex here. Not one account. Each trade is $10,000, and up to 20 were open at once.
+
+decision: 
+
+## Whitman Trading - 013b3005001ff645
 - confidence: 0.2
 - testability: not_testable
 - assets: -
 - timeframe: -
-- quote: 保守正股账户五年收益率从1月底987%降到目前912%。该账户为正股保守策略，不上期权，只做正股波段，过去五年的业绩包含了2022年的全年下跌，笨猫在22年初清仓的（club有同步，油管公开视频也在）后来做了几个短波段就生病了，所以那年基本没贡献。
+- quote: Costs are 0.02% on each side. At 0.05%, the break rule makes $27,986 and the retest rule loses $3,367. Wide spreads, slippage and taxes are not counted. Buys only. Breaks below rising lines and short sales were not tested. Hypothetical or simulated performance results have certain limitations. They look back
+
+decision: 
+
+## Whitman Trading - 0644fabdba735e07
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We tested it on 20 big US stocks from 2014 to 2026. It won 45.1% of 255 trades and made $121,615, at $10,000 a trade. That is a weak result. We also bought on random days 2,000 times, and every run made more. The result: 255 trades, 115 winners, and $121,615 after costs at $10,000 a trade. The total looks good on its own. Next to
+
+decision: 
+
+## Whitman Trading - 070434f33cfcb993
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A stock never has two trades open, and the rule never sells short. Sell at the next open after a close below support. There is no profit target. The support line moves each time a new low is confirmed, so the exit usually climbs with a rising stock. A winning and a losing resistance break Neither trade is typical. Each is roughly double the average win or loss, which were 19.3% and 7.2%.
+
+decision: 
+
+## Whitman Trading - 081c62c95d059746
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We tested it on the 1-hour chart of 20 big US stocks, from January 2024 to November 2026. It won 40.1% of 4,220 trades. It made about $11 a trade on $10,000, after costs. Buying at random times did about as well. The result on the 1-hour chart: 4,220 trades on 20 stocks, 1,693 winners, and $45,001 after costs at $10,000 a trade. That sounds better than it is.
+
+decision: 
+
+## Whitman Trading - 098bbb3959b13917
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: clean trends it does not. 2018 shows the downside. The year lost $20,987 as markets swung up and down without a lasting trend, which is when a color-flip rule buys high and sells low over and over. The Hull Suite 34 on two real charts The IBM trade in July 2026 is the worst in the test. The band turned green, the rule bought, and the stock
+
+decision: 
+
+## Whitman Trading - 0a9c75ccdc11463a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 50 best trades made more than the whole profit. The other 741 trades lost money as a group. Nobody can tell on the day of the breakout which trade will be one of the 50. Seventeen of the 20 stocks ended ahead. GE made the most, $20,212, and Apple made $18,480. Pfizer (-$3,066), IBM (-$2,423)
+
+decision: 
+
+## Whitman Trading - 0ac313a092a19234
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: it rose 1.01%. That gap is small enough to be chance, and after 60 days it was gone: 2.91% against 3.02%. The sell is where the money went. We kept the rule’s own buy days and shuffled only its holding times. The middle result rose from about $140,000 to about $190,000, close to fully random buying. (All five trend rules
+
+decision: 
+
+## Whitman Trading - 0ff0eaf024507538
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: back to a broken level first. Before you buy a breakout, measure how far away support is. In this test it was 11.7% below the buy price in the middle case. If a loss of that size is too much, the trade is too big, or this isn’t your exit. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - 11db2f0a86295412
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The win. Chevron’s conversion line crossed over the base line on 15 January 2026, well above the cloud. The rule bought the next morning and held for 58 trading days. On 10 April the stock closed under the base line, and the rule sold on 13 April with a gain of 16.0%. By then the stock had already dropped a long way from its high. The loss. JPMorgan gave the same signal on 28 April 2026.
+
+decision: 
+
+## Whitman Trading - 15739c5b3417f56b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We have not run it on these 508 stocks. The Keltner Channel guide tested it on 10 funds. Buying after a close above the upper band earned about as much as buying on any day above the middle line. On short charts most of our Keltner rules lost money. The trading strategies page has six versions,
+
+decision: 
+
+## Whitman Trading - 184364d41069d3e6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: level with the most trading is the point of control, or POC. Many traders read it as a fair price that the market keeps coming back to. This test buys when price drops through that level and bets on a move back up to the top of the value area. Headline numbers for the rule with no filter: 1,172 trades, 832 winners and 340 losers, so 71.0% closed with a gain after costs.
+
+decision: 
+
+## Whitman Trading - 1a49e715e138cc43
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: lower first, you sell the next morning too. The RSI calculator turns a list of closing prices into the score, and the how to use the RSI guide shows where the lines sit on a chart. The stop is read on the close, then sold at the next open. That is gentler than an order sitting in the market, and it means a stock that gaps lower overnight can lose well past 15%.
+
+decision: 
+
+## Whitman Trading - 1b3788696990dc09
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This rule anchors a volume-weighted average price line at a stock's lowest point of the past year. It buys when price closes above that line and sells on the first close back under it. On 20 large US stocks from 2014 to 2026 it made 1,461 trades. Only 28.3% won, yet the total was the largest of the 20-stock tests.
+
+decision: 
+
+## Whitman Trading - 200c32e24198e81f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That needs $1.9 million at $10,000 each. Look at the result per trade, not a total. Holding made far more. Buying each stock at its first open from January 2014 and holding returned 539% on average, before dividends. Costs are light. The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87.
+
+decision: 
+
+## Whitman Trading - 2121e0eed8b671d6
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. The 9/21 cross and its ATR distances ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones. In round numbers: you buy at $100 and the ATR is $2.
+
+decision: 
+
+## Whitman Trading - 2518dc83a9d4692f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: range from -$36 to $135. Zero is inside that range. Which hammer settings worked best? We tested 24 versions: three depths for the low, two wick lengths, with and without the trend rule, and two exits. The best one was picked only from the years 2014 to 2020. Everything we call a result comes from the years after.
+
+decision: 
+
+## Whitman Trading - 252dc6eb62250f0f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A close 15% under the buy price ends the trade early. On 20 large US stocks from 2014 to 2026 it made 343 trades, and 72.0% closed with a gain. What the test found: 343 RSI 30/70 trades, 247 with a gain and 96 with a loss after costs, so 72.0% won. Net: $178,623 at $10,000 a trade, 94.01% of the $190,000 needed with 19 trades open. The worst fall was -15.61%, in the March 2020 crash.
+
+decision: 
+
+## Whitman Trading - 259ae668f262e04c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The loss was the third largest of all 140 losing trades. Every year of the resistance break test A trade counts in the year it was bought, even if it was sold in a later one. With 14 to 30 trades a year, one long winner can turn a year around. How big were the breakout wins and losses?
+
+decision: 
+
+## Whitman Trading - 29071c92f10b7106
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The next morning the rule places a buy limit 6% below that close, good for one day. If the stock opens even lower, it buys at the open. If the price never gets there, there is no trade. It sells at the next open after Connors RSI closes above 50. Nothing else ends the trade: no stop, no time limit. Each trade is $10,000, and a stock is not bought again while it is held.
+
+decision: 
+
+## Whitman Trading - 2c4356124de23c73
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: differences are too small to tell from chance. So a break of resistance was no better than any other day, and not clearly worse. The sell cost more. We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below support. The middle result fell from $208,021 to $135,989, with about the same number of trades.
+
+decision: 
+
+## Whitman Trading - 2fe59c2a1438b824
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A trade counts in the year it was bought, even if it was sold in a later one. With 14 to 30 trades a year, one long winner can turn a year around. How big were the breakout wins and losses? A few long rides paid for everything. The five best trades made 32% of the profit and the ten best made 55%. Someone who
+
+decision: 
+
+## Whitman Trading - 31f79b358996c56e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock. Sell at the next open after the first of these: RSI closes above 60, price closes under the second low, or 20 trading days have passed. Step 4 is where many divergence charts cheat. A drawing made afterwards seems to buy at the exact low. In real time that low
+
+decision: 
+
+## Whitman Trading - 31fdb4f79e928f0d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It is whether you would have got the price, and a section below looks at that. Connors RSI results by year The buys come in bunches, often on the worst days of the market. On 24 August 2015 it bought 99 stocks in one day. In the later years the busiest day was 4 April 2025, with 28. The month of April 2025 alone brought 31% of the profit since 2021, and 2023 lost money: a bank
+
+decision: 
+
+## Whitman Trading - 33637eafa9d30542
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: $6 to $204, so it just clears zero. Which RSI divergence settings held up? Good settings from the first years were usually above average later, but the best one fell back to the middle. We tried every mix of three swing sizes, three RSI limits, two exits, and a version that only buys above the 200-day average. That makes 36.
+
+decision: 
+
+## Whitman Trading - 364a2df8fbea46d1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The chosen one had the largest lead before 2021, and it had the largest lead afterwards too. That is not a given. In our RSI divergence test, the early winner came 13th later on. It is no promise either, because the next years can differ from these. A shallow low is the weak point. At a 5-day low the pattern appears more than twice as often, and most of the lead is gone.
+
+decision: 
+
+## Whitman Trading - 387c8589b758aa35
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Questions people ask What is the win rate of a fair value gap strategy? In this test it was 40.1% with a target twice as far away as the stop. A closer target would win more often and make less on each win, so a win rate means little without the target next to it. Which timeframe is best for fair value gaps? This page only tests the 1-hour chart, so it can’t name a best one.
+
+decision: 
+
+## Whitman Trading - 3a07473cbc2f6014
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A market-wide crash (JPM in 2020) breaks every profile at once. A long, slow decline in one stock (PFE from 2022 to 2023) can keep a trade open for more than a year before the low finally gives way. Where does the volume profile rule fall short? Holding earned about 5.0 times as much. Hypothetical or simulated performance results have certain limitations
+
+decision: 
+
+## Whitman Trading - 3a690bcee88ea5d1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This rule buys a big tech stock that just closed under its lower Bollinger Band. It also needs a short-term fear reading to be over a set line. From 2014 to November 2026 it made 855 trades on 34 stocks. 71.0% of them closed with a gain, and the net result was $111,265 on $10,000 a trade.
+
+decision: 
+
+## Whitman Trading - 3ee5eb0f78e8afee
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Citigroup is the usual case: a small dip, a small gain, out in days. XOM is the case that hurts. It broke its band in January 2020, went on falling in March, and met its middle line only in April, 39.24% under the buy. Many small swing gains, year after year 12 of 13 years made money, and the losing one, 2022, cost just $1,597. That steady look hides the crash of 2020.
+
+decision: 
+
+## Whitman Trading - 40b2b3a80d592e73
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 13 rules with and without the ADX filter The rules and their exact settings are on our swing trading strategies page. The filter helped dips more than trends. For the five rules that buy a fall, trades with a high ADX made $96 on average against $68. For the eight trend rules it was the other way round: $162 against $193. Luck could explain either gap. Why would a trend filter hurt trend rules?
+
+decision: 
+
+## Whitman Trading - 44bbe2352f6931fe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: An Ichimoku strategy often buys when the fast line crosses above the base line while price is over the cloud. It sells on a close below the base line. On 20 big US stocks from January 2014 to 19 November 2026, the slow setting 20/60/120 made $257 on each $10,000 trade after costs. The default 9/26/52 made $65.
+
+decision: 
+
+## Whitman Trading - 464f529fdf73f286
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A CCI strategy buys when the CCI line climbs back from a deep low and sells when it is high. The usual setting did no better than random days on 508 stocks. A slower one won 73.7% of its trades from January 2021 to 19 November 2026. It made $367 per $10,000, but with no stop.
+
+decision: 
+
+## Whitman Trading - 49d5fa359852bf08
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The rule made $75 per $10,000 trade after costs. The same trade without a divergence made $70. The short result: this RSI divergence strategy made money in the later years, but we can’t credit the divergence. As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each. Buying the same kind of low with no divergence made $70.
+
+decision: 
+
+## Whitman Trading - 4c6112f2ec1c4d01
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The benefit is that anyone can repeat it. Other ways of drawing a fan would give other trades. How is this different from the Fibonacci test? The only change is the buy line. The Fibonacci 0.5 test buys at a flat level halfway down the swing, and the fan line climbs a little each day.
+
+decision: 
+
+## Whitman Trading - 4fe6040e9dd913ca
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The stock gapped down, the 40-day average slid after it, and by November a small bounce was enough to lift CCI over +100. The indicator said “high”. The price was 8.7% under the buy, after costs. CCI compares price with its own average, and that average moves. What are the best CCI settings? In this test: slower and further out.
+
+decision: 
+
+## Whitman Trading - 513280739dce260a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Half of the trades hit the stop A new low after the signal is the normal way to lose. It ended 261 of 524 trades. The stop reads the close and sells the next morning, so it can slip. CoStar (CSGP), bought on 2 February 2022, cost 30.1%. The profit is not spread out. 152 of 298 stocks made money in the later years.
+
+decision: 
+
+## Whitman Trading - 51a228a1996b1382
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Should you wait for a retest of a trendline? In this test, no. All four retest versions trailed the middle random run, and waiting missed the breaks that ran straight up. Decide before the break whether you will buy the close or wait for the retest. In this test, a trader who waited missed the best moves, and the trades that were left lost money. This page is educational, not financial advice.
+
+decision: 
+
+## Whitman Trading - 5493a4abfb5c4716
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That is close to a coin flip, but the wins were larger than the losses. Does price bounce at the 50% Fibonacci line? In this test, about half the time. The rule bought 621 pullbacks: 321 won, 300 lost, a 51.7% win share. It still made $112,243 after costs, at $10,000 each, because the wins were larger. The 20 stocks alone returned +506.51% while it ran.
+
+decision: 
+
+## Whitman Trading - 58b9fe4695fd86bb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In a bullish engulfing pattern a red candle is followed by a green one whose body covers the whole red body. Only the bodies count, not the thin wicks. Engulfing candle strategy: the buy and the sell The buy needs four things on the same day: Yesterday was a red candle and today is a green one. The green body opens at or below the red close, and closes at or above the red open.
+
+decision: 
+
+## Whitman Trading - 59959dca5af616dd
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: How the order block trades ended A stopped trade lost more than planned. Where the buy was above the block’s low, a stopped trade fell 3.4% on average, for a planned risk of 2.2%. The stop waits for a close under the block and sells the next morning. Sometimes the plan is broken before it starts.
+
+decision: 
+
+## Whitman Trading - 5addaf537d18450d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The idea is to buy a drop when other people are scared. Two indexes from the exchange group Cboe measure the scare. They show how large a swing option prices allow for in the S&P 500. VIX9D covers the next nine days and the VIX covers the next thirty. In calm times the short one usually sits below the long one. When it climbs over
+
+decision: 
+
+## Whitman Trading - 5af335262a1895c2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: “Above the 200-day average” means that day’s close. The plain rules: MACD 12/26/9: buy when the line crosses above its signal line, sell when it crosses below. Bollinger Bands 20/2: buy after a close below the lower band, sell after a close above the upper band. Stochastic 14/1/3 and Williams %R(14): buy when it crosses back above 20 (or -80), sell when it closes at 80 (or -20) or more.
+
+decision: 
+
+## Whitman Trading - 5f08f61debc56d56
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this test that advice lost money. The rule that waited made 180 trades, won 36.1% and lost $2,287 after costs. The rule that bought the break made 560 trades, won 43.0% and made $31,356, or $56 per $10,000 trade. Buying the break is not a good signal either. It beat only 60% of the runs that bought the same stocks on random days.
+
+decision: 
+
+## Whitman Trading - 5f2487facffc62c2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Buy $10,000 of the stock when the market opens the next day. Stop: after a close under the block, sell at the next open. Target: after a close at least three times the planned risk above your buy price, sell at the next open. The planned risk is the distance from the buy price down to the low of the block. Time limit: after 20 trading days, sell at the next open.
+
+decision: 
+
+## Whitman Trading - 62ee59508607b20e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Only CVX lost money, -$4,444, so 19 of 20 ended positive. IBM is worth a second look: it won just a third of its pullbacks and still finished slightly up. That is what bigger wins than losses look like on one stock. Fibonacci 0.5 against buy and hold Buy and hold made about 9.0 times as much. An average pullback trade added $181.
+
+decision: 
+
+## Whitman Trading - 67a53361fe8123a5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Which order block version did best? We chose on the first part of the data and judged on the second. All 12 versions were written down first. Everything bought before 10 June 2020 is the first part. The whole candle with a target of three times the risk made the highest total in the first part, $430,774. On newer data it made $460,049 on 13,863 trades and won 41.3% of them.
+
+decision: 
+
+## Whitman Trading - 6b498df7c35d8abb
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It leaves dividends out, so it counts 348 trades instead of 343 Ask yourself how long you can wait for RSI to reach 70 in this test the middle trade took about ten weeks. If you are likely to sell early out of boredom or nerves, the numbers on this page are not the numbers you will get. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - 6e0b8fdd0acb17a1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: and the average loss was $577. With those sizes, the rule must win about 56% of its trades to break even. A stopped trade lost more than 10% on average. The stop waits for the close and sells the next morning, so a stock that gaps down goes straight past it. The worst stretch was fast. The running total of all trades fell by $178,496 between 4 and 16 March 2020.
+
+decision: 
+
+## Whitman Trading - 72ad70018e72d708
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From 12 November 2025 the pick made $5,646 on 471 trades, or $12 each. A win and a loss on the chart The win. On 31 March 2026 the Heikin Ashi candle turned green, so the rule bought at the open on 1 April. Red candles came on 15, 16, 22 and 23 April, but each had an upper wick. The first strong red one came on 24 April. The rule sold on 27 April with a gain of 4.4%.
+
+decision: 
+
+## Whitman Trading - 747199715c0fb6bc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The average loser was larger than the average winner. The 34 stocks themselves, simply held, returned +3,253.06% on each dollar, though that list was picked with hindsight. The 855 trades are in this file (CSV). The idea is to buy a drop when other people are scared. Two indexes from the exchange group Cboe measure the scare. They show how large a swing option prices allow for in the S&P 500.
+
+decision: 
+
+## Whitman Trading - 75b0ffaf6795ae1a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: And this rule buys strong stocks that kept rising. It beat only 242 of 2,000 runs that bought the same stocks on random days. It lost money lately. The 32 trades bought from 20 November 2025 lost $89 each on average. Without the filter the loss was $119 each. One rule shows how an ADX result can fool you. In the first half, the filter lifted the 20/50 EMA cross from $575 to $711 a trade.
+
+decision: 
+
+## Whitman Trading - 7b52e78542e02902
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That stays above zero. Engulfing settings: what worked before and after 2021 The strategy was chosen on 2014 to 2020 and then left alone. The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off. “Lead” means the average trade minus the average of all buying days in the same stock and period, held equally long. The chosen one had the largest lead
+
+decision: 
+
+## Whitman Trading - 7defa2da3f11d23c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So the middle line is a moving target, not a promise to get your money back. Before using a rule like this, decide what loss would make you leave, and write it down. The 20/1.5 rule, from band to exit Only a fresh break counts. If a stock spends a week under its band, that is one signal and not five. The next buy has to
+
+decision: 
+
+## Whitman Trading - 7eca1a08554e9ec1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Net: $178,623 at $10,000 a trade, 94.01% of the $190,000 needed with 19 trades open. The worst fall was -15.61%, in the March 2020 crash. The RSI 30/70 trade log has all 343 trades. The RSI 30/70 rule is the first one most traders learn: buy oversold, sell overbought. This version adds two changes that make it testable. It buys the day RSI climbs back over 30, not the day it falls under, and
+
+decision: 
+
+## Whitman Trading - 7fd11336edc7f9a4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The trade stays open until it does or until the stop hits. That is why the middle trade lasted 51 sessions, and why 5 trades were still open on the last day. Stop loss placement: this rule with seven different exits. It leaves dividends out, so it counts 348 trades instead of 343 Ask yourself how long you can wait for RSI to reach 70 in this test the middle trade took about ten weeks.
+
+decision: 
+
+## Whitman Trading - 82f2bd45b0b5fd08
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The loss. JPMorgan gave the same signal on 28 April 2026. The stock went nowhere, then fell into the cloud. It closed under the base line on 15 May, and the rule sold on 18 May, down 4.1%. The loss is an average one, the win is a little better than average. The average win was 13.0% and the average loss 4.2%. Without its 50 best trades, the rule would have lost money.
+
+decision: 
+
+## Whitman Trading - 83d1f2900fab2c6f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Traders often read a value under 20 as “no trend” and over 25 as “strong trend”. Take any buy rule, such as a MACD cross. When it gives a signal, look at ADX(14) at the same close. ADX over 20: buy when the market opens the next day. ADX at 20 or lower: skip the signal. Sell as the rule says. ADX plays no part in the sale.
+
+decision: 
+
+## Whitman Trading - 84b5439738f64b85
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Apple broke out on 1 September 2026. The last down candle before that was 31 August, so that is the block. On 4 September the price came back into it and closed inside. The rule bought on 8 September. Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%. The loss. Microsoft broke out on 5 October 2026, and its block was the candle of 2 October.
+
+decision: 
+
+## Whitman Trading - 858c1f9a7663f9ee
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: After any day it rose 1.01%. That gap is small enough to be chance, and after 60 days it was gone: 2.91% against 3.02%. The sell is where the money went. We kept the rule’s own buy days and shuffled only its holding times. The middle result rose from about $140,000 to about $190,000, close to fully random buying.
+
+decision: 
+
+## Whitman Trading - 8d1297675162bdf0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: What is the win rate of a fair value gap strategy? In this test it was 40.1% with a target twice as far away as the stop. A closer target would win more often and make less on each win, so a win rate means little without the target next to it. Which timeframe is best for fair value gaps? This page only tests the 1-hour chart, so it can’t name a best one.
+
+decision: 
+
+## Whitman Trading - 8ef697b58a0adea7
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One of the three made slightly more than the plain RSI rule, both since 2014 and in the last 12 months. They are not counted here. The 12 rules are not 12 separate ideas. Stochastic, Williams %R and CCI all buy a stock as it turns up from a low, often on the same days. These are not account results. The trade size never grows or shrinks with earlier wins and losses.
+
+decision: 
+
+## Whitman Trading - 90b5153948888e7c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: An order block trading strategy buys when price returns to the last down candle before a breakout. Our best version used a stop under that candle and a target of three times the risk. On 508 US stocks from January 2014 to 19 November 2026, it made $33 on each $10,000 trade. Random days made $47. An order block is easy to draw and hard to profit from.
+
+decision: 
+
+## Whitman Trading - 916c27cdad143fe0
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In this video Michael uses the same 20-day line, but he doesn’t buy the breakout. He waits up to 10 trading days for the 2-day RSI, a gauge of recent ups and downs from 0 to 100, to close under 10 and buys the next morning. He sells the morning after it closes above 70, or after 10 trading days. Each breakout gets one buy at most.
+
+decision: 
+
+## Whitman Trading - 98d118bd764099b1
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We chose the settings on 2014 to 2020 and judged them on 2021 to 19 November 2026. The rule made $75 per $10,000 trade after costs. The same trade without a divergence made $70. The short result: this RSI divergence strategy made money in the later years, but we can’t credit the divergence. As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each.
+
+decision: 
+
+## Whitman Trading - 997abf110c69f549
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We chose on the first part of the data and judged on the second. All 12 versions were written down first. Everything bought before 10 June 2020 is the first part. The whole candle with a target of three times the risk made the highest total in the first part, $430,774. On newer data it made $460,049 on 13,863 trades and won 41.3% of them. In the newest 12 months it made $31 a trade.
+
+decision: 
+
+## Whitman Trading - a168d32dc7ef1212
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When the band flips red, you’re out at the next open. You do not wait for it to come back, you do not hold on and hope that it’s gonna come back and help you out. That red flip kept the loss small. Never buy the band before the candle closes. I know you may not like it, but it will save you a lot of money. Wait for the close and buy at the next open. Questions people ask
+
+decision: 
+
+## Whitman Trading - a4c1686cc7448f39
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That gap of $13 is far too small to mean anything. Random buying did better than our pick, too. The filtered rule that led the first half made $429 a trade over the whole test. The same stocks bought on random days made $502 in the middle case. We used $10,000 a trade and a cost of 0.02% on each side. It is a replay of past prices, as of 19 November 2026.
+
+decision: 
+
+## Whitman Trading - aff7cff73c0088d2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Four of the 12 lost money in those months. MACD, try 2, had the highest total of all and still missed the bar, by $70. One of the two passes is thinner than it looks. On stocks bought from 2014 to 2020, the second Williams %R rule made $72,177, less than the $74,047 of the plain rule. Its lead comes from the years after that. One year is a small sample, and part of it is not finished.
+
+decision: 
+
+## Whitman Trading - b2bfa1e292a06832
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Before buying at the halfway line, compare the way up with the way down. If price has already dropped far below the line, the two sides are no longer the ones you planned. How the test drew the Fibonacci swing In round numbers: a stock climbs from a low of $100 to a high of $120, so the halfway line is $110. It falls back and closes at $109. The rule
+
+decision: 
+
+## Whitman Trading - b334b0d08cb21e41
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The rule bought 621 pullbacks: 321 won, 300 lost, a 51.7% win share. It still made $112,243 after costs, at $10,000 each, because the wins were larger. The 20 stocks alone returned +506.51% while it ran. All 621 pullback trades are in this file (CSV). The idea is simple. A stock rises, gives back half of the move, and then climbs again. We tested exactly that on daily bars.
+
+decision: 
+
+## Whitman Trading - b9656457835f0ba8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Half of them were over within seven trading days. The longest wait is 20. Count how many stocks on your watchlist printed the same pattern today. If it is more than a handful, you are looking at a market bounce, and buying all of them is one large bet. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - bc6324c08f8fb57f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The target is twice that distance above the buy price. Cancel the order if it isn’t filled within 24 candles, if an hour opens at or under the stop, or if a candle closes below the last swing low. A newer gap replaces an older one. Get out at the stop or the target. The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days.
+
+decision: 
+
+## Whitman Trading - be66f36168907a3a
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: The short result: this RSI divergence strategy made money in the later years, but we can’t credit the divergence. As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each. Buying the same kind of low with no divergence made $70. These are replayed old prices, not real trades, and past results do not promise future results.
+
+decision: 
+
+## Whitman Trading - bf59e2bd8bb7ac0e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: drop is taken in full. The Citigroup trade of 2020 was bought and sold one session apart. Even so, these losses are smaller than the worst trades of our Bollinger and Fibonacci tests, since a buy here starts close to its exit line. Which stocks gave the VWAP rule its rides? 19 of the 20 stocks made money. GE is the one to study: it won a smaller share of its trades than WFC did, yet it ranks
+
+decision: 
+
+## Whitman Trading - c0131290d75882e4
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The rule trailed by $27 a trade, with a likely range of $6 to $47. It looks slightly worse than an ordinary day, not just equal. Holding made far more. Buying every stock at its first open from January 2014 and then doing nothing returned 539% on average, before dividends. How the order block trades ended A stopped trade lost more than planned.
+
+decision: 
+
+## Whitman Trading - c153f7537f2f0b20
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Where the RSI 30/70 rule falls short Few trades, long waits. 343 trades across 20 stocks over almost 13 years is under two trades per stock per year.
+
+decision: 
+
+## Whitman Trading - c2c6baa73f8a8975
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The slow line needs time to turn, so the exit comes late too. The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. The 9/21 cross and its ATR distances ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones.
+
+decision: 
+
+## Whitman Trading - c2e045209a25195e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This is the main finding. When RSI made it to 70, the trade was almost always a winner. Nearly every loss came from the stop, and a stop exit cost more than a typical winner made. RSI 30/70 trades on real charts The GE trade is the worst in the test. RSI turned up through 30 at the end of February 2020, the rule bought,
+
+decision: 
+
+## Whitman Trading - c4b455e6eb917227
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This rule draws a Gann Fan from a stock's swing low to its next swing high. When price pulls back and closes under the fan's lower line, it buys. The swing high is the target and the swing low is the stop. On 20 large US stocks from 2014 to 2026 it made 615 trades, and 63.3% closed with a gain. Nearly two of every three Gann Fan trades closed with a gain.
+
+decision: 
+
+## Whitman Trading - c55bd45ee17666bc
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones. In round numbers: you buy at $100 and the ATR is $2. The target is then $106 and the stop $95. If the price touches neither, you sell once the 9-day line falls back under the 21-day line. The ATR calculator works out the ATR of any stock.
+
+decision: 
+
+## Whitman Trading - c7a949208027d716
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: the fan line climbs a little each day. Highs, lows and exits are set in the same way. Measure the distance from the buy to the swing low before taking a fan trade. In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails. If that distance is more than you would risk on one trade, the setup is too wide.
+
+decision: 
+
+## Whitman Trading - c8dfb14f4b81fc3f
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: It goes under the low of the first candle, lower by a quarter of the 14-candle average true range. Set the target. Measure from the buy price to the stop. The target is twice that distance above the buy price. Cancel the order if it isn’t filled within 24 candles, if an hour opens at or under the stop, or if a candle closes below the last swing low. A newer gap replaces an older one.
+
+decision: 
+
+## Whitman Trading - c91eb50c7bbc5756
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A Donchian channel strategy buys a breakout to a new high and sells at a new low. We tested the 20-day version on 20 big US stocks from January 2014 to 19 November 2026. It made $142,710 on 791 trades of $10,000. That is a weak result.
+
+decision: 
+
+## Whitman Trading - c9b0275c3b976dfe
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Sold at the next open, it is $251 on 971 trades, with 73.7% won. (We also took out a few sector and chip funds, so the trade count is lower.) All figures on this page use the next open. Risks and gaps in this test A limit order buys exactly when something is wrong. Globe Life fell 53.1% in one day, and the order was waiting. One name stands out.
+
+decision: 
+
+## Whitman Trading - cfe40ee30934324c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: But the stop reads the close, not the middle of the trading day. So one scary morning doesn’t knock you out of a good trade. Questions people ask Why buy the cross back over 30 instead of the first close under it? A stock can stay under 30 for days while it keeps falling. Waiting for the turn means buying after the steepest part of the drop.
+
+decision: 
+
+## Whitman Trading - d37b8a7a0bd9a95d
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This rule draws a Gann Fan from a stock's swing low to its next swing high. When price pulls back and closes under the fan's lower line, it buys. The swing high is the target and the swing low is the stop. On 20 large US stocks from 2014 to 2026 it made 615 trades, and 63.3% closed with a gain. Nearly two of every three Gann Fan trades closed with a gain.
+
+decision: 
+
+## Whitman Trading - db90fd3b1afc0d9c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Against ordinary uptrend days in the same year, the likely range for the extra ran from -$4 to $161 a trade, so chance is not ruled out. Other ways to trade a Keltner Channel Buying strength at the upper band is the opposite strategy. We have not run it on these 508 stocks. The Keltner Channel guide tested it on 10 funds.
+
+decision: 
+
+## Whitman Trading - dddca8391d3bb95c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Buy at the next day’s open, at the real market price. Hold through weak red candles. A red candle that still has a wick on top does not count. Sell signal: a red candle with no upper wick. The day’s real high is then no higher than the Heikin Ashi open. Sell at the next day’s open. Then wait for a new buy signal.
+
+decision: 
+
+## Whitman Trading - e0724252ceb6e1e8
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Cancel the order if it isn’t filled within 24 candles, if an hour opens at or under the stop, or if a candle closes below the last swing low. A newer gap replaces an older one. Get out at the stop or the target. The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days. One trade at a time per stock, $10,000 each.
+
+decision: 
+
+## Whitman Trading - e20f4a81cb0a830a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 2015 and 2018 had even more signals than 2020, but none of the ten best trades began then, and both years lost a little. A normal VWAP win and the worst VWAP loss IBM’s loss shows the weak spot. The exit waits for a close under the line and then sells at the next open, so a sudden drop is taken in full. The Citigroup trade of 2020 was bought and sold one session apart. Even so, these losses are
+
+decision: 
+
+## Whitman Trading - e30dca262cd2051e
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The result: 6,808 trades, 4,518 winners, 66.4% won. The average trade made $103 on $10,000 after costs. That is above random buying, but in 2026 the rule made nothing. All figures are as of 19 November 2026. Past results do not promise future results. It missed our own bar.
+
+decision: 
+
+## Whitman Trading - e33824a4d74607cf
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: price. The middle loser lost 15.48%, which is the stop doing what it was set to do. This is the main finding. When RSI made it to 70, the trade was almost always a winner. Nearly every loss came from the stop, and a stop exit cost more than a typical winner made. RSI 30/70 trades on real charts
+
+decision: 
+
+## Whitman Trading - e45c22e23c79652a
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All of these must be true at the close: Then comes the order. The next morning the rule places a buy limit 6% below that close, good for one day. If the stock opens even lower, it buys at the open. If the price never gets there, there is no trade. It sells at the next open after Connors RSI closes above 50. Nothing else ends the trade: no stop, no time limit.
+
+decision: 
+
+## Whitman Trading - e48530a627d76c9c
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: In round numbers: on the check day SPY is down 3% for the month and TLT is up 1%. Stocks trail bonds by 4 points, which is more than 2, so the rule buys the next morning. Did the month-end trade beat buying in every month? The table sets the 56 signal months beside every month of the test. Here the condition clearly did something. Taking the same four-day trade every month barely made money on
+
+decision: 
+
+## Whitman Trading - e5e58cd87353f68b
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band. It sells when the price gets back to the middle line. On 20 large US stocks from 2014 to 2026 it made 1,542 trades, and 72.2% closed with a gain. It has no stop. Buying the first close under a 20/1.5 Bollinger Band won 72.2% of the time, but the rare big losers were brutal.
+
+decision: 
+
+## Whitman Trading - e651ee4d901ae6df
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The profit is not spread out. 152 of 298 stocks made money in the later years. The ten best brought in 67% of the total, led by Super Micro Computer. What this divergence test leaves out It buys only. Bearish divergence, where RSI makes a lower high, is not tested here. On an S&P 500 fund it came at most new highs and did not mark tops.
+
+decision: 
+
+## Whitman Trading - eb9552f26cf526a5
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Trendline trading here means buying a stock when it closes above a falling trendline. On 20 big US stocks from 2014 to 2026, waiting for price to retest the line lost $2,287 over 180 trades. Buying the break right away made $31,356 over 560 trades. But nearly four in ten runs that bought on random days made more. The textbook advice is to wait for the retest. In this test that advice lost money.
+
+decision: 
+
+## Whitman Trading - eeac4134a01c0b91
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Without those trades the average is $231, so the result doesn’t hang on them. The sale matters as well. The original version of this rule sells at the very close that gives the signal, which you can’t know before the bell. Sold that way, a 4% limit with a reading under 10 made about $275 on 986 trades since 2014, with 77.6% won. Sold at the next open, it is $251 on 971 trades, with 73.7% won.
+
+decision: 
+
+## Whitman Trading - ef45547862bd7ead
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Seven in ten trades made it back up to the value-area high. The problem is the size of the other three. The middle winner gained 4.47% while the middle loser lost 6.71%, because the profile low is usually further from the buy than the value-area high. The point of control rule on real charts The JPM trade began in January 2020 and held until early March, when the crash pushed the close under the
+
+decision: 
+
+## Whitman Trading - f41dc95143903a80
+- confidence: 0.2
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Taken from the captions of his YouTube video on the 1/3 line: I buy only the one third line, the second line underneath it. It sits a little bit lower, so I’m buying at a better price, and my stop is a touch bit closer, so my target is further away. That’s the rule for a dead fan. Because if the price closes underneath the swing low first, the fan is officially done.
+
+decision: 
+
+## Whitman Trading - f6cb4db7da0bfe84
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Set the stop. It is the lowest low from the break day to the signal day. After a close below it, sell at the next open. Set the target. It is twice as far above the buy price as the stop is below it. After a close at or above it, sell at the next open. Trade size: $10,000, one trade at a time per stock, never short.
+
+decision: 
+
+## Whitman Trading - f8c1ac1da6245ef2
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 2,000 random runs. How we repaired special payouts and dead prices is on the Keltner test. Questions people ask Is RSI divergence a good buy signal? Not on its own in this test. A lower low with RSI under 30 made nearly the same money with or without a divergence after 2020. What is the best RSI setting for divergence?
+
+decision: 
+
+## Whitman Trading - f92929e0bca8be54
+- confidence: 0.2
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The 20/60/120 setting made $114,858 on 447 trades and won 39.1% of them. The default made $49,954 on 763. But runs that bought on random days and held just as long made $123,335 in the middle case for the slow setting, and $87,980 for the default. Each trade was $10,000, with a cost of 0.02% on each side and dividends counted. The test replays old prices, as of 19 November 2026.
+
+decision: 
+
+## Whitman Trading - 098f9fe7144609d5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A Heikin Ashi strategy buys when the candles turn green and sells when they turn red. We tested five versions on 20 big US stocks, from January 2014 to 12 November 2026. The best one waits for a strong red candle before it sells. It made $36 on each $10,000 trade after costs. Buying on random days made $44. Random buying did better than all five Heikin Ashi rules.
+
+decision: 
+
+## Whitman Trading - 14d2774a03f52b74
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: No. We made 2,000 random runs for each rule. Each run copied the number of trades and the holding times, stock by stock. The buy days were drawn by chance. Our pick beat only 28 of its 2,000 random runs over the whole test, and 153 of 2,000 on the newer part. The usual way beat 4. A tougher look makes the gap smaller.
+
+decision: 
+
+## Whitman Trading - 1bc9b20b0f545aea
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: the first leg down. It did save it from the other eleven months. That is worth knowing if you use a band dip of your own. Without a trend check, it can keep buying all the way down. Two years lost money in total the other one, 2019, lost only $520.
+
+decision: 
+
+## Whitman Trading - 1e622835a41b2764
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This rule buys a stock in an uptrend after a sharp few-day dip, and sells on the first bounce. It uses a fast five-day stochastic and the 200-day average. On about 500 large US stocks from 2014 to 2026 it made 46,269 trades, and 66.4% closed with a gain. The average trade made only $36.
+
+decision: 
+
+## Whitman Trading - 27bef93b42ac847c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The likely range is $221 to $448. CCI results year by year 2022 looks calmer here than it felt. Trades bought in the first half of that year made $148 on average, those bought in the second half $737. In late June 2022 the rule had 360 trades open at once, which would have needed $3.6 million. No stop means deep losses
+
+decision: 
+
+## Whitman Trading - 2aa60da723ce2eb5
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Not at the usual setting: the version bought only in an uptrend made $98 a trade, and ordinary days $107. Look at how long the trades last. Forty trading days is two months. If you check a position every day and sell when it hurts, you are not trading this rule, whatever the CCI says. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - 2f168fd1dd538145
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: interest. From the video Michael’s own words, quoted from the captions of his YouTube video on this rule: A dip in an uptrend is only a pullback. A dip in a downtrend is just the next step down. An earnings report is definitely a gamble, and the band really can’t see that coming, so here’s a simple rule. Check the earnings date before every buy.
+
+decision: 
+
+## Whitman Trading - 3ae58e6cd30e278e
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Results per trade, not one account. Every trade is $10,000 whatever happened before. Up to 20 trades were open at once. Buys only. Bearish gaps and short sales were not tested here, and neither were crypto, forex or faster charts. Hypothetical or simulated performance results have certain limitations. This one looks
+
+decision: 
+
+## Whitman Trading - 3f2cfe8f4d280cf7
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: IBM’s loss shows the weak spot. The exit waits for a close under the line and then sells at the next open, so a sudden drop is taken in full. The Citigroup trade of 2020 was bought and sold one session apart. Even so, these losses are smaller than the worst trades of our Bollinger and Fibonacci tests, since a buy here starts close to its exit line. Which stocks gave the VWAP rule its rides?
+
+decision: 
+
+## Whitman Trading - 41d392e8164fd62a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For each rule we compared its own trades: ADX over 20 against 20 or lower. Then we redrew whole months 5,000 times to see how far chance could move the gap. One gain stood clear of zero. Closes under the lower Bollinger Band made $99 more with a high ADX. The likely range was $19 to $182. With 13 tries, one such result is not strange. Even if the filter did nothing, one rule could pass by luck.
+
+decision: 
+
+## Whitman Trading - 420944ff49f56f19
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A wider stop loss is gonna give your trades room to breathe, which is exactly what we need in these volatile times. Now, here’s the one thing that no setting can fix. Moving averages are very slow. So the EMA cross shows up after the move has already started. Questions people ask Why 3 ATR for the target and 2.5 ATR for the stop? They came with the script we copied.
+
+decision: 
+
+## Whitman Trading - 465294e452adb758
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Hold while the stock stays above the lower line. Sell at the next open after a close below the lower line, the lowest low of the 20 days before. After a sell, the next close above the upper line is a new buy. There is no stop, no profit target and no trend filter. We call this version 20/20: 20 days to get in, 20 days to get out. Two breakout trades on the chart: a win and a loss
+
+decision: 
+
+## Whitman Trading - 4cfd96ce35e2484a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Check the volume. The 5-day average of volume must be above the 10-day average. Both are exponential averages. Buy at the next day’s open. Each trade is $10,000. A stock never has two trades open, and the rule never sells short. Sell at the next open after a close below support.
+
+decision: 
+
+## Whitman Trading - 4e459546e60e6b5c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 72 tries. With so many versions one will look good by luck. Judging it on years that played no part in the choice is our guard against that, not a guarantee. The guard has a gap: we had run the usual CCI rule on all years, 2021 to 2026 too, before this test. Costs are 0.02% for each buy and each sale. They matter little at this length: at 0.10% the average is $351.
+
+decision: 
+
+## Whitman Trading - 4fb5a25080b0932d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Most attempts end within days. The few that last can run for months or years. Trading starts on 2 Jan 2014, costs 0.02% a side, and covers these 20 stocks. All of this is as of 12 Nov 2026, when the data stops. Past results do not promise future results. Why an anchored VWAP rule can lose often and still gain
+
+decision: 
+
+## Whitman Trading - 50606a2142539e1f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: All 20 stocks ended positive. The worst %R Trend Exhaustion trades Each of the three lasted more than a year. With no stop and an exit that needs the stock to become overbought, a stock in a long decline simply stays in the trade. How does %R Trend Exhaustion compare with holding? Holding gained about 5.6 times as much.
+
+decision: 
+
+## Whitman Trading - 5da381ad1fdc677b
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From the video Michael’s own words, quoted from the captions of “Best Reversal Indicator on TradingView (Trend Exhaustion)”: There’s no fixed stop and no fixed targets. The down arrow is going to be your exit. So a new up arrow while you’re in a trade is ignored. Never buy until the arrow prints at the close. Both lines have to agree, and the candle has to be closed.
+
+decision: 
+
+## Whitman Trading - 60010241ad0bfdf8
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Does a red hammer count? Yes, both colors do. The rule measures the size of the body and ignores its color. Before you buy a hammer, cover the candle with your thumb. Would you still want the stock at this low, in this trend? In our test the low and the trend did nearly all the work. This page is educational, not financial advice.
+
+decision: 
+
+## Whitman Trading - 61ac943e0e06c4bf
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The rule never sells short. A swing low here is a low that is under the three lows before it and not above the three after it. If one candle touches both the stop and the target, the test counts the stop. A win and a loss from the fair value gap test We picked these two because their gaps are tall and easy to see.
+
+decision: 
+
+## Whitman Trading - 62ed880c1545077d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow. Seven of the trades (7 of 16) ran into the 15% stop. Then the trend checks failed, and the rule bought nothing more that year. The trend check did not save it from the first leg down. It did save it from the other eleven months.
+
+decision: 
+
+## Whitman Trading - 68803d6678f57691
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For the other three it went from about 36% to between 45% and 47%. These stocks mostly rose, so more time in them brings more money without a better signal. Selling later did not make most trades better. We compared the second Williams %R rule with the plain one, trade by trade, on the same 1,716 buys. Selling later helped 653 trades, hurt 1,042 and changed nothing for 21.
+
+decision: 
+
+## Whitman Trading - 7c458dee455d22a1
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: RSI, the relative strength index, scores recent gains against recent losses from 0 to 100. A bullish divergence means price fell to a new low but RSI did not. Traders read it as selling that is running out of force. Our RSI divergence page explains all four kinds. The RSI divergence strategy, step by step
+
+decision: 
+
+## Whitman Trading - 7c99d007050adb93
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The hammer candlestick strategy tested here buys a hammer after a dip in a rising stock. From January 2021 to 19 November 2026 it won 71.3% of 634 trades on 508 stocks. It made $119 per $10,000 trade after costs, and random days made $60. Most of that came from the dip, not the candle.
+
+decision: 
+
+## Whitman Trading - 8bff348c32520652
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Whether it is better is a separate question. On the same 20 stocks, a band of 2 made $133,866 to 11 November 2026, against $140,385 for 1.5, in our Bollinger settings test. That lead is about 5%. Does the rule ever add to a losing trade? It cannot.
+
+decision: 
+
+## Whitman Trading - 8f316b28bfd55799
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: For your own trading, that makes cost the first question. The test paid 0.02% a side. Pay a few dollars more on every buy and sell, and $36 shrinks fast. Fast stochastic 5 trades on real charts ZS bounced and was sold after 7 sessions. WST opened far below its stop, so the stop could not hold the loss to 10%.
+
+decision: 
+
+## Whitman Trading - 9200d59df6629593
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Each trade is $10,000. A stock never has two trades open, and the rule never sells short. Sell at the next open after a close below support. There is no profit target. The support line moves each time a new low is confirmed, so the exit usually climbs with a rising stock. A winning and a losing resistance break Neither trade is typical.
+
+decision: 
+
+## Whitman Trading - 9518e42b999f667d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: This page does not test other thresholds, so it cannot say whether a smaller or larger gap would do better. The asset allocation page explains the target mixes behind the idea. Mark the next signal day on a calendar: the session five trading days before the month’s last trading day. Check it once a month.
+
+decision: 
+
+## Whitman Trading - a7ec98f9f11bf118
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Large pension and balanced funds keep a target mix of stocks and bonds. If stocks fall well behind bonds during a month, the mix drifts away from target, and a fund that rebalances at month end has to buy stocks. This test asks a narrow question: in months when that gap is large, did buying stock funds just before month end and selling on the last day pay?
+
+decision: 
+
+## Whitman Trading - a82ec0cda7127f81
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: From 2008 to 2026 it made 499 trades, and 68.3% closed with a gain. The same trade in every month won 53.3% of the time. Large pension and balanced funds keep a target mix of stocks and bonds. If stocks fall well behind bonds during a month, the mix drifts away from target, and a fund that rebalances at month end has to buy stocks.
+
+decision: 
+
+## Whitman Trading - aa5c36acd0f2b021
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The ten best brought in 67% of the total, led by Super Micro Computer. What this divergence test leaves out It buys only. Bearish divergence, where RSI makes a lower high, is not tested here. On an S&P 500 fund it came at most new highs and did not mark tops. The stock list is from 2026.
+
+decision: 
+
+## Whitman Trading - b5da18daee947375
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The average win was $424 and the average loss $640. At those sizes the rule needs to win about 60% just to break even. The stop waits for the close, so a bad morning goes through it. The worst later trade was AppLovin, bought on 27 February 2025 and sold on 7 March, down 26.1%. Limits of the hammer test Holding beat it easily.
+
+decision: 
+
+## Whitman Trading - c4bec88dd8d6e16f
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: 16 buy sell indicators tested. Treat a high share of winners on fewer than two hundred trades with care. Look at what the rule does when it is wrong: here it held a losing stock for more than two years with no exit. Decide on your own exit for that case before using the arrows. This page is educational, not financial advice. Test every idea on your own charts before risking money.
+
+decision: 
+
+## Whitman Trading - cb26ca56f96e1115
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The setting here was still picked from 2014 to 2020 alone. Another page counts differently. How to spot a divergence uses five days on each side, asks for a gap of 5 RSI points and has no stop, so its figures are not the same. Hypothetical or simulated performance results have certain limitations. They are prepared with the benefit of hindsight, and no real order was filled.
+
+decision: 
+
+## Whitman Trading - cd3f2abd5626476c
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Buy at the next day’s open. Each trade is $10,000. A stock never has two trades open, and the rule never sells short. Sell at the next open after a close below support. There is no profit target. The support line moves each time a new low is confirmed, so the exit usually climbs with a rising stock. A winning and a losing resistance break
+
+decision: 
+
+## Whitman Trading - d789ec8874a5a002
+- confidence: 0.15
+- testability: partly_testable
+- assets: -
+- timeframe: -
+- quote: Buying the same kind of low with no divergence made $70. These are replayed old prices, not real trades, and past results do not promise future results. RSI, the relative strength index, scores recent gains against recent losses from 0 to 100. A bullish divergence means price fell to a new low but RSI did not. Traders read it as selling that is running out of force. Our RSI divergence page
+
+decision: 
+
+## Whitman Trading - dad128e88129009d
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The big year was 2020, with $26,899. Which stocks suited the fan pullback? T came out $680 short of zero, and the other 19 of 20 were positive. WFC shows how small the margin is. It won most of its fans, yet kept only $906, because its average loss was larger than its average win.
+
+decision: 
+
+## Whitman Trading - df5ed104ab183e15
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: By the time it closed under the swing low and was sold, it had lost 24.25%, the deepest loss of all 621. PFE is a different kind of pain. It was bought in February 2022 and sold in April 2023, after drifting between the two levels for more than a year. A Fibonacci setup has no clock. If you do not want your money stuck that long, you need a time limit, and this test had none.
+
+decision: 
+
+## Whitman Trading - e5107dfe45c03f2a
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Four other versions were written down before the test ran. None made more money in total. “Bigger gaps only” follows the Auto threshold of LuxAlgo’s free Fair Value Gap script. It keeps a gap when it is larger than the average candle so far and the middle candle closed above the first candle’s high. That version has the best average, $20 a trade. It pays the cost on far fewer trades.
+
+decision: 
+
+## Whitman Trading - f7d08d8f8bbe9b46
+- confidence: 0.15
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: That is about three times the result of the rule. At the busiest moments the rule had a trade open in all 20 stocks, so it could need the same $200,000. Do bigger gaps or a better entry price help? Four other versions were written down before the test ran. None made more money in total. “Bigger gaps only” follows the Auto threshold of LuxAlgo’s free Fair Value Gap script.
+
+decision: 
+
+## Whitman Trading - 06914cb2dcd01bd0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Sell on the bounce. After a close above the middle line, sell at the next open. Stop. After a close 10% or more under the buy price, sell at the next open. Time limit. If neither has happened by the close of the 15th day held, sell at the next open. The day you buy is day 1.
+
+decision: 
+
+## Whitman Trading - 0a80af5bde0aab86
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: So GE is here because it was huge in 2013, not because of its later ride. Still, they are all giants, and small stocks may act differently. Each buy and each sell cost 0.02%, and dividends are in the bars. Wider spreads, slippage, taxes and interest on cash are not counted. With so many trades of only a few days, that matters more here than for a slow rule.
+
+decision: 
+
+## Whitman Trading - 2f12dab4b10d5555
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Its price is over the 200-day average, but tonight it closed near the very bottom of its five-day range. The fast stochastic has no smoothing, so it drops under 10 on the day itself. The rule buys the next morning and is gone at the first bounce to mid-range. With about 500 stocks on watch, there is nearly always a dip somewhere, which is why no other test in the library trades this much.
+
+decision: 
+
+## Whitman Trading - 302bee29bc4ad80c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Your result could land far from the average in either direction. The largest drop was -6.19%, $250,684 from 20 Feb 2020 to 28 Feb 2020. It took until 28 Sep 2020 to earn it back, a long wait for a rule that sells within days. Holding the 507 stocks fell much further, 35.87% from 19 Feb 2020 to 23 Mar 2020. See the day-by-day equity file.
+
+decision: 
+
+## Whitman Trading - 372cee576aeb93f0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: There’s no fixed stop and no fixed targets. The down arrow is going to be your exit. So a new up arrow while you’re in a trade is ignored. Never buy until the arrow prints at the close. Both lines have to agree, and the candle has to be closed. Questions people ask Is this the same as buying when %R is under -80?
+
+decision: 
+
+## Whitman Trading - 6c2737de29401c30
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: As prices sank, it sank too. By the time each stock touched it again, the “exit at the average” was far under the purchase price. So the middle line is a moving target, not a promise to get your money back. Before using a rule like this, decide what loss would make you leave, and write it down. The 20/1.5 rule, from band to exit
+
+decision: 
+
+## Whitman Trading - 89466cc8b17b9431
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: When it gives a signal, look at ADX(14) at the same close. ADX over 20: buy when the market opens the next day. ADX at 20 or lower: skip the signal. Sell as the rule says. ADX plays no part in the sale. After 120 trading days a trade is closed in any case. ADX has no direction.
+
+decision: 
+
+## Whitman Trading - 8cb74d6e1736a20f
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Should I place orders at the Heikin Ashi price? No. That price is an average. Take the entry, the exit and any stop from a normal chart. Work out what a buy and a sale really cost you, as a share of the trade. If each one costs more than about 0.09%, the usual color-change rule had nothing left in this test. This page is educational, not financial advice.
+
+decision: 
+
+## Whitman Trading - 8d25f15a268486fa
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The close must be above both edges of the cloud drawn at that day. Wait for the cross. The conversion line must close above the base line, after being at or below it the day before. Buy the next morning at the open. Hold one trade at a time per stock. Sell at the next open after a close below the base line. There is no other stop and no target.
+
+decision: 
+
+## Whitman Trading - 95985630f34ca45a
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Stop. After a close 10% or more under the buy price, sell at the next open. Time limit. If neither has happened by the close of the 15th day held, sell at the next open. The day you buy is day 1. The Keltner Channel guide explains each input and how other settings change the bands. We tested only this one setting here, so this page can’t tell you which setting is best.
+
+decision: 
+
+## Whitman Trading - 9be81cf4b6e4de6e
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: A red candle that still has a wick on top does not count. Sell signal: a red candle with no upper wick. The day’s real high is then no higher than the Heikin Ashi open. Sell at the next day’s open. Then wait for a new buy signal. There is no stop and no profit target. The rule only buys, and holds one trade per stock at a time.
+
+decision: 
+
+## Whitman Trading - 9c39b67b748ca960
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The WaveTrend page goes through the formula line by line. GE: the WaveTrend trade that would not end GE gave a green dot in January 2017. The rule bought, the stock slid, and the red dot that should have closed the trade did not come for 313 sessions. By then 51.62% was gone. The same stock did it again later in 2018 and once more in the 2020 crash.
+
+decision: 
+
+## Whitman Trading - a0e064f05777ed08
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: If the stock closes back under the line first, skip the trade. Set the stop. It is the lowest low from the break day to the signal day. After a close below it, sell at the next open. Set the target. It is twice as far above the buy price as the stop is below it. After a close at or above it, sell at the next open.
+
+decision: 
+
+## Whitman Trading - a43d68de0e712438
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: got the same check, on closed trades only.) The rule waits for a new 20-day low, so it sells after a drop. In trades held at least 15 days, the stock fell 5.0% on average in the last 10 trading days before the sell. And selling did not avoid a bigger fall. In the 20 trading days after a sell, stocks rose 1.02% on average, about the same as after any other day.
+
+decision: 
+
+## Whitman Trading - b42b37005404bf30
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The Keltner Channel guide tested it on 10 funds. Buying after a close above the upper band earned about as much as buying on any day above the middle line. On short charts most of our Keltner rules lost money. The trading strategies page has six versions, on the 5-minute, 15-minute and 1-hour charts of Nvidia, Tesla and two index funds, SPY (the S&P 500 stocks) and QQQ (the Nasdaq-100 stocks).
+
+decision: 
+
+## Whitman Trading - b4e9ccaa4400d373
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The strategy, which was out of the market nearly all the time, made $151 per name. Costs of 0.02% a side are low for days like these. At 0.10% the average is $231. Spreads can be far wider in a sell-off. Taxes and dividends are left out. Hypothetical or simulated performance results have certain limitations. No order here had to stand in a real queue.
+
+decision: 
+
+## Whitman Trading - bd604a55e0d374ac
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The day’s real high is then no higher than the Heikin Ashi open. Sell at the next day’s open. Then wait for a new buy signal. There is no stop and no profit target. The rule only buys, and holds one trade per stock at a time. If you test this on TradingView, check one box first. By its help page, a strategy fills orders at the chart’s own prices.
+
+decision: 
+
+## Whitman Trading - be6171b10d0f550c
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Questions people ask Is this the same as buying when %R is under -80? No. A plain %R rule buys the first reading under -80. This one waits until both the fast and slow lines have been there and then leave, which is rarer and later. Why are there so few trades?
+
+decision: 
+
+## Whitman Trading - c1c50f34808f210b
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: The conversion line must close above the base line, after being at or below it the day before. Buy the next morning at the open. Hold one trade at a time per stock. Sell at the next open after a close below the base line. There is no other stop and no target. The lagging span, the fifth line, plays no part in this rule. Which Ichimoku settings did best?
+
+decision: 
+
+## Whitman Trading - c4701b05492d2149
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: WFC and XOM took the same road, just shorter. With no stop, only an overbought cross can end a trade, and a falling stock may not make one for a very long time. Would a stop-loss help? It could have cut these three short. It could also have thrown out trades that recovered, and nobody has run that version, so the answer is open.
+
+decision: 
+
+## Whitman Trading - c4a412d2080eed26
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: month, near the bottom of the crash, and made $148,462. Leave 2020 out and the average for 2014 to 2019 drops from $397 to $203. Against luck, the later years are not proof either. Each random run bought the same stocks as often, and held as long, on random days. The rule beat 1,759 of 2,000 runs. That is good, but one run in eight did better with no signal at all. There is a kinder comparison.
+
+decision: 
+
+## Whitman Trading - c4f82ba49b59c7d5
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: green dot far below zero means the fast line has just turned up through the slow one. A red dot far above zero means it has turned down. This rule buys the first, sells the second and ignores every dot in between. Twenty giants of 2013 were traded from 2 Jan 2014, for 0.02% a side. All figures are as of 19 Nov 2026. Past results do not promise future results.
+
+decision: 
+
+## Whitman Trading - c81ba46b472f74ca
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Sell at the next day’s open. Then wait for a new buy signal. There is no stop and no profit target. The rule only buys, and holds one trade per stock at a time. If you test this on TradingView, check one box first. By its help page, a strategy fills orders at the chart’s own prices. On a Heikin Ashi chart those are averages that never traded.
+
+decision: 
+
+## Whitman Trading - da6b30b4dc498dca
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: Only giants. The list is the 20 largest S&P 500 companies at the end of 2013, fixed with data from that time: AAPL, XOM, GOOGL, MSFT, BRK-B, GE, JNJ, WMT, WFC, CVX, JPM, PG, PFE, IBM, AMZN, T, KO, ORCL, BAC and C. All 20 still trade, which helps any rule that buys. Only buying, only daily candles. We did not test short sales, faster charts, crypto or forex here.
+
+decision: 
+
+## Whitman Trading - f262fdb9779809e0
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: About two thirds of its buys were also made by at least one of those rules, in the same stock on the same day. Look up 6 February 2018. The rule bought 110 stocks that one morning. Decide before a day like that how many trades you can hold, and which signals you would skip. This page is educational, not financial advice. Test every idea on your own
+
+decision: 
+
+## Whitman Trading - f6998ceb97752c09
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: One test does not prove 9 and 12 is the better pair. Write down your own exit for a trade that keeps falling before using this rule. The test’s only exit is an overbought cross, and a stock in a long slide may never get there. In this test that meant holding GE for more than a year while it lost about half its value. This page is educational, not financial advice. Test every idea on your own
+
+decision: 
+
+## Whitman Trading - fb079df4f651f7a7
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: $116, $91, $91 and $45. How sure is the lead over random days? No random run of 2,000 reached $83. The runs scatter their buys, though, and real signals arrive together. So we also set each trade against the other days of that stock and year, and drew the months again 5,000 times. The lead is $73, and the likely range goes from $12 to $127.
+
+decision: 
+
+## Whitman Trading - ff4b299329f432b4
+- confidence: 0.1
+- testability: not_testable
+- assets: -
+- timeframe: -
+- quote: We made 2,000 random runs with the same stocks, the same number of trades and the same holding times. The second row is the careful version many traders would build. It lost to nearly every random run: the signal waits for the bounce to start, the stop sells the dips, and the time limit cuts the winners. Real signals cluster, so we checked that too.
 
 decision: 
 

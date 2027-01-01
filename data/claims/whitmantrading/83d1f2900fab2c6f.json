@@ -1,0 +1,73 @@
+{
+  "claim_id": "83d1f2900fab2c6f",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "88285791685d54a3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/adx-20-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ADX Strategy: Does the ADX Filter Help 13 Buy Rules?",
+  "language": "en",
+  "quoted_text": "Traders often read a value under 20 as “no trend” and over 25 as “strong trend”. Take any buy rule, such as a MACD cross. When it gives a signal, look at ADX(14) at the same close. ADX over 20: buy when the market opens the next day. ADX at 20 or lower: skip the signal. Sell as the rule says. ADX plays no part in the sale.",
+  "context": "Trades with a lower ADX made $143. That gap of $13 is far too small to mean anything. Random buying did better than our pick, too. The filtered rule that led the first half made $429 a trade over the whole test. The same stocks bought on random days made $502 in the middle case. We used $10,000 a trade and a cost of 0.02% on each side. It is a replay of past prices, as of 19 November 2026. Past results do not promise future results. The ADX strategy we tested ADX stands for average directional index. Its usual length is 14 days. Traders often read a value under 20 as “no trend” and over 25 as “strong trend”. Take any buy rule, such as a MACD cross. When it gives a signal, look at ADX(14) at the same close. ADX at 20 or lower: skip the signal. Sell as the rule says. ADX plays no part in the sale. After 120 trading days a trade is closed in any case. ADX has no direction. A stock that is crashing has a high ADX too. So a high reading before a dip buy often means the fall was strong. 13 rules with and without the ADX filter The rules and their exact settings are on our swing trading strategies page. The filter helped dips more than trends. For the five rules that buy a fall, trades with a high ADX made $96 on average against $68. For the eight trend rules it was the other way round: $162 against $193. Luck could explain either gap. Why would a trend filter hurt trend rules? One likely reason is that ADX is slow.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "ADX over 20: buy when the market opens the next day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ADX",
+        "operator": "above",
+        "period": null,
+        "value": 20.0,
+        "text": "ADX over 20: buy when the market opens the next day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,70 @@
+{
+  "claim_id": "d27a25aa0ba5ff1e",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "The gap-down bounce rule, condition by condition New to gaps? The gap trading page shows the different kinds. How did the gap-down bounce compare with random 25-day holds? An average of $327 against $158 is a wide gap, wider than the plain screen managed over its own random buys. Be careful with it, though.",
+  "context": "Carnival and Royal Caribbean (CCL and RCL) were the plain screen’s two worst trades, both bought in early March 2020. Neither passed the gap rule that week. It bought both later the same month, and both trades won. United (UAL) got through both screens that month and lost heavily in both. PG&E (PCG) was bought by both on the same January morning in 2019. The longer hold turned a big win into this test’s best trade, 126.14%. So the filter dodged some disasters and not others. And part of the better result may come from the five extra days instead of the gap. The test cannot split the two. The gap-down bounce rule, condition by condition New to gaps? The gap trading page shows the different kinds. An average of $327 against $158 is a wide gap, wider than the plain screen managed over its own random buys. Be careful with it, though. The average leans on a few huge winners, as the PCG trade shows. Only 2015 and 2022 ended below zero. In 2022 about half the trades still won. The losers were simply bigger than the winners. Which stocks gave the gap-down bounce its result? One trade in PCG brought in $12,592. That is the top row of the table, from a single signal. Take away the ten best trades and the other trades average $197, not far above the $158 of a random buy. If you had been on vacation for a few of the right mornings, you would have owned a very ordinary strategy.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

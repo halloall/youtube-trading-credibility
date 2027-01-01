@@ -1,0 +1,82 @@
+{
+  "claim_id": "34c6d60251b11a58",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "652d25ca3c0af96b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/williams-r-trend-exhaustion/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Williams %R Trend Exhaustion, Default Settings: 194 Trades Tested",
+  "language": "en",
+  "quoted_text": "same time, which happens only after a long, steady fall. We also ranked it against 15 other free scripts on the same stocks. See 16 buy sell indicators tested. Treat a high share of winners on fewer than two hundred trades with care. Look at what the rule does when it is wrong: here it held a losing stock for more than two years with no exit.",
+  "context": "The slow line uses 112 days, about half a year of trading. Both lines have to be in the extreme zone at the same time, which happens only after a long, steady fall. We also ranked it against 15 other free scripts on the same stocks. See",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "16 buy sell indicators tested.",
+  "exit_rule": "16 buy sell indicators tested.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4745,
+    4803
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The slow line uses 112 days, about half a year of trading.",
+  "context_fill_quotes": {
+    "timeframe": "The slow line uses 112 days, about half a year of trading."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The slow line uses 112 days, about half a year of trading.",
+      "window": "paragraph",
+      "distance_chars": 179
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The slow line uses 112 days, about half a year of trading.",
+      "window": "paragraph",
+      "distance_chars": 179
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

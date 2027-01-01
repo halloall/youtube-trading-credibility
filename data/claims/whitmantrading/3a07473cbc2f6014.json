@@ -1,0 +1,72 @@
+{
+  "claim_id": "3a07473cbc2f6014",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "40e726ac8f571354",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/volume-profile-poc-63/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Volume Profile Point of Control Pullback: 1,172 Trades Tested Since 2014",
+  "language": "en",
+  "quoted_text": "A market-wide crash (JPM in 2020) breaks every profile at once. A long, slow decline in one stock (PFE from 2022 to 2023) can keep a trade open for more than a year before the low finally gives way. Where does the volume profile rule fall short? Holding earned about 5.0 times as much. Hypothetical or simulated performance results have certain limitations",
+  "context": "The middle winner gained 4.47% while the middle loser lost 6.71%, because the profile low is usually further from the buy than the value-area high. The point of control rule on real charts The JPM trade began in January 2020 and held until early March, when the crash pushed the close under the profile low. It is the largest loss in the test. Did the POC rule work across all 20 stocks? All 20 finished positive XOM added the most. The biggest point of control losses Two patterns show up. A market-wide crash (JPM in 2020) breaks every profile at once. A long, slow decline in one stock (PFE from 2022 to 2023) can keep a trade open for more than a year before the low finally gives way. Holding earned about 5.0 times as much. Hypothetical or simulated performance results have certain limitations here a profile built from daily bars is also coarser than one built from intraday trades, which can move the POC a row or two. Which stocks the point of control rule traded The 20 stocks are the S&P 500’s largest by market value at the end of 2013: AAPL XOM GOOGL MSFT BRK-B GE JNJ WMT WFC CVX JPM PG PFE IBM AMZN T KO ORCL BAC C. They were ranked from 2013 data alone, SEC cover-page shares times the year-end close, with GOOGL and BRK-B taken from a published list of 2013’s top 20.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Where does the volume profile rule fall short?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Where does the volume profile rule fall short?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

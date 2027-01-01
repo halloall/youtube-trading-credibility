@@ -1,0 +1,77 @@
+{
+  "claim_id": "c021a1a78740f590",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "b1e8535c878c43b0",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/engulfing-candle/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Engulfing Candle Strategy: 24 Versions Tested Since 2014",
+  "language": "en",
+  "quoted_text": "it has been held for 20 trading days (the time limit). There is no trend rule. That surprised us, and the section on settings below shows why it stayed out. NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days. MAA, which rents out apartments, never bounced. After 20 days the rule gave up with a loss of 6.0%.",
+  "context": "MAA, which rents out apartments, never bounced. After 20 days the rule gave up with a loss of 6.0%.",
+  "asset_class": "equity",
+  "assets": [
+    "NVR"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days. up with a loss of 6.0%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.8%",
+      "6.0%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "NVR",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "NVR, a home builder, dipped once more after the buy and then closed over its 10-day high: 3.8% in seven trading days."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.65,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

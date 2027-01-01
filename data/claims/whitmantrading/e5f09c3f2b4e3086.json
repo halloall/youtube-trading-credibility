@@ -1,0 +1,124 @@
+{
+  "claim_id": "e5f09c3f2b4e3086",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "252ff988709c307f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ema-9-21-cross-atr-exits/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "9/21 EMA Crossover With ATR Target and Stop: 1,414 Trades Since 2014",
+  "language": "en",
+  "quoted_text": "Michael on wide stops and slow averages Two passages from the captions of “BEST Free Backtester on TradingView? I Tested It on 20 Stocks”: A wider stop loss is gonna give your trades room to breathe, which is exactly what we need in these volatile times. Now, here’s the one thing that no setting can fix. Moving averages are very slow. So the EMA cross shows up after the move has already started.",
+  "context": "That is why GE, the weakest stock for this rule, is still in the results. These are all very large stocks, so the test says nothing about small or thinly traded ones. See how the other rules did on them. The 9/21 EMA cross as code This is the logic, not a file you can run. The original script reads private data and is not published yet. The CSV has no column for the exit type, but it does flag the 5 trades that were open on 12 Nov 2026 (held_at_end), priced at the last close. Michael on wide stops and slow averages Two passages from the captions of “BEST Free Backtester on TradingView? I Tested It on 20 Stocks”: Now, here’s the one thing that no setting can fix. Moving averages are very slow. So the EMA cross shows up after the move has already started. Questions people ask Why 3 ATR for the target and 2.5 ATR for the stop? They came with the script we copied. A 3 ATR win is a bit larger than a 2.5 ATR loss, which helps a rule that loses more often than it wins. On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772. Does the cross work better on some stocks? It did in this run, but that is no shopping list. Each stock had only about 70 trades, and we have not checked whether the gaps are more than luck.",
+  "asset_class": "equity",
+  "assets": [
+    "GE"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The CSV has no column for the exit type, but it does flag the 5",
+  "stop_rule": "A wider stop loss is gonna give your trades room to breathe, which is exactly what we need in these volatile times.",
+  "target_rule": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4483,
+    5691
+  ],
+  "context_fill_parts": [
+    "target",
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772.",
+  "context_fill_quotes": {
+    "target": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772.",
+    "exit": "The CSV has no column for the exit type, but it does flag the 5",
+    "asset": "That is why GE, the weakest stock for this rule,"
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The CSV has no column for the exit type, but it does flag the 5",
+      "window": "bounded_1500",
+      "distance_chars": 221
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "That is why GE, the weakest stock for this rule,",
+      "window": "bounded_1500",
+      "distance_chars": 577
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "The CSV has no column for the exit type, but it does flag the 5",
+      "window": "bounded_1500",
+      "distance_chars": 221
+    },
+    "assets": {
+      "source": "context",
+      "quote": "That is why GE, the weakest stock for this rule,",
+      "window": "bounded_1500",
+      "distance_chars": 577
+    }
+  },
+  "rules_normalised": {
+    "asset": "GE",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "indicator",
+      "indicator": "ATR",
+      "operator": null,
+      "period": 1.5,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "On the same trades, a tighter 1.5 ATR stop with the same 3 ATR target made less: $96,719 against $104,772."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,124 @@
+{
+  "claim_id": "8132abcedf1f6727",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "4e5bd40ba3eb37f9",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/bollinger-dip-vix-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Bollinger Band Dip With a Fear Filter: 855 Trades on 34 Tech Stocks",
+  "language": "en",
+  "quoted_text": "down. Two years lost money in total the other one, 2019, lost only $520. Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal.",
+  "context": "January 2022: when every check said yes One line in that table stands out. In 2022 only 3 of 16 trades won. All 16 were bought in January. The stocks had dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow. Seven of the trades (7 of 16) ran into the 15% stop. Then the trend checks failed, and the rule bought nothing more that year. The trend check did not save it from the first leg down. It did save it from the other eleven months. That is worth knowing if you use a band dip of your own. Without a trend check, it can keep buying all the way down. Two years lost money in total the other one, 2019, lost only $520. All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal. Earnings came on 20 January after the close, and the next open was far under the stop, so the loss was 27.76% and not 15%. The earnings check did run. It looks three trading days ahead, and the report was two weeks away, so it saw nothing. Once you are in, nothing in this rule gets you out before a report. If you trade it, look up the date yourself and decide in advance whether you hold through it. The fear-filter dip on two real charts",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1609,
+    2367
+  ],
+  "context_fill_parts": [
+    "stop",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+  "context_fill_quotes": {
+    "stop": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+    "asset": "NFLX is the trade to learn from.",
+    "timeframe": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "NFLX is the trade to learn from.",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow.",
+      "window": "bounded_1500",
+      "distance_chars": 418
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "assets": {
+      "source": "context",
+      "quote": "NFLX is the trade to learn from.",
+      "window": "bounded_1500",
+      "distance_chars": 125
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow.",
+      "window": "bounded_1500",
+      "distance_chars": 418
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": 15.0,
+      "unit": "percent",
+      "text": "All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

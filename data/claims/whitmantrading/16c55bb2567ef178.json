@@ -1,0 +1,111 @@
+{
+  "claim_id": "16c55bb2567ef178",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "8834d26c41b44e5b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fast-stochastic-5-uptrend/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Fast Stochastic 5 Dip Buy in an Uptrend: 46,269 Trades on About 500 Stocks",
+  "language": "en",
+  "quoted_text": "The worst fast stochastic 5 trades All three were over in a week or less, and all three lost about three times what a 10% stop suggests. The stop reads the closing price and sells the next morning. When bad news lands overnight, the stock opens far below the line, and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+  "context": "All three were over in a week or less, and all three lost about three times what a 10% stop suggests. The stop reads When bad news lands overnight, the stock opens far below the line, and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+  "asset_class": "equity",
+  "assets": [
+    "WST"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The worst fast stochastic 5 trades All three were over in a week or less, and all three lost about three times what a 10% stop suggests.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 5,
+    "period": null,
+    "raw": [
+      "10%",
+      "37.06%",
+      "5 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2798,
+    2897
+  ],
+  "context_fill_parts": [
+    "exit",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+  "context_fill_quotes": {
+    "exit": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+    "asset": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+      "window": "paragraph",
+      "distance_chars": 68
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+      "window": "paragraph",
+      "distance_chars": 68
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+      "window": "paragraph",
+      "distance_chars": 68
+    },
+    "assets": {
+      "source": "context",
+      "quote": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%.",
+      "window": "paragraph",
+      "distance_chars": 68
+    }
+  },
+  "rules_normalised": {
+    "asset": "WST",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 37.06,
+      "unit": "percent",
+      "fraction": null,
+      "text": "and the rule still sells only after that day’s close: WST was out after four sessions, down 37.06%."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

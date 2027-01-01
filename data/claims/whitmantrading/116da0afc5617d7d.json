@@ -1,0 +1,88 @@
+{
+  "claim_id": "116da0afc5617d7d",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "About 16% of the wins were at least as big as the first trade, and about 27% of the losses at least as big as the second. Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the morning the rule sold. Did it beat buying on random days? Yes on average, but the lead shrinks when the comparison gets harder.",
+  "context": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the",
+  "asset_class": "equity",
+  "assets": [
+    "GE"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "About 16% of the wins were at least as big as the first trade, and about 27% of the losses at least as big as the second. Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 27.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "16%",
+      "27%",
+      "12.0%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2249,
+    2344
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+  "context_fill_quotes": {
+    "asset": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+      "window": "paragraph",
+      "distance_chars": 41
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+      "window": "paragraph",
+      "distance_chars": 41
+    }
+  },
+  "rules_normalised": {
+    "asset": "GE",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

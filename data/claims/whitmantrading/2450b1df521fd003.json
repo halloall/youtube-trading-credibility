@@ -1,0 +1,109 @@
+{
+  "claim_id": "2450b1df521fd003",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "4e5bd40ba3eb37f9",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/bollinger-dip-vix-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Bollinger Band Dip With a Fear Filter: 855 Trades on 34 Tech Stocks",
+  "language": "en",
+  "quoted_text": "Costs are 0.05% a side. The figures are as of 19 Nov 2026, the end of the test window. Past results do not promise future results. Bollinger dip with a fear filter: the full rule set Five things have to be true at the same close. If one is missing, there is no trade. January 2022: when every check said yes",
+  "context": "The 855 trades are in this file (CSV). The idea is to buy a drop when other people are scared. Two indexes from the exchange group Cboe measure the scare. They show how large a swing option prices allow for in the S&P 500. VIX9D covers the next nine days and the VIX covers the next thirty. In calm times the short one usually sits below the long one. When it climbs over 90% of it, protection for the next few days is no longer cheap, and the rule may buy. The window opens on 9 Jan 2014, and all 34 names are listed here. Costs are 0.05% a side. The figures are as of 19 Nov 2026, the end of the test window. Past results do not promise future results. Five things have to be true at the same close. If one is missing, there is no trade. January 2022: when every check said yes One line in that table stands out. In 2022 only 3 of 16 trades won. All 16 were bought in January. The stocks had dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow. Seven of the trades (7 of 16) ran into the 15% stop. Then the trend checks failed, and the rule bought nothing more that year. The trend check did not save it from the first leg down. It did save it from the other eleven months. That is worth knowing if you use a band dip of your own. Without a trend check, it can keep buying all the way down.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The idea is to buy a drop when other people are scared.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Costs are 0.05% a side. If one is missing, there is no trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.05%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    697,
+    1732
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The idea is to buy a drop when other people are scared.",
+  "context_fill_quotes": {
+    "entry_condition": "The idea is to buy a drop when other people are scared.",
+    "timeframe": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The idea is to buy a drop when other people are scared.",
+      "window": "bounded_1500",
+      "distance_chars": 563
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow.",
+      "window": "bounded_1500",
+      "distance_chars": 243
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The idea is to buy a drop when other people are scared.",
+      "window": "bounded_1500",
+      "distance_chars": 563
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "dropped under their bands, the fear filter was open, and both trend checks still passed, because a 200-day average is slow.",
+      "window": "bounded_1500",
+      "distance_chars": 243
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The idea is to buy a drop when other people are scared."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

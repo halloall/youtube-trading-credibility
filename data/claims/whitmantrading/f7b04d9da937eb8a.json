@@ -1,0 +1,70 @@
+{
+  "claim_id": "f7b04d9da937eb8a",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "88285791685d54a3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/adx-20-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ADX Strategy: Does the ADX Filter Help 13 Buy Rules?",
+  "language": "en",
+  "quoted_text": "The 20/50 cross even lost $72 a trade, on just 65 trades. A filter can’t fix a falling stock The worst trades stayed in. With the filter, the pullback rule’s biggest loss was 27.6%, on TSLA, bought 29 January 2021 and sold 8 March 2021. The RSI(14) dip rule lost 40.2% on one NVDA trade in 2018. Neither rule has a stop.",
+  "context": "The worst trades stayed in. The RSI(14) dip rule lost 40.2% on one NVDA trade in 2018. Neither rule has a stop.",
+  "asset_class": "equity",
+  "assets": [
+    "TSLA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The 20/50 cross even lost $72 a trade, on just 65 trades. The worst trades stayed in.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 27.6,
+    "multiple": null,
+    "trade_count": 65,
+    "period": null,
+    "raw": [
+      "27.6%",
+      "40.2%",
+      "65 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "TSLA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

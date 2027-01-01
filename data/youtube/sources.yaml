@@ -364,6 +364,19 @@ channels:
         fetchable: true
         note: "Substack RSS feed for free public research posts; post links resolve to research.hangukquant.com."
   # ---------------- candidates (data/youtube/candidates.yaml) ----------------
+  - name: Whitman Trading
+    channel_id: web-whitmantrading
+    slug: whitmantrading
+    lang: en
+    tracked: false
+    sources:
+      - type: sitemap
+        base_url: https://whitmantrading.com/sitemap.xml
+        free: free
+        match: different_content
+        fetchable: true
+        link_pattern: '/research/strategy-tests/[^/]+/$'
+        note: "Free blog: Strategy Test Library, 34 stock/futures rules with exact settings and trade counts; 32 strategy-test pages in the sitemap (stored 2027-01-01)."
   - name: Algovibes
     channel_id: UC87aeHqMrlR6ED0w2SVi5nw
     slug: algovibes

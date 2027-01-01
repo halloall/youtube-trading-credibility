@@ -20,7 +20,7 @@ Owner rule: use the written text and skip the video transcript only when the blo
 | Money or Life 美股频道 | `ace-moneyorlife.com` (landing page), Patreon `patreon.com/money_or_life`, X `@Money_or_Life_X` | Paid for Patreon; free landing | No | No | Landing page is a nav/membership page only. Patreon notes are paid/member-only. |
 | 牛顿师兄 | Paid 知识星球 (`t.zsxq.com/5xsjS`), YouTube members; X `@fredzhang23`, WeChat, Xiaohongshu, Bilibili mirror videos | Paid | No | No | No free public written version. |
 
-## Candidate channels (16, scanned only)
+## Candidate channels (17, scanned only)
 
 | Candidate | Written source found | Free? | Same content? | Fetchable? | Note |
 | --- | --- | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ Owner rule: use the written text and skip the video transcript only when the blo
 | Raghee Horner | `ragheehorner.com/blog` | Free | No | Yes (`html_index`) | Separate trading articles, not transcripts. |
 | Matthew Manuel | `matthewmanuel.co/trading` | Free | No | No | Searchable video library and courses, no written blog. |
 | EllyDTrades | `letradingacademy.com` | Paid | No | No | Academy landing page + free Discord, no blog. |
+| Whitman Trading | `whitmantrading.com/research/strategy-tests` | Free | No (`different_content`) | Yes (`sitemap`) | 32 strategy-test pages stored 2027-01-01 (217,691 chars; public page lists 34 tests); exact settings and trade counts, not video text. |
 
 ## What the blog fetcher skips and why
 
@@ -66,8 +67,11 @@ ARK Invest's RSS is free but its article pages return 403, so the fetcher skips 
 | TheOneLanceB (candidate) | html_index (`/blog/[a-z0-9-]+/?$`) | `https://theonelanceb.com/blog` | different_content |
 | Trade with Pat (candidate) | telegram | `https://t.me/s/tradewithpatfree` | different_content |
 | Raghee Horner (candidate) | html_index (`/blog/[a-z0-9-]+/?$`) | `https://www.ragheehorner.com/blog` | different_content |
+| Whitman Trading (candidate) | sitemap (`/research/strategy-tests/[^/]+/$`) | `https://whitmantrading.com/sitemap.xml` | different_content |
 
-Candidates are fetched only with `--include-candidates`; the daily workflow fetches tracked channels only by default.
+Candidates are fetched only with `--include-candidates` (or an explicit `--channel`); the daily workflow fetches tracked channels only by default.
+
+Whitman Trading fetch (2027-01-01): the existing helper stored **32 strategy-test posts** (217,691 chars, `data/blog/whitmantrading/`; index 3,588 rows) with `--channel whitmantrading --blog-max-items 0`. `parse_sitemap` in `src/blog/extract.py` now strips leading whitespace/BOM before XML parsing because this sitemap starts with a newline; a test covers it in `tests/blog/test_blog.py`.
 
 ## Politeness and storage
 

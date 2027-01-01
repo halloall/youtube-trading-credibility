@@ -1,0 +1,120 @@
+{
+  "claim_id": "01dbea6de549de1a",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "A drawing made afterwards seems to buy at the exact low. In real time that low needs two more days to be confirmed, and price has often moved by then. Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us.",
+  "context": "MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%.",
+  "asset_class": "equity",
+  "assets": [
+    "MGM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "after the buy and cost 5.7%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. after the buy and cost 5.7%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.7,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.7%",
+      "5.7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1860,
+    1948
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "after the buy and cost 5.7%.",
+  "context_fill_quotes": {
+    "entry_condition": "after the buy and cost 5.7%.",
+    "asset": "MGM closed under its second low, was sold five trading days"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "after the buy and cost 5.7%.",
+      "window": "paragraph",
+      "distance_chars": 61
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "after the buy and cost 5.7%.",
+      "window": "paragraph",
+      "distance_chars": 61
+    },
+    "assets": {
+      "source": "context",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MGM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": "above",
+        "period": null,
+        "value": 60.0,
+        "text": "Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%."
+      },
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "MGM closed under its second low, was sold five trading days"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,156 @@
+{
+  "claim_id": "c9a1ebcb3045e4bb",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "a42310fc088b2aea",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Donchian Channel Strategy: 791 Breakout Trades Tested",
+  "language": "en",
+  "quoted_text": "against $43. Buying weakness with RSI. The RSI 30/70 test with a 15% stop covers the same stocks, years and costs. The totals are close, but the RSI rule needed fewer than half the trades. Holding made far more than either. $10,000 in each of the 20 stocks grew by $747,253 without dividends and $955,669 with them. The",
+  "context": "The test behind the video made $45,176 on 1,044 trades, and 66.2% of them won. It used these 20 stocks and the same costs, and ran to 10 December 2026. We rebuilt all 1,044 trades. The total is smaller because a trade lasts about five days, but the timing was better: it beat 1,956 of 2,000 random runs. Two things to know. This was the best of 24 versions, chosen on data up to 10 December 2025. In the 12 months after that it made $5,205 on 88 trades. And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade against $43. Buying weakness with RSI. The RSI 30/70 test with a 15% stop covers the same stocks, years and costs. Holding made far more than either. $10,000 in each of the 20 stocks grew by $747,253 without dividends and $955,669 with them. The breakout rule was in a stock about 58% of the time. Why our other Donchian numbers are different Several of our pages and videos use a 20-day high. The rules are not the same: The Turtle strategy video. That test also buys a 20-day high. It won 33% and made over $80,000, the most of any viral strategy in the video. Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices. The markets differ too: Bitcoin and four stock funds. Bitcoin is why it did well.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade",
+  "exit_rule": "Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The RSI 30/70 test with a 15% stop covers the same stocks, years and costs. The totals are close, but the RSI rule needed fewer than half the trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5000,
+    5946
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit",
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade",
+  "context_fill_quotes": {
+    "entry_condition": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade",
+    "exit": "Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices.",
+    "asset": "The markets differ too: Bitcoin and four stock funds.",
+    "timeframe": "That test also buys a 20-day high."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade",
+      "window": "bounded_1500",
+      "distance_chars": 118
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "The markets differ too: Bitcoin and four stock funds.",
+      "window": "bounded_1500",
+      "distance_chars": 581
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "That test also buys a 20-day high.",
+      "window": "bounded_1500",
+      "distance_chars": 339
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade",
+      "window": "bounded_1500",
+      "distance_chars": 118
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices.",
+      "window": "bounded_1500",
+      "distance_chars": 453
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The markets differ too: Bitcoin and four stock funds.",
+      "window": "bounded_1500",
+      "distance_chars": 581
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "That test also buys a 20-day high.",
+      "window": "bounded_1500",
+      "distance_chars": 339
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": null,
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade"
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": "strict"
+}

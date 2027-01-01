@@ -1,6 +1,39 @@
-# Backtest status and blocked-spec reports (2027-01-01; 美投讲美股 free written-post pass)
+# Backtest status and blocked-spec reports (2027-01-01; Whitman Trading strategy-test pass and noise-band written rule)
 
 > Site split (2026-12-31): the public site now has two separate parts, **Creators: who to follow** (`site/creators.html`) and **Strategies and ideas: what tested well** (`site/strategies.html`). The home page opens with those two entry points only, the page header of every page links both parts, creator pages and strategy pages cross-link in both directions, and Part 2 groups tested strategies by family (`config/strategy_families.yaml`; 83 families have a tested strategy) and shows the engine block fields per family. See `docs/site.md`. No rule, spec, fee, cost, threshold or cap changed, and no backtest ran for this split; all result numbers below are unchanged.
+
+## Noise-band written rule pass (2027-01-01): 423 specs = 194 done, 2 no signal, 227 blocked; 1 new spec run, 12 trades (not counted)
+
+**Part A, new sources and whitmantrading fetch.** Added 4 discovery candidates to `data/youtube/candidates.yaml` with short notes (no promotion to `channels.yaml`, no `scan` switch changed): YouTube `@ChartTrials` (puts popular strategies on trial; no free blog), YouTube `@wisequant` (links to paid lab.wisequant.app; tests noise-band rules on NQ/ES/YM/RTY), blog `kestutisbalciunas.com/trading-strategies` (free TradingView scripts and 100+ trade tests), blog `whitmantrading.com/research/strategy-tests` (rule strategy-test pages with exact settings and trade counts). Added candidate blog source `web-whitmantrading` in `data/youtube/sources.yaml` and fetched with the existing helper: **32 of 32 strategy-test pages listed in the sitemap stored** (217,691 chars; the public page lists 34 tests) under `data/blog/whitmantrading/`; `parse_sitemap` now strips leading whitespace/BOM (new test). Extraction created **300 claims = 6 testable / 127 partly / 167 not**; the extractor pruned one stale XTrader post claim `23c732a5db5d1792`, so the claims store went **16,530 -> 16,829** (+299 net): **867 testable / 7,582 partly / 8,380 not**; written-post claims **8,673**, video claims unchanged 8,156. No whitmantrading spec was generated.
+
+**Part B, Darthh/NasdaqBacktests noise-band rule.** New spec `specs/0ad0489a1d882c31.yaml` transcribes the published rule (Zarattini, Aziz and Barbon 2024) on the stored NQ **5m** series (`data/intraday/interval=5m/symbol=NQ/part.parquet`; 11,013 bars, 2026-11-01..2026-12-31; 39 full XNYS sessions plus 2 early closes excluded from the noise history; first 14 full sessions warm up, 25 tradable). `rule_source: mixed`: every rule value is quoted, and every default chosen by the repo engine is recorded in `interpretation: default`, the `defaults` map and 12 notes (EMA SMA seed, next-bar-open entry fill, causal 14-full-session band, trailing update at completed bars, 15:55 bar-open exit, omitted source rearm rule, repo 1% risk / 10,000 equity / 1 tick = 0.01 cost convention vs NQ tick 0.25). New small general engine features (no threshold, band, cap or cost changed), covered by 7 tests in `tests/test_backtest_noise_band_rule.py`: `efficiency_ratio`, `noise_band` (XNYS calendar-aware, early closes excluded), `entry_time_window`, `breakout.require_cross: false`, `atr_trail` stop (2 x ATR14 initial, 3.5 x current ATR14 tighten-only), and `time_of_day_exit.execution: open`.
+
+| Cost (fee per side) | Trades | PF | Return | Max drawdown | Random percentile | Counted? |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 5 bp + 1 tick (headline) | 12 | 1.4879 | 1.415% | 2.062% | 85.5% | No: 12 < 20 trades |
+| 2 bp + 1 tick (optimistic) | 12 | 1.8872 | 2.146% | 1.885% | 85.5% | No: 12 < 20 trades |
+
+44 signals (28 long / 16 short) produced 12 trades, win rate 33.33%, expectancy -0.05R, first trade 2026-11-20; exits were stop_loss, atr_trail_stop (2) and time_of_day_exit. The result is **not counted** (`fewer_than_20_trades`), so no counted rule, trade count, channel score or pass total changed; N moved 193 -> 194 because N counts done specs.
+
+### Summary change
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Specs | 422 | 423 |
+| Done | 193 | 194 |
+| No signal | 2 | 2 |
+| Blocked | 227 | 227 |
+| Not run | 0 | 0 |
+| Claims | 16,530 | 16,829 |
+| Testable claims | 861 | 867 |
+| Scorecard channels | 22 | 23 |
+| Counted rules | 132 | 132 |
+| Trades | 96,617 | 96,617 |
+| N | 193 | 194 |
+| Bands (5 bp / 2 bp) | 16 gray / 6 black / 0 red | 17 gray / 6 black / 0 red |
+| Pass 5 bp / 2 bp / both | 55 / 67 / 55 | 55 / 67 / 55 |
+
+The new `Darthh/NasdaqBacktests` scorecard row is gray at both costs (0 tested claims, 0 trades; one done spec below 20 trades). Forward bands remain 26 channels; creator ranking **40 channels** (7 main, 33 too little; labels 0 red / 34 gray / 6 black). Rebuilt outputs: rule cards **16,841 files**; index **16,839 cards = 194 done / 0 ready-pending / 226 blocked / 2 no signal / 16,417 card only**; strategy families **422 -> 423 specs, 108 -> 109 families (105 rule + 4 blocked), 61 free variables**; what-survives **132 rules, 55 pass both, 122 distinct (49 both)**; evidence gaps **422 rule cards, 132 counted, 226 blocked cards, 227 blocked specs (1 without card), 40 tracked channels (7 main / 33 too little), 10 work steps (channel counts 16/11/8/5/5/3/1/1/1/1), biggest group 49/49**; site **17,847 pages** (was 17,541; Part 1 45 / Part 2 16,953; 41 channels, 132 tested claims, 96,617 trades, 16,841 rule cards). Docs updated: `docs/claims.md`, `docs/backtest-status.md`, `docs/blog-sources.md`, `docs/scoring.md`, `docs/creator-ranking.md`, `docs/evidence-gaps.md`, `docs/strategy-families.md`, `docs/strategies/index.md`, `TODO.md`, `MEMORY.md`. Tests updated for the new totals in `tests/test_evidence_gaps.py`, `tests/test_data_block_rerun.py`, `tests/test_claim_pool_pass.py`, `tests/test_creator_ranking.py`, `tests/test_strategy_families.py`, `tests/blog/test_blog.py`; new `tests/test_backtest_noise_band_rule.py`.
 
 ## 美投讲美股 free written-post pass (2027-01-01): 422 specs = 193 done, 2 no signal, 227 blocked; 2 new ready specs run, 6 blocked
 

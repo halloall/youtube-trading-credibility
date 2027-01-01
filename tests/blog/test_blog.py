@@ -289,6 +289,8 @@ channels:
 def test_parse_sitemap():
     items = parse_sitemap(fixture("tradesmax_sitemap.xml"), "https://www.tradesmax.com/sitemap.xml")
     assert len(items) == 20
+    leading = parse_sitemap("\n  " + fixture("tradesmax_sitemap.xml"), "https://www.tradesmax.com/sitemap.xml")
+    assert len(leading) == 20
     filtered = parse_sitemap(
         fixture("tradesmax_sitemap.xml"),
         "https://www.tradesmax.com/sitemap.xml",
@@ -300,11 +302,11 @@ def test_parse_sitemap():
 
 def test_sources_yaml_is_valid():
     channels = load_sources("data/youtube/sources.yaml")
-    assert len(channels) == 43
+    assert len(channels) == 44
     tracked = [c for c in channels if c.tracked]
     assert len(tracked) == 30
-    assert len(channels) - len(tracked) == 13
-    written = {c.name: c for c in channels if c.channel_id.startswith("web-")}
+    assert len(channels) - len(tracked) == 14
+    written = {c.name: c for c in channels if c.channel_id.startswith("web-") and c.tracked}
     assert set(written) == {
         "Quantified Strategies",
         "PyQuant News",
@@ -313,6 +315,9 @@ def test_sources_yaml_is_valid():
         "HangukQuant Research",
     }
     assert all(c.lang == "en" and c.tracked for c in written.values())
+    whitman = [c for c in channels if c.slug == "whitmantrading"]
+    assert len(whitman) == 1 and whitman[0].tracked is False
+    assert whitman[0].sources[0].type == "sitemap"
     allowed_types = {"rss", "sitemap", "html_index", "x", "telegram", "patreon", "none"}
     allowed_match = {"same_content", "different_content", "none"}
     for ch in channels:

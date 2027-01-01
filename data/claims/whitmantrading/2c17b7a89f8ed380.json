@@ -1,0 +1,112 @@
+{
+  "claim_id": "2c17b7a89f8ed380",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume. It buys the five most oversold names and sells each one 20 trading days later. From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time. Verdict: the bounce was real but thin.",
+  "context": "This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume. From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Random buys held just as long won 57.3% of the time.",
+  "exit_rule": "It buys the five most oversold names and sells each one 20 trading days later.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 66,
+    "period": null,
+    "raw": [
+      "59.8%",
+      "57.3%",
+      "066 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    254,
+    306
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Random buys held just as long won 57.3% of the time.",
+  "context_fill_quotes": {
+    "entry_condition": "Random buys held just as long won 57.3% of the time."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Random buys held just as long won 57.3% of the time.",
+      "window": "paragraph",
+      "distance_chars": 71
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Random buys held just as long won 57.3% of the time.",
+      "window": "paragraph",
+      "distance_chars": 71
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sells each one 20 trading days later."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": "strict"
+}

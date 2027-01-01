@@ -1,0 +1,86 @@
+{
+  "claim_id": "c740dcf73f36eab4",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "811bbbb0a763d342",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/hull-suite-34/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Hull Suite 34 Color-Flip Strategy: 2,121 Trades Tested on 20 Stocks",
+  "language": "en",
+  "quoted_text": "a lasting trend, which is when a color-flip rule buys high and sells low over and over. The Hull Suite 34 on two real charts The IBM trade in July 2026 is the worst in the test. The band turned green, the rule bought, and the stock dropped sharply before the color could turn red again. With no stop, the rule waited for the flip. Every stock was positive, but some barely",
+  "context": "The IBM trade in July 2026 is the worst in the test. dropped sharply before the color could turn red again. With no stop, the rule waited for the flip.",
+  "asset_class": "equity",
+  "assets": [
+    "IBM"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1777,
+    1829
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The IBM trade in July 2026 is the worst in the test.",
+  "context_fill_quotes": {
+    "asset": "The IBM trade in July 2026 is the worst in the test."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The IBM trade in July 2026 is the worst in the test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The IBM trade in July 2026 is the worst in the test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "IBM",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

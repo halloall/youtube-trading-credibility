@@ -1,0 +1,68 @@
+{
+  "claim_id": "860672e34e7387a2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "Neither passed the gap rule that week. It bought both later the same month, and both trades won. United (UAL) got through both screens that month and lost heavily in both. PG&E (PCG) was bought by both on the same January morning in 2019. The longer hold turned a big win into this test’s best trade, 126.14%. So the filter dodged some disasters and not others.",
+  "context": "The longer hold turned a big win into this test’s best trade, 126.14%.",
+  "asset_class": "equity",
+  "assets": [
+    "PG",
+    "PCG"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It bought both later the same month, and both trades won. test’s best trade, 126.14%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "126.14%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "PG",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "21815df1e77c9787",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "1.4%. Losses came more often, in about six of ten trades. TradingView’s hourly bars differ slightly from the data of our test. With the buy price shown in the JPMorgan picture, the loss would be about 0.02 percentage points bigger. Results by year: the edge faded Each year made less than the one before.",
+  "context": "TradingView’s hourly bars differ slightly from the data of our test. the loss would be about 0.02 percentage points bigger.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "With the buy price shown in the JPMorgan picture,",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "1.4%. Losses came more often, in about six of ten trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 1.4,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "1.4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2254,
+    2322
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "TradingView’s hourly bars differ slightly from the data of our test.",
+  "context_fill_quotes": {
+    "timeframe": "TradingView’s hourly bars differ slightly from the data of our test."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "TradingView’s hourly bars differ slightly from the data of our test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "TradingView’s hourly bars differ slightly from the data of our test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

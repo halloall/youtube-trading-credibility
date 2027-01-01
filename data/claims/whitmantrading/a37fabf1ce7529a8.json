@@ -1,0 +1,73 @@
+{
+  "claim_id": "a37fabf1ce7529a8",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "A random 20-day buy won 57.3% of the time, and simply holding all 502 stocks with data returned +1,002.76% on each dollar put in. Every trade is in the oversold bounce trade file (CSV). What the signal looks like: a big company has been sold for days, then one evening it shows up green, with more than twice its normal volume. Many traders hunt for that picture on a free screener at night.",
+  "context": "than twice its normal volume. Many traders hunt for that picture on a free screener at night. Here the filters were rebuilt from daily price data, so the same hunt could be replayed for every evening since 2011.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "A random 20-day buy won 57.3% of the time, and simply holding all 502 stocks with data returned +1,002.76% on each dollar put in. Every trade is in the oversold bounce trade file (CSV).",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 2.76,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "57.3%",
+      "002.76%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

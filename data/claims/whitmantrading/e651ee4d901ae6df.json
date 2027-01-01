@@ -1,0 +1,96 @@
+{
+  "claim_id": "e651ee4d901ae6df",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "The profit is not spread out. 152 of 298 stocks made money in the later years. The ten best brought in 67% of the total, led by Super Micro Computer. What this divergence test leaves out It buys only. Bearish divergence, where RSI makes a lower high, is not tested here. On an S&P 500 fund it came at most new highs and did not mark tops.",
+  "context": "With looser limits it was about level with ordinary days. RSI divergence results by year 2015 and 2022 lost money. All 524 later trades together made $39,378. Both were years of long, slow falls, when one lower low followed another. In 2022 only 36.9% of 122 trades won. In the last 12 months, the average trade made $153. Half of the trades hit the stop A new low after the signal is the normal way to lose. It ended 261 of 524 trades. The stop reads the close and sells the next morning, so it can slip. CoStar (CSGP), bought on 2 February 2022, cost 30.1%. The profit is not spread out. 152 of 298 stocks made money in the later years. The ten best brought in 67% of the total, led by Super Micro Computer. It buys only. Bearish divergence, where RSI makes a lower high, is not tested here. On an S&P 500 fund it came at most new highs and did not mark tops. The stock list is from 2026. It has 499 members of today’s S&P 500, eight other big companies and TQQQ, a fund that aims for three times the daily move of the Nasdaq-100. Companies that kept falling and vanished are missing, which flatters any rule that buys lows. Holding made much more. $10,000 in each of the 508 names from January 2021 (13 joined the market later) gained $11,090 on average, or $5,715 in the middle case. This rule made $78 per name, with the money idle most of the time. Costs are 0.02% a side. At 0.10% a side the later average falls to $59.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The stop reads the close and sells the next morning, so it can slip.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "The profit is not spread out. The ten best brought in 67% of the total, led by Super Micro Computer.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "67%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4183,
+    4251
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop reads the close and sells the next morning, so it can slip.",
+  "context_fill_quotes": {
+    "exit": "The stop reads the close and sells the next morning, so it can slip."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The stop reads the close and sells the next morning, so it can slip.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "The stop reads the close and sells the next morning, so it can slip.",
+      "window": "bounded_1500",
+      "distance_chars": 207
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The stop reads the close and sells the next morning, so it can slip."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

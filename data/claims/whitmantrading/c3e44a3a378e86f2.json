@@ -1,0 +1,86 @@
+{
+  "claim_id": "c3e44a3a378e86f2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "a4563a028d8527df",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/gann-fan-one-third-line/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gann Fan 1/3 Line Pullback: 615 Trades on 20 Stocks, 2014 to 2026",
+  "language": "en",
+  "quoted_text": "In a falling market, pullbacks go on through the old low. The big year was 2020, with $26,899. Which stocks suited the fan pullback? T came out $680 short of zero, and the other 19 of 20 were positive. WFC shows how small the margin is. It won most of its fans, yet kept only $906,",
+  "context": "Before you take a fan trade, measure how far below you the swing low is. You risk at least that much, because the sale comes only after a close under the low. The Gann Fan trades that would not end PFE and GE each tied up money for about a year or more, and then lost. The fan gives you a high and a low, and nothing in between. While price wanders, the trade just sits there. The table shows closed trades only. A GOOGL trade that was still open at the end was down enough to belong in it. Good and bad years for the fan 10 of 13 years made money. The rule lost in 2015, 2018 and 2022, and 2022 was the worst at -$4,206. In a falling market, pullbacks go on through the old low. The big year was 2020, with $26,899. T came out $680 short of zero, and the other 19 of 20 were positive. WFC shows how small the margin is. It won most of its fans, yet kept only $906, because its average loss was larger than its average win. The Gann Fan 1/3 line next to simply holding Holding came out about 7.7 times ahead. The fan also starts late. A swing high counts only after 10 more bars have passed, and by then part of the move may be gone. The test respects that delay and never uses a high early. Hypothetical or simulated performance results have certain limitations. With a Gann Fan, the lines are only as good as the swing you choose, and people choose differently. The computer used the same definition every time.",
+  "asset_class": "equity",
+  "assets": [
+    "GOOGL"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2586,
+    2663
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A GOOGL trade that was still open at the end was down enough to belong in it.",
+  "context_fill_quotes": {
+    "asset": "A GOOGL trade that was still open at the end was down enough to belong in it."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "A GOOGL trade that was still open at the end was down enough to belong in it.",
+      "window": "bounded_1500",
+      "distance_chars": 230
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "A GOOGL trade that was still open at the end was down enough to belong in it.",
+      "window": "bounded_1500",
+      "distance_chars": 230
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOOGL",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

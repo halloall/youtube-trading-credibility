@@ -485,7 +485,11 @@ def parse_sitemap(xml_text: str, base_url: str = "", link_pattern: str | None = 
     """Parse a <urlset> or <sitemapindex> sitemap into [{title, url, published_at}]."""
     if not xml_text:
         return []
-    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", xml_text.lstrip("\ufeff"))
+    cleaned = re.sub(
+        r"[\x00-\x08\x0b\x0c\x0e-\x1f]",
+        "",
+        xml_text.lstrip("\ufeff \t\r\n"),
+    )
     try:
         root = ET.fromstring(cleaned.encode("utf-8"))
     except ET.ParseError:

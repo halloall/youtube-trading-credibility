@@ -1,0 +1,99 @@
+{
+  "claim_id": "2066a584a2ca69b4",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "The sector fund trades are listed too. Questions people ask Does the Keltner Channel work for buying dips? It did better than random days in this test, on daily charts of large stocks above their 200-day average. In 2020 and 2026 it did worse than ordinary uptrend days, so the edge comes and goes.",
+  "context": "Costs are light. The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87. Not counted: ordinary dividends, taxes, the gap between buying and selling prices, and interest on cash. Hypothetical or simulated performance results have certain limitations. They are made with hindsight, and they assume every order fills at the stated price. Repeat the Keltner test The list of all 6,808 trades has the stock, both dates, the days held, the result in percent and why it was sold. The results by stock run from MU, at $10,766, down to RDDT, at -$6,042 on four trades. The sector fund trades are listed too. Questions people ask It did better than random days in this test, on daily charts of large stocks above their 200-day average. In 2020 and 2026 it did worse than ordinary uptrend days, so the edge comes and goes. Against any day in the same year, its lead could be luck. Is this better than other dip rules? It had a higher average per trade than the five in our mean reversion comparison, but fewer trades. It also overlaps with them. About two thirds of its buys were also made by at least one of those rules, in the same stock on the same day. Look up 6 February 2018. The rule bought 110 stocks that one morning. Decide before a day like that how many trades you can hold, and which signals you would skip.",
+  "asset_class": "equity",
+  "assets": [
+    "MU",
+    "RDDT"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Does the Keltner Channel work for buying dips?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7795,
+    8076
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+  "context_fill_quotes": {
+    "asset": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+    "timeframe": "It did better than random days in this test, on daily charts of large stocks above their 200-day average."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It did better than random days in this test, on daily charts of large stocks above their 200-day average.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "bounded_1500",
+      "distance_chars": 63
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It did better than random days in this test, on daily charts of large stocks above their 200-day average.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

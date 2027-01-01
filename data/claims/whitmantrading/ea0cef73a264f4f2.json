@@ -1,0 +1,84 @@
+{
+  "claim_id": "ea0cef73a264f4f2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "fd9a344b7e227e54",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/cci/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "CCI Strategy: 72 Settings Tested Against Random Days",
+  "language": "en",
+  "quoted_text": "On its default setting it gave no lead on daily charts here. The 40-day version did, with trades that lasted about 41 trading days on average. Does a 200-day trend filter help the CCI? Not at the usual setting: the version bought only in an uptrend made $98 a trade, and ordinary days $107. Look at how long the trades last. Forty trading days is two months.",
+  "context": "Hypothetical or simulated performance results have certain limitations. A program sat through an 89% loss without blinking. People rarely do. Test the CCI rule yourself On TradingView, change Length from 20 to 40 in the CCI settings and add a line at -200. The full list of 72 settings, the totals by stock and the random runs are free to download. Repairs to the price data are listed in the Keltner test. Questions people ask Is CCI a good indicator for swing trading? On its default setting it gave no lead on daily charts here. The 40-day version did, with trades that lasted about 41 trading days on average. Does a 200-day trend filter help the CCI? Look at how long the trades last. Forty trading days is two months. If you check a position every day and sell when it hurts, you are not trading this rule, whatever the CCI says. This page is educational, not financial advice. Test every idea on your own charts before risking money.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5120,
+    5180
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On its default setting it gave no lead on daily charts here.",
+  "context_fill_quotes": {
+    "timeframe": "On its default setting it gave no lead on daily charts here."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On its default setting it gave no lead on daily charts here.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On its default setting it gave no lead on daily charts here.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

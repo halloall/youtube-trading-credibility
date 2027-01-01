@@ -1,0 +1,93 @@
+{
+  "claim_id": "bc6324c08f8fb57f",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "The target is twice that distance above the buy price. Cancel the order if it isn’t filled within 24 candles, if an hour opens at or under the stop, or if a candle closes below the last swing low. A newer gap replaces an older one. Get out at the stop or the target. The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days.",
+  "context": "The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+  "stop_rule": null,
+  "target_rule": "Get out at the stop or the target.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1603,
+    1685
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+  "context_fill_quotes": {
+    "exit": "If neither is hit, sell at the close 35 candles later, which is five trading days."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+      "window": "paragraph",
+      "distance_chars": 50
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+      "window": "paragraph",
+      "distance_chars": 50
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If neither is hit, sell at the close 35 candles later, which is five trading days."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

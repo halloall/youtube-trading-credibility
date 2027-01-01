@@ -1,0 +1,82 @@
+{
+  "claim_id": "990324094b45f347",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "fd69d534f5c4bbed",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fibonacci-50-retracement/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Fibonacci 50% Retracement Strategy: 621 Pullbacks Tested on 20 Stocks",
+  "language": "en",
+  "quoted_text": "The idea is simple. A stock rises, gives back half of the move, and then climbs again. We tested exactly that on daily bars. A buy comes on the first close through the halfway line. From there only two things can end the trade: a close at the old high or a close under the old low.",
+  "context": "The idea is simple. A stock rises, gives back half of the move, and then climbs again. We tested exactly that on daily bars. the first close through the halfway line. From there only two things can end the trade: a close at the old high or a close under the old low.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "A buy comes on",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    737,
+    774
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We tested exactly that on daily bars.",
+  "context_fill_quotes": {
+    "timeframe": "We tested exactly that on daily bars."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We tested exactly that on daily bars.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "We tested exactly that on daily bars.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

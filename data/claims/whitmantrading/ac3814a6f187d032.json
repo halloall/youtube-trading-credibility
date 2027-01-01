@@ -1,0 +1,105 @@
+{
+  "claim_id": "ac3814a6f187d032",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "70e08aef1090651f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/auto-trendline-break/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Trendline Trading: Break or Retest? 1,417 Trades Tested",
+  "language": "en",
+  "quoted_text": "The stock must close above the line after closing at or below it the day before. Each line gets one break. A newer swing high replaces the line. Buy, in one of two ways. Break: buy at the next day’s open. Retest: wait up to 10 days for a day whose low touches the line and whose close stays above it. Buy at the next open.",
+  "context": "Past results do not promise future results. The trendline trading rules, step by step Mark the swing highs. A swing high is a day whose high is above the highs of the 10 days before it and not below the highs of the 10 days after it. You only know it 10 days later, so the test draws no line before then. We checked all 1,417 trades: every line could have been drawn on the day of the signal. Draw the line. Take the last two swing highs. If the newer one is lower, connect them and extend the line to the right. That is a falling trendline. Wait for the break. The stock must close above the line after closing at or below it the day before. Each line gets one break. A newer swing high replaces the line. Break: buy at the next day’s open. Retest: wait up to 10 days for a day whose low touches the line and whose close stays above it. Buy at the next open. If the stock closes back under the line first, skip the trade. Break: buy at the next day’s open. Retest: wait up to 10 days for a day whose low touches the line and whose close stays above it. Buy at the next open. If the stock closes back under the line first, skip the trade. Set the stop. It is the lowest low from the break day to the signal day. After a close below it, sell at the next open. Set the target. It is twice as far above the buy price as the stop is below it. After a close at or above it, sell at the next open.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "It is twice as far above the buy price as the stop is below it.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1134,
+    2271
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It is twice as far above the buy price as the stop is below it.",
+  "context_fill_quotes": {
+    "entry_condition": "It is twice as far above the buy price as the stop is below it.",
+    "timeframe": "You only know it 10 days later, so the test draws no line before then."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "It is twice as far above the buy price as the stop is below it.",
+      "window": "bounded_1500",
+      "distance_chars": 574
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "You only know it 10 days later, so the test draws no line before then.",
+      "window": "bounded_1500",
+      "distance_chars": 406
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "It is twice as far above the buy price as the stop is below it.",
+      "window": "bounded_1500",
+      "distance_chars": 574
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "You only know it 10 days later, so the test draws no line before then.",
+      "window": "bounded_1500",
+      "distance_chars": 406
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "It is twice as far above the buy price as the stop is below it."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 0ad0489a1d882c31 — Darthh/NasdaqBacktests — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="132">Scorecard computed on <strong>2027-01-01</strong> · <strong>132</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<h1>Spec 0ad0489a1d882c31 — The Only Day Trading Strategy I Couldn&#x27;t Break: noise-band trend rule (Zarattini, Aziz and Barbon 2024)</h1>
+<dl class="stats">
+<div><dt>Spec ID</dt><dd>0ad0489a1d882c31</dd></div>
+<div><dt>Channel</dt><dd><a href="../channels/Darthh-NasdaqBacktests.html">Darthh/NasdaqBacktests</a></dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
+<div><dt>Asset</dt><dd>NQ</dd></div>
+<div><dt>Timeframe</dt><dd>5m</dd></div>
+</dl>
+<p><strong>Claim page:</strong> <a href="../claims/0ad0489a1d882c31.html">0ad0489a1d882c31 claim</a></p>
+<p><strong>Rule card:</strong> <a href="../strategies/0ad0489a1d882c31.html">Rule card</a></p>
+<h2>Spec file</h2>
+<pre><code>claim_id: 0ad0489a1d882c31
+channel: Darthh/NasdaqBacktests
+title: &#x27;The Only Day Trading Strategy I Couldn&#x27;&#x27;t Break: noise-band trend rule (Zarattini,
+  Aziz and Barbon 2024)&#x27;
+source_url: https://github.com/Darthh/NasdaqBacktests
+source_type: blog
+published_at: null
+status: ready
+rule_source: mixed
+asset: NQ
+venue: nasdaq_intraday
+timeframe: 5m
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: both
+entry_timing: next_open
+entry:
+- block: price_vs_ma
+  ma_type: ema
+  period: 16
+  relation: auto
+  basis: &#x27;Stored rule: Long close &gt; EMA16 (short close &lt; EMA16).&#x27;
+- block: ema_vs_past
+  period: 16
+  lookback: 3
+  relation: auto
+  basis: &#x27;Stored rule: Long EMA16 &gt; its value 3 bars earlier (short EMA16 &lt; its value
+    3 bars earlier).&#x27;
+- block: breakout
+  lookback: 8
+  level: auto
+  require_cross: false
+  basis: &#x27;Stored rule: Long close &gt; highest high of the prior 8 bars, signal candle
+    excluded (short close &lt; lowest low of the prior 8 bars).&#x27;
+- block: efficiency_ratio
+  period: 20
+  op: &#x27;&gt;&#x27;
+  value: 0.4
+  basis: &#x27;Stored rule: ER20 = |close - close 20 bars ago| / sum of the 20 absolute
+    close-to-close changes &gt; 0.40 for both sides.&#x27;
+- block: noise_band
+  sessions: 14
+  open_time_et: 09:30
+  close_time_et: &#x27;16:00&#x27;
+  relation: auto
+  basis: &#x27;Stored rule: Long close &gt; upper noise boundary, upper = max(O, P) * (1 +
+    m); short close &lt; lower noise boundary, lower = min(O, P) * (1 - m). m = mean
+    of |close at this clock time / 09:30 open - 1| over the last 14 full sessions
+    that have that clock time; O = today&#x27;&#x27;s 09:30 open; P = prior full session&#x27;&#x27;s
+    16:00 close.&#x27;
+- block: entry_time_window
+  start_time_et: 09:40
+  end_time_et: &#x27;15:00&#x27;
+  basis: &#x27;Stored rule: Entry at the first quote after the signal candle closes, from
+    09:40 (inclusive) to 15:00 (exclusive), New York.&#x27;
+exit:
+- block: time_of_day_exit
+  time_et: &#x27;15:55&#x27;
+  execution: open
+  basis: &#x27;Stored rule: Exit at the first quote from 15:55 New York.&#x27;
+stop:
+  block: atr_trail
+  atr_period: 14
+  atr_method: sma
+  initial_atr_mult: 2.0
+  trail_atr_mult: 3.5
+  basis: &#x27;Stored rule: Initial stop 2 x ATR14 (simple average of true range); trailing
+    stop 3.5 x current ATR14 behind the best bid since entry, updated at M5 boundaries,
+    only tightens.&#x27;
+target:
+  block: none
+  basis: No take profit and no breakeven are stated in the stored rule.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
+  cost_bps_side: 5.0
+interpretation: default
+defaults:
+  ema_seed: repo EMA16 is SMA-seeded over the first 16 stored 5m bars; the source
+    uses pandas ewm(adjust=False) from the first bar.
+  entry_fill: next 5m bar open at the entry bar (the first bar after the signal candle
+    closes); the entry clock window is checked on the entry bar timestamp.
+  noise_history: last 14 complete 78-bar full XNYS sessions before today that contain
+    the clock slot; XNYS early closes (13:00 New York) and non-sessions are excluded;
+    fewer than 14 prior full sessions blocks the band.
+  initial_stop_reference: raw entry price at the next bar open minus/plus 2 x ATR14
+    at the signal bar.
+  trailing_update: at each completed 5m bar using that bar&#x27;s high/low extreme and
+    that bar&#x27;s ATR14, applied from the next bar, tighten only.
+  time_exit_fill: 15:55 New York bar open.
+  rearm_rule: source rearm rule (rearm on an M5 close inside the noise band while
+    flat, or on a new date) is not implemented; engine re-enters on any later qualifying
+    signal while flat.
+  costs_and_sizing: &#x27;repo convention: fixed 1% risk, 10,000 initial equity, no leverage,
+    5 bp/side headline fee, 2 bp/side low-cost view, 1 tick (0.01) adverse slippage.&#x27;
+notes:
+- &#x27;Rule source: github.com/Darthh/NasdaqBacktests README and backtest.py (independent
+  replication of the Algovibes video &quot;A Viewer Built a Day Trading Strategy I Couldn&#x27;&#x27;t
+  Break&quot;; strategy from Zarattini, Aziz and Barbon 2024). Every rule value is quoted
+  from the source; the operational defaults below were chosen for the repo engine,
+  so the spec is marked mixed.&#x27;
+- &#x27;Instrument and data: stored NQ continuous 5m bars (data/intraday/interval=5m/symbol=NQ/part.parquet),
+  11,013 bars from 2026-11-01 to 2026-12-31; indicators use all stored 5m bars including
+  overnight history, as the source does.&#x27;
+- &#x27;Default - calendar: full sessions are XNYS regular sessions closing at 16:00 New
+  York; the stored early closes 2026-11-27 and 2026-12-24 (42 bars each) are excluded
+  and do not enter the 14-session noise history. The first 14 full sessions have no
+  band; sessions are tradable from the 15th full session on.&#x27;
+- &#x27;Default - EMA16: repo ind.ema is seeded with the SMA of the first 16 bars (TA-Lib
+  style), not pandas ewm(adjust=False); this is the only indicator implementation
+  difference and it fades with the 11,013-bar history.&#x27;
+- &#x27;Default - noise band: m at each clock slot is the arithmetic mean of |close at
+  that slot / 09:30 open - 1| over the prior 14 full sessions; O is today&#x27;&#x27;s 09:30
+  open; P is the prior full session&#x27;&#x27;s last-bar close (16:00 New York). Upper = max(O,
+  P) * (1 + m); lower = min(O, P) * (1 - m). Today&#x27;&#x27;s band uses only the 14 complete
+  prior full sessions (no look-ahead); a missing history blocks the signal.&#x27;
+- &#x27;Default - entry window: the 09:40 &lt;= t &lt; 15:00 New York window is applied to the
+  entry bar timestamp (signal bar 09:35 enters at 09:40; signal bar 14:55 would enter
+  at 15:00 and is excluded). The source fills at the first quote after the signal
+  candle closes; the 5m bar model fills at the next 5m bar open.&#x27;
+- &#x27;Default - initial stop: 2 x ATR14 with ATR14 = simple average of true range at
+  the signal bar, measured from the raw entry price (next bar open). The source measures
+  from the entry fill price.&#x27;
+- &#x27;Default - trailing stop: at each completed 5m bar the stop candidate is the best
+  high (long) or low (short) since entry minus/plus 3.5 x that bar&#x27;&#x27;s ATR14; it is
+  applied from the next bar and only tightens (never moves against the position).
+  The source updates at M5 boundaries on the best bid.&#x27;
+- &#x27;Default - exit: time_of_day_exit 15:55 New York with execution open fills at the
+  15:55 bar open before the stop check, matching the first quote from 15:55; no take
+  profit and no breakeven.&#x27;
+- &#x27;Default - rearm: the source rearm rule (after a trade, wait for an M5 close inside
+  the noise band while flat, or a new date) is not implemented. The engine allows
+  one position at a time and re-enters on any later qualifying signal bar while flat;
+  there is no daily trade cap.&#x27;
+- &#x27;Default - costs and sizing: repo-wide convention kept unchanged: fee 5 bp/side
+  headline and 2 bp/side low-cost view, 1 tick adverse slippage with tick_size 0.01
+  (actual NQ tick is 0.25 points; not changed per repo convention), fixed 1% risk
+  per trade, 10,000 initial equity, no leverage. No threshold, band, cap or cost was
+  changed.&#x27;
+- &#x27;Rule mirror: short requires close &lt; EMA16, EMA16 below its value 3 bars earlier,
+  close &lt; lowest low of the prior 8 bars, ER20 &gt; 0.40, and close &lt; lower noise boundary.
+  One position at a time.&#x27;
+</code></pre>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

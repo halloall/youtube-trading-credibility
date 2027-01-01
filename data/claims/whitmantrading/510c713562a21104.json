@@ -1,0 +1,106 @@
+{
+  "claim_id": "510c713562a21104",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "That’s gonna be about four weeks. You can put it in your calendar and don’t touch it before then. Questions people ask Why sell after exactly 20 days? Because a date cannot be bent to fit the past. The price of that is real: a stock that doubles in a week is kept to day 20, and so is one that never stops falling.",
+  "context": "Costs: each buy and each sell paid 0.05%, and dividends are in the adjusted bars. A wide spread on a panic morning, taxes and interest on spare cash are not in the numbers. From the video Michael’s own words, quoted from the captions of “Best Finviz Screener Settings for Swing Trading”: So when you zoom out, this is basically saying the stock is beaten down, but today it closed green on big volume. So that’s basically buyers stepping in after a very hard fall. The volume though is the key. Set the exit date the day you buy, 20 trading days out, then leave it alone until that close. That’s gonna be about four weeks. You can put it in your calendar and don’t touch it before then. Questions people ask Because a date cannot be bent to fit the past. The price of that is real: a stock that doubles in a week is kept to day 20, and so is one that never stops falling. Is this the same as running the screen on a screener website? Close, but not equal. Sites differ in how they smooth RSI and how many days go into average volume, so a name near the cut-off can show up on one list and miss the other. Decide the most money you will have in this screen at one time before the first trade. The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together. This page is educational, not financial advice. Test every idea on your own",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together.",
+  "exit_rule": "Why sell after exactly 20 days?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6522,
+    6679
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together.",
+  "context_fill_quotes": {
+    "entry_condition": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together.",
+      "window": "bounded_1500",
+      "distance_chars": 489
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together.",
+      "window": "bounded_1500",
+      "distance_chars": 489
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "Why sell after exactly 20 days?"
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.7,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": "strict"
+}

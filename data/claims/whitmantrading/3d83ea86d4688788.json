@@ -1,0 +1,82 @@
+{
+  "claim_id": "3d83ea86d4688788",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "b1e8535c878c43b0",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/engulfing-candle/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Engulfing Candle Strategy: 24 Versions Tested Since 2014",
+  "language": "en",
+  "quoted_text": "Only you can say whether the extra return is worth that. Our later years have no fall as sudden as that one, so they do not show this risk well. Why another of our pages shows $33. The price action comparison buys at a 10-day low, only in an uptrend, and sells sooner. Since 2021 that version made $24 a trade, about the same as random days at $21. Results by year",
+  "context": "Why another of our pages shows $33. Since 2021 that version made $24 a trade, about the same as random days at $21.",
+  "asset_class": "equity",
+  "assets": [
+    "FANG"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The price action comparison buys at a 10-day low, only in an uptrend, and sells sooner.",
+  "exit_rule": "The price action comparison buys at a 10-day low, only in an uptrend, and sells sooner.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Our later years have no fall as sudden as that one, so they do not show this risk well.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "rougher ride: in March 2020 the version without it lost more than half its stake on one oil stock, Diamondback (FANG).",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "stored_text",
+      "quote": "rougher ride: in March 2020 the version without it lost more than half its stake on one oil stock, Diamondback (FANG).",
+      "span": [
+        3337,
+        3455
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "FANG",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sells sooner."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

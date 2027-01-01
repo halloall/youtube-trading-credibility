@@ -1,0 +1,77 @@
+{
+  "claim_id": "2ecbac147f2941ac",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "One trade in PCG brought in $12,592. That is the top row of the table, from a single signal. Take away the ten best trades and the other trades average $197, not far above the $158 of a random buy. If you had been on vacation for a few of the right mornings, you would have owned a very ordinary strategy. In all, 297 names were traded and 198 of them made money.",
+  "context": "One trade in PCG brought in $12,592. That is the top row of the table, from a single signal. Take away the ten best If you had been on vacation for a few of the right mornings, you would have owned a very ordinary strategy.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "trades and the other trades average $197, not far above the $158 of a random buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "trades and the other trades average $197, not far above the $158 of a random buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

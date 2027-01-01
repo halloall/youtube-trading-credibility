@@ -1,0 +1,85 @@
+{
+  "claim_id": "1244e8633fe78413",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "652d25ca3c0af96b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/williams-r-trend-exhaustion/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Williams %R Trend Exhaustion, Default Settings: 194 Trades Tested",
+  "language": "en",
+  "quoted_text": "The Williams percent range shows where today's close sits in a stock's recent price range. This rule trades the arrows of a popular script built on it, left on its default settings. It buys when a deep oversold spell ends and sells when an overbought spell ends. On 20 large US stocks from 2014 to 2026 it made only 194 trades, and 84.0% closed with a gain. The middle trade lasted about four months.",
+  "context": "The Williams percent range shows where today's close sits in a stock's recent price range. This rule trades the arrows of a popular script built on it, left on its default settings. On 20 large US stocks from 2014 to 2026 it made only 194 trades, and 84.0% closed with a gain. The middle trade lasted about four months.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "It buys when a deep oversold spell ends and sells when an overbought spell ends.",
+  "exit_rule": "It buys when a deep oversold spell ends and sells when an overbought spell ends.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "This rule trades the arrows of a popular script built on it, left on its default settings. On 20 large US stocks from 2014 to 2026 it made only 194 trades, and 84.0% closed with a gain.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 194,
+    "period": null,
+    "raw": [
+      "84.0%",
+      "194 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    90
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The Williams percent range shows where today's close sits in a stock's recent price range.",
+  "context_fill_quotes": {
+    "timeframe": "The Williams percent range shows where today's close sits in a stock's recent price range."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The Williams percent range shows where today's close sits in a stock's recent price range.",
+      "window": "paragraph",
+      "distance_chars": 92
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The Williams percent range shows where today's close sits in a stock's recent price range.",
+      "window": "paragraph",
+      "distance_chars": 92
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

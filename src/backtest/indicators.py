@@ -169,6 +169,23 @@ def atr(
     return out
 
 
+def efficiency_ratio(close: Any, period: int = 20) -> np.ndarray:
+    """Kaufman efficiency ratio: |close - close[p]| / sum(|close changes|, p)."""
+    c = _arr(close)
+    p = _check_period(period)
+    n = len(c)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if n <= p:
+        return out
+    delta = np.abs(np.diff(c))
+    path = pd.Series(delta).rolling(p, min_periods=p).sum().to_numpy(dtype=np.float64)
+    denom = path[p - 1 :]
+    change = np.abs(c[p:] - c[:-p])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        out[p:] = np.where(denom > 0, change / denom, np.nan)
+    return out
+
+
 def rsi(close: Any, period: int = 14) -> np.ndarray:
     """Wilder RSI. First valid value is at index `period`."""
     c = _arr(close)

@@ -1,0 +1,91 @@
+{
+  "claim_id": "58b9fe4695fd86bb",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "b1e8535c878c43b0",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/engulfing-candle/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Engulfing Candle Strategy: 24 Versions Tested Since 2014",
+  "language": "en",
+  "quoted_text": "In a bullish engulfing pattern a red candle is followed by a green one whose body covers the whole red body. Only the bodies count, not the thin wicks. Engulfing candle strategy: the buy and the sell The buy needs four things on the same day: Yesterday was a red candle and today is a green one. The green body opens at or below the red close, and closes at or above the red open.",
+  "context": "The engulfing candle strategy tested here buys a large bullish engulfing candle at a fresh low and sells the bounce. From January 2021 to 19 November 2026 it won 71.9% of 2,208 trades on 508 stocks. It made $83 per $10,000 trade after costs. Random days made $38. This engulfing candle strategy did better than random buying, and it kept its lead in new years. The size of that lead is modest: $83 a trade against $38, and in 2026 it was gone. Figures are as of 19 November 2026 and come from a replay of past prices. Past results do not promise future results. In a bullish engulfing pattern a red candle is followed by a green one whose body covers the whole red body. Only the bodies count, not the thin wicks. The buy needs four things on the same day: Yesterday was a red candle and today is a green one. The green body opens at or below the red close, and closes at or above the red open. The green body is bigger than the average body of the ten days before it. Today’s low is the lowest of the last 20 days. Then the rule buys $10,000 at the next open. It holds one trade per stock at a time. The sale comes at the open after the first of these: the stock closes above its highest close of the last 10 days (the bounce), it closes 10% or more below the buy price (the stop), it has been held for 20 trading days (the time limit). There is no trend rule.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "it closes 10% or more below the buy price (the stop),",
+  "exit_rule": "Engulfing candle strategy: the buy and the sell",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1289,
+    1342
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "it closes 10% or more below the buy price (the stop),",
+  "context_fill_quotes": {
+    "entry_condition": "it closes 10% or more below the buy price (the stop),"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "it closes 10% or more below the buy price (the stop),",
+      "window": "bounded_1500",
+      "distance_chars": 525
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "it closes 10% or more below the buy price (the stop),",
+      "window": "bounded_1500",
+      "distance_chars": 525
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "it closes 10% or more below the buy price (the stop),"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

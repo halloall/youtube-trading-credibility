@@ -1,0 +1,104 @@
+{
+  "claim_id": "78ca76a6fd984ed6",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "Costs are light. The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87. Not counted: ordinary dividends, taxes, the gap between buying and selling prices, and interest on cash. Hypothetical or simulated performance results have certain limitations. They are made with hindsight, and they assume every order fills at the stated price.",
+  "context": "Stocks with dead over-the-counter prices start on their first normal trading day. Trades held over four days with a price move we could not explain are left out. It is not one account. On 9 February 2018 the rule had 190 trades open. That needs $1.9 million at $10,000 each. Look at the result per trade, not a total. Holding made far more. Buying each stock at its first open from January 2014 and holding returned 539% on average, before dividends. Costs are light. The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87. Hypothetical or simulated performance results have certain limitations. They are made with hindsight, and they assume every order fills at the stated price. Repeat the Keltner test The list of all 6,808 trades has the stock, both dates, the days held, the result in percent and why it was sold. The results by stock run from MU, at $10,766, down to RDDT, at -$6,042 on four trades. The sector fund trades are listed too. Questions people ask Does the Keltner Channel work for buying dips? It did better than random days in this test, on daily charts of large stocks above their 200-day average. In 2020 and 2026 it did worse than ordinary uptrend days, so the edge comes and goes.",
+  "asset_class": "equity",
+  "assets": [
+    "MU",
+    "RDDT"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Not counted: ordinary dividends, taxes, the gap between buying and selling prices, and interest on cash.",
+  "exit_rule": "Not counted: ordinary dividends, taxes, the gap between buying and selling prices, and interest on cash.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The test takes 0.02% on each buy and each sale. At 0.10% a side the average trade drops from $103 to $87.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.02%",
+      "0.10%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7795,
+    8076
+  ],
+  "context_fill_parts": [
+    "asset",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+  "context_fill_quotes": {
+    "asset": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+    "timeframe": "It did better than random days in this test, on daily charts of large stocks above their 200-day average."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It did better than random days in this test, on daily charts of large stocks above their 200-day average.",
+      "window": "bounded_1500",
+      "distance_chars": 496
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "bounded_1500",
+      "distance_chars": 320
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It did better than random days in this test, on daily charts of large stocks above their 200-day average.",
+      "window": "bounded_1500",
+      "distance_chars": 496
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

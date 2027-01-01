@@ -1,0 +1,122 @@
+{
+  "claim_id": "2ca45b3143b693a1",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "This rule hunts for a stock that opened lower, then closed up on heavy volume while deeply oversold. It buys the five most oversold names and holds each for 25 trading days. From 2011 to 2026 it made 461 trades, and 64.6% closed with a gain. Random 25-day buys won 58.0% of the time. Verdict: waiting for the gap down paid, in a small sample.",
+  "context": "This rule hunts for a stock that opened lower, then closed up on heavy volume while deeply oversold. From 2011 to 2026 it made 461 trades, and 64.6% closed with a gain. Random 25-day buys won 58.0% of the time.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Random 25-day buys won 58.0% of the time.",
+  "exit_rule": "Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "From 2011 to 2026 it made 461 trades, and 64.6% closed with a gain. Random 25-day buys won 58.0% of the time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 461,
+    "period": null,
+    "raw": [
+      "64.6%",
+      "58.0%",
+      "461 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    242,
+    283
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time.",
+  "context_fill_quotes": {
+    "entry_condition": "Random 25-day buys won 58.0% of the time."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Random 25-day buys won 58.0% of the time.",
+      "window": "paragraph",
+      "distance_chars": 69
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "Random 25-day buys won 58.0% of the time.",
+      "window": "paragraph",
+      "distance_chars": 69
+    },
+    "exit_rule": {
+      "source": "stored_text",
+      "quote": "Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time.",
+      "span": [
+        473,
+        559
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This rule hunts for a stock that opened lower, then closed up on heavy volume while deeply oversold."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 58.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time."
+    }
+  },
+  "testability": "testable",
+  "testability_reason": "Names an explicit entry condition, exit or stop, asset and timeframe.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.8,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "pending",
+  "field_window": "strict"
+}

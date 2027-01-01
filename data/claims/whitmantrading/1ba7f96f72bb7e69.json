@@ -1,0 +1,81 @@
+{
+  "claim_id": "1ba7f96f72bb7e69",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "A win in SKYD comes first. Below it is CCL, which had bounced on heavy volume like the rest, and then lost 71.53% by the end of its 20 sessions. Did the oversold bounce beat buying at random? A test like this needs a yardstick, because stocks tend to rise over four weeks anyway. So every stock on the list was also “bought” on every day since 2011 and sold on the same schedule, costs included.",
+  "context": "Then it flipped. From the third week of the month, all but two of the screen’s March buys won. Add up everything bought that month and the result is a gain. Here is the catch for a real account. The losers came first. By 2020-03-25 the screen had 60 trades open, about $600,000 of stock. Someone with room for only a few positions would have filled up on the early losers and had nothing left for the winners. So settle your cash limit, and what you do once you hit it, before a crash starts. Two real oversold bounce trades on the chart A win in SKYD comes first. Below it is CCL, which had bounced on heavy volume like the rest, and then lost 71.53% by the end of its 20 sessions. A test like this needs a yardstick, because stocks tend to rise over four weeks anyway. So every stock on the list was also “bought” on every day since 2011 and sold on the same schedule, costs included. The screen earned more per trade than a blind pick. That is something, but most of its 638 wins owe more to a rising market than to the filters. Only 3 of the 16 years lost money. The worst was not 2020 but 2015, at -$19,602. Fewer than half of that year’s buys won, so the screen can lose slowly as well as fast. Which S&P 500 stocks did the screen trade most? No favorite stock explains the total. The screen spread itself over 436 names, and 276 of them finished ahead. Look at the two ends.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Did the oversold bounce beat buying at random?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "71.53%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Did the oversold bounce beat buying at random?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

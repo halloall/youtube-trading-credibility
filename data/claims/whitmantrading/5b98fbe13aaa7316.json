@@ -1,0 +1,86 @@
+{
+  "claim_id": "5b98fbe13aaa7316",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the morning the rule sold. Did it beat buying on random days? Yes on average, but the lead shrinks when the comparison gets harder. We made four sets of 2,000 random runs. Each",
+  "context": "The day you buy is day 1. The Keltner Channel guide explains each input and how other settings change the bands. We tested only this one setting here, so this page can’t tell you which setting is best. Two Keltner trades on the chart: a win and a loss Both trades follow the seven steps, and both moved more than usual. The average win in this test was 4.5% and the average loss 5.8%. About 16% of the wins were at least as big as the first trade, and about 27% of the losses at least as big as the second. Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones. The stock opened a little higher on the morning the rule sold. Yes on average, but the lead shrinks when the comparison gets harder. We made four sets of 2,000 random runs. Each run had the same number of trades in each stock, held for the same lengths of time, at the same cost. An “uptrend” day here is any day the stock closed above its 200-day average. The last two rows also keep each buy in the calendar year of the real one, so a good year helps both sides. Random runs make it look surer than it is. Real signals come in bunches, because stocks fall together. The 6,808 buys fell on only 1,594 days. So we redrew whole months at random, 5,000 times, to see how far luck could move the lead. The first lead holds up. The second could be luck.",
+  "asset_class": "equity",
+  "assets": [
+    "GE"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Did it beat buying on random days?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12.0%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2249,
+    2344
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+  "context_fill_quotes": {
+    "asset": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+      "window": "bounded_1500",
+      "distance_chars": 65
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Trades that ended at the stop lost 12.0% on average, so the GE loss was one of the milder ones.",
+      "window": "bounded_1500",
+      "distance_chars": 65
+    }
+  },
+  "rules_normalised": {
+    "asset": "GE",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

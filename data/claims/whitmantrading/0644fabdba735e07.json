@@ -1,0 +1,117 @@
+{
+  "claim_id": "0644fabdba735e07",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "f8d5b9390e64ada6",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/support-resistance-breaks/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Support and Resistance Trading Strategy: 255 Breaks Tested",
+  "language": "en",
+  "quoted_text": "We tested it on 20 big US stocks from 2014 to 2026. It won 45.1% of 255 trades and made $121,615, at $10,000 a trade. That is a weak result. We also bought on random days 2,000 times, and every run made more. The result: 255 trades, 115 winners, and $121,615 after costs at $10,000 a trade. The total looks good on its own. Next to",
+  "context": "A common support and resistance trading strategy buys a close above resistance and sells a close below support. We tested it on 20 big US stocks from 2014 to 2026. It won 45.1% of 255 trades and made $121,615, at $10,000 a trade. That is a weak result.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+  "exit_rule": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "It won 45.1% of 255 trades and made $121,615, at $10,000 a trade.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "It won 45.1% of 255 trades and made $121,615, at $10,000 a trade. The result: 255 trades, 115 winners, and $121,615 after costs at $10,000 a trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 255,
+    "period": null,
+    "raw": [
+      "45.1%",
+      "255 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    111
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+  "context_fill_quotes": {
+    "entry_condition": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+    "exit": "A common support and resistance trading strategy buys a close above resistance and sells a close below support."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+      "window": "paragraph",
+      "distance_chars": 142
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+      "window": "paragraph",
+      "distance_chars": 142
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+      "window": "paragraph",
+      "distance_chars": 142
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "A common support and resistance trading strategy buys a close above resistance and sells a close below support.",
+      "window": "paragraph",
+      "distance_chars": 142
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "A common support and resistance trading strategy buys a close above resistance"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "and sells a close below support."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

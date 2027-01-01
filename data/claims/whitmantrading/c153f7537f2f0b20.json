@@ -1,0 +1,74 @@
+{
+  "claim_id": "c153f7537f2f0b20",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7e5a48b35f1abff3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-30-70-15-stop/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI 30/70 Strategy With a 15% Stop: 343 Trades Tested From 2014",
+  "language": "en",
+  "quoted_text": "could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Where the RSI 30/70 rule falls short Few trades, long waits. 343 trades across 20 stocks over almost 13 years is under two trades per stock per year.",
+  "context": "RSI 30/70 trades on real charts The GE trade is the worst in the test. RSI turned up through 30 at the end of February 2020, the rule bought, and a week later the crash had taken the close under the stop line. The next open was lower still. Did every stock make money with the RSI rule? All 20 stocks ended with a positive net result, though some barely. The three biggest RSI 30/70 losses Two of the three came from the March 2020 crash, when a stop read on the close and filled the next morning could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Few trades, long waits. 343 trades across 20 stocks over almost 13 years is under two trades per stock per year. Money sits idle between them. Over the same years, simply holding the 20 stocks gained about 5.4 times what the rule netted. Its losers are bigger than its winners. The average loss was larger than the average gain, so the rule depends on winning most of the time. A market that falls for months, with RSI stuck low, would turn that around. Hypothetical or simulated performance results have certain limitations, since they are designed with the benefit of hindsight and do not reflect real fills or real nerves. How the RSI test’s stocks were picked",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Where the RSI 30/70 rule falls short",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for Few trades, long waits.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 343,
+    "period": null,
+    "raw": [
+      "343 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 30.0,
+        "value": null,
+        "text": "Where the RSI 30/70 rule falls short"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

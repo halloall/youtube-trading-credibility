@@ -1,0 +1,112 @@
+{
+  "claim_id": "082290e44ec34f84",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "252ff988709c307f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ema-9-21-cross-atr-exits/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "9/21 EMA Crossover With ATR Target and Stop: 1,414 Trades Since 2014",
+  "language": "en",
+  "quoted_text": "This rule buys when a fast moving average crosses above a slower one on a daily chart. It sets a profit target and a stop based on how much the stock usually moves in a day. On 20 large US stocks from 2014 to 2026 it made 1,414 trades, and 43.5% closed with a gain. The total was positive, but small for the risk taken. The 9/21 EMA cross with ATR exits made money, but barely: $74 a trade.",
+  "context": "This rule buys when a fast moving average crosses above a slower one on a daily chart. On 20 large US stocks from 2014 to 2026 it made 1,414 trades, and 43.5% closed with a gain. The total was positive, but small for the risk taken.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+  "exit_rule": "It sets a profit target and a stop based on how much the stock usually moves in a day.",
+  "stop_rule": null,
+  "target_rule": "It sets a profit target and a stop based on how much the stock usually moves in a day.",
+  "risk_rule": "The total was positive, but small for the risk taken.",
+  "filters": [
+    "atr",
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It sets a profit target and a stop based on how much the stock usually moves in a day. On 20 large US stocks from 2014 to 2026 it made 1,414 trades, and 43.5% closed with a gain.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 414,
+    "period": null,
+    "raw": [
+      "43.5%",
+      "414 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    86
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+  "context_fill_quotes": {
+    "entry_condition": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+    "timeframe": "This rule buys when a fast moving average crosses above a slower one on a daily chart."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "This rule buys when a fast moving average crosses above a slower one on a daily chart.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": null,
+        "value": null,
+        "text": "This rule buys when a fast moving average crosses above a slower one on a daily chart."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

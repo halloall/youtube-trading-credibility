@@ -1,0 +1,94 @@
+{
+  "claim_id": "364a2df8fbea46d1",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "b1e8535c878c43b0",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/engulfing-candle/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Engulfing Candle Strategy: 24 Versions Tested Since 2014",
+  "language": "en",
+  "quoted_text": "The chosen one had the largest lead before 2021, and it had the largest lead afterwards too. That is not a given. In our RSI divergence test, the early winner came 13th later on. It is no promise either, because the next years can differ from these. A shallow low is the weak point. At a 5-day low the pattern appears more than twice as often, and most of the lead is gone.",
+  "context": "The strategy was chosen on 2014 to 2020 and then left alone. The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off. “Lead” means the average trade minus the average of all buying days in the same stock and period, held equally long. The chosen one had the largest lead before 2021, and it had the largest lead afterwards too. That is not a given. It is no promise either, because the next years can differ from these.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2517,
+    2612
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off.",
+  "context_fill_quotes": {
+    "exit": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off.",
+      "window": "paragraph",
+      "distance_chars": 232
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off.",
+      "window": "paragraph",
+      "distance_chars": 232
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "The 24 versions mix three lows, two body sizes, two exits, and a trend rule switched on or off."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

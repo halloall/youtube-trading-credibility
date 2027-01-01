@@ -1,0 +1,75 @@
+{
+  "claim_id": "be66f36168907a3a",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "The short result: this RSI divergence strategy made money in the later years, but we can’t credit the divergence. As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each. Buying the same kind of low with no divergence made $70. These are replayed old prices, not real trades, and past results do not promise future results.",
+  "context": "The short result: this RSI divergence strategy made money in the later years, but we can’t credit the divergence. As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each. These are replayed old prices, not real trades, and past results do not promise future results.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Buying the same kind of low with no divergence made $70.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "As of 19 November 2026, counted from January 2021, it had made 524 trades and $75 on each. These are replayed old prices, not real trades, and past results do not promise future results.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 524,
+    "period": null,
+    "raw": [
+      "524 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "divergence",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buying the same kind of low with no divergence made $70."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

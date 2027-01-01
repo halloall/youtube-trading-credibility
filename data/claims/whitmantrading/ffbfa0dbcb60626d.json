@@ -1,0 +1,85 @@
+{
+  "claim_id": "ffbfa0dbcb60626d",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "811bbbb0a763d342",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/hull-suite-34/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Hull Suite 34 Color-Flip Strategy: 2,121 Trades Tested on 20 Stocks",
+  "language": "en",
+  "quoted_text": "traders use the color as a simple in-or-out switch. This test does exactly that on daily bars, with the script’s Hma mode and a length of 34, and lets the color decide every buy and sell for almost 13 years. The verdict in numbers: 2,121 Hull Suite 34 trades, 926 winners and 1,195 losers, so 43.7% closed with a gain after costs.",
+  "context": "The Hull Suite is a popular TradingView script that colors a Hull moving average green or red. Many traders use the color as a simple in-or-out switch. This test does exactly that on daily bars, with the",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "script’s Hma mode and a length of 34, and lets the color decide every buy and sell for almost 13 years.",
+  "exit_rule": "script’s Hma mode and a length of 34, and lets the color decide every buy and sell for almost 13 years.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "traders use the color as a simple in-or-out switch. The verdict in numbers: 2,121 Hull Suite 34 trades, 926 winners and 1,195 losers, so 43.7% closed with a gain after costs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 34,
+    "period": null,
+    "raw": [
+      "43.7%",
+      "34 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    452,
+    503
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This test does exactly that on daily bars, with the",
+  "context_fill_quotes": {
+    "timeframe": "This test does exactly that on daily bars, with the"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "This test does exactly that on daily bars, with the",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "This test does exactly that on daily bars, with the",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

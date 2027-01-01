@@ -1,0 +1,72 @@
+{
+  "claim_id": "aff7cff73c0088d2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "6ff793dc47757b79",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ai-trading-algorithm/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "AI Trading Algorithm Test: 12 AI-Written Rules",
+  "language": "en",
+  "quoted_text": "Four of the 12 lost money in those months. MACD, try 2, had the highest total of all and still missed the bar, by $70. One of the two passes is thinner than it looks. On stocks bought from 2014 to 2020, the second Williams %R rule made $72,177, less than the $74,047 of the plain rule. Its lead comes from the years after that. One year is a small sample, and part of it is not finished.",
+  "context": "One of the two passes is thinner than it looks. Its lead comes from the years after that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "On stocks bought from 2014 to 2020, the second Williams %R rule made $72,177, less than the $74,047 of the plain rule.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "On stocks bought from 2014 to 2020, the second Williams %R rule made $72,177, less than the $74,047 of the plain rule."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,94 @@
+{
+  "claim_id": "2c4356124de23c73",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "f8d5b9390e64ada6",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/support-resistance-breaks/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Support and Resistance Trading Strategy: 255 Breaks Tested",
+  "language": "en",
+  "quoted_text": "differences are too small to tell from chance. So a break of resistance was no better than any other day, and not clearly worse. The sell cost more. We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below support. The middle result fell from $208,021 to $135,989, with about the same number of trades.",
+  "context": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below support. The middle result fell from $208,021 to $135,989, with about the same number of trades. Part of that drop is time: those trades lasted 108 days on average, against 124. The rest comes from selling right after a fall.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below",
+  "exit_rule": "The sell cost more.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3378,
+    3475
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below",
+  "context_fill_quotes": {
+    "entry_condition": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "We ran 2,000 more tests that also bought on random days but sold by the rule, after a close below"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,73 @@
+{
+  "claim_id": "184364d41069d3e6",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "40e726ac8f571354",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/volume-profile-poc-63/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Volume Profile Point of Control Pullback: 1,172 Trades Tested Since 2014",
+  "language": "en",
+  "quoted_text": "level with the most trading is the point of control, or POC. Many traders read it as a fair price that the market keeps coming back to. This test buys when price drops through that level and bets on a move back up to the top of the value area. Headline numbers for the rule with no filter: 1,172 trades, 832 winners and 340 losers, so 71.0% closed with a gain after costs.",
+  "context": "A volume profile turns the chart sideways: instead of price over time, it shows trading at each price. The level with the most trading is the point of control, or POC. Many traders read it as a fair price that the market keeps coming back to. the top of the value area.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This test buys when price drops through that level and bets on a move back up to",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Many traders read it as a fair price that the Headline numbers for the rule with no filter: 1,172 trades, 832 winners and 340 losers, so 71.0% closed with a gain after costs.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 172,
+    "period": null,
+    "raw": [
+      "71.0%",
+      "172 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "This test buys when price drops through that level and bets on a move back up to"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

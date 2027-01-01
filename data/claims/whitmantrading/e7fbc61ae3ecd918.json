@@ -1,0 +1,70 @@
+{
+  "claim_id": "e7fbc61ae3ecd918",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "The first row matters most here. Think of a retailer that bounced on big volume, slid for another year and was dropped from the index. A screen like this could well have bought it, and it is not in the test. Hypothetical or simulated performance results have certain limitations, and a list of survivors is a kind one for a dip buyer. The 503 stocks behind the oversold bounce test",
+  "context": "The first row matters most here. Think of a retailer that bounced on big volume, slid for another year and was dropped from the index. Hypothetical or simulated performance results have certain limitations, and a list of survivors is a kind one for a dip buyer.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

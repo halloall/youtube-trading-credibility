@@ -1,0 +1,94 @@
+{
+  "claim_id": "f93a0991c2b3894e",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "f8d5b9390e64ada6",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/support-resistance-breaks/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Support and Resistance Trading Strategy: 255 Breaks Tested",
+  "language": "en",
+  "quoted_text": "Past results do not promise future results. This test buys the break, not the retest that our video on support and resistance teaches. The support and resistance trading strategy, step by step The levels and the buy signal copy a popular free TradingView script, Support and Resistance Levels with Breaks by LuxAlgo. All of it runs on daily candles. Mark resistance.",
+  "context": "All of it runs on daily candles.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "The levels and the buy signal copy a popular free TradingView script, Support and Resistance Levels with Breaks by LuxAlgo.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1067,
+    1089
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "runs on daily candles.",
+  "context_fill_quotes": {
+    "timeframe": "runs on daily candles."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "runs on daily candles.",
+      "window": "paragraph",
+      "distance_chars": 11
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "runs on daily candles.",
+      "window": "paragraph",
+      "distance_chars": 11
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The levels and the buy signal copy a popular free TradingView script, Support and Resistance Levels with Breaks by LuxAlgo."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,103 @@
+{
+  "claim_id": "59959dca5af616dd",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "How the order block trades ended A stopped trade lost more than planned. Where the buy was above the block’s low, a stopped trade fell 3.4% on average, for a planned risk of 2.2%. The stop waits for a close under the block and sells the next morning. Sometimes the plan is broken before it starts.",
+  "context": "A stopped trade lost more than planned. The stop waits for a close under the block and sells the next morning.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Where the buy was above the block’s low, a stopped trade fell 3.4% on average, for a planned risk of 2.2%.",
+  "exit_rule": "The stop waits for a close under the block and sells the next morning.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Where the buy was above the block’s low, a stopped trade fell 3.4% on average, for a planned risk of 2.2%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "How the order block trades ended A stopped trade lost more than planned.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.4%",
+      "2.2%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4567,
+    4637
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop waits for a close under the block and sells the next morning.",
+  "context_fill_quotes": {
+    "exit": "The stop waits for a close under the block and sells the next morning."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The stop waits for a close under the block and sells the next morning.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "The stop waits for a close under the block and sells the next morning.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "low",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Where the buy was above the block’s low, a stopped trade fell 3.4% on average, for a planned risk of 2.2%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The stop waits for a close under the block and sells the next morning."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,89 @@
+{
+  "claim_id": "c398f2e757e3fbcb",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "On 1-hour charts it made 0.09% in 20 candles, against 0.11%. Another entry and another exit, but the same answer: the gap did not beat ordinary buying by more than luck allows. What this fair value gap test can’t show Less than three years of data. The free 1-hour data starts in December 2023, and these stocks mostly rose.",
+  "context": "The settings database has one row for this test. It is the same test. The 12,649 trades there are all five versions added together, and the $45,001 baseline is the version on this page. The definition page counts 6,392 gaps on SPY, bitcoin and gold on daily charts and asks whether price comes back to them. (SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target. On daily charts that made 0.97% in 20 trading days, against 1.18% for any 20 days. On 1-hour charts it made 0.09% in 20 candles, against 0.11%. Another entry and another exit, but the same answer: the gap did not beat ordinary buying by more than luck allows. Less than three years of data. The free 1-hour data starts in December 2023, and these stocks mostly rose. Big names only. The list is the 20 largest US companies from the end of 2013. They are still big names today, which makes a rule that only buys look better than it would on weaker stocks. Results per trade, not one account. Every trade is $10,000 whatever happened before. Up to 20 trades were open at once. Buys only. Bearish gaps and short sales were not tested here, and neither were crypto, forex or faster charts. Hypothetical or simulated performance results have certain limitations. This one looks back at known prices and assumes a fill as soon as the price is touched. Check the 4,220 gap trades yourself",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "On 1-hour charts it made 0.09% in 20 candles, against 0.11%.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "On 1-hour charts it made 0.09% in 20 candles, against 0.11%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 0.11,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.09%",
+      "0.11%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5749,
+    5900
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target.",
+  "context_fill_quotes": {
+    "asset": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target.",
+      "window": "bounded_1500",
+      "distance_chars": 262
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target.",
+      "window": "bounded_1500",
+      "distance_chars": 262
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

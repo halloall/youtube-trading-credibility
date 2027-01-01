@@ -1,0 +1,93 @@
+{
+  "claim_id": "b2bfa1e292a06832",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "fd69d534f5c4bbed",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fibonacci-50-retracement/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Fibonacci 50% Retracement Strategy: 621 Pullbacks Tested on 20 Stocks",
+  "language": "en",
+  "quoted_text": "Before buying at the halfway line, compare the way up with the way down. If price has already dropped far below the line, the two sides are no longer the ones you planned. How the test drew the Fibonacci swing In round numbers: a stock climbs from a low of $100 to a high of $120, so the halfway line is $110. It falls back and closes at $109. The rule",
+  "context": "under the old low. The first bar is from 2 Jan 2014, each order costs 0.02%, and the 20 names and dates are further down. Numbers are as of 13 Nov 2026, the last bar in the test. Past results do not promise future results. Half the pullbacks went back to the high So the 50% line was no floor. The old low broke nearly as often as the old high was reached. What saved the rule was distance: the high was usually further from the buy than the low. The middle win was 7.53% and the middle loss 5.08%. You can use that on your own chart. Before buying at the halfway line, compare the way up with the way down. If price has already dropped far below the line, the two sides are no longer the ones you planned. In round numbers: a stock climbs from a low of $100 to a high of $120, so the halfway line is $110. It falls back and closes at $109. The rule buys the next morning. It sells after a close at $120 or higher, or after a close under $100. The Fibonacci calculator finds the levels for any swing. Most of the work is in the first two rows. A swing point needs 10 bars on each side, so the test learns about a high only 10 bars after it happened. Learn more about Fibonacci levels, or follow the steps for the Fibonacci drawing tool. IBM came back from the 0.5 line, ORCL did not ORCL dropped through its halfway line in late 2025 and never got back to the high. By the time it closed under the swing low and was sold, it had",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "It sells after a close at $120 or higher, or after a close under $100.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1830,
+    1900
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It sells after a close at $120 or higher, or after a close under $100.",
+  "context_fill_quotes": {
+    "exit": "It sells after a close at $120 or higher, or after a close under $100."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "It sells after a close at $120 or higher, or after a close under $100.",
+      "window": "bounded_1500",
+      "distance_chars": 168
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "It sells after a close at $120 or higher, or after a close under $100.",
+      "window": "bounded_1500",
+      "distance_chars": 168
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "It sells after a close at $120 or higher, or after a close under $100."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "dbd06bd59234e335",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%. Does the divergence add anything? On the years that count, hardly. We ran the rule again with one change: price makes the lower low, RSI is under 30, but RSI is lower too. That is a plain oversold low, with no divergence.",
+  "context": "Wait two days. Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock. Sell at the next open after the first of these: RSI closes above 60, price closes under the second low, or 20 trading days have passed. Step 4 is where many divergence charts cheat. A drawing made afterwards seems to buy at the exact low. In real time that low needs two more days to be confirmed, and price has often moved by then. Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%. On the years that count, hardly. We ran the rule again with one change: price makes the lower low, RSI is under 30, but RSI is lower too. That is a plain oversold low, with no divergence. In the first seven years the divergence looked like magic. March 2020 explains much of that. The rule bought 144 times in that one month, near the bottom of the crash, and made $148,462. Leave 2020 out and the average for 2014 to 2019 drops from $397 to $203. Against luck, the later years are not proof either. Each random run bought the same stocks as often, and held as long, on random days. The rule beat 1,759 of 2,000 runs. That is good, but one run in eight did better with no signal at all. There is a kinder comparison.",
+  "asset_class": "equity",
+  "assets": [
+    "MGM"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The average win was 8.1% and the average loss 5.1%.",
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "after the buy and cost 5.7%. The average win was 8.1% and the average loss 5.1%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.1,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5.7%",
+      "8.1%",
+      "5.1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1860,
+    1919
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "MGM closed under its second low, was sold five trading days",
+  "context_fill_quotes": {
+    "asset": "MGM closed under its second low, was sold five trading days"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "bounded_1500",
+      "distance_chars": 113
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "bounded_1500",
+      "distance_chars": 113
+    }
+  },
+  "rules_normalised": {
+    "asset": "MGM",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

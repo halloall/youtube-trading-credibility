@@ -1,0 +1,85 @@
+{
+  "claim_id": "553bbd196f49d4dc",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "the rule in the video. The Keltner channel strategy, step by step It uses daily candles and only buys. It never sells short. Draw the channel. The middle line is a 20-day exponential moving average (EMA). The lower band sits 2 average true ranges under it.",
+  "context": "It uses daily candles and only buys.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "It never sells short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1018,
+    1054
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It uses daily candles and only buys.",
+  "context_fill_quotes": {
+    "timeframe": "It uses daily candles and only buys."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It uses daily candles and only buys.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It uses daily candles and only buys.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

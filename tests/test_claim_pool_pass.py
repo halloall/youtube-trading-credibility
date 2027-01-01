@@ -68,7 +68,7 @@ def test_claim_pool_result_has_both_costs_and_counts():
     assert len(rows) == 1
     assert rows[0]["counted"] is True
     assert rows[0]["duplicate_of"] is None
-    assert index["multiple_testing_attempts"] == 193
+    assert index["multiple_testing_attempts"] == 194
 
 
 def test_claim_pool_pass_report_matches_files():

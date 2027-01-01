@@ -1,0 +1,95 @@
+{
+  "claim_id": "a4c1686cc7448f39",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "88285791685d54a3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/adx-20-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ADX Strategy: Does the ADX Filter Help 13 Buy Rules?",
+  "language": "en",
+  "quoted_text": "That gap of $13 is far too small to mean anything. Random buying did better than our pick, too. The filtered rule that led the first half made $429 a trade over the whole test. The same stocks bought on random days made $502 in the middle case. We used $10,000 a trade and a cost of 0.02% on each side. It is a replay of past prices, as of 19 November 2026.",
+  "context": "Random buying did better than our pick, too. The filtered rule that led the first half made $429 a trade over the whole test.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Random buying did better than our pick, too.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The filtered rule that led the first half made $429 a trade over the whole test. We used $10,000 a trade and a cost of 0.02% on each side.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.02%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    548,
+    592
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Random buying did better than our pick, too.",
+  "context_fill_quotes": {
+    "entry_condition": "Random buying did better than our pick, too."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Random buying did better than our pick, too.",
+      "window": "paragraph",
+      "distance_chars": 82
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Random buying did better than our pick, too.",
+      "window": "paragraph",
+      "distance_chars": 82
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The filtered rule that led the first half made $429 a trade over the whole test."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

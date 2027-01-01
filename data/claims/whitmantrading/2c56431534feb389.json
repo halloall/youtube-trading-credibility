@@ -1,0 +1,68 @@
+{
+  "claim_id": "2c56431534feb389",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "The hold is also five days longer. Most of these 461 trades sit in the plain screen’s log too. Four names show what the extra filter did and did not do: Carnival and Royal Caribbean (CCL and RCL) were the plain screen’s two worst trades, both bought in early March 2020. Neither passed the gap rule that week. It bought both later the same month, and both trades won.",
+  "context": "2020. Neither passed the gap rule that week. It bought both later the same month, and both trades won.",
+  "asset_class": "equity",
+  "assets": [
+    "CCL",
+    "RCL"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Most of these 461 trades sit in the plain screen’s log too. Carnival and Royal Caribbean (CCL and RCL) were the plain screen’s two worst trades, both bought in early March",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 461,
+    "period": null,
+    "raw": [
+      "461 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "CCL",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

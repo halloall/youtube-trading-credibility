@@ -1,0 +1,71 @@
+{
+  "claim_id": "f7b375aa0d512ee1",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "trade file has 1,066 rows with dates, ticker, days held and the result as a % of $10,000. It flags the 3 trades still open on 19 Nov 2026 and leaves prices out. Costs: each buy and each sell paid 0.05%, and dividends are in the adjusted bars. A wide spread on a panic morning, taxes and interest on spare cash are not in the numbers. From the video",
+  "context": "A wide spread on a panic morning, taxes and interest on spare cash are not in the numbers.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Costs: each buy and each sell paid 0.05%, and dividends are in the adjusted bars.",
+  "exit_rule": "Costs: each buy and each sell paid 0.05%, and dividends are in the adjusted bars.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "trade file has 1,066 rows with dates, ticker, days held and the It flags the 3 trades still open on 19 Nov 2026 and leaves prices out.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 3,
+    "period": null,
+    "raw": [
+      "0.05%",
+      "3 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,72 @@
+{
+  "claim_id": "3ee5eb0f78e8afee",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "739511d6a89d5f2a",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/bollinger-20-1-5-swing/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Bollinger Bands 20/1.5 Swing Rule: 1,542 Trades on 20 Big Stocks Since 2014",
+  "language": "en",
+  "quoted_text": "Citigroup is the usual case: a small dip, a small gain, out in days. XOM is the case that hurts. It broke its band in January 2020, went on falling in March, and met its middle line only in April, 39.24% under the buy. Many small swing gains, year after year 12 of 13 years made money, and the losing one, 2022, cost just $1,597. That steady look hides the crash of 2020.",
+  "context": "Citigroup is the usual case: a small dip, a small gain, out in days. XOM is the case that hurts. It broke its band in",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "January 2020, went on falling in March, and met its middle line only in April, 39.24% under the buy.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "January 2020, went on falling in March, and met its middle line only in April, 39.24% under the buy. 12 of 13 years made money, and the losing one, 2022, cost just $1,597.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "39.24%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "January 2020, went on falling in March, and met its middle line only in April, 39.24% under the buy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

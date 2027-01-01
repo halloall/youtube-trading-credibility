@@ -1,0 +1,107 @@
+{
+  "claim_id": "b882072483158c13",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "a42310fc088b2aea",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Donchian Channel Strategy: 791 Breakout Trades Tested",
+  "language": "en",
+  "quoted_text": "This test can’t say. It only covers 20 US stocks on daily charts. Look up the lowest low of the last 20 days before you buy a breakout. That line is your exit, and the loss at that line is the one you have to be able to take. This page is educational, not financial advice. Test every idea on your own charts before risking money.",
+  "context": "Look up the lowest low of the last 20 days before you buy a breakout.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Look up the lowest low of the last 20 days before you buy a breakout.",
+  "exit_rule": "That line is your exit, and the loss at that line is the one you have to be able to take.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "charts before risking money.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8442,
+    8511
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Look up the lowest low of the last 20 days before you buy a breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "Look up the lowest low of the last 20 days before you buy a breakout.",
+    "timeframe": "Look up the lowest low of the last 20 days before you buy a breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Look up the lowest low of the last 20 days before you buy a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Look up the lowest low of the last 20 days before you buy a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Look up the lowest low of the last 20 days before you buy a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Look up the lowest low of the last 20 days before you buy a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "low",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "Look up the lowest low of the last 20 days before you buy a breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

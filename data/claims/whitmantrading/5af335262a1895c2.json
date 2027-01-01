@@ -1,0 +1,90 @@
+{
+  "claim_id": "5af335262a1895c2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "6ff793dc47757b79",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ai-trading-algorithm/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "AI Trading Algorithm Test: 12 AI-Written Rules",
+  "language": "en",
+  "quoted_text": "“Above the 200-day average” means that day’s close. The plain rules: MACD 12/26/9: buy when the line crosses above its signal line, sell when it crosses below. Bollinger Bands 20/2: buy after a close below the lower band, sell after a close above the upper band. Stochastic 14/1/3 and Williams %R(14): buy when it crosses back above 20 (or -80), sell when it closes at 80 (or -20) or more.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "MACD 12/26/9: buy when the line crosses above its signal line, sell when it crosses below.",
+  "exit_rule": "MACD 12/26/9: buy when the line crosses above its signal line, sell when it crosses below.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "MACD",
+        "operator": null,
+        "period": 12.0,
+        "value": null,
+        "text": "MACD 12/26/9: buy when the line crosses above its signal line"
+      },
+      {
+        "block": "crossover",
+        "indicator": "MACD",
+        "operator": "cross_above",
+        "period": 12.0,
+        "value": null,
+        "text": "MACD 12/26/9: buy when the line crosses above its signal line"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "sell when it crosses below."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

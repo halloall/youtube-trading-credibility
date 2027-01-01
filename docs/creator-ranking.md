@@ -1,6 +1,6 @@
 # Creator ranking by evidence
 
-Part 1 has two views of the same 39 tracked channels (30 source-tracked channels plus 9 channels that have scorecards or forward calls):
+Part 1 has two views of the same 40 tracked channels (30 source-tracked channels plus 10 channels that have scorecards or forward calls):
 
 - `site/creators.html` keeps the current **red / gray / black** label. The
   labels, thresholds, scores and reasons are not changed.
@@ -46,7 +46,7 @@ plus extra tracked, forward and claims channels.
 - **Too little evidence**: channels with 0, 1 or 2 counted tested rules stay in
   the separate table and have no main rank (`rank` is blank in the CSV). They
   keep every raw number and their Evidence-only rank.
-- **Evidence only (`evidence_only_rank`)**: the rank among all 39 channels by
+- **Evidence only (`evidence_only_rank`)**: the rank among all 40 channels by
   the evidence score alone, if the current labels and the evidence gate are
   ignored. It is the separate column that shows where the score disagrees with
   the black / red list. The current label is never used in the score.
@@ -129,12 +129,12 @@ in the CSV as `backtest_shrink`.
 These ranking safeguards are new and do not change any existing scorecard
 threshold, band rule, fee, cost, cap or multiple-testing N.
 
-## Agreement with the current labels (2026-12-31 build)
+## Agreement with the current labels (2027-01-01 build)
 
-- Current labels: **0 red / 33 gray / 6 black** at both 5 bp and 2 bp.
+- Current labels: **0 red / 34 gray / 6 black** at both 5 bp and 2 bp.
 - Main ranked list: **7 channels** (0 red, 1 gray, 6 black): Ali Casey |
-  StatOasis is the one gray main-list channel. Too little evidence: **32
-  channels**, all gray (0 red, 32 gray, 0 black).
+  StatOasis is the one gray main-list channel. Too little evidence: **33
+  channels**, all gray (0 red, 33 gray, 0 black).
 - Channels with counted tested rules: 18 total; 7 are in the main list and 11
   are in Too little evidence. **8 channels have 2 counted rules** and are 1
   rule short of the 3-rule gate: Financial Wisdom, Rayner Teo,
@@ -145,12 +145,12 @@ threshold, band rule, fee, cost, cap or multiple-testing N.
   rank.
 - Evidence-only top 10 (labels and gate ignored): **3 black, 7 gray, 0 red**.
 - In Evidence-only order, a gray channel ranks above a black channel in
-  **37 of 198 gray-black pairs (18.7%)**. Seven gray channels are in the
+  **42 of 204 gray-black pairs (20.6%)**. Seven gray channels are in the
   Evidence-only top 10: Ali Casey | StatOasis (#1), Financial Wisdom (#4),
   Rayner Teo (#6), LiberatedStockTrader (#7), Project Trade (#8), Algorithmic
   Trading With Jeff Swanson (#9) and Critical Trading (#10).
 - Spearman rank correlation between the evidence score and label verdict
-  (red +1, gray 0, black -1) is **-0.41**. A negative value means the score
+  (red +1, gray 0, black -1) is **-0.38**. A negative value means the score
   order does not reproduce the black = not-recommended ordering.
 - **Disagreement named plainly:** the main list is not all black. Ali Casey |
   StatOasis is gray but ranks #1 on evidence: 4 counted rules, all with PF > 1
@@ -192,13 +192,13 @@ short numbers line for each channel in the Evidence-only top 10:
 
 ### Counted backtest totals at both costs
 
-The labels and stored results are unchanged. Across the 126 counted tested
-rules (91,714 counted trades):
+The labels and stored results are unchanged. Across the 132 counted tested
+rules (96,617 counted trades):
 
-- At **5 bp**: 55 of 126 rules have PF > 1, median PF 0.92, median total return
-  -8.90%.
-- At **2 bp**: 67 of 126 rules have PF > 1, median PF 1.03, median total return
-  +3.37%.
+- At **5 bp**: 55 of 132 rules have PF > 1, median PF 0.90, median total return
+  -9.62%.
+- At **2 bp**: 67 of 132 rules have PF > 1, median PF 1.01, median total return
+  +2.07%.
 
 Every backtest number is reported at both 5 bp and 2 bp, and no result is
 investment advice.

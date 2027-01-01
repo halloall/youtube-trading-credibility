@@ -1,0 +1,95 @@
+{
+  "claim_id": "2121e0eed8b671d6",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "252ff988709c307f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ema-9-21-cross-atr-exits/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "9/21 EMA Crossover With ATR Target and Stop: 1,414 Trades Since 2014",
+  "language": "en",
+  "quoted_text": "The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. The 9/21 cross and its ATR distances ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones. In round numbers: you buy at $100 and the ATR is $2.",
+  "context": "the stop two and a half below. When neither is touched, the cross back down closes the trade. The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side. We counted the results as of 12 Nov 2026. Past results do not promise future results. Which of the three ATR exits ended the trade? The most common ending was neither the target nor the stop. In 613 trades the averages simply crossed back, and 568 of those lost. Most of these losses were small. The slow line needs time to turn, so the exit comes late too. The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones. In round numbers: you buy at $100 and the ATR is $2. The target is then $106 and the stop $95. If the price touches neither, you sell once the 9-day line falls back under the 21-day line. The ATR calculator works out the ATR of any stock. Read the 9 EMA strategy for the fast line alone, or moving average crossovers for how such pairs work. 2018, the year the 9/21 cross kept failing 2018 lost $12,994, more than most good years earned. The market was choppy, so crosses kept coming and kept failing. Then 2019 became the best year in the table. In 2022 a whole year of trades added up to only $190.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "you sell once the 9-day line falls back under the 21-day line.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The 567 trades that hit the target carried the result.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 567,
+    "period": null,
+    "raw": [
+      "567 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1871,
+    1933
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "you sell once the 9-day line falls back under the 21-day line.",
+  "context_fill_quotes": {
+    "exit": "you sell once the 9-day line falls back under the 21-day line."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "you sell once the 9-day line falls back under the 21-day line.",
+      "window": "bounded_1500",
+      "distance_chars": 241
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "you sell once the 9-day line falls back under the 21-day line.",
+      "window": "bounded_1500",
+      "distance_chars": 241
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "you sell once the 9-day line falls back under the 21-day line."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

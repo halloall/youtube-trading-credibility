@@ -18,7 +18,7 @@
 <p><strong>A pass is a factual test of a public claim on stored history, not a recommendation.</strong> It does not predict future returns and it does not tell you whether to trade.</p>
 <p>This page reads the <strong>132 counted rules</strong> in the scorecard computed on 2027-01-01 (<strong>96,617 trades</strong>, <strong>18 channels</strong>) and asks which rules make money after costs and which rule traits separate the rules that pass from the rules that fail. It uses only stored results: no new backtest, no new claim test, no spec or rule change.</p>
 <p class="family-summary"><strong>Every rule is tested at 5 bp and 2 bp per side</strong> (0.05% and 0.02% commission/fee per side) plus one tick of adverse slippage per fill. The 5 bp result stays the headline number. A rule passes at a cost level when its total return is above zero; this is the scorecard's <code>winning</code> flag, and in this set it is the same as profit factor above 1.</p>
-<p class="muted">Counted rule = a done backtest with at least 20 trades that is not a later duplicate by the scorecard duplicate rule. The multiple-testing N stays <strong>193</strong> because this pass tests nothing new.</p>
+<p class="muted">Counted rule = a done backtest with at least 20 trades that is not a later duplicate by the scorecard duplicate rule. The multiple-testing N stays <strong>194</strong> because this pass tests nothing new.</p>
 
 <h2>Headline</h2>
 
@@ -31,7 +31,7 @@
 <tr><td>Pass only at 2 bp per side</td><td class="num">12</td><td>9.1%</td></tr>
 <tr><td>Fail at both cost levels</td><td class="num">65</td><td>49.2%</td></tr>
 <tr><td>Distinct results (repeated rows grouped)</td><td class="num">122</td><td>49 pass both (40.2%)</td></tr>
-<tr><td>Adjusted random-control percentile above 0 at N = 193</td><td class="num">12</td><td>10 pass both</td></tr>
+<tr><td>Adjusted random-control percentile above 0 at N = 194</td><td class="num">12</td><td>10 pass both</td></tr>
 </tbody></table></div>
 <p>Lower costs help, as expected: all 55 rules that pass at 5 bp also pass at 2 bp, and 12 more rules (9.1%) flip from a loss to a profit when the fee drops from 5 bp to 2 bp per side. No rule flips the other way.</p>
 <p>The full table of all 132 counted rules is <code>data/backtest/what_survives.csv</code>: claim id, channel, rule name, asset, asset class, timeframe, direction, trades, profit factor and total return at 5 bp and 2 bp, median holding bars, stop type, and whether the rule passes at 5 bp, at 2 bp and at both cost levels. The CSV is sorted by channel, then by profit factor at 5 bp from high to low.</p>
@@ -164,9 +164,9 @@
 <tr><td>price stop</td><td>&gt;=100</td><td class="num">86</td><td class="num">21</td><td class="num">24.4%</td><td>larger sample</td></tr>
 </tbody></table></div>
 <h2>What survives the multiple-testing rule</h2>
-<p>The repo's scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × (1 − raw percentile))</code>, with N = 193 done specs that have a random-control percentile (unchanged in this pass). A rule keeps an adjusted percentile above zero only when its raw random-control percentile is at least 1 − 1/193 (about 0.9948).</p>
+<p>The repo's scorecard multiple-testing correction is <code>adjusted percentile = max(0, 1 − N × (1 − raw percentile))</code>, with N = 194 done specs that have a random-control percentile (unchanged in this pass). A rule keeps an adjusted percentile above zero only when its raw random-control percentile is at least 1 − 1/194 (about 0.9948).</p>
 <ul>
-<li><strong>12 of 132 rules keep an adjusted percentile above zero:</strong> 8 at 1.00 and 4 at 0.04. 120 rules are at 0. <strong>10 of the 12 pass both cost levels.</strong> Three of the eight rules at 1.00 are the same SPY result repeated in three articles.</li>
+<li><strong>12 of 132 rules keep an adjusted percentile above zero:</strong> 8 at 1.00 and 4 at 0.03. 120 rules are at 0. <strong>10 of the 12 pass both cost levels.</strong> Three of the eight rules at 1.00 are the same SPY result repeated in three articles.</li>
 <li><strong>Repeated results:</strong> the 132 counted rows contain 122 distinct results. 19 rows in 9 groups repeat the exact trades, profit factor and total return of another counted rule from a different source article (for example three SPY 1d rules with 313 trades and profit factor 2.89, and two SPY 200-day rules with 114 trades and profit factor 2.78). They stay counted because the scorecard duplicate rule only removes the same source article plus the same test set. <strong>49 of 122 distinct results (40.2%) pass both cost levels.</strong> Full counts stay 55 of 132 counted rows.</li>
 <li><strong>Consistency checks (not rule traits):</strong> 51 of 55 passers (92.7%) have a positive out-of-sample return, against 18 of 77 failures (23.4%). 21 of 24 rules with a raw random-control percentile of 0.95 or more pass both. Both are stored result fields, not extra tests.</li>
 </ul>
@@ -231,7 +231,7 @@
 <tr><td><a href="../channels/web-quantifiedstrategies.html">Quantified Strategies</a></td><td><a href="4285d4e62ac719ae.html">A Crude Oil Trading Strategy: Weakness And Rebound</a></td><td>USO</td><td>1d</td><td>both</td><td class="num">498</td><td class="num">1.03</td><td class="num">+17.20%</td><td class="num">1.09</td><td class="num">+58.00%</td><td class="num">1.5</td><td>sequence_none</td></tr>
 <tr><td><a href="../channels/web-quantifiedstrategies.html">Quantified Strategies</a></td><td><a href="d80724427ae8b260.html">Williams %R Trading Strategy – Williams Percent Range vs RSI (Backtest, Indicator &amp; Systems)</a></td><td>SPY</td><td>1d</td><td>long</td><td class="num">544</td><td class="num">1.00</td><td class="num">+0.15%</td><td class="num">1.16</td><td class="num">+38.70%</td><td class="num">1</td><td>signal_bar_extreme</td></tr>
 </tbody></table></div>
-<p class="muted">Source files: <code>data/backtest/what_survives.csv</code>, <code>data/scorecards/index.json</code>, <code>specs/&lt;claim_id&gt;.yaml</code> and <code>data/backtest/&lt;claim_id&gt;.json</code>. Method: <code>docs/backtest-methods.md</code>, section "What survives at both cost levels". Computed on 2027-01-01. No new backtest; multiple-testing N stays 193; no label, threshold, band, fee, cost or cap changed.</p>
+<p class="muted">Source files: <code>data/backtest/what_survives.csv</code>, <code>data/scorecards/index.json</code>, <code>specs/&lt;claim_id&gt;.yaml</code> and <code>data/backtest/&lt;claim_id&gt;.json</code>. Method: <code>docs/backtest-methods.md</code>, section "What survives at both cost levels". Computed on 2027-01-01. No new backtest; multiple-testing N stays 194; no label, threshold, band, fee, cost or cap changed.</p>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

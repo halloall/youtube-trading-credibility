@@ -1,0 +1,87 @@
+{
+  "claim_id": "47d0df15b5078242",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "252ff988709c307f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ema-9-21-cross-atr-exits/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "9/21 EMA Crossover With ATR Target and Stop: 1,414 Trades Since 2014",
+  "language": "en",
+  "quoted_text": "The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side. We counted the results as of 12 Nov 2026. Past results do not promise future results. Which of the three ATR exits ended the trade? The most common ending was neither the target nor the stop. In 613 trades the averages simply crossed back, and 568 of those lost.",
+  "context": "Added up, that is $104,772 after costs on $10,000 positions. Over those dates the 20 stocks themselves gained +504.58%. Open the list of all 1,414 trades (CSV). A cross tells you when to get in. It does not tell you when to get out. Trading videos often skip that part, so this test borrows the exits of a popular strategy-backtester script. The target sits three average daily ranges above the buy and the stop two and a half below. When neither is touched, the cross back down closes the trade. The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side. We counted the results as of 12 Nov 2026. Past results do not promise future results. The most common ending was neither the target nor the stop. In 613 trades the averages simply crossed back, and 568 of those lost. Most of these losses were small. The slow line needs time to turn, so the exit comes late too. The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. The 9/21 cross and its ATR distances ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones. In round numbers: you buy at $100 and the ATR is $2. The target is then $106 and the stop $95. If the price touches neither,",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Which of the three ATR exits ended the trade?",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The run starts on 2 Jan 2014 with 20 very large US stocks, with 0.02% taken off per side. Which of the three ATR exits ended the trade?",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 613,
+    "period": null,
+    "raw": [
+      "0.02%",
+      "613 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    812,
+    872
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The target sits three average daily ranges above the buy and",
+  "context_fill_quotes": {
+    "timeframe": "The target sits three average daily ranges above the buy and"
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The target sits three average daily ranges above the buy and",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The target sits three average daily ranges above the buy and",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

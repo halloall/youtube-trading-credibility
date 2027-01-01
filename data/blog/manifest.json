@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-31T21:46:46Z",
+  "updated_at": "2027-01-01T04:00:52Z",
   "totals": {
-    "stored": 474,
+    "stored": 506,
     "existing": 2094,
     "errors": 19,
     "skipped_paid": 13,
     "skipped_old": 0,
-    "sources_fetched": 25,
+    "sources_fetched": 26,
     "sources_skipped": 32
   },
   "channels": {
@@ -702,6 +702,25 @@
           "skipped_old": 0
         }
       ]
+    },
+    "whitmantrading": {
+      "name": "Whitman Trading",
+      "channel_id": "web-whitmantrading",
+      "slug": "whitmantrading",
+      "sources": [
+        {
+          "type": "sitemap",
+          "base_url": "https://whitmantrading.com/sitemap.xml",
+          "listing_sources": [
+            "sitemap"
+          ],
+          "stored": 32,
+          "existing": 0,
+          "errors": 0,
+          "skipped_paid": 0,
+          "skipped_old": 0
+        }
+      ]
     }
   },
   "skipped": [
@@ -1027,9 +1046,9 @@
     }
   ],
   "last_run": {
-    "at": "2026-12-31T21:46:46Z",
-    "channel": "meitou",
-    "max_items": 10,
+    "at": "2027-01-01T04:00:52Z",
+    "channel": "whitmantrading",
+    "max_items": 0,
     "include_candidates": false,
     "months": 0
   }

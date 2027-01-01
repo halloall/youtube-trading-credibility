@@ -1,0 +1,75 @@
+{
+  "claim_id": "e2d47537a8ff86e5",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "e29e7be5dfae8e4d",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-gap-down/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gap Down Then Bounce: An Oversold S&P 500 Screen Tested on 461 Trades",
+  "language": "en",
+  "quoted_text": "GL, in 2024, was a single company with bad news of its own and no market panic around it. No filter built on price and volume can warn you about that, so keep each position small enough to survive it. How much money the gap-down bounce needed The busiest day was 2020-03-24, with 29 trades open and $290,000 in the market. Measured on that sum, $150,517 is a gain of 51.90% over the whole test.",
+  "context": "In all, 297 names were traded and 198 of them made money. The gap-down bounce on two real charts WY is the pattern working. The trade was up 11.21% when its time ran out. AIG had the same candle on 2 March 2020. The buy went in the next morning, and the stock was down 48.94% when the 25 sessions ran out. The biggest gap-down bounce losses There are two ways to lose here. AIG and UAL went down with everything else in March 2020. That was the whole market. GL, in 2024, was a single company with bad news of its own and no market panic around it. No filter built on price and volume can warn you about that, so keep each position small enough to survive it. The busiest day was 2020-03-24, with 29 trades open and $290,000 in the market. Measured on that sum, $150,517 is a gain of 51.90% over the whole test. The low point was -16.42%. The account lost $62,198 between 4 Mar 2020 and 23 Mar 2020 and was whole again on 26 Mar 2020. The trade log shows what helped: every trade opened in the second half of that month won. A buyer of all 502 stocks sat through a 36.02% drop from 19 Feb 2020 to 23 Mar 2020 instead. Both lines are in the gap-down equity file, day by day. Limits of the gap-down bounce test AIG lost almost half and still counts as a survivor, because it is in the index today. A bank or insurer that gapped",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The busiest day was 2020-03-24, with 29 trades open and $290,000 in the market. Measured on that sum, $150,517 is a gain of 51.90% over the whole test.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 51.9,
+    "multiple": null,
+    "trade_count": 29,
+    "period": "2020-03",
+    "raw": [
+      "51.90%",
+      "29 trades",
+      "2020-03"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

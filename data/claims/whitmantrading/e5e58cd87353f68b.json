@@ -1,0 +1,96 @@
+{
+  "claim_id": "e5e58cd87353f68b",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "739511d6a89d5f2a",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/bollinger-20-1-5-swing/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Bollinger Bands 20/1.5 Swing Rule: 1,542 Trades on 20 Big Stocks Since 2014",
+  "language": "en",
+  "quoted_text": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band. It sells when the price gets back to the middle line. On 20 large US stocks from 2014 to 2026 it made 1,542 trades, and 72.2% closed with a gain. It has no stop. Buying the first close under a 20/1.5 Bollinger Band won 72.2% of the time, but the rare big losers were brutal.",
+  "context": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band. On 20 large US stocks from 2014 to 2026 it made 1,542 trades, and 72.2% closed with a gain. It has no stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band.",
+  "exit_rule": "It sells when the price gets back to the middle line.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "On 20 large US stocks from 2014 to 2026 it made 1,542 trades, and 72.2% closed with a gain. Buying the first close under a 20/1.5 Bollinger Band won 72.2% of the time, but the rare big losers were brutal.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 542,
+    "period": null,
+    "raw": [
+      "72.2%",
+      "542 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    89
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band.",
+  "context_fill_quotes": {
+    "entry_condition": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "BOLLINGER",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "This swing rule buys a stock the first day it closes under a narrow lower Bollinger Band."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,92 @@
+{
+  "claim_id": "4c6112f2ec1c4d01",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "a4563a028d8527df",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/gann-fan-one-third-line/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Gann Fan 1/3 Line Pullback: 615 Trades on 20 Stocks, 2014 to 2026",
+  "language": "en",
+  "quoted_text": "The benefit is that anyone can repeat it. Other ways of drawing a fan would give other trades. How is this different from the Fibonacci test? The only change is the buy line. The Fibonacci 0.5 test buys at a flat level halfway down the swing, and the fan line climbs a little each day.",
+  "context": "That’s the rule for a dead fan. Because if the price closes underneath the swing low first, the fan is officially done. And please remember this, the number one mistake people make with this fan is people draw it before the top has actually been confirmed, and then the price keeps climbing on top of those moves. So every line on the fan is gonna be wrong because we don’t have an official top. Questions people ask Is the 1/3 line one of Gann’s standard angles? Not quite. Gann fans usually use fixed price-to-time angles. Here the fan is fitted to each swing, so one third means a third of that swing’s own slope. The benefit is that anyone can repeat it. Other ways of drawing a fan would give other trades. The only change is the buy line. The Fibonacci 0.5 test buys at a flat level halfway down the swing, and the fan line climbs a little each day. Highs, lows and exits are set in the same way. Measure the distance from the buy to the swing low before taking a fan trade. In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails. If that distance is more than you would risk on one trade, the setup is too wide. This page is educational, not financial advice. Test every idea on your own charts before risking money.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6547,
+    6665
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails.",
+  "context_fill_quotes": {
+    "stop": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails.",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "In this test the stop is the low itself, so a pullback that starts far above the low carries a large loss if it fails."
+    },
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,87 @@
+{
+  "claim_id": "838ab2796f8f81c0",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "88285791685d54a3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/adx-20-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ADX Strategy: Does the ADX Filter Help 13 Buy Rules?",
+  "language": "en",
+  "quoted_text": "It kept only 195 of the 548 EMA 20/50 trades. Did the ADX filter hold up on newer data? We chose on the first half and judged on the second. The first half has the buys before 10 March 2021. With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997. So that is the rule to judge. It still made money on newer data, and the filter still raised the average.",
+  "context": "We chose on the first half and judged on the second. With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997. So that is the rule to judge.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The first half has the buys before 10 March 2021.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "It kept only 195 of the 548 EMA 20/50 trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 50,
+    "period": null,
+    "raw": [
+      "50 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2272,
+    2361
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997.",
+  "context_fill_quotes": {
+    "timeframe": "With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "With the filter on, the pullback to the 20-day EMA made the highest total there, $97,997.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

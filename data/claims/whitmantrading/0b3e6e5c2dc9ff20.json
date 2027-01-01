@@ -1,0 +1,77 @@
+{
+  "claim_id": "0b3e6e5c2dc9ff20",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "The definition page counts 6,392 gaps on SPY, bitcoin and gold on daily charts and asks whether price comes back to them. (SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target. On daily charts that made 0.97% in 20 trading days, against 1.18% for any 20 days.",
+  "context": "The definition page counts 6,392 gaps on SPY, bitcoin and gold on daily charts and asks whether price comes back to them. On daily charts that made 0.97% in 20 trading days, against 1.18% for any 20 days. On 1-hour charts it made 0.09% in 20 candles, against 0.11%. Another entry and another exit, but the same answer: the gap did not beat ordinary buying by more than luck allows.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target. On daily charts that made 0.97% in 20 trading days, against 1.18% for any 20 days.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 1.18,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.97%",
+      "1.18%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "(SPY is a fund that holds the S&P 500 stocks.) It also buys the first return to a gap on 40 US stocks and funds, at the next open and without a target."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

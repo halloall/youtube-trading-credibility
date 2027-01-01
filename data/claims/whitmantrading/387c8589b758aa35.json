@@ -1,0 +1,95 @@
+{
+  "claim_id": "387c8589b758aa35",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "Questions people ask What is the win rate of a fair value gap strategy? In this test it was 40.1% with a target twice as far away as the stop. A closer target would win more often and make less on each win, so a win rate means little without the target next to it. Which timeframe is best for fair value gaps? This page only tests the 1-hour chart, so it can’t name a best one.",
+  "context": "In this test it was 40.1% with a target twice as far away as the stop. less on each win, so a win rate means little without the target next to it.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "A closer target would win more often and make",
+  "stop_rule": null,
+  "target_rule": "In this test it was 40.1% with a target twice as far away as the stop.",
+  "risk_rule": "In this test it was 40.1% with a target twice as far away as the stop.",
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "What is the win rate of a fair value gap strategy? In this test it was 40.1% with a target twice as far away as the stop.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "40.1%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7196,
+    7266
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "In this test it was 40.1% with a target twice as far away as the stop.",
+  "context_fill_quotes": {
+    "target": "In this test it was 40.1% with a target twice as far away as the stop."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "In this test it was 40.1% with a target twice as far away as the stop.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "In this test it was 40.1% with a target twice as far away as the stop.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 40.1,
+      "unit": "percent",
+      "fraction": null,
+      "text": "In this test it was 40.1% with a target twice as far away as the stop."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,115 @@
+{
+  "claim_id": "56ddbcf95c35993c",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "66540e0946e97da4",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/qqq-tqqq-dip-switch/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "QQQ to TQQQ Dip Switch: 63 Short Leveraged Trades Tested Since 2010",
+  "language": "en",
+  "quoted_text": "The QQQ to TQQQ switch rule, step by step The 2-day RSI is the same short setting behind the RSI 2 strategy. The HYG check keeps the rule out when riskier bonds are selling off. How did the dip switch compare with holding QQQ? The extra growth came with no deeper worst fall. Both fell 35.12% at worst, from late December 2021 to",
+  "context": "The 2-day RSI is the same short setting behind the RSI 2 strategy. The HYG check",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+  "exit_rule": "keeps the rule out when riskier bonds are selling off.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "35.12%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1101,
+    1167
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+  "context_fill_quotes": {
+    "entry_condition": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+    "timeframe": "The 2-day RSI is the same short setting behind the RSI 2 strategy."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+      "window": "paragraph",
+      "distance_chars": 15
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+      "window": "paragraph",
+      "distance_chars": 15
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+      "window": "paragraph",
+      "distance_chars": 15
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "The 2-day RSI is the same short setting behind the RSI 2 strategy.",
+      "window": "paragraph",
+      "distance_chars": 15
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 2.0,
+        "value": null,
+        "text": "The 2-day RSI is the same short setting behind the RSI 2 strategy."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

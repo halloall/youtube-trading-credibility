@@ -1,0 +1,72 @@
+{
+  "claim_id": "eb9552f26cf526a5",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "70e08aef1090651f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/auto-trendline-break/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Trendline Trading: Break or Retest? 1,417 Trades Tested",
+  "language": "en",
+  "quoted_text": "Trendline trading here means buying a stock when it closes above a falling trendline. On 20 big US stocks from 2014 to 2026, waiting for price to retest the line lost $2,287 over 180 trades. Buying the break right away made $31,356 over 560 trades. But nearly four in ten runs that bought on random days made more. The textbook advice is to wait for the retest. In this test that advice lost money.",
+  "context": "Trendline trading here means buying a stock when it closes above a falling trendline. On 20 big US stocks from 2014 to 2026, waiting for price to retest the line lost $2,287 over 180 trades. But nearly four in ten runs that bought on random days made more.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Buying the break right away made $31,356 over 560 trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "On 20 big US stocks from 2014 to 2026, waiting for price to retest the line lost $2,287 over 180 trades. Buying the break right away made $31,356 over 560 trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 180,
+    "period": null,
+    "raw": [
+      "180 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Buying the break right away made $31,356 over 560 trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 8,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

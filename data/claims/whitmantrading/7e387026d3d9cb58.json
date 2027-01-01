@@ -1,0 +1,86 @@
+{
+  "claim_id": "7e387026d3d9cb58",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "6df1bb8f4a07f5d3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/anchored-vwap-52-week-low/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Anchored VWAP From the 52-Week Low: 1,461 Trades, Few Winners, Big Ones",
+  "language": "en",
+  "quoted_text": "To draw one by hand, see anchored VWAP. The ordinary VWAP starts fresh every day instead. The years when the long VWAP rides began A trade counts in the year it was bought, even if the gain came later. That is why 2020 shows $80,844: the March 2020 crash left most of these stocks with a fresh low to anchor from, and many then climbed far above",
+  "context": "Ten trades carried a huge share. Together they added $142,239, or 42.7% of the total. The biggest was GE, bought in October 2022 and held until April 2025. In about two and a half years it never closed under its line. The next largest rides were in XOM, AMZN, AAPL and WMT, so the big wins were spread over several names. Someone who quit after a run of small losses could easily have been out when the GE signal came. The 52-week-low anchor, the line and the exit The anchor is the unusual part. Each new 52-week low restarts the average from that day, so a falling stock keeps pulling its line down with it. To draw one by hand, see anchored VWAP. The ordinary VWAP starts fresh every day instead. A trade counts in the year it was bought, even if the gain came later. That is why 2020 shows $80,844: the March 2020 crash left most of these stocks with a fresh low to anchor from, and many then climbed far above their lines. 2015 and 2018 had even more signals than 2020, but none of the ten best trades began then, and both years lost a little. A normal VWAP win and the worst VWAP loss IBM’s loss shows the weak spot. The exit waits for a close under the line and then sells at the next open, so a sudden drop is taken in full. The Citigroup trade of 2020 was bought and sold one session apart. Even so, these losses are",
+  "asset_class": "equity",
+  "assets": [
+    "GE"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "vwap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1718,
+    1814
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Someone who quit after a run of small losses could easily have been out when the GE signal came.",
+  "context_fill_quotes": {
+    "asset": "Someone who quit after a run of small losses could easily have been out when the GE signal came."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Someone who quit after a run of small losses could easily have been out when the GE signal came.",
+      "window": "bounded_1500",
+      "distance_chars": 285
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Someone who quit after a run of small losses could easily have been out when the GE signal came.",
+      "window": "bounded_1500",
+      "distance_chars": 285
+    }
+  },
+  "rules_normalised": {
+    "asset": "GE",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

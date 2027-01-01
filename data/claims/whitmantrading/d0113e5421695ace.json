@@ -1,0 +1,107 @@
+{
+  "claim_id": "d0113e5421695ace",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "8834d26c41b44e5b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fast-stochastic-5-uptrend/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Fast Stochastic 5 Dip Buy in an Uptrend: 46,269 Trades on About 500 Stocks",
+  "language": "en",
+  "quoted_text": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did. So the trend filter works, but late. The first wave of dips in a new decline gets bought every time. Which stocks helped and hurt? Of 508 stocks that traded, 409 ended ahead. The winner is an odd one.",
+  "context": "February 2020 was the most costly month of all to buy in. Yet 2020 finished well ahead. Once the crash had pulled most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did. So the trend filter works, but late.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3318,
+    3427
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+  "context_fill_quotes": {
+    "entry_condition": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+    "timeframe": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+      "window": "paragraph",
+      "distance_chars": 38
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+      "window": "paragraph",
+      "distance_chars": 38
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+      "window": "paragraph",
+      "distance_chars": 38
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did.",
+      "window": "paragraph",
+      "distance_chars": 38
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "most stocks under their 200-day average, the rule nearly stopped buying, and it came back when the trend did."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

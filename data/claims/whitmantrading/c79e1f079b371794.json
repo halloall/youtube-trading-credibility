@@ -1,0 +1,85 @@
+{
+  "claim_id": "c79e1f079b371794",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "cf4a05d0b5cc017a",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/wavetrend-9-12/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "WaveTrend 9/12 Strategy: 417 Oversold Crosses Tested on 20 Stocks",
+  "language": "en",
+  "quoted_text": "WaveTrend is a line that drops far below zero when a price falls hard. After a sharp rise it climbs far above zero. This rule buys when it turns up from the bottom and sells when it turns down from the top. It uses lengths of 9 and 12 on daily bars. On 20 large US stocks from 2014 to 2026 it made 417 trades, and 77.5% closed with a gain. It has no stop, and its worst trade lost about half.",
+  "context": "WaveTrend is a line that drops far below zero when a price falls hard. After a sharp rise it climbs far above zero. It uses lengths of 9 and 12 on daily bars. On 20 large US stocks from 2014 to 2026 it made 417 trades, and 77.5% closed with a gain. It has no stop, and its worst trade lost about half.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "This rule buys when it turns up from the bottom and sells when it turns down from the top.",
+  "exit_rule": "This rule buys when it turns up from the bottom and sells when it turns down from the top.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "On 20 large US stocks from 2014 to 2026 it made 417 trades, and 77.5% closed with a gain. It has no stop, and its worst trade lost about half.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 417,
+    "period": null,
+    "raw": [
+      "77.5%",
+      "417 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    207,
+    249
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It uses lengths of 9 and 12 on daily bars.",
+  "context_fill_quotes": {
+    "timeframe": "It uses lengths of 9 and 12 on daily bars."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It uses lengths of 9 and 12 on daily bars.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It uses lengths of 9 and 12 on daily bars.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T02:54:35Z",
+  "updated_at": "2027-01-01T04:02:08Z",
   "extractor": "rule_based",
   "extractor_version": "rules-v2",
   "totals": {
-    "claims": 16530,
+    "claims": 16829,
     "channels": 33,
-    "sources_processed": 3692,
-    "sources_with_claims": 2265,
-    "testable": 861,
-    "partly_testable": 7455,
-    "not_testable": 8214,
-    "pending": 840,
-    "needs_human": 15669
+    "sources_processed": 3724,
+    "sources_with_claims": 2297,
+    "testable": 867,
+    "partly_testable": 7582,
+    "not_testable": 8380,
+    "pending": 846,
+    "needs_human": 15962
   },
   "by_channel": {
     "1minutemarketmastery": {
@@ -324,15 +324,15 @@
       "pending": 0,
       "needs_human": 0
     },
-    "xtrader-maojie": {
-      "channel": "XTrader猫姐美股",
-      "channel_id": "UCjuvy7VvwUGPtTnbpfYY1QQ",
-      "total": 1,
-      "testable": 0,
-      "partly_testable": 0,
-      "not_testable": 1,
-      "pending": 0,
-      "needs_human": 1
+    "whitmantrading": {
+      "channel": "Whitman Trading",
+      "channel_id": "web-whitmantrading",
+      "total": 300,
+      "testable": 6,
+      "partly_testable": 127,
+      "not_testable": 167,
+      "pending": 6,
+      "needs_human": 294
     },
     "yitalks": {
       "channel": "赛博泰",
@@ -346,104 +346,101 @@
     }
   },
   "by_testability": {
-    "testable": 861,
-    "partly_testable": 7455,
-    "not_testable": 8214
+    "testable": 867,
+    "partly_testable": 7582,
+    "not_testable": 8380
   },
   "by_source_type": {
-    "blog": 8343,
-    "post": 3,
+    "blog": 8643,
+    "post": 2,
     "telegram": 28,
     "video": 8156
   },
   "by_asset_class": {
-    "crypto": 1179,
-    "equity": 1485,
-    "etf": 1422,
+    "crypto": 1182,
+    "equity": 1524,
+    "etf": 1445,
     "futures": 2068,
     "fx": 251,
-    "unknown": 10125
+    "unknown": 10359
   },
   "by_timeframe": {
     "15m": 339,
-    "1h": 356,
+    "1h": 358,
     "1m": 139,
     "4h": 277,
     "5m": 284,
-    "daily": 2476,
+    "daily": 2556,
     "monthly": 2,
-    "unknown": 12359,
-    "weekly": 298
+    "unknown": 12575,
+    "weekly": 299
   },
   "by_review": {
-    "pending": 840,
+    "pending": 846,
     "accepted": 21,
     "rejected": 0,
-    "needs_human": 15669
+    "needs_human": 15962
   },
   "review_file": "data/claims/review/needs-human.md",
   "last_run": {
-    "at": "2027-01-01T02:03:27Z",
-    "source": "youtube",
+    "at": "2027-01-01T04:02:08Z",
+    "source": "blog",
     "channel": "all",
-    "ids_filter": null,
+    "ids_filter": [
+      "082b3e8b0cdd367b",
+      "252ff988709c307f",
+      "3e8b3852b24802f2",
+      "40e726ac8f571354",
+      "479658fcdbaf8ef8",
+      "4e5bd40ba3eb37f9",
+      "5e768f26088759d1",
+      "652d25ca3c0af96b",
+      "66540e0946e97da4",
+      "67aec287bf2ea7a2",
+      "6df1bb8f4a07f5d3",
+      "6ff793dc47757b79",
+      "70e08aef1090651f",
+      "72f63b1564e3c747",
+      "739511d6a89d5f2a",
+      "7c16ee59e6d69225",
+      "7c8398aa9e014615",
+      "7d948c98e3b74040",
+      "7e5a48b35f1abff3",
+      "811bbbb0a763d342",
+      "88285791685d54a3",
+      "8834d26c41b44e5b",
+      "8e21e5a70cf80868",
+      "a42310fc088b2aea",
+      "a4563a028d8527df",
+      "b1e8535c878c43b0",
+      "c4892f8c97bfe695",
+      "cf4a05d0b5cc017a",
+      "e29e7be5dfae8e4d",
+      "f8d5b9390e64ada6",
+      "fd69d534f5c4bbed",
+      "fd9a344b7e227e54"
+    ],
     "limit": 0,
     "min_confidence": 0.0,
     "force": false,
     "dry_run": false,
-    "sources_seen": 1058,
-    "sources_excluded": 519,
-    "sources_skipped": 449,
-    "sources_quality_skipped": 2,
-    "sources_processed": 88,
-    "sources_with_claims": 84,
-    "claims_created": 698,
-    "claims_duplicates": 55,
+    "sources_seen": 32,
+    "sources_excluded": 0,
+    "sources_skipped": 0,
+    "sources_quality_skipped": 0,
+    "sources_processed": 32,
+    "sources_with_claims": 32,
+    "claims_created": 300,
+    "claims_duplicates": 20,
     "claims_removed": 0,
     "claims_pruned_excluded": 1
   },
   "review_markdown": {
     "path": "data/claims/review/needs-human.md",
-    "count": 15669
+    "count": 15962
   },
   "testable_by_channel": {
     "path": "data/claims/testable_by_channel.md",
-    "count": 861
-  },
-  "meitou_pass": {
-    "at": "2027-01-01T02:54:35Z",
-    "source_store": "data/blog/meitou/",
-    "posts_total": 1679,
-    "posts_already_with_claims": 0,
-    "posts_extracted": 1679,
-    "claims_created": 1796,
-    "claims_total": 1796,
-    "testability": {
-      "testable": 0,
-      "partly_testable": 1106,
-      "not_testable": 690
-    },
-    "by_kind": {
-      "tofu": {
-        "posts": 1213,
-        "posts_with_claims": 655,
-        "claims": 1704,
-        "testable": 0,
-        "partly_testable": 1054,
-        "partly_with_missing_field_named": 935,
-        "partly_one_field_named": 5,
-        "not_testable": 650
-      },
-      "whisper": {
-        "posts": 466,
-        "posts_with_claims": 78,
-        "claims": 92,
-        "testable": 0,
-        "partly_testable": 52,
-        "partly_with_missing_field_named": 51,
-        "partly_one_field_named": 1,
-        "not_testable": 40
-      }
-    }
+    "count": 867
   }
 }

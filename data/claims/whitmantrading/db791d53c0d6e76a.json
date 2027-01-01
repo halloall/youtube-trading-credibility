@@ -1,0 +1,85 @@
+{
+  "claim_id": "db791d53c0d6e76a",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "a42310fc088b2aea",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/donchian-channel-20-20/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Donchian Channel Strategy: 791 Breakout Trades Tested",
+  "language": "en",
+  "quoted_text": "After a sell, the next close above the upper line is a new buy. There is no stop, no profit target and no trend filter. We call this version 20/20: 20 days to get in, 20 days to get out. Two breakout trades on the chart: a win and a loss The channel on the chart already includes today’s candle. That is why no close ever ends outside it. Compare each close with the",
+  "context": "Our Donchian channel guide shows how to put it on a chart. This test used it like this: Use a daily chart and the default length of 20 for both lines. Wait for a close above the upper line. The line is taken from the 20 days before today, so today’s own high can’t move it. Buy at the next day’s open with $10,000. One trade at a time per stock, and never short. Hold while the stock stays above the lower line. Sell at the next open after a close below the lower line, the lowest low of the 20 days before. After a sell, the next close above the upper line is a new buy. There is no stop, no profit target and no trend filter. We call this version 20/20: 20 days to get in, 20 days to get out. The channel on the chart already includes today’s candle. That is why no close ever ends outside it. Compare each close with the line one day earlier, as the rule does. The win is close to an average win, the loss is a large one. The average win was 10.8% and the average loss 5.2%. About 28% of the wins were at least as big as this one, but only about one loss in seven was. Both sales came after a drop from the high, which is the weak point of this rule. How each year went A trade counts in the year it was bought, even if it was sold later. A few big winners carried the rule The 50 best trades made more than the whole profit. The other 741 trades lost money as a group. Nobody can tell on the",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    957,
+    1019
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Use a daily chart and the default length of 20 for both lines.",
+  "context_fill_quotes": {
+    "timeframe": "Use a daily chart and the default length of 20 for both lines."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Use a daily chart and the default length of 20 for both lines.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Use a daily chart and the default length of 20 for both lines.",
+      "window": "bounded_1500",
+      "distance_chars": 551
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

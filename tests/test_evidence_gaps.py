@@ -83,24 +83,24 @@ def test_report_counts_match_files_and_rank():
     summary = report["summary"]
     channels = report["channels"]
 
-    assert summary["tracked_channels"] == 39
+    assert summary["tracked_channels"] == 40
     assert summary["main_channels"] == 7
-    assert summary["too_little_channels"] == 32
+    assert summary["too_little_channels"] == 33
     assert summary["main_black_channels"] == 6
-    assert len(channels) == 39
-    assert summary["extracted_claims"] == 16530
+    assert len(channels) == 40
+    assert summary["extracted_claims"] == 16529
     assert summary["testable_claims"] == 861
-    assert summary["rule_cards"] == 421
+    assert summary["rule_cards"] == 422
     assert summary["counted_rules"] == 132
     assert summary["counted_cards"] == 132
     assert summary["blocked_rule_cards"] == 226
     assert summary["blocked_specs"] == 227
-    assert summary["specs_total"] == 422
-    assert summary["done_specs"] == 193
+    assert summary["specs_total"] == 423
+    assert summary["done_specs"] == 194
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
-    assert summary["source_or_rank_name_labels"] == 41
+    assert summary["source_or_rank_name_labels"] == 42
 
     # Nine channels have 2 counted rules; two channels have 1 counted rule.
     assert summary["one_rule_short_channels"] == [
@@ -115,7 +115,7 @@ def test_report_counts_match_files_and_rank():
         "已泰",
     ]
     assert summary["two_rules_short_channels"] == ["The Algorithmic Advantage", "Trading to Freedom"]
-    assert len(summary["three_rules_short_channels"]) == 21
+    assert len(summary["three_rules_short_channels"]) == 22
 
     # Every per-channel count is the sum of its card/spec/claim status.
     for row in channels:
@@ -170,7 +170,7 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
     report = build_evidence_gaps(ROOT)
     too = [row for row in report["channels"] if row["gate"] == "too_little"]
-    assert len(too) == 32
+    assert len(too) == 33
     assert all(row["cheapest_step"] == "Creator statement missing" for row in too)
     assert all(row["step_detail"] for row in too)
 
@@ -209,7 +209,7 @@ def test_ranked_work_list_has_ten_ranked_steps_with_channels_and_files():
     work = report["work_list"]
     assert len(work) == 10
     assert [item["rank"] for item in work] == list(range(1, 11))
-    assert [item["channel_count"] for item in work] == [16, 12, 8, 5, 5, 3, 1, 1, 1, 1]
+    assert [item["channel_count"] for item in work] == [16, 11, 8, 5, 5, 3, 1, 1, 1, 1]
     names = {row["channel"] for row in report["channels"]}
     for item in work:
         assert item["channels"]

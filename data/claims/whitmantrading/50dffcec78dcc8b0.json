@@ -1,0 +1,68 @@
+{
+  "claim_id": "50dffcec78dcc8b0",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "66540e0946e97da4",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/qqq-tqqq-dip-switch/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "QQQ to TQQQ Dip Switch: 63 Short Leveraged Trades Tested Since 2010",
+  "language": "en",
+  "quoted_text": "Michael’s own words, quoted from the captions of “The Embarrassingly Simple Way to Beat the Nasdaq”: And we’re doing this because junk bonds are a fear check. HYG holds the riskiest companies’ debt. When big investors get scared, junk bonds are some of the first things to sell. And notice what you are not doing. You’re not guessing the bottom. You’re not watching the chart all day.",
+  "context": "And we’re doing this because junk bonds are a fear check. HYG holds the riskiest companies’ debt.",
+  "asset_class": "etf",
+  "assets": [
+    "QQQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "When big investors get scared, junk bonds are some of the first things to sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "QQQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

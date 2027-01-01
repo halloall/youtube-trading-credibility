@@ -1,7 +1,7 @@
 # Testable claims by channel
 
-Generated: 2027-01-01T02:54:35Z
-Total testable claims: 861
+Generated: 2027-01-01T04:02:08Z
+Total testable claims: 867
 
 ## Jonee de Leon (1minutemarketmastery, youtube-1minutemarketmastery) - 1 testable
 
@@ -999,9 +999,16 @@ No testable claims.
 | c6a81367529614d3 | SPY | daily | entry: Buy SPY when the close is greater than the 200-day simple moving average of the close. / stop: No stop-loss in the stated backtest: the only entry and exit conditions are Close > SMA(200, 0, Close) and Close < SMA(200, 0, Close). / target: No price target stated; the exit is a close below the 200-day simple m... |
 | f63879c3060fa6dc | SPY | daily | entry: Daily long only: price above the 200 EMA, a candle with the majority of its body closing below the 10 EMA, and RSI(2) below 15; enter at the next market open or 15 minutes before the close. After a stop, wait for a close above the 10 EMA and then another close below it. / stop: 5% stop-loss from the entry pri... |
 
-## XTrader猫姐美股 (xtrader-maojie, UCjuvy7VvwUGPtTnbpfYY1QQ) - 0 testable
+## Whitman Trading (whitmantrading, web-whitmantrading) - 6 testable
 
-No testable claims.
+| claim_id | asset | timeframe | one-line rule |
+| --- | --- | --- | --- |
+| 2d875f4789aa124c | BTC | daily | entry: That test also buys a 20-day high. / target/exit: Three things differ: it sells on a 10-day low, it has a stop two average daily ranges away, and it also bets on falling prices. |
+| c9a1ebcb3045e4bb | BTC | daily | entry: And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade And the dip seems to matter more than the breakout: the same dip bought on any day, breakout or not, averaged $38 a trade / target/exit: Three things differ: it sells on a 10-day low, it h... |
+| 2c17b7a89f8ed380 | SPY | daily | entry: This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume. / target/exit: and sells each one 20 trading days later. |
+| 2ca45b3143b693a1 | SPY | daily | entry: This rule hunts for a stock that opened lower, then closed up on heavy volume while deeply oversold. / target/exit: Pick a stock and a day at random, hold for 25 sessions, and you won 58.0% of the time. |
+| 510c713562a21104 | SPY | daily | entry: The test buys five names a day with no cap on open trades, and in the March 2020 crash that meant dozens of positions at once, most of them falling together. / target/exit: Why sell after exactly 20 days? |
+| fee8ae8a0b51d4f0 | MSFT | daily | entry: On 4 September the price came back into it and closed inside. / target/exit: Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%. |
 
 ## 赛博泰 (yitalks, UCLIFrck8EUhjRySvJAALa9Q) - 9 testable
 

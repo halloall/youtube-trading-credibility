@@ -1,0 +1,109 @@
+{
+  "claim_id": "1a8b3a6010e8c8d4",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7e5a48b35f1abff3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-30-70-15-stop/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI 30/70 Strategy With a 15% Stop: 343 Trades Tested From 2014",
+  "language": "en",
+  "quoted_text": "Two of the three came from the March 2020 crash, when a stop read on the close and filled the next morning could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for 56 sessions without RSI reaching 70, and the April 2025 sell-off finished it. Where the RSI 30/70 rule falls short Few trades, long waits.",
+  "context": "Two of the three came from the March 2020 crash, when a stop read on the close and filled the next morning could not keep up with the gaps. The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+  "asset_class": "equity",
+  "assets": [
+    "ORCL"
+  ],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+  "exit_rule": "56 sessions without RSI reaching 70, and the April 2025 sell-off finished it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2527,
+    2608
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+  "context_fill_quotes": {
+    "entry_condition": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+    "asset": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "The ORCL trade shows the slower kind of loss: bought in January 2025, it slid for",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "ORCL",
+    "timeframe": null,
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": 56.0,
+        "value": null,
+        "text": "56 sessions without RSI reaching 70, and the April 2025"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

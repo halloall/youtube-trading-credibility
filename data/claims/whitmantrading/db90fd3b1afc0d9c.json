@@ -1,0 +1,91 @@
+{
+  "claim_id": "db90fd3b1afc0d9c",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "Against ordinary uptrend days in the same year, the likely range for the extra ran from -$4 to $161 a trade, so chance is not ruled out. Other ways to trade a Keltner Channel Buying strength at the upper band is the opposite strategy. We have not run it on these 508 stocks. The Keltner Channel guide tested it on 10 funds.",
+  "context": "We have not run it on these 508 stocks. The Keltner Channel guide tested it on 10 funds. Buying after a close above the upper band earned about as much as buying on any day above the middle line.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": "Buying after a close above the upper band earned about as much as buying on any day above the middle line.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5572,
+    5678
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buying after a close above the upper band earned about as much as buying on any day above the middle line.",
+  "context_fill_quotes": {
+    "entry_condition": "Buying after a close above the upper band earned about as much as buying on any day above the middle line."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Buying after a close above the upper band earned about as much as buying on any day above the middle line.",
+      "window": "paragraph",
+      "distance_chars": 90
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buying after a close above the upper band earned about as much as buying on any day above the middle line.",
+      "window": "paragraph",
+      "distance_chars": 90
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "Buying after a close above the upper band earned about as much as buying on any day above the middle line."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,97 @@
+{
+  "claim_id": "2c2c91c2636388f8",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "A new low after the signal is the normal way to lose. It ended 261 of 524 trades. The stop reads the close and sells the next morning, so it can slip. CoStar (CSGP), bought on 2 February 2022, cost 30.1%. The profit is not spread out. 152 of 298 stocks made money in the later years. The ten best brought in 67% of the total, led by Super Micro Computer.",
+  "context": "A new low after the signal is the normal way to lose. It ended 261 of 524 trades. The stop reads the close and sells the next morning, so it can slip.",
+  "asset_class": "equity",
+  "assets": [
+    "CSGP"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The stop reads the close and sells the next morning, so it can slip.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "CoStar (CSGP), bought on 2 February 2022, cost 30.1%.",
+  "filters": [],
+  "costs_mentioned": true,
+  "claimed_result": "It ended 261 of 524 trades. CoStar (CSGP), bought on 2 February 2022, cost 30.1%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 30.1,
+    "multiple": null,
+    "trade_count": 524,
+    "period": null,
+    "raw": [
+      "30.1%",
+      "67%",
+      "524 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4183,
+    4251
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop reads the close and sells the next morning, so it can slip.",
+  "context_fill_quotes": {
+    "exit": "The stop reads the close and sells the next morning, so it can slip."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "The stop reads the close and sells the next morning, so it can slip.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "exit_rule": {
+      "source": "context",
+      "quote": "The stop reads the close and sells the next morning, so it can slip.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "CSGP",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The stop reads the close and sells the next morning, so it can slip."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

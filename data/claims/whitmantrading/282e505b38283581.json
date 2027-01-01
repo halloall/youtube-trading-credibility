@@ -1,0 +1,86 @@
+{
+  "claim_id": "282e505b38283581",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "f8d5b9390e64ada6",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/support-resistance-breaks/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Support and Resistance Trading Strategy: 255 Breaks Tested",
+  "language": "en",
+  "quoted_text": "Hypothetical or simulated performance results have certain limitations. The rule was chosen with hindsight, and the test fills every order at the open. Check the 255 breakout trades yourself The list of all 255 trades has the stock, both dates, the days held and the percent result. You can also open the 2,000 random runs.",
+  "context": "A rule that only buys looks better on stocks like these. One way to draw levels. The computer uses single highs and lows. A person who draws zones by hand would get other trades. Results per trade, not one account. Trade size stays at $10,000, and gains are not put back in. Costs are 0.02% on each side. The spread, slippage and taxes are not counted. Dividends are. Eleven trades were still open on 12 November 2026 and are counted at that day’s close. Without them the result is 244 trades, 43.9% won and $111,390. Hypothetical or simulated performance results have certain limitations. The rule was chosen with hindsight, and the test fills every order at the open. The list of all 255 trades has the stock, both dates, the days held and the percent result. You can also open the 2,000 random runs. The rule as code: Questions people ask Does trading support and resistance work? This version made money and still did worse than chance. It tests buying a break on daily charts. Buying a bounce at support is a different rule, and it was not tested here. Should I wait for a retest of the broken level? This test buys the break itself, so it can’t say. Our breakout guide counts how often price comes back to a broken level first. Before you buy a breakout, measure how far away support is. In this test it was 11.7% below the buy price in the middle case.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Check the 255 breakout trades yourself The list of all 255 trades has the stock, both dates, the days held and the percent",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 255,
+    "period": null,
+    "raw": [
+      "255 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7120,
+    7160
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It tests buying a break on daily charts.",
+  "context_fill_quotes": {
+    "timeframe": "It tests buying a break on daily charts."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It tests buying a break on daily charts.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It tests buying a break on daily charts.",
+      "window": "bounded_1500",
+      "distance_chars": 276
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

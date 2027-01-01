@@ -1,0 +1,91 @@
+{
+  "claim_id": "c5c564f5a1e254f3",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "88285791685d54a3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/adx-20-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "ADX Strategy: Does the ADX Filter Help 13 Buy Rules?",
+  "language": "en",
+  "quoted_text": "What is the best ADX setting for swing trading? This test used the default length of 14. A line at 20 and a line at 25 gave about the same average trade, so neither one stands out. Can ADX tell you when to buy? No. It has no direction, so it needs a buy rule beside it. In this test eight of 13 rules had a better average with it, but only one gain looked like more than luck.",
+  "context": "Two lines only. We tested ADX over 20 and over 25, at length 14, on daily candles. A rising ADX or the two DI lines are other ideas. Rules overlap. Several of the 13 buy the same stock at the same time, so they are not 13 separate proofs. Not counted: dividends, taxes and wider spreads. Trades still open on the last day count at that close. Hypothetical or simulated performance results have certain limitations. They are made with hindsight and assume a fill at each opening price. Questions people ask What is the best ADX setting for swing trading? This test used the default length of 14. A line at 20 and a line at 25 gave about the same average trade, so neither one stands out. No. It has no direction, so it needs a buy rule beside it. In this test eight of 13 rules had a better average with it, but only one gain looked like more than luck. Take your last 30 trades and write down the ADX at each signal. If the trades under 20 did no worse than the others, the filter is only making you trade less. This page is educational, not financial advice. Test every idea on your own charts before risking money.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Can ADX tell you when to buy?",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4950,
+    5016
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We tested ADX over 20 and over 25, at length 14, on daily candles.",
+  "context_fill_quotes": {
+    "timeframe": "We tested ADX over 20 and over 25, at length 14, on daily candles."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We tested ADX over 20 and over 25, at length 14, on daily candles.",
+      "window": "bounded_1500",
+      "distance_chars": 612
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "We tested ADX over 20 and over 25, at length 14, on daily candles.",
+      "window": "bounded_1500",
+      "distance_chars": 612
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "ADX",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Can ADX tell you when to buy?"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

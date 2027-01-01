@@ -1,0 +1,98 @@
+{
+  "claim_id": "f5ff97ce9dc1742b",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "fills as soon as price touches it. In a real market some of those orders would not fill. Another dip rule that did better than fair value gaps The Fibonacci 50% pullback test also buys a dip, on the same 20 stocks and with the same costs. It uses daily candles and runs from 2014. It made 621 trades, won 51.7% and averaged $181 a",
+  "context": "and with the same costs. It uses daily candles and runs from 2014. It made 621 trades, won 51.7% and averaged $181 a trade. In the same kind of random check it beat 86% of the runs. It holds longer, so each trade ties up money for about 15 trading days in the middle case, and it still earned far less than holding the stocks.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The Fibonacci 50% pullback test also buys a dip, on the same 20 stocks",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback",
+    "fibonacci"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The Fibonacci 50% pullback test also buys a dip, on the same 20 stocks It made 621 trades, won 51.7% and averaged $181 a",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 621,
+    "period": null,
+    "raw": [
+      "50%",
+      "51.7%",
+      "621 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5087,
+    5128
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "It uses daily candles and runs from 2014.",
+  "context_fill_quotes": {
+    "timeframe": "It uses daily candles and runs from 2014."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It uses daily candles and runs from 2014.",
+      "window": "paragraph",
+      "distance_chars": 26
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "It uses daily candles and runs from 2014.",
+      "window": "paragraph",
+      "distance_chars": 26
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The Fibonacci 50% pullback test also buys a dip, on the same 20 stocks"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "a413d6e56a79ae80",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "67aec287bf2ea7a2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/connors-rsi-limit-order/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Connors RSI Strategy: What a Limit Order Adds",
+  "language": "en",
+  "quoted_text": "So the first question for this rule is not whether the signal is good. It is whether you would have got the price, and a section below looks at that. Connors RSI results by year The buys come in bunches, often on the worst days of the market. On 24 August 2015 it bought 99 stocks in one day. In the later years the busiest day was 4 April 2025, with 28.",
+  "context": "What was good before 2021 was mostly good after it, and all 20 stayed ahead of ordinary days. The size did shrink: the chosen one went from a lead of $455 to $228. The random check is clear. None of 2,000 runs with the same number of trades and holding times came near. Set against the same stock and year, with whole months redrawn 5,000 times, the lead is $247 with a likely range of $75 to $385. Nearly all of that is the low buy price. Take the limit away and the lead falls under one fifth of its size. So the first question for this rule is not whether the signal is good. It is whether you would have got the price, and a section below looks at that. Connors RSI results by year On 24 August 2015 it bought 99 stocks in one day. In the later years the busiest day was 4 April 2025, with 28. The month of April 2025 alone brought 31% of the profit since 2021, and 2023 lost money: a bank crisis in March took KeyCorp down 24.2% and Truist 18.5%. Can you really get these fills? Not all of them. The signal came 8,081 times in the later years, and the price reached the bid 311 times. On a daily chart we only see that the price reached the limit. In 62 of the 311 trades the stock went less than 0.5% beyond it, and a real order can miss there. Without those trades the average is $231, so the result doesn’t hang on them. The sale matters as well.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The buys come in bunches, often on the worst days of the market.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3653,
+    3715
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "On a daily chart we only see that the price reached the limit.",
+  "context_fill_quotes": {
+    "timeframe": "On a daily chart we only see that the price reached the limit."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "On a daily chart we only see that the price reached the limit.",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "On a daily chart we only see that the price reached the limit.",
+      "window": "bounded_1500",
+      "distance_chars": 408
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "aab5f653ab27785c",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "The trades are simulated, and the results are as of 19 November 2026. Past results do not promise future results. The order block strategy, step by step The chart is daily, and the rule never sells short. Find the last swing high: a day whose high was not beaten in the five days before it or the five days after it. Wait for the break. The stock must close above that high.",
+  "context": "On 508 US stocks from January 2014 to 19 November 2026, it made $33 on each $10,000 trade. Random days made $47. An order block is easy to draw and hard to profit from. This page tests it as a full plan, with a buy, a stop and a target. The best version made $890,824 on 27,286 trades of $10,000. That sounds large, but it is spread over 508 stocks and almost 13 years. Random buying did better in every one of 2,000 tries. The cost was 0.02% on each side. Ordinary dividends are not counted. The trades are simulated, and the results are as of 19 November 2026. Past results do not promise future results. The order block strategy, step by step Find the last swing high: a day whose high was not beaten in the five days before it or the five days after it. Wait for the break. The stock must close above that high. Each swing high counts once. Mark the block. Go back up to 20 days from the break to the last down candle. The block runs from its low to its high, wicks included. Wait for the first return, for up to 30 trading days. The day’s low must reach the block, and the close must not be under it. A day that closes under the block gives no buy, but the block stays valid. A newer break replaces an older block. Buy $10,000 of the stock when the market opens the next day. Stop: after a close under the block, sell at the next open.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "Buy $10,000 of the stock when the market opens the next day.",
+  "exit_rule": "The chart is daily, and the rule never sells short.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1465,
+    1525
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buy $10,000 of the stock when the market opens the next day.",
+  "context_fill_quotes": {
+    "entry_condition": "Buy $10,000 of the stock when the market opens the next day."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Buy $10,000 of the stock when the market opens the next day.",
+      "window": "bounded_1500",
+      "distance_chars": 580
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buy $10,000 of the stock when the market opens the next day.",
+      "window": "bounded_1500",
+      "distance_chars": 580
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy $10,000 of the stock when the market opens the next day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

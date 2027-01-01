@@ -1,0 +1,87 @@
+{
+  "claim_id": "3a657b09e4fdff41",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "082b3e8b0cdd367b",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/keltner-channel-lower-band/",
+  "published_at": "2026-12-25T00:00:00Z",
+  "title": "Keltner Channel Strategy: 6,808 Dip Trades Tested",
+  "language": "en",
+  "quoted_text": "every order fills at the stated price. Repeat the Keltner test The list of all 6,808 trades has the stock, both dates, the days held, the result in percent and why it was sold. The results by stock run from MU, at $10,766, down to RDDT, at -$6,042 on four trades. The",
+  "context": "The list of all 6,808 trades has the stock, both dates, the days The results by stock run from MU, at $10,766, down to RDDT, at -$6,042 on four trades. The sector fund trades are listed too.",
+  "asset_class": "equity",
+  "assets": [
+    "MU",
+    "RDDT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The list of all 6,808 trades has the stock, both dates, the days run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 808,
+    "period": null,
+    "raw": [
+      "808 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7795,
+    7860
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+  "context_fill_quotes": {
+    "asset": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "paragraph",
+      "distance_chars": 22
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "run from MU, at $10,766, down to RDDT, at -$6,042 on four trades.",
+      "window": "paragraph",
+      "distance_chars": 22
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

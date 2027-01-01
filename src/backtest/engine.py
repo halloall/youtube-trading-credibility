@@ -101,6 +101,7 @@ OHLC_STOP_BLOCKS = frozenset(
         "signal_bar_extreme_atr",
         "prev_bar_extreme_atr",
         "entry_minus_atr",
+        "atr_trail",
         "swing_trail",
         "parabolic_sar",
     }
@@ -1668,6 +1669,141 @@ def _consecutive_lower_closes_mask(block: dict[str, Any], ctx: dict[str, Any]) -
     return mask
 
 
+def _noise_band_bounds(block: dict[str, Any], ctx: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
+    """Upper/lower noise boundaries from prior full sessions (no look-ahead)."""
+    n = ctx["n"]
+    upper = np.full(n, np.nan, dtype=np.float64)
+    lower = np.full(n, np.nan, dtype=np.float64)
+    idx = pd.DatetimeIndex(ctx["index"])
+    if n == 0:
+        return upper, lower
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    o, c = ctx["open"], ctx["close"]
+    bar_min = ctx["bar_delta"].total_seconds() / 60.0
+    if bar_min <= 0 or bar_min != int(bar_min):
+        return upper, lower
+    bar_min = int(bar_min)
+    open_min = _et_minutes(str(block.get("open_time_et", "09:30")))
+    close_min = _et_minutes(str(block.get("close_time_et", "16:00")))
+    if close_min <= open_min or (close_min - open_min) % bar_min != 0:
+        return upper, lower
+    expected = (close_min - open_min) // bar_min
+    minutes = et.hour.to_numpy() * 60 + et.minute.to_numpy()
+    dates = np.asarray([d.date() for d in et])
+    unique_dates = sorted(set(dates))
+    calendar = None
+    try:
+        import exchange_calendars as xc
+
+        calendar = xc.get_calendar(
+            "XNYS",
+            start=pd.Timestamp(unique_dates[0]) - pd.Timedelta(days=7),
+            end=pd.Timestamp(unique_dates[-1]) + pd.Timedelta(days=7),
+        )
+    except Exception:
+        calendar = None
+
+    def _calendar_full_session(date: Any) -> bool:
+        if calendar is None:
+            return True
+        try:
+            session = pd.Timestamp(date)
+            if not calendar.is_session(session):
+                return False
+            close_ts = calendar.session_close(session)
+            if close_ts.tzinfo is None:
+                close_ts = close_ts.tz_localize("UTC")
+            close_et = close_ts.tz_convert(ZoneInfo("America/New_York"))
+            return close_et.hour * 60 + close_et.minute == close_min
+        except Exception:
+            return True
+
+    full_sessions: list[tuple[list[int], float, float]] = []
+    lookback = int(block.get("sessions", 14))
+    day_ranges: list[tuple[Any, int, int]] = []
+    i = 0
+    while i < n:
+        date = dates[i]
+        j = i
+        while j + 1 < n and dates[j + 1] == date:
+            j += 1
+        day_ranges.append((date, i, j))
+        i = j + 1
+    for date, start_i, end_i in day_ranges:
+        rth = [k for k in range(start_i, end_i + 1) if open_min <= minutes[k] < close_min]
+        if not rth or not _calendar_full_session(date):
+            continue
+        times = [int(minutes[k]) for k in rth]
+        if times[0] != open_min:
+            continue
+        today_open = float(o[rth[0]])
+        if len(full_sessions) >= lookback and np.isfinite(today_open) and today_open > 0:
+            prior = full_sessions[-lookback:]
+            prev_close = prior[-1][2]
+            slots = min(len(rth), expected)
+            for slot in range(slots):
+                if times[slot] != open_min + slot * bar_min:
+                    break
+                bar_i = rth[slot]
+                moves: list[float] = []
+                valid = True
+                for prior_rth, prior_open, _prior_close in prior:
+                    pc = float(c[prior_rth[slot]])
+                    if not np.isfinite(pc) or not np.isfinite(prior_open) or prior_open <= 0:
+                        valid = False
+                        break
+                    moves.append(abs(pc / prior_open - 1.0))
+                if not valid or not moves:
+                    continue
+                m = float(np.mean(moves))
+                upper[bar_i] = max(today_open, prev_close) * (1.0 + m)
+                lower[bar_i] = min(today_open, prev_close) * (1.0 - m)
+        complete = (
+            len(rth) == expected
+            and times[-1] + bar_min == close_min
+            and all(times[t + 1] - times[t] == bar_min for t in range(len(times) - 1))
+        )
+        if complete:
+            p0 = float(c[rth[-1]])
+            if np.isfinite(today_open) and today_open > 0 and np.isfinite(p0) and p0 > 0:
+                full_sessions.append((rth, today_open, p0))
+    return upper, lower
+
+
+def _entry_time_window_mask(block: dict[str, Any], ctx: dict[str, Any]) -> np.ndarray:
+    """Signal-bar mask whose entry bar clock falls inside the New York window."""
+    idx = pd.DatetimeIndex(ctx["index"])
+    n = len(idx)
+    out = np.zeros(n, dtype=bool)
+    if n == 0:
+        return out
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    else:
+        idx = idx.tz_convert("UTC")
+    et = idx.tz_convert(ZoneInfo("America/New_York"))
+    start = _et_minutes(str(block.get("start_time_et", "09:40")))
+    end = _et_minutes(str(block.get("end_time_et", "15:00")))
+    timing = ctx.get("entry_timing", "next_open")
+    if timing == "next_open":
+        if n > 1:
+            entry_et = et[1:]
+            mins = entry_et.hour.to_numpy() * 60 + entry_et.minute.to_numpy()
+            out[:-1] = (mins >= start) & (mins < end)
+    elif timing == "close_of_bar":
+        close_et = et + ctx["bar_delta"]
+        mins = close_et.hour.to_numpy() * 60 + close_et.minute.to_numpy()
+        out = (mins >= start) & (mins < end)
+    else:
+        mins = et.hour.to_numpy() * 60 + et.minute.to_numpy()
+        out = (mins >= start) & (mins < end)
+    return out
+
+
 def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> np.ndarray:
     kind = block["block"]
     n = ctx["n"]
@@ -1684,6 +1820,20 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
             ctx["high"], ctx["low"], c, int(block.get("period", 15))
         )
         return _compare(values, str(block["op"]), float(block["value"]))
+    if kind == "efficiency_ratio":
+        values = ind.efficiency_ratio(c, int(block.get("period", 20)))
+        return _compare(values, str(block["op"]), float(block["value"]))
+    if kind == "noise_band":
+        upper, lower = _noise_band_bounds(block, ctx)
+        relation = block.get("relation", "auto")
+        if relation == "auto":
+            relation = "above_upper" if side == "long" else "below_lower"
+        finite = np.isfinite(upper) & np.isfinite(lower) & np.isfinite(c)
+        if relation == "above_upper":
+            return finite & (c > upper)
+        return finite & (c < lower)
+    if kind == "entry_time_window":
+        return np.ones(n, dtype=bool)
     if kind == "session_vwap_reversion":
         return _session_vwap_reversion_mask(block, ctx)
     if kind == "last_hour_extreme_entry":
@@ -1944,11 +2094,16 @@ def _entry_block_mask(block: dict[str, Any], ctx: dict[str, Any], side: str) -> 
         level = block.get("level", "auto")
         if level == "auto":
             level = "high" if side == "long" else "low"
+        require_cross = bool(block.get("require_cross", True))
         cp = _prev(c)
         if level == "high":
             prior = ind.swing_high(ctx["high"], lookback, include_current=False)
+            if not require_cross:
+                return np.isfinite(prior) & np.isfinite(c) & (c > prior)
             return np.isfinite(prior) & np.isfinite(cp) & (c > prior) & (cp <= prior)
         prior = ind.swing_low(ctx["low"], lookback, include_current=False)
+        if not require_cross:
+            return np.isfinite(prior) & np.isfinite(c) & (c < prior)
         return np.isfinite(prior) & np.isfinite(cp) & (c < prior) & (cp >= prior)
     if kind == "pullback":
         target = block.get("target", "ma")
@@ -2359,7 +2514,11 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     ctx["exit_event_masks"].extend(
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
-        if (
+        if not (
+            b.get("block") == "time_of_day_exit"
+            and b.get("execution", "close") == "open"
+        )
+        and (
             b.get("block") in (
                 "macd_cross_exit",
                 "ma_cross_exit",
@@ -2389,6 +2548,12 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
             )
         )
     )
+    ctx["exit_open_masks"] = [
+        (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
+        for b in spec["exit"]
+        if b.get("block") == "time_of_day_exit"
+        and b.get("execution", "close") == "open"
+    ]
     ctx["exit_next_open_masks"] = [
         (str(b.get("block")), _mask_close_only(_rule_exit_mask(b, ctx), b, ctx))
         for b in spec["exit"]
@@ -2435,7 +2600,7 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
     seq_block = _sequential_block(spec)
     ctx["sequential"] = _prepare_sequential(ctx, seq_block) if seq_block is not None else None
     stop = spec["stop"]
-    if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr", "entry_minus_atr"):
+    if stop["block"] in ("signal_bar_extreme_atr", "prev_bar_extreme_atr", "entry_minus_atr", "atr_trail"):
         ctx["atr"] = ind.atr(
             h,
             l,
@@ -2492,6 +2657,11 @@ def _init_context(df: pd.DataFrame, spec: dict[str, Any]) -> dict[str, Any]:
         if _block_uses_ohlc(spec.get("stop")):
             mask = _mask_close_only(mask, spec.get("stop"), ctx)
         signals[s] = mask
+    window_block = next((b for b in spec["entry"] if b.get("block") == "entry_time_window"), None)
+    if window_block is not None:
+        window_mask = _entry_time_window_mask(window_block, ctx)
+        for s in sides:
+            signals[s] = signals[s] & window_mask
     ctx["entry_signals"] = signals
     return ctx
 
@@ -2551,6 +2721,16 @@ def _stop_price(
         if not np.isfinite(a):
             return float("nan")
         mult = float(stop.get("atr_mult", 1.0))
+        if side == "long":
+            return float(entry_ref - mult * a)
+        return float(entry_ref + mult * a)
+    if kind == "atr_trail":
+        if entry_ref is None or not np.isfinite(entry_ref) or entry_ref <= 0:
+            return float("nan")
+        a = float(ctx["atr"][sig_bar]) if ctx.get("atr") is not None else float("nan")
+        if not np.isfinite(a):
+            return float("nan")
+        mult = float(stop.get("initial_atr_mult", 2.0))
         if side == "long":
             return float(entry_ref - mult * a)
         return float(entry_ref + mult * a)
@@ -3499,6 +3679,15 @@ def simulate_context(
                     close_position(pos, i)
                     position = None
         if position is not None:
+            pos = position
+            for event_name, event_mask in ctx.get("exit_open_masks") or []:
+                if ohlc_bar_ok and i > pos["entry_bar"] and bool(event_mask[i]):
+                    active_bar = True
+                    exit_leg(pos, i, pos["remaining_size"], float(o[i]), event_name)
+                    close_position(pos, i)
+                    position = None
+                    break
+        if position is not None:
             active_bar = True
             pos = position
             sign = pos["sign"]
@@ -3552,14 +3741,14 @@ def simulate_context(
                 if pos["stop_moved"] and abs(float(stop_level) - pos["entry_fill"]) <= 1e-12:
                     reason = "breakeven_stop"
                 elif (
-                    stop_kind == "swing_trail"
+                    stop_kind in ("swing_trail", "atr_trail")
                     and pos["stop_moved"]
                     and (
                         (sign > 0 and float(stop_level) > pos["entry_fill"])
                         or (sign < 0 and float(stop_level) < pos["entry_fill"])
                     )
                 ):
-                    reason = "swing_trail_stop"
+                    reason = "atr_trail_stop" if stop_kind == "atr_trail" else "swing_trail_stop"
                 else:
                     reason = "stop_loss"
                 exit_leg(pos, i, pos["remaining_size"], float(raw_stop), reason)
@@ -3715,9 +3904,11 @@ def simulate_context(
         if position is not None:
             close_exposure_bars += 1
             pos = position
-            if spec["stop"]["block"] == "swing_trail":
+            stop_block = spec["stop"]["block"]
+            if stop_block in ("swing_trail", "atr_trail"):
+                skip_extreme = i == pos["entry_bar"] and timing == "close_of_bar"
                 cur_ext = float(h[i]) if pos["sign"] > 0 else float(l[i])
-                if np.isfinite(cur_ext):
+                if not skip_extreme and np.isfinite(cur_ext):
                     prev_ext = pos.get("trail_extreme")
                     if prev_ext is None:
                         pos["trail_extreme"] = cur_ext
@@ -3725,6 +3916,26 @@ def simulate_context(
                         pos["trail_extreme"] = max(float(prev_ext), cur_ext)
                     else:
                         pos["trail_extreme"] = min(float(prev_ext), cur_ext)
+                if stop_block == "atr_trail" and not skip_extreme:
+                    atr_vals = ctx.get("atr")
+                    extreme = pos.get("trail_extreme")
+                    if (
+                        atr_vals is not None
+                        and extreme is not None
+                        and np.isfinite(atr_vals[i])
+                        and pos.get("stop_active") is not None
+                    ):
+                        mult = float(spec["stop"].get("trail_atr_mult", 3.5))
+                        if pos["sign"] > 0:
+                            candidate = float(extreme) - mult * float(atr_vals[i])
+                            if np.isfinite(candidate) and candidate > float(pos["stop_active"]):
+                                pos["stop_active"] = candidate
+                                pos["stop_moved"] = True
+                        else:
+                            candidate = float(extreme) + mult * float(atr_vals[i])
+                            if np.isfinite(candidate) and candidate < float(pos["stop_active"]):
+                                pos["stop_active"] = candidate
+                                pos["stop_moved"] = True
             pending_borrow = 0.0
             if pos["sign"] < 0 and borrow_rate > 0.0 and pos["orig_size"] > 0.0:
                 pending_borrow = (

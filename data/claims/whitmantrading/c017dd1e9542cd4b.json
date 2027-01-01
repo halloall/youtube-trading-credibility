@@ -1,0 +1,97 @@
+{
+  "claim_id": "c017dd1e9542cd4b",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7e5a48b35f1abff3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-30-70-15-stop/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI 30/70 Strategy With a 15% Stop: 343 Trades Tested From 2014",
+  "language": "en",
+  "quoted_text": "came from the stop, and a stop exit cost more than a typical winner made. RSI 30/70 trades on real charts The GE trade is the worst in the test. RSI turned up through 30 at the end of February 2020, the rule bought, and a week later the crash had taken the close under the stop line. The next open was lower still. Did every stock make money with the RSI rule?",
+  "context": "The GE trade is the worst in the test. and a week later the crash had taken the close under the stop line. The next open was lower still.",
+  "asset_class": "equity",
+  "assets": [
+    "GE"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "RSI turned up through 30 at the end of February 2020, the rule bought,",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "came from the stop, and a stop exit cost more than a typical winner made. RSI 30/70 trades on real charts",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 70,
+    "period": null,
+    "raw": [
+      "70 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2025,
+    2063
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The GE trade is the worst in the test.",
+  "context_fill_quotes": {
+    "asset": "The GE trade is the worst in the test."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "The GE trade is the worst in the test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "The GE trade is the worst in the test.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GE",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "indicator_condition",
+        "indicator": "RSI",
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "RSI turned up through 30 at the end of February 2020, the rule bought,"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

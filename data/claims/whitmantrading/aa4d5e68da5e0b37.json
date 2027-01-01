@@ -1,0 +1,86 @@
+{
+  "claim_id": "aa4d5e68da5e0b37",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7e5a48b35f1abff3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-30-70-15-stop/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI 30/70 Strategy With a 15% Stop: 343 Trades Tested From 2014",
+  "language": "en",
+  "quoted_text": "It loads private data caches and local file paths, so it needs a cleaned copy before release the pseudo-code holds every rule it applies. RSI 30/70 costs, counted and not Counted: 0.02% on each buy and each sell. Counted: dividends, which sit inside the adjusted bars. Not counted: spread or slippage past 0.02%, taxes, and interest on cash between RSI trades. From the video",
+  "context": "The RSI trades were valued at every daily close and their dollar results added, not compounded. The fall is a share of a $190,000 account, the peak money in use. The stop did not prevent this one: the crash gapped through it, as the worst-trades table shows. Holding the 20 stocks fell 30.07%, from 12 Feb to the same low. Both lines, as percent returns, are in the RSI 30/70 equity file. RSI 30/70 with a 15% stop, as code The RSI test script is not public yet. It loads private data caches and local file paths, so it needs a cleaned copy before release the pseudo-code holds every rule it applies. RSI 30/70 costs, counted and not Counted: dividends, which sit inside the adjusted bars. Not counted: spread or slippage past 0.02%, taxes, and interest on cash between RSI trades. From the video Michael’s own words, quoted from the captions of “Best RSI Strategy for Swing Trading”: If you buy while it’s still falling, you’re guessing the bottom. Waiting one day for the cross costs a little bit of time, but it saves you from the knife. But the stop reads the close, not the middle of the trading day. So one scary morning doesn’t knock you out of a good trade. Questions people ask Why buy the cross back over 30 instead of the first close under it? A stock can stay under 30 for days while it keeps falling.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Counted: 0.02% on each buy and each sell.",
+  "exit_rule": "Counted: 0.02% on each buy and each sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": "Counted: 0.02% on each buy and each sell. Not counted: spread or slippage past 0.02%, taxes, and interest on cash between RSI trades.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "0.02%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4037,
+    4132
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The RSI trades were valued at every daily close and their dollar results added, not compounded.",
+  "context_fill_quotes": {
+    "timeframe": "The RSI trades were valued at every daily close and their dollar results added, not compounded."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "The RSI trades were valued at every daily close and their dollar results added, not compounded.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "The RSI trades were valued at every daily close and their dollar results added, not compounded.",
+      "window": "bounded_1500",
+      "distance_chars": 545
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

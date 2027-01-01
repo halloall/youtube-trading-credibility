@@ -84,6 +84,9 @@ ALLOWED_ENTRY_BLOCKS = (
     "choppiness",
     "session_vwap_reversion",
     "last_hour_extreme_entry",
+    "efficiency_ratio",
+    "noise_band",
+    "entry_time_window",
 )
 ALLOWED_EXIT_BLOCKS = (
     "close_in_profit",
@@ -131,6 +134,7 @@ ALLOWED_STOP_BLOCKS = (
     "percent_from_entry",
     "swing_trail",
     "entry_minus_atr",
+    "atr_trail",
     "parabolic_sar",
 )
 ALLOWED_TARGET_BLOCKS = ("none", "r_ladder", "swing_level", "percent_target", "range_midpoint")
@@ -514,7 +518,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 _require(_is_int(val) and 1 <= val <= dflt.MONTH_TRADING_DAY_MAX, f"{prefix}.{pname} must be an integer 1..{dflt.MONTH_TRADING_DAY_MAX}")
             hold = block.get("short_hold_bars")
             _require(_is_int(hold) and 1 <= hold <= 250, f"{prefix}.short_hold_bars must be an integer 1..250")
-        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout", "linreg_hook", "pair_flip", "vix_term_entry", "fomc_entry"):
+        elif kind in ("ma_cross", "price_vs_ma", "rsi_threshold", "rsi_cross", "ema_ribbon", "ema_filter", "support_resistance", "breakout", "efficiency_ratio", "noise_band", "entry_time_window", "pullback", "price_action", "ema_vs_past", "rolling_vwap_discount", "demarker", "close_lowest", "williams_r", "bollinger_breakout", "zscore", "momentum_cross", "weekday_pullback", "opening_range_breakout", "linreg_hook", "pair_flip", "vix_term_entry", "fomc_entry"):
             if kind == "ma_cross":
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
                 fast = block.get("fast_period")
@@ -559,6 +563,31 @@ def validate_spec(spec: Any) -> dict[str, Any]:
             elif kind == "breakout":
                 _require(_is_int(block.get("lookback")) and block.get("lookback") >= 1, f"{prefix}.lookback must be a positive integer")
                 _require(block.get("level", "auto") in ("high", "low", "auto"), f"{prefix}.level must be high, low or auto")
+                _require(isinstance(block.get("require_cross", True), bool), f"{prefix}.require_cross must be true or false")
+            elif kind == "efficiency_ratio":
+                _require(_is_int(block.get("period", 20)) and block.get("period", 20) >= 2, f"{prefix}.period must be an integer >= 2")
+                _require(block.get("op") in (">", ">=", "<", "<="), f"{prefix}.op must be >, >=, < or <=")
+                _require(_is_number(block.get("value")) and 0 <= float(block.get("value")) <= 1, f"{prefix}.value must be between 0 and 1")
+            elif kind == "noise_band":
+                _require(_is_int(block.get("sessions", 14)) and block.get("sessions", 14) >= 1, f"{prefix}.sessions must be a positive integer")
+                for tname, tdefault in (("open_time_et", "09:30"), ("close_time_et", "16:00")):
+                    tval = block.get(tname, tdefault)
+                    _require(isinstance(tval, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", tval) is not None, f"{prefix}.{tname} must be HH:MM")
+                open_t = block.get("open_time_et", "09:30")
+                close_t = block.get("close_time_et", "16:00")
+                open_h, open_m = [int(x) for x in open_t.split(":")]
+                close_h, close_m = [int(x) for x in close_t.split(":")]
+                _require(open_h * 60 + open_m < close_h * 60 + close_m, f"{prefix}.open_time_et must be before close_time_et")
+                _require(block.get("relation", "auto") in ("above_upper", "below_lower", "auto"), f"{prefix}.relation is invalid")
+            elif kind == "entry_time_window":
+                for tname, tdefault in (("start_time_et", "09:40"), ("end_time_et", "15:00")):
+                    tval = block.get(tname, tdefault)
+                    _require(isinstance(tval, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", tval) is not None, f"{prefix}.{tname} must be HH:MM")
+                start_t = block.get("start_time_et", "09:40")
+                end_t = block.get("end_time_et", "15:00")
+                start_h, start_m = [int(x) for x in start_t.split(":")]
+                end_h, end_m = [int(x) for x in end_t.split(":")]
+                _require(start_h * 60 + start_m < end_h * 60 + end_m, f"{prefix}.start_time_et must be before end_time_et")
             elif kind == "pullback":
                 _require(block.get("target", "ma") in ("ma", "level"), f"{prefix}.target must be ma or level")
                 _require(block.get("ma_type", "sma") in ("sma", "ema"), f"{prefix}.ma_type must be sma or ema")
@@ -831,6 +860,7 @@ def validate_spec(spec: Any) -> dict[str, Any]:
                 isinstance(time_et, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", time_et) is not None,
                 f"exit[{idx}].time_et must be HH:MM (24-hour New York time)",
             )
+            _require(block.get("execution", "close") in ("close", "open"), f"exit[{idx}].execution must be close or open")
         if block.get("block") == "qullamaggie_manage":
             partial_after_bars = block.get("partial_after_bars", 5)
             partial_fraction = block.get("partial_fraction", 0.5)
@@ -883,6 +913,12 @@ def validate_spec(spec: Any) -> dict[str, Any]:
         )
         atr_method = stop.get("atr_method", "sma")
         _require(atr_method in ALLOWED_ATR_METHODS, f"stop.atr_method must be one of {ALLOWED_ATR_METHODS}")
+    if stop_kind == "atr_trail":
+        atr_period = stop.get("atr_period", 14)
+        _require(_is_int(atr_period) and atr_period >= 1, "stop.atr_period must be a positive integer")
+        _require(_is_number(stop.get("initial_atr_mult")) and float(stop.get("initial_atr_mult")) > 0, "stop.initial_atr_mult must be a positive number")
+        _require(_is_number(stop.get("trail_atr_mult")) and float(stop.get("trail_atr_mult")) > 0, "stop.trail_atr_mult must be a positive number")
+        _require(stop.get("atr_method", "sma") in ALLOWED_ATR_METHODS, f"stop.atr_method must be one of {ALLOWED_ATR_METHODS}")
     if stop_kind == "percent_from_entry":
         pct = stop.get("pct")
         _require(_is_number(pct) and 0 < float(pct) <= 100, "stop.pct must be a positive percent <= 100")

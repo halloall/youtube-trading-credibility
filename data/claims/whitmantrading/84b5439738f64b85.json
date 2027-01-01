@@ -1,0 +1,93 @@
+{
+  "claim_id": "84b5439738f64b85",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "Apple broke out on 1 September 2026. The last down candle before that was 31 August, so that is the block. On 4 September the price came back into it and closed inside. The rule bought on 8 September. Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%. The loss. Microsoft broke out on 5 October 2026, and its block was the candle of 2 October.",
+  "context": "The win. Apple broke out on 1 September 2026. The last down candle before that was 31 August, so that is the block. On 4 September the price came back into it and closed inside. Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.5,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2437,
+    2540
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+  "context_fill_quotes": {
+    "target": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": 5.5,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Three trading days later the stock closed above the target, and the rule sold on 14 September, up 5.5%."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

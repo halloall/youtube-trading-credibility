@@ -1,0 +1,84 @@
+{
+  "claim_id": "1b3788696990dc09",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "6df1bb8f4a07f5d3",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/anchored-vwap-52-week-low/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Anchored VWAP From the 52-Week Low: 1,461 Trades, Few Winners, Big Ones",
+  "language": "en",
+  "quoted_text": "This rule anchors a volume-weighted average price line at a stock's lowest point of the past year. It buys when price closes above that line and sells on the first close back under it. On 20 large US stocks from 2014 to 2026 it made 1,461 trades. Only 28.3% won, yet the total was the largest of the 20-stock tests.",
+  "context": "This rule anchors a volume-weighted average price line at a stock's lowest point of the past year. On 20 large US stocks from 2014 to 2026 it made 1,461 trades. Only 28.3% won, yet the total was the largest of the 20-stock tests.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "It buys when price closes above that line and sells on the first close back under it.",
+  "exit_rule": "It buys when price closes above that line and sells on the first close back under it.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "On 20 large US stocks from 2014 to 2026 it made 1,461 trades. Only 28.3% won, yet the total was the largest of the 20-stock tests.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 461,
+    "period": null,
+    "raw": [
+      "28.3%",
+      "461 trades"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "It buys when price closes above that line"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "and sells on the first close back under it."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

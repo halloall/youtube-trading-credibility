@@ -1,0 +1,89 @@
+{
+  "claim_id": "615bdef600cc8d62",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "4e5bd40ba3eb37f9",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/bollinger-dip-vix-filter/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Bollinger Band Dip With a Fear Filter: 855 Trades on 34 Tech Stocks",
+  "language": "en",
+  "quoted_text": "Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open. NFLX is the trade to learn from. It was bought in early January 2022 on a clean signal. Earnings came on 20 January after the close, and the next open was far under the stop, so the loss was 27.76% and not 15%.",
+  "context": "NFLX is the trade to learn from. Earnings came on 20 January after the close, and the next open was far under the stop, so the loss was 27.76% and not 15%.",
+  "asset_class": "equity",
+  "assets": [
+    "NFLX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "bollinger"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Worst Bollinger dip trades: when the 15% stop was not enough All three hit the stop, and all three lost more than 15%, because a stock that opens under its stop is sold at that open.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 27.76,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "15%",
+      "27.76%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2335,
+    2367
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "NFLX is the trade to learn from.",
+  "context_fill_quotes": {
+    "asset": "NFLX is the trade to learn from."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "NFLX is the trade to learn from.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "NFLX is the trade to learn from.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NFLX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

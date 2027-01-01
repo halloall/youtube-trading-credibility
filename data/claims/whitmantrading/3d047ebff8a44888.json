@@ -1,0 +1,73 @@
+{
+  "claim_id": "3d047ebff8a44888",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "c4892f8c97bfe695",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/month-end-pension-rebalancing/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Month-End Pension Rebalancing Trade: Tested on 10 Sector ETFs Since 2008",
+  "language": "en",
+  "quoted_text": "The month-end trade’s worst drawdown -6.88% from 25 Jun 2008 to 29 Sep 2008, or $6,943, recovered by 28 Oct 2008. Basis: every open fund trade is valued at each daily close, the dollar results are added (not compounded), and the fall is measured on $100,000, the cash needed when all 10 funds are bought in one month. Holding the 10 funds fell much further, -49.82% from 19 May 2008 to 9 Mar 2009.",
+  "context": "Holding the 10 funds fell much further, -49.82% from 19 May 2008 to 9 Mar 2009.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Basis: every open fund trade is valued at each daily close, the dollar results are added (not compounded), and the fall is measured on $100,000, the cash needed when all 10 funds are bought in one month.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The month-end trade’s worst drawdown -6.88% from 25 Jun 2008 to 29 Sep 2008, or $6,943, recovered by 28 Oct 2008.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 6.88,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6.88%",
+      "49.82%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Basis: every open fund trade is valued at each daily close, the dollar results are added (not compounded), and the fall is measured on $100,000, the cash needed when all 10 funds are bought in one month."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

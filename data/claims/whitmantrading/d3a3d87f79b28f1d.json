@@ -1,0 +1,68 @@
+{
+  "claim_id": "d3a3d87f79b28f1d",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "72f63b1564e3c747",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/macd-12-26-5-cross/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "MACD 12/26/5 Crossover Strategy: 3,262 Daily Trades on 20 Stocks",
+  "language": "en",
+  "quoted_text": "This test runs it with no filters at all on daily bars, with one change from the default: a 5-period signal line instead of 9, so crosses come sooner. Every cross up is a buy, every cross down a sell. Figures are as of 11 Nov 2026, the end of this test’s data. Past results do not promise future results. The MACD 12/26/5 rule",
+  "context": "The MACD cross is often the first trading rule people learn. This test runs it with no filters at all on daily bars, with one change from the default: a 5-period signal line instead of 9, so crosses come sooner. Every cross",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "up is a buy, every cross down a sell.",
+  "exit_rule": "up is a buy, every cross down a sell.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "macd"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset, entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

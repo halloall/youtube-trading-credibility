@@ -1,0 +1,87 @@
+{
+  "claim_id": "e9c0843b9f3cdd73",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "3e8b3852b24802f2",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/rsi-divergence/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "RSI Divergence Strategy: 36 Settings Tested on 508 Stocks",
+  "language": "en",
+  "quoted_text": "Wait two days. Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock. Sell at the next open after the first of these: RSI closes above 60, price closes under the second low, or 20 trading days have passed. Step 4 is where many divergence charts cheat. A drawing made afterwards seems to buy at the exact low. In real time that low",
+  "context": "Traders read it as selling that is running out of force. Our RSI divergence page explains all four kinds. The RSI divergence strategy, step by step It uses daily candles and only buys. Find two swing lows. A swing low is a day whose low is the lowest of five days: itself, two before and two after. The second low comes 5 to 60 trading days after the one before it. Price must be lower. The second low is below the first. RSI must be higher. The 14-day RSI on the second low is above its reading on the first, and still under 30. Wait two days. Only then do you know it was a swing low. Buy at the next open, $10,000 a trade, one open trade per stock. Step 4 is where many divergence charts cheat. A drawing made afterwards seems to buy at the exact low. In real time that low needs two more days to be confirmed, and price has often moved by then. Dominion closed with RSI above 60, so the rule sold for a gain of 6.7%. MGM closed under its second low, was sold five trading days after the buy and cost 5.7%. Then it turned up without us. The average win was 8.1% and the average loss 5.1%. Does the divergence add anything? On the years that count, hardly. We ran the rule again with one change: price makes the lower low, RSI is under 30, but RSI is lower too. That is a plain oversold low, with no divergence.",
+  "asset_class": "equity",
+  "assets": [
+    "MGM"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Sell at the next open after the first of these: RSI closes above 60, price closes under the second low, or 20 trading days have passed.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "rsi",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1860,
+    1919
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "MGM closed under its second low, was sold five trading days",
+  "context_fill_quotes": {
+    "asset": "MGM closed under its second low, was sold five trading days"
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "MGM closed under its second low, was sold five trading days",
+      "window": "bounded_1500",
+      "distance_chars": 272
+    }
+  },
+  "rules_normalised": {
+    "asset": "MGM",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

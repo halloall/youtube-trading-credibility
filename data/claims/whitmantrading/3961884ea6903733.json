@@ -1,0 +1,128 @@
+{
+  "claim_id": "3961884ea6903733",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "A newer break replaces an older block. Buy $10,000 of the stock when the market opens the next day. Stop: after a close under the block, sell at the next open. Target: after a close at least three times the planned risk above your buy price, sell at the next open. The planned risk is the distance from the buy price down to the low of the block.",
+  "context": "The chart is daily, and the rule never sells short. Find the last swing high: a day whose high was not beaten in the five days before it or the five days after it. Wait for the break. The stock must close above that high. Each swing high counts once. Mark the block. Go back up to 20 days from the break to the last down candle. The block runs from its low to its high, wicks included. Wait for the first return, for up to 30 trading days. The day’s low must reach the block, and the close must not be under it. A day that closes under the block gives no buy, but the block stays valid. A newer break replaces an older block. Buy $10,000 of the stock when the market opens the next day. Target: after a close at least three times the planned risk above your buy price, sell at the next open. The planned risk is the distance from the buy price down to the low of the block. Time limit: after 20 trading days, sell at the next open. Our definition page marks only the candle’s body. Many traders use the whole candle, so we tested both. The whole candle did better, and its stop is further away. That page also ends a block at the first close under it. We tried this on the best version as a check. It made $34 a trade instead of $33, and all 2,000 random runs still did better. An order block win and an order block loss The win. Apple broke out on 1 September 2026.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy $10,000 of the stock when the market opens the next day.",
+  "exit_rule": "Stop: after a close under the block, sell at the next open.",
+  "stop_rule": null,
+  "target_rule": "Target: after a close at least three times the planned risk above your buy price, sell at the next open.",
+  "risk_rule": "Target: after a close at least three times the planned risk above your buy price, sell at the next open. The planned risk is the distance from the buy price down to the low of the block.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1104,
+    1692
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Buy $10,000 of the stock when the market opens the next day.",
+  "context_fill_quotes": {
+    "entry_condition": "Buy $10,000 of the stock when the market opens the next day.",
+    "target": "Target: after a close at least three times the planned risk above your buy price, sell at the next open.",
+    "timeframe": "Go back up to 20 days from the break to the last down candle."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "Buy $10,000 of the stock when the market opens the next day.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "Target: after a close at least three times the planned risk above your buy price, sell at the next open.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Go back up to 20 days from the break to the last down candle.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "Buy $10,000 of the stock when the market opens the next day.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "Target: after a close at least three times the planned risk above your buy price, sell at the next open.",
+      "window": "bounded_1500",
+      "distance_chars": 2
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Go back up to 20 days from the break to the last down candle.",
+      "window": "bounded_1500",
+      "distance_chars": 362
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Buy $10,000 of the stock when the market opens the next day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Target: after a close at least three times the planned risk above your buy price, sell at the next open."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

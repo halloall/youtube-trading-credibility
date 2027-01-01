@@ -1,0 +1,95 @@
+{
+  "claim_id": "90b5153948888e7c",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "An order block trading strategy buys when price returns to the last down candle before a breakout. Our best version used a stop under that candle and a target of three times the risk. On 508 US stocks from January 2014 to 19 November 2026, it made $33 on each $10,000 trade. Random days made $47. An order block is easy to draw and hard to profit from.",
+  "context": "An order block trading strategy buys when price returns to the last down candle before a breakout. On 508 US stocks from January 2014 to 19 November 2026, it made $33 on each $10,000 trade. Random days made $47.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "An order block trading strategy buys when price returns to the last down candle before a breakout.",
+  "exit_rule": "Our best version used a stop under that candle and a target of three times the risk.",
+  "stop_rule": null,
+  "target_rule": "Our best version used a stop under that candle and a target of three times the risk.",
+  "risk_rule": "Our best version used a stop under that candle and a target of three times the risk.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "An order block trading strategy buys when price returns to the last down candle before a breakout. On 508 US stocks from January 2014 to 19 November 2026, it made $33 on each $10,000 trade.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 0,
+    "period": null,
+    "raw": [
+      "000 trade"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    0,
+    98
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "An order block trading strategy buys when price returns to the last down candle before a breakout.",
+  "context_fill_quotes": {
+    "entry_condition": "An order block trading strategy buys when price returns to the last down candle before a breakout."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "An order block trading strategy buys when price returns to the last down candle before a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "An order block trading strategy buys when price returns to the last down candle before a breakout.",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "order_block",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "An order block trading strategy buys when price returns to the last down candle before a breakout."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

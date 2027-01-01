@@ -1,0 +1,110 @@
+{
+  "claim_id": "f90d1ddb96b6933f",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c8398aa9e014615",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/order-block-retest/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Order Block Trading Strategy: 27,286 Trades Tested",
+  "language": "en",
+  "quoted_text": "The loss. Microsoft broke out on 5 October 2026, and its block was the candle of 2 October. The price returned on 8 October, and the rule bought the next day. It never reached the target. On 2 November it closed under the block, and the rule sold on 3 November, down 3.7%. The planned risk had been 2.8%. Both are close to average.",
+  "context": "The loss. Microsoft broke out on 5 October 2026, and its block was the candle of 2 October. The price returned on 8 October, and the rule bought the next day. On 2 November it closed under the block, and the rule sold on 3 November, down 3.7%. The planned risk had been 2.8%.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The price returned on 8 October, and the rule bought the next day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "The planned risk had been 2.8%.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "The price returned on 8 October, and the rule bought the next day. On 2 November it closed under the block, and the rule sold on 3 November, down 3.7%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.7%",
+      "2.8%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2552,
+    2700
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The price returned on 8 October, and the rule bought the next day.",
+  "context_fill_quotes": {
+    "entry_condition": "The price returned on 8 October, and the rule bought the next day.",
+    "asset": "Microsoft broke out on 5 October 2026, and its block was the candle of 2 October."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The price returned on 8 October, and the rule bought the next day.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "asset": {
+      "field": "assets",
+      "quote": "Microsoft broke out on 5 October 2026, and its block was the candle of 2 October.",
+      "window": "paragraph",
+      "distance_chars": 68
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The price returned on 8 October, and the rule bought the next day.",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "context",
+      "quote": "Microsoft broke out on 5 October 2026, and its block was the candle of 2 October.",
+      "window": "paragraph",
+      "distance_chars": 68
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "The price returned on 8 October, and the rule bought the next day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, exit or stop.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

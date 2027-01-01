@@ -1,0 +1,101 @@
+{
+  "claim_id": "ab374a5d169e66e2",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7d948c98e3b74040",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/finviz-oversold-bounce/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "Oversold Bounce Screen Tested: 1,066 S&P 500 Trades Held 20 Days",
+  "language": "en",
+  "quoted_text": "It buys the five most oversold names and sells each one 20 trading days later. From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time. Verdict: the bounce was real but thin. The screen made 1,066 trades: 638 won and 428 lost after costs, or 59.8% winners.",
+  "context": "This rule screens big US company stocks each evening for beaten-down names that bounced on heavy volume. It buys the five most oversold names and sells each one 20 trading days later. From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Random buys held just as long won 57.3% of the time.",
+  "exit_rule": "It buys the five most oversold names and sells each one 20 trading days later.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "From 2011 to 2026 it made 1,066 trades, and 59.8% closed with a gain. Random buys held just as long won 57.3% of the time.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 66,
+    "period": null,
+    "raw": [
+      "59.8%",
+      "57.3%",
+      "066 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    105,
+    183
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It buys the five most oversold names and sells each one 20 trading days later.",
+  "context_fill_quotes": {
+    "exit": "It buys the five most oversold names and sells each one 20 trading days later."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "It buys the five most oversold names and sells each one 20 trading days later.",
+      "window": "paragraph",
+      "distance_chars": 71
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "It buys the five most oversold names and sells each one 20 trading days later.",
+      "window": "paragraph",
+      "distance_chars": 71
+    }
+  },
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": null,
+      "fraction": null,
+      "text": "and sells each one 20 trading days later."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: timeframe, entry condition.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

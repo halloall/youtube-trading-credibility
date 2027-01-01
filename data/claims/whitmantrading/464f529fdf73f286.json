@@ -1,0 +1,72 @@
+{
+  "claim_id": "464f529fdf73f286",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "fd9a344b7e227e54",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/cci/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "CCI Strategy: 72 Settings Tested Against Random Days",
+  "language": "en",
+  "quoted_text": "A CCI strategy buys when the CCI line climbs back from a deep low and sells when it is high. The usual setting did no better than random days on 508 stocks. A slower one won 73.7% of its trades from January 2021 to 19 November 2026. It made $367 per $10,000, but with no stop.",
+  "context": "The usual setting did no better than random days on 508 stocks. A slower one won 73.7% of its trades from January 2021 to 19 November 2026. It made $367 per $10,000, but with no stop.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "A CCI strategy buys when the CCI line climbs back from a deep low and sells when it is high.",
+  "exit_rule": "A CCI strategy buys when the CCI line climbs back from a deep low and sells when it is high.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "A slower one won 73.7% of its trades from January 2021 to 19 November 2026.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "73.7%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "A CCI strategy buys when the CCI line climbs back from a deep low and sells when it is high."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

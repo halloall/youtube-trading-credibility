@@ -1,0 +1,95 @@
+{
+  "claim_id": "c2c6baa73f8a8975",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "252ff988709c307f",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/ema-9-21-cross-atr-exits/",
+  "published_at": "2026-12-26T00:00:00Z",
+  "title": "9/21 EMA Crossover With ATR Target and Stop: 1,414 Trades Since 2014",
+  "language": "en",
+  "quoted_text": "The slow line needs time to turn, so the exit comes late too. The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the cross-back exit first, because that is where the losers pile up. The 9/21 cross and its ATR distances ATR sizes the exits to the stock. A jumpy stock gets a wide target and a wide stop, a calm one gets narrow ones.",
+  "context": "The 567 trades that hit the target carried the result. If you change one thing in your own test, look at the",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "cross-back exit first, because that is where the losers pile up.",
+  "stop_rule": null,
+  "target_rule": "The 567 trades that hit the target carried the result.",
+  "risk_rule": null,
+  "filters": [
+    "atr"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The 567 trades that hit the target carried the result.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": 567,
+    "period": null,
+    "raw": [
+      "567 trades"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1419,
+    1473
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The 567 trades that hit the target carried the result.",
+  "context_fill_quotes": {
+    "target": "The 567 trades that hit the target carried the result."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "The 567 trades that hit the target carried the result.",
+      "window": "paragraph",
+      "distance_chars": 55
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "The 567 trades that hit the target carried the result.",
+      "window": "paragraph",
+      "distance_chars": 55
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The 567 trades that hit the target carried the result."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}

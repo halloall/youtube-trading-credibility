@@ -1,0 +1,133 @@
+{
+  "claim_id": "318f98f7df63bb70",
+  "channel": "Whitman Trading",
+  "channel_id": "web-whitmantrading",
+  "source_type": "blog",
+  "source_id": "7c16ee59e6d69225",
+  "source_url": "https://whitmantrading.com/research/strategy-tests/fair-value-gap-1-hour/",
+  "published_at": "2026-12-27T00:00:00Z",
+  "title": "Fair Value Gap Trading Strategy: 4,220 Trades Tested",
+  "language": "en",
+  "quoted_text": "A swing low here is a low that is under the three lows before it and not above the three after it. If one candle touches both the stop and the target, the test counts the stop. A win and a loss from the fair value gap test We picked these two because their gaps are tall and easy to see. That also makes both results larger than usual: the average win was 2.3% and the average loss 1.4%.",
+  "context": "The target is twice that distance above the buy price. Cancel the order if it isn’t filled within 24 candles, if an hour opens at or under the stop, or if a candle closes below the last swing low. A newer gap replaces an older one. Get out at the stop or the target. The target counts from the candle after the buy. If neither is hit, sell at the close 35 candles later, which is five trading days. One trade at a time per stock, $10,000 each. Gaps that form while a trade is open are ignored. The rule never sells short. A swing low here is a low that is under the three lows before it and not above the three after it. If one candle touches both the stop and the target, the test counts the stop. We picked these two because their gaps are tall and easy to see. That also makes both results larger than usual: the average win was 2.3% and the average loss 1.4%. Losses came more often, in about six of ten trades. TradingView’s hourly bars differ slightly from the data of our test. With the buy price shown in the JPMorgan picture, the loss would be about 0.02 percentage points bigger. Results by year: the edge faded Each year made less than the one before. In 2026 the rule traded 1,318 times and ended close to zero. Results by stock: 16 of 20 made money Exxon, Walmart and Alphabet made almost half of the total. Oracle shows how much one trade can matter. A single",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "The target is twice that distance above the buy price.",
+  "exit_rule": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "That also makes both results larger than usual: the average win was 2.3% and the average loss 1.4%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 1.4,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2.3%",
+      "1.4%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1285,
+    2322
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The target is twice that distance above the buy price.",
+  "context_fill_quotes": {
+    "entry_condition": "The target is twice that distance above the buy price.",
+    "exit": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+    "timeframe": "TradingView’s hourly bars differ slightly from the data of our test."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "The target is twice that distance above the buy price.",
+      "window": "bounded_1500",
+      "distance_chars": 650
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "TradingView’s hourly bars differ slightly from the data of our test.",
+      "window": "bounded_1500",
+      "distance_chars": 220
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "The target is twice that distance above the buy price.",
+      "window": "bounded_1500",
+      "distance_chars": 650
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "If neither is hit, sell at the close 35 candles later, which is five trading days.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "TradingView’s hourly bars differ slightly from the data of our test.",
+      "window": "bounded_1500",
+      "distance_chars": 220
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "1h",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "price",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "The target is twice that distance above the buy price."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If neither is hit, sell at the close 35 candles later, which is five trading days."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: asset.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": "strict"
+}
