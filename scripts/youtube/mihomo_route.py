@@ -28,7 +28,13 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
+from youtube.constants import (  # noqa: E402
+    PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+    PROXY_AUDIO_TEST_VIDEO_ID,
+)
 from youtube.mihomo import (  # noqa: E402
+    DEFAULT_AUDIO_PROBE_CANDIDATES,
+    DEFAULT_AUDIO_PROBE_SECONDS,
     DEFAULT_CONTROLLER_PORT,
     DEFAULT_LISTENER_PORT_START,
     DEFAULT_MAX_NODES,
@@ -39,10 +45,12 @@ from youtube.mihomo import (  # noqa: E402
     node_key,
     parse_health,
     rank_working_nodes,
+    select_audio_nodes,
     summarize_counts,
     test_nodes,
     update_health,
 )
+from youtube.proxy_pool import test_proxy_audio  # noqa: E402
 from youtube.util import atomic_write_text  # noqa: E402
 
 
@@ -155,6 +163,8 @@ def cmd_start(args: argparse.Namespace) -> int:
     workdir.mkdir(parents=True, exist_ok=True)
     started = time.time()
     health_file = Path(args.health_file) if args.health_file else None
+    if getattr(args, "ytdlp_bin", ""):
+        os.environ["YTDLP_BIN"] = str(args.ytdlp_bin)
     summary: dict[str, Any] = {
         "sources": [],
         "listed": 0,
@@ -166,12 +176,16 @@ def cmd_start(args: argparse.Namespace) -> int:
         "selected_types": {},
         "selected_nodes": [],
         "errors": [],
+        "timings": {},
+        "audio_probe": {},
         "wall_seconds": 0.0,
     }
     _write_proxy_url(workdir, [])
     keep_running = False
     try:
+        fetch_started = time.monotonic()
         nodes, fetch_summary = fetch_clash_lists()
+        summary["timings"]["node_list_seconds"] = round(time.monotonic() - fetch_started, 2)
         summary.update(
             {
                 "sources": fetch_summary.get("sources") or [],
@@ -203,13 +217,57 @@ def cmd_start(args: argparse.Namespace) -> int:
         results: list[dict[str, Any]] = []
         selected: list[dict[str, Any]] = []
         try:
+            test_started = time.monotonic()
             _start_mihomo(binary, workdir, test_config)
             if not _wait_ready(controller_base, "127.0.0.1", args.listen_port, timeout=args.startup_timeout):
                 raise RuntimeError("mihomo test instance did not become ready")
-            results = test_nodes(controller_base, nodes, workers=args.workers)
+            summary["timings"]["test_start_seconds"] = round(time.monotonic() - test_started, 2)
+            results = test_nodes(
+                controller_base,
+                nodes,
+                workers=args.workers,
+                timings=summary["timings"],
+            )
             health = parse_health(health_file) if health_file else {}
             watch_ok = [row for row in results if row.get("watch_ok")]
-            selected = rank_working_nodes(watch_ok, health, max_nodes=args.max_nodes)
+            ranked = rank_working_nodes(watch_ok, health, max_nodes=None)
+            probe_started = time.monotonic()
+
+            def _probe_audio(node: dict[str, Any]) -> dict[str, Any]:
+                _select_global(controller_base, str(node.get("name") or ""))
+                result = test_proxy_audio(
+                    f"http://127.0.0.1:{int(args.listen_port)}",
+                    PROXY_AUDIO_TEST_VIDEO_ID,
+                    timeout=PROXY_AUDIO_TEST_TIMEOUT_SECONDS,
+                )
+                print(
+                    f"mihomo: audio-probe type={str(node.get('type') or '').lower()} "
+                    f"ok={bool(result.get('ok'))} seconds={result.get('seconds')} "
+                    f"reason={result.get('reason') or ''}",
+                    flush=True,
+                )
+                return result
+
+            selection = select_audio_nodes(
+                ranked,
+                health,
+                max_nodes=args.max_nodes,
+                probe_fn=_probe_audio,
+                limit=min(DEFAULT_AUDIO_PROBE_CANDIDATES, len(ranked)) if ranked else 0,
+                time_budget_seconds=DEFAULT_AUDIO_PROBE_SECONDS,
+            )
+            selected = list(selection["selected"])
+            health = selection["health"]
+            summary["timings"]["audio_probe_seconds"] = round(time.monotonic() - probe_started, 2)
+            summary["audio_probe"] = {
+                "candidates": len(ranked),
+                "probed": int(selection["probed"]),
+                "ok": int(selection["ok"]),
+                "proven": int(selection["proven"]),
+                "fallback": bool(selection["fallback"]),
+            }
+            if health_file:
+                update_health(health_file, health)
         finally:
             _stop_process(workdir)
 
@@ -227,7 +285,8 @@ def cmd_start(args: argparse.Namespace) -> int:
             print(
                 f"mihomo: tested {len(results)} unique={summary['unique_nodes']} "
                 f"reached_204={summary['reached_204']} watch_ok={summary['watch_ok']} "
-                f"selected=0; HTTP fallback",
+                f"selected=0 audio_probe={json.dumps(summary['audio_probe'], sort_keys=True)}; "
+                f"HTTP fallback",
                 flush=True,
             )
             return 0
@@ -246,6 +305,7 @@ def cmd_start(args: argparse.Namespace) -> int:
                 listener_ports=listener_ports,
             ),
         )
+        final_started = time.monotonic()
         _start_mihomo(binary, workdir, final_config)
         keep_running = True
         if not _wait_ready(controller_base, "127.0.0.1", args.listen_port, timeout=args.startup_timeout):
@@ -256,7 +316,8 @@ def cmd_start(args: argparse.Namespace) -> int:
             if not _wait_tcp("127.0.0.1", port, timeout=5.0):
                 raise RuntimeError(f"mihomo listener port {port} did not open")
             proxy_urls.append(f"http://127.0.0.1:{int(port)}")
-        health = parse_health(health_file) if health_file else {}
+        summary["timings"]["final_start_seconds"] = round(time.monotonic() - final_started, 2)
+        health = parse_health(health_file) if health_file else health
         selected_nodes = []
         for index, node in enumerate(selected):
             entry = health.get(node_key(node)) or {}
@@ -265,7 +326,8 @@ def cmd_start(args: argparse.Namespace) -> int:
                     "key": node_key(node),
                     "type": str(node.get("type") or "").lower(),
                     "proxy_url": proxy_urls[index],
-                    "recent_success": int(entry.get("successes") or 0) > 0,
+                    "recent_success": int(entry.get("successes") or 0) > 0
+                    or int(entry.get("probe_successes") or 0) > 0,
                 }
             )
         summary["selected_nodes"] = selected_nodes
@@ -276,6 +338,8 @@ def cmd_start(args: argparse.Namespace) -> int:
             f"mihomo: tested {len(results)} unique={summary['unique_nodes']} "
             f"reached_204={summary['reached_204']} watch_ok={summary['watch_ok']} "
             f"selected={len(selected)} per_type={json.dumps(counts['per_type'], sort_keys=True)} "
+            f"audio_probe={json.dumps(summary['audio_probe'], sort_keys=True)} "
+            f"timings={json.dumps(summary['timings'], sort_keys=True)} "
             f"proxy_urls={','.join(proxy_urls)}",
             flush=True,
         )
@@ -336,6 +400,8 @@ def cmd_finish(args: argparse.Namespace) -> int:
                 "selected": summary.get("selected"),
                 "per_type": summary.get("per_type") or {},
                 "selected_types": summary.get("selected_types") or {},
+                "timings": summary.get("timings") or {},
+                "audio_probe": summary.get("audio_probe") or {},
             }
             atomic_write_text(
                 status_file,
@@ -362,6 +428,7 @@ def build_parser() -> argparse.ArgumentParser:
     start.add_argument("--controller-port", type=int, default=DEFAULT_CONTROLLER_PORT, help="Local mihomo controller port")
     start.add_argument("--workers", type=int, default=64, help="Parallel node test workers")
     start.add_argument("--startup-timeout", type=float, default=25.0, help="Seconds to wait for mihomo startup")
+    start.add_argument("--ytdlp-bin", default="", help="yt-dlp executable for the audio capability probe")
     start.set_defaults(func=cmd_start)
 
     stop = sub.add_parser("stop", help="Stop the mihomo process for a workdir")

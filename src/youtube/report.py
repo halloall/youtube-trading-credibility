@@ -376,6 +376,8 @@ def whisper_status_payload(
         "planned_audio_minutes": batch.get("planned_audio_minutes"),
         "predicted_wall_minutes": batch.get("predicted_wall_minutes"),
         "failures_by_reason": dict(batch.get("failures_by_reason") or {}),
+        "audio_download_seconds": float(batch.get("audio_download_seconds") or 0.0),
+        "whisper_seconds": float(batch.get("whisper_seconds") or 0.0),
         "remaining_effective_minutes": batch.get("remaining_effective_minutes"),
     }
 

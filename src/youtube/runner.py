@@ -257,6 +257,8 @@ class Fetcher:
         self.whisper_used = 0
         self.whisper_chars_run = 0
         self.whisper_audio_seconds = 0.0
+        self.whisper_download_seconds = 0.0
+        self.whisper_transcribe_seconds = 0.0
         self.whisper_partial = 0
         self.whisper_model = whisper_model
         self.whisper_compute_type = whisper_compute_type
@@ -1510,6 +1512,7 @@ class Fetcher:
                     self.stop_reason = self.stop_reason or text
                     self.log(f"[webdl] stopped for this run: {text}")
                 else:
+                    fetch_started = time.monotonic()
                     try:
                         audio_path = self.webdl.fetch_audio_file(video_id, workdir)
                     except WebdlError as exc:
@@ -1526,13 +1529,17 @@ class Fetcher:
                         title = str((getattr(self.webdl, "last_result", None) or {}).get("title") or row.get("title") or "")
                         budget.record_call(video_id, "mp3", title, True)
                         used_webdl = True
+                    finally:
+                        self.whisper_download_seconds += max(0.0, time.monotonic() - fetch_started)
             if audio_path is None and self.proxy_pool is not None and not self.proxy_pool.exhausted:
+                proxy_started = time.monotonic()
                 audio_path = self.proxy_pool.download_audio(
                     video_id,
                     workdir,
                     expected_duration=row.get("duration"),
                     deadline=getattr(self, "whisper_download_deadline", None),
                 )
+                self.whisper_download_seconds += max(0.0, time.monotonic() - proxy_started)
                 if audio_path is not None:
                     used_proxy = True
                     used_mihomo = bool(getattr(self.proxy_pool, "last_used_preferred", False))
@@ -1590,7 +1597,9 @@ class Fetcher:
                             message=error_text,
                         )
             if audio_path is None and self.proxy_pool is None and self.webdl is None:
+                direct_started = time.monotonic()
                 audio_path = self.client.download_audio(video_id, workdir)
+                self.whisper_download_seconds += max(0.0, time.monotonic() - direct_started)
             if audio_path is None:
                 return None
             keep_audio = True
@@ -1644,7 +1653,11 @@ class Fetcher:
                 }
                 if start > 0:
                     transcribe_kwargs["start_seconds"] = start
-                result = transcribe_audio(audio_path, workdir, **transcribe_kwargs)
+                transcribe_started = time.monotonic()
+                try:
+                    result = transcribe_audio(audio_path, workdir, **transcribe_kwargs)
+                finally:
+                    self.whisper_transcribe_seconds += max(0.0, time.monotonic() - transcribe_started)
                 raw_chunk = result.get("chunk_seconds")
                 if raw_chunk is not None:
                     chunk_seconds = max(0.0, float(raw_chunk))
@@ -3325,10 +3338,21 @@ def run_backfill(
             consecutive_audio_failures = 0
             rows_started = 0
             wall_cap_stopped = False
-            for qrow in planned:
+            batch_download_seconds = 0.0
+            batch_whisper_seconds = 0.0
+            planned_rows = list(planned)
+            planned_audio_seconds = float(planned_seconds)
+            attempted_ids: set[str] = set()
+            planning_rtf = measured_rtf
+            next_row_index = 0
+            while next_row_index < len(planned_rows):
                 if fetcher.stopped or fetcher.whisper_broken:
                     break
+                qrow = planned_rows[next_row_index]
+                next_row_index += 1
                 vid = str(qrow.get("video_id") or "")
+                if vid in attempted_ids:
+                    continue
                 ch = channels_by_id.get(str(qrow.get("channel_id") or ""))
                 if ch is None:
                     continue
@@ -3337,10 +3361,10 @@ def run_backfill(
                 cached_part = fetcher._load_whisper_part(vid)
                 start_offset = float(cached_part.get("next_start_seconds") or 0.0) if cached_part else 0.0
                 row_remaining = max(0.0, eff_s - start_offset) if eff_value is not None else None
-                remaining_audio = (
-                    max(0.0, audio_budget_seconds - processed_audio) if audio_budget_seconds > 0 else None
+                cap_remaining = (
+                    max(0.0, budget_seconds - processed_audio) if budget_seconds > 0 else None
                 )
-                if remaining_audio is not None and remaining_audio <= 1.0:
+                if cap_remaining is not None and cap_remaining <= 1.0:
                     break
                 elapsed = time.monotonic() - batch_started
                 wall_left = wall_budget_seconds - elapsed if wall_budget_seconds > 0 else None
@@ -3348,7 +3372,7 @@ def run_backfill(
                     wall_cap_stopped = True
                     log(f"[whisper-batch] wall cap reached before {vid} (elapsed {elapsed:.0f}s)")
                     break
-                allowed_audio: float = remaining_audio if remaining_audio is not None else float("inf")
+                allowed_audio: float = cap_remaining if cap_remaining is not None else float("inf")
                 if row_remaining is not None and row_remaining > 0.5:
                     allowed_audio = min(allowed_audio, row_remaining)
                 if wall_left is not None:
@@ -3360,11 +3384,11 @@ def run_backfill(
                         )
                     )
                     download_reserve = 0.0 if has_cached else min(100.0, max(30.0, wall_left * 0.4))
-                    wall_allowed = max(0.0, wall_left - download_reserve) / measured_rtf
+                    wall_allowed = max(0.0, wall_left - download_reserve) / planning_rtf
                     allowed_audio = min(allowed_audio, wall_allowed)
                 chunk_limit: float | None = None
                 if allowed_audio == float("inf"):
-                    predicted_next = eff_s * measured_rtf
+                    predicted_next = eff_s * planning_rtf
                 else:
                     if allowed_audio <= 1.0:
                         if rows_started > 0:
@@ -3375,7 +3399,7 @@ def run_backfill(
                     predicted_next = min(
                         row_remaining if row_remaining is not None and row_remaining > 0.5 else allowed_audio,
                         allowed_audio,
-                    ) * measured_rtf
+                    ) * planning_rtf
                 row_download_deadline: float | None = None
                 if wall_left is not None:
                     remaining = wall_left - predicted_next
@@ -3389,14 +3413,19 @@ def run_backfill(
                     row_download_deadline = time.monotonic() + max(1.0, remaining)
                 rows_started += 1
                 attempts += 1
+                attempted_ids.add(vid)
                 stats[ch.id]["attempts"] += 1
                 before_used = fetcher.whisper_used
                 before_audio = fetcher.whisper_audio_seconds
+                before_download = fetcher.whisper_download_seconds
+                before_whisper = fetcher.whisper_transcribe_seconds
                 fetcher.whisper_download_deadline = row_download_deadline
                 fetcher.whisper_chunk_limit = chunk_limit
                 outcome = fetcher.process_video(vid, ch, cutoff=cutoff)
                 fetcher.whisper_download_deadline = None
                 fetcher.whisper_chunk_limit = None
+                batch_download_seconds += max(0.0, fetcher.whisper_download_seconds - before_download)
+                batch_whisper_seconds += max(0.0, fetcher.whisper_transcribe_seconds - before_whisper)
                 delta_audio = max(0.0, fetcher.whisper_audio_seconds - before_audio)
                 if outcome == "transcript" and fetcher.whisper_used > before_used:
                     videos_done += 1
@@ -3420,8 +3449,55 @@ def run_backfill(
                     break
                 if budget_seconds > 0 and processed_audio >= budget_seconds:
                     break
-                if audio_budget_seconds > 0 and processed_audio >= audio_budget_seconds - 1.0:
-                    break
+                elapsed = time.monotonic() - batch_started
+                if processed_audio > 0 and elapsed > 0:
+                    observed_rtf = elapsed / processed_audio
+                    if observed_rtf > 0:
+                        planning_rtf = max(measured_rtf, observed_rtf)
+                if next_row_index >= len(planned_rows) and not fetcher.stopped and not fetcher.whisper_broken:
+                    wall_left = wall_budget_seconds - elapsed if wall_budget_seconds > 0 else None
+                    if wall_left is not None and wall_left <= 1.0:
+                        wall_cap_stopped = True
+                        log(f"[whisper-batch] wall cap reached after {videos_done} transcripts (elapsed {elapsed:.0f}s)")
+                        break
+                    if wall_left is None or wall_left > 1.0:
+                        remaining_rows = whisper_work_rows(fetcher.catalog)
+                        remaining_cap = (
+                            max(0.0, budget_seconds - processed_audio) if budget_seconds > 0 else 0.0
+                        )
+                        if budget_seconds <= 0 or remaining_cap > 1.0:
+                            skip_ids = transcript_ids | attempted_ids
+                            extra_rows, extra_seconds = plan_whisper_batch(
+                                remaining_rows,
+                                transcript_ids=skip_ids,
+                                channel_ids=channel_ids,
+                                budget_seconds=remaining_cap,
+                                wall_budget_seconds=max(0.0, wall_left or 0.0),
+                                realtime_factor=planning_rtf,
+                            )
+                            if whisper_max_videos > 0:
+                                room = max(0, int(whisper_max_videos) - rows_started)
+                                extra_rows = extra_rows[:room]
+                                extra_seconds = sum(float(whisper_effective_seconds(r) or 0) for r in extra_rows)
+                            if extra_rows:
+                                planned_rows.extend(extra_rows)
+                                planned_audio_seconds += float(extra_seconds)
+                                batch_plan_fields["planned_audio_minutes"] = round(planned_audio_seconds / 60.0, 2)
+                                batch_plan_fields["predicted_wall_minutes"] = round(
+                                    planned_audio_seconds * planning_rtf / 60.0, 2
+                                )
+                                log(
+                                    f"[whisper-batch] window left {max(0.0, wall_left or 0.0):.0f}s: "
+                                    f"extend planning +{len(extra_rows)} videos (live rtf {planning_rtf:.3f})"
+                                )
+                            else:
+                                has_unattempted = any(
+                                    str(r.get("video_id") or "") not in skip_ids
+                                    and str(r.get("channel_id") or "") in channel_ids
+                                    for r in remaining_rows
+                                )
+                                if wall_left is not None and rows_started > 0 and has_unattempted:
+                                    wall_cap_stopped = True
             fetcher.whisper_download_deadline = None
             fetcher.whisper_chunk_limit = None
             wall_seconds = time.monotonic() - batch_started
@@ -3473,6 +3549,8 @@ def run_backfill(
                 "partial_transcripts": fetcher.whisper_partial,
                 "partial_chunks": partial_chunks,
                 "failures_by_reason": dict(sorted(fetcher.whisper_failure_reasons.items())),
+                "audio_download_seconds": round(batch_download_seconds, 2),
+                "whisper_seconds": round(batch_whisper_seconds, 2),
                 "wall_seconds": round(wall_seconds, 1),
                 "wall_minutes": round(wall_seconds / 60.0, 2),
                 "realtime_factor": round(wall_seconds / processed_audio, 3) if processed_audio > 0 else None,
@@ -3489,6 +3567,7 @@ def run_backfill(
             log(
                 f"[whisper-batch] {summary['status']}: videos {videos_done} | partial chunks {partial_chunks} | "
                 f"audio {processed_audio/60:.1f} min | wall {wall_seconds/60:.1f} min | "
+                f"download {batch_download_seconds:.1f}s | whisper {batch_whisper_seconds:.1f}s | "
                 f"realtime {summary['whisper_batch']['realtime_factor']}x | "
                 f"chars {fetcher.whisper_chars_run} | route {route_used} | remaining {len(remaining_rows)} | "
                 f"failures {', '.join(f'{k} {v}' for k, v in sorted(fetcher.whisper_failure_reasons.items())) or 'none'}"

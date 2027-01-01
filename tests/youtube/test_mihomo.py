@@ -12,6 +12,7 @@ import yaml
 
 from youtube.mihomo import (
     AUDIO_PREFERRED_TYPES,
+    DEFAULT_AUDIO_PROBE_CANDIDATES,
     DEFAULT_CONTROLLER_PORT,
     DEFAULT_LISTENER_PORT_START,
     DEFAULT_MAX_NODES,
@@ -26,6 +27,7 @@ from youtube.mihomo import (
     parse_clash_yaml,
     parse_health,
     rank_working_nodes,
+    select_audio_nodes,
     summarize_counts,
     test_nodes as run_node_tests,
     update_health,
@@ -170,7 +172,7 @@ def test_build_config_has_local_mixed_port_no_tun_and_optional_listeners():
     assert AUDIO_PREFERRED_TYPES == {"vless", "ss"}
 
 
-def test_rank_working_nodes_prefers_audio_types_then_recent_success_then_delay():
+def test_rank_working_nodes_prefers_proven_audio_then_ss_then_vless_then_delay():
     nodes = [
         {**_node("vmess-fast", "vmess", "v.example", port=1), "src": "s", "watch_ok": True, "watch_delay": 5, "delay": 5},
         {**_node("vless-nosuccess", "vless", "a.example", port=2), "src": "s", "watch_ok": True, "watch_delay": 100, "delay": 10},
@@ -184,15 +186,151 @@ def test_rank_working_nodes_prefers_audio_types_then_recent_success_then_delay()
         node_key(nodes[1]): {"successes": 0},
     }
     ranked = rank_working_nodes(nodes, health, max_nodes=3)
-    assert [n["name"] for n in ranked] == ["vless-success", "vless-faster", "vless-nosuccess"]
+    assert [n["name"] for n in ranked] == ["vless-success", "ss-ok", "vless-faster"]
     assert all(n["watch_ok"] for n in ranked)
 
     ranked_all = rank_working_nodes(nodes, health, max_nodes=10)
-    assert [n["name"] for n in ranked_all][:3] == ["vless-success", "vless-faster", "vless-nosuccess"]
+    assert [n["name"] for n in ranked_all] == [
+        "vless-success",
+        "ss-ok",
+        "vless-faster",
+        "vless-nosuccess",
+        "vmess-fast",
+    ]
     assert "ss-down" not in [n["name"] for n in ranked_all]
-    assert ranked_all[3]["name"] == "ss-ok"
-    assert ranked_all[-1]["name"] == "vmess-fast"
     assert len(ranked_all) == 5
+    assert [n["name"] for n in rank_working_nodes(nodes, health, max_nodes=None)] == [
+        "vless-success",
+        "ss-ok",
+        "vless-faster",
+        "vless-nosuccess",
+        "vmess-fast",
+    ]
+
+
+def test_rank_working_nodes_demotes_nodes_with_audio_probe_or_run_failures():
+    nodes = [
+        {**_node("ss-clean", "ss", "a.example", port=1), "src": "s", "watch_ok": True, "watch_delay": 80, "delay": 10},
+        {**_node("ss-failed", "ss", "b.example", port=2), "src": "s", "watch_ok": True, "watch_delay": 20, "delay": 5},
+        {**_node("vless-clean", "vless", "c.example", port=3), "src": "s", "watch_ok": True, "watch_delay": 10, "delay": 1},
+        {**_node("ss-proven", "ss", "d.example", port=4), "src": "s", "watch_ok": True, "watch_delay": 300, "delay": 90},
+    ]
+    health = {
+        node_key(nodes[1]): {"probe_failures": 2, "last_probe_reason": "bot_blocked"},
+        node_key(nodes[3]): {"probe_successes": 1, "last_probe_ts": 99.0},
+    }
+    ranked = rank_working_nodes(nodes, health, max_nodes=None)
+    assert [n["name"] for n in ranked] == ["ss-proven", "ss-clean", "vless-clean", "ss-failed"]
+
+
+def test_rank_working_nodes_treats_failure_after_success_as_unproven():
+    nodes = [
+        {**_node("ss-clean", "ss", "a.example", port=1), "src": "s", "watch_ok": True, "watch_delay": 80, "delay": 10},
+        {**_node("ss-stale", "ss", "b.example", port=2), "src": "s", "watch_ok": True, "watch_delay": 20, "delay": 5},
+    ]
+    health = {
+        node_key(nodes[1]): {
+            "successes": 5,
+            "last_success_ts": 1000.0,
+            "failures": 1,
+            "last_failure_ts": 2000.0,
+        }
+    }
+    ranked = rank_working_nodes(nodes, health, max_nodes=None)
+    assert [n["name"] for n in ranked] == ["ss-clean", "ss-stale"]
+
+
+def test_select_audio_nodes_reprobes_stale_proven_node_after_failure():
+    stale = {**_node("ss-stale", "ss", "a.example", port=1), "src": "s", "watch_ok": True}
+    health = {
+        node_key(stale): {
+            "type": "ss",
+            "successes": 5,
+            "last_success_ts": 1000.0,
+            "failures": 1,
+            "last_failure_ts": 2000.0,
+        }
+    }
+    calls: list[str] = []
+
+    def probe(node):
+        calls.append(node["name"])
+        return {"ok": False, "seconds": 1.0, "reason": "bot_blocked"}
+
+    result = select_audio_nodes([stale], health, max_nodes=4, probe_fn=probe, limit=10, now=3000.0)
+    assert calls == ["ss-stale"]
+    assert result["selected"] == [stale]
+    assert result["fallback"] is True
+    assert result["probed"] == 1
+    assert result["ok"] == 0
+    assert health[node_key(stale)]["probe_failures"] == 1
+
+
+def test_select_audio_nodes_keeps_proven_nodes_and_skips_no_audio_nodes():
+    proven = {**_node("ss-proven", "ss", "a.example", port=1), "src": "s", "watch_ok": True}
+    probed_proven = {**_node("ss-probed-proven", "ss", "d.example", port=4), "src": "s", "watch_ok": True}
+    ok_probe = {**_node("ss-probe", "ss", "b.example", port=2), "src": "s", "watch_ok": True}
+    no_audio = {**_node("vless-bad", "vless", "c.example", port=3), "src": "s", "watch_ok": True}
+    health = {
+        node_key(proven): {"type": "ss", "successes": 1, "failures": 0},
+        node_key(probed_proven): {
+            "type": "ss",
+            "probe_successes": 1,
+            "last_probe_ok": True,
+            "last_probe_ts": 500.0,
+        },
+    }
+    calls: list[str] = []
+
+    def probe(node):
+        calls.append(node["name"])
+        if node["name"] == "ss-probe":
+            return {"ok": True, "seconds": 3.2, "bytes": 548362}
+        return {"ok": False, "seconds": 2.0, "error": "Sign in to confirm you are not a bot", "reason": "bot_blocked"}
+
+    result = select_audio_nodes(
+        [proven, ok_probe, no_audio], health, max_nodes=3, probe_fn=probe, limit=10, now=1234.0
+    )
+    assert [n["name"] for n in result["selected"]] == ["ss-proven", "ss-probe"]
+    assert calls == ["ss-probe", "vless-bad"]
+    assert result["fallback"] is False
+    assert result["probed"] == 2
+    assert result["ok"] == 1
+    assert result["proven"] == 1
+    saved = result["health"]
+    assert saved[node_key(proven)]["successes"] == 1
+    assert saved[node_key(ok_probe)]["probe_successes"] == 1
+    assert saved[node_key(ok_probe)]["last_probe_ts"] == 1234.0
+    assert saved[node_key(no_audio)]["probe_failures"] == 1
+    assert saved[node_key(no_audio)]["last_probe_reason"] == "bot_blocked"
+    assert "http://127.0.0.1" not in json.dumps(saved)
+    result2 = select_audio_nodes(
+        [probed_proven], health, max_nodes=1, probe_fn=probe, limit=10, now=1300.0
+    )
+    assert result2["selected"] == [probed_proven]
+    assert result2["proven"] == 1
+    assert result2["probed"] == 0
+    assert calls == ["ss-probe", "vless-bad"]
+
+
+def test_select_audio_nodes_respects_probe_limit_and_falls_back_to_ranked_watch_ok():
+    nodes = [
+        {**_node(f"vless-{i}", "vless", f"n{i}.example", port=i + 1), "src": "s", "watch_ok": True}
+        for i in range(4)
+    ]
+    calls: list[str] = []
+
+    def probe(node):
+        calls.append(node["name"])
+        return {"ok": False, "seconds": 1.0, "reason": "bot_blocked", "error": "bot check"}
+
+    result = select_audio_nodes(nodes, {}, max_nodes=2, probe_fn=probe, limit=3, now=50.0)
+    assert [n["name"] for n in result["selected"]] == ["vless-0", "vless-1"]
+    assert calls == ["vless-0", "vless-1", "vless-2"]
+    assert result["fallback"] is True
+    assert result["probed"] == 3
+    assert result["ok"] == 0
+    assert DEFAULT_AUDIO_PROBE_CANDIDATES >= 4
 
 
 def test_health_update_from_log_counts_only_selected_proxy_urls():
@@ -277,7 +415,10 @@ def test_test_nodes_runs_watch_stage_only_for_204_passed_nodes():
             return {"ok": name == "a", "delay": 20}
         raise AssertionError(f"unexpected URL {url}")
 
-    results = run_node_tests("http://127.0.0.1:9090", nodes, workers=4, probe_fn=probe)
+    timings: dict[str, float] = {}
+    results = run_node_tests("http://127.0.0.1:9090", nodes, workers=4, probe_fn=probe, timings=timings)
+    assert timings["probe_204_seconds"] >= 0.0
+    assert timings["watch_probe_seconds"] >= 0.0
     assert [r["name"] for r in results] == ["a", "b", "c"]
     assert results[0]["reached_204"] is True and results[0]["watch_ok"] is True
     assert results[0]["delay"] == 10 and results[0]["watch_delay"] == 20
@@ -319,6 +460,13 @@ def test_finish_merges_status_and_updates_health_without_node_secrets(tmp_path):
         "selected_nodes": [
             {"key": "k1", "type": "vless", "proxy_url": "http://127.0.0.1:7890", "recent_success": False}
         ],
+        "timings": {
+            "node_list_seconds": 2.0,
+            "probe_204_seconds": 5.0,
+            "watch_probe_seconds": 6.0,
+            "audio_probe_seconds": 4.0,
+        },
+        "audio_probe": {"candidates": 3, "probed": 2, "ok": 1, "proven": 1, "fallback": False},
     }
     (workdir / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
     run_log = tmp_path / "run.log"
@@ -361,6 +509,8 @@ def test_finish_merges_status_and_updates_health_without_node_secrets(tmp_path):
     assert route["selected"] == 1
     assert route["per_type"]["vless"]["selected"] == 1
     assert route["selected_types"] == {"vless": 1}
+    assert route["timings"]["probe_204_seconds"] == 5.0
+    assert route["audio_probe"]["ok"] == 1
     serialized = json.dumps(result)
     assert "http://127.0.0.1:7890" not in serialized
     assert "selected_nodes" not in route

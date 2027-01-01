@@ -298,11 +298,14 @@ def test_wall_window_cap_sizes_batch_from_measured_rtf_and_resumes(tmp_path, mon
     rows = [_row(f"vid{i}", duration=120) for i in range(5)]
     channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
     (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 0.5}), encoding="utf-8")
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
     calls: list[str] = []
 
     def fake_transcribe(audio_path, workdir, **kwargs):
         stem = Path(audio_path).stem
         calls.append(stem)
+        clock["now"] += 60.0  # 120 s audio at 0.5 rtf uses 60 s wall
         return _fake_result(f"text {stem}", transcribed_seconds=120.0)
 
     monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
@@ -331,6 +334,66 @@ def test_wall_window_cap_sizes_batch_from_measured_rtf_and_resumes(tmp_path, mon
     assert exit_code2 == 0
     assert calls == ["vid3", "vid4"]
     assert summary2["whisper_batch"]["remaining"] == 0
+
+
+def test_wall_window_extends_batch_when_observed_speed_beats_stored_rtf(tmp_path, monkeypatch):
+    rows = [_row(f"vid{i}", duration=60) for i in range(5)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    # Stored planning factor makes the first plan only 3 rows for 3 min wall.
+    (tmp_path / "whisper_status.json").write_text(json.dumps({"realtime_factor": 1.0}), encoding="utf-8")
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
+    calls: list[str] = []
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        stem = Path(audio_path).stem
+        calls.append(stem)
+        clock["now"] += 10.0  # measured 0.167x: much faster than stored 1.0x
+        return _fake_result(f"text {stem}", transcribed_seconds=60.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+
+    summary, exit_code = _run(
+        tmp_path, channels_file, whisper_max_wall_minutes=3.0, whisper_max_audio_minutes=90.0, resume=True
+    )
+    assert exit_code == 0
+    assert calls == ["vid0", "vid1", "vid2", "vid3", "vid4"]
+    batch = summary["whisper_batch"]
+    assert batch["videos_done"] == 5
+    assert batch["remaining"] == 0
+    assert batch["planned_audio_minutes"] == 5.0
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["videos_done"] == 5
+    assert status["planned_audio_minutes"] == 5.0
+
+
+def test_whisper_batch_reports_download_and_whisper_stage_seconds(tmp_path, monkeypatch):
+    rows = [_row("vidTime", duration=60)]
+    channels_file, client = _setup_backfill(tmp_path, monkeypatch, rows)
+    clock = {"now": 1000.0}
+    monkeypatch.setattr(runner_mod.time, "monotonic", lambda: clock["now"])
+    original_download = client.download_audio
+
+    def slow_download(video_id, workdir):
+        clock["now"] += 1.5
+        return original_download(video_id, workdir)
+
+    client.download_audio = slow_download
+
+    def fake_transcribe(audio_path, workdir, **kwargs):
+        clock["now"] += 2.0
+        return _fake_result("timed text", transcribed_seconds=60.0)
+
+    monkeypatch.setattr(runner_mod, "transcribe_audio", fake_transcribe)
+
+    summary, exit_code = _run(tmp_path, channels_file)
+    assert exit_code == 0
+    batch = summary["whisper_batch"]
+    assert batch["audio_download_seconds"] == pytest.approx(1.5)
+    assert batch["whisper_seconds"] == pytest.approx(2.0)
+    status = json.loads((tmp_path / "whisper_status.json").read_text(encoding="utf-8"))
+    assert status["audio_download_seconds"] == pytest.approx(1.5)
+    assert status["whisper_seconds"] == pytest.approx(2.0)
 
 
 def test_small_wall_window_splits_row_into_chunks_and_resumes(tmp_path, monkeypatch):
@@ -807,6 +870,7 @@ def test_backfill_workflow_runs_mihomo_route_for_whisper_only():
     assert "proxy_url.txt" in start["run"] and "$GITHUB_OUTPUT" in start["run"]
     assert "github.event_name == 'schedule'" in start["if"]
     assert "inputs.source == 'whisper'" in start["if"]
+    assert '--ytdlp-bin "$HOME/.cache/yt-dlp/yt-dlp"' in start["run"]
 
     backfill = next(step for step in steps if step.get("id") == "run")
     assert backfill["env"]["YOUTUBE_MIHOMO_PROXY"] == "${{ steps.mihomo.outputs.proxy_url }}"

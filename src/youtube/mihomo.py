@@ -63,10 +63,10 @@ MIHOMO_SOURCES: tuple[dict[str, str], ...] = (
 )
 
 AUDIO_TYPE_PRIORITY = {
-    "vless": 0,
     "ss": 0,
-    "vmess": 1,
-    "trojan": 1,
+    "vless": 1,
+    "vmess": 2,
+    "trojan": 2,
 }
 AUDIO_PREFERRED_TYPES = {"vless", "ss"}
 YOUTUBE_204_URL = "https://www.youtube.com/generate_204"
@@ -75,6 +75,8 @@ DEFAULT_MIXED_PORT = 7890
 DEFAULT_CONTROLLER_PORT = 9090
 DEFAULT_LISTENER_PORT_START = 17891
 DEFAULT_MAX_NODES = 4
+DEFAULT_AUDIO_PROBE_CANDIDATES = 24
+DEFAULT_AUDIO_PROBE_SECONDS = 120.0
 SUPPORTED_TYPES = {
     "ss",
     "ssr",
@@ -263,28 +265,56 @@ def build_config(
     return yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=100000)
 
 
+def _node_proven_now(entry: dict[str, Any]) -> bool:
+    """True when the node has an audio success not followed by a newer failure."""
+    successes = int(entry.get("successes") or 0)
+    probe_successes = int(entry.get("probe_successes") or 0)
+    if successes <= 0 and probe_successes <= 0:
+        return False
+    last_success = float(entry.get("last_success_ts") or 0.0)
+    if entry.get("last_probe_ok"):
+        last_success = max(last_success, float(entry.get("last_probe_ts") or 0.0))
+    last_failure = float(entry.get("last_failure_ts") or 0.0)
+    if entry.get("last_probe_ok") is False:
+        last_failure = max(last_failure, float(entry.get("last_probe_ts") or 0.0))
+    return last_failure <= last_success
+
+
 def rank_working_nodes(
     watch_ok: list[dict[str, Any]],
     health: dict[str, Any],
     *,
-    max_nodes: int = DEFAULT_MAX_NODES,
+    max_nodes: int | None = DEFAULT_MAX_NODES,
 ) -> list[dict[str, Any]]:
-    """Rank watch-ok nodes: VLESS/SS first, recent successes first, then watch delay."""
+    """Rank watch-ok nodes: proven audio nodes first, then SS, VLESS, others, then delay.
+
+    Nodes with recorded audio download or probe successes stay at the top across
+    runs until a newer failure.  Nodes with recorded failures or failed audio
+    probes are demoted.  Pass ``max_nodes=None`` to get the full ranked list.
+    """
     health = health if isinstance(health, dict) else {}
     working = [node for node in watch_ok if node.get("watch_ok")]
-    cap = max(0, int(max_nodes))
 
     def sort_key(node: dict[str, Any]) -> tuple:
         typ = str(node.get("type") or "").lower()
         entry = health.get(node_key(node)) or {}
+        if not isinstance(entry, dict):
+            entry = {}
         successes = int(entry.get("successes") or 0)
+        probe_successes = int(entry.get("probe_successes") or 0)
+        failures = int(entry.get("failures") or 0)
+        probe_failures = int(entry.get("probe_failures") or 0)
+        proven = 0 if _node_proven_now(entry) else 1
         last_success = float(entry.get("last_success_ts") or 0.0)
+        if entry.get("last_probe_ok"):
+            last_success = max(last_success, float(entry.get("last_probe_ts") or 0.0))
         watch_delay = node.get("watch_delay")
         delay = node.get("delay")
         return (
+            proven,
+            failures + probe_failures,
+            -(successes + probe_successes),
             AUDIO_TYPE_PRIORITY.get(typ, 2),
-            0 if successes > 0 else 1,
-            -successes,
             -last_success,
             float(watch_delay) if watch_delay is not None else 10**9,
             float(delay) if delay is not None else 10**9,
@@ -292,7 +322,127 @@ def rank_working_nodes(
         )
 
     working.sort(key=sort_key)
-    return working[:cap]
+    if max_nodes is None:
+        return working
+    return working[: max(0, int(max_nodes))]
+
+
+def record_audio_probe(
+    health: dict[str, Any],
+    node: dict[str, Any],
+    result: dict[str, Any],
+    *,
+    now: float | None = None,
+) -> dict[str, Any]:
+    """Record one audio-capability probe result in the node health map."""
+    target = health if isinstance(health, dict) else {}
+    key = node_key(node)
+    typ = str(node.get("type") or "").lower()
+    entry = target.get(key)
+    if not isinstance(entry, dict):
+        entry = {"type": typ, "successes": 0, "failures": 0}
+    entry["type"] = typ or str(entry.get("type") or "")
+    stamp = float(now if now is not None else time.time())
+    result = result if isinstance(result, dict) else {"ok": bool(result)}
+    if result.get("ok"):
+        entry["probe_successes"] = int(entry.get("probe_successes") or 0) + 1
+        entry["last_probe_ts"] = stamp
+        entry["last_probe_ok"] = True
+        entry.pop("last_probe_reason", None)
+    else:
+        entry["probe_failures"] = int(entry.get("probe_failures") or 0) + 1
+        entry["last_probe_ts"] = stamp
+        entry["last_probe_ok"] = False
+        reason = str(result.get("reason") or result.get("error") or "other").strip() or "other"
+        entry["last_probe_reason"] = reason[:160]
+    target[key] = entry
+    return target
+
+
+def select_audio_nodes(
+    ranked_watch_ok: list[dict[str, Any]],
+    health: dict[str, Any],
+    *,
+    max_nodes: int,
+    probe_fn: Callable[[dict[str, Any]], dict[str, Any]],
+    limit: int = DEFAULT_AUDIO_PROBE_CANDIDATES,
+    time_budget_seconds: float | None = None,
+    now: float | None = None,
+) -> dict[str, Any]:
+    """Select audio-capable nodes from the ranked watch-ok list.
+
+    Nodes currently proven by a real audio download or probe success are kept
+    without a new probe.  Other nodes get one real audio probe (``probe_fn``) in
+    rank order, up to ``limit`` probes; only audio-capable probes are selected.
+    Every probe updates the health map.  When no node passes and
+    ``ranked_watch_ok`` is not empty, the top ranked watch-ok nodes are used as
+    fallback.
+    """
+    max_count = max(0, int(max_nodes))
+    health_state = health if isinstance(health, dict) else {}
+    ranked = [node for node in (ranked_watch_ok or []) if node.get("watch_ok")]
+    selected: list[dict[str, Any]] = []
+    probes: list[dict[str, Any]] = []
+    proven = 0
+    probed = 0
+    ok_count = 0
+    probe_budget = max(0, int(limit))
+    probe_started = time.monotonic()
+    for node in ranked:
+        if max_count <= 0 or len(selected) >= max_count:
+            break
+        entry = health_state.get(node_key(node))
+        entry = entry if isinstance(entry, dict) else {}
+        if _node_proven_now(entry):
+            selected.append(node)
+            proven += 1
+            continue
+        if probed >= probe_budget:
+            continue
+        if (
+            time_budget_seconds is not None
+            and probed > 0
+            and time.monotonic() - probe_started >= float(time_budget_seconds)
+        ):
+            break
+        probed += 1
+        try:
+            result = probe_fn(node)
+        except Exception as exc:  # noqa: BLE001 - one probe failure must not stop selection
+            result = {
+                "ok": False,
+                "error": f"{type(exc).__name__}: {str(exc)[:160]}",
+                "reason": "other",
+            }
+        if not isinstance(result, dict):
+            result = {"ok": bool(result)}
+        record_audio_probe(health_state, node, result, now=now)
+        ok = bool(result.get("ok"))
+        probes.append(
+            {
+                "key": node_key(node),
+                "type": str(node.get("type") or "").lower(),
+                "ok": ok,
+                "seconds": result.get("seconds"),
+                "reason": "" if ok else str(result.get("reason") or "other")[:160],
+            }
+        )
+        if ok:
+            ok_count += 1
+            selected.append(node)
+    fallback = False
+    if not selected and ranked and max_count > 0:
+        selected = ranked[:max_count]
+        fallback = True
+    return {
+        "selected": selected,
+        "probes": probes,
+        "health": health_state,
+        "fallback": fallback,
+        "probed": probed,
+        "ok": ok_count,
+        "proven": proven,
+    }
 
 
 def parse_health(path: str | Path) -> dict[str, Any]:
@@ -426,6 +576,7 @@ def test_nodes(
     delay_timeout_ms: int = 3000,
     watch_timeout_ms: int = 6000,
     probe_fn: Callable[[str, str, str, int], dict[str, Any]] | None = None,
+    timings: dict[str, float] | None = None,
 ) -> list[dict[str, Any]]:
     """Two-stage node test: YouTube 204, then watch page only for 204-ok nodes."""
     probe = probe_fn or probe_node_delay
@@ -438,6 +589,9 @@ def test_nodes(
         item["watch_ok"] = False
         results.append(item)
     if not results:
+        if timings is not None:
+            timings.setdefault("probe_204_seconds", 0.0)
+            timings.setdefault("watch_probe_seconds", 0.0)
         return results
 
     def run_one(index: int, url: str, timeout_ms: int) -> dict[str, Any]:
@@ -447,8 +601,11 @@ def test_nodes(
             return {"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
 
     pool_size = max(1, int(workers))
+    stage1_started = time.monotonic()
     with ThreadPoolExecutor(max_workers=pool_size) as executor:
         stage1 = list(executor.map(lambda idx: run_one(idx, YOUTUBE_204_URL, delay_timeout_ms), range(len(results))))
+    if timings is not None:
+        timings["probe_204_seconds"] = round(time.monotonic() - stage1_started, 2)
     passed: list[int] = []
     for index, response in enumerate(stage1):
         if response.get("ok"):
@@ -456,10 +613,15 @@ def test_nodes(
             results[index]["delay"] = response.get("delay")
             passed.append(index)
     if passed:
+        stage2_started = time.monotonic()
         with ThreadPoolExecutor(max_workers=min(pool_size, max(1, len(passed)))) as executor:
             stage2 = list(executor.map(lambda idx: run_one(idx, WATCH_PROBE_URL, watch_timeout_ms), passed))
+        if timings is not None:
+            timings["watch_probe_seconds"] = round(time.monotonic() - stage2_started, 2)
         for index, response in zip(passed, stage2):
             if response.get("ok"):
                 results[index]["watch_ok"] = True
                 results[index]["watch_delay"] = response.get("delay")
+    elif timings is not None:
+        timings["watch_probe_seconds"] = 0.0
     return results
