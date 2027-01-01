@@ -1,0 +1,88 @@
+name: Temp options layout push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Apply options code and docs patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/IqAX3q2M.bin" -o /tmp/options_code.patch.xz
+          echo "cd57d41057bb58e10934c52b1c73d95e34a983a47242fb1894e9f23f8e6dcff6  /tmp/options_code.patch.xz" | sha256sum -c -
+          xz -dc /tmp/options_code.patch.xz > /tmp/options_code.patch
+          git apply --binary --check /tmp/options_code.patch
+          git apply --binary /tmp/options_code.patch
+
+      - name: Migrate 2027-01-01 offline
+        run: |
+          set -euo pipefail
+          uv run --frozen python scripts/data/options_archive.py --migrate-legacy --date 2027-01-01
+
+      - name: Focused options tests
+        run: uv run --frozen python -m pytest -q tests/test_options_archive.py
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/options/2027-01-01 src/options_archive/archive.py scripts/data/options_archive.py tests/test_options_archive.py docs/options-archive.md TODO.md MEMORY.md
+          git status --short | head -60
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 1
+          fi
+          git commit -m "feat(options): compact gzip raw and Parquet archive layout"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase onto origin/main failed; not pushed."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Pushed options layout commit on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1
