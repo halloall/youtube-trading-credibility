@@ -680,7 +680,8 @@ def test_fallback_order_both_audio_sources_fail_leaves_no_row(tmp_path, monkeypa
     assert budget.run_requests == 1
     from youtube.webdl import load_usage
 
-    call = load_usage(data_dir)["months"]["2026-12"]["calls"][0]
+    current_month = datetime.now(timezone.utc).strftime("%Y-%m")
+    call = load_usage(data_dir)["months"][current_month]["calls"][0]
     assert call["success"] is False
 
 

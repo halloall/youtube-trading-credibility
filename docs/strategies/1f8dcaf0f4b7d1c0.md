@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long AAPL 1d: Entry: Buy when price is below its 30-day moving average.; Stop: Default interpretation: stop at the signal bar low when the claim gives no numeric stop.; Target: none; Exit: Sell when price closes above its 30-day moving average.
 - **Channel:** PyQuant News
+- **Creator:** PyQuant News
+- **Source URL:** https://www.pyquantnews.com/free-python-resources/guide-to-quantitative-trading-strategies-and-backtesting
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (stop).
 - **Source:** [PyQuant News: Guide to Quantitative Trading Strategies and Backtesting](https://www.pyquantnews.com/free-python-resources/guide-to-quantitative-trading-strategies-and-backtesting) (blog), published 2026-03-30T03:37:34Z
 - **Claim quote (stored):** "Case Study: Backtesting a Mean Reversion Strategy To illustrate the process of backtesting, let’s consider a simple mean reversion strategy. The strategy involves buying a stock when its price is below its 30-day moving average and selling when the price is above its 30-day moving average. Step-by-Step Backtesting Process"
 
@@ -46,6 +50,12 @@ Other plain-default notes:
 - Default interpretation: stop at the signal bar low when the claim gives no numeric stop.
 - Default interpretation: the claim gives no entry timing or stop, so entry is at the next open and the stop is the signal-bar low.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Stop:** missing — creator did not state a stop or invalidation level.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

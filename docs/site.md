@@ -151,17 +151,20 @@ stays plain text. The "Strategies by family" section prints the engine block
 fields of the best row in each family, so the family name and the rule shape
 stay visible together.
 
-## Page counts (2026-12-31 build)
+## Page counts (2027-01-01 build, claim-card writer pass)
 
-- Part 1: **42 pages** = `creators.html` + `creators/ranking.html` +
-  `creators/forward-audit.html` + `creators/evidence-gaps.html` + 38 creator
+- Part 1: **43 pages** = `creators.html` + `creators/ranking.html` +
+  `creators/forward-audit.html` + `creators/evidence-gaps.html` + 39 creator
   pages (`channels/*.html`).
-- Part 2: **375 pages** = `strategies.html` + 276 rule-card pages
-  (`strategies/<id>.html`, including the 155 tested done strategies) +
-  `strategies/index.html` (rule card list) + 97 family pages
-  (`strategies/families/<family_id>.html`).
-- Whole site: **1,167 HTML pages**, including `index.html`, `methods.html`,
-  374 claim pages and 374 spec pages.
+- Part 2: **14,155 pages** = `strategies.html` + 14,046 rule-card pages
+  (`strategies/<id>.html`, including the 190 tested done strategies, 211
+  blocked cards and 13,641 card-only claim cards) + `strategies/index.html`
+  (rule card list) + 106 family pages (`strategies/families/<family_id>.html`)
+  + `strategies/what-survives.html`.
+- Whole site: **15,009 HTML pages**, including `index.html`, `methods.html`,
+  404 claim pages and 404 spec pages.
+- Card-only hex cards get no claim/spec page links because those pages do not
+  exist; the legacy non-hex MACD card links are left as they were.
 
 ## Litmustrade cross-check page
 

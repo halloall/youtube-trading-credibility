@@ -120,6 +120,6 @@ def test_no_result_files_or_state_changes_for_missing_series_cards():
     assert scorecards["multiple_testing_attempts"] == 190
     index = (ROOT / "docs" / "strategies" / "index.md").read_text(encoding="utf-8")
     assert (
-        "Total cards: 290 (190 done, 0 ready/pending backtest, 98 blocked, "
-        "2 no signal, 0 card only)." in index
+        "Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, "
+        "2 no signal, 13641 card only)." in index
     )

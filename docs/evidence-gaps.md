@@ -12,11 +12,11 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Too little evidence channels | 32 |
 | Extracted claims (tracked channels) | 14036 |
 | Testable claims extracted | 854 |
-| Claims with a rule card (markdown cards) | 290 |
+| Claims with a rule card (markdown cards) | 403 |
 | Rule cards that produced a counted tested result | 129 |
-| Blocked rule cards (markdown cards) | 98 |
+| Blocked rule cards (markdown cards) | 211 |
 | Blocked specs (all blocked rule units) | 212 |
-| Blocked specs without a markdown card page | 114 |
+| Blocked specs without a markdown card page | 1 |
 | Channels with 2 counted rules (1 rule short of 3) | 9 |
 | Channels with 1 counted rule (2 rules short) | 2 |
 | Channels with 0 counted rules (3 rules short) | 21 |
@@ -142,30 +142,30 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | Channel | Gate | Label | Extracted claims | Testable claims | Claims with rule card | Counted tested results | Blocked rule cards | Blocked specs | Partly testable (one field short) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Ali Casey \| StatOasis | Main | gray | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
-| PyQuant News | Main | black | 965 | 28 | 26 | 9 | 1 | 3 | 134 |
-| Quantified Strategies | Main | black | 1223 | 135 | 129 | 50 | 52 | 59 | 219 |
-| Financial Wisdom | Too little evidence | gray | 275 | 4 | 2 | 2 | 0 | 2 | 13 |
+| PyQuant News | Main | black | 965 | 28 | 28 | 9 | 3 | 3 | 134 |
+| Quantified Strategies | Main | black | 1223 | 135 | 136 | 50 | 59 | 59 | 219 |
+| Financial Wisdom | Too little evidence | gray | 275 | 4 | 4 | 2 | 2 | 2 | 13 |
 | Rayner Teo | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | LiberatedStockTrader | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Project Trade | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Algorithmic Trading With Jeff Swanson | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| 投机实验室 | Main | black | 1664 | 544 | 73 | 30 | 31 | 79 | 125 |
+| 投机实验室 | Main | black | 1664 | 544 | 121 | 30 | 79 | 79 | 125 |
 | Critical Trading | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| Algomatic Trading Database | Main | black | 409 | 34 | 7 | 5 | 1 | 8 | 25 |
+| Algomatic Trading Database | Main | black | 409 | 34 | 14 | 5 | 8 | 8 | 25 |
 | 美股大数据 | Too little evidence | gray | 63 | 0 | 0 | 0 | 0 | 0 | 6 |
 | Swing Trading and Coffee | Too little evidence | gray | 257 | 0 | 0 | 0 | 0 | 0 | 17 |
 | Day Trading Geek | Too little evidence | gray | 442 | 0 | 0 | 0 | 0 | 0 | 31 |
 | Pursuit of Edge | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| The Rumers | Main | black | 1866 | 45 | 25 | 8 | 12 | 36 | 218 |
+| The Rumers | Main | black | 1866 | 45 | 48 | 8 | 35 | 36 | 218 |
 | The Algorithmic Advantage | Too little evidence | gray | 360 | 2 | 2 | 1 | 0 | 0 | 20 |
 | Jonee de Leon | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| 已泰 | Too little evidence | gray | 2744 | 9 | 2 | 2 | 0 | 6 | 157 |
+| 已泰 | Too little evidence | gray | 2744 | 9 | 8 | 2 | 6 | 6 | 157 |
 | Trading to Freedom | Too little evidence | gray | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
-| 罗尼交易指南 | Main | black | 623 | 30 | 4 | 3 | 0 | 15 | 185 |
+| 罗尼交易指南 | Main | black | 623 | 30 | 19 | 3 | 15 | 15 | 185 |
 | Laofeng Trading | Too little evidence | gray | 281 | 0 | 0 | 0 | 0 | 0 | 28 |
-| Trade with Pat | Too little evidence | gray | 197 | 1 | 0 | 0 | 0 | 1 | 12 |
+| Trade with Pat | Too little evidence | gray | 197 | 1 | 1 | 0 | 1 | 1 | 12 |
 | 布欧的量化日记 | Too little evidence | gray | 25 | 0 | 0 | 0 | 0 | 0 | 2 |
-| The Inner Circle Trader | Too little evidence | gray | 2290 | 3 | 1 | 0 | 1 | 3 | 296 |
+| The Inner Circle Trader | Too little evidence | gray | 2290 | 3 | 3 | 0 | 3 | 3 | 296 |
 | Simple Swing Trading | Too little evidence | gray | 119 | 0 | 0 | 0 | 0 | 0 | 2 |
 | 罗尼的图表 | Too little evidence | gray | 13 | 0 | 0 | 0 | 0 | 0 | 1 |
 | HangukQuant Research | Too little evidence | gray | 73 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -180,9 +180,9 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **14036** | **854** | **290** | **129** | **98** | **212** | **1498** |
+| **Total** | | | **14036** | **854** | **403** | **129** | **211** | **212** | **1498** |
 
-Note: the repo has 404 specs on tracked channels: 190 done (of which 129 counted tested results), 2 no signal and 212 blocked. The 290 markdown rule cards split into done/blocked/no-signal; 98 blocked cards plus 114 blocked specs without a card page make the 212 blocked specs below.
+Note: the repo has 404 specs on tracked channels: 190 done (of which 129 counted tested results), 2 no signal and 212 blocked. The 403 markdown rule cards split into done/blocked/no-signal; 211 blocked cards plus 1 blocked specs without a card page make the 212 blocked specs below.
 
 ## Blocked rule cards by reason
 
@@ -190,19 +190,19 @@ Reason groups use the headings and review wording already in `docs/backtest-stat
 
 | Reason group | Blocked specs | Blocked rule cards | Channels |
 | --- | ---: | ---: | --- |
-| Missing engine block or indicator definition | 47 | 22 | 投机实验室 (23); The Rumers (7); Algomatic Trading Database (6); Quantified Strategies (6); 罗尼交易指南 (2); Financial Wisdom (1); PyQuant News (1); 已泰 (1) |
-| Needs paid data | 28 | 14 | 投机实验室 (14); Quantified Strategies (13); PyQuant News (1) |
-| Mechanical rule missing a numeric threshold, period, stop or target | 24 | 21 | Quantified Strategies (20); 投机实验室 (3); Algomatic Trading Database (1) |
-| Ambiguous timeframe | 20 | 6 | The Rumers (11); 投机实验室 (4); The Inner Circle Trader (2); Financial Wisdom (1); Trade with Pat (1); 罗尼交易指南 (1) |
-| Discretionary commentary, narrative, summary or portfolio example | 18 | 10 | Quantified Strategies (8); 罗尼交易指南 (5); 投机实验室 (4); Algomatic Trading Database (1) |
-| No stored price data | 18 | 5 | The Rumers (9); 投机实验室 (8); 罗尼交易指南 (1) |
-| No executable entry action | 17 | 5 | 投机实验室 (7); 已泰 (4); 罗尼交易指南 (3); Quantified Strategies (2); The Rumers (1) |
-| Missing executable exit or target definition | 15 | 11 | Quantified Strategies (7); 投机实验室 (5); 罗尼交易指南 (3) |
-| Missing scan-universe policy fields | 9 | 1 | 投机实验室 (6); The Rumers (3) |
-| Stored data plus engine/rule value both missing | 8 | 1 | The Rumers (4); 投机实验室 (3); Quantified Strategies (1) |
-| Missing asset or direction | 7 | 2 | Quantified Strategies (2); 投机实验室 (2); The Inner Circle Trader (1); The Rumers (1); 已泰 (1) |
-| Buy-and-hold exit convention | 1 | 0 | PyQuant News (1) |
-| **Total** | **212** | **98** | |
+| Missing engine block or indicator definition | 47 | 47 | 投机实验室 (23); The Rumers (7); Algomatic Trading Database (6); Quantified Strategies (6); 罗尼交易指南 (2); Financial Wisdom (1); PyQuant News (1); 已泰 (1) |
+| Needs paid data | 28 | 28 | 投机实验室 (14); Quantified Strategies (13); PyQuant News (1) |
+| Mechanical rule missing a numeric threshold, period, stop or target | 24 | 24 | Quantified Strategies (20); 投机实验室 (3); Algomatic Trading Database (1) |
+| Ambiguous timeframe | 20 | 20 | The Rumers (11); 投机实验室 (4); The Inner Circle Trader (2); Financial Wisdom (1); Trade with Pat (1); 罗尼交易指南 (1) |
+| Discretionary commentary, narrative, summary or portfolio example | 18 | 18 | Quantified Strategies (8); 罗尼交易指南 (5); 投机实验室 (4); Algomatic Trading Database (1) |
+| No stored price data | 18 | 18 | The Rumers (9); 投机实验室 (8); 罗尼交易指南 (1) |
+| No executable entry action | 17 | 16 | 投机实验室 (7); 已泰 (4); 罗尼交易指南 (3); Quantified Strategies (2); The Rumers (1) |
+| Missing executable exit or target definition | 15 | 15 | Quantified Strategies (7); 投机实验室 (5); 罗尼交易指南 (3) |
+| Missing scan-universe policy fields | 9 | 9 | 投机实验室 (6); The Rumers (3) |
+| Stored data plus engine/rule value both missing | 8 | 8 | The Rumers (4); 投机实验室 (3); Quantified Strategies (1) |
+| Missing asset or direction | 7 | 7 | Quantified Strategies (2); 投机实验室 (2); The Inner Circle Trader (1); The Rumers (1); 已泰 (1) |
+| Buy-and-hold exit convention | 1 | 1 | PyQuant News (1) |
+| **Total** | **212** | **211** | |
 
 ## Too little evidence: distance to 3 counted rules and cheapest step
 
@@ -238,7 +238,7 @@ Every Too little evidence channel needs at least one new creator statement: no c
 | 交易倫 - AT | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 partly-testable claim(s) are one field short; 13 extracted claims; 0 blog posts, 1 stored transcripts | No |
 | ARK Invest | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 341 blog posts, 151 stored transcripts | No |
 | AI賦能:量化交易策略Lab(原財富自由大師的頻道) | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 1 stored transcripts | No |
-| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 47 blog posts, 128 stored transcripts | No |
+| 美股投资网 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 47 blog posts, 129 stored transcripts | No |
 | StockTalkwithJay美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 18 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | XTrader猫姐美股 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 1 extracted claims; 0 blog posts, 19 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |
 | 牛顿师兄 | 0 | 3 | 0 | 0 | Creator statement missing | no blocked spec; need 3 new counted rule(s) from creator statements; 0 extracted claims; 0 blog posts, 11 stored transcripts; paid/login-only source needs owner decision | Yes: paid/login source |

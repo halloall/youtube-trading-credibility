@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long QQQ 1h: Entry: Default interpretation: wait for a green candle, then buy a close above that green candle high.; Stop: Default interpretation: stop below the signal bar low when the green candle low is not the retest bar.; Target: Default interpretation: target the previous resistance/swing high within 20 bars (3-bar pivots).; Exit: closed by the stop or target
 - **Channel:** The Rumers
+- **Creator:** The Rumers
+- **Source URL:** https://www.youtube.com/watch?v=hMURCHLnZVE
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (asset, exit).
 - **Source:** [The ONLY INDICATOR That Predicts Every Mega Move (Most Traders Use It Wrong)](https://www.youtube.com/watch?v=hMURCHLnZVE) (source), published date not recorded in stored metadata
 - **Claim quote (stored):** "So my second criteria is filled. Now I want to wait for one green candlestick first. As soon as I have a green candlestick and the price goes above the high of that green candlestick, aka my pitchfork, I'm going to be entering a trade on the long side. So, I'm looking to buy. So, now I have one first green candlestick."
 
@@ -49,6 +53,13 @@ Other plain-default notes:
 - Default interpretation: target the previous resistance/swing high within 20 bars (3-bar pivots).
 - Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 1h is the spec timeframe, resampled from stored QQQ 5m bars.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Asset:** missing — creator did not state an asset or ticker.
+- **Exit:** missing — creator did not state an exit rule.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

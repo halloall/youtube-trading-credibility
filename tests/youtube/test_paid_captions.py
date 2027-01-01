@@ -573,11 +573,12 @@ def test_cli_live_stores_transcripts_marks_no_transcript_and_keeps_errors_queued
     assert status["paid_captions"]["spent_this_month_usd"] == 0.006
 
     usage = load_paid_usage(tmp_path)
-    assert usage["months"]["2026-12"]["videos_requested"] == 3
-    assert usage["months"]["2026-12"]["videos_ok"] == 1
-    assert usage["months"]["2026-12"]["videos_no_transcript"] == 1
-    assert usage["months"]["2026-12"]["videos_failed"] == 1
-    assert usage["months"]["2026-12"]["estimated_cost_usd"] == 0.006
+    current_month = datetime.now(timezone.utc).strftime("%Y-%m")
+    assert usage["months"][current_month]["videos_requested"] == 3
+    assert usage["months"][current_month]["videos_ok"] == 1
+    assert usage["months"][current_month]["videos_no_transcript"] == 1
+    assert usage["months"][current_month]["videos_failed"] == 1
+    assert usage["months"][current_month]["estimated_cost_usd"] == 0.006
 
     queue = json.loads((tmp_path / "whisper_queue.json").read_text(encoding="utf-8"))
     assert [item["video_id"] for item in queue["items"]] == [ERR_ID]

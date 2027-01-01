@@ -668,6 +668,19 @@ If the owner later wants higher recall or better field filling, add an optional 
 
 A claim record is structured input, not a full rule card. The backtest pipeline still needs the explicit choices that `docs/strategies/macd-triple-divergence.md` lists: data venue, bar alignment, indicator parameters, entries, stops, targets, sizing, costs, and robustness variants. A `testable` claim has enough fields for that card-writing step; a `partly_testable` claim goes to human review first.
 
+## Claim-card writer (2027-01-01)
+
+`scripts/claims/write_claim_cards.py` (module `src/claims/card_writer.py`) turns every stored claim into one rule card at `docs/strategies/<claim_id>.md` using the existing card layout. It is a local pass over `data/claims/` only: no model, API, login or network fetch. Every field value comes from the claim record (the full per-claim JSON supplies the stored quote). A missing value is written as `missing — creator did not state ...`; no period, threshold, direction, ticker, venue or default is guessed. A card that misses any core field (`asset`, `timeframe`, `direction`, `entry`, `exit`, `stop`) gets a `Blocked:` line and stays out of backtests; a card with all core fields and no stored spec says `not yet run` for both 5 bp and 2 bp per side. Existing cards are updated at the same path, and hand-written `## Notes` (or other non-standard) sections are preserved. The writer rebuilds `docs/strategies/index.md` so every card is linked.
+
+```sh
+PYTHONPATH=src .venv/bin/python scripts/claims/write_claim_cards.py
+PYTHONPATH=src .venv/bin/python scripts/claims/write_claim_cards.py --check
+```
+
+`--check` writes nothing and exits 1 when a card is missing, disagrees with its claim, or is not linked from the card index. Run over the whole claim set on 2027-01-01: **14,036 claims read -> 14,036 claim cards** (13,754 written, 282 existing claim cards updated; 8 pre-existing spec-only cards had no claim record and were left unchanged; 2 legacy non-hex MACD docs left unchanged; `docs/strategies/index.md` lists 14,044 rule cards = 190 done, 211 blocked, 2 no signal, 13,641 card only). Card completeness: **300 complete** (asset, timeframe, direction, entry, exit and stop all stated in the claim record) and **13,736 missing a core field** (missing field counts: asset 9,225; timeframe 10,057; direction 4,806; entry 5,666; exit 7,445; stop 11,194). `--check` passed with 0 problems; a second run wrote 0 and updated 0.
+
+Rebuilt after the pass: scorecards **21 channels, 129 counted rules, 92,451 trades, N=190, passes 55 at 5 bp / 67 at 2 bp / 55 both** (unchanged); forward bands **26 channels**; what-survives **129 rules, 55 pass both**; evidence gaps **403 spec-backed cards** (211 blocked cards, 1 blocked spec without a card); strategy families **404 specs -> 106 families**; site **15,009 pages** (14,046 rule-card pages, Part 1 43, Part 2 14,155). No claim, spec, backtest result, threshold, cap, cost, `scan:` switch or result number was changed. Tests are in `tests/claims/test_write_claim_cards.py`.
+
 
 ## Blog prose diagnosis (2026-12-29)
 

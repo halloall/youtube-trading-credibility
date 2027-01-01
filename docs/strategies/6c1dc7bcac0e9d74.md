@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Short IWM 1h: Entry: Wait for one red candlestick; enter short when price starts going below the low of that candlestick.; Stop: Plain default signal-bar extreme stop because the claim places the stop slightly above without an exact executable level (no named constant in src/backtest/defaults.py).; Target: The claim targets the previous low as a support zone, a relative level rather than a fixed price; plain default target uses 2R.; Exit: closed by the stop or target
 - **Channel:** The Rumers
+- **Creator:** The Rumers
+- **Source URL:** https://www.youtube.com/watch?v=TksyFwpNQ1g
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (direction).
 - **Source:** [This One Indicator Spots Every Big Reversal (Simple & Proven)](https://www.youtube.com/watch?v=TksyFwpNQ1g) (video), published date not recorded in stored metadata
 - **Claim quote (stored):** "So that right here is a valid setup. So in order for me to enter, I want to see one red candlestick first, which is happening here. We have one red candlestick and I want to enter as soon as the price starts going below the low of this candlestick. In this case, the stop-loss can be placed slightly above. So that right here would be our entry and the stop-loss above."
 
@@ -46,6 +50,12 @@ Other plain-default notes:
 - Plain default signal-bar extreme stop because the claim places the stop slightly above without an exact executable level (no named constant in src/backtest/defaults.py).
 - The claim targets the previous low as a support zone, a relative level rather than a fixed price; plain default target uses 2R.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Side:** missing — creator did not state a direction (long or short).
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

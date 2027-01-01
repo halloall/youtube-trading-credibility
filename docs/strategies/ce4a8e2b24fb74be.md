@@ -1,10 +1,55 @@
-# Backtest result: ce4a8e2b24fb74be — 这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易
+# Rule card: ce4a8e2b24fb74be — 这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易
 
-Source claim: 投机实验室 (`ce4a8e2b24fb74be`), video/source: https://www.youtube.com/watch?v=_sMLV6bSS6s.
-Claim quote (truncated): "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 但是有个基本原则 就是所有的突破 都要当成真突破去做 不要去猜这是真突还是假突 市场可能一年就一两波 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损 但要知道无论做任何事 想要得到首先就要考虑付出 如果总是想规避假突破 就会付出踏空的代价 那趋势行情来的时候 可能不是在踏空就是在扛单 解决的办法 就是 最好能选震荡时间久的形态去做 市场走势 在小的架差区间里停留的越久"
+- **Rule (one line):** Missing exit — Asset: BTC; Timeframe: daily; Side: both; Entry: 就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效; Stop: 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损
+- **Channel:** 投机实验室
+- **Creator:** 投机实验室
+- **Source:** [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](https://www.youtube.com/watch?v=_sMLV6bSS6s) (video), published date not recorded in stored metadata
+- **Source URL:** https://www.youtube.com/watch?v=_sMLV6bSS6s
+- **Claim quote (stored):** "就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效 但是有个基本原则 就是所有的突破 都要当成真突破去做 不要去猜这是真突还是假突 市场可能一年就一两波 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损 但要知道无论做任何事 想要得到首先就要考虑付出 如果总是想规避假突破 就会付出踏空的代价 那趋势行情来的时候 可能不是在踏空就是在扛单 解决的办法 就是 最好能选震荡时间久的形态去做 市场走势 在小的架差区间里停留的越久"
+- **Status:** no signal — stored backtest result has no trades.
+- **Card fields:** missing a field (exit).
+- **Claim testability:** testable — Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset..
 
-Spec: [specs/ce4a8e2b24fb74be.yaml](../../specs/ce4a8e2b24fb74be.yaml). Machine-readable results: [data/backtest/ce4a8e2b24fb74be.json](../../data/backtest/ce4a8e2b24fb74be.json).
-Generated: 2026-12-29T08:37:52+00:00 by `scripts/backtest/run.py` on the repo's stored data. No market data was downloaded; all numbers come from the committed JSON.
+## Rule detail
+
+- **Asset:** BTC
+- **Timeframe:** daily
+- **Side:** both
+- **Venue:** missing — creator did not state a venue.
+- **Entry timing:** missing — creator did not state entry timing.
+- **Rule source:** quoted
+
+- **Entry:** 就是在上涨趋势中 价格突破压力位的时候做多 下降趋势跌破支撑位的时候做空 越大的时间周期越有效
+- **Stop:** 大的行情出现 只有所有的突破都当成真突破去做 还不会错过行情 这样做需要付出一定的代价 就是假突破过多会导致频繁的止损
+- **Target:** 情中EMR1的作用也经常很大 这条线甚至可以作为加仓点去用 止盈有两个思路 一个是主动止盈 所以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈
+- **Exit:** missing — creator did not state an exit rule.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
+- **Filters (claim record):** breakout / support / trend
+- **Regime (claim record):** 趋势
+
+## Costs and results
+
+- **Costs at 5 bp per side (headline):** no signal — stored backtest result has 0 trades.
+- **Costs at 2 bp per side (optimistic):** no signal — stored backtest result has 0 trades.
+- **Status:** no signal (0 trades); not a counted rule.
+
+## Ambiguity
+
+- **No default was chosen:** every value in this card comes from the claim record; the generator did not guess a period, threshold, direction, ticker, venue or default.
+- **Missing — exit:** creator did not state an exit rule.
+- **Missing — size:** creator did not state position size or risk per trade.
+- **Missing — costs:** creator did not state costs.
+- **Context-filled fields in the claim record:** target, target_or_exit, asset, timeframe. The generator used the stored record as-is and added no other values.
+- **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
+
+## Data and links
+
+- **Claim record:** [data/claims/speculation-lab/ce4a8e2b24fb74be.json](../../data/claims/speculation-lab/ce4a8e2b24fb74be.json)
+- **Spec:** [specs/ce4a8e2b24fb74be.yaml](../../specs/ce4a8e2b24fb74be.yaml) (status: no_signal)
+- **Machine-readable result:** [data/backtest/ce4a8e2b24fb74be.json](../../data/backtest/ce4a8e2b24fb74be.json)
+
+<!-- hand-written notes preserved by write_claim_cards.py -->
 
 ## Verdict
 

@@ -2,6 +2,10 @@
 
 - **Rule (one line):** Long QQQ 15m: Entry: Default interpretation of the one-candle long: a green candle engulfs the prior red candle; enter at the next open.; Stop: Default interpretation: stop below the signal bar low, as the claim places the stop between the candle low.; Target: Claim says standard 2:1; a 2R target is used.; Exit: closed by the stop or target
 - **Channel:** The Rumers
+- **Creator:** The Rumers
+- **Source URL:** https://www.youtube.com/watch?v=aTMFouI9mF4
+- **Status:** done — stored backtest result at 5 bp and 2 bp per side.
+- **Card fields:** missing a field (asset).
 - **Source:** [The " ONE CANDLE " Scalping Strategy I Will Use For Life](https://www.youtube.com/watch?v=aTMFouI9mF4) (source), published date not recorded in stored metadata
 - **Claim quote (stored):** "And then the stop would be above the high of those candles. And then of course on the other one moving in the other direction here coming after a red I would enter about 50% right here. This would be my long entry stop between the low. Now if you didn't comprehend all of that right now that's okay because we're going to go through this step by step and you'll see them."
 
@@ -48,6 +52,12 @@ Other plain-default notes:
 - Default interpretation: stop below the signal bar low, as the claim places the stop between the candle low.
 - Default interpretation: the claim names no asset; QQQ is The Rumers usual asset and 15m is the spec timeframe, resampled from stored QQQ 5m bars.
 
+
+Claim-record gaps (values the creator did not state; the stored spec records how the backtest handled them):
+
+- **Asset:** missing — creator did not state an asset or ticker.
+- **Size:** missing — creator did not state position size or risk per trade.
+- **Costs:** missing — creator did not state costs.
 
 ## Data and links
 

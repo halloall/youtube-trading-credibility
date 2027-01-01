@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule card 69995e3a5f9e4241 — Red and black list</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../index.html">Red and black list</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
+</header>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<main>
+<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
+<p class="card-links"><a href="../claims/69995e3a5f9e4241.html">Claim page</a> · <a href="../specs/69995e3a5f9e4241.html">Spec page</a></p>
+<p class="creator-link"><strong>Creator who said it:</strong> <a href="../channels/web-pyquantnews.html">PyQuant News</a></p>
+<p class="family-link"><strong>Family:</strong> Blocked: market data missing</p>
+<p class="numbers-used"><strong>Numbers that can be changed (value used):</strong><br><span class="muted">No tunable numbers in this spec.</span></p>
+<p class="defaults-note">Default interpretations: 7 of 9 tested claims on this channel use defaults.</p>
+<p class="cluster-note">1 rule, said in 1 video.</p>
+<h1>Rule card: 69995e3a5f9e4241 — PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels</h1>
+<ul><li><strong>Rule (one line):</strong> Both SPY daily: Entry: Long SPY when price is below stored support; short when price is above stored resistance; signals shifted one trading day forward.; Stop: None stated.; Target: We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.; Exit: Forward-fill the position until the next opposite support/resistance signal.</li><li><strong>Channel:</strong> PyQuant News</li><li><strong>Creator:</strong> PyQuant News</li><li><strong>Source:</strong> <a href="https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels">PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels</a> (blog), published 2025-03-15T00:00:00Z</li><li><strong>Source URL:</strong> https://www.pyquantnews.com/the-pyquant-newsletter/boost-strategy-1-03-sharpe-ratio-with-new-gamma-levels</li><li><strong>Claim quote (stored):</strong> "Next, we define our trading strategy based on support and resistance levels. We create a copy of our data and add a 'position' column. We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support. We then forward-fill our positions to maintain them until the next signal."</li><li><strong>Status:</strong> blocked — existing spec does not run a backtest.</li><li><strong>Card fields:</strong> complete.</li><li><strong>Claim testability:</strong> testable — Names an explicit entry condition, exit or stop, asset and timeframe..</li></ul>
+<h2>Rule detail</h2>
+<ul><li><strong>Asset:</strong> SPY</li><li><strong>Timeframe:</strong> daily</li><li><strong>Side:</strong> both</li><li><strong>Venue:</strong> missing — creator did not state a venue.</li><li><strong>Entry timing:</strong> missing — creator did not state entry timing.</li><li><strong>Rule source:</strong> quoted</li></ul>
+<ul><li><strong>Entry:</strong> Long SPY when price is below stored support; short when price is above stored resistance; signals shifted one trading day forward.</li><li><strong>Stop:</strong> None stated.</li><li><strong>Target:</strong> We set our position to -1 (sell) when SPY price is above resistance and 1 (buy) when it's below support.</li><li><strong>Exit:</strong> Forward-fill the position until the next opposite support/resistance signal.</li><li><strong>Size:</strong> missing — creator did not state position size or risk per trade.</li><li><strong>Costs:</strong> missing — creator did not state costs.</li><li><strong>Filters (claim record):</strong> support / resistance</li></ul>
+<ul><li><strong>Blocked:</strong> The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.</li></ul>
+<h2>Costs and results</h2>
+<ul><li><strong>Costs at 5 bp per side (headline):</strong> not yet run — the existing spec is blocked.</li><li><strong>Costs at 2 bp per side (optimistic):</strong> not yet run — the existing spec is blocked.</li><li><strong>Status:</strong> blocked — The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.</li></ul>
+<h2>Ambiguity</h2>
+<ul><li><strong>No default was chosen:</strong> every value in this card comes from the claim record; the generator did not guess a period, threshold, direction, ticker, venue or default.</li><li><strong>Missing — size:</strong> creator did not state position size or risk per trade.</li><li><strong>Missing — costs:</strong> creator did not state costs.</li><li><strong>Context-filled fields in the claim record:</strong> timeframe. The generator used the stored record as-is and added no other values.</li><li><strong>Claim record missing field:</strong> The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.</li><li><strong>Existing spec blocked reason:</strong> The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.</li><li><strong>Claim testability reason:</strong> Names an explicit entry condition, exit or stop, asset and timeframe.</li></ul>
+<h2>Data and links</h2>
+<ul><li><strong>Claim record:</strong> <a href="../../data/claims/pyquant-news/69995e3a5f9e4241.json">data/claims/pyquant-news/69995e3a5f9e4241.json</a></li><li><strong>Spec:</strong> <a href="../../specs/69995e3a5f9e4241.yaml">specs/69995e3a5f9e4241.yaml</a> (status: blocked)</li><li><strong>Result:</strong> not yet run — no stored backtest result.</li></ul>
+</main>
+<footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>
+</body>
+</html>

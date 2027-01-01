@@ -3761,9 +3761,21 @@ def build_site(root: str | Path | None = None, output_dir: str | Path | None = N
         is_default = card_spec.get("interpretation") == "default"
         card_parts = [
             '<p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>',
-            f'<p class="card-links"><a href="../claims/{esc(stem)}.html">Claim page</a> · '
-            f'<a href="../specs/{esc(stem)}.html">Spec page</a></p>',
         ]
+        if re.fullmatch(r"[0-9a-f]{16}", stem):
+            card_links: list[str] = []
+            if stem in summary_by_id or stem in specs:
+                card_links.append(f'<a href="../claims/{esc(stem)}.html">Claim page</a>')
+            if stem in specs:
+                card_links.append(f'<a href="../specs/{esc(stem)}.html">Spec page</a>')
+            if card_links:
+                card_parts.append('<p class="card-links">' + " · ".join(card_links) + "</p>")
+        else:
+            # Keep legacy non-hex card links exactly as they were.
+            card_parts.append(
+                f'<p class="card-links"><a href="../claims/{esc(stem)}.html">Claim page</a> · '
+                f'<a href="../specs/{esc(stem)}.html">Spec page</a></p>'
+            )
         card_row = summary_by_id.get(stem) or {}
         card_channel_name = card_spec.get("channel") or card_row.get("channel")
         card_channel_id = card_spec.get("channel_id") or card_row.get("channel_id")

@@ -465,8 +465,15 @@ def write_cards_index(root: str | Path) -> dict[str, int]:
                 spec.get("channel") or row.get("channel") or claim.get("channel") or "unknown channel"
             )
             title = str(spec.get("title") or claim.get("title") or claim_id)
-            asset = str(spec.get("asset") or "n/a")
-            timeframe = str(spec.get("timeframe") or "n/a")
+            rules = claim.get("rules_normalised") if isinstance(claim.get("rules_normalised"), dict) else {}
+            claim_assets = claim.get("assets")
+            claim_asset = (
+                ", ".join(str(item) for item in claim_assets if str(item).strip())
+                if isinstance(claim_assets, list) and claim_assets
+                else str(rules.get("asset") or "")
+            )
+            asset = str(spec.get("asset") or claim_asset or "n/a")
+            timeframe = str(spec.get("timeframe") or claim.get("timeframe") or rules.get("timeframe") or "n/a")
             run_status = str(row.get("run_status") or "")
             if run_status == "done":
                 counts["done"] += 1
