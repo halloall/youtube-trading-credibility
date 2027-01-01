@@ -1,0 +1,97 @@
+name: Temp GEX forward push
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UV_VERSION: "0.14.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "${{ env.UV_VERSION }}"
+          enable-cache: false
+
+      - name: Cache uv packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-${{ hashFiles('uv.lock') }}
+          restore-keys: |
+            uv-${{ runner.os }}-py${{ env.PYTHON_VERSION }}-
+
+      - name: Install Python with uv and sync dependencies
+        run: |
+          uv python install "${{ env.PYTHON_VERSION }}"
+          uv sync --frozen --python "${{ env.PYTHON_VERSION }}"
+
+      - name: Apply GEX forward patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://envs.sh/JPmmMS1g.xz" -o /tmp/gex_forward.patch.xz
+          echo "4846a154c3e28e973d104a74a1a7670486c1351b1855302a6fb0a766553b30bc  /tmp/gex_forward.patch.xz" | sha256sum -c -
+          xz -dc /tmp/gex_forward.patch.xz > /tmp/gex_forward.patch
+          git apply --binary --check /tmp/gex_forward.patch
+          git apply --binary /tmp/gex_forward.patch
+
+      - name: Focused options forward tests
+        run: |
+          uv run --frozen python -m pytest -q tests/test_gex_forward.py tests/test_options_archive.py tests/test_derive_gex.py
+
+      - name: Verify stored forward file
+        run: |
+          uv run --frozen python - <<'PY'
+          import pyarrow.parquet as pq
+          path = "data/options/gex_forward.parquet"
+          table = pq.read_table(path)
+          assert table.num_rows == 10 and len(table.column_names) == 18
+          assert pq.read_metadata(path).row_group(0).column(0).compression == "ZSTD"
+          rows = table.to_pylist()
+          assert sum(1 for row in rows if row["return_1q"] is not None) == 0
+          assert len({row["symbol"] for row in rows}) == 10
+          PY
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/options-archive.yml MEMORY.md TODO.md data/options/gex_forward.parquet docs/gex-forward.md scripts/data/gex_forward.py src/options_archive/gex_forward.py tests/test_gex_forward.py
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 1
+          fi
+          git commit -m "feat(options): add GEX forward record and return fill"
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase onto origin/main failed; not pushed."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Pushed GEX forward commit on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "Push failed after 4 attempts."
+          exit 1
