@@ -225,7 +225,7 @@ Working rules for every agent
 
 ## Next up (in order)
 1. Whisper backfill: put it on a 4-hour schedule and drain the 523-video queue.
-2. Credible queue is clear (0 credible clusters waiting). Next: work the remaining blocked specs (123) only where the owner supplies exact missing thresholds/periods or licensed data; 10 new blocked specs (7 rule, 3 data) and 8 incomplete new clusters need exact target/exit, direction, executable entry or data/asset fixes, and the other blocked specs need the creator's exact numeric rule and stay blocked.
+2. Credible queue is clear (0 credible clusters waiting; 450 clusters, 429 specs = 195 done / 2 no signal / 232 blocked). The historical 14 credible clusters (Algomatic 2, PyQuant 3, Quantified Strategies 9) are already covered: 8 done and 6 blocked with one-line reasons. Work the remaining 232 blocked specs only where the owner supplies exact missing thresholds/periods or licensed data.
 3. Review the remaining 88 discovery candidates; the five approved picks (已泰, Laofeng Trading, Financial Wisdom, Data Trader, 交易倫 - AT) are tracked with 12-month history filled.
 4. Decide X access, and whether to add more assets named by unscored claims (1,816 no asset, 0 unknown ticker).
 5. Fill the forward samples so more channels clear the 30-call threshold at 1 month and longer (most 1q/1y calls are still open on recent data).

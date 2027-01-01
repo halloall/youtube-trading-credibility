@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2026-12-30T04:04:11+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2027-01-01T08:36:41+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -15,12 +15,28 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ### Credible creators
 
+- Jonee de Leon
+- Darthh/NasdaqBacktests
+- LiberatedStockTrader
+- Whitman Trading
 - The Algorithmic Advantage
+- Algorithmic Trading With Jeff Swanson
+- Critical Trading
+- Financial Wisdom
 - The Inner Circle Trader
+- Project Trade
+- Pursuit of Edge
 - PyQuant News
 - Quantified Strategies
+- Ali Casey | StatOasis
 - The Rumers
+- Trading to Freedom
+- Rayner Teo
+- Project Trade
+- 已泰
 - HangukQuant Research
+- 老冯交易 | Laofeng Trading
+- Trade with Pat
 
 ### Non-credible creators
 
@@ -36,32 +52,48 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 ## Totals
 
-- Clusters total: 395
-- Clusters eligible (complete rule): 389
-- Clusters waiting for a spec: 179
-- Clusters already covered by an existing spec (same cluster): 205
-- **Specs skipped because the creator has a black band and the idea repeats:** 5
-- Incomplete clusters (not eligible): 6
+- Clusters total: 450
+- Clusters eligible (complete rule): 423
+- Clusters waiting for a spec: 134
+- Clusters already covered by an existing spec (same cluster): 280
+- **Specs skipped because the creator has a black band and the idea repeats:** 9
+- Incomplete clusters (not eligible): 27
 
 ## Creators that move to the front
 
 - None
 
-Skipped now because the creator has a black band and the idea repeats: **5**.
+Skipped now because the creator has a black band and the idea repeats: **9**.
 
 ## Queue per creator
 
 | Creator | Credible? | Backtest band | Tested claims | Forward red? | Tier | Clusters | Eligible | Waiting | Held back (black repeat) | Already tested cluster | Incomplete |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Jonee de Leon | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Darthh/NasdaqBacktests | yes | gray | 1 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
+| LiberatedStockTrader | yes | gray | 2 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
+| Whitman Trading | yes | gray | 1 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
 | The Algorithmic Advantage | yes | gray | 1 | no | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
+| Algorithmic Trading With Jeff Swanson | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Critical Trading | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Financial Wisdom | yes | gray | 2 | no | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
 | The Inner Circle Trader | yes | gray | 0 | yes | 0 | 2 | 2 | 0 | 0 | 2 | 0 |
-| PyQuant News | yes | black | 7 | yes | 0 | 18 | 17 | 0 | 0 | 17 | 1 |
-| Quantified Strategies | yes | black | 32 | yes | 0 | 72 | 70 | 0 | 0 | 70 | 2 |
-| The Rumers | yes | black | 5 | yes | 0 | 28 | 28 | 0 | 0 | 28 | 0 |
+| Project Trade | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Pursuit of Edge | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| PyQuant News | yes | black | 9 | yes | 0 | 19 | 18 | 0 | 0 | 18 | 1 |
+| Quantified Strategies | yes | black | 50 | yes | 0 | 73 | 71 | 0 | 0 | 71 | 2 |
+| Ali Casey | StatOasis | yes | gray | 4 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| The Rumers | yes | black | 8 | yes | 0 | 32 | 32 | 0 | 0 | 32 | 0 |
+| Trading to Freedom | yes | gray | 1 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Rayner Teo | yes | gray | 2 | no | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| Project Trade | yes | gray | 2 | no | 0 | 13 | 0 | 0 | 0 | 0 | 13 |
+| 已泰 | yes | gray | 2 | no | 0 | 8 | 8 | 0 | 0 | 8 | 0 |
 | HangukQuant Research | yes | gray | 0 | no | - | 0 | 0 | 0 | 0 | 0 | 0 |
-| Algomatic Trading Database | no | black | 3 | no | 2 | 17 | 14 | 0 | 0 | 14 | 3 |
-| 罗尼交易指南 | no | black | 3 | no | 2 | 17 | 17 | 0 | 0 | 17 | 0 |
-| 投机实验室 | no | black | 20 | no | 2 | 239 | 239 | 179 | 5 | 55 | 0 |
+| 老冯交易 | Laofeng Trading | yes | gray | 0 | no | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
+| Trade with Pat | yes | gray | 0 | no | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
+| Algomatic Trading Database | no | black | 5 | no | 2 | 17 | 14 | 0 | 0 | 14 | 3 |
+| 罗尼交易指南 | no | black | 3 | no | 2 | 20 | 20 | 0 | 0 | 20 | 0 |
+| 投机实验室 | no | black | 33 | no | 2 | 252 | 252 | 134 | 9 | 109 | 0 |
 
 ## Open question
 

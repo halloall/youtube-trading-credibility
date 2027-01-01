@@ -1,4 +1,41 @@
-# Backtest status and blocked-spec reports (2027-01-01; noise-band rerun on full NQ 5m)
+# Backtest status and blocked-spec reports (2027-01-01; 14-cluster verification)
+
+## Requested 14-cluster verification (2027-01-01): all 14 already covered, 8 done / 6 blocked; counts unchanged
+
+The requested 14 waiting complete clusters for credible channels (Algomatic Trading Database 2, PyQuant News 3, Quantified Strategies 9) match the 2026-12-29 queue snapshot after the 40-spec batch cap was reached. On current `main` all 14 are already covered by existing specs: **8 done, 6 blocked**. No new specs, results, claims, clusters or defaults were added; adding duplicate specs for covered clusters would break the dedup rule. The 6 blocked clusters stay blocked because the stored source gives no executable number/default or the required data is not stored; no threshold, band cutoff, cap, fee, weight or pass rule changed.
+
+### Done specs from the 14 (existing results at both costs)
+
+All 8 counted except `e64e69f71fef67a9` (17 trades, below the 20-trade minimum). Percentile is the scored matched-exit random-control percentile, with the legacy random-control percentile in parentheses. Pass means total return above zero at that cost.
+
+| Spec | Channel | Asset / timeframe | Trades | 5 bp PF | 5 bp return | 5 bp max DD | 5 bp pctl | 5 bp pass | 2 bp PF | 2 bp return | 2 bp max DD | 2 bp pctl | 2 bp pass |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| `72f7f1619a73a26d` | Algomatic Trading Database | QQQ / 1d | 373 | 0.7137 | -35.733% | 35.733% | 27.5% (51.5%) | fail | 0.8237 | -21.923% | 23.086% | 34.5% (51.5%) | fail |
+| `2d7fd8dac1e3bcf9` | PyQuant News | BTC-USD / 1h | 269 | 1.9703 | +319.745% | 23.476% | 94.5% (97.5%) | pass | 2.2424 | +390.165% | 21.038% | 94.5% (97.5%) | pass |
+| `77c49dd516ddb9d9` | PyQuant News | MSFT / 1d | 24 | 8.3601 | +208.919% | 23.839% | 90.0% (69.0%) | pass | 8.8030 | +211.983% | 23.835% | 90.0% (69.0%) | pass |
+| `8079c398e6e3c308` | Quantified Strategies | SPY / 1d | 1,045 | 0.7867 | -69.106% | 69.106% | 17.0% (6.0%) | fail | 0.8784 | -46.101% | 50.345% | 19.5% (6.0%) | fail |
+| `d0fecb79ec7e47f5` | Quantified Strategies | QQQ / 1d | 251 | 1.3000 | +20.318% | 6.870% | 100.0% (99.5%) | pass | 1.5548 | +35.421% | 4.691% | 100.0% (99.5%) | pass |
+| `02ed90d7d29b6c2f` | Quantified Strategies | IWM / 1d | 27 | 0.6871 | -5.403% | 7.535% | 36.0% (33.0%) | fail | 0.7547 | -3.960% | 6.623% | 37.5% (33.0%) | fail |
+| `9c5f8d684510157a` | Quantified Strategies | SPY / 1d | 403 | 0.8537 | -25.531% | 33.918% | 24.0% (22.5%) | fail | 0.9635 | -6.494% | 30.321% | 24.5% (22.5%) | fail |
+| `e64e69f71fef67a9` | Quantified Strategies | SPY / 1d | 17 | 0.7678 | -1.332% | 2.141% | 46.5% (47.0%) | fail | 0.8933 | -0.572% | 1.801% | 47.5% (47.0%) | fail |
+
+### Blocked clusters from the 14 (one plain reason each)
+
+| Spec | Channel | Asset / timeframe | Blocker | Reason |
+| --- | --- | --- | --- | --- |
+| `8fa4366805a035b1` | Algomatic Trading Database | GOLD / 1d | rule | The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec `72f7f1619a73a26d`. |
+| `55bcb5a8210b6a6d` | PyQuant News | AAPL / 1d | rule | The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one. |
+| `82b09a70151586df` | Quantified Strategies | BTC / 1d | rule | The post gives no Bollinger period or width and no exit rule; `src/backtest/defaults.py` defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults). |
+| `87b46f83d5bd132c` | Quantified Strategies | QQQ / 1d | rule | The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration), but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored. |
+| `981f993b53252bfe` | Quantified Strategies | QQQ / 1d | rule | The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored. |
+| `5f20080ff1a1c2b7` | Quantified Strategies | QQQ / 1d | rule | The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily bars. |
+
+### Queue, scorecards, forward bands and totals after verification
+
+- **Queue (`docs/test-priority.md`, regenerated):** **450** clusters, 423 eligible, **280 already covered**, **134 waiting**, 9 black-band repeats held back, 27 incomplete. Credible waiting is **0**: Algomatic 0 waiting (14 already tested clusters, 3 incomplete), PyQuant News 0 (18 already, 1 incomplete), Quantified Strategies 0 (71 already, 2 incomplete). All 134 waiting clusters belong to 投机实验室.
+- **Scorecards before -> after:** **24 channels**, 18 gray / 6 black / 0 red at 5 bp and **18 gray / 6 black / 0 red** at 2 bp, unchanged; N = **195**, 134 counted rules, 97,321 trades; passes 56 at 5 bp / 70 at 2 bp / 56 both. **No channel band moved** because no new specs or results were added.
+- **Forward bands before -> after:** **26 channels**, 104 channel-horizon cells, **0 band moves**; 1w 14 gray / 10 black / 2 red, 1m 16 / 8 / 2, 1q 18 / 6 / 2, 1y 24 / 2 / 0, unchanged.
+- **Totals:** claims store **16,829 = 867 testable / 7,582 partly / 8,380 not**; stored clusters **450** on **861** clustered testable claims; specs **429 = 195 done / 2 no signal / 232 blocked / 0 not run**. No paid spend, login or protected path was touched.
 
 ## Noise-band rule rerun on full NQ 5m history (2027-01-01): 12 uncounted -> 1,751 counted trades; 134 counted rules, 97,321 trades, N = 195
 
