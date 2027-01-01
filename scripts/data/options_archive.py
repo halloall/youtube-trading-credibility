@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch one day of CBOE option chains and Bullflow closing GEX/flow summaries."""
+"""Fetch one compact day of options chains, raw gzip, and GEX summaries."""
 
 from __future__ import annotations
 
@@ -17,14 +17,21 @@ if str(SRC) in sys.path:
     sys.path.remove(str(SRC))
 sys.path.insert(0, str(SRC))
 
-from options_archive.archive import DEFAULT_SYMBOLS, run_archive  # noqa: E402
+from options_archive.archive import (  # noqa: E402
+    DEFAULT_SYMBOLS,
+    SIZE_LIMIT_BYTES,
+    ArchiveSizeError,
+    migrate_legacy_day,
+    run_archive,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Store raw CBOE delayed option chains and Bullflow closing GEX/flow "
-            "summaries under data/options/YYYY-MM-DD/ with a per-day index."
+            "Store raw gzip source responses for SPY/QQQ/IWM/NDX and compact "
+            "chains.parquet / gex.parquet tables for all symbols under "
+            "data/options/YYYY-MM-DD/ with a per-day index."
         )
     )
     parser.add_argument("--date", default=None, help="Archive day YYYY-MM-DD (default: UTC today)")
@@ -39,6 +46,17 @@ def build_parser() -> argparse.ArgumentParser:
         help="Archive root (default: data/options)",
     )
     parser.add_argument("--timeout", type=float, default=30.0, help="Per-request timeout in seconds")
+    parser.add_argument(
+        "--max-day-bytes",
+        type=int,
+        default=SIZE_LIMIT_BYTES,
+        help=f"Fail when stored content bytes for the day exceed this limit (default {SIZE_LIMIT_BYTES})",
+    )
+    parser.add_argument(
+        "--migrate-legacy",
+        action="store_true",
+        help="Offline: convert an old flat raw JSON day at --date into the compact layout",
+    )
     parser.add_argument("--json", action="store_true", help="Print the full result JSON")
     return parser
 
@@ -51,12 +69,31 @@ def _parse_symbols(value: str) -> list[str] | None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = run_archive(
-            Path(args.data_dir),
-            date_str=args.date,
-            symbols=_parse_symbols(args.symbols),
-            timeout=args.timeout,
+        if args.migrate_legacy:
+            if not args.date:
+                print("options-archive: FAILED: --migrate-legacy needs --date YYYY-MM-DD", file=sys.stderr)
+                return 1
+            result = migrate_legacy_day(
+                Path(args.data_dir),
+                args.date,
+                max_day_bytes=args.max_day_bytes,
+            )
+        else:
+            result = run_archive(
+                Path(args.data_dir),
+                date_str=args.date,
+                symbols=_parse_symbols(args.symbols),
+                timeout=args.timeout,
+                max_day_bytes=args.max_day_bytes,
+            )
+    except ArchiveSizeError as exc:
+        print(
+            f"options-archive: FAILED size limit exceeded date={exc.date} "
+            f"stored_bytes={exc.stored_bytes} limit_bytes={exc.limit_bytes} "
+            f"index={exc.index_path}",
+            file=sys.stderr,
         )
+        return 2
     except Exception as exc:  # noqa: BLE001 - unexpected setup/usage failure
         print(f"options-archive: FAILED: {exc}", file=sys.stderr)
         return 1
@@ -67,7 +104,12 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"options-archive: date={result['date']} status={result['status']} "
             f"stored={result['stored']} failed={result['failed']} "
-            f"total={result['total']} http_calls={result['http_calls']}"
+            f"total={result['total']} http_calls={result['http_calls']} "
+            f"uncompressed_bytes={result['uncompressed_bytes']} "
+            f"stored_bytes={result['stored_bytes']} "
+            f"size_limit_bytes={result['size_limit_bytes']} "
+            f"size_limit_ok={result['size_limit_ok']} "
+            f"file_count={result['file_count']}"
         )
         if result["status"] == "skipped":
             print(f"options-archive: skipped ({result.get('reason', 'already_stored')})")

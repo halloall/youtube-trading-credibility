@@ -1,19 +1,29 @@
-"""Daily archive of keyless free options-chain and closing GEX/flow snapshots.
+"""Daily compact archive of keyless free options-chain and closing GEX data.
 
-The source responses are stored as raw JSON bytes without changes. Every
-attempt gets a row in the day's ``index.json``; a failure on one symbol or
-source is recorded and does not stop the other requests.
+The day folder has two layers:
+
+- ``raw/`` has gzip-compressed raw source responses for SPY, QQQ, IWM and NDX.
+- ``chains.parquet`` and ``gex.parquet`` have compact tidy tables for all
+  requested symbols (Parquet zstd level 17).
+
+Every attempt gets a row in the day's ``index.json``; a failure on one symbol
+or source is recorded and does not stop the other requests. The index also
+records uncompressed and stored byte totals and the daily size guard.
 """
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
+import math
 import re
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 import requests
 
 DEFAULT_SYMBOLS = (
@@ -28,6 +38,12 @@ DEFAULT_SYMBOLS = (
     "META",
     "NVDA",
 )
+
+RAW_SYMBOLS = ("SPY", "QQQ", "IWM", "NDX")
+SIZE_LIMIT_BYTES = 15_000_000
+GZIP_COMPRESS_LEVEL = 9
+PARQUET_COMPRESSION = "zstd"
+PARQUET_COMPRESSION_LEVEL = 17
 
 CBOE_URL_TEMPLATE = "https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json"
 BULLFLOW_GEX_URL_TEMPLATE = "https://api.bullflow.io/v1/gexClosingSnapshotSummary?ticker={ticker}"
@@ -52,8 +68,97 @@ BULLFLOW_HEADERS = {
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SYMBOL_RE = re.compile(r"^[A-Z0-9]+$")
+OCC_RE = re.compile(
+    r"^(?P<root>.+?)(?P<yy>\d{2})(?P<mm>\d{2})(?P<dd>\d{2})"
+    r"(?P<cp>[CP])(?P<strike>\d{8})$"
+)
+
+CHAINS_COLUMNS = (
+    "symbol",
+    "source_timestamp",
+    "expiry",
+    "strike",
+    "option_type",
+    "bid",
+    "ask",
+    "last",
+    "volume",
+    "open_interest",
+    "implied_volatility",
+    "delta",
+    "gamma",
+    "theta",
+    "vega",
+    "underlying_price",
+)
+
+GEX_COLUMNS = (
+    "symbol",
+    "snapshot_date",
+    "snapshot_timestamp",
+    "total_gex",
+    "call_gex",
+    "put_gex",
+    "gamma_flip_strike",
+    "total_open_interest",
+)
+
+CHAINS_SCHEMA = pa.schema(
+    [
+        pa.field("symbol", pa.string()),
+        pa.field("source_timestamp", pa.string()),
+        pa.field("expiry", pa.date32()),
+        pa.field("strike", pa.float64()),
+        pa.field("option_type", pa.string()),
+        pa.field("bid", pa.float64()),
+        pa.field("ask", pa.float64()),
+        pa.field("last", pa.float64()),
+        pa.field("volume", pa.int64()),
+        pa.field("open_interest", pa.int64()),
+        pa.field("implied_volatility", pa.float64()),
+        pa.field("delta", pa.float64()),
+        pa.field("gamma", pa.float64()),
+        pa.field("theta", pa.float64()),
+        pa.field("vega", pa.float64()),
+        pa.field("underlying_price", pa.float64()),
+    ]
+)
+
+GEX_SCHEMA = pa.schema(
+    [
+        pa.field("symbol", pa.string()),
+        pa.field("snapshot_date", pa.string()),
+        pa.field("snapshot_timestamp", pa.string()),
+        pa.field("total_gex", pa.float64()),
+        pa.field("call_gex", pa.float64()),
+        pa.field("put_gex", pa.float64()),
+        pa.field("gamma_flip_strike", pa.float64()),
+        pa.field("total_open_interest", pa.int64()),
+    ]
+)
 
 Transport = Callable[[str, str, dict[str, str], float], tuple[int, dict[str, Any], bytes]]
+
+
+class ArchiveSizeError(RuntimeError):
+    """Raised after the day index is written when stored bytes exceed the limit."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        date: str,
+        stored_bytes: int,
+        limit_bytes: int,
+        result: dict[str, Any],
+        index_path: str,
+    ) -> None:
+        super().__init__(message)
+        self.date = date
+        self.stored_bytes = stored_bytes
+        self.limit_bytes = limit_bytes
+        self.result = result
+        self.index_path = index_path
 
 
 def cboe_symbol(symbol: str) -> str:
@@ -78,8 +183,61 @@ def _decode_json(body: bytes | str) -> Any:
         raise ValueError(f"invalid JSON: {exc}") from exc
 
 
-def parse_cboe_chain(body: bytes | str, symbol: str) -> dict[str, Any]:
-    """Validate a CBOE delayed option-chain payload and return metadata."""
+def _as_float(value: Any) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(result):
+        return None
+    return result
+
+
+def _as_int(value: Any) -> int | None:
+    number = _as_float(value)
+    if number is None:
+        return None
+    return int(round(number))
+
+
+def _optional_number(payload: dict[str, Any], keys: tuple[str, ...]) -> float | None:
+    for key in keys:
+        if key in payload and payload[key] is not None:
+            return _as_float(payload[key])
+    return None
+
+
+def _optional_int(payload: dict[str, Any], keys: tuple[str, ...]) -> int | None:
+    for key in keys:
+        if key in payload and payload[key] is not None:
+            return _as_int(payload[key])
+    return None
+
+
+def parse_occ_symbol(occ_symbol: str) -> dict[str, Any]:
+    """Parse an OCC option id into expiry date, strike and option type."""
+    match = OCC_RE.match(str(occ_symbol or "").strip())
+    if not match:
+        raise ValueError(f"invalid OCC option symbol: {occ_symbol!r}")
+    try:
+        expiry = date(
+            2000 + int(match.group("yy")),
+            int(match.group("mm")),
+            int(match.group("dd")),
+        )
+    except ValueError as exc:
+        raise ValueError(f"invalid OCC expiry date in {occ_symbol!r}") from exc
+    return {
+        "expiry": expiry,
+        "strike": int(match.group("strike")) / 1000.0,
+        "option_type": "call" if match.group("cp") == "C" else "put",
+    }
+
+
+def _parse_cboe_bundle(body: bytes | str, symbol: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Validate a CBOE chain payload and return metadata plus tidy rows."""
     payload = _decode_json(body)
     if not isinstance(payload, dict):
         raise ValueError("CBOE payload is not an object")
@@ -92,6 +250,9 @@ def parse_cboe_chain(body: bytes | str, symbol: str) -> dict[str, Any]:
     options = data.get("options")
     if not isinstance(options, list) or not options:
         raise ValueError("CBOE payload has no options list")
+    logical_symbol = str(symbol).strip().upper()
+    underlying_price = _as_float(data.get("current_price"))
+    rows: list[dict[str, Any]] = []
     with_gamma = 0
     with_open_interest = 0
     for index, contract in enumerate(options):
@@ -103,15 +264,43 @@ def parse_cboe_chain(body: bytes | str, symbol: str) -> dict[str, Any]:
             with_gamma += 1
         if contract.get("open_interest") is not None:
             with_open_interest += 1
-    return {
+        occ = parse_occ_symbol(contract.get("option", ""))
+        rows.append(
+            {
+                "symbol": logical_symbol,
+                "source_timestamp": timestamp,
+                "expiry": occ["expiry"],
+                "strike": occ["strike"],
+                "option_type": occ["option_type"],
+                "bid": _as_float(contract.get("bid")),
+                "ask": _as_float(contract.get("ask")),
+                "last": _as_float(contract.get("last_trade_price")),
+                "volume": _as_int(contract.get("volume")),
+                "open_interest": _as_int(contract.get("open_interest")),
+                "implied_volatility": _as_float(contract.get("iv")),
+                "delta": _as_float(contract.get("delta")),
+                "gamma": _as_float(contract.get("gamma")),
+                "theta": _as_float(contract.get("theta")),
+                "vega": _as_float(contract.get("vega")),
+                "underlying_price": underlying_price,
+            }
+        )
+    meta = {
         "source": "cboe",
         "feed": "option_chain",
-        "symbol": str(symbol).strip().upper(),
+        "symbol": logical_symbol,
         "snapshot_timestamp": timestamp,
         "option_count": len(options),
         "contracts_with_gamma": with_gamma,
         "contracts_with_open_interest": with_open_interest,
     }
+    return meta, rows
+
+
+def parse_cboe_chain(body: bytes | str, symbol: str) -> dict[str, Any]:
+    """Validate a CBOE delayed option-chain payload and return metadata."""
+    meta, _rows = _parse_cboe_bundle(body, symbol)
+    return meta
 
 
 def _validate_bullflow_common(payload: Any, ticker: str, response_type: str) -> dict[str, Any]:
@@ -141,6 +330,23 @@ def parse_bullflow_gex(body: bytes | str, ticker: str) -> dict[str, Any]:
         "snapshot_timestamp": payload.get("snapshot_timestamp"),
         "spot_price": payload.get("spot_price"),
         "total_net_gex": payload.get("total_net_gex"),
+        "call_gex": _optional_number(payload, ("call_gex", "call_net_gex")),
+        "put_gex": _optional_number(payload, ("put_gex", "put_net_gex")),
+        "gamma_flip_strike": _optional_number(payload, ("gamma_flip_strike", "gamma_flip")),
+        "total_open_interest": _optional_int(payload, ("total_open_interest", "open_interest")),
+    }
+
+
+def _gex_row_from_meta(meta: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "symbol": meta["symbol"],
+        "snapshot_date": meta.get("snapshot_date"),
+        "snapshot_timestamp": meta.get("snapshot_timestamp"),
+        "total_gex": _as_float(meta.get("total_net_gex")),
+        "call_gex": meta.get("call_gex"),
+        "put_gex": meta.get("put_gex"),
+        "gamma_flip_strike": meta.get("gamma_flip_strike"),
+        "total_open_interest": meta.get("total_open_interest"),
     }
 
 
@@ -159,7 +365,7 @@ def parse_bullflow_flow(body: bytes | str, ticker: str) -> dict[str, Any]:
 
 
 def already_stored(data_dir: Path, date_str: str) -> bool:
-    """True when the day's index names at least one stored file that exists."""
+    """True when the day index has a stored row and a stored artifact exists."""
     day_dir = Path(data_dir) / date_str
     index_path = day_dir / "index.json"
     if not index_path.is_file():
@@ -173,9 +379,14 @@ def already_stored(data_dir: Path, date_str: str) -> bool:
     rows = index.get("rows")
     if not isinstance(rows, list):
         return False
-    for row in rows:
-        if not isinstance(row, dict) or row.get("status") != "stored":
-            continue
+    stored_rows = [
+        row for row in rows if isinstance(row, dict) and row.get("status") == "stored"
+    ]
+    if not stored_rows:
+        return False
+    if (day_dir / "chains.parquet").is_file() or (day_dir / "gex.parquet").is_file():
+        return True
+    for row in stored_rows:
         filename = row.get("file")
         if isinstance(filename, str) and filename and (day_dir / filename).is_file():
             return True
@@ -246,49 +457,237 @@ def _display_path(path: Path) -> str:
         return path.as_posix()
 
 
+def _legacy_filename(source: str, feed: str, symbol: str) -> str:
+    if source == "cboe" or feed == "option_chain":
+        return f"cboe_{symbol}.json"
+    if feed == "gex":
+        return f"bullflow_gex_{symbol}.json"
+    return f"bullflow_flow_{symbol}.json"
+
+
 def _request_specs(symbol: str) -> list[dict[str, Any]]:
     return [
         {
             "source": "cboe",
             "feed": "option_chain",
-            "filename": f"cboe_{symbol}.json",
             "url": CBOE_URL_TEMPLATE.format(symbol=cboe_symbol(symbol)),
             "headers": CBOE_HEADERS,
-            "parser": lambda body: parse_cboe_chain(body, symbol),
         },
         {
             "source": "bullflow",
             "feed": "gex",
-            "filename": f"bullflow_gex_{symbol}.json",
             "url": BULLFLOW_GEX_URL_TEMPLATE.format(ticker=symbol),
             "headers": BULLFLOW_HEADERS,
-            "parser": lambda body: parse_bullflow_gex(body, symbol),
         },
         {
             "source": "bullflow",
             "feed": "options_flow",
-            "filename": f"bullflow_flow_{symbol}.json",
             "url": BULLFLOW_FLOW_URL_TEMPLATE.format(ticker=symbol),
             "headers": BULLFLOW_HEADERS,
-            "parser": lambda body: parse_bullflow_flow(body, symbol),
         },
     ]
 
 
-def _base_row(symbol: str, spec: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "source": spec["source"],
-        "feed": spec["feed"],
-        "symbol": symbol,
-        "url": spec["url"],
-        "http_status": None,
-        "status": "failed",
-        "file": None,
-        "path": None,
-        "bytes": 0,
-        "sha256": None,
-        "error": None,
+def _storage_layer(source: str, feed: str, symbol: str) -> str:
+    if symbol in RAW_SYMBOLS:
+        return "raw_gzip"
+    if source == "cboe" or feed == "option_chain":
+        return "chains_parquet"
+    if feed == "gex":
+        return "gex_parquet"
+    return "not_retained"
+
+
+def _write_day_from_attempts(
+    day_dir: Path,
+    date_str: str,
+    attempts: list[dict[str, Any]],
+    *,
+    symbol_list: list[str],
+    http_calls: int,
+    generated_at: str,
+    max_day_bytes: int,
+) -> dict[str, Any]:
+    """Write raw gz, parquet tables and index for one day, enforcing the size guard."""
+    day_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = day_dir / "raw"
+    rows: list[dict[str, Any]] = []
+    chains_rows: list[dict[str, Any]] = []
+    gex_rows: list[dict[str, Any]] = []
+    raw_paths: list[Path] = []
+
+    for attempt in attempts:
+        source = attempt["source"]
+        feed = attempt["feed"]
+        symbol = attempt["symbol"]
+        row: dict[str, Any] = {
+            "source": source,
+            "feed": feed,
+            "symbol": symbol,
+            "url": attempt.get("url", ""),
+            "http_status": attempt.get("http_status"),
+            "status": attempt.get("status", "failed"),
+            "file": None,
+            "path": None,
+            "original_bytes": 0,
+            "bytes": 0,
+            "stored_bytes": 0,
+            "sha256": None,
+            "raw_stored": False,
+            "storage": _storage_layer(source, feed, symbol),
+            "error": attempt.get("error"),
+        }
+        if row["status"] != "stored" or attempt.get("raw") is None:
+            row["status"] = "failed"
+            row["storage"] = _storage_layer(source, feed, symbol)
+            rows.append(row)
+            continue
+
+        raw = bytes(attempt["raw"])
+        row["original_bytes"] = len(raw)
+        row["bytes"] = len(raw)
+        row["sha256"] = hashlib.sha256(raw).hexdigest()
+        row["error"] = None
+        parsed = attempt.get("parsed") or {}
+        row.update(parsed)
+        row["status"] = "stored"
+
+        if symbol in RAW_SYMBOLS:
+            raw_name = _legacy_filename(source, feed, symbol) + ".gz"
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            raw_path = raw_dir / raw_name
+            gz = gzip.compress(raw, compresslevel=GZIP_COMPRESS_LEVEL, mtime=0)
+            raw_path.write_bytes(gz)
+            raw_paths.append(raw_path)
+            row.update(
+                {
+                    "file": f"raw/{raw_name}",
+                    "path": _display_path(raw_path),
+                    "stored_bytes": len(gz),
+                    "raw_stored": True,
+                    "storage": "raw_gzip",
+                }
+            )
+        else:
+            row.update(
+                {
+                    "file": None,
+                    "path": None,
+                    "stored_bytes": 0,
+                    "raw_stored": False,
+                    "storage": _storage_layer(source, feed, symbol),
+                }
+            )
+
+        if attempt.get("chain_rows") is not None:
+            chains_rows.extend(attempt["chain_rows"])
+        if attempt.get("gex_row") is not None:
+            gex_rows.append(attempt["gex_row"])
+        rows.append(row)
+
+    parquet_paths: list[Path] = []
+    chains_path = day_dir / "chains.parquet"
+    gex_path = day_dir / "gex.parquet"
+    if chains_rows:
+        table = pa.Table.from_pylist(chains_rows, schema=CHAINS_SCHEMA)
+        pq.write_table(
+            table,
+            str(chains_path),
+            compression=PARQUET_COMPRESSION,
+            compression_level=PARQUET_COMPRESSION_LEVEL,
+        )
+        parquet_paths.append(chains_path)
+    elif chains_path.exists():
+        chains_path.unlink()
+    if gex_rows:
+        table = pa.Table.from_pylist(gex_rows, schema=GEX_SCHEMA)
+        pq.write_table(
+            table,
+            str(gex_path),
+            compression=PARQUET_COMPRESSION,
+            compression_level=PARQUET_COMPRESSION_LEVEL,
+        )
+        parquet_paths.append(gex_path)
+    elif gex_path.exists():
+        gex_path.unlink()
+
+    content_paths = raw_paths + parquet_paths
+    stored_bytes = sum(path.stat().st_size for path in content_paths)
+    uncompressed_bytes = sum(
+        row["original_bytes"] for row in rows if row["status"] == "stored"
+    )
+    file_count = len(content_paths)
+    stored = sum(1 for row in rows if row["status"] == "stored")
+    failed = len(rows) - stored
+    total = len(rows)
+    if stored > 0 and failed == 0:
+        summary_status = "ok"
+    elif stored > 0:
+        summary_status = "partial"
+    else:
+        summary_status = "failed"
+    size_limit_ok = stored_bytes <= max_day_bytes
+
+    index = {
+        "schema": 1,
+        "date": date_str,
+        "generated_at": generated_at,
+        "sources": {
+            "cboe": {"option_chain_url_template": CBOE_URL_TEMPLATE},
+            "bullflow": {
+                "gex_url_template": BULLFLOW_GEX_URL_TEMPLATE,
+                "flow_url_template": BULLFLOW_FLOW_URL_TEMPLATE,
+            },
+        },
+        "symbols": list(symbol_list),
+        "http_calls": http_calls,
+        "rows": rows,
+        "uncompressed_bytes": uncompressed_bytes,
+        "stored_bytes": stored_bytes,
+        "size_limit_bytes": max_day_bytes,
+        "size_limit_ok": size_limit_ok,
+        "file_count": file_count,
+        "summary": {
+            "total": total,
+            "stored": stored,
+            "failed": failed,
+            "status": summary_status,
+            "uncompressed_bytes": uncompressed_bytes,
+            "stored_bytes": stored_bytes,
+            "size_limit_bytes": max_day_bytes,
+            "size_limit_ok": size_limit_ok,
+            "file_count": file_count,
+        },
     }
+    index_path = day_dir / "index.json"
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    result = {
+        "status": summary_status,
+        "date": date_str,
+        "http_calls": http_calls,
+        "stored": stored,
+        "failed": failed,
+        "total": total,
+        "index_path": _display_path(index_path),
+        "rows": rows,
+        "uncompressed_bytes": uncompressed_bytes,
+        "stored_bytes": stored_bytes,
+        "size_limit_bytes": max_day_bytes,
+        "size_limit_ok": size_limit_ok,
+        "file_count": file_count,
+    }
+    if not size_limit_ok:
+        raise ArchiveSizeError(
+            f"options archive size limit exceeded for {date_str}: "
+            f"stored_bytes={stored_bytes} limit_bytes={max_day_bytes}",
+            date=date_str,
+            stored_bytes=stored_bytes,
+            limit_bytes=max_day_bytes,
+            result=result,
+            index_path=_display_path(index_path),
+        )
+    return result
 
 
 def run_archive(
@@ -299,12 +698,9 @@ def run_archive(
     transport: Transport | None = None,
     timeout: float = 30.0,
     now_fn: Callable[[], datetime] | None = None,
+    max_day_bytes: int = SIZE_LIMIT_BYTES,
 ) -> dict[str, Any]:
-    """Fetch one day of CBOE chains and Bullflow closing summaries.
-
-    Raw response bytes are stored unchanged. Any request failure becomes a
-    failed row in the day's index; the run continues with the other requests.
-    """
+    """Fetch one day of CBOE chains and Bullflow summaries into the compact layout."""
     data_dir = Path(data_dir)
     now = _now(now_fn)
     date_str = _normalize_date(date_str, now)
@@ -320,36 +716,53 @@ def run_archive(
             "failed": 0,
             "total": 0,
             "rows": [],
+            "uncompressed_bytes": 0,
+            "stored_bytes": 0,
+            "size_limit_bytes": max_day_bytes,
+            "size_limit_ok": True,
+            "file_count": 0,
         }
 
     day_dir = data_dir / date_str
     transport_fn = transport or default_transport
-    rows: list[dict[str, Any]] = []
+    attempts: list[dict[str, Any]] = []
     http_calls = 0
 
     for symbol in symbol_list:
         for spec in _request_specs(symbol):
-            row = _base_row(symbol, spec)
+            attempt: dict[str, Any] = {
+                "source": spec["source"],
+                "feed": spec["feed"],
+                "symbol": symbol,
+                "url": spec["url"],
+                "http_status": None,
+                "status": "failed",
+                "error": None,
+                "raw": None,
+                "parsed": None,
+                "chain_rows": None,
+                "gex_row": None,
+            }
             http_calls += 1
             try:
                 status, _response_headers, body = transport_fn(
                     "GET", spec["url"], dict(spec["headers"]), timeout
                 )
             except Exception as exc:  # noqa: BLE001 - one failure must not stop the run
-                row["error"] = f"request failed: {type(exc).__name__}: {exc}"
-                rows.append(row)
+                attempt["error"] = f"request failed: {type(exc).__name__}: {exc}"
+                attempts.append(attempt)
                 continue
 
             try:
                 http_status = int(status)
             except (TypeError, ValueError):
-                row["error"] = f"invalid HTTP status: {status!r}"
-                rows.append(row)
+                attempt["error"] = f"invalid HTTP status: {status!r}"
+                attempts.append(attempt)
                 continue
-            row["http_status"] = http_status
+            attempt["http_status"] = http_status
             if http_status != 200:
-                row["error"] = f"HTTP {http_status}"
-                rows.append(row)
+                attempt["error"] = f"HTTP {http_status}"
+                attempts.append(attempt)
                 continue
 
             if isinstance(body, (bytes, bytearray, memoryview)):
@@ -357,81 +770,133 @@ def run_archive(
             elif isinstance(body, str):
                 raw = body.encode("utf-8")
             else:
-                row["error"] = f"parse failed: unsupported response body type {type(body).__name__}"
-                rows.append(row)
+                attempt["error"] = (
+                    f"parse failed: unsupported response body type {type(body).__name__}"
+                )
+                attempts.append(attempt)
                 continue
 
             try:
-                parsed = spec["parser"](raw)
+                if spec["source"] == "cboe":
+                    parsed, chain_rows = _parse_cboe_bundle(raw, symbol)
+                    attempt["parsed"] = parsed
+                    attempt["chain_rows"] = chain_rows
+                elif spec["feed"] == "gex":
+                    parsed = parse_bullflow_gex(raw, symbol)
+                    attempt["parsed"] = parsed
+                    attempt["gex_row"] = _gex_row_from_meta(parsed)
+                else:
+                    parsed = parse_bullflow_flow(raw, symbol)
+                    attempt["parsed"] = parsed
             except Exception as exc:  # noqa: BLE001 - malformed payload is one failed row
-                row["error"] = f"parse failed: {exc}"
-                rows.append(row)
+                attempt["error"] = f"parse failed: {exc}"
+                attempts.append(attempt)
                 continue
 
-            try:
-                day_dir.mkdir(parents=True, exist_ok=True)
-                file_path = day_dir / spec["filename"]
-                file_path.write_bytes(raw)
-            except OSError as exc:
-                row["error"] = f"write failed: {exc}"
-                rows.append(row)
-                continue
+            attempt["status"] = "stored"
+            attempt["raw"] = raw
+            attempts.append(attempt)
 
-            row.update(
-                {
-                    "status": "stored",
-                    "file": spec["filename"],
-                    "path": _display_path(file_path),
-                    "bytes": len(raw),
-                    "sha256": hashlib.sha256(raw).hexdigest(),
-                    "error": None,
-                }
-            )
-            row.update(parsed)
-            rows.append(row)
+    return _write_day_from_attempts(
+        day_dir,
+        date_str,
+        attempts,
+        symbol_list=symbol_list,
+        http_calls=http_calls,
+        generated_at=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        max_day_bytes=max_day_bytes,
+    )
 
-    stored = sum(1 for row in rows if row["status"] == "stored")
-    failed = len(rows) - stored
-    total = len(rows)
-    if stored > 0 and failed == 0:
-        summary_status = "ok"
-    elif stored > 0:
-        summary_status = "partial"
-    else:
-        summary_status = "failed"
 
-    index = {
-        "schema": 1,
-        "date": date_str,
-        "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "sources": {
-            "cboe": {"option_chain_url_template": CBOE_URL_TEMPLATE},
-            "bullflow": {
-                "gex_url_template": BULLFLOW_GEX_URL_TEMPLATE,
-                "flow_url_template": BULLFLOW_FLOW_URL_TEMPLATE,
-            },
-        },
-        "symbols": symbol_list,
-        "http_calls": http_calls,
-        "rows": rows,
-        "summary": {
-            "total": total,
-            "stored": stored,
-            "failed": failed,
-            "status": summary_status,
-        },
-    }
-    day_dir.mkdir(parents=True, exist_ok=True)
+def migrate_legacy_day(
+    data_dir: Path | str,
+    date_str: str,
+    *,
+    max_day_bytes: int = SIZE_LIMIT_BYTES,
+    now_fn: Callable[[], datetime] | None = None,
+) -> dict[str, Any]:
+    """Convert an old flat raw JSON day into the compact layout offline."""
+    data_dir = Path(data_dir)
+    now = _now(now_fn)
+    date_str = _normalize_date(date_str, now)
+    day_dir = data_dir / date_str
     index_path = day_dir / "index.json"
-    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not index_path.is_file():
+        raise FileNotFoundError(f"legacy day index not found: {index_path}")
+    old_index = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(old_index, dict) or not isinstance(old_index.get("rows"), list):
+        raise ValueError(f"invalid legacy day index: {index_path}")
 
-    return {
-        "status": summary_status,
-        "date": date_str,
-        "http_calls": http_calls,
-        "stored": stored,
-        "failed": failed,
-        "total": total,
-        "index_path": _display_path(index_path),
-        "rows": rows,
-    }
+    attempts: list[dict[str, Any]] = []
+    for old_row in old_index["rows"]:
+        if not isinstance(old_row, dict):
+            raise ValueError(f"invalid legacy row in {index_path}")
+        source = str(old_row.get("source") or "")
+        feed = str(old_row.get("feed") or "")
+        symbol = str(old_row.get("symbol") or "").upper()
+        attempt: dict[str, Any] = {
+            "source": source,
+            "feed": feed,
+            "symbol": symbol,
+            "url": old_row.get("url") or "",
+            "http_status": old_row.get("http_status"),
+            "status": old_row.get("status") or "failed",
+            "error": old_row.get("error"),
+            "raw": None,
+            "parsed": None,
+            "chain_rows": None,
+            "gex_row": None,
+        }
+        if attempt["status"] == "stored":
+            filename = old_row.get("file") or _legacy_filename(source, feed, symbol)
+            old_path = day_dir / str(filename)
+            if not old_path.is_file():
+                raise FileNotFoundError(f"legacy raw file not found: {old_path}")
+            raw = old_path.read_bytes()
+            try:
+                if source == "cboe" or feed == "option_chain":
+                    parsed, chain_rows = _parse_cboe_bundle(raw, symbol)
+                    attempt["parsed"] = parsed
+                    attempt["chain_rows"] = chain_rows
+                elif feed == "gex":
+                    parsed = parse_bullflow_gex(raw, symbol)
+                    attempt["parsed"] = parsed
+                    attempt["gex_row"] = _gex_row_from_meta(parsed)
+                else:
+                    parsed = parse_bullflow_flow(raw, symbol)
+                    attempt["parsed"] = parsed
+            except Exception as exc:  # noqa: BLE001
+                raise ValueError(f"cannot parse legacy {symbol}/{feed}: {exc}") from exc
+            attempt["raw"] = raw
+        attempts.append(attempt)
+
+    symbol_list = old_index.get("symbols")
+    if not isinstance(symbol_list, list):
+        symbol_list = []
+        for attempt in attempts:
+            if attempt["symbol"] not in symbol_list:
+                symbol_list.append(attempt["symbol"])
+    try:
+        http_calls = int(old_index.get("http_calls") or len(attempts))
+    except (TypeError, ValueError):
+        http_calls = len(attempts)
+    generated_at = old_index.get("generated_at") or now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    result = _write_day_from_attempts(
+        day_dir,
+        date_str,
+        attempts,
+        symbol_list=[str(s).upper() for s in symbol_list],
+        http_calls=http_calls,
+        generated_at=str(generated_at),
+        max_day_bytes=max_day_bytes,
+    )
+
+    # Remove the old uncompressed flat source files only after the new day is valid.
+    for path in day_dir.iterdir():
+        if not path.is_file() or path.name == "index.json":
+            continue
+        if path.suffix != ".json":
+            continue
+        if path.name.startswith(("cboe_", "bullflow_gex_", "bullflow_flow_")):
+            path.unlink()
+    return result
