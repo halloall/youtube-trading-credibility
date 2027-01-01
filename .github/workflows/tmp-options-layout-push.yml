@@ -44,8 +44,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL "https://envs.sh/IqAX3q2M.bin" -o /tmp/options_code.patch.xz
-          echo "cd57d41057bb58e10934c52b1c73d95e34a983a47242fb1894e9f23f8e6dcff6  /tmp/options_code.patch.xz" | sha256sum -c -
+          curl -fsSL "https://envs.sh/rsIZjv35.bin" -o /tmp/options_code.patch.xz
+          echo "1372d75b462ae246f7b8e56c309cba38cbb19dfc615e5e69239e82b2e175f689  /tmp/options_code.patch.xz" | sha256sum -c -
           xz -dc /tmp/options_code.patch.xz > /tmp/options_code.patch
           git apply --binary --check /tmp/options_code.patch
           git apply --binary /tmp/options_code.patch
@@ -65,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/options/2027-01-01 src/options_archive/archive.py scripts/data/options_archive.py tests/test_options_archive.py docs/options-archive.md TODO.md MEMORY.md
-          git status --short | head -60
+          git status --short
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 1
