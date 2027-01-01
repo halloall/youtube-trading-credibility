@@ -5,7 +5,7 @@ The creator tests BTC from 2022-07 onward and reports: only daily and 4h stay pr
 15m and 1h lose; on 4h over 4+ years there were exactly 4 triple divergences and all 4 were winners;
 on 15m the idea loses about 3x the capital after fees.
 
-The four general-engine rule-card specs in section 13 (4h, 15m, 1d, 1h) use the matching 投机实验室 video `XGprSA41GNA` (published 2026-12-08) and its stored claim records; the standalone detector study below uses `946sFU0XHCc`. The rule text, indicators and thresholds are the same.
+The five general-engine rule-card specs in section 13 (4h, 15m, 1d, 1h, 5m) use the matching 投机实验室 video `XGprSA41GNA` (published 2026-12-08). The 4h, 15m, 1d and 1h specs use stored claim records; the 5m spec (`b0bbaed167d70704`) is a spec-only extension with no separate stored 5m claim record. The standalone detector study below uses `946sFU0XHCc`. The rule text, indicators and thresholds are the same.
 
 This card is the exact rule set implemented in `src/backtest/macd_triple_divergence.py`. The creator
 does not publish code or numeric thresholds, so every ambiguity is resolved below and the main
@@ -18,12 +18,13 @@ alternatives are tested as robustness variants. Results: [macd-triple-divergence
 - Resampling is done in code, aligned to midnight UTC with left-labelled, left-closed buckets:
   - 4h: 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC.
   - 15m: 00:00, 00:15, 00:30, 00:45, ... UTC.
+  - 5m: stored 5m bars directly (no further resampling).
 - Aggregation: open = first 5m open in the bucket, high = max 5m high, low = min 5m low,
   close = last 5m close, volume = sum of 5m volume.
 - Only buckets with at least one 5m bar become bars. Missing bars are never fabricated or forward-filled.
   Partial buckets caused by exchange gaps or the data boundary are kept and counted (4h: 52 of 20,509 bars;
-  15m: 15 of 327,833 bars). Example: the final 4h bucket 2026-12-28 20:00 UTC holds 40 of 48 5m bars
-  because the file ends 23:15 UTC.
+  15m: 15 of 327,833 bars; 1d: 36 of 3,421; 1h: 31 of 81,972; 5m: 0 of 983,477). Example: the final 4h
+  bucket 2026-12-28 20:00 UTC holds 40 of 48 5m bars because the file ends 23:15 UTC.
 - No duplicate timestamps; input sorted ascending by UTC timestamp.
 
 ### Test windows
@@ -31,7 +32,7 @@ alternatives are tested as robustness variants. Results: [macd-triple-divergence
 - `2017-08`: starts 2017-08-17 00:00 UTC (the first resampled bar is 2017-08-17 04:00 UTC).
 - `2022-07`: starts 2022-07-01 00:00 UTC (the creator's window).
 - Both end with the last available bar; the nominal window end is the end of that bar (4h: 2026-12-29 00:00 UTC;
-  15m: 2026-12-28 23:30 UTC).
+  15m: 2026-12-28 23:30 UTC; 5m: 2026-12-28 23:20 UTC).
 - Indicators and divergence state are computed on the full 2017-08..2026-12 history, so a 2022-07 run has a
   warm indicator. Only entries with entry-bar timestamp >= window start are traded in a run. A position open
   at the last bar is closed at that bar's close with costs.
@@ -247,9 +248,9 @@ troughs. Both conditions must hold for a new trough to extend the chain:
   triple-each vs only-third, and a two-way grid of chain policy x depth threshold.
 - All robustness runs use costs on; both 1%-risk and fixed-notional metrics are in the JSON.
 
-## 13. Timeframe test: 4h, 15m, daily, 1h (rule-card specs, general engine)
+## 13. Timeframe test: 4h, 15m, daily, 1h, 5m (rule-card specs, general engine)
 
-Same rule text, stops, targets, exits, side (`both`), entry timing (`next_open`), sizing and costs on all four timeframes; only the timeframe and its resampled bars differ. Entry, side and hold logic (no time stop) are identical; no rule field is unstated at a new timeframe, so no new interpretation or default was added. All four use the same stored Binance BTC-USD 5m file resampled from 2017-08-17 to 2026-12-28 (bars: 4h 20,509 with 52 partial buckets; 15m 327,833 with 15; 1d 3,421 with 36; 1h 81,972 with 31), 0.05% fee per side plus 1 tick adverse slippage at 5 bp and 2 bp per side plus the same tick. Shorts pay **3.0%/yr borrow** on short entry notional while held (`costs.short_borrow_rate_annual: 0.03`, the repo constant `DEFAULT_SHORT_BORROW_RATE_ANNUAL`); funding does not apply because this is a spot 1x borrow model, not perpetual futures. Shorts do not assume free borrow.
+Same rule text, stops, targets, exits, side (`both`), entry timing (`next_open`), sizing and costs on all five timeframes; only the timeframe and its bars differ. Entry, side and hold logic (no time stop) are identical; no rule field is unstated at a new timeframe, so no new interpretation or default was added. All five use the same stored Binance BTC-USD 5m file from 2017-08-17 to 2026-12-28 (bars: 4h 20,509 with 52 partial buckets; 15m 327,833 with 15; 1d 3,421 with 36; 1h 81,972 with 31; 5m 983,477 with 0; 5m uses the stored 5m bars directly, the other four are resampled), 0.05% fee per side plus 1 tick adverse slippage at 5 bp and 2 bp per side plus the same tick. Shorts pay **3.0%/yr borrow** on short entry notional while held (`costs.short_borrow_rate_annual: 0.03`, the repo constant `DEFAULT_SHORT_BORROW_RATE_ANNUAL`); funding does not apply because this is a spot 1x borrow model, not perpetual futures. Shorts do not assume free borrow.
 
 | Timeframe | Spec | Trades | PF 5 bp | Return 5 bp | Max DD 5 bp | Matched-exit pctl 5 bp | PF 2 bp | Return 2 bp | Max DD 2 bp | Matched-exit pctl 2 bp |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -257,10 +258,11 @@ Same rule text, stops, targets, exits, side (`both`), entry timing (`next_open`)
 | 15m | `0ea51420353dde27` | 3,272 | 0.60 | -96.57% | 96.64% | 99.0% | 0.78 | -76.04% | 77.48% | 99.0% |
 | 1d (daily) | `291adf25ce37f936` | 52 | 0.78 | -5.61% | 12.71% | 79.5% | 0.85 | -3.73% | 11.69% | 80.5% |
 | 1h | `cbfc32a8f262d12a` | 1,055 | 0.52 | -79.70% | 80.25% | 14.0% | 0.65 | -63.05% | 64.17% | 13.0% |
+| 5m | `b0bbaed167d70704` | 8,116 | 0.51 | -99.96% | 99.96% | 100.0% | 0.74 | -94.94% | 94.96% | 100.0% |
 
-**Plain result:** the rule is not profitable on any of the four tested timeframes at 5 bp or 2 bp. 4h is the least bad and reaches -1.11% (PF 0.99) at 2 bp, but it still loses. Daily also loses (-5.61% / -3.73%), so the creator's claim that only daily and 4h stay profitable does not reproduce here. 1h and 15m lose heavily at both costs.
+**Plain result:** no timeframe is profitable after costs at 5 bp or 2 bp, and 4h is the least bad (it reaches -1.11%, PF 0.99 at 2 bp, but still loses). 5m loses almost the full account (-99.96% / -94.94%, PF 0.51 / 0.74). Daily also loses (-5.61% / -3.73%), so the creator's claim that only daily and 4h stay profitable does not reproduce here. 1h and 15m lose heavily at both costs.
 
-**Available and missing timeframes with stored data.** The stored full-history 5m BTC-USD file honestly supports **4h, 15m, 1h, 1d and 5m** (5m directly; no 5m rule-card spec was added). Missing: **1m full history** (the stored 1m BTC-USD file covers only 2026-01-15..2026-12-28, 501,082 bars, so it cannot cover the 2017-08 or creator 2022-07 windows), and **30s, 2h, 3h, 6h and 12h** bars are not stored.
+**Available and missing timeframes with stored data.** The stored full-history 5m BTC-USD file honestly supports **4h, 15m, 1h, 1d and 5m**, and all five now have rule-card specs (the 5m spec is a spec-only extension because the stored claim index has no separate 5m claim record). Missing: **1m full history** (the stored 1m BTC-USD file covers only 2026-01-15..2026-12-28, 501,082 bars, so it cannot cover the 2017-08 or creator 2022-07 windows), and **30s, 2h, 3h, 6h and 12h** bars are not stored.
 
 ## 14. Limits / not tested
 
@@ -269,6 +271,7 @@ Same rule text, stops, targets, exits, side (`both`), entry timing (`next_open`)
 - The creator's discretionary ATR stop scale (1/2/3 ATR depending on confirmation-bar range) is not a rule
   here; only fixed 1.0x and 1.5x ATR stops are tested in robustness.
 - Binance spot 1x with taker fees; shorts pay 3.0%/yr borrow on short entry notional while held (`costs.short_borrow_rate_annual: 0.03` = `DEFAULT_SHORT_BORROW_RATE_ANNUAL`); perp funding does not apply in this spot borrow model; no futures basis, partial fills, or market impact beyond 1 tick per fill.
+- The 5m spec (`b0bbaed167d70704`) is a spec-only extension of the same rule-card family; the stored claim index has no separate 5m claim record, so its card has no stored claim quote. The 5m rows are the stored 5m source bars directly (983,477 bars, 0 partial buckets), not a resampled series.
 - OHLC bars do not reveal intrabar order; the stop-first rule is conservative when stop and target share a
   bar.
 - Not financial advice.

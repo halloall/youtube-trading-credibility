@@ -3,17 +3,17 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 431
-  done: 197
+  specs: 432
+  done: 198
   no_signal: 2
   blocked: 232
-  families: 111
-  rule_families: 107
+  families: 112
+  rule_families: 108
   blocked_families: 4
-  rule_cards_read: 16839
-  rule_cards_matched: 430
-  variable_entries: 924
-  numeric_variables: 419
+  rule_cards_read: 16840
+  rule_cards_matched: 431
+  variable_entries: 940
+  numeric_variables: 427
   free_variables: 69
   numeric_free_variables: 15
 families:
@@ -13921,6 +13921,206 @@ families:
     - 1.1
     members:
       a5db66a995619ea6: 1.1
+- id: macd-triple-divergence-none-signal-bar-extreme-r-ladder-5m-both-6a3150f2
+  kind: rule
+  name: MACD triple divergence with no separate exit block (5m, both)
+  rule: Trade long and short on 5m bars when MACD triple divergence fires; there is no separate exit signal; stop at the signal-bar
+    extreme; take profit at the R-multiple target ladder.
+  shape:
+    kind: rule
+    entry_signal: macd_triple_divergence
+    filters: []
+    entry_blocks:
+    - macd_triple_divergence
+    exit_signal:
+    - none
+    stop: signal_bar_extreme
+    target: r_ladder
+    timeframe: 5m
+    direction: both
+  members:
+  - b0bbaed167d70704
+  status_counts:
+    done: 1
+    no_signal: 0
+    blocked: 0
+  fixed:
+    channel: 投机实验室
+    claim_id: b0bbaed167d70704
+    costs:
+      fee_rate: 0.0005
+      slippage_ticks: 1
+      tick_size: 0.01
+      short_borrow_rate_annual: 0.03
+    data:
+      start: '2017-08-17T00:00:00Z'
+      end: null
+    direction_source: quoted
+    entry:
+    - block: macd_triple_divergence
+      basis: 'Transcript: MACD histogram divergence, second shortening bar confirms, next open entry; numeric epsilons, zero
+        reset and swing pivots are the existing rule-card plain reading.'
+    exit: []
+    notes:
+    - 'Reuses the existing MACD triple-divergence rule card and causal detector: MACD(12,26,9), histogram troughs/peaks, lower
+      price low >=0.1%, histogram >=10% shallower, zero-axis reset, second shortening bar confirms, next-open entry, stop
+      at confirmation bar low/high, full 1.1R target.'
+    - The rule card primary includes both double (chain_len 2) and triple (chain_len >= 3) confirmed divergences; that primary
+      rule is used here so results match the existing rule card.
+    - ATR stop is a rule-card robustness variant, not the primary rule; this spec uses the confirmation-bar extreme stop.
+    - 'Both long and short are traded; shorts pay 3.0%/yr borrow on short entry notional while held (costs.short_borrow_rate_annual:
+      0.03, repo default DEFAULT_SHORT_BORROW_RATE_ANNUAL); funding does not apply because this is a spot 1x borrow model,
+      not perpetual futures; one position at a time.'
+    - Full stored Binance window from 2017-08-17 (creator reports testing from 2022-07; full window used for the shortlist
+      summary, with 70/30 walk-forward and yearly slices).
+    - 1% risk per trade, notional capped at 1x equity, 0.05% fee per side plus 1 tick ($0.01) adverse slippage.
+    - Spec-only 5m extension of the four-timeframe MACD rule-card family (`a5db66a995619ea6`, `0ea51420353dde27`, `291adf25ce37f936`,
+      `cbfc32a8f262d12a`); no separate 5m claim record exists in the stored claim index, so this spec uses the same stored
+      video `XGprSA41GNA` and rule card with no new interpretation.
+    rule_source: mixed
+    side: both
+    sizing:
+      mode: fixed_risk
+      risk_pct: 1.0
+      initial_equity: 10000.0
+      leverage_mode: spot_1x
+      max_leverage: 1.0
+    source_url: https://www.youtube.com/watch?v=XGprSA41GNA
+    status: ready
+    stop:
+      block: signal_bar_extreme
+      basis: 'Transcript: stop at the confirmation bar low/high minus/plus one ATR; confirmation-bar extreme is the rule-card
+        primary plain reading.'
+    target:
+      block: r_ladder
+      basis: 'Transcript: take profit at 1.1x the stop distance; full exit, no partial.'
+      legs:
+      - {}
+    timeframe: 5m
+    title: 真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (5m)
+    venue: binance_btc
+  member_fixed: {}
+  variables:
+  - name: asset
+    default: BTC-USD
+    values:
+    - BTC-USD
+    members:
+      b0bbaed167d70704: BTC-USD
+  - name: entry.macd_triple_divergence.chain_policy
+    default: ignore_higher_low
+    values:
+    - ignore_higher_low
+    members:
+      b0bbaed167d70704: ignore_higher_low
+  - name: entry.macd_triple_divergence.confirmation_bars
+    default: 2
+    values:
+    - 2
+    range:
+    - 2
+    - 2
+    members:
+      b0bbaed167d70704: 2
+  - name: entry.macd_triple_divergence.depth_eps
+    default: 0.1
+    values:
+    - 0.1
+    range:
+    - 0.1
+    - 0.1
+    members:
+      b0bbaed167d70704: 0.1
+  - name: entry.macd_triple_divergence.fast
+    default: 12
+    values:
+    - 12
+    range:
+    - 12
+    - 12
+    members:
+      b0bbaed167d70704: 12
+  - name: entry.macd_triple_divergence.price_eps
+    default: 0.001
+    values:
+    - 0.001
+    range:
+    - 0.001
+    - 0.001
+    members:
+      b0bbaed167d70704: 0.001
+  - name: entry.macd_triple_divergence.price_low_mode
+    default: swing
+    values:
+    - swing
+    members:
+      b0bbaed167d70704: swing
+  - name: entry.macd_triple_divergence.signal
+    default: 9
+    values:
+    - 9
+    range:
+    - 9
+    - 9
+    members:
+      b0bbaed167d70704: 9
+  - name: entry.macd_triple_divergence.slow
+    default: 26
+    values:
+    - 26
+    range:
+    - 26
+    - 26
+    members:
+      b0bbaed167d70704: 26
+  - name: entry.macd_triple_divergence.strict_pivot
+    default: false
+    values:
+    - false
+    members:
+      b0bbaed167d70704: false
+  - name: entry.macd_triple_divergence.triple_each
+    default: true
+    values:
+    - true
+    members:
+      b0bbaed167d70704: true
+  - name: entry.macd_triple_divergence.zero_reset
+    default: true
+    values:
+    - true
+    members:
+      b0bbaed167d70704: true
+  - name: entry_timing
+    default: next_open
+    values:
+    - next_open
+    members:
+      b0bbaed167d70704: next_open
+  - name: target.r_ladder.breakeven_after_first
+    default: false
+    values:
+    - false
+    members:
+      b0bbaed167d70704: false
+  - name: target.r_ladder.legs[0].fraction
+    default: 1.0
+    values:
+    - 1.0
+    range:
+    - 1.0
+    - 1.0
+    members:
+      b0bbaed167d70704: 1.0
+  - name: target.r_ladder.legs[0].r_multiple
+    default: 1.1
+    values:
+    - 1.1
+    range:
+    - 1.1
+    - 1.1
+    members:
+      b0bbaed167d70704: 1.1
 - id: month-flow-schedule-month-flow-exit-signal-bar-extreme-none-1d-both-dfeef081
   kind: rule
   name: Month-flow schedule with the month-flow exit day (1d, both)

@@ -231,7 +231,7 @@ def test_counts_add_up(repo_data):
     total_done = sum(fam["status_counts"]["done"] for fam in families)
     total_no_signal = sum(fam["status_counts"]["no_signal"] for fam in families)
     total_blocked = sum(fam["status_counts"]["blocked"] for fam in families)
-    assert total_members == counts["specs"] == 431
+    assert total_members == counts["specs"] == 432
     assert (total_done, total_no_signal, total_blocked) == (counts["done"], counts["no_signal"], counts["blocked"])
     assert total_done + total_no_signal + total_blocked == total_members
 
@@ -467,10 +467,10 @@ def test_check_roundtrip_matches_every_spec_on_disk_and_fails_loudly(repo_data, 
             "run scripts/build_strategy_families.py after checking the spec change:\n"
             + "\n".join(details)
         )
-    assert report["total"] == len(repo_data["specs"]) == 431
-    assert report["identical"] == 431
+    assert report["total"] == len(repo_data["specs"]) == 432
+    assert report["identical"] == 432
     assert report["unmapped"] == []
-    assert len(report["families"]) == len(repo_data["config"]["families"]) == 111
+    assert len(report["families"]) == len(repo_data["config"]["families"]) == 112
     for family_id, family_report in report["families"].items():
         assert family_report["total"] > 0
         assert family_report["identical"] == family_report["total"], family_id
@@ -484,7 +484,7 @@ def test_check_roundtrip_matches_every_spec_on_disk_and_fails_loudly(repo_data, 
     changed_specs[spec_id]["title"] = "changed title"
     monkeypatch.setattr("families.build.load_specs", lambda base=None: changed_specs)
     changed_report = check_roundtrip(ROOT, config=repo_data["config"])
-    assert changed_report["identical"] == 430
+    assert changed_report["identical"] == 431
     diffs = changed_report["specs"][spec_id]["diffs"]
     fields = {diff["field"] for diff in diffs}
     assert {"entry[0].fast_period", "notes[0]", "title"} <= fields
@@ -580,7 +580,7 @@ def test_check_roundtrip_cli_reports_per_spec_and_fields(repo_data):
     result = _run_cli("--check-roundtrip")
     assert result.returncode == 0, result.stderr
     lines = result.stdout.splitlines()
-    assert lines[0] == "roundtrip: 431/431 specs rebuild identical across 111 families; 0 differ"
+    assert lines[0] == "roundtrip: 432/432 specs rebuild identical across 112 families; 0 differ"
     assert f"family {MA_FAMILY}: {len(family['members'])}/{len(family['members'])} identical" in lines
     assert f"  OK   {member_id}" in lines
     assert "DIFF" not in result.stdout
@@ -604,5 +604,5 @@ def test_fixed_fields_and_doc_explain_roundtrip(repo_data):
     assert "--set FAMILY_ID VAR=VALUE" in doc_text
     assert "--check-roundtrip" in doc_text
     assert "## Roundtrip result" in doc_text
-    assert "**431 of 431 specs rebuild identical** across 111 families; 0 differ" in doc_text
+    assert "**432 of 432 specs rebuild identical** across 112 families; 0 differ" in doc_text
     assert "Roundtrip" in doc_text

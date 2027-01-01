@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 16839 (197 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16409 card only).
+Total cards: 16840 (198 done, 0 ready/pending backtest, 231 blocked, 2 no signal, 16409 card only).
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (1)
 
@@ -12441,7 +12441,7 @@ Total cards: 16839 (197 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [邪修量化新思路！如何简单实现“多一空一中性”动量对冲策略，含源码](803d0fe6793251e5.md) — `803d0fe6793251e5` — n/a n/a — card only (no spec yet)
 - [邪修量化新思路！如何简单实现“多一空一中性”动量对冲策略，含源码](ac07c8336d44e64f.md) — `ac07c8336d44e64f` — n/a n/a — card only (no spec yet)
 
-## 投机实验室 (1475)
+## 投机实验室 (1476)
 
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](0780cc839d2fcee6.md) — `0780cc839d2fcee6` — n/a daily — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](0c966a63de8eba1e.md) — `0c966a63de8eba1e` — n/a daily — card only (no spec yet)
@@ -13447,6 +13447,7 @@ Total cards: 16839 (197 done, 0 ready/pending backtest, 231 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！... ADX 五十以上 + 随机 RSI 金叉](2aa9e63198d017e3.md) — `2aa9e63198d017e3` — BTC-USD 1h — 131 trades, profit factor 0.69 (5 bp) / 0.83 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (15m)](0ea51420353dde27.md) — `0ea51420353dde27` — BTC-USD 15m — 3272 trades, profit factor 0.60 (5 bp) / 0.78 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (4h)](a5db66a995619ea6.md) — `a5db66a995619ea6` — BTC-USD 4h — 271 trades, profit factor 0.85 (5 bp) / 0.99 (2 bp)
+- [真正有用的指标只有10个了，一次讲完！！... 半神 MACD 三背离 (5m)](b0bbaed167d70704.md) — `b0bbaed167d70704` — BTC-USD 5m — 8116 trades, profit factor 0.51 (5 bp) / 0.74 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](0a87a59dfa79cecb.md) — `0a87a59dfa79cecb` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](137e20412b215f5f.md) — `137e20412b215f5f` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](144ba8e64608166c.md) — `144ba8e64608166c` — BTC 4h — card only (no spec yet)

@@ -1,7 +1,7 @@
 # Backtest summary
 
-Generated: 2027-01-01T10:20:41+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
-Total specs: 431; done: 197; no signal: 2; blocked: 232; not run: 0.
+Generated: 2027-01-01T10:53:59+00:00. Sorted by random-control percentile (high to low); blocked and unrun specs are last.
+Total specs: 432; done: 198; no signal: 2; blocked: 232; not run: 0.
 
 | claim_id | channel | asset | timeframe | rule_source | direction_source | signal_count | signals_rejected | trades | win rate | profit factor | total return | max drawdown | legacy random-control percentile | matched-exit percentile (scored) | in-sample return | out-of-sample return | status | interpretation | cost bp/side | 2bp profit factor | 2bp total return | 2bp max drawdown | 2bp legacy random percentile | 2bp matched-exit percentile (scored) | 2bp in-sample return | 2bp out-of-sample return |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -58,6 +58,7 @@ Total specs: 431; done: 197; no signal: 2; blocked: 232; not run: 0.
 | 07b8469b56487fe6 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 70 | 0 | 68 | 76.47% | 1.47 | 6.51% | 3.88% | 91.0% | 92.0% | 1.90% | 4.53% | done | literal | 5 | 1.55 | 7.54% | 3.72% | 91.0% | 92.0% | 2.50% | 4.92% |
 | 5b8a2bbde9a8f985 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 70 | 0 | 68 | 76.47% | 1.47 | 6.51% | 3.88% | 91.0% | 92.0% | 1.90% | 4.53% | done | literal | 5 | 1.55 | 7.54% | 3.72% | 91.0% | 92.0% | 2.50% | 4.92% |
 | 7b79a7e9e74ee172 | 投机实验室 | BTC-USD | 1d | mixed | quoted | 70 | 0 | 68 | 76.47% | 1.47 | 6.51% | 3.88% | 91.0% | 92.0% | 1.90% | 4.53% | done | literal | 5 | 1.55 | 7.54% | 3.72% | 91.0% | 92.0% | 2.50% | 4.92% |
+| b0bbaed167d70704 | 投机实验室 | BTC-USD | 5m | mixed | quoted | 8314 | 172 | 8116 | 29.12% | 0.51 | -99.96% | 99.96% | 90.0% | 100.0% | -99.58% | -90.66% | done | literal | 5 | 0.74 | -94.94% | 94.96% | 90.0% | 100.0% | -86.42% | -62.77% |
 | c46f294ab4230d8a | 投机实验室 | BTC-USD | 4h | mixed | quoted | 133 | 0 | 129 | 60.47% | 1.58 | 33.47% | 8.49% | 89.5% | 100.0% | 22.82% | 8.67% | done | default | 5 | 1.66 | 37.79% | 7.84% | 89.5% | 99.5% | 25.88% | 9.46% |
 | 1a738d761dc090f6 | Quantified Strategies | SPY | 1d | mixed | quoted | 15 | 0 | 15 | 46.67% | 1.92 | 7.55% | 5.53% | 89.0% | 96.0% | 4.32% | 3.10% | done | default | 5 | 2.06 | 8.28% | 5.35% | 89.0% | 95.5% | 4.83% | 3.30% |
 | 09596bba17a1f4d2 | The Rumers | IWM | 1h | mixed | quoted | 1227 | 22 | 470 | 36.81% | 0.82 | -33.00% | 40.40% | 88.5% | 98.5% | -20.22% | -20.24% | done | literal | 5 | 0.94 | -12.17% | 31.32% | 88.5% | 99.0% | -3.66% | -12.82% |

@@ -12,8 +12,8 @@ Read-only evidence-gap report for Part 1. Every number below is read from stored
 | Too little evidence channels | 34 |
 | Extracted claims (tracked channels) | 17020 |
 | Testable claims extracted | 867 |
-| Claims with a rule card (markdown cards) | 430 |
-| Rule cards that produced a counted tested result | 136 |
+| Claims with a rule card (markdown cards) | 431 |
+| Rule cards that produced a counted tested result | 137 |
 | Blocked rule cards (markdown cards) | 231 |
 | Blocked specs (all blocked rule units) | 232 |
 | Blocked specs without a markdown card page | 1 |
@@ -151,7 +151,7 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | Algorithmic Trading With Jeff Swanson | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Critical Trading | Too little evidence | gray | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
 | Algomatic Trading Database | Main | black | 409 | 34 | 14 | 5 | 8 | 8 | 25 |
-| 投机实验室 | Main | black | 1716 | 549 | 139 | 35 | 92 | 92 | 128 |
+| 投机实验室 | Main | black | 1716 | 549 | 140 | 36 | 92 | 92 | 128 |
 | 美股大数据 | Too little evidence | gray | 67 | 0 | 0 | 0 | 0 | 0 | 6 |
 | Swing Trading and Coffee | Too little evidence | gray | 358 | 0 | 0 | 0 | 0 | 0 | 21 |
 | Day Trading Geek | Too little evidence | gray | 484 | 0 | 0 | 0 | 0 | 0 | 31 |
@@ -182,9 +182,9 @@ A **rule card** is a markdown page in `docs/strategies/` with a matching spec. *
 | StockTalkwithJay美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XTrader猫姐美股 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 牛顿师兄 | Too little evidence | gray | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | | | **17020** | **867** | **430** | **136** | **231** | **232** | **1618** |
+| **Total** | | | **17020** | **867** | **431** | **137** | **231** | **232** | **1618** |
 
-Note: the repo has 431 specs on tracked channels: 197 done (of which 136 counted tested results), 2 no signal and 232 blocked. The 430 markdown rule cards split into done/blocked/no-signal; 231 blocked cards plus 1 blocked specs without a card page make the 232 blocked specs below.
+Note: the repo has 432 specs on tracked channels: 198 done (of which 137 counted tested results), 2 no signal and 232 blocked. The 431 markdown rule cards split into done/blocked/no-signal; 231 blocked cards plus 1 blocked specs without a card page make the 232 blocked specs below.
 
 ## Blocked rule cards by reason
 

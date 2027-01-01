@@ -90,13 +90,13 @@ def test_report_counts_match_files_and_rank():
     assert len(channels) == 41
     assert summary["extracted_claims"] == 17020
     assert summary["testable_claims"] == 867
-    assert summary["rule_cards"] == 430
-    assert summary["counted_rules"] == 136
-    assert summary["counted_cards"] == 136
+    assert summary["rule_cards"] == 431
+    assert summary["counted_rules"] == 137
+    assert summary["counted_cards"] == 137
     assert summary["blocked_rule_cards"] == 231
     assert summary["blocked_specs"] == 232
-    assert summary["specs_total"] == 431
-    assert summary["done_specs"] == 197
+    assert summary["specs_total"] == 432
+    assert summary["done_specs"] == 198
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
     assert summary["source_tracked_channels"] == 30
