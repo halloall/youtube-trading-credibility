@@ -1,6 +1,6 @@
 {
   "schema": "Supadata credit ledger: 2 credits per minute of generated transcript (x-billable-requests header when present); buckets are UTC calendar months.",
-  "updated_at": "2027-01-01T08:48:24Z",
+  "updated_at": "2027-01-01T12:47:08Z",
   "monthly_cap": 100,
   "months": {
     "2026-12": {
@@ -18,8 +18,8 @@
       "no_captions": 1,
       "errors": 0,
       "requests": 4,
-      "invocations": 3,
-      "last_run_at": "2027-01-01T08:48:24Z"
+      "invocations": 4,
+      "last_run_at": "2027-01-01T12:47:08Z"
     }
   },
   "totals": {
@@ -28,23 +28,23 @@
     "no_captions": 1,
     "errors": 4,
     "requests": 14,
-    "invocations": 25
+    "invocations": 26
   },
   "last_run": {
     "enabled": true,
     "month": "2027-01",
     "max_credits": 50,
     "monthly_cap": 100,
-    "credits_spent": 42,
+    "credits_spent": 0,
     "credits_spent_this_month": 86,
     "monthly_remaining": 14,
-    "run_remaining": 8,
-    "transcripts": 1,
+    "run_remaining": 14,
+    "transcripts": 0,
     "no_captions": 0,
     "errors": 0,
-    "requests": 1,
-    "stop_reason": "Supadata credit budget reached (run_cap): spent 42/50 this run, 86/100 this month; next video needs ~10 credits",
-    "started_at": "2027-01-01T08:41:37Z",
-    "finished_at": "2027-01-01T08:48:24Z"
+    "requests": 0,
+    "stop_reason": "Supadata credit budget reached (monthly_cap): spent 0/50 this run, 86/100 this month; next video needs ~48 credits",
+    "started_at": "2027-01-01T12:42:01Z",
+    "finished_at": "2027-01-01T12:47:08Z"
   }
 }
