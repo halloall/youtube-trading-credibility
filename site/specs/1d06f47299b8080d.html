@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 1d06f47299b8080d — If I Could Only Trade ONE Strategy… This Would Be It</h1>
@@ -34,10 +34,13 @@ status: blocked
 rule_source: quoted
 asset: AAPL
 timeframe: 15m
-blocker: data
-blocked_reason: No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec
-  remains data-blocked.
+blocker: both
+blocked_reason: &#x27;2027-01-01: The claim needs an exact power-of-tower/John Wick entry
+  setup, ATR period and target range rather than a description, and AAPL 15m bars
+  are not stored.&#x27;
 direction_source: inferred
+needed_data:
+- AAPL 15m bars for the 15-minute setup window
 notes:
 - This was a power of tower. Now, for an advanced trader, I&#x27;ll give you a little cheat
   code. If you&#x27;re really good at this, you can enter a little qu a little earlier
@@ -47,8 +50,6 @@ notes:
 - &#x27;Context review 2026-12-30: field_source quote — So, for this one, I&#x27;&#x27;m going to
   be using Apple. What&#x27;&#x27;s the first thing we do? What is step number one? We move
   whatever we&#x27;&#x27;re trading to a 15-minute chart.&#x27;
-needed_data:
-- AAPL 15m or 5m OHLCV bars
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

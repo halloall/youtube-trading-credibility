@@ -1,0 +1,82 @@
+{
+  "claim_id": "4259486a3e26c06f",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "nnrs06knDEo",
+  "source_url": "https://www.youtube.com/watch?v=nnrs06knDEo",
+  "published_at": "2025-07-02T10:00:06Z",
+  "title": "TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)",
+  "language": "en",
+  "quoted_text": "In this case, we can see that price is also sitting on the 50 EMA acting as a support level. This gives us extra confirmation that it will likely bounce from this area. From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk. As you can see, price bounces perfectly and hits our take-profit target.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk.",
+  "exit_rule": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk.",
+  "stop_rule": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk.",
+  "target_rule": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk.",
+  "risk_rule": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk.",
+  "filters": [
+    "ema",
+    "gap",
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "value_area",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk."
+      }
+    ],
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "value_area",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "From here, we can enter a long trade with our stop-loss placed just below the fair value gap and our take-profit set at three times the risk."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

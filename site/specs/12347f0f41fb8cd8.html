@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 12347f0f41fb8cd8 — This One Indicator Spots Every Big Reversal (Simple &amp; Proven)</h1>
@@ -34,9 +34,9 @@ status: blocked
 rule_source: quoted
 asset: ES
 timeframe: 1h
-blocker: both
-blocked_reason: The RSI period is not stated (only “standard settings”) and no stored
-  ES 1h or 15m bars exist, so the spec remains blocked.
+blocker: rule
+blocked_reason: &#x27;2027-01-01: ES 1h and 15m bars are stored, but the claim states only
+  &quot;standard settings&quot; for the RSI period and gives no numeric stop or target level.&#x27;
 direction_source: quoted
 notes:
 - Remember, we&#x27;re sticking with that time frame. And as we can see, we&#x27;re right here
@@ -45,7 +45,6 @@ notes:
   can see here, this was the previous high.
 - &#x27;Context review 2026-12-30: field_source quote — And that right here is the ES one
   hour chart.&#x27;
-needed_data:
 - ES 1h and 15m OHLCV bars
 - numeric RSI period
 </code></pre>

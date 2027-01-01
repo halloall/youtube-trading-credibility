@@ -1,0 +1,91 @@
+{
+  "claim_id": "11b042d942547a55",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "lev193ZL_3I",
+  "source_url": "https://www.youtube.com/watch?v=lev193ZL_3I",
+  "published_at": null,
+  "title": "If You Only Have $50 to Start Trading, Do This Every Morning",
+  "language": "en",
+  "quoted_text": "Let's play it out and see exactly what would happen. We got to that level. We got a little bit above and then we slam down smashing our stop loss. So we could have made 50 bucks. We could have made 100 bucks, but instead we lost our trade.",
+  "context": "It really doesn't care how much you want to make on a single trade. After 18 years of trading, I use price action to tell me where to target on a trade. So, we have a recent level right here, maybe I would target, or a recent level right here, maybe I would target. And if I pull that trade up, you can see I would be getting about 1.8 risk to reward at that level and about 1 to 1 at this level. So, if I play this trade out, you can see we hit the first level, that would be a win. We hit the second level, that would be a win. But what if I follow the other gurus target one to three on this trade? Let's play it out and see exactly what would happen. We got to that level. So we could have made 50 bucks. We could have made 100 bucks, but instead we lost our trade. But even more important than risk reward is where I take my trades from. So let's jump into my three-step $50 trading strategy starting with supply and demand. If I could trade only one type of level for the rest of my life, it would be supply and demand. I trade these concepts on Forex, crypto, gold, Nasdaq, everything and I literally use it on every single possible time frame. I always start by looking for one thing, an explosive push in price. I want to see big green candles, fair value gaps, and I want to see a break of structure so I know I'm trading with the trend, but more of that in step two.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "We got a little bit above and then we slam down smashing our stop loss.",
+  "target_rule": "After 18 years of trading, I use price action to tell me where to target on a trade.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1393,
+    1477
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "After 18 years of trading, I use price action to tell me where to target on a trade.",
+  "context_fill_quotes": {
+    "target": "After 18 years of trading, I use price action to tell me where to target on a trade."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "After 18 years of trading, I use price action to tell me where to target on a trade.",
+      "window": "bounded_1500",
+      "distance_chars": 525
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "After 18 years of trading, I use price action to tell me where to target on a trade.",
+      "window": "bounded_1500",
+      "distance_chars": 525
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "price",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "After 18 years of trading, I use price action to tell me where to target on a trade."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

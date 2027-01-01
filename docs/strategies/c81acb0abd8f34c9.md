@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** volume
 
-- **Blocked:** Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
+- **Blocked:** 2027-01-01: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
+- **Status:** blocked — 2027-01-01: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
 
 ## Ambiguity
 
@@ -41,7 +41,7 @@
 - **Missing — direction:** creator did not state a direction (long or short).
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
-- **Existing spec blocked reason:** Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
+- **Existing spec blocked reason:** 2027-01-01: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

@@ -1,0 +1,93 @@
+{
+  "claim_id": "ab9eb80f3a66e593",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "2CVhYmo_TwM",
+  "source_url": "https://www.youtube.com/watch?v=2CVhYmo_TwM",
+  "published_at": null,
+  "title": "Scalping Strategy Made Stupidly Simple (11 Minutes)",
+  "language": "en",
+  "quoted_text": "You can see price continued to push down. I got another huge candle right there. I got a little bit of a pullback right there. And if we go into my live stream, you can see I was doing this in the pool right there. You could see me right here.",
+  "context": "We got the candle closure right there. What I decided to do was take my first take profit level right there, live on stream. I took my first take profit there and then I took my stop loss right here and I pulled it all the way to break even, okay? Making that a risk-free trading position. So if price continues to push down, I can get a larger win. But if price pulls up here, I'm out at break even and I've already taken some profit off of the table, so I've already won the position and I get to continue feeling good about my trades because trading is also psychological. So I got my first take profit and price continued to push down. You can see price continued to push down. I got another huge candle right there. And if we go into my live stream, you can see I was doing this in the pool right there. You could see me right here. I was in the pool. I was taking this trade. This is exactly where we are. You can see I took my take profit one there. You can see I took another take profit right here. So right at the bottom of this move, I took another partial profit. So I'm taking money off of the table throughout the trading position so that I have some profits. And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream. But that's only one of many trades I've taken since I've come on vacation.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5548,
+    5693
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream.",
+  "context_fill_quotes": {
+    "target": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream.",
+      "window": "bounded_1500",
+      "distance_chars": 454
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream.",
+      "window": "bounded_1500",
+      "distance_chars": 454
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "And then if it all goes well, I can smash my final take profit like I did live on stream in front of over 30,000 traders in just that one stream."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

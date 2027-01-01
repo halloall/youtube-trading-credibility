@@ -1,0 +1,88 @@
+{
+  "claim_id": "d7c3701c8de83764",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kYw7zlxTqvA",
+  "source_url": "https://www.youtube.com/watch?v=kYw7zlxTqvA",
+  "published_at": null,
+  "title": "2025 Storytellers Series - NQ Review June 02, 2025",
+  "language": "en",
+  "quoted_text": "I told you that we would see that drop down to take the liquidity and then it rallies up, comes back down once more. Low of the day. Here's entry from here to here. This level here to that level here. That's that's one setup.",
+  "context": "There's those lows we were just talking about and then there's the fair value gap there. They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more. That rally up in there takes us above the new week opening gap high and I'll show you that chart in a moment. So here, this is what I kind of want want you to think about. Here's how many high frequency trading setups were based on just these two fair value gaps. Okay, we went below it. I told you that we would see that drop down to take the liquidity and then it rallies up, comes back down once more. Low of the day. This level here to that level here. That's that's one setup. Another one is here using the high of this fair value up to the low of this fair value. That's a price run. How many trades is that? Two already. two in a span of a very short period of time, less than a half an hour or so, you already got two trades on. Or you could have been using it as a long, partial, or pyramid for continuation to that one. See how you can have the flexibility. You decide what you want to do with this information. You decide, you flesh out your model. And then we have the turtle suit, which I showed myself uh trading run this high here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Here's entry from here to here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18112,
+    18313
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+  "context_fill_quotes": {
+    "timeframe": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+      "window": "bounded_1500",
+      "distance_chars": 422
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

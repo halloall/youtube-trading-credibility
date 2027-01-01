@@ -1,0 +1,74 @@
+{
+  "claim_id": "0205b04cc4628e45",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "pn1OgwxlK4U",
+  "source_url": "https://www.youtube.com/watch?v=pn1OgwxlK4U",
+  "published_at": null,
+  "title": "Trading All Time Market Highs",
+  "language": "en",
+  "quoted_text": "it drops lower down to the 50% level of that premium candle wick. Again, we cut through these candles, all these premium candle wicks, keep them annotated because the market's going to go back into those levels again. When it overshoots the previous day's closing price, it's going to trap traders simply looking for the gap closure and then buying. It's it's going to go lower. It does this a lot.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "When it overshoots the previous day's closing price, it's going to trap traders simply looking for the gap closure and then buying.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "it drops lower down to the 50% level of that premium candle wick. When it overshoots the previous day's closing price, it's going to trap traders simply looking for the gap closure and then buying.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "50%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "When it overshoots the previous day's closing price, it's going to trap traders simply looking for the gap closure and then buying."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

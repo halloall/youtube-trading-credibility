@@ -28,20 +28,20 @@
 - **Filters (claim record):** volume / fibonacci
 - **Regime (claim record):** 震荡
 
-- **Blocked:** Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
+- **Blocked:** 2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
+- **Status:** blocked — 2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
 
 ## Ambiguity
 
 - **No default was chosen:** every value in this card comes from the claim record; the generator did not guess a period, threshold, direction, ticker, venue or default.
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** stop, target, exit, target_or_exit, asset, timeframe. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
+- **Existing spec blocked reason:** 2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

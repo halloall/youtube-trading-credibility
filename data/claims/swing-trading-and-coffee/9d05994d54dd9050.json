@@ -1,0 +1,86 @@
+{
+  "claim_id": "9d05994d54dd9050",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PNyoouqQ54A",
+  "source_url": "https://www.youtube.com/watch?v=PNyoouqQ54A",
+  "published_at": "2026-12-31T01:59:59Z",
+  "title": "🚨This Market is Showing Weakness🚨Here's What I'm Doing..",
+  "language": "en",
+  "quoted_text": "And you want to watch which way this breaks out. Typically, on a descending triangle, you typically get the breakout to the downside, but it's not guaranteed. So, if we do get a breakout to the upside, that would shift things around and that would count as a breakout.",
+  "context": "It broke down, came back up, and as long as we were above the 680, we were running to the upside. Now, we're coming back down into that area. So, I do have my alert here below 680, but if we can form a base here and start working our way back up, then maybe. But unfortunately, the lean right now is bearish on memory stocks. Let's take a look at Sandisk. Sandisk had some nice flow, I believe, uh the [gasps] previous session, yesterday's session or the session before, but it's beginning to squeeze here. And you want to watch which way this breaks out. So, if we do get a breakout to the upside, that would shift things around and that would count as a breakout. Now, next up, I want to talk about Amazon. Amazon is struggling a bit here, but it is holding ground. Now, as long as we don't lose this 269 area, I think this rally continues. The reason I point out 296 is because this is where we got the 9 EMA and this is the EMA that we're holding. Now, today we saw buyers come in and hold up the nine and you can draw a line here. As long as it holds this area, it could be forming a base and headed to the upside. If we lose this area, then Amazon turns into a short. All right, next up is a special request from a Discord member, PBR.",
+  "asset_class": "equity",
+  "assets": [
+    "AMZN"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11815,
+    11868
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we lose this area, then Amazon turns into a short.",
+  "context_fill_quotes": {
+    "asset": "If we lose this area, then Amazon turns into a short."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "If we lose this area, then Amazon turns into a short.",
+      "window": "bounded_1500",
+      "distance_chars": 565
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "If we lose this area, then Amazon turns into a short.",
+      "window": "bounded_1500",
+      "distance_chars": 565
+    }
+  },
+  "rules_normalised": {
+    "asset": "AMZN",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

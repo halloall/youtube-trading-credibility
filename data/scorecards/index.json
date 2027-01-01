@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T01:58:15+00:00",
+  "generated_at": "2027-01-01T02:27:46+00:00",
   "computed_on": "2027-01-01",
   "source": "data/backtest/summary.json",
   "rules_doc": "docs/scoring.md",
@@ -33,7 +33,7 @@
     "duplicate_penalty": 5.0,
     "max_duplicate_penalty": 20.0
   },
-  "channel_count": 21,
+  "channel_count": 22,
   "channels": [
     {
       "name": "Project Trade",
@@ -2883,6 +2883,7 @@
         "8cc20ee4a5e2223e",
         "8e845fcbc489dd7e",
         "b6c033757dba3b7f",
+        "d4c4f5cf5a775553",
         "d81a435260975a9d"
       ],
       "no_signal_claims": [],
@@ -5535,6 +5536,8 @@
       "computed_on": "2027-01-01",
       "blocked_claims": [
         "00858751e26b8a58",
+        "073862ac87b03bd5",
+        "1005d2264e55746c",
         "110c63a2b1dcee31",
         "133d61d8098dad49",
         "1476abb0f1665be8",
@@ -5544,6 +5547,7 @@
         "1f79f64c794c7db5",
         "1f7d5f1e9df4a0ff",
         "1fd9812efa6fdce7",
+        "25df7b25bb46ab8f",
         "2898e44b7bd296ec",
         "29701cf3e07336d8",
         "2b30fb9c7de0d80a",
@@ -5551,6 +5555,7 @@
         "3413977e6a0838f8",
         "34eea1e183ebc253",
         "379ba5de8f0d8d81",
+        "3951d81c4139ea9f",
         "3f4910ea6fc35ff9",
         "4137deae1b4465da",
         "4188bc31ba3ce08a",
@@ -5562,6 +5567,8 @@
         "60e8393e10c8a7b1",
         "62fabcf407558fbb",
         "663af584c0b6862d",
+        "67703e1488e21e18",
+        "68f90c5f22b0ea5f",
         "6a22e371a10acab1",
         "6bcc23ad2e3b959c",
         "6e4d703c654981c1",
@@ -5574,6 +5581,7 @@
         "843aff8604e1485e",
         "8477b0908b514df5",
         "860d1638fc9dc24e",
+        "876c5be355ad8a9e",
         "8b0afcdd280dfdaa",
         "8b93d7c58e3d741d",
         "8df7d38883a68b5d",
@@ -5611,7 +5619,8 @@
         "f16903b942f2cf3a",
         "f23b2e4713493d16",
         "f355067c5b299187",
-        "fa9e99ee378c2918"
+        "fa9e99ee378c2918",
+        "fe0a406f1e5cf480"
       ],
       "no_signal_claims": [
         "458bc40e7e2b9c42",
@@ -6922,6 +6931,44 @@
       "computed_on": "2027-01-01",
       "blocked_claims": [
         "c1b5c8050ffccf71"
+      ],
+      "no_signal_claims": [],
+      "claims": []
+    },
+    {
+      "name": "老冯交易 | Laofeng Trading",
+      "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+      "tested_claims": 0,
+      "total_trades": 0,
+      "score": null,
+      "band": "gray",
+      "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "cost_bps_side": 5.0,
+      "score_2bp": null,
+      "band_2bp": "gray",
+      "reason_2bp": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample.",
+      "winning_claims_2bp": 0,
+      "low_cost_bps_side": 2.0,
+      "cost_levels": {
+        "5": {
+          "cost_bps_side": 5.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        },
+        "2": {
+          "cost_bps_side": 2.0,
+          "score": null,
+          "band": "gray",
+          "reason": "Gray: 0 tested claims (minimum 3) and 0 total trades (minimum 100) are too small a sample."
+        }
+      },
+      "winning_claims": 0,
+      "defaults_used": 0,
+      "duplicate_penalty": 0.0,
+      "computed_on": "2027-01-01",
+      "blocked_claims": [
+        "770726ef600ab7de"
       ],
       "no_signal_claims": [],
       "claims": []

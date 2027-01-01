@@ -1,0 +1,82 @@
+{
+  "claim_id": "a8f65337096e376e",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "nnrs06knDEo",
+  "source_url": "https://www.youtube.com/watch?v=nnrs06knDEo",
+  "published_at": "2025-07-02T10:00:06Z",
+  "title": "TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)",
+  "language": "en",
+  "quoted_text": "I don't recommend entering immediately after the breakout because at this point price had already moved too far which will give us a bad risk-to-reward ratio. So a trick that I use is to enter during the pullback after the breakout because what usually happens is after price makes a sharp breakout it will often make a slight pullback retesting the trend line before continuing its direction.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So a trick that I use is to enter during the pullback after the breakout because what usually happens is after price makes a sharp breakout it will often make a slight pullback retesting the trend line before continuing its direction.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "I don't recommend entering immediately after the breakout because at this point price had already moved too far which will give us a bad risk-to-reward ratio.",
+  "filters": [
+    "breakout",
+    "pullback",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "breakout",
+        "indicator": "price",
+        "operator": "breaks_above",
+        "period": null,
+        "value": null,
+        "text": "So a trick that I use is to enter during the pullback after the breakout because what usually happens is after price makes a sharp breakout it will often make a slight pullback retesting the trend line before continuing its direction."
+      },
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So a trick that I use is to enter during the pullback after the breakout because what usually happens is after price makes a sharp breakout it will often make a slight pullback retesting the trend line before continuing its direction."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "a94789b7f84681f8",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "WWOPOAew0G0",
+  "source_url": "https://www.youtube.com/watch?v=WWOPOAew0G0",
+  "published_at": null,
+  "title": "Noob Trader Reviews Failed Long Term Swing Trades",
+  "language": "en",
+  "quoted_text": "And then rinse and repeat. So, today I'm doing this process. So, I'm going through the trades that I bought a year ago. So, as you can see, the green ones in my trading diary have all sold for profit. So, I have quite a good level of profitability, but this was just my second month of trading.",
+  "context": "So, here's my trading diary. I'm going to review the trades that I made about a year ago. If you're new here, here is my trading strategy. So, buy oversold stock or ETF, hold it for fixed profit, and I don't use stop losses. Absolutely no panic selling. So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even. And today I'm looking at this. So, if there's no profit after another year, then I'll sell them. And then rinse and repeat. So, today I'm doing this process. So, as you can see, the green ones in my trading diary have all sold for profit. So, I have quite a good level of profitability, but this was just my second month of trading. So, I've made so many mistakes. So, let's see some really bad mistakes and how we can learn from them. So, the first one is Stem. So, Stem is a technology recruitment company listed in the UK and I bought here. I think that was the 50-day low and then it gapped down hard and it's been going down relentlessly ever since. I'm currently out of work. I'm a tech worker and the job market is horrible. So, not surprised this stock is really tanking. I think this is one of my biggest losses. Uh we're down 54%.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    254,
+    363
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even.",
+  "context_fill_quotes": {
+    "entry_condition": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even.",
+      "window": "bounded_1500",
+      "distance_chars": 159
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, if there's no profit after a year, I'll adjust the sell target to the buy price so we try and break even."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

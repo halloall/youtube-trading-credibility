@@ -1,0 +1,91 @@
+{
+  "claim_id": "a4a675b0c8dba90a",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "stFO37SMrtk",
+  "source_url": "https://www.youtube.com/watch?v=stFO37SMrtk",
+  "published_at": null,
+  "title": "How I spot Invalidated Trade",
+  "language": "en",
+  "quoted_text": "But now when price came back to your order block, it stopped you out. You got stopped out. The simple reason this happened was because price got to a major sell level at the top. So I took this very trade. I took this trade, but before price came back to my entry, I deleted my limit order.",
+  "context": "Meaning sellers are now weaker. Buyers will start taking charge at that buy zone. And this is what happens right here. It got to a major sell zone and then it started selling. If you are still buying, you are wrong. Meaning you get stopped out. Right? So this one way price going to create it and then showed that okay, this setup is no longer valid. This trade is invalidated. And once you know this now, high chance that you won't be buying from this zone.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And once you know this now, high chance that you won't be buying from this zone.",
+  "exit_rule": "The simple reason this happened was because price got to a major sell level at the top.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3265,
+    3345
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And once you know this now, high chance that you won't be buying from this zone.",
+  "context_fill_quotes": {
+    "entry_condition": "And once you know this now, high chance that you won't be buying from this zone."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And once you know this now, high chance that you won't be buying from this zone.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And once you know this now, high chance that you won't be buying from this zone.",
+      "window": "bounded_1500",
+      "distance_chars": 229
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And once you know this now, high chance that you won't be buying from this zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

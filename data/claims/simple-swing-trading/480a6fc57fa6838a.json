@@ -1,0 +1,73 @@
+{
+  "claim_id": "480a6fc57fa6838a",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "tnlH4RfmizI",
+  "source_url": "https://www.youtube.com/watch?v=tnlH4RfmizI",
+  "published_at": null,
+  "title": "My Super Oversold Strategy is now a Pine Script",
+  "language": "en",
+  "quoted_text": "So, this strategy has a 100%win rate with Barclays. And as you can see in the charts here, this includes the 2008 Great Financial Crisis. During this time period here, buy and hold investors lost over 90%and yet this trading strategy didn't have a single loss here. It's never lost on Peloton. Here's the equity chart.",
+  "context": "So, this strategy has a 100%win rate with Barclays. And as you can see in the charts here, this includes the 2008 Great Financial Crisis. It's never lost on Peloton. Here's the equity chart. With this stock we beat buy and hold by well, you do the math. I'm not into crypto myself, but here's Bitcoin. No losses, only profits. It's the same with Ethereum. Ethereum Here's the S&P 500. Palantir Two profits from Meta during 2022's vicious bear market. No losses on 3M. Perfect bottom fishing on NextEra Energy. It can even work on meme stocks. Here's DJT. Two profits here. And we avoided getting our face ripped off in these huge bubbles. Amazon says there's a rare non-profitable trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "During this time period here, buy and hold investors lost over 90%and yet this trading strategy didn't have a single loss here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, this strategy has a 100%win rate with Barclays. During this time period here, buy and hold investors lost over 90%and yet this trading strategy didn't have a single loss here.",
+  "claimed_numbers": {
+    "win_rate_pct": 100.0,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "100%",
+      "90%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "During this time period here, buy and hold investors lost over 90%and yet this trading strategy didn't have a single loss here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

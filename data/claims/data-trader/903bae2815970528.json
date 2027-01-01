@@ -1,0 +1,77 @@
+{
+  "claim_id": "903bae2815970528",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "O5eC5lY7ZXY",
+  "source_url": "https://www.youtube.com/watch?v=O5eC5lY7ZXY",
+  "published_at": "2025-08-29T11:38:06Z",
+  "title": "The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "But here's the thing with this setup. The breakout was quite huge which means if we were to place a stop loss at the low it would be a very large stop-loss. So for these types of scenarios, instead of using the exact low of the range, I looked for the nearest key level to place the stop loss. In this case, there was a small resistance level. So we set the stop loss there instead.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "So for these types of scenarios, instead of using the exact low of the range, I looked for the nearest key level to place the stop loss.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "So for these types of scenarios, instead of using the exact low of the range, I looked for the nearest key level to place the stop loss."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,16 @@
+claim_id: 1005d2264e55746c
+channel: 投机实验室
+title: '交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini'
+source_url: https://www.youtube.com/watch?v=T1CawPmNG-0
+source_type: video
+status: blocked
+rule_source: quoted
+asset: BTC
+timeframe: 1d
+blocker: rule
+blocked_reason: The claim quote gives the MACD divergence entry and the third-swing stop, but no MACD parameters and no executable target or exit; the stored source states 12/26/9 and a discretionary wave/15-50-bar exit. The auto-generated spec guessed MACD 12/26/9 and a 2R target, which the quote does not support.
+notes:
+- Blocked by hand after review: the generated ready spec used a plain default MACD 12/26/9 and a plain default 2R target that are not in the rule quote.
+- Quote entry: 单断顶背离 是在第三次价格高点出现后 ... 三段底背离相反.
+- Quote stop: 以第三个波风的高点价格作为止损 ... 以第三个波骨的低点价格 作为止损.
+- Quote target: 指营位置要根据行情走势 使用 波浪理论或者其他技术形态判断 ... 最好是相应级别的15-50跟k线 (discretionary, no fixed target or exit).

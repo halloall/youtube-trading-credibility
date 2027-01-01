@@ -1,0 +1,91 @@
+{
+  "claim_id": "5a36e5b4b3af72cb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXTJUiDaEhE",
+  "source_url": "https://www.youtube.com/watch?v=VXTJUiDaEhE",
+  "published_at": null,
+  "title": "🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨",
+  "language": "en",
+  "quoted_text": "Now, we had the big run up, and if you zoom out, you can see that we are in sort of a channel here. Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA. Right now, we're sitting right above the 21 EMA. And I think if this area here at about $57 continues to hold, we might get a next push up to about $66.",
+  "context": "First up is Micron, and I'm still holding on to my Micron position. Today, it held up pretty well above the 200 day. I started loading up down here, dollar cost averaging, because, you know, it could have extended a lot more before it snapped back. But right now, it's looking decent. We do have the EMAs overhead, which could act as resistance, but my main target on Micron is about 9:30 into maybe late December, early January. Next up is PayPal, and PayPal has been surprisingly doing well here. Now, we had the big run up, and if you zoom out, you can see that we are in sort of a channel here. Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA. And I think if this area here at about $57 continues to hold, we might get a next push up to about $66. And next on the watch list is United Healthcare. We have reclaimed all the EMAs here, which is pretty decent, and we have this line, this yellow line right here that goes through 403 404. As long as this area continues to hold, I think we might be getting ready for the next push up. This to me looks like consolidation, and if we get volume, this could break out very nicely. Next on the watch list is SpaceX, And SpaceX today had a nice pop, but then it faded.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6193,
+    6319
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+  "context_fill_quotes": {
+    "timeframe": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

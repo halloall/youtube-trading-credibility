@@ -1,0 +1,91 @@
+{
+  "claim_id": "6812188e6ff29380",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "adqYXrjHFdg",
+  "source_url": "https://www.youtube.com/watch?v=adqYXrjHFdg",
+  "published_at": "2026-02-04T00:00:00Z",
+  "title": "This is why the 200-day moving average still matters",
+  "language": "en",
+  "quoted_text": "Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average. Its simplicity falls into the category of if it was that simple then everybody would be doing it which is precisely why many dismiss the idea. The results however are undeniable.",
+  "context": "Its simplicity falls into the category of if it was that simple then everybody would be doing it which is precisely why many dismiss the idea. The results however are undeniable.",
+  "asset_class": "etf",
+  "assets": [
+    "SPY"
+  ],
+  "timeframe": "daily",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average.",
+  "exit_rule": "Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": "SPY",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "crossover",
+        "indicator": "MA",
+        "operator": "cross_above",
+        "period": 200.0,
+        "value": null,
+        "text": "Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average."
+      },
+      {
+        "block": "indicator_condition",
+        "indicator": "MA",
+        "operator": "below",
+        "period": 200.0,
+        "value": null,
+        "text": "Buy the S&P 500 index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200 day moving average."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 200.0,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "and sell the position when price crosses back down below the 200 day moving average."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": "stop/invalidation",
+  "short_reason": "No explicit stop/invalidation statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

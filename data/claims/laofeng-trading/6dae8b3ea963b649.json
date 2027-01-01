@@ -1,0 +1,105 @@
+{
+  "claim_id": "6dae8b3ea963b649",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "Gb3rGg_aLEo",
+  "source_url": "https://www.youtube.com/watch?v=Gb3rGg_aLEo",
+  "published_at": "2026-09-30T00:00:00Z",
+  "title": "MNQ London Session Long Recap: Catching a 100-Point Move Using BPR and CISD After Sweeping Asian ...",
+  "language": "en",
+  "quoted_text": "I took a long here. Stop below the low. For the first target, the midnight open, which is this high, it’s around a 1:2 risk-reward ratio. Then comes the second target. The second target...",
+  "context": "London took the Asian session low today. That low is an important liquidity level. After taking that low, there is a five-minute BPR below. A bearish FVG and a bullish FVG form a bullish BPR here. Overall, we still lean bullish. We seek a long after Asia’s low is taken. Price has now reached the five-minute BPR. Let’s check one minute. On one minute, price hits the five-minute BPR. The time has also entered the macro window. Here it is 2:47, 2:49, and 2:50. A bullish structure forms in this macro window. The bearish FVG is fully engulfed. The 2:50 candle also forms a strong CISD. It breaks this candle and forms the CISD. I took a long here. Stop below the low. Then comes the second target. The second target... [Unclear audio] There are two very clear highs here. This area is a trend line. The trend line itself is a liquidity area. The first target is placed here, because this is the midnight open. The second target goes at the high where that trend-line liquidity sits. Today’s London trade hit its target. Price may eventually take the Asian high too. But for a one-minute trade, the trade ends here. The full move is exactly 100 points. Okay, that’s today’s London trade review. This is a typical London trade and entry setup. Thanks for watching. Bye-bye.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "For the first target, the midnight open, which is this high, it’s around a 1:2 risk-reward ratio.",
+  "stop_rule": "Stop below the low.",
+  "target_rule": "For the first target, the midnight open, which is this high, it’s around a 1:2 risk-reward ratio.",
+  "risk_rule": "For the first target, the midnight open, which is this high, it’s around a 1:2 risk-reward ratio.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1488,
+    1507
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Stop below the low.",
+  "context_fill_quotes": {
+    "stop": "Stop below the low."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Stop below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Stop below the low.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "low",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop below the low."
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 2.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "For the first target, the midnight open, which is this high, it’s around a 1:2 risk-reward ratio."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

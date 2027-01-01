@@ -1,0 +1,93 @@
+{
+  "claim_id": "2e4b3953f6cf977d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "x6ReRKsCUEE",
+  "source_url": "https://www.youtube.com/watch?v=x6ReRKsCUEE",
+  "published_at": null,
+  "title": "🚨Next Week Could Shock Us All🚨Watch These Levels !",
+  "language": "en",
+  "quoted_text": "So, coming down into the support roughly at about 541, we'll see how it acts. Now, I didn't pick it up today because after having such a big sell-off, you would want to see a bigger snapback. When you flush like this towards the end of the day, that tells me more selling is on the way. One name I'm actually looking forward to next week to see if we can get more of a bounce is Snowflake.",
+  "context": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793. So, we could see a bounce into this area, maybe even higher into December. All right, next up is Caterpillar, and I've been watching this stock for quite a bit. I've been just waiting to see if it can find some kind of floor, but it just keeps going. However, back here in October, all the way to December, I think we do have quite a bit of trading volume here in this area. So, coming down into the support roughly at about 541, we'll see how it acts. Now, I didn't pick it up today because after having such a big sell-off, you would want to see a bigger snapback. One name I'm actually looking forward to next week to see if we can get more of a bounce is Snowflake. We had this orange box down here. Think of it as a trading range we were in. We broke above it and now we're coming back for the retest. If you zoom back in, you'll see that our first candle from Thursday flushed below that support area. Then today we had some buyers stepping in, but still not enough. So, I have my alert set at roughly 281 and if we can break through this on Monday, I'm going to pick up a starter. But, you got to keep in mind that EMAs are rolling over. So, I'm not jumping in just because I see a green candle. I want to see real conviction, big volume and a decent size move.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "When you flush like this towards the end of the day, that tells me more selling is on the way.",
+  "stop_rule": null,
+  "target_rule": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793.",
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9546,
+    9678
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793.",
+  "context_fill_quotes": {
+    "target": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793.",
+      "window": "bounded_1500",
+      "distance_chars": 568
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793.",
+      "window": "bounded_1500",
+      "distance_chars": 568
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 7.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "Today it was up, I think at one point roughly maybe 7% or so, and for targets, now our first note here on the right is at about 793."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

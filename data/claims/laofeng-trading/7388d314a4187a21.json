@@ -1,0 +1,105 @@
+{
+  "claim_id": "7388d314a4187a21",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "S-E2t6i5Gl8",
+  "source_url": "https://www.youtube.com/watch?v=S-E2t6i5Gl8",
+  "published_at": null,
+  "title": "MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈",
+  "language": "zh-Hans",
+  "quoted_text": "所以没关系 仓位大的话 刚才我会考虑先止盈一部分 看看能不能到目标 目标是上方 9 点半形成的那个 FVG",
+  "context": "回来就观望一天 回来就观望一天 说不定还真要拿低点 说不定 那根蜡烛收在 FVG 上方 我会进场做多 趁还在折价区 先进一小单 提前布局一下 准备在影线的位置再加一单 前提是止损距离够小 哇 止损有 80 多点 我以为只有 40 多点 目标位放在哪里 本来准备在这根影线的位置加一单 但一看止损有 80 多点 太宽了 所以就不加了 稳妥一点 当然 价格也没给加仓的机会 没回到影线的 0.66 位置 马上到 Micro 时段 看看价格 担心的话 可以把止损拉到保本 如果你也在同样的位置做多 担心的话可以拉到 BE 扫掉的话 再重新想办法 我就放到这个低点吧 仓位小 暂时先这样 我还在看有没有合适的位置加仓 到了 Micro 时段 要考虑价格离前低很近 还不知道能不能撑住 好的一点是 价格回到了影线 0.5 的上方 这是个比较积极的信号 这是 Micro 时段 价格会寻找流动性 就看它往上还是往下 下方已经有一个做多模型 所以止损不能设置得太近 这个波段至少会回到 0.5 现在已经到了 这个时候 没有必要急着加仓 价格还没有确认 上涨的 FVG 也被完全突破了 这个走势不太理想 我进的仓位比较小 所以没关系 仓位大的话 看看能不能到目标 目标是上方 9 点半形成的那个 FVG 有 200 多点 当然 这里还不是最终目标 最终目标主要看这个位置 再往上 价格应该也能到 457 如果再到 495 可以考虑把仓位清掉 如果到这个位置 可以考虑止盈 60% 剩下的部分还没有到止盈位 我们希望价格至少能到 496 我看看从这个止盈位到 496 有多远 还有 120 个点 我先做一部分止盈 这是一个 A+ 的交易模型 目标位到了 价格可能还会继续往上 我想先止盈一部分 再等回踩 给机会的话 我会重新进场 在这里可以考虑走掉一半 甚至更多 止盈 60% 也可以 先走掉 60% 到 70% 都可以 止损放到 BE 的位置 先别动 如果价格到了 496 可以考虑在这里再次止盈 即使到了 496 也还没有到最终目标 我们最终的目标位是在",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "我会进场做多",
+  "exit_rule": "刚才我会考虑先止盈一部分",
+  "stop_rule": null,
+  "target_rule": "刚才我会考虑先止盈一部分",
+  "risk_rule": "仓位大的话",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    48,
+    54
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "我会进场做多",
+  "context_fill_quotes": {
+    "entry_condition": "我会进场做多"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "我会进场做多",
+      "window": "paragraph",
+      "distance_chars": 500
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "我会进场做多",
+      "window": "paragraph",
+      "distance_chars": 500
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "那根蜡烛收在 FVG 上方"
+      },
+      {
+        "block": "price_action",
+        "indicator": "fvg",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "目标是上方 9 点半形成的那个 FVG"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

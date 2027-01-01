@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** pullback
 
-- **Blocked:** The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
+- **Blocked:** 2027-01-01: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
+- **Status:** blocked — 2027-01-01: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
 
 ## Ambiguity
 
@@ -42,7 +42,7 @@
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** timeframe. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
+- **Existing spec blocked reason:** 2027-01-01: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
 - **Claim testability reason:** Names an explicit entry condition, exit or stop, asset and timeframe.
 
 ## Data and links

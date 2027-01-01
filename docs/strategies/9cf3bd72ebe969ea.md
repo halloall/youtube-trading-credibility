@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** breakout
 
-- **Blocked:** No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
+- **Blocked:** 2027-01-01: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
+- **Status:** blocked — 2027-01-01: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
 
 ## Ambiguity
 
@@ -43,7 +43,7 @@
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** exit, target_or_exit, timeframe, stop. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
+- **Existing spec blocked reason:** 2027-01-01: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

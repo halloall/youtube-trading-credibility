@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 4207323825924254 — What You Never Learn About Candlesticks Until It&#x27;s Too Late</h1>
@@ -34,10 +34,13 @@ status: blocked
 rule_source: quoted
 asset: TSLA
 timeframe: 5m
-blocker: data
-blocked_reason: No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec
-  remains data-blocked.
+blocker: both
+blocked_reason: &#x27;2027-01-01: TSLA 5m bars are not stored (free Yahoo 5m history is
+  limited to 60 days), and the claim leaves &quot;this type of candle&quot;, the stop low and
+  the high target discretionary.&#x27;
 direction_source: quoted
+needed_data:
+- TSLA 5m intraday OHLCV bars
 notes:
 - I don&#x27;t care what you say or what you think, it&#x27;s not going to be easy because the
   big buyer has announced their intentions and bought that dip. Now, this is not an
@@ -46,8 +49,6 @@ notes:
   that candle is breached on the following one.
 - &#x27;Context review 2026-12-30: field_source quote — At one point in time, now by the
   way, this is a 5-minute chart on Tesla.&#x27;
-needed_data:
-- TSLA 5m intraday OHLCV bars
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

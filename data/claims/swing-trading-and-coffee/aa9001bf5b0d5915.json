@@ -1,0 +1,131 @@
+{
+  "claim_id": "aa9001bf5b0d5915",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PNyoouqQ54A",
+  "source_url": "https://www.youtube.com/watch?v=PNyoouqQ54A",
+  "published_at": "2026-12-31T01:59:59Z",
+  "title": "🚨This Market is Showing Weakness🚨Here's What I'm Doing..",
+  "language": "en",
+  "quoted_text": "Now, let's take our anchored volume profile, drop it here so we can see where the most trading happened. Now, at the top, at about 493, you can see that this is where we had the most trading volume. At 493, this is the area where you're going to start seeing a bit of selling pressure. So, take the measuring tool, measure it to the top here, you got about 7% until we start to hit that wall.",
+  "context": "So on Microsoft here, you can see that this blue line is the 200 day moving average. And above it, we got this white line. This is the fast EMA, the nine, and here we got the 21. So it is constructive looking and that's after we had a colossal drop. Now, it has reclaimed the 200 day moving average. It's reclaimed a couple EMAs here and to the upside, what we have is the 50 EMA. And that will be the next resistance area. Now, for targets on Microsoft, what am I looking at here? Now, let's take our anchored volume profile, drop it here so we can see where the most trading happened. Now, at the top, at about 493, you can see that this is where we had the most trading volume. So, take the measuring tool, measure it to the top here, you got about 7% until we start to hit that wall. Now, if we can clear this area, then Microsoft can open up a much, much bigger run. But the main area to watch is this 493. Is Microsoft here possibly a good setup? Uh I think I'm going to take a swing at this with a stop below the 200 day moving average. If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying. But if we continue to hold, especially the nine, this white line, and let me just put down the level 457. We continue to hold 457, then I think we continue to the upside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+  "exit_rule": "At 493, this is the area where you're going to start seeing a bit of selling pressure.",
+  "stop_rule": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "7%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9154,
+    9402
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+  "context_fill_quotes": {
+    "entry_condition": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+    "stop": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+    "timeframe": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "stop": {
+      "field": "stop_rule",
+      "quote": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+      "window": "bounded_1500",
+      "distance_chars": 364
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+      "window": "bounded_1500",
+      "distance_chars": 273
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 200.0,
+      "value": null,
+      "unit": "price",
+      "text": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "db088ff81c6fa91f",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "7pW4-84U1RE",
+  "source_url": "https://www.youtube.com/watch?v=7pW4-84U1RE",
+  "published_at": null,
+  "title": "Trading FOMC Two Stage Delivery",
+  "language": "en",
+  "quoted_text": "Now, it doesn't mean that once you're seasoned as a analyst that you can't look for shorts, but they have to be intraday, but the larger scale price runs are going to be more apt to be in line with going higher because, you know, it's impossible to pick the top.",
+  "context": "And then over here, we have a one minute candlestick chart for the same. Okay. And this handsome devil here, he's got his eye on you. Okay. So, um, for the folks that may want to ask, no, I'm not going to remove that because it's simply a matter of piracy. Uh, people take my stuff and pretend it's theirs. So, this way, there's only one of me. Okay. So, the the concepts I went over last night as it regards to trading all-time highs or or near all-time highs is to constantly look at very specific price points, volume balance, fair value gaps, the opens, closes, and try to avoid trying to pick the top. Okay? And anyone that tells you that they figured it out, they're lying. All right? So by looking at the intraday chart here, notice that this high and this high are relatively equal. And if you go back to the left a little bit more over here as well. And I'll counsel you to look at the open and close of yesterday's candle on the daily chart. Mark that out and you'll see that that's very close to running out these relatively highs. And that's what we have here at 9:30. We have a run up and it breaks lower. So we have a shift in market structure.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "Now, it doesn't mean that once you're seasoned as a analyst that you can't look for shorts, but they have to be intraday, but the larger scale price runs are going to be more apt to be in line with going higher because, you know, it's impossible to pick the top.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1595,
+    1687
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I'll counsel you to look at the open and close of yesterday's candle on the daily chart.",
+  "context_fill_quotes": {
+    "timeframe": "And I'll counsel you to look at the open and close of yesterday's candle on the daily chart."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And I'll counsel you to look at the open and close of yesterday's candle on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 253
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "And I'll counsel you to look at the open and close of yesterday's candle on the daily chart.",
+      "window": "bounded_1500",
+      "distance_chars": 253
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now, it doesn't mean that once you're seasoned as a analyst that you can't look for shorts, but they have to be intraday, but the larger scale price runs are going to be more apt to be in line with going higher because, you know, it's impossible to pick the top."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

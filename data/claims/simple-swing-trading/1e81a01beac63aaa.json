@@ -1,0 +1,70 @@
+{
+  "claim_id": "1e81a01beac63aaa",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "FpBa4eykpoE",
+  "source_url": "https://www.youtube.com/watch?v=FpBa4eykpoE",
+  "published_at": null,
+  "title": "SOXX Down 20%! Are Semis Oversold Enough Yet?",
+  "language": "en",
+  "quoted_text": "We're geniuses in a bull market here because all the stocks are going up. The dangerous spot is when consumer discretionary is between like 40 and 60 because then it's neither overbought nor oversold. This can indicate that a small pullback is going to turn into something more serious. So you can see it here with the S&P. So we had a bit of a pullback.",
+  "context": "So really we need to be buying if consumer discretionary was 80 What did I say it was the other day? It was 85, so that could have been a good time to be buying semiconductors. This would be the best. I don't think we've reached this recently though. You notice we have a kind of Nike swoosh here. This is because the sector is really overbought here, but they do somewhat better because uh everything is on fire here. We're geniuses in a bull market here because all the stocks are going up. The dangerous spot is when consumer discretionary is between like 40 and 60 because then it's neither overbought nor oversold. So you can see it here with the S&P. So we had a bit of a pullback. When was that? December 24. Uh I remember swing trading here. This is when I started. So this was a small pullback, and then little did we know a few weeks later we would get a very serious pullback. So if you're buying stocks here to swing trade, you can get caught out cuz it doesn't go up enough here to make a profit, and then we get hammered here. So the third thing we need to look at is the healthcare index. Semiconductors do well when healthcare is oversold. What? Are you serious? I absolutely am. I found this relationship using a light GBM AI model.",
+  "asset_class": "etf",
+  "assets": [
+    "SOXX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": "bull market",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SOXX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

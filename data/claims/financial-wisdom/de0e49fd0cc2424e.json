@@ -1,0 +1,73 @@
+{
+  "claim_id": "de0e49fd0cc2424e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "BrU_CeRB5qY",
+  "source_url": "https://www.youtube.com/watch?v=BrU_CeRB5qY",
+  "published_at": null,
+  "title": "The Only Swing Trading Strategy You Need | Weekly Breakout Strategy",
+  "language": "en",
+  "quoted_text": "Since then, the stock has gained 21% in 113 days to date, which works out to an annualized return of around 89%. Another trade I took in July was SEIC. The scanner picked up the breakout from this consolidation at the end of the week. The stock closed 3.5% above the resistance of the box, giving me a potential setup for the following Monday.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Since then, the stock has gained 21% in 113 days to date, which works out to an annualized return of around 89%.",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "Since then, the stock has gained 21% in 113 days to date, which works out to an annualized return of around 89%. Another trade I took in July was SEIC.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 21.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "21%",
+      "89%",
+      "3.5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,91 @@
+{
+  "claim_id": "f6515b83156716b7",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "77gN924c3FU",
+  "source_url": "https://www.youtube.com/watch?v=77gN924c3FU",
+  "published_at": null,
+  "title": "2025 Storytellers Series - NQ Review June 04, 2025",
+  "language": "en",
+  "quoted_text": "Also inversion fair value gap order block on the discount range volume and balance respected with the bodies. comes up, hits the high of it, drops back down. Upper quadrant, you can see the entry right here. Upper quadrant of the civi which becomes and when it's bullish, why is it bullish?",
+  "context": "It comes right back up to uh the consequent encouragement of the daily cibby. Bodies respect it. Drops about one more time. Look at the body staying inside of the daily cibby low, but the wick does the damage of taking out that low and trading down to the upper quadrant of the uh 15-minute buy balance southside efficiency that's shaded in in green. And then it goes into just consolidation and just more time distortion. Okay. And let's go back in time to Tuesday's trade. Here is the inversion fair value gap that I was using. Also inversion fair value gap order block on the discount range volume and balance respected with the bodies. comes up, hits the high of it, drops back down. Upper quadrant of the civi which becomes and when it's bullish, why is it bullish? Because I told you Monday I was looking for the low of the daily low and it draws from there up to there and I showed you that execution as it filled on X just a small portion of it. This is the business behind all of it. And then moving on over into today, we had sellside building here. This is obvious. This is so obvious. So, just remember that this level here, 21,665, that right there is based on this pool of liquidity that's forming. Scrubbed on over here, that same level. There's the fill and the drop down into that liquidity.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": "range",
+  "entry_rule": "Upper quadrant, you can see the entry right here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    11387,
+    11613
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "Look at the body staying inside of the daily cibby low, but the wick does the damage of taking out that low and trading down to the upper quadrant of the uh 15-minute buy balance southside efficiency that's shaded in in green.",
+  "context_fill_quotes": {
+    "timeframe": "Look at the body staying inside of the daily cibby low, but the wick does the damage of taking out that low and trading down to the upper quadrant of the uh 15-minute buy balance southside efficiency that's shaded in in green."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Look at the body staying inside of the daily cibby low, but the wick does the damage of taking out that low and trading down to the upper quadrant of the uh 15-minute buy balance southside efficiency that's shaded in in green.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Look at the body staying inside of the daily cibby low, but the wick does the damage of taking out that low and trading down to the upper quadrant of the uh 15-minute buy balance southside efficiency that's shaded in in green.",
+      "window": "bounded_1500",
+      "distance_chars": 338
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

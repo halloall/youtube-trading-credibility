@@ -1,0 +1,79 @@
+{
+  "claim_id": "077d221366044136",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kYw7zlxTqvA",
+  "source_url": "https://www.youtube.com/watch?v=kYw7zlxTqvA",
+  "published_at": null,
+  "title": "2025 Storytellers Series - NQ Review June 02, 2025",
+  "language": "en",
+  "quoted_text": "Okay. So we can see using the first positive fair value gap we can see a short here in first positive fair value gap down to this level. So entry to target or target here new entry here using the higher fair value gap from the 50-minut time frame up to first% of fair value gap low that that shaded green box. Okay, so that's a trade there.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So entry to target or target here new entry here using the higher fair value gap from the 50-minut time frame up to first% of fair value gap low that that shaded green box.",
+  "exit_rule": "So entry to target or target here new entry here using the higher fair value gap from the 50-minut time frame up to first% of fair value gap low that that shaded green box.",
+  "stop_rule": null,
+  "target_rule": "So entry to target or target here new entry here using the higher fair value gap from the 50-minut time frame up to first% of fair value gap low that that shaded green box.",
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "entry",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So entry to target or target here new entry here using the higher fair value gap from the 50-minut time frame up to first% of fair value gap low that that shaded green box."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

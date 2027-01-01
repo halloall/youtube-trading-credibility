@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 69995e3a5f9e4241 — PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels</h1>
@@ -36,9 +36,12 @@ rule_source: quoted
 asset: SPY
 timeframe: 1d
 blocker: data
-blocked_reason: The support/resistance levels come from unstored MenthorQ Gamma data,
-  so the entry levels cannot be rebuilt from stored OHLCV.
+blocked_reason: &#x27;2027-01-01: The support/resistance levels come from unstored MenthorQ
+  Gamma data, which is not in any free source the repo uses, so the entry levels cannot
+  be rebuilt from OHLCV.&#x27;
 direction_source: quoted
+needed_data:
+- MenthorQ Gamma support/resistance levels (not a free source the repo uses)
 notes:
 - Next, we define our trading strategy based on support and resistance levels. We
   create a copy of our data and add a &#x27;position&#x27; column. We set our position to -1
@@ -47,8 +50,6 @@ notes:
 - &#x27;Context review 2026-12-30: field_source quote — We set our position to -1 (sell)
   when SPY price is above resistance and 1 (buy) when it&#x27;&#x27;s below support. We then
   forward-fill our positions to maintain them until the next signal.&#x27;
-needed_data:
-- SPY support/resistance levels from the MenthorQ Gamma chart
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

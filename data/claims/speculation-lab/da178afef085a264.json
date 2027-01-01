@@ -1,0 +1,130 @@
+{
+  "claim_id": "da178afef085a264",
+  "channel": "投机实验室",
+  "channel_id": "UCjQfmtuNPsHXVMhK74hFpog",
+  "source_type": "video",
+  "source_id": "BnwF-ggV-aY",
+  "source_url": "https://www.youtube.com/watch?v=BnwF-ggV-aY",
+  "published_at": null,
+  "title": "究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略",
+  "language": "zh-Hans",
+  "quoted_text": "我们可以通过观察 MACD柱状图的连续增加 或者连续减少来寻找交易信号 指找波峰相差较大的连续背离 不连续的不要 不过 指标也可以作为普通背离指标使用 只需要调节Noise Threshold的数值即可 如果你只想要三背离 可以把前两个勾掉 如果你只需要两背离 就可以勾掉后两个 连续背离的功能自定义性非常强 指标确认是两根k线 也就是信号会在第一根虚线的 收盘价出现 但是在第二根虚k线的收盘价 才能确定信号有效 我们盯盘的时候 其实在第一根虚线 就可以判断出 背离是否符合策略要求 出现多空信号后 也会在共振表中标记出来",
+  "context": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓 这就是改进后的半神的MACD 交易策略 规则清晰 简单好用 各位拿到指标后 可以在你经常做的品种 和时间周期上 回测100次交易机会 看看效果 用数据找到近期最适合它的品种 说完MACD的策略 接着详细介绍一下指标现有的功能 现版指标 可以自由组合成不同的策略 右下角是一个信号共振表 可以动态的显示 各个指标的入场信号 出现多头信号 的时候 共振表就会亮绿灯 空头就会亮红灯 非常实用 比如Vegas出现了多头信号 MACD也出现了多头信号 两个灯就会同时亮起 两种不同策略 同时指向一个方向的胜率 普遍会高很多 如果再加上吞没形态就更好 只是这种情况出现的频率会很少 如果取消了某个指标显示 共振表中相应的指标也会消失 不需要这个功能 可以勾掉 指标设置中 第一个是平均真实波动幅度指标ATR 这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5 如果止损想设置的保守一些 可以用一或者更低 数字越小幅度越小 ATR的幅度和ATR上下线的数值 会显示在屏幕下方 H是上线 L是下线 ATR就是波动幅度 第二个是半神MACD指标 相关代码是投机实验室原创 没有重绘 指标参数快线长度默认是十三 慢线是34 这里起到了确认价格走势 是否还在延续的作用 我们可以通过观察 MACD柱状图的连续增加 或者连续减少来寻找交易信号 指找波峰相差较大的连续背离 不连续的不要 不过 指标也可以作为普通背离指标使用 只需要调节Noise Threshold的数值即可 指标确认是两根k线 也就是信号会在第一根虚线的 收盘价出现 但是在第二根虚k线的收盘价 才能确定信号有效 我们盯盘的时候 其实在第一根虚线 就可以判断出 背离是否符合策略要求 出现多空信号后 也会在共振表中标记出来 为了避免出现过小的无效背离 可以通过更改波锋的大小差异 最小高度这些参数去调试 方便各位适用自己经常做的标的 和时间周期 也能更好的匹配 各位原有的交易体系 第三个是Vegas指标 指标提供了5条可自定义的 EMA指数移动平均线 默认长度是12/144/169/576/676 其中EMA12默认隐藏 需要再打勾 Vegas策略主要是两个入场条件 进入多头的规则是首先 EMA144/169要在EMA576/676的上方 其次k线触碰到了EMA144/169通道 当满足多头入场规则时 k线上方就会显示绿色的三角形 同时 信号共振表的vegas一栏会出现绿灯 空头规则相反 首先EMA144/169要在EMA576/676的下方 其次k线触碰到了EMA144/169通道 空头规则满足的时候 k线上方会显示红色三角形 同时信号共振表的Vagas策略一栏 出现表示做空的红灯 第四个是吞没形态看涨 吞没的形态是前一根k线为阴线 当前k线的收盘价 大于等于前一根k线的最高价时 形态成立 当出现看涨吞没形态的时候 k线下方会出现绿色叉号 同时共振表的吞没形态 会出现表示过多的绿灯 为了使形态识别更灵活 我们可以在设置中 将看涨条件的最高改为收盘 这样可以得到更为宽泛的看涨 吞没识别 看跌吞没 是当前k线的收盘价 低于等于前一根k线的最低价 也可以在设置中 将看跌条件的最低改为开盘",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+  "stop_rule": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5",
+  "target_rule": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+  "risk_rule": null,
+  "filters": [
+    "macd",
+    "divergence"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1451,
+    1904
+  ],
+  "context_fill_parts": [
+    "stop",
+    "target",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5",
+  "context_fill_quotes": {
+    "stop": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5",
+    "target": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+    "exit": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5",
+      "window": "bounded_1500",
+      "distance_chars": 253
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+      "window": "bounded_1500",
+      "distance_chars": 654
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+      "window": "bounded_1500",
+      "distance_chars": 654
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5",
+      "window": "bounded_1500",
+      "distance_chars": 253
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+      "window": "bounded_1500",
+      "distance_chars": 654
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓",
+      "window": "bounded_1500",
+      "distance_chars": 654
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "这里经常用来判断止损的幅度 我们可以通过设置长度和多元 来控制幅度的大小 默认长度是13 多元是1.5"
+    },
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.2,
+      "unit": "r",
+      "fraction": 1.0,
+      "text": "到比例后就全部平仓 双背离空单的规则相反 同样是止损幅度和止盈幅度的比例 1:1.2左右的时候就全部平仓"
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

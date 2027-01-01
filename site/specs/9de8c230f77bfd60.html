@@ -11,14 +11,14 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 9de8c230f77bfd60 — 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</h1>
 <dl class="stats">
 <div><dt>Spec ID</dt><dd>9de8c230f77bfd60</dd></div>
 <div><dt>Channel</dt><dd><a href="../channels/UCjQfmtuNPsHXVMhK74hFpog.html">投机实验室</a></dd></div>
-<div><dt>Status</dt><dd>blocked</dd></div>
+<div><dt>Status</dt><dd>done</dd></div>
 <div><dt>Asset</dt><dd>NQ</dd></div>
 <div><dt>Timeframe</dt><dd>1d</dd></div>
 </dl>
@@ -30,19 +30,69 @@ channel: 投机实验室
 title: 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！
 source_url: https://www.youtube.com/watch?v=80Opy64nU8E
 source_type: video
-status: blocked
-rule_source: quoted
-asset: NQ
-timeframe: 1d
-blocker: data
-blocked_reason: No stored NQ daily price series exists.
+status: ready
+rule_source: mixed
+interpretation: default
+defaults:
+  macd_params:
+  - 12
+  - 26
+  - 9
+  confirmation_bars: 2
+  default_stop: signal_bar_extreme
+  default_target_r: 2.0
 direction_source: quoted
-needed_data:
-- NQ daily bars for the rule window.
+asset: NQ
+venue: yahoo
+timeframe: 1d
+data:
+  start: &#x27;1900-01-01T00:00:00Z&#x27;
+  end: null
+side: short
+entry_timing: next_open
+entry:
+- block: macd_triple_divergence
+  basis: Quote says MACD/RSI triple divergence short; MACD 12/26/9 and 2-bar confirmation
+    are the documented plain defaults used by the four ready QQQ cards from the same
+    video (36b0616e442cdbe1, a705487a122f33fb, e51a061daccde2a2, 03f9535c9f3f7d33).
+  fast: 12
+  slow: 26
+  signal: 9
+  confirmation_bars: 2
+exit: []
+stop:
+  block: signal_bar_extreme
+  basis: Quote places the stop one tick above the new high; the Fibonacci high is
+    not a fixed price level in the daily mapping, so the documented plain default
+    signal-bar extreme stop used by the same-video ready QQQ cards is used.
+target:
+  block: r_ladder
+  breakeven_after_first: false
+  legs:
+  - r_multiple: 2.0
+    fraction: 1.0
+  basis: Quote gives two Fibonacci targets on the larger move; the same-video ready
+    QQQ cards use the documented plain default 2R target because the Fib swing anchors
+    are not fixed on NQ daily.
+sizing:
+  mode: fixed_risk
+  risk_pct: 1.0
+  initial_equity: 10000.0
+  leverage_mode: no_leverage
+  max_leverage: 1.0
+costs:
+  fee_rate: 0.0005
+  slippage_ticks: 1.0
+  tick_size: 0.01
 notes:
-- MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 做空就从背离那两个高点中间的最低点 拉到新的那个高点 新高那头是零
-  往下是二十三点六 三十八点二 五十 六十一点八 价格掉头往下 跌破二十三点六那条线一跳 就进场做空 一跳就是价格能动的最小一格 纳指期货是零点二五点 进场的单子提前挂好
-  价格碰到了自动成交 止损放在零那条线外面一跳 也就是新高上面一跳 进场单还没成交 价格又创了新高就撤单 从新高重新拉 止损被打掉了也一样 也重新拉一遍 还有背离就再进
+- &#x27;Default interpretation: MACD 12/26/9 and confirmation_bars 2 copied from the four
+  ready QQQ cards for the same video (36b0616e442cdbe1, a705487a122f33fb, e51a061daccde2a2,
+  03f9535c9f3f7d33); the Fibonacci entry/target levels are not fixed, so the documented
+  signal_bar_extreme stop and 2R target defaults are used.&#x27;
+- &#x27;Data note 2027-01-01: stored NQ daily bars (data/daily/ticker=NQ, 6,636 rows, 2000-09-18..2026-12-30)
+  cover the rule window; the asset NQ and daily timeframe are quoted.&#x27;
+- &#x27;Context review 2026-12-30: field_source quote — 纳指期货是零点二五点 进场的单子提前挂好 价格碰到了自动成交
+  止损放在零那条线外面一跳 也就是新高上面一跳&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

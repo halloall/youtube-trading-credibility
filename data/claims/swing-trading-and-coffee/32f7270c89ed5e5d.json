@@ -1,0 +1,94 @@
+{
+  "claim_id": "32f7270c89ed5e5d",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VDmg21qmdwI",
+  "source_url": "https://www.youtube.com/watch?v=VDmg21qmdwI",
+  "published_at": "2026-11-25T01:48:55Z",
+  "title": "🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨",
+  "language": "en",
+  "quoted_text": "And we are into this resistance area. So whatever happens tomorrow is either going to confirm this move or we're going to see a fade. Also we saw healthcare getting a very nice bounce today and we are back above all the EMA's. And this brings me to my first pick of the day which is Moderna. Moderna is pulling back here to this purple line which is the 50 EMA.",
+  "context": "And that is your fast EMA and it's been pretty much hugging this white line. So until we get a reclaim of this roughly, I want to say 6:58 on the Q's and on the Spy 7:20 7:23. These areas need to be reclaimed, otherwise we're going to chop sideways or roll over. All right, today one of the sectors that really stood out was biotech. We had a nice six and a half percent move to the upside. And we are into this resistance area. So whatever happens tomorrow is either going to confirm this move or we're going to see a fade. And this brings me to my first pick of the day which is Moderna. Moderna is pulling back here to this purple line which is the 50 EMA. We had a move below it. We undercut it and now we are bouncing back and we're above the 50, the 9 EMA and the 21. So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher. So today I added in to the Moderna play and I added in roughly midday here after we reclaimed the 21 on volume. So it's looking pretty strong and we'll see how this continues into the rest of the week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7614,
+    7747
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher.",
+  "context_fill_quotes": {
+    "target": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher.",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher.",
+      "window": "bounded_1500",
+      "distance_chars": 250
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "So things are starting to reverse here and we could see in my opinion a move up to 242 and my extended target is 283 possibly higher."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

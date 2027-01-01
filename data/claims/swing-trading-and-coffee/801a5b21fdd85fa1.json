@@ -1,0 +1,86 @@
+{
+  "claim_id": "801a5b21fdd85fa1",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "x6ReRKsCUEE",
+  "source_url": "https://www.youtube.com/watch?v=x6ReRKsCUEE",
+  "published_at": null,
+  "title": "🚨Next Week Could Shock Us All🚨Watch These Levels !",
+  "language": "en",
+  "quoted_text": "I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways. Now, I did scale out of the position at one point to cut my risk, but this area here might be pretty decent if we continue to get above the 9 EMA. And I might use this as an opportunity to add back into it.",
+  "context": "We haven't even come down to test that trend line yet, so I think that this will be a bit of a choppy grind to the upside, and I think that we should come up here to 280 or 285 sometime in December. Next up is Microsoft, and this actually might be a decent area to pick some up. Because we are respecting the 21 EMA. We had that dip down to the 50, the overreaction, it snapped back up, and now we are sitting at the 21. I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways. And I might use this as an opportunity to add back into it. Now, today I did pick up some Micron, but I am starting off very light here, and I'm going to tell you why. We can still have another flush to the downside. What happened today is we tried to rally and then it faded, and we just put in an inside day here. We're still trading inside the same range from Thursday. So, this is not that constructive, which is why I'm starting light. Now, why did I pick up Micron if it's not doing so well? Here's the deal. We are sitting close to support, and from a valuation perspective, Micron is extremely extremely undervalued in my opinion.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": "neutral",
+  "regime": "sideways",
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "Now, I did scale out of the position at one point to cut my risk, but this area here might be pretty decent if we continue to get above the 9 EMA.",
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8449,
+    8585
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways.",
+  "context_fill_quotes": {
+    "asset": "I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "I do have a position in Microsoft, and unfortunately, the options have not made much because we spent a lot of time just going sideways.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

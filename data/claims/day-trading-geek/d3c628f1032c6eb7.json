@@ -1,0 +1,84 @@
+{
+  "claim_id": "d3c628f1032c6eb7",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "ml5k5PPg8XY",
+  "source_url": "https://www.youtube.com/watch?v=ml5k5PPg8XY",
+  "published_at": null,
+  "title": "I Tried Turning $100 into $1,000 in a Week Day Trading",
+  "language": "en",
+  "quoted_text": "[music] So, today is Friday and like I told you guys before, anytime you see me putting on the face cap, you know, I'm either going out or I just came back from where I went. So, today is Friday and I didn't take any trade. I was having a limit order earlier this morning, but it didn't come back to my entry. It didn't fill the order. So, throughout the day I've not been home.",
+  "context": "So, this is our first trade on this account and [music] then it's a win. I've already doubled the account right there, as you can see. So, the goal has been achieved. I won't be drinking raw eggs. And this is the trade right here. Played out perfectly as I was expecting. [music] So, guys, let's trade through the account to the end of the week to see how it's going to go. Then I get to upload this very video and then tell you guys how the week was. [music] So, today is Friday and like I told you guys before, anytime you see me putting on the face cap, you know, I'm either going out or I just came back from where I went. So, today is Friday and I didn't take any trade. It didn't fill the order. So, throughout the day I've not been home. I just got back home and it's the end of the week. It's the end of Friday. So, meaning this week now I only got to take just one trade, which was the trade on BTC and that was a win, which I shared out to my Telegram. So, I did the challenge and you guys saw the trade and then the challenge was successful. I doubled the account, which was the goal, but I was expecting to make more profit, but like I said, I was so busy throughout this week. Since Monday I've not been home. I just came back by Saturday record this very video so I can upload it and you guys get to learn from it.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I was having a limit order earlier this morning, but it didn't come back to my entry.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3559,
+    3701
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, meaning this week now I only got to take just one trade, which was the trade on BTC and that was a win, which I shared out to my Telegram.",
+  "context_fill_quotes": {
+    "asset": "So, meaning this week now I only got to take just one trade, which was the trade on BTC and that was a win, which I shared out to my Telegram."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "So, meaning this week now I only got to take just one trade, which was the trade on BTC and that was a win, which I shared out to my Telegram.",
+      "window": "bounded_1500",
+      "distance_chars": 145
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "So, meaning this week now I only got to take just one trade, which was the trade on BTC and that was a win, which I shared out to my Telegram.",
+      "window": "bounded_1500",
+      "distance_chars": 145
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

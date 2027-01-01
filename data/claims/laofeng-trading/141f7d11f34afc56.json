@@ -1,0 +1,131 @@
+{
+  "claim_id": "141f7d11f34afc56",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "X7zF-TMB77A",
+  "source_url": "https://www.youtube.com/watch?v=X7zF-TMB77A",
+  "published_at": "2026-10-19T00:00:00Z",
+  "title": "MNQ London Session Trading: Macro Trading Strategy in Action",
+  "language": "en",
+  "quoted_text": "When price retraced, I added two more: four in total. The target was very close: the equal lows and this low below. Look at what happened on entry: In a few candles, it hit target one. After taking the equal lows, price consolidated briefly, then broke the low and kept falling. With one contract left, on the pullback, I exited at the candle high.",
+  "context": "We focus on the bearish daily FVG above. The daily FVG. In Asia, price reached the FVG. In Asia, after reaching this level, we reached London. Note the open. In Asia, price formed a one-minute bearish structure. Equal lows below, which could draw price down. Now it is the London session. Price consolidated here, filling the BPR above. This is the BPR area. After filling it, price moved down. You can see the FVG here. First, a bearish FVG formed. It swept the high, then reversed. After this candle closed, after the 2:02 candle closed, I first shorted two contracts. When price retraced, I added two more: four in total. The target was very close: the equal lows and this low below. After taking the equal lows, price consolidated briefly, then broke the low and kept falling. With one contract left, on the pullback, I exited at the candle high. I closed out here. This was a London-session trade. Short trades need a key POI too. We watched this daily FVG. Price should react at this level. So I shorted off the daily FVG. Price was still ranging upward, so I held the short briefly. An hourly FVG lay below. You can see the blue area here. This is an hourly bullish FVG. I targeted only this hourly bullish FVG. After price took external liquidity, I expected it to seek internal liquidity. So I exited at internal liquidity. That was today's short London trade. I wanted to share it with you.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "After this candle closed, after the 2:02 candle closed, I first shorted two contracts.",
+  "exit_rule": "Look at what happened on entry: In a few candles, it hit target one.",
+  "stop_rule": null,
+  "target_rule": "The target was very close: the equal lows and this low below.",
+  "risk_rule": null,
+  "filters": [
+    "pullback"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    654,
+    856
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "target"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "[Unclear speech] Today, let's look at the daily chart.",
+  "context_fill_quotes": {
+    "entry_condition": "After this candle closed, after the 2:02 candle closed, I first shorted two contracts.",
+    "target": "The target was very close: the equal lows and this low below."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "After this candle closed, after the 2:02 candle closed, I first shorted two contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 117
+    },
+    "target": {
+      "field": "target_rule",
+      "quote": "The target was very close: the equal lows and this low below.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "After this candle closed, after the 2:02 candle closed, I first shorted two contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 117
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "The target was very close: the equal lows and this low below.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "[Unclear speech] Today, let's look at the daily chart.",
+      "span": [
+        115,
+        169
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": "daily",
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "After this candle closed, after the 2:02 candle closed, I first shorted two contracts."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "below",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "The target was very close: the equal lows and this low below."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 2,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

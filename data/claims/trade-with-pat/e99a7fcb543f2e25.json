@@ -1,0 +1,98 @@
+{
+  "claim_id": "e99a7fcb543f2e25",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "aHHaTZQ9K34",
+  "source_url": "https://www.youtube.com/watch?v=aHHaTZQ9K34",
+  "published_at": "2026-12-31T19:51:33Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)",
+  "language": "en",
+  "quoted_text": "And I got 08 lots left on this, which is still huge for gold. Like if this goes all the way up here, I could make some really good money today. We are getting a reaction off of re-entry here. Let's go. >> Uh the gold signal channel performance is fantastic.",
+  "context": "And uh he's not completely wrong. I think I love I think I like you know who doesn't who isn't going to be honest about that. You know who doesn't like everyone in the social media age? The likes come in, the follows come in. Of course it feels good. You know, I'm just the only person who's honest about it. You know, I if if like if I wasn't getting all that, would I be trading? Would I be trading live? I don't know. I don't need the money. Let's go. Uh lots. I have uh 08 left. 08 left on it. You know, I got out some profit here at 270. I got out some more profit here at 500. And I got 08 lots left on this, which is still huge for gold. Like if this goes all the way up here, I could make some really good money today. Let's go. >> Uh the gold signal channel performance is fantastic. >> It's slow right now because we're in December, but um we're up this month. We were up huge last month. But the gold signal channel does use a stop loss. All my VIP rooms do use stop- losses. My take profit three is all the way up here. So, we'll see if we could get there. Please give something away. It's the last day of the year. What do you need, Pablo? >> Pablo, you already have the robot, don't you? Pablo's just been an incredible moderator for me for for he's been here every day. >> Yeah, he's got the robot. >> You need some VIP, Pablo? What do you want? You've been an incredible moderator for months here. >> You want some VIP?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "We are getting a reaction off of re-entry here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "My take profit three is all the way up here.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    51834,
+    51878
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "My take profit three is all the way up here.",
+  "context_fill_quotes": {
+    "target": "My take profit three is all the way up here."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "My take profit three is all the way up here.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "My take profit three is all the way up here.",
+      "window": "bounded_1500",
+      "distance_chars": 261
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "My take profit three is all the way up here."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 36,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "804058c817ac1b42",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "2CVhYmo_TwM",
+  "source_url": "https://www.youtube.com/watch?v=2CVhYmo_TwM",
+  "published_at": null,
+  "title": "Scalping Strategy Made Stupidly Simple (11 Minutes)",
+  "language": "en",
+  "quoted_text": "So you could see this trade continue to play out and I stuck with it as long as I possibly could before I wanted to go hang out with my family on vacation. And inevitably, it smashed my take profit right there.",
+  "context": "I let it ride down. And you can see around this trading position right now, where we are right here in this trade, let me go over to the live trade. And you can see just like last time, I've got the profit here in the bottom left hand corner. I've already taken some off of this trading position and I'm just letting the position go. And I'd show you this to show you that I'm transparent. I'm actually doing this live in front of tens of thousands of people every single morning at 9:00 a.m. Eastern. And I'm still doing it while I'm on vacation here. So you could see this trade continue to play out and I stuck with it as long as I possibly could before I wanted to go hang out with my family on vacation. And so even though my first level of supply didn't work out, I had a backup level of supply to help me manage the trading position and get me to where I wanted to go, which was selling on gold. I'm doing a ton of selling on gold. The momentum on the higher time frame is telling me to sell, so I'm looking for sells. That's two scalping strategies for the price of one. If you have any questions, leave them in the comments section below for your chance to win some free VIP. Check out my broker link in the video description or check out the trade with Pat robot that over 3,500 people are using now to help grow their trading accounts. Thanks so much for watching. The vacation continues. I'll see you next week.",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And inevitably, it smashed my take profit right there.",
+  "stop_rule": null,
+  "target_rule": "And inevitably, it smashed my take profit right there.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10629,
+    10822
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And so even though my first level of supply didn't work out, I had a backup level of supply to help me manage the trading position and get me to where I wanted to go, which was selling on gold.",
+  "context_fill_quotes": {
+    "asset": "And so even though my first level of supply didn't work out, I had a backup level of supply to help me manage the trading position and get me to where I wanted to go, which was selling on gold."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And so even though my first level of supply didn't work out, I had a backup level of supply to help me manage the trading position and get me to where I wanted to go, which was selling on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And so even though my first level of supply didn't work out, I had a backup level of supply to help me manage the trading position and get me to where I wanted to go, which was selling on gold.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

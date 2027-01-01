@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** ema
 
-- **Blocked:** The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- **Blocked:** 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- **Status:** blocked — 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 
 ## Ambiguity
 
@@ -42,7 +42,7 @@
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** exit, target_or_exit, asset. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- **Existing spec blocked reason:** 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

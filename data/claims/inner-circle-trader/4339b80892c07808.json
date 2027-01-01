@@ -1,0 +1,79 @@
+{
+  "claim_id": "4339b80892c07808",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kYw7zlxTqvA",
+  "source_url": "https://www.youtube.com/watch?v=kYw7zlxTqvA",
+  "published_at": null,
+  "title": "2025 Storytellers Series - NQ Review June 02, 2025",
+  "language": "en",
+  "quoted_text": "And then going long here to do another run up to take out that high using the high of the Fairbag gap. It's in red to run by side. So, entry here, exit here. So, A is entry, B is exit. So, that way you're following along in the chart.",
+  "context": "Or you could have been using it as a long, partial, or pyramid for continuation to that one. See how you can have the flexibility. You decide what you want to do with this information. You decide, you flesh out your model. And then we have the turtle suit, which I showed myself uh trading run this high here. and we'll use a draw back into that second fair value gap on the 15-minut time frame that I outlined, which is the higher of the two. So, that was a short. You watch me literally do that on X today. And then going long here to do another run up to take out that high using the high of the Fairbag gap. It's in red to run by side. So, A is entry, B is exit. So, that way you're following along in the chart. Same thing here. going long here, taking out the buy stops above that high here.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, entry here, exit here.",
+  "exit_rule": "So, entry here, exit here.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "stored_text",
+  "field_source_sentence": "Every time the 15-minute chart creates a new fair value gap, you just add that on to the previous fair value gap that you were using in the series throughout the day.",
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "stored_text",
+      "quote": "Every time the 15-minute chart creates a new fair value gap, you just add that on to the previous fair value gap that you were using in the series throughout the day.",
+      "span": [
+        20002,
+        20168
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

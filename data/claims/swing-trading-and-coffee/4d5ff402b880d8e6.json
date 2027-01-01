@@ -1,0 +1,93 @@
+{
+  "claim_id": "4d5ff402b880d8e6",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VDmg21qmdwI",
+  "source_url": "https://www.youtube.com/watch?v=VDmg21qmdwI",
+  "published_at": "2026-11-25T01:48:55Z",
+  "title": "🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨",
+  "language": "en",
+  "quoted_text": "I think this is a flag break which is why I took the trade. This is how I see it. We have the flag pole here and this is the consolidation phase and now we have a breakout. However, this still needs to confirm into tomorrow. All right, next up is Anthropic and surprise surprise.",
+  "context": "So it's looking pretty strong and we'll see how this continues into the rest of the week. And next up is Walmart and I've been talking about money rotation going into more defensive names, pulling out of semis and tech because apparently a lot of hedge funds are still overexposed to the AI trade and they're still unloading. So you're going to see that money continue to rotate into specific names. Walmart is one of them and today we were debating this in Discord. We were debating whether this is a double top happening and that would confirm if we fade into tomorrow or if this is a flag break. I think this is a flag break which is why I took the trade. This is how I see it. However, this still needs to confirm into tomorrow. All right, next up is Anthropic and surprise surprise. It's now below its IPO price. And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day. But today it came down much lower and to be honest, I didn't even touch it. I'm waiting for it to just balance out here and find a floor. You know, SpaceX sold off after like 21 days. But Anthropic here just right off the bat. So we'll see if this wick we have here is actually the bottom or not. And tomorrow the price action is going to confirm that.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8769,
+    8875
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+  "context_fill_quotes": {
+    "entry_condition": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+      "window": "bounded_1500",
+      "distance_chars": 138
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+      "window": "bounded_1500",
+      "distance_chars": 138
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

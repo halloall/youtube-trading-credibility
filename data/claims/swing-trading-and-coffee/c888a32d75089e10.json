@@ -1,0 +1,91 @@
+{
+  "claim_id": "c888a32d75089e10",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXTJUiDaEhE",
+  "source_url": "https://www.youtube.com/watch?v=VXTJUiDaEhE",
+  "published_at": null,
+  "title": "🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨",
+  "language": "en",
+  "quoted_text": "Scenario number one, which would signal weakness is a move back down here for a retest. However, even if it comes down here, that's not the end of it as long as we manage to break out. And scenario number two is tomorrow, instead of just breaking through this trend line, we could just gap up here. And that typically tends to happen in this type of market. You can see the crazy moves.",
+  "context": "All right, flipping over to the triple Q's here, you can see that we got this trend line here and we're stuck right behind it. We did manage to reclaim the 200-day moving average and we have two candles above it, so that is confirmation. However, we are kind of stuck in this area. Now we could break up to the upside, fill this gap, or we could come down for a retest. Now let's break down the scenarios here. Scenario number one, which would signal weakness is a move back down here for a retest. However, even if it comes down here, that's not the end of it as long as we manage to break out. And that typically tends to happen in this type of market. You can see the crazy moves. We leave gaps behind almost every couple days. Now you might ask, do I think that we're going to break out here and hit those crazy targets that Tom Lee mentioned? It's possible. However, I don't think it's going to happen in a straight line. We could have a bit of a pullback here just to fake people out and then a snap back to the upside, but this is the scenario that I'm looking out for where I'm really going to lean into it. If we come up here, have the breakout, we get the retest to confirm this trend line, then I would be really heavy on my longs. Let's talk about the spy as well.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1964,
+    2074
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "We did manage to reclaim the 200-day moving average and we have two candles above it, so that is confirmation.",
+  "context_fill_quotes": {
+    "timeframe": "We did manage to reclaim the 200-day moving average and we have two candles above it, so that is confirmation."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We did manage to reclaim the 200-day moving average and we have two candles above it, so that is confirmation.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "We did manage to reclaim the 200-day moving average and we have two candles above it, so that is confirmation.",
+      "window": "bounded_1500",
+      "distance_chars": 359
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

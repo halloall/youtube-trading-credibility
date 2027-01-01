@@ -1,0 +1,83 @@
+{
+  "claim_id": "c052abde0fc7aee4",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "9J2fkhpyHdA",
+  "source_url": "https://www.youtube.com/watch?v=9J2fkhpyHdA",
+  "published_at": null,
+  "title": "The ULTIMATE Gold Scalping Strategy (15 Minute ORB)",
+  "language": "en",
+  "quoted_text": "You could check the stream. You could rewatch the stream to check it out yourself. And then I let the rest of the trading position ride all the way down and smashed my take profit. Now if I was setting backup entries here again, I'd probably have a backup entry right here, a zoom out, and probably have another backup entry around here cuz this was a level of resistance used in the past.",
+  "context": "",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD"
+  ],
+  "timeframe": "15m",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And then I let the rest of the trading position ride all the way down and smashed my take profit.",
+  "stop_rule": null,
+  "target_rule": "And then I let the rest of the trading position ride all the way down and smashed my take profit.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "15m",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "And then I let the rest of the trading position ride all the way down and smashed my take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

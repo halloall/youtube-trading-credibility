@@ -1,0 +1,102 @@
+{
+  "claim_id": "d38856564aaf5467",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "9WY2qbZZt8E",
+  "source_url": "https://www.youtube.com/watch?v=9WY2qbZZt8E",
+  "published_at": null,
+  "title": "BDC at Historic Lows: Are They a Buy Here? 26 Year Backtest!",
+  "language": "en",
+  "quoted_text": "March and April were a lot better. So, we made well over 5%on that. This is looking for a 5% profit target. But, after that, 2022, given the scale of bear market, it was pretty good actually buying BDCs during bear market. No losing months potentially.",
+  "context": "BISTY is actually the exchange-traded fund or ETF, which contains all of them. And note that the data from earlier years may be less accurate because there weren't so many tickers trading at that time. So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database. So, 2020 was pretty terrible. So, we made a big loss here. However, it was a paper loss and if we hadn't have just sold out, if we'd have kept holding them, then we probably would have done okay. They probably would have bounced back. March and April were a lot better. So, we made well over 5%on that. But, after that, 2022, given the scale of bear market, it was pretty good actually buying BDCs during bear market. No losing months potentially. And we did okay. So, there have been occasional ones. I forgot to say this is the BIZD price. So, although we're buying the individual ones, I've overlaid the ETF price ticker. So, you can see it was oversold here. Oversold here. But not as gigantically oversold as it was here when it really took a dump there. Uh we made a small loss when was that? Uh September 2025, but it was less than 1%and you have to remember that these BDCs generally pay monster dividends of between like 7 up to 17%a year and some are monthly payers as well.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": "bear market",
+  "entry_rule": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+  "exit_rule": "This is looking for a 5% profit target.",
+  "stop_rule": null,
+  "target_rule": "This is looking for a 5% profit target.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "So, we made well over 5%on that. This is looking for a 5% profit target.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 5.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1026,
+    1204
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+  "context_fill_quotes": {
+    "entry_condition": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+      "window": "bounded_1500",
+      "distance_chars": 304
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 5.0,
+      "unit": "percent",
+      "fraction": null,
+      "text": "This is looking for a 5% profit target."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

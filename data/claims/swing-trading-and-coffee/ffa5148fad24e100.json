@@ -1,0 +1,91 @@
+{
+  "claim_id": "ffa5148fad24e100",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kIAOSYJi8pk",
+  "source_url": "https://www.youtube.com/watch?v=kIAOSYJi8pk",
+  "published_at": null,
+  "title": "🚨Retail Just Got Trapped - Watch These Levels Monday !🚨",
+  "language": "en",
+  "quoted_text": "And this area here is where I would expect buyers to possibly step in. Now in the after hours, we are getting a bit of a bounce and that's to be expected because you had some very heavy shorting and there is a bit of short covering and a bit of dip buyers in the after hours. We could open up in Friday's range right in the middle and then continue to the downside.",
+  "context": "So we broke through this area and then down here the volume gets very thin. When you have on the right hand side an area with very low volume, the market can move through it very fast. Now on the flip side, we are coming down into this area between roughly 688 and 682. This is where we had decent trading volume and the point of control here at 683, this red line is where we had the highest trading volume through this area from back roughly the 23rd of October all the way to the 4th of March. And this area here is where I would expect buyers to possibly step in. We could open up in Friday's range right in the middle and then continue to the downside. Ideally for me the area to take a short would not be down here. It would be off of any snap back up into this area. This 710 area is where we lost support. So if we get a snap back, this is where I would attempt to fade it back down. Now I do think that we come down to this 683 area for a bit of a test before we get the real move to the upside. But like I said, we could see moves of about 2 and 1/2 percent, so keep that in mind. Now on the Qs, we came down to this area roughly at about 650 and this is where we had snap backs to the upside.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": "Now in the after hours, we are getting a bit of a bounce and that's to be expected because you had some very heavy shorting and there is a bit of short covering and a bit of dip buyers in the after hours.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5341,
+    5430
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "We could open up in Friday's range right in the middle and then continue to the downside.",
+  "context_fill_quotes": {
+    "timeframe": "We could open up in Friday's range right in the middle and then continue to the downside."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "We could open up in Friday's range right in the middle and then continue to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "We could open up in Friday's range right in the middle and then continue to the downside.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "Now in the after hours, we are getting a bit of a bounce and that's to be expected because you had some very heavy shorting and there is a bit of short covering and a bit of dip buyers in the after hours."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

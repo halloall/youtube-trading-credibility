@@ -26,13 +26,13 @@
 - **Size:** missing — creator did not state position size or risk per trade.
 - **Costs:** missing — creator did not state costs.
 
-- **Blocked:** The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
+- **Blocked:** 2027-01-01: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
+- **Status:** blocked — 2027-01-01: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 
 ## Ambiguity
 
@@ -40,7 +40,7 @@
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** target, target_or_exit, asset. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
+- **Existing spec blocked reason:** 2027-01-01: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

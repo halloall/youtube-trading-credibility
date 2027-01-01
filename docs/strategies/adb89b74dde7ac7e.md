@@ -26,13 +26,13 @@
 - **Size:** missing — creator did not state position size or risk per trade.
 - **Costs:** missing — creator did not state costs.
 
-- **Blocked:** The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.
+- **Blocked:** 2027-01-01: The QQQ 5m box uses the previous day's high/low, but the claim leaves the entry as "upper/lower part", the stop slightly beyond high/low of day and the target as midpoint or opposite side; range_midpoint exists but no block takes a prior-day box with those stop/target choices.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.
+- **Status:** blocked — 2027-01-01: The QQQ 5m box uses the previous day's high/low, but the claim leaves the entry as "upper/lower part", the stop slightly beyond high/low of day and the target as midpoint or opposite side; range_midpoint exists but no block takes a prior-day box with those stop/target choices.
 
 ## Ambiguity
 
@@ -41,7 +41,7 @@
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** stop. The generator used the stored record as-is and added no other values.
 - **Claim record missing field:** The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.
-- **Existing spec blocked reason:** The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.
+- **Existing spec blocked reason:** 2027-01-01: The QQQ 5m box uses the previous day's high/low, but the claim leaves the entry as "upper/lower part", the stop slightly beyond high/low of day and the target as midpoint or opposite side; range_midpoint exists but no block takes a prior-day box with those stop/target choices.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

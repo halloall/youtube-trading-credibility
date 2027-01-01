@@ -1,0 +1,79 @@
+{
+  "claim_id": "3d21a9b1c87b5ef6",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "FpBa4eykpoE",
+  "source_url": "https://www.youtube.com/watch?v=FpBa4eykpoE",
+  "published_at": null,
+  "title": "SOXX Down 20%! Are Semis Oversold Enough Yet?",
+  "language": "en",
+  "quoted_text": "What else matters with semiconductors? Consumer discretionary, that matters a lot. So, BTFD bought consumer discretionary score should be above 80%. That means it's really oversold. So, where is it right now?",
+  "context": "But, if the fear index was about 40 then we would have a drawdown of just around 2%on average. So, take care and use stop losses. So, I would say the BTFD bought fear index says we should proceed with caution. There's really not enough panic in the market yet. At the moment, we're seeing quite a lot of rotation into different sectors, but we haven't yet seen a general sell-off. You can see this in the S&P itself. So, since August, we've kind of been going sideways. Although, many many sectors are down or up. So, we've seen huge sector rotation but the market itself is going sideways. What else matters with semiconductors? Consumer discretionary, that matters a lot. That means it's really oversold. So, where is it right now? So, consumer discretionary is currently a big fat zero. Okay, so the score is zero, but the true score is 56%. So, I'll try and add the true scores to these sites. The reason it's zero is that if it's 56%, it's really no use to anyone. It's neither oversold nor overbought. But, if you buy consumer discretionary right now, that's really not a great position. It was 85%on September the 25th, so that wasn't too long ago. I was buying a few stocks, but mostly I was buying other sectors. So again, I assign a sector a score of zero if it just isn't oversold enough to guarantee a really nice bounce back. So again, BTFD bot says caution.",
+  "asset_class": "etf",
+  "assets": [
+    "SOXX"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So, BTFD bought consumer discretionary score should be above 80%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "80%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "SOXX",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, BTFD bought consumer discretionary score should be above 80%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 9,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

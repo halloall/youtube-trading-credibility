@@ -1,0 +1,95 @@
+{
+  "claim_id": "c2233ec45f3f1f44",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXTJUiDaEhE",
+  "source_url": "https://www.youtube.com/watch?v=VXTJUiDaEhE",
+  "published_at": null,
+  "title": "🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨",
+  "language": "en",
+  "quoted_text": "I started loading up down here, dollar cost averaging, because, you know, it could have extended a lot more before it snapped back. But right now, it's looking decent. We do have the EMAs overhead, which could act as resistance, but my main target on Micron is about 9:30 into maybe late December, early January. Next up is PayPal, and PayPal has been surprisingly doing well here.",
+  "context": "So, we got a lot of different forces all acting at the same time, and we're going to see where this tug of war ends. Right now, I don't think that we're going to have a crazy breakout into next week, but it's possible, you know, especially if Nvidia begins to snap back and especially if they have great earnings. Now, let's talk about some of the names on my watch list. First up is Micron, and I'm still holding on to my Micron position. Today, it held up pretty well above the 200 day. I started loading up down here, dollar cost averaging, because, you know, it could have extended a lot more before it snapped back. But right now, it's looking decent. Next up is PayPal, and PayPal has been surprisingly doing well here. Now, we had the big run up, and if you zoom out, you can see that we are in sort of a channel here. Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA. Right now, we're sitting right above the 21 EMA. And I think if this area here at about $57 continues to hold, we might get a next push up to about $66. And next on the watch list is United Healthcare. We have reclaimed all the EMAs here, which is pretty decent, and we have this line, this yellow line right here that goes through 403 404.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We do have the EMAs overhead, which could act as resistance, but my main target on Micron is about 9:30 into maybe late December, early January.",
+  "stop_rule": null,
+  "target_rule": "We do have the EMAs overhead, which could act as resistance, but my main target on Micron is about 9:30 into maybe late December, early January.",
+  "risk_rule": null,
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6193,
+    6319
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+  "context_fill_quotes": {
+    "timeframe": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "Now, we did come down, we tested the 200 day moving average, we came back up here, and we reclaimed the 21 EMA and the 50 EMA.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We do have the EMAs overhead, which could act as resistance, but my main target on Micron is about 9:30 into maybe late December, early January."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

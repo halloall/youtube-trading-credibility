@@ -1,0 +1,95 @@
+{
+  "claim_id": "959419e427f464eb",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "sS30bCyMwvI",
+  "source_url": "https://www.youtube.com/watch?v=sS30bCyMwvI",
+  "published_at": "2026-12-01T02:16:23Z",
+  "title": "🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨",
+  "language": "en",
+  "quoted_text": "No problem with that. Now here's the deal on the ARK Innovation ETF. I like how we've come down into this area three times and this could be a decent way to buy a basket of stocks that you know could rebound further. Now if we put down the volume profile here, you can see that we do have a decent amount to the upside, about 6% or more.",
+  "context": "If that happens, that in my opinion would unlock roughly a target to about 66.25. All right, let's talk about Lockheed Martin here for a moment because this one did show up on the options flow. Now we are into resistance here. This is our second shot at this $600 to $615 area. And the way I see it is if we can get a close above 613, 614 on volume, then I would be willing to step in long here. But if tomorrow we begin pulling back, then all bets are off. Now for [snorts] the next pick, I know a lot of jokes are going to roll out over this one and let the Kathy Wood jokes roll. No problem with that. Now here's the deal on the ARK Innovation ETF. Now if we put down the volume profile here, you can see that we do have a decent amount to the upside, about 6% or more. And if we can break through this $76 area, we could open up roughly to about $82. So I think this has about 15% upside here. And next on the list is Visa. I'm watching this one for some kind of pullback. It hasn't given us much of a pullback today, but what I want to see is a bit of a dip and I want to see buyers stepping in and pushing it back up. If that happens, I'm going to actually start chasing this one to the upside. And if you put on the EMAs, you can see that it is trending very nicely.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "I like how we've come down into this area three times and this could be a decent way to buy a basket of stocks that you know could rebound further.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "If that happens, that in my opinion would unlock roughly a target to about 66.25.",
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "6%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10001,
+    10082
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "If that happens, that in my opinion would unlock roughly a target to about 66.25.",
+  "context_fill_quotes": {
+    "target": "If that happens, that in my opinion would unlock roughly a target to about 66.25."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "If that happens, that in my opinion would unlock roughly a target to about 66.25.",
+      "window": "bounded_1500",
+      "distance_chars": 571
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "If that happens, that in my opinion would unlock roughly a target to about 66.25.",
+      "window": "bounded_1500",
+      "distance_chars": 571
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "If that happens, that in my opinion would unlock roughly a target to about 66.25."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

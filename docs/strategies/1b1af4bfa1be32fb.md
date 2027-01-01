@@ -26,13 +26,13 @@
 - **Size:** missing — creator did not state position size or risk per trade.
 - **Costs:** missing — creator did not state costs.
 
-- **Blocked:** The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
+- **Blocked:** 2027-01-01: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
+- **Status:** blocked — 2027-01-01: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
 
 ## Ambiguity
 
@@ -40,7 +40,7 @@
 - **Missing — asset:** creator did not state an asset or ticker.
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
-- **Existing spec blocked reason:** The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
+- **Existing spec blocked reason:** 2027-01-01: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

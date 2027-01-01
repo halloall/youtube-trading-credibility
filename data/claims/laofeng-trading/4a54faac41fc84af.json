@@ -1,0 +1,93 @@
+{
+  "claim_id": "4a54faac41fc84af",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "ifnMeFyFyRc",
+  "source_url": "https://www.youtube.com/watch?v=ifnMeFyFyRc",
+  "published_at": "2026-09-29T00:00:00Z",
+  "title": "Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...",
+  "language": "en",
+  "quoted_text": "Price swept liquidity above, then broke structure to the downside. The indicator went short, with a stop above. The lower blue line was target one, at 1:1 R:R. The second target was 1:3 R:R. But the maximum holding time is 40 minutes, so all positions were closed when time was up.",
+  "context": "All trades are executed automatically by Macro. We've used Macro auto trading for a long time, but haven't documented it. Yesterday afternoon, I added a new account: a 150K account. I'll document it from here. The indicator took two trades yesterday. The first entry was at 9:50, and it was a losing trade. Price first swept liquidity below, then broke structure to the upside. The indicator went long at the FVG, then hit the stop, losing about 55 points. So yesterday's first trade was a loss. The second trade came in the afternoon and won. Price swept liquidity above, then broke structure to the downside. The indicator went short, with a stop above. The second target was 1:3 R:R. But the maximum holding time is 40 minutes, so all positions were closed when time was up. The final R:R on this trade was 1:1.23. This account joined only yesterday afternoon, so it missed the morning loss and took just one winning trade. That trade made $286.30. So this account made $286.30 yesterday. Let's look at the indicator settings. Each entry uses three MNQ contracts. I selected these trading windows: 00:50, 09:50, 11:50, 14:50, and 23:50, or 11:50 p.m. I originally used only 09:50, 11:50 and 14:50. In backtests, 00:50 and 23:50 also worked well, so I added those two windows. There are now five trading windows. Let's look at the backtest results.",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "The lower blue line was target one, at 1:1 R:R.",
+  "stop_rule": null,
+  "target_rule": "The lower blue line was target one, at 1:1 R:R.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1212,
+    1248
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Each entry uses three MNQ contracts.",
+  "context_fill_quotes": {
+    "asset": "Each entry uses three MNQ contracts."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Each entry uses three MNQ contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 375
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Each entry uses three MNQ contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 375
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "r_multiple",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 1.0,
+      "unit": "r",
+      "fraction": null,
+      "text": "The lower blue line was target one, at 1:1 R:R."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

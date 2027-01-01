@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec f2eb96cd35bb62a1 — If I Could Only Trade ONE Strategy… This Would Be It</h1>
@@ -34,9 +34,13 @@ status: blocked
 rule_source: quoted
 asset: AAPL
 timeframe: 15m
-blocker: data
-blocked_reason: No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d.
+blocker: both
+blocked_reason: &#x27;2027-01-01: This setup duplicates 1d06f47299b8080d and needs an exact
+  power-of-tower/John Wick entry setup, ATR period and single numeric target; AAPL
+  15m bars are also not stored.&#x27;
 direction_source: quoted
+needed_data:
+- AAPL 15m bars for the 15-minute setup window
 notes:
 - In this case, what I want to see is I want to see the price go below the body of
   that candle right here. Okay, I just need to see the next candle move into this
@@ -46,8 +50,6 @@ notes:
 - &#x27;Context review 2026-12-30: field_source quote — So, for this one, I&#x27;&#x27;m going to
   be using Apple. What&#x27;&#x27;s the first thing we do? What is step number one? We move
   whatever we&#x27;&#x27;re trading to a 15-minute chart.&#x27;
-needed_data:
-- AAPL 15m or 5m OHLCV bars
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

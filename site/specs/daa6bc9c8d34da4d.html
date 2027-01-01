@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec daa6bc9c8d34da4d — 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！</h1>
@@ -42,13 +42,9 @@ data:
 side: long
 entry_timing: next_open
 entry:
-- block: price_action
-  basis: &#x27;Cluster representative rule: 也就是在哪里进场 上升结构里只在折扣区做多不能在高处追 价值区下方叫折扣区上方叫溢价区
-    具体位置可以用斐波那契来画&#x27;
-  pattern: close_beyond_range
-- block: breakout
   basis: &#x27;Cluster representative rule: 而且最好是之前价格很快冲过去后 成交量很少的地方 价格要是跌破零点八八六 这笔交易就不做了
     Plain default 20-bar breakout lookback when the claim gives no number.&#x27;
+  pattern: close_beyond_range
   lookback: 20
   level: low
 exit: []
@@ -83,8 +79,9 @@ notes:
 - Stop uses a price-level rule; plain default signal-bar extreme used in basis.
 - Target uses a relative price level; plain default 2R target used in basis.
 blocker: rule
-blocked_reason: Needs order-flow footprint/delta, volume-profile and options GEX data
-  (and an order-flow block) before the stated absorption setup is executable.
+blocked_reason: &#x27;2027-01-01: Needs order-flow footprint/delta, volume-profile and
+  options GEX data (and an order-flow block) before the stated absorption setup is
+  executable.&#x27;
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 4d0bb112c0f237eb — 真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！</h1>
@@ -35,12 +35,11 @@ status: blocked
 rule_source: quoted
 asset: NVDA
 timeframe: 4h
-blocker: data
-blocked_reason: No NVDA 4h series is stored, so the explicit Supertrend/AI long rule
-  cannot run without new data.
+blocker: rule
+blocked_reason: &#x27;2027-01-01: The claim omits an exit/target rule (its target_rule
+  quotes a different order-block example) and needs a Supertrend/AI indicator block;
+  NVDA 4h bars can be resampled from stored 1h bars.&#x27;
 direction_source: quoted
-needed_data:
-- NVDA 4h bars for the rule window.
 notes:
 - 三角是线刚翻到价格下面 AI 也看多 圆点是线的颜色刚变绿 趋势走到一半也会冒出来 做多就等线在价格下面 而且是绿的 上面出了三角或圆点 这根还是阳线 就收盘进场
   止损放在线的下面 这条线会跟着价格往上挪 它本身就能当移动止损 这个指标最怕的是震荡 价格横着走的话 这条线就会来回的翻 信号很容易错 所以还要配一个识别震荡的指标

@@ -1,7 +1,7 @@
 # Testable claim clusters
 
-Generated: 2026-12-31T20:16:54+00:00
-Testable claims: 854; clusters: 443.
+Generated: 2027-01-01T02:05:11+00:00
+Testable claims: 861; clusters: 450.
 
 Clusters are grouped by channel. `repeat_count` is the number of testable claims in the cluster.
 Cross-video idea dedup collapses the same normalised idea inside the rolling window; `latest_date` is the newest claim date and `source_video_count` counts distinct source videos or posts.
@@ -69,7 +69,13 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_0340b04ffd50 | 2 | 1 | 2026-08-28 | 580589a7dfcb1b44 | NQ | - | long | That's why I chose that level because if I believe it's going to go up here, it's going to touch the high of that green shaded area, which is this gap right there. And that's that's the reason why I should have had my stop loss at that p... |
 | cl_59f72f053caf | 1 | 1 | 2026-07-20 | 775eef2485eeb021 | QQQ | - | short | [laughter] And if it's going to be a straight line shot right out of range at 9:30 I'm already opening with a Okay? And if I have a stop loss at a particular price level, and I have 2 million plus people following me, it's safe to say at... |
 
-## 罗尼交易指南 (luoni-trading-guide) - 19 clusters
+## 老冯交易 | Laofeng Trading (laofeng-trading) - 1 clusters
+
+| cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
+| --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
+| cl_ad276aca5f19 | 1 | 1 | 2026-11-16 | 770726ef600ab7de | NQ | - | - | 价格没有回踩这个位置 所以呢 我也没有再次进场的机会 那咱们明天再见 拜拜 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 从这里 止损呢 这个蜡烛的低点 止盈呢到这个这里已经沾啊 已经有目前已经如果到高点的话 已经有一比三的盈亏比了 |
+
+## 罗尼交易指南 (luoni-trading-guide) - 20 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -88,6 +94,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_86ae61ec95e2 | 1 | 1 | - | 8bbb9c03af4f2f80 | GOLD | daily | long | 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | cl_ca59dd8011fb | 1 | 1 | - | 7dd7a2e59fa9c354 | GOLD | daily | both | 对吧 然后这里打击别的一个转换 我也被压住 在这我们还空来着 回来之后这几个回调 我也我们给他做多的机会 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只 这里就是第一个目标 61.8%这里就是刚好到10万 好吧 |
 | cl_ac4693f4a735 | 1 | 1 | - | 06c9dd802ffd914c | GOLD | 15m | long | 就是往下看就行了 黄金就是非常准 哪怕在15分钟该给的位置就会给到 就会测试 就会给反应 明白了 这位置做做的话 你的止损其实不用放那么大 61.8下方是正常飞波的方法 你可以只放在这种位置就行了 4毫不留情面 对吧 那很明显啊 下一个目标就是资本前高 差不多在12书近了啊 12.2这样的一个位置 |
+| cl_f2226396da98 | 1 | 1 | 2026-12-31 | d4c4f5cf5a775553 | GOLD | 4h | - | 点这阶段性止盈突破之后继续加仓重新继续看多就行了然后也是落带一部分就好了留一些仓位去看突破啊不要全部 8 % 回家位的进场你的止损应该在哪 76. 2 % 回调位害怕的话就减仓对吧如果冲上去 50 这继续减仓啊 61. |
 | cl_bdc3f8dc8de1 | 1 | 1 | 2026-10-11 | d81a435260975a9d | GOLD | daily | short | 很明显现在是挂不到了 现在直接往上浅高的突破 你最后一次在这肯定是依然要遵循去做空的原则 对吧 你一定是要在日线度级别的 这个时候你的止损放在前期这个地点下方 这是可以的 如果是4小时级别的话 你只算还是一样要放在这 就显得非常大了 4小时你做多目标在这 其实影馈比也是不太够 所以比较好的一个方式 |
 | cl_c9194d89a483 | 1 | 1 | 2026-12-25 | 828481f65ad47b1b | ETH | weekly | - | 落的时候我们说了等价格再穿一下高一点再去进场再穿一下的时候这个地方各个指标会出现一些炒买的动作我们在 个空单之后你的止损比较有讲究了啊就稍微往上来一点不至于这个影线把你扫掉你如果是这样放的就可能刚好扫掉 多对吧前高止盈对吧前高止盈然后昨天晚上我们直播的时候在这还特意强调了尤其是看到小周期的时候昨天在这回 |
 | cl_2ded247d878b | 1 | 1 | 2026-12-28 | 075f5b1c6a06b2ba | CL | daily | both | 了前期高点去挂轮做空啊没挂到对吧提前掉下来然后现在也是一样现在在这个新的区间里面我们拉了飞波两个位置 8 这儿再进个相对安全一点那止损也会相对更小放在这也行啊但我不建议最好是能放这儿的止损再去做多好吧往上走 方的多单现在是服务现在是浮营状态啊可以先了结掉然后等它掉下来 61. |
@@ -207,7 +214,7 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_78c702895677 | 1 | 1 | 2026-12-22 | 5f20080ff1a1c2b7 | QQQ | daily | long | We buy delisted stocks N days before it gets included in Nasdaq-100 and sell after N days. |
 | cl_0fb1dad64282 | 1 | 1 | 2026-12-22 | 9ba4ba09b0d19c74 | QQQ | daily | long | Buy the stock at the opening price on the first trading day after official index inclusion. Buying and holding for 5 days returns the following equity curve: |
 
-## 投机实验室 (speculation-lab) - 247 clusters
+## 投机实验室 (speculation-lab) - 252 clusters
 
 | cluster_id | repeat_count | source_video_count | latest_date | representative | asset | timeframe | direction | rule |
 | --- | ---: | ---: | --- | --- | --- | --- | --- | --- |
@@ -452,11 +459,16 @@ Representative = most complete `rules_normalised`, then longest quote.
 | cl_71a2b7c63746 | 1 | 1 | 2026-10-14 | e91e612ad047880e | - | 1m | long | 止损超过百分之三的单子 他一般就不做了 等下一个买点 买进以后马上把止损单挂上 价格一跌到就自动卖出 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
 | cl_f4a8c9e6b4e9 | 1 | 1 | 2026-11-20 | bc9d688fbed0c6f9 | NQ | 15m | - | 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 这根 K 线收盘的时候进场 止损放在它的最低点 目标定一比二 就是想赚的空间是止损的两倍 他测过 |
 | cl_6c520038e7b2 | 1 | 1 | - | ba009c6fd0228536 | BTC | daily | long | 找到其中的看涨订单块 最后价格在小周期内 清扫了短期的低点流动性 然后大资金买单介入 导致价格反包 完成流动性清扫 注意 如果被扫掉的摆动点再次被刺破 就说明模型失效 最后再看是否出现快速的反包反转 破坏了结构 这时候就可以确认短期趋势转强 最后的价格也是持续上行 并在图中形成了FVG确认 |
+| cl_e34939385e84 | 1 | 1 | - | 9337b0322929a1a3 | BTC | - | long | 玩30倍短线也可以 涨幅榜的币一分钟就有2%波动 超过5倍都有危险 可以养成习惯做分段入场的仓位管理 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 |
+| cl_622212c90fb7 | 1 | 1 | - | ce834562ce9d438d | BTC | - | - | 二四年的十二月五日 就是比特币出现万刀大针那天前夕 他用150个比特币的保证金在十万价格附近建仓 在比特币九万六附近震荡的时候 他提前在前低附近设置好了止损订单 这也是他这段时间的盈亏平衡位置 Jasonleo的判断是比特币会涨到12万美元 但是比特币没到他的目标位就开始下跌 眼看着七个多亿每天几千万几千万的减少 |
 | cl_6a5c128e4ac4 | 1 | 1 | - | 219f68bef12831dd | BTC | - | - | 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 止损宽了摊位就可以小一些 长期来看 比小止损的交易胜率要好得多 总资金亏损30%的时候 必须无条件立即平仓退出 |
 | cl_97629187b29f | 1 | 1 | 2026-05-07 | 3105d0848545b987 | BTC | daily | - | 背离信号的关键k线 就意味着背离结构本身已经失效 原有的入场理由就不再存在 所以应该立即离场 单个品种的止损可以放到2%左右 也就是损失40美元就止损 相当于一天的损失不能超过400美元 反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则 |
 | cl_bd8ff3ed73d0 | 1 | 1 | 2026-05-07 | 5b29e900c66f03d6 | BTC | 5m | long | 形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在 形成背离后 当93指标拐头向上收盘后 所对应的k线的收盘架 就是我们入场做多的位置 止损就设置在 反过来说 在下降趋势中出现雄奇形态 也是很好的机会 利用反弹做空既是做空策略 也是一种重要的离场规则 |
+| cl_bd9ff52a4428 | 1 | 1 | - | 637f6177c621dadf | BTC | 1m | - | 玩30倍短线也可以 涨幅榜的币一分钟就有2%波动 超过5倍都有危险 可以养成习惯做分段入场的仓位管理 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 |
 | cl_ca91573223d1 | 1 | 1 | 2026-10-24 | 084bdad74d8da868 | QQQ | 1m | - | 要等背离出来才行 看背离和进场 用的周期可以小一些 纳指他是看三十秒图 也可以用一分钟和五分钟 MACD 和 RSI 也都往下走 三样都背离 所以他一共下了三手 第三步是用斐波那契定进场和止损 进场看的是小周期上的这一小段 目标要看大一级的那一整波 做空就要再拉一个斐波那契 从这一波上涨的起点拉到新高 |
 | cl_8d2a5a817c85 | 1 | 1 | 2026-10-14 | 88a2d0f9296b6ac3 | - | 5m | long | 六七成的单子 止损放在当天的最低点 当天最低点离买入价太远 就改放在触发买入的那根 K 线的最低点 他还是会照旧试一分钟的突破 三种买法的止损是同一套 下单之前先把止损定好 这一条他从来不会破例 他就往下调 连着赚、账户里有了多出来的利润 再往上加 卖出他没有固定的规则 常用的是这几条 一是至少涨到三个 R |
+| cl_7cc9ba0705a5 | 1 | 1 | - | 3457e1c7c5e6949d | BTC | - | - | 玩30倍短线也可以 涨幅榜的币一分钟就有2%波动 超过5倍都有危险 可以养成习惯做分段入场的仓位管理 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 |
+| cl_fb6422ed019e | 1 | 1 | - | 4a25895482cff9f2 | - | 1m | - | 玩30倍短线也可以 涨幅榜的币一分钟就有2%波动 超过5倍都有危险 可以养成习惯做分段入场的仓位管理 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 止盈止损的功力是一绝 当5000万人民币落袋的那一刻 直接就封神了 呦 |
 | cl_45b18c06eb9e | 1 | 1 | - | e401bca843663e6b | BTC | - | - | 停止一段 时间再交易 留着青山在不怕没柴烧 不能期待反弹或者回调后再平 甚至想着去加仓摊平亏损 也就是假如你计划在6万开多 5万9止损 那你的预期盈利至少是3 以认为大概率会回调或见顶 另一个是被动止盈 被动止盈是右侧交易 就是等行情跌出趋势再去止盈 |
 
 ## Ali Casey | StatOasis (statoasis) - 1 clusters

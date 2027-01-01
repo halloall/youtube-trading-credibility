@@ -1,0 +1,84 @@
+{
+  "claim_id": "72e65b4f5b023ab1",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "xaiviszlIbI",
+  "source_url": "https://www.youtube.com/watch?v=xaiviszlIbI",
+  "published_at": null,
+  "title": "How I find and Trade Directional Bias Everyday and Every Week",
+  "language": "en",
+  "quoted_text": "So, that's what my bias is. You have this native direction you're trading along. Maybe buy, you're trading along buys, or you're trading along sells. Now, this is what bias is, and understanding it will help you get a lot more better with your technicals and everything.",
+  "context": "Like you're looking for more sells on this market, or you're looking for more buys on this market. Let's say BTC. BTC is bullish, They're looking for more buys. Meaning, sell can hold on that market. Sell can hold maybe temporary, but the major direction that market is heading is buys. So, you're meant to look for buys on that very market cuz that market is bullish. Or you have a sell bias, where on that market you're meant to look for more sells. Buy can hold, but most of the time that buy that's going to hold will just be temporary. So, you're meant to look for more sells on that very market. So, that's what my bias is. You have this native direction you're trading along. Now, this is what bias is, and understanding it will help you get a lot more better with your technicals and everything. Now, I'm going to go in with some movement I caught, and then show you guys how I literally came about the setup and everything, right? Now, in getting my bias, in finding my bias and eventually start taking trade, my first job is to know. So, I have I will write it down. So, you guys can Those that are taking those can take note. My first job is to know to know where or what my higher time frame is saying. So, to know what my higher time frame is saying. So, the picture from a higher time frame. And this will help me get idea of what I'm going to be doing on a more lower time frame.",
+  "asset_class": "crypto",
+  "assets": [
+    "BTC"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "Maybe buy, you're trading along buys, or you're trading along sells.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1923,
+    1969
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "BTC is bullish, They're looking for more buys.",
+  "context_fill_quotes": {
+    "asset": "BTC is bullish, They're looking for more buys."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "BTC is bullish, They're looking for more buys.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "BTC is bullish, They're looking for more buys.",
+      "window": "bounded_1500",
+      "distance_chars": 523
+    }
+  },
+  "rules_normalised": {
+    "asset": "BTC",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

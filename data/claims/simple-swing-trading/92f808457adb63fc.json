@@ -1,0 +1,91 @@
+{
+  "claim_id": "92f808457adb63fc",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "owtItGIkhok",
+  "source_url": "https://www.youtube.com/watch?v=owtItGIkhok",
+  "published_at": null,
+  "title": "The Swing Trades That Broke My 2 Year Win Streak",
+  "language": "en",
+  "quoted_text": "So I don't think I'm down as much as I recorded in my trading diary. And they have been going up every day, actually. And National Grid had a rights issue, so I did end up with profitable trades despite the huge sell-off on that announcement. So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "context": "They haven't done too badly. They are still positive. The UK BTFD bot isn't quite so good. So what happened with BTFD bot UK? So I did lose money on every trade, but it does look worse than it actually is. So I had two trades in Pennon, that's a water services company, and I bought them a couple of days before a rights issue was announced. Amazing timing. So if you took those out, then the expectancy would just be minus 0.4, which means we pretty much broke even that month. So I did take up my entitlement to buy new shares in Pennon at a steep discount. So I don't think I'm down as much as I recorded in my trading diary. And they have been going up every day, actually. So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced. But it is climbing the wall of worry back up and I did take up I think I was offered the shares at like £2.50, which is way down here. So I'll make quite a bit profit on those and maybe I haven't lost that much really. It's kind of too difficult work it out really. So a similar thing happened when National Grid, that's an energy utility, they announced a rights issue, so the price went from £10 to about £8.40. And what happened after that? It hugely recovered. You see, this turns out to be a nothing burger, really.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "exit_rule": "And National Grid had a rights issue, so I did end up with profitable trades despite the huge sell-off on that announcement.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1326,
+    1474
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "context_fill_quotes": {
+    "entry_condition": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

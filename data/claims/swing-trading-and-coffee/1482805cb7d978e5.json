@@ -1,0 +1,113 @@
+{
+  "claim_id": "1482805cb7d978e5",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PNyoouqQ54A",
+  "source_url": "https://www.youtube.com/watch?v=PNyoouqQ54A",
+  "published_at": "2026-12-31T01:59:59Z",
+  "title": "🚨This Market is Showing Weakness🚨Here's What I'm Doing..",
+  "language": "en",
+  "quoted_text": "But the main area to watch is this 493. Is Microsoft here possibly a good setup? Uh I think I'm going to take a swing at this with a stop below the 200 day moving average. If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+  "context": "And that will be the next resistance area. Now, for targets on Microsoft, what am I looking at here? Now, let's take our anchored volume profile, drop it here so we can see where the most trading happened. Now, at the top, at about 493, you can see that this is where we had the most trading volume. At 493, this is the area where you're going to start seeing a bit of selling pressure. So, take the measuring tool, measure it to the top here, you got about 7% until we start to hit that wall. Now, if we can clear this area, then Microsoft can open up a much, much bigger run. But the main area to watch is this 493. Is Microsoft here possibly a good setup? If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying. But if we continue to hold, especially the nine, this white line, and let me just put down the level 457. We continue to hold 457, then I think we continue to the upside. All right, next up is SpaceX and uh I do have a starter position in SpaceX. Today we had a bit of red and uh disappointing day. However, what happened was we saw buyers stepping in towards the end of the day and they held it up roughly at this $150 area. So, what I'm going to do here is set my alert.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": "daily",
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+  "exit_rule": null,
+  "stop_rule": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "moving_average",
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    9245,
+    9402
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "stored_text",
+  "field_source_sentence": "All right, next up is Microsoft and like I said, you know, Microsoft was on the top net impact chart.",
+  "context_fill_quotes": {
+    "entry_condition": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    },
+    "assets": {
+      "source": "stored_text",
+      "quote": "All right, next up is Microsoft and like I said, you know, Microsoft was on the top net impact chart.",
+      "span": [
+        7901,
+        8002
+      ],
+      "span_source": "source_text"
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": "daily",
+    "direction": "both",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If we lose the 200 day again, that would be very bearish and you can go back and say, hey, this was just some short covering and uh low uh low volume buying."
+      }
+    ],
+    "stop_rule": {
+      "block": "indicator",
+      "indicator": "MA",
+      "operator": "below",
+      "period": 200.0,
+      "value": null,
+      "unit": "price",
+      "text": "Uh I think I'm going to take a swing at this with a stop below the 200 day moving average."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.75,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

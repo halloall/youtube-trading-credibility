@@ -2,7 +2,7 @@
 
 Every rule card lives here. Done cards show the rule in one line, the source, the exact entry, stop, target and exit, both cost levels (5 bp and 2 bp per side), the trade count, profit factor, average return, the buy-and-hold comparison, and how any ambiguity was settled. Cards with a ready spec wait for the next claims batch run; blocked cards list the reason no backtest can run.
 
-Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal, 13641 card only).
+Total cards: 14742 (190 done, 0 ready/pending backtest, 221 blocked, 2 no signal, 14329 card only).
 
 ## AI賦能:量化交易策略Lab(原財富自由大師的頻道) (1)
 
@@ -132,11 +132,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [13 Essential Exits for Mean-Reversion Strategies](f05e0f4a313c8950.md) — `f05e0f4a313c8950` — n/a n/a — card only (no spec yet)
 - [13 Essential Exits for Mean-Reversion Strategies](f9de24c9b6102164.md) — `f9de24c9b6102164` — n/a daily — card only (no spec yet)
 - [3 Free Trading Strategies You Can Use Right Now](32f26beee3450a42.md) — `32f26beee3450a42` — QQQ daily — card only (no spec yet)
-- [3 Free Trading Strategies You Can Use Right Now](4db51ce26cac1524.md) — `4db51ce26cac1524` — QQQ 1d — blocked: The post is only a bullet summary of the FTSE RSI-divergence strategy and states no numeric entry, exit or stop rules.
+- [3 Free Trading Strategies You Can Use Right Now](4db51ce26cac1524.md) — `4db51ce26cac1524` — QQQ 1d — blocked: 2027-01-01: The post is only a bullet summary of the FTSE RSI-divergence strategy and states no numeric entry, exit or stop rules.
 - [3 Free Trading Strategies You Can Use Right Now](54d651ddd3cbbe16.md) — `54d651ddd3cbbe16` — QQQ, SPY daily — card only (no spec yet)
 - [3 Free Trading Strategies You Can Use Right Now](5bd8e98c027272b1.md) — `5bd8e98c027272b1` — SPY, QQQ daily — card only (no spec yet)
 - [3 Free Trading Strategies You Can Use Right Now](63eb22bfdba63913.md) — `63eb22bfdba63913` — GOLD daily — card only (no spec yet)
-- [3 Free Trading Strategies You Can Use Right Now](8fa4366805a035b1.md) — `8fa4366805a035b1` — GOLD 1d — blocked: The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.
+- [3 Free Trading Strategies You Can Use Right Now](8fa4366805a035b1.md) — `8fa4366805a035b1` — GOLD 1d — blocked: 2027-01-01: The post only summarizes the linear-regression hook strategy and gives no numeric period, exit level or stop; the detailed rule is already carried by tested spec 72f7f1619a73a26d.
 - [3 Free Trading Strategies You Can Use Right Now](e9dfdc0bbb520f77.md) — `e9dfdc0bbb520f77` — QQQ, SPY daily — card only (no spec yet)
 - [3 Free Trading Strategies You Can Use Right Now](f34724bd3bd4d3a4.md) — `f34724bd3bd4d3a4` — SPY, QQQ daily — card only (no spec yet)
 - [8 Simple Entry Signals for Trend-Following Strategies](000e6c8bfc7b2aef.md) — `000e6c8bfc7b2aef` — n/a n/a — card only (no spec yet)
@@ -330,7 +330,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](4886f5ab72e51672.md) — `4886f5ab72e51672` — GOLD daily — card only (no spec yet)
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](58bbb7bfe8746d37.md) — `58bbb7bfe8746d37` — GOLD n/a — card only (no spec yet)
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](5c12070d4518a8cc.md) — `5c12070d4518a8cc` — GOLD n/a — card only (no spec yet)
-- [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](6bfc9527805424f0.md) — `6bfc9527805424f0` — GOLD 1d — blocked: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
+- [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](6bfc9527805424f0.md) — `6bfc9527805424f0` — GOLD 1d — blocked: 2027-01-01: The post gives no Hull MA period and the engine has no three-consecutive-bullish-days exit block; the documented MACD 12/26/9 and one-bar hook defaults cannot fill those gaps.
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](75f21af0b12f394a.md) — `75f21af0b12f394a` — GOLD daily — card only (no spec yet)
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](95b1fda376d71955.md) — `95b1fda376d71955` — GOLD daily — card only (no spec yet)
 - [Strategy #1: Escape Discretionary Trading: Automate a MACD Gold Strategy for Consistent Wins](98ec2c5cfaabc1f0.md) — `98ec2c5cfaabc1f0` — GOLD daily — card only (no spec yet)
@@ -345,18 +345,18 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Strategy #2: This Simple 2-ETF Strategy Has Outperformed the Nasdaq for 13 Years](cbff2d0a6632319b.md) — `cbff2d0a6632319b` — QQQ daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](084689328e136d58.md) — `084689328e136d58` — QQQ daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](267346ca68560d5a.md) — `267346ca68560d5a` — FTSE daily — card only (no spec yet)
-- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](3122c5dca91047d0.md) — `3122c5dca91047d0` — QQQ 1d — blocked: The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
+- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](3122c5dca91047d0.md) — `3122c5dca91047d0` — QQQ 1d — blocked: 2027-01-01: The stored post gives RSI Divergence settings [3, 40, 70, 20] and the +/-1 exit meaning but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](4b993158735efb57.md) — `4b993158735efb57` — QQQ daily — card only (no spec yet)
-- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](6048d8676eb68e39.md) — `6048d8676eb68e39` — FTSE 1d — blocked: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
+- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](6048d8676eb68e39.md) — `6048d8676eb68e39` — FTSE 1d — blocked: 2027-01-01: The post gives the 10/40-day MA filters, RSI Divergence settings [3, 40, 70, 20] and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](7e4682f0a8b5b71b.md) — `7e4682f0a8b5b71b` — FTSE daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](a265da77929f591d.md) — `a265da77929f591d` — FTSE daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](a9013129aabd8751.md) — `a9013129aabd8751` — QQQ daily — card only (no spec yet)
-- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ab029c390a2674bd.md) — `ab029c390a2674bd` — QQQ 1d — blocked: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).
+- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ab029c390a2674bd.md) — `ab029c390a2674bd` — QQQ 1d — blocked: 2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](b5d1649e4818da09.md) — `b5d1649e4818da09` — FTSE daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](c249c1cec1218d31.md) — `c249c1cec1218d31` — FTSE daily — card only (no spec yet)
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ce057c95b379bd32.md) — `ce057c95b379bd32` — FTSE daily — card only (no spec yet)
-- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](e6f037e942fc87b0.md) — `e6f037e942fc87b0` — QQQ 1d — blocked: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).
-- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ea5f0ca4c3070e77.md) — `ea5f0ca4c3070e77` — FTSE 1d — blocked: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
+- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](e6f037e942fc87b0.md) — `e6f037e942fc87b0` — QQQ 1d — blocked: 2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured (and the article is about FTSE 100, not QQQ).
+- [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ea5f0ca4c3070e77.md) — `ea5f0ca4c3070e77` — FTSE 1d — blocked: 2027-01-01: The stored post gives the MA filters, RSI Divergence settings [3, 40, 70, 20], +/-1 exit and 5%/2.5% stops, but not the ProRealCode indicator's plot/pivot lookback definition or code, so the indicator cannot be configured.
 - [Strategy #3: Beat the FTSE 100 with 4 Simple Rules?](ea74b69c7b7e2165.md) — `ea74b69c7b7e2165` — QQQ daily — card only (no spec yet)
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](399846d754ecc768.md) — `399846d754ecc768` — NQ daily — card only (no spec yet)
 - [Strategy #4: A Mean-Reversion Strategy Using Linear Regression](3f0f75562b97fc50.md) — `3f0f75562b97fc50` — NQ daily — card only (no spec yet)
@@ -437,7 +437,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Williams R indicator & MACD - Best Indicators for 2021?](8679c582a5e702c0.md) — `8679c582a5e702c0` — SPY 1d — 283 trades, profit factor 1.46 (5 bp) / 1.56 (2 bp)
 - [Williams R indicator & MACD - Best Indicators for 2021? — QQQ variant](34b1ea3fa606385d.md) — `34b1ea3fa606385d` — QQQ 1d — 229 trades, profit factor 1.51 (5 bp) / 1.59 (2 bp)
 
-## Data Trader (113)
+## Data Trader (222)
 
 - [BANGG. Our New York BUY is CLOSED and the profits are BANKED inside Prestige.](a2ad89f6aa7c2941.md) — `a2ad89f6aa7c2941` — n/a n/a — card only (no spec yet)
 - [GOLD SIGNAL JUST WENT LIVE.](7c9e9f1710315bb9.md) — `7c9e9f1710315bb9` — GOLD n/a — card only (no spec yet)
@@ -455,9 +455,40 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [I Created the BEST Trading Indicator Ever!](b19dc040373bef5e.md) — `b19dc040373bef5e` — n/a n/a — card only (no spec yet)
 - [I Created the BEST Trading Indicator Ever!](b65fa9e6155d7d1a.md) — `b65fa9e6155d7d1a` — n/a n/a — card only (no spec yet)
 - [I Created the BEST Trading Indicator Ever!](de5306cccdfdb510.md) — `de5306cccdfdb510` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](03ba975fc7a1593b.md) — `03ba975fc7a1593b` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](1514656ec691c859.md) — `1514656ec691c859` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](2fba5bd650b3fb0c.md) — `2fba5bd650b3fb0c` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](62dcf23750e5d36e.md) — `62dcf23750e5d36e` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](72dfd728058f310a.md) — `72dfd728058f310a` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](981ce9684e73b690.md) — `981ce9684e73b690` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](9b5fb04e0f8b4a74.md) — `9b5fb04e0f8b4a74` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](acf6764166b5a99a.md) — `acf6764166b5a99a` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](aed03eda2a6732ac.md) — `aed03eda2a6732ac` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](bb5af6b257495045.md) — `bb5af6b257495045` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](c802aec99aa6b614.md) — `c802aec99aa6b614` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](cc4d13ce02b36592.md) — `cc4d13ce02b36592` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](dc7b39937fdbe851.md) — `dc7b39937fdbe851` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](dfcec82c0841f285.md) — `dfcec82c0841f285` — n/a n/a — card only (no spec yet)
+- [Liquidity Concepts Explained: BEST Strategies Revealed](f2a88baacbda7f59.md) — `f2a88baacbda7f59` — n/a n/a — card only (no spec yet)
 - [People think we only trade Gold inside Prestige.](2bbcacdd8b25a6c6.md) — `2bbcacdd8b25a6c6` — BTC n/a — card only (no spec yet)
 - [People think we only trade Gold inside Prestige.](9a2628f39a195bc0.md) — `9a2628f39a195bc0` — GOLD n/a — card only (no spec yet)
 - [PRESTIGE WEEKLY RESULTS](3fff939ff85bdca6.md) — `3fff939ff85bdca6` — n/a weekly — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](0ec97554401657b7.md) — `0ec97554401657b7` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](1673647e18f2807f.md) — `1673647e18f2807f` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](2762b421e2903965.md) — `2762b421e2903965` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](367d50c3cf93d32d.md) — `367d50c3cf93d32d` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](37065dfb82973c62.md) — `37065dfb82973c62` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](980649b434a0a8cb.md) — `980649b434a0a8cb` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](9d041d0c09e557a1.md) — `9d041d0c09e557a1` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](a0222d830c1e7ab4.md) — `a0222d830c1e7ab4` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](a057014cc06c279b.md) — `a057014cc06c279b` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](b6baf0ed5c16c0e4.md) — `b6baf0ed5c16c0e4` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](c9810812c1d7dece.md) — `c9810812c1d7dece` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](dc4f3673771413a0.md) — `dc4f3673771413a0` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](dcc8c862ca1336bb.md) — `dcc8c862ca1336bb` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](eef62342a35a03dd.md) — `eef62342a35a03dd` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](f68c6b33335b82b2.md) — `f68c6b33335b82b2` — n/a n/a — card only (no spec yet)
+- [STOP Taking Trades Until You See This Signal (First Pullback)](fd9e9d41c5459e41.md) — `fd9e9d41c5459e41` — n/a n/a — card only (no spec yet)
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](0c5c3888c140059c.md) — `0c5c3888c140059c` — n/a n/a — card only (no spec yet)
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](1e7e936216f3691d.md) — `1e7e936216f3691d` — n/a n/a — card only (no spec yet)
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](2447f5560512a37a.md) — `2447f5560512a37a` — n/a n/a — card only (no spec yet)
@@ -465,6 +496,32 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](79c8400c2d948411.md) — `79c8400c2d948411` — n/a n/a — card only (no spec yet)
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](e3964d7da37f1360.md) — `e3964d7da37f1360` — n/a n/a — card only (no spec yet)
 - [Supply & Demand DOESN'T Work (Here's What Actually Does)](edc5282a5c225b1d.md) — `edc5282a5c225b1d` — n/a n/a — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](090419cbd179496f.md) — `090419cbd179496f` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](22fa3f9b9d4e0e7c.md) — `22fa3f9b9d4e0e7c` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](300ab5e6a1deb85c.md) — `300ab5e6a1deb85c` — n/a 4h — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](30bf6c390377404d.md) — `30bf6c390377404d` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](3c7493fd982afae9.md) — `3c7493fd982afae9` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](554a25e6891feeb1.md) — `554a25e6891feeb1` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](5fa988fba4c1cebf.md) — `5fa988fba4c1cebf` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](63a1054597444d79.md) — `63a1054597444d79` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](71070e90530e3278.md) — `71070e90530e3278` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](739cd82661143dc4.md) — `739cd82661143dc4` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](787c17a37f8f0715.md) — `787c17a37f8f0715` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](8fd8ebc2f913bef8.md) — `8fd8ebc2f913bef8` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](903bae2815970528.md) — `903bae2815970528` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](9215885741aabc42.md) — `9215885741aabc42` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](93b1062095037497.md) — `93b1062095037497` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](a57b5fa40d268941.md) — `a57b5fa40d268941` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](a5d9a57ddcc2b9ce.md) — `a5d9a57ddcc2b9ce` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](a6cbe529d98aa58d.md) — `a6cbe529d98aa58d` — n/a 4h — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](a9d0662deb1211ea.md) — `a9d0662deb1211ea` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](bb95f4035048c49d.md) — `bb95f4035048c49d` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](c2931bc931a4799d.md) — `c2931bc931a4799d` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](c91aff983c402de6.md) — `c91aff983c402de6` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](ca226a0e8854e947.md) — `ca226a0e8854e947` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](ef3be7035f068e0f.md) — `ef3be7035f068e0f` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](f1550b19f17be9fc.md) — `f1550b19f17be9fc` — n/a 5m — card only (no spec yet)
+- [The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)](f4526735cbd0da01.md) — `f4526735cbd0da01` — n/a 5m — card only (no spec yet)
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](05b98b6a9f5d681e.md) — `05b98b6a9f5d681e` — NQ n/a — card only (no spec yet)
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](58fc736288d1bc27.md) — `58fc736288d1bc27` — n/a n/a — card only (no spec yet)
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](590801801342beee.md) — `590801801342beee` — n/a n/a — card only (no spec yet)
@@ -476,6 +533,25 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](cf2bebef62249064.md) — `cf2bebef62249064` — n/a n/a — card only (no spec yet)
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](e006505e2bb8bdb4.md) — `e006505e2bb8bdb4` — n/a n/a — card only (no spec yet)
 - [The BEST Day Trading Strategy For Beginners in 2026 (Simple and Proven)](fd05082becbfd414.md) — `fd05082becbfd414` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](138ec4d91545eecd.md) — `138ec4d91545eecd` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](1432d94fab48c36a.md) — `1432d94fab48c36a` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](221e1b4192ba7acb.md) — `221e1b4192ba7acb` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](431d092245671a3a.md) — `431d092245671a3a` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](4a55350e15961cd8.md) — `4a55350e15961cd8` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](4ed1ab0415f2dd10.md) — `4ed1ab0415f2dd10` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](601b79ea9be21964.md) — `601b79ea9be21964` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](7d8f0e8d0c4a0de0.md) — `7d8f0e8d0c4a0de0` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](9ca9b624798dce4f.md) — `9ca9b624798dce4f` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](a3771a7628032eed.md) — `a3771a7628032eed` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](a38a8297759ca44e.md) — `a38a8297759ca44e` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](c5666c23733c79ea.md) — `c5666c23733c79ea` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](daa1f9fdec1e3643.md) — `daa1f9fdec1e3643` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](e4e1c04f4dac16db.md) — `e4e1c04f4dac16db` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](ec0b81dddd26f146.md) — `ec0b81dddd26f146` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](ee5d3ed2d7f42fed.md) — `ee5d3ed2d7f42fed` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](f02a5a1a7895d009.md) — `f02a5a1a7895d009` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](fe262a982cd73e0d.md) — `fe262a982cd73e0d` — n/a n/a — card only (no spec yet)
+- [The BEST Heikin Ashi Trading Guide You'll EVER FIND](ff8ad6f62eb1f1f6.md) — `ff8ad6f62eb1f1f6` — n/a n/a — card only (no spec yet)
 - [The BEST Moving Average Trading Guide You'll EVER FIND](189eeb18b13245ec.md) — `189eeb18b13245ec` — n/a n/a — card only (no spec yet)
 - [The BEST Moving Average Trading Guide You'll EVER FIND](228906c3147849b6.md) — `228906c3147849b6` — n/a n/a — card only (no spec yet)
 - [The BEST Moving Average Trading Guide You'll EVER FIND](3ebeb551a5e6b265.md) — `3ebeb551a5e6b265` — n/a n/a — card only (no spec yet)
@@ -491,6 +567,21 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The BEST Moving Average Trading Guide You'll EVER FIND](ec8279c683c4a0e6.md) — `ec8279c683c4a0e6` — n/a n/a — card only (no spec yet)
 - [The BEST Moving Average Trading Guide You'll EVER FIND](f06ea8456db12f60.md) — `f06ea8456db12f60` — n/a n/a — card only (no spec yet)
 - [The BEST Moving Average Trading Guide You'll EVER FIND](f6eecf22435de8a5.md) — `f6eecf22435de8a5` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](008ae88f627f7dfc.md) — `008ae88f627f7dfc` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](109f47bc50f4ca6d.md) — `109f47bc50f4ca6d` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](251f3163d1c888e5.md) — `251f3163d1c888e5` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](3698d62b018f4369.md) — `3698d62b018f4369` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](4ac51d9c4ceed383.md) — `4ac51d9c4ceed383` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](4c310dc09f4369bd.md) — `4c310dc09f4369bd` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](509b039b1f23924d.md) — `509b039b1f23924d` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](8868c3b8f61c8d80.md) — `8868c3b8f61c8d80` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](a426fa219685ff92.md) — `a426fa219685ff92` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](a4b89dfdaf79d91d.md) — `a4b89dfdaf79d91d` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](ac76b8759be66f9a.md) — `ac76b8759be66f9a` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](cef133a1d49f17d2.md) — `cef133a1d49f17d2` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](e19c1ac423a61a8f.md) — `e19c1ac423a61a8f` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](f786e21029c354ac.md) — `f786e21029c354ac` — n/a n/a — card only (no spec yet)
+- [The BEST Trend Line Trading Guide You'll EVER FIND](fde9b243ecaed374.md) — `fde9b243ecaed374` — n/a n/a — card only (no spec yet)
 - [The BEST Volume Profile Trading Guide You'll EVER FIND](015677d38b41a6b0.md) — `015677d38b41a6b0` — n/a n/a — card only (no spec yet)
 - [The BEST Volume Profile Trading Guide You'll EVER FIND](0c89bd53f6e0f590.md) — `0c89bd53f6e0f590` — n/a n/a — card only (no spec yet)
 - [The BEST Volume Profile Trading Guide You'll EVER FIND](1dedb51c35bb7d48.md) — `1dedb51c35bb7d48` — n/a n/a — card only (no spec yet)
@@ -539,6 +630,24 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [This Indicator PREDICTS Market Bottoms with HIGH Accuracy](d65a374602347c15.md) — `d65a374602347c15` — n/a n/a — card only (no spec yet)
 - [This Indicator PREDICTS Market Bottoms with HIGH Accuracy](db3d8390bdd727bf.md) — `db3d8390bdd727bf` — n/a n/a — card only (no spec yet)
 - [This Indicator PREDICTS Market Bottoms with HIGH Accuracy](f50e6cae4c6a5940.md) — `f50e6cae4c6a5940` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](154963a0d6df1394.md) — `154963a0d6df1394` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](2aa3a3a57dcb43b4.md) — `2aa3a3a57dcb43b4` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](3c93f649e3f968b1.md) — `3c93f649e3f968b1` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](3cd29251e9efed06.md) — `3cd29251e9efed06` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](4259486a3e26c06f.md) — `4259486a3e26c06f` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](611f0391996bfb48.md) — `611f0391996bfb48` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](64069623d1b70d41.md) — `64069623d1b70d41` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](67a4afdab9115f78.md) — `67a4afdab9115f78` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](766e6d15e626191f.md) — `766e6d15e626191f` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](7900a381233b7668.md) — `7900a381233b7668` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](85fef059bf7bec68.md) — `85fef059bf7bec68` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](993f4c11026488dd.md) — `993f4c11026488dd` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](a0971b7ff3006d5f.md) — `a0971b7ff3006d5f` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](a8f65337096e376e.md) — `a8f65337096e376e` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](cb174ffab7ef5744.md) — `cb174ffab7ef5744` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](dde0e27f941b39ab.md) — `dde0e27f941b39ab` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](e90bbfd8de1acedf.md) — `e90bbfd8de1acedf` — n/a n/a — card only (no spec yet)
+- [TOP 3 Trading Strategies to Grow a SMALL Trading Account (For Beginners)](f74b44d2435036ab.md) — `f74b44d2435036ab` — n/a n/a — card only (no spec yet)
 - [We went a PERFECT 4/4 on Gold inside Prestige today 🔥](0b6776882a186157.md) — `0b6776882a186157` — GOLD n/a — card only (no spec yet)
 - [We went a PERFECT 4/4 on Gold inside Prestige today 🔥](231140f9089d1aad.md) — `231140f9089d1aad` — GOLD n/a — card only (no spec yet)
 - [We went a PERFECT 4/4 on Gold inside Prestige today 🔥](7285d343a585f20c.md) — `7285d343a585f20c` — GOLD n/a — card only (no spec yet)
@@ -553,7 +662,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [📊NEW YORK SESSION ANALYSIS: XAUUSD](6cda557a946c3c00.md) — `6cda557a946c3c00` — GOLD n/a — card only (no spec yet)
 - [🔗 click here to join prestige for free](95a284157fadfac7.md) — `95a284157fadfac7` — n/a n/a — card only (no spec yet)
 
-## Day Trading Geek (442)
+## Day Trading Geek (484)
 
 - [Backtesting and Study Structure, Liquidity and POI](007e25d6d18a12a9.md) — `007e25d6d18a12a9` — GOLD n/a — card only (no spec yet)
 - [Backtesting and Study Structure, Liquidity and POI](03352be16929107d.md) — `03352be16929107d` — n/a daily — card only (no spec yet)
@@ -777,6 +886,23 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Gold Sell limit](cc0a05f4f09aaf79.md) — `cc0a05f4f09aaf79` — GOLD n/a — card only (no spec yet)
 - [Gold Sell limit 132 pips SL 6R Trade….. Manage Risk (Reduced Risk like I said in the voice note)….](955100d25cd91e8d.md) — `955100d25cd91e8d` — GOLD n/a — card only (no spec yet)
 - [How Gold Higher timeframe Bias is looking....](954db1b814a75e6d.md) — `954db1b814a75e6d` — GOLD n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](05d76d1fc75f0ce9.md) — `05d76d1fc75f0ce9` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](2cfd6ca40c095913.md) — `2cfd6ca40c095913` — BTC n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](30910018b8c0b65e.md) — `30910018b8c0b65e` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](404e3bd41c8c636a.md) — `404e3bd41c8c636a` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](61aa4e8f2d2290d7.md) — `61aa4e8f2d2290d7` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](72e65b4f5b023ab1.md) — `72e65b4f5b023ab1` — BTC n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](7a4b3462493c3499.md) — `7a4b3462493c3499` — BTC n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](83da2420af87c368.md) — `83da2420af87c368` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](a08d81ab7796e1df.md) — `a08d81ab7796e1df` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](a6587472674337ac.md) — `a6587472674337ac` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](b81603edd922830e.md) — `b81603edd922830e` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](c66bdee7587fbd7d.md) — `c66bdee7587fbd7d` — BTC n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](cb4f0956ffdb6933.md) — `cb4f0956ffdb6933` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](d5fb3b3800a524fe.md) — `d5fb3b3800a524fe` — n/a n/a — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](e9a83a76ce9afc01.md) — `e9a83a76ce9afc01` — n/a 15m — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](eae8c6a8772a074c.md) — `eae8c6a8772a074c` — n/a daily — card only (no spec yet)
+- [How I find and Trade Directional Bias Everyday and Every Week](f586c8168d54c5c2.md) — `f586c8168d54c5c2` — n/a weekly — card only (no spec yet)
 - [how I mastered trading gold (XAUUSD)](12e436de135ecb68.md) — `12e436de135ecb68` — GOLD n/a — card only (no spec yet)
 - [how I mastered trading gold (XAUUSD)](2453cd7c830145fa.md) — `2453cd7c830145fa` — GOLD n/a — card only (no spec yet)
 - [how I mastered trading gold (XAUUSD)](3319068b4e7d79f3.md) — `3319068b4e7d79f3` — GOLD 5m — card only (no spec yet)
@@ -794,6 +920,19 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [how I mastered trading gold (XAUUSD)](d8dcc75204ee7c7c.md) — `d8dcc75204ee7c7c` — GOLD n/a — card only (no spec yet)
 - [how I mastered trading gold (XAUUSD)](dab3dec671fdf441.md) — `dab3dec671fdf441` — GOLD n/a — card only (no spec yet)
 - [how I mastered trading gold (XAUUSD)](ffc8e2ee8ae5e7f2.md) — `ffc8e2ee8ae5e7f2` — GOLD 15m — card only (no spec yet)
+- [How I spot Invalidated Trade](04e2119469d15aca.md) — `04e2119469d15aca` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](0fad18ec57403674.md) — `0fad18ec57403674` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](157dbd28a6c20384.md) — `157dbd28a6c20384` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](197d05dd52819951.md) — `197d05dd52819951` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](3cbb4cbd4cb8d9f5.md) — `3cbb4cbd4cb8d9f5` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](44cdc5521971b179.md) — `44cdc5521971b179` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](773358d5272d1fd3.md) — `773358d5272d1fd3` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](a4a675b0c8dba90a.md) — `a4a675b0c8dba90a` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](ae9cdb8447e6b73e.md) — `ae9cdb8447e6b73e` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](af8e1374f164d266.md) — `af8e1374f164d266` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](b73ef280e44d44dc.md) — `b73ef280e44d44dc` — n/a n/a — card only (no spec yet)
+- [How I spot Invalidated Trade](d94f0be8f18e4ebe.md) — `d94f0be8f18e4ebe` — n/a n/a — card only (no spec yet)
+- [How to Pass Prop Firm Evaluations (Live Analytics & Tips)](3842c63a02675b4f.md) — `3842c63a02675b4f` — n/a n/a — card only (no spec yet)
 - [How To Trade Prop Firms in 2026 (Pass & Get Paid EVERY Time)](2a1cd05ee5fc748c.md) — `2a1cd05ee5fc748c` — n/a n/a — card only (no spec yet)
 - [How To Trade Prop Firms in 2026 (Pass & Get Paid EVERY Time)](d7ff2fa2ea555930.md) — `d7ff2fa2ea555930` — n/a n/a — card only (no spec yet)
 - [I PASSED MY $25k FUNDED ACC AND REQUESTED +$1,417 PAYOUT](686cc3f2cb72f8b8.md) — `686cc3f2cb72f8b8` — n/a n/a — card only (no spec yet)
@@ -802,6 +941,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [I PASSED MY $25k FUNDED ACC AND REQUESTED +$1,417 PAYOUT](a8c3e8f40e994fbd.md) — `a8c3e8f40e994fbd` — n/a daily — card only (no spec yet)
 - [I PASSED MY $25k FUNDED ACC AND REQUESTED +$1,417 PAYOUT](d38acdaeafe627b0.md) — `d38acdaeafe627b0` — n/a n/a — card only (no spec yet)
 - [I PASSED MY $25k FUNDED ACC AND REQUESTED +$1,417 PAYOUT](f2faa5e721045f97.md) — `f2faa5e721045f97` — n/a daily — card only (no spec yet)
+- [I Tried Turning $100 into $1,000 in a Week Day Trading](10297272e63e808c.md) — `10297272e63e808c` — GOLD n/a — card only (no spec yet)
+- [I Tried Turning $100 into $1,000 in a Week Day Trading](5b5511e265745603.md) — `5b5511e265745603` — BTC n/a — card only (no spec yet)
+- [I Tried Turning $100 into $1,000 in a Week Day Trading](d3c628f1032c6eb7.md) — `d3c628f1032c6eb7` — BTC n/a — card only (no spec yet)
+- [If You Trade With GOAT Funded Traders, You NEED to Know These 3 Rules.](bc6911fdbfc7c1df.md) — `bc6911fdbfc7c1df` — n/a 1m — card only (no spec yet)
+- [If You Trade With GOAT Funded Traders, You NEED to Know These 3 Rules.](c8be99505c96d9ff.md) — `c8be99505c96d9ff` — n/a n/a — card only (no spec yet)
+- [If You Trade With GOAT Funded Traders, You NEED to Know These 3 Rules.](e6f1d27148a8a0b7.md) — `e6f1d27148a8a0b7` — n/a daily — card only (no spec yet)
 - [Living Day Trading Using Structure, Liquidity and POI](03b5bcf9c20cd1c9.md) — `03b5bcf9c20cd1c9` — BTC, GOLD n/a — card only (no spec yet)
 - [Living Day Trading Using Structure, Liquidity and POI](05110a8f7b73fdf2.md) — `05110a8f7b73fdf2` — n/a n/a — card only (no spec yet)
 - [Living Day Trading Using Structure, Liquidity and POI](052ce389044c42c2.md) — `052ce389044c42c2` — GOLD, BTC n/a — card only (no spec yet)
@@ -995,10 +1140,16 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Market Structure (algo)](db723a5677b9365e.md) — `db723a5677b9365e` — n/a n/a — card only (no spec yet)
 - [Market Structure (algo)](f7f089c33a431597.md) — `f7f089c33a431597` — n/a n/a — card only (no spec yet)
 - [Market Structure (algo)](f90fcd4aff51e896.md) — `f90fcd4aff51e896` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](10032e45123f1965.md) — `10032e45123f1965` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](5d40d69caf53f9d7.md) — `5d40d69caf53f9d7` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](7026e34c06127aeb.md) — `7026e34c06127aeb` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](cdbbc7a9ba957d69.md) — `cdbbc7a9ba957d69` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](e80dd662ca2c8b02.md) — `e80dd662ca2c8b02` — n/a n/a — card only (no spec yet)
+- [Structure + Liquidity = Profit](f029e42273fb3250.md) — `f029e42273fb3250` — n/a n/a — card only (no spec yet)
 - [Understand something everyone !!!...](6ae582d695d97555.md) — `6ae582d695d97555` — n/a n/a — card only (no spec yet)
 - [Understand something everyone !!!...](8cda1fbf4ea4e7df.md) — `8cda1fbf4ea4e7df` — n/a n/a — card only (no spec yet)
 
-## Financial Wisdom (275)
+## Financial Wisdom (319)
 
 - [Best Loser Wins Review: Tom Hougaard’s Trading Lessons](9678fec2462b54ae.md) — `9678fec2462b54ae` — n/a n/a — card only (no spec yet)
 - [Best Trading Indicator To Build A Strategy Upon](8ad83e7c782e7928.md) — `8ad83e7c782e7928` — SPY monthly — 25 trades, profit factor 4.95 (5 bp) / 5.01 (2 bp)
@@ -1090,7 +1241,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](9fa071021cddff02.md) — `9fa071021cddff02` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](a50ba9fe1d6554db.md) — `a50ba9fe1d6554db` — QQQ, SPY, IWM n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](a80be56b59e30bf4.md) — `a80be56b59e30bf4` — n/a daily — card only (no spec yet)
-- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](aaa1f0e18e509eea.md) — `aaa1f0e18e509eea` — n/a 1d — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](aaa1f0e18e509eea.md) — `aaa1f0e18e509eea` — n/a 1d — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](ab6deea9787d2c27.md) — `ab6deea9787d2c27` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](b0485d5356391544.md) — `b0485d5356391544` — n/a 15m — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](b1f55c61ac82ef8f.md) — `b1f55c61ac82ef8f` — SOXX 1h — card only (no spec yet)
@@ -1102,14 +1253,29 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](cabda1aa5e20d196.md) — `cabda1aa5e20d196` — n/a n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](e0b7ff09adf00e7d.md) — `e0b7ff09adf00e7d` — n/a n/a — card only (no spec yet)
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](ed8b8eb2a8781d6e.md) — `ed8b8eb2a8781d6e` — n/a daily — card only (no spec yet)
-- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fb8c15a17904ee0f.md) — `fb8c15a17904ee0f` — MRVL 1d — blocked: The claim states a 5-minute candle breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but the engine has no percentage stop block or 5-minute entry confirmation on the stored daily MRVL series, and "as the stock stabilized" has no numeric trigger.
+- [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fb8c15a17904ee0f.md) — `fb8c15a17904ee0f` — MRVL 1d — blocked: 2027-01-01: The claim states a 5-minute breakout near the 9 EMA, a 2% stop and a close-below-9-EMA exit, but leaves the breakout level and "as the stock stabilized" trigger unquantified and gives no direction.
 - [How a US Investing Champion Finds Low-Risk Trade Entries | Martin Luk](fe44657985d0b49e.md) — `fe44657985d0b49e` — n/a daily — card only (no spec yet)
+- [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](1ec549f95200d196.md) — `1ec549f95200d196` — n/a daily — card only (no spec yet)
+- [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](2c02a7067564eb57.md) — `2c02a7067564eb57` — n/a n/a — card only (no spec yet)
+- [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](47bc98fabce8c649.md) — `47bc98fabce8c649` — n/a n/a — card only (no spec yet)
+- [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](669227a311f3c040.md) — `669227a311f3c040` — n/a daily — card only (no spec yet)
+- [How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage](9154641bf86f4a27.md) — `9154641bf86f4a27` — n/a daily — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](1ab63973d12173ea.md) — `1ab63973d12173ea` — n/a weekly — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](5b1835f20959dae6.md) — `5b1835f20959dae6` — n/a n/a — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](7c1bf4e43d047258.md) — `7c1bf4e43d047258` — n/a n/a — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](a3b6683e922ce2c2.md) — `a3b6683e922ce2c2` — n/a n/a — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](a8d5230331d1c231.md) — `a8d5230331d1c231` — n/a n/a — card only (no spec yet)
+- [How I Swing Trade in Just a Few Minutes a Week](ee43fb1f1a76c60e.md) — `ee43fb1f1a76c60e` — n/a n/a — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](05d24cf5effba99c.md) — `05d24cf5effba99c` — QQQ 1h — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](1bc242705e813b82.md) — `1bc242705e813b82` — QQQ 1h — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](3beb474c16f4b792.md) — `3beb474c16f4b792` — QQQ 1h — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](5c38f3d7668a69e1.md) — `5c38f3d7668a69e1` — QQQ 1h — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](736dcae164d6001f.md) — `736dcae164d6001f` — QQQ 1h — card only (no spec yet)
 - [How I Trade NASDAQ Trends Using the 1-Hour Chart | ~60 Trades Per Year](c8ace4d648b39eb1.md) — `c8ace4d648b39eb1` — QQQ 1h — card only (no spec yet)
+- [How to Make Your First Million Trading Stocks Passively](7714fb38e3eb2cb4.md) — `7714fb38e3eb2cb4` — n/a n/a — card only (no spec yet)
+- [How to Make Your First Million Trading Stocks Passively](dc1dafa95ae4053b.md) — `dc1dafa95ae4053b` — n/a daily — card only (no spec yet)
+- [How to Make Your First Million Trading Stocks Passively](ef2cc2b408452785.md) — `ef2cc2b408452785` — n/a daily — card only (no spec yet)
+- [How to Make Your First Million Trading Stocks Passively](f0230e23ceaced69.md) — `f0230e23ceaced69` — n/a daily — card only (no spec yet)
 - [How To Trade With Discipline & Without Emotion | Financial Wisdom](8445fda7e55ef12f.md) — `8445fda7e55ef12f` — n/a n/a — card only (no spec yet)
 - [How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom](09e37aa734a90841.md) — `09e37aa734a90841` — n/a n/a — card only (no spec yet)
 - [How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom](216a2515fba043c3.md) — `216a2515fba043c3` — n/a n/a — card only (no spec yet)
@@ -1124,6 +1290,15 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom](c809a87dc10d4f89.md) — `c809a87dc10d4f89` — n/a weekly — card only (no spec yet)
 - [How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom](d213c995c34f0851.md) — `d213c995c34f0851` — n/a n/a — card only (no spec yet)
 - [How to Use R Multiples to Manage a Breakout Trade | Financial Wisdom](e6feb91c9c737f0b.md) — `e6feb91c9c737f0b` — n/a n/a — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](05c366f80334822d.md) — `05c366f80334822d` — n/a weekly — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](25d5e1cd0949576b.md) — `25d5e1cd0949576b` — n/a weekly — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](4ae3a243fbabaa2d.md) — `4ae3a243fbabaa2d` — n/a n/a — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](4e4d5ba64b04b623.md) — `4e4d5ba64b04b623` — n/a weekly — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](5736b7c642eeb570.md) — `5736b7c642eeb570` — n/a weekly — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](715d0f704f01e836.md) — `715d0f704f01e836` — n/a n/a — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](a3ad2ad1aa7d734f.md) — `a3ad2ad1aa7d734f` — n/a n/a — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](b14bf8fa8a004ae0.md) — `b14bf8fa8a004ae0` — n/a n/a — card only (no spec yet)
+- [I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)](f897b01f8b64f082.md) — `f897b01f8b64f082` — n/a n/a — card only (no spec yet)
 - [Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom](0b49452220e7e855.md) — `0b49452220e7e855` — n/a n/a — card only (no spec yet)
 - [Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom](39f523e234ccecf6.md) — `39f523e234ccecf6` — n/a n/a — card only (no spec yet)
 - [Jeffrey Neumann’s Four Corners Trading Strategy | Financial Wisdom](4c3a5d6f008f19d3.md) — `4c3a5d6f008f19d3` — n/a n/a — card only (no spec yet)
@@ -1239,6 +1414,18 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Stockopedia StockRank Strategy | Financial Wisdom](c940086dbefafed7.md) — `c940086dbefafed7` — n/a n/a — card only (no spec yet)
 - [Stockopedia StockRank Strategy | Financial Wisdom](dfe72ffdbb23f07b.md) — `dfe72ffdbb23f07b` — n/a n/a — card only (no spec yet)
 - [The Disciplined Trader: Mark Douglas Review | Financial Wisdom](a6ed629ab40cf51d.md) — `a6ed629ab40cf51d` — n/a n/a — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](13a3bedad9f1015e.md) — `13a3bedad9f1015e` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](25eeac473006770f.md) — `25eeac473006770f` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](4d4555549919709b.md) — `4d4555549919709b` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](54c8947c9e6e3017.md) — `54c8947c9e6e3017` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](57f7ca4b4c32fe77.md) — `57f7ca4b4c32fe77` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](7e417f76dfd004b9.md) — `7e417f76dfd004b9` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](8cb4ea607ad7c447.md) — `8cb4ea607ad7c447` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](de0e49fd0cc2424e.md) — `de0e49fd0cc2424e` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](de1575cadf67af04.md) — `de1575cadf67af04` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](eb710adefbf912d3.md) — `eb710adefbf912d3` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](f2fbd3481c0f16ff.md) — `f2fbd3481c0f16ff` — n/a weekly — card only (no spec yet)
+- [The Only Swing Trading Strategy You Need | Weekly Breakout Strategy](f3306267f7bf6126.md) — `f3306267f7bf6126` — n/a weekly — card only (no spec yet)
 - [The Trader’s Handbook: Systems, Setups & | Financial Wisdom](067a0f92c3f89891.md) — `067a0f92c3f89891` — n/a n/a — card only (no spec yet)
 - [The Trader’s Handbook: Systems, Setups & | Financial Wisdom](081ee690e6d0791a.md) — `081ee690e6d0791a` — n/a n/a — card only (no spec yet)
 - [The Trader’s Handbook: Systems, Setups & | Financial Wisdom](243fe496504f0026.md) — `243fe496504f0026` — n/a n/a — card only (no spec yet)
@@ -1262,6 +1449,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Theme Rotation vs Continuation in Stocks | Financial Wisdom](b91c12356e66c221.md) — `b91c12356e66c221` — n/a n/a — card only (no spec yet)
 - [Theme Rotation vs Continuation in Stocks | Financial Wisdom](d1f93cecccc1216f.md) — `d1f93cecccc1216f` — n/a n/a — card only (no spec yet)
 - [Theme Rotation vs Continuation in Stocks | Financial Wisdom](f2819c95a164016b.md) — `f2819c95a164016b` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](091458f46c8d4ad6.md) — `091458f46c8d4ad6` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](4ca7f79303079f35.md) — `4ca7f79303079f35` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](4f4626a5c1d8e2e6.md) — `4f4626a5c1d8e2e6` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](9fdc2354a88e1e1c.md) — `9fdc2354a88e1e1c` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](c5d86dbbec9ae9d4.md) — `c5d86dbbec9ae9d4` — n/a n/a — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](d941cb27c5a146aa.md) — `d941cb27c5a146aa` — n/a weekly — card only (no spec yet)
+- [This 12-Year Stock Study Found a Simple Market-Beating Rule](e90958401529fcd4.md) — `e90958401529fcd4` — n/a n/a — card only (no spec yet)
+- [This is why the 200-day moving average still matters](6812188e6ff29380.md) — `6812188e6ff29380` — SPY daily — card only (no spec yet)
 - [Trading Psychology: Biases, Emotions and Process](2e163b8d6dff9938.md) — `2e163b8d6dff9938` — n/a n/a — card only (no spec yet)
 - [Trading Psychology: Biases, Emotions and Process](c0148f957928d5e4.md) — `c0148f957928d5e4` — n/a n/a — card only (no spec yet)
 - [Trading Psychology: Biases, Emotions and Process](c280a396bd026120.md) — `c280a396bd026120` — n/a n/a — card only (no spec yet)
@@ -1357,8 +1552,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [RSI2 Mean Reversion Strategy](be9d4d7f6dda0615.md) — `be9d4d7f6dda0615` — SPY 1d — 656 trades, profit factor 0.90 (5 bp) / 1.05 (2 bp)
 - [RSI2 Mean Reversion Strategy — QQQ variant](f63879c3060fa6dc.md) — `f63879c3060fa6dc` — QQQ 1d — 555 trades, profit factor 0.82 (5 bp) / 0.93 (2 bp)
 
-## Laofeng Trading (111)
+## Laofeng Trading (152)
 
+- [31点黄金期货利润 2个小时的持仓 ICT策略 老冯交易](495e631cee141ac2.md) — `495e631cee141ac2` — GC n/a — card only (no spec yet)
+- [31点黄金期货利润 2个小时的持仓 ICT策略 老冯交易](7ec2462d2761b507.md) — `7ec2462d2761b507` — GC n/a — card only (no spec yet)
+- [31点黄金期货利润 2个小时的持仓 ICT策略 老冯交易](92b1a2b1b33ea4f4.md) — `92b1a2b1b33ea4f4` — GC 5m — card only (no spec yet)
+- [31点黄金期货利润 2个小时的持仓 ICT策略 老冯交易](adc31a25ded1a0ce.md) — `adc31a25ded1a0ce` — GC 5m — card only (no spec yet)
 - [FTMO Futures最新规则详解：Growth与Pro账户、出金、回撤](4b240bb70ab9e660.md) — `4b240bb70ab9e660` — n/a daily — card only (no spec yet)
 - [FTMO Futures最新规则详解：Growth与Pro账户、出金、回撤](8ae70c41a0f7eda2.md) — `8ae70c41a0f7eda2` — n/a n/a — card only (no spec yet)
 - [FTMO Futures最新规则详解：Growth与Pro账户、出金、回撤](be41672981f6824c.md) — `be41672981f6824c` — n/a n/a — card only (no spec yet)
@@ -1411,6 +1610,13 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [ICT Sick Sister策略详解：如何交易相关市场滞后者](be9672b03e864659.md) — `be9672b03e864659` — n/a n/a — card only (no spec yet)
 - [ICT Sick Sister策略详解：如何交易相关市场滞后者](da86bee7ff62c235.md) — `da86bee7ff62c235` — n/a n/a — card only (no spec yet)
 - [ICT Sick Sister策略详解：如何交易相关市场滞后者](fe69c440504b247c.md) — `fe69c440504b247c` — ES n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](1b8503b15ac98a85.md) — `1b8503b15ac98a85` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](4d72a1303b916b14.md) — `4d72a1303b916b14` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](8c0806758a120c80.md) — `8c0806758a120c80` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](a30fa0efe8bb509d.md) — `a30fa0efe8bb509d` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](c793b048eec696bb.md) — `c793b048eec696bb` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](ddf5300cc6b0d483.md) — `ddf5300cc6b0d483` — GC n/a — card only (no spec yet)
+- [ICT交易策略交易黄金期货 伦敦时段 盈亏比1比5  老冯交易](f5bd2d4e0d35b78b.md) — `f5bd2d4e0d35b78b` — GC n/a — card only (no spec yet)
 - [ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易](031dc0b29df00562.md) — `031dc0b29df00562` — n/a n/a — card only (no spec yet)
 - [ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易](13d5c1d52ae38353.md) — `13d5c1d52ae38353` — n/a n/a — card only (no spec yet)
 - [ICT交易策略入门：从流动性、订单块到FVG的完整交易框架 - 老冯交易](24506bb8745ac3c2.md) — `24506bb8745ac3c2` — n/a n/a — card only (no spec yet)
@@ -1429,10 +1635,26 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [ICT策略回测有效，实盘为什么失效？5个原因与修复方法](ae9fb6dd4ac34177.md) — `ae9fb6dd4ac34177` — n/a n/a — card only (no spec yet)
 - [ICT策略回测有效，实盘为什么失效？5个原因与修复方法](b700b8edc0da9a46.md) — `b700b8edc0da9a46` — n/a n/a — card only (no spec yet)
 - [ICT策略回测有效，实盘为什么失效？5个原因与修复方法](f89cc3d5776be64c.md) — `f89cc3d5776be64c` — n/a n/a — card only (no spec yet)
+- [London Session Long Trade Review: Asia Session Low Sweep, OB Breakout, and Scaling Out | ICT MNQ](3f01617f91ac369b.md) — `3f01617f91ac369b` — MNQ n/a — card only (no spec yet)
+- [London Session Long Trade Review: Asia Session Low Sweep, OB Breakout, and Scaling Out | ICT MNQ](d1f9e3266a1157ab.md) — `d1f9e3266a1157ab` — MNQ n/a — card only (no spec yet)
 - [Lucid Trading 200万美元交易比赛：每天50名各得2,000美元，前三名另奖](07163ef4060d8e6c.md) — `07163ef4060d8e6c` — n/a n/a — card only (no spec yet)
 - [Lucid Trading DLL On 40%限时优惠：按需出金规则｜老冯交易](6e89ee6d068842f6.md) — `6e89ee6d068842f6` — n/a n/a — card only (no spec yet)
 - [LucidFlex 规则详解（2026）：25K 考核、回撤与出金](2f0a84e93a9b123c.md) — `2f0a84e93a9b123c` — n/a n/a — card only (no spec yet)
 - [LucidFlex 规则详解（2026）：25K 考核、回撤与出金](75ef90d773b07f17.md) — `75ef90d773b07f17` — n/a n/a — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](13a4ff484522a089.md) — `13a4ff484522a089` — MNQ daily — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](32b5597d5e1de9c2.md) — `32b5597d5e1de9c2` — MNQ n/a — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](3c8e4550f2f55121.md) — `3c8e4550f2f55121` — n/a n/a — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](4a54faac41fc84af.md) — `4a54faac41fc84af` — MNQ n/a — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](5bcc8737e527bcfe.md) — `5bcc8737e527bcfe` — MNQ n/a — card only (no spec yet)
+- [Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...](a1ea10fbff20d6cf.md) — `a1ea10fbff20d6cf` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Long Recap: Catching a 100-Point Move Using BPR and CISD After Sweeping Asian ...](6dae8b3ea963b649.md) — `6dae8b3ea963b649` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Long Recap: Catching a 100-Point Move Using BPR and CISD After Sweeping Asian ...](937e273daf05b497.md) — `937e273daf05b497` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Long Recap: Catching a 100-Point Move Using BPR and CISD After Sweeping Asian ...](cb3c43e8173e792d.md) — `cb3c43e8173e792d` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Trading: Macro Trading Strategy in Action](141f7d11f34afc56.md) — `141f7d11f34afc56` — MNQ daily — card only (no spec yet)
+- [MNQ London Session Trading: Macro Trading Strategy in Action](5e2bd8929ef60e57.md) — `5e2bd8929ef60e57` — MNQ daily — card only (no spec yet)
+- [MNQ London Session Trading: Macro Trading Strategy in Action](7374168da5e69da7.md) — `7374168da5e69da7` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Trading: Macro Trading Strategy in Action](8eaec452931dc266.md) — `8eaec452931dc266` — MNQ n/a — card only (no spec yet)
+- [MNQ London Session Trading: Macro Trading Strategy in Action](e2c48d15a8884378.md) — `e2c48d15a8884378` — MNQ daily — card only (no spec yet)
 - [The5ers Futures 25K规则详解：6％目标、4％回撤与$59费用](79e7a6bc56be61af.md) — `79e7a6bc56be61af` — n/a n/a — card only (no spec yet)
 - [The5ers Futures 25K规则详解：6％目标、4％回撤与$59费用](db9521c594f27a94.md) — `db9521c594f27a94` — n/a n/a — card only (no spec yet)
 - [Top One Futures Elite Access限时活动：$39买一送一，20账户复制交易](24faf0cd2da854bd.md) — `24faf0cd2da854bd` — n/a n/a — card only (no spec yet)
@@ -1469,6 +1691,20 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [为什么成熟ICT交易者不需要整天盯盘？90分钟高质量交易流程](6b534b4c5404324c.md) — `6b534b4c5404324c` — n/a n/a — card only (no spec yet)
 - [为什么成熟ICT交易者不需要整天盯盘？90分钟高质量交易流程](aa0282484c312414.md) — `aa0282484c312414` — n/a n/a — card only (no spec yet)
 - [为什么成熟ICT交易者不需要整天盯盘？90分钟高质量交易流程](d7a87d1825d51f28.md) — `d7a87d1825d51f28` — n/a n/a — card only (no spec yet)
+- [今天的直播做了四笔交易，三笔成功交易，获得300多点 ICT交易策略 老冯交易](0139c71494de4136.md) — `0139c71494de4136` — n/a 1m — card only (no spec yet)
+- [今天的直播做了四笔交易，三笔成功交易，获得300多点 ICT交易策略 老冯交易](4510a032a560b3e9.md) — `4510a032a560b3e9` — n/a 1m — card only (no spec yet)
+- [今天的直播做了四笔交易，三笔成功交易，获得300多点 ICT交易策略 老冯交易](cf9036f988a6537f.md) — `cf9036f988a6537f` — n/a 1m — card only (no spec yet)
+- [你的FVG为何会失败? 一个小技巧 大幅提高胜率 ICT交易策略 老冯交易](3465c9b015779a7e.md) — `3465c9b015779a7e` — n/a n/a — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](17a20dc8911cc46b.md) — `17a20dc8911cc46b` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](4d1a3993423f299d.md) — `4d1a3993423f299d` — n/a 5m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](7f9230dda672d64a.md) — `7f9230dda672d64a` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](8198d149ba7017f9.md) — `8198d149ba7017f9` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](89327980fc7c9bd1.md) — `89327980fc7c9bd1` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](eeac7f0c7189c468.md) — `eeac7f0c7189c468` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](fb080c6b1c3bdcc3.md) — `fb080c6b1c3bdcc3` — n/a 1m — card only (no spec yet)
+- [使用毒液模型入场获得了超过1比10的盈亏比 ICT交易策略 老冯交易](ffca61b05ac8de2f.md) — `ffca61b05ac8de2f` — n/a n/a — card only (no spec yet)
+- [在如此choppy的市场，抓到100点是极限了 ICT交易策略 老冯交易](b689d20a9b81e6ff.md) — `b689d20a9b81e6ff` — n/a daily — card only (no spec yet)
+- [在如此choppy的市场，抓到100点是极限了 ICT交易策略 老冯交易](bd02bcdc71058863.md) — `bd02bcdc71058863` — n/a 15m — card only (no spec yet)
 - [老冯交易 Discord VIP会员黑五促销｜11月30日截止](278ddf754836314d.md) — `278ddf754836314d` — n/a n/a — card only (no spec yet)
 
 ## LiberatedStockTrader (2)
@@ -1617,7 +1853,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [PyQuant News: Backtest an influential portfolio strategy (that actually works)](cf4680c44bdc6821.md) — `cf4680c44bdc6821` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Backtest an influential portfolio strategy (that actually works)](fe953cf82aa97ddd.md) — `fe953cf82aa97ddd` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Backtest powerful intraday trading strategies](b56e5b4c42a07c7c.md) — `b56e5b4c42a07c7c` — n/a 1h — card only (no spec yet)
-- [PyQuant News: Backtest powerful intraday trading strategies](c6dd2378ce5e5807.md) — `c6dd2378ce5e5807` — TSLA 1h — blocked: The stored post gives no fast or slow SMA periods, the 20% trailing stop and the shared 1h/4h/1d portfolio allocation (5%/10%/20%) have no engine block, so the rule is not executable.
+- [PyQuant News: Backtest powerful intraday trading strategies](c6dd2378ce5e5807.md) — `c6dd2378ce5e5807` — TSLA 1h — blocked: 2027-01-01: The post gives no fast or slow SMA periods, and the 20% trailing-stop definition and shared 1h/4h/1d portfolio allocation (5%/10%/20%) have no matching engine block.
 - [PyQuant News: Backtest powerful intraday trading strategies](d7c55c445b941535.md) — `d7c55c445b941535` — TSLA 1h — card only (no spec yet)
 - [PyQuant News: Backtest powerful intraday trading strategies](ebd4ce1272dcccef.md) — `ebd4ce1272dcccef` — n/a 1h — card only (no spec yet)
 - [PyQuant News: Backtesting Multi-Asset Portfolios for True Resilience: CDaR Optimization With Riskfolio-Lib & VectorBT](774c32cc48a2fc11.md) — `774c32cc48a2fc11` — n/a n/a — card only (no spec yet)
@@ -1635,7 +1871,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [PyQuant News: Black-Scholes Option Pricing Formula: The Backbone of Modern Option Pricing](4fe465a26c387d49.md) — `4fe465a26c387d49` — n/a n/a — card only (no spec yet)
 - [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](2c465f076269edff.md) — `2c465f076269edff` — SPY daily — card only (no spec yet)
 - [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](32ea42e6fad44ef3.md) — `32ea42e6fad44ef3` — SPY daily — card only (no spec yet)
-- [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](69995e3a5f9e4241.md) — `69995e3a5f9e4241` — SPY 1d — blocked: The support/resistance levels come from unstored MenthorQ Gamma data, so the entry levels cannot be rebuilt from stored OHLCV.
+- [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](69995e3a5f9e4241.md) — `69995e3a5f9e4241` — SPY 1d — blocked: 2027-01-01: The support/resistance levels come from unstored MenthorQ Gamma data, which is not in any free source the repo uses, so the entry levels cannot be rebuilt from OHLCV.
 - [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](a7834f12dc27f279.md) — `a7834f12dc27f279` — SPY daily — card only (no spec yet)
 - [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](ec913f8aec794301.md) — `ec913f8aec794301` — SPY n/a — card only (no spec yet)
 - [PyQuant News: Boost a strategy to 1.03 Sharpe ratio with new Gamma levels](fb09655fd5ed1d16.md) — `fb09655fd5ed1d16` — SPY daily — card only (no spec yet)
@@ -1890,7 +2126,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](24609e4bda9b4edc.md) — `24609e4bda9b4edc` — AAPL n/a — card only (no spec yet)
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](37f7466b54de1f2c.md) — `37f7466b54de1f2c` — n/a n/a — card only (no spec yet)
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](3fc8112daa18934f.md) — `3fc8112daa18934f` — n/a n/a — card only (no spec yet)
-- [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](55bcb5a8210b6a6d.md) — `55bcb5a8210b6a6d` — AAPL 1d — blocked: The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one.
+- [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](55bcb5a8210b6a6d.md) — `55bcb5a8210b6a6d` — AAPL 1d — blocked: 2027-01-01: The example is buy-and-hold with no stated exit or stop, so it cannot be sized as a fixed-risk trade without inventing one.
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](6863f4d019d7cf15.md) — `6863f4d019d7cf15` — n/a n/a — card only (no spec yet)
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](b6ec801639c4fa10.md) — `b6ec801639c4fa10` — SPY daily — card only (no spec yet)
 - [PyQuant News: How to build Python trading algorithms with QuantConnect backtesting](e29b5819616622b3.md) — `e29b5819616622b3` — n/a n/a — card only (no spec yet)
@@ -2530,21 +2766,21 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](29153eb006866a4f.md) — `29153eb006866a4f` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](3cc0918107a90ee0.md) — `3cc0918107a90ee0` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](4faa06f313161c09.md) — `4faa06f313161c09` — BTC n/a — card only (no spec yet)
-- [12 Crypto Trading Strategies for Bitcoin and Beyond](5bef7ae008d5b9c5.md) — `5bef7ae008d5b9c5` — BTC 1d — blocked: The post only says the lower-band short sells after a downside break and buys back as price recovers; it gives no band period or width and no recovery exit threshold.
+- [12 Crypto Trading Strategies for Bitcoin and Beyond](5bef7ae008d5b9c5.md) — `5bef7ae008d5b9c5` — BTC 1d — blocked: 2027-01-01: The post only says the lower-band short sells after a downside break and buys back as price recovers; it gives no band period or width and no recovery exit threshold.
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](5fd99f5e19f5b52c.md) — `5fd99f5e19f5b52c` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](67731c13de1bb46d.md) — `67731c13de1bb46d` — BTC daily — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](6d3cf43a21e7a9f4.md) — `6d3cf43a21e7a9f4` — BTC daily — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](754d876de7d54404.md) — `754d876de7d54404` — BTC, ETH n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](7ac5b8a40b6988e8.md) — `7ac5b8a40b6988e8` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](7c6eee8ca2f46ca4.md) — `7c6eee8ca2f46ca4` — BTC weekly — card only (no spec yet)
-- [12 Crypto Trading Strategies for Bitcoin and Beyond](82b09a70151586df.md) — `82b09a70151586df` — BTC 1d — blocked: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).
+- [12 Crypto Trading Strategies for Bitcoin and Beyond](82b09a70151586df.md) — `82b09a70151586df` — BTC 1d — blocked: 2027-01-01: The post gives no Bollinger period or width and no exit rule; src/backtest/defaults.py defines no Bollinger default (the block 20/2.0 values are engine parameter fallbacks, not documented claim defaults).
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](8747520c4cfe2f8d.md) — `8747520c4cfe2f8d` — BTC weekly — card only (no spec yet)
-- [12 Crypto Trading Strategies for Bitcoin and Beyond](d107a6244f95cd06.md) — `d107a6244f95cd06` — BTC-USD 1d — blocked: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
+- [12 Crypto Trading Strategies for Bitcoin and Beyond](d107a6244f95cd06.md) — `d107a6244f95cd06` — BTC-USD 1d — blocked: 2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](d42a1948f39b8243.md) — `d42a1948f39b8243` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](d43947485c8d5ec8.md) — `d43947485c8d5ec8` — BTC daily — card only (no spec yet)
-- [12 Crypto Trading Strategies for Bitcoin and Beyond](d66ee8fb44a53a92.md) — `d66ee8fb44a53a92` — BTC-USD 1d — blocked: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
+- [12 Crypto Trading Strategies for Bitcoin and Beyond](d66ee8fb44a53a92.md) — `d66ee8fb44a53a92` — BTC-USD 1d — blocked: 2027-01-01: The post gives no Bollinger period or width and no recovery exit threshold; defaults.py has no Bollinger default.
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](f02437388bf58dac.md) — `f02437388bf58dac` — BTC daily — card only (no spec yet)
-- [12 Crypto Trading Strategies for Bitcoin and Beyond](f0d296ec90d2c781.md) — `f0d296ec90d2c781` — BTC-USD 1d — blocked: The quote is only an example about Bitcoin daily close timing around a hypothetical $70,000 level, and the stored text provides no strategy entry, exit or band parameters.
+- [12 Crypto Trading Strategies for Bitcoin and Beyond](f0d296ec90d2c781.md) — `f0d296ec90d2c781` — BTC-USD 1d — blocked: 2027-01-01: The quote is only an example about Bitcoin daily close timing around a hypothetical $70,000 level, and the stored text provides no strategy entry, exit or band parameters.
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](f177c4a2ac529d76.md) — `f177c4a2ac529d76` — BTC daily — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](f94056fdeede7fc6.md) — `f94056fdeede7fc6` — BTC n/a — card only (no spec yet)
 - [12 Crypto Trading Strategies for Bitcoin and Beyond](fb27db8c1b61ad4f.md) — `fb27db8c1b61ad4f` — BTC n/a — card only (no spec yet)
@@ -2637,7 +2873,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](28ed1fa816c22f74.md) — `28ed1fa816c22f74` — QQQ n/a — card only (no spec yet)
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](2e28f22698c5cd0f.md) — `2e28f22698c5cd0f` — QQQ, SPY n/a — card only (no spec yet)
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](35a327ff1c6d305b.md) — `35a327ff1c6d305b` — QQQ n/a — card only (no spec yet)
-- [19 Stock Trading Strategies for Pullbacks and Breakouts](368b44bc7323a92d.md) — `368b44bc7323a92d` — QQQ weekly — blocked: The article defines distance from the 52-week high but gives no entry threshold, holding period, exit or rebalance rule; defaults.py has no ranking or threshold default that fills these.
+- [19 Stock Trading Strategies for Pullbacks and Breakouts](368b44bc7323a92d.md) — `368b44bc7323a92d` — QQQ weekly — blocked: 2027-01-01: The article defines distance from the 52-week high but gives no entry threshold, holding period, exit or rebalance rule; defaults.py has no ranking or threshold default that fills these.
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](429cfa525681b061.md) — `429cfa525681b061` — QQQ n/a — card only (no spec yet)
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](44a494d81d6202ac.md) — `44a494d81d6202ac` — SPY n/a — card only (no spec yet)
 - [19 Stock Trading Strategies for Pullbacks and Breakouts](4bb3034e9efeaecf.md) — `4bb3034e9efeaecf` — KO, PEP n/a — card only (no spec yet)
@@ -2762,7 +2998,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [4 QQQ trading strategies (Backtested with Settings)](00b416ad7941270e.md) — `00b416ad7941270e` — QQQ daily — card only (no spec yet)
 - [4 QQQ trading strategies (Backtested with Settings)](12dbe5d5ce9a591c.md) — `12dbe5d5ce9a591c` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
 - [4 QQQ trading strategies (Backtested with Settings)](1d4909dc59397bb2.md) — `1d4909dc59397bb2` — QQQ 1d — 323 trades, profit factor 0.85 (5 bp) / 0.97 (2 bp)
-- [4 QQQ trading strategies (Backtested with Settings)](24079844098813ae.md) — `24079844098813ae` — QQQ 1d — blocked: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.
+- [4 QQQ trading strategies (Backtested with Settings)](24079844098813ae.md) — `24079844098813ae` — QQQ 1d — blocked: 2027-01-01: The stored quote gives only the exit (RSI(3) above 55 at the close) and entry at the next open; it does not state the three entry conditions that trigger the buy.
 - [4 QQQ trading strategies (Backtested with Settings)](24375b97a8c7b7d7.md) — `24375b97a8c7b7d7` — QQQ 1d — 177 trades, profit factor 0.86 (5 bp) / 0.97 (2 bp)
 - [4 QQQ trading strategies (Backtested with Settings)](301b4c1f0fb5a21c.md) — `301b4c1f0fb5a21c` — QQQ daily — card only (no spec yet)
 - [4 QQQ trading strategies (Backtested with Settings)](31b4c27a72f777c5.md) — `31b4c27a72f777c5` — QQQ n/a — card only (no spec yet)
@@ -2796,7 +3032,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [4 Scalping Trading Strategies: What the Research Shows](423991d35f5ffecd.md) — `423991d35f5ffecd` — n/a n/a — card only (no spec yet)
 - [4 Scalping Trading Strategies: What the Research Shows](6440ff5ebbd7d0ca.md) — `6440ff5ebbd7d0ca` — n/a n/a — card only (no spec yet)
 - [4 Scalping Trading Strategies: What the Research Shows](9753104cdbe12818.md) — `9753104cdbe12818` — GOLD n/a — card only (no spec yet)
-- [4 Scalping Trading Strategies: What the Research Shows](b1277aff0ab481be.md) — `b1277aff0ab481be` — BTC 1m — blocked: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80 exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.
+- [4 Scalping Trading Strategies: What the Research Shows](b1277aff0ab481be.md) — `b1277aff0ab481be` — BTC 1m — blocked: 2027-01-01: The post does not name the liquid US equity ETF behind the 2-period RSI <10 entry / >80 exit rule and stored 1-minute history covers only 2026, not the stated July 1998-September 2026 sample.
 - [4 Scalping Trading Strategies: What the Research Shows](c67c2fa4a4ebc3a0.md) — `c67c2fa4a4ebc3a0` — BTC n/a — card only (no spec yet)
 - [4 Scalping Trading Strategies: What the Research Shows](d625d7914c71a4ec.md) — `d625d7914c71a4ec` — EURUSD n/a — card only (no spec yet)
 - [4 Scalping Trading Strategies: What the Research Shows](e4f768adb28b2359.md) — `e4f768adb28b2359` — GOLD, BTC n/a — card only (no spec yet)
@@ -2804,7 +3040,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [42 RSI Trading Strategies for Pullbacks and Momentum](16e4b02fe5e4ab0e.md) — `16e4b02fe5e4ab0e` — GLD daily — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](1f4d71542fb87d5d.md) — `1f4d71542fb87d5d` — QQQ n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](2028cf062d59fbcf.md) — `2028cf062d59fbcf` — TLT, GOLD, GLD, SPY daily — card only (no spec yet)
-- [42 RSI Trading Strategies for Pullbacks and Momentum](23ab820e82e2e962.md) — `23ab820e82e2e962` — SPY 1d — blocked: The post states a three-day RSI study with a next-open entry and a close-based recovery exit, but gives neither the oversold entry threshold nor the recovery exit level.
+- [42 RSI Trading Strategies for Pullbacks and Momentum](23ab820e82e2e962.md) — `23ab820e82e2e962` — SPY 1d — blocked: 2027-01-01: The post states a three-day RSI study with a next-open entry and a close-based recovery exit, but gives neither the oversold entry threshold nor the recovery exit level.
 - [42 RSI Trading Strategies for Pullbacks and Momentum](23f1f77dfd990ed7.md) — `23f1f77dfd990ed7` — SPY n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](2ec271cd4ea44479.md) — `2ec271cd4ea44479` — QQQ n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](3d3e1f94c289887d.md) — `3d3e1f94c289887d` — GOLD, SPY n/a — card only (no spec yet)
@@ -2847,7 +3083,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [42 RSI Trading Strategies for Pullbacks and Momentum](d19903021e93e9a7.md) — `d19903021e93e9a7` — n/a n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](d1a86373e07551b0.md) — `d1a86373e07551b0` — TLT daily — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](d3b1a135207e266e.md) — `d3b1a135207e266e` — n/a n/a — card only (no spec yet)
-- [42 RSI Trading Strategies for Pullbacks and Momentum](d984144ef4209d2f.md) — `d984144ef4209d2f` — SPY 1d — blocked: The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold or recovery exit level; defaults.py has no RSI threshold default.
+- [42 RSI Trading Strategies for Pullbacks and Momentum](d984144ef4209d2f.md) — `d984144ef4209d2f` — SPY 1d — blocked: 2027-01-01: The post gives the 3-day RSI, next-open entry and close-based recovery exit but no oversold threshold or recovery exit level; defaults.py has no RSI threshold default.
 - [42 RSI Trading Strategies for Pullbacks and Momentum](dfb037cc3382334b.md) — `dfb037cc3382334b` — GOLD, GLD, SPY n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](e415c9c94e496d1f.md) — `e415c9c94e496d1f` — GOLD, SPY n/a — card only (no spec yet)
 - [42 RSI Trading Strategies for Pullbacks and Momentum](f77931e3d90ac819.md) — `f77931e3d90ac819` — QQQ n/a — card only (no spec yet)
@@ -2864,7 +3100,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [5 Swing Trading Strategies for Beginners](25b92b3801b60b75.md) — `25b92b3801b60b75` — n/a n/a — card only (no spec yet)
 - [5 Swing Trading Strategies for Beginners](2b23a9779cc6bb15.md) — `2b23a9779cc6bb15` — SPY 1d — 723 trades, profit factor 1.08 (5 bp) / 1.27 (2 bp)
 - [5 Swing Trading Strategies for Beginners](2c7458f8e48d2304.md) — `2c7458f8e48d2304` — n/a daily — card only (no spec yet)
-- [5 Swing Trading Strategies for Beginners](3f51d77ab744a096.md) — `3f51d77ab744a096` — SPY 1d — blocked: The stored quote reports results and holding-period context only; it states no entry, exit, stop or threshold.
+- [5 Swing Trading Strategies for Beginners](3f51d77ab744a096.md) — `3f51d77ab744a096` — SPY 1d — blocked: 2027-01-01: The stored quote reports results and holding-period context only; it states no entry, exit, stop or threshold.
 - [5 Swing Trading Strategies for Beginners](46e6effcb0c24091.md) — `46e6effcb0c24091` — SPY 1d — 313 trades, profit factor 2.89 (5 bp) / 3.15 (2 bp)
 - [5 Swing Trading Strategies for Beginners](4ebb66a4205c8091.md) — `4ebb66a4205c8091` — n/a daily — card only (no spec yet)
 - [5 Swing Trading Strategies for Beginners](53391e35493c2d60.md) — `53391e35493c2d60` — n/a daily — card only (no spec yet)
@@ -2899,7 +3135,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [50 Moving Average Trading Strategies for Entries and Exits](27c209645761c3b2.md) — `27c209645761c3b2` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](27f473b3d0a9066f.md) — `27f473b3d0a9066f` — GLD daily — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](289e0c25d194705d.md) — `289e0c25d194705d` — n/a n/a — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](351e9054b38ecd7c.md) — `351e9054b38ecd7c` — BTC 1d — blocked: The excerpt names a lower-band short with a middle-average exit and a seven-day closing-low study, but gives no band period, band width, long-term average period or executable entry/exit thresholds.
+- [50 Moving Average Trading Strategies for Entries and Exits](351e9054b38ecd7c.md) — `351e9054b38ecd7c` — BTC 1d — blocked: 2027-01-01: The excerpt names a lower-band short with a middle-average exit and a seven-day closing-low study, but gives no band period, band width, long-term average period or executable entry/exit thresholds.
 - [50 Moving Average Trading Strategies for Entries and Exits](3572119879feff2b.md) — `3572119879feff2b` — GLD weekly — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](373a8b1c8af21b3d.md) — `373a8b1c8af21b3d` — SPY, TLT n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](3d74cc1c6b96d530.md) — `3d74cc1c6b96d530` — SPY, BTC n/a — card only (no spec yet)
@@ -2907,32 +3143,32 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [50 Moving Average Trading Strategies for Entries and Exits](42d8350a7d747336.md) — `42d8350a7d747336` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](496adf9f4cba7a5f.md) — `496adf9f4cba7a5f` — MLM, QQQ, SPY n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](4d0550d543c067d6.md) — `4d0550d543c067d6` — QQQ, SPY daily — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](50d350904572417b.md) — `50d350904572417b` — SPY 1d — blocked: The excerpt contrasts buying above and buying below an average without choosing one rule, period, direction or exit; no default selects between the two opposing strategies.
-- [50 Moving Average Trading Strategies for Entries and Exits](5bf087cd95a9460e.md) — `5bf087cd95a9460e` — GLD 1d — blocked: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
+- [50 Moving Average Trading Strategies for Entries and Exits](50d350904572417b.md) — `50d350904572417b` — SPY 1d — blocked: 2027-01-01: The excerpt contrasts buying above and buying below an average without choosing one rule, period, direction or exit; no default selects between the two opposing strategies.
+- [50 Moving Average Trading Strategies for Entries and Exits](5bf087cd95a9460e.md) — `5bf087cd95a9460e` — GLD 1d — blocked: 2027-01-01: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
 - [50 Moving Average Trading Strategies for Entries and Exits](5d27336b4ca2554d.md) — `5d27336b4ca2554d` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](61319cb1fdb61382.md) — `61319cb1fdb61382` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](66e8afc9ae04d0d9.md) — `66e8afc9ae04d0d9` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](6ac50076608ed5d5.md) — `6ac50076608ed5d5` — GLD daily — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](6e68ae49a6828650.md) — `6e68ae49a6828650` — QQQ, SPY daily — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](6ff48f234c17b473.md) — `6ff48f234c17b473` — SPY 1d — blocked: The stored quote contrasts traders buying above and below an average but gives no specific average period, direction or exit rule tied to the claim.
+- [50 Moving Average Trading Strategies for Entries and Exits](6ff48f234c17b473.md) — `6ff48f234c17b473` — SPY 1d — blocked: 2027-01-01: The stored quote contrasts traders buying above and below an average but gives no specific average period, direction or exit rule tied to the claim.
 - [50 Moving Average Trading Strategies for Entries and Exits](76e9535a3b0af9ba.md) — `76e9535a3b0af9ba` — SPY n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](79dcb16c42b346cf.md) — `79dcb16c42b346cf` — GOLD daily — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](7c1be617e41ab824.md) — `7c1be617e41ab824` — SPY 1d — blocked: The stored text gives only the SPY afternoon-momentum study title and no entry trigger, distance threshold, average period or exit; defaults.py has no matching default.
+- [50 Moving Average Trading Strategies for Entries and Exits](7c1be617e41ab824.md) — `7c1be617e41ab824` — SPY 1d — blocked: 2027-01-01: The stored text gives only the SPY afternoon-momentum study title and no entry trigger, distance threshold, average period or exit; defaults.py has no matching default.
 - [50 Moving Average Trading Strategies for Entries and Exits](8678abffd40ff003.md) — `8678abffd40ff003` — n/a n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](8a685a45cb584c2b.md) — `8a685a45cb584c2b` — BTC n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](8c763640756b4395.md) — `8c763640756b4395` — QQQ n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](8e8474673270eb49.md) — `8e8474673270eb49` — n/a n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](94505be62875588a.md) — `94505be62875588a` — SPY daily — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](95529c23f5a1bc19.md) — `95529c23f5a1bc19` — GLD 1d — blocked: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
+- [50 Moving Average Trading Strategies for Entries and Exits](95529c23f5a1bc19.md) — `95529c23f5a1bc19` — GLD 1d — blocked: 2027-01-01: The quote names an SMA cross entry with a fixed holding period, but gives neither the fast/slow SMA periods nor the holding-period length; defaults.py has no moving-average period default, and the claim does not state a direction for the cross.
 - [50 Moving Average Trading Strategies for Entries and Exits](987c3aaa771fa678.md) — `987c3aaa771fa678` — QQQ n/a — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](9ff1a89390a267ad.md) — `9ff1a89390a267ad` — GOLD 1d — blocked: The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, and no stored GOLD daily bars exist (only GLD); the 50/200-period and 5-bar-hold defaults cannot supply the missing dataset.
+- [50 Moving Average Trading Strategies for Entries and Exits](9ff1a89390a267ad.md) — `9ff1a89390a267ad` — GOLD 1d — blocked: 2027-01-01: The excerpt gives two alternative SMA crosses (downward or upward) with no chosen study, SMA periods or holding-period length; GLD daily proxy is stored.
 - [50 Moving Average Trading Strategies for Entries and Exits](a7d804c291c75ab9.md) — `a7d804c291c75ab9` — SPY daily — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](a7ea7b456d3e9fee.md) — `a7ea7b456d3e9fee` — n/a daily — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](a84ce0746a678b26.md) — `a84ce0746a678b26` — GOLD, QQQ n/a — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](aabf672662394194.md) — `aabf672662394194` — BTC-USD 1d — blocked: The post gives no Bollinger period or width and no middle-average exit threshold; defaults.py has no Bollinger or middle-band default.
+- [50 Moving Average Trading Strategies for Entries and Exits](aabf672662394194.md) — `aabf672662394194` — BTC-USD 1d — blocked: 2027-01-01: The post gives no Bollinger period or width and no middle-average exit threshold; defaults.py has no Bollinger or middle-band default.
 - [50 Moving Average Trading Strategies for Entries and Exits](afd07bd2666b350b.md) — `afd07bd2666b350b` — n/a daily — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](afea54cab2c4a2f0.md) — `afea54cab2c4a2f0` — n/a n/a — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](b1f968b86724dcfb.md) — `b1f968b86724dcfb` — BTC 1d — blocked: The excerpt names a lower-band short with a middle-average exit and a seven-day closing-low study, but gives no band period, band width, long-term average period or executable entry/exit thresholds.
+- [50 Moving Average Trading Strategies for Entries and Exits](b1f968b86724dcfb.md) — `b1f968b86724dcfb` — BTC 1d — blocked: 2027-01-01: The excerpt names a lower-band short with a middle-average exit and a seven-day closing-low study, but gives no band period, band width, long-term average period or executable entry/exit thresholds.
 - [50 Moving Average Trading Strategies for Entries and Exits](b2256868131c317a.md) — `b2256868131c317a` — SPY n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](b23cd7fede685a72.md) — `b23cd7fede685a72` — n/a n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](b698ea44e6b81843.md) — `b698ea44e6b81843` — SPY n/a — card only (no spec yet)
@@ -2951,7 +3187,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [50 Moving Average Trading Strategies for Entries and Exits](ea4b9eabdba053e0.md) — `ea4b9eabdba053e0` — n/a n/a — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](ec78bec59dfca5b2.md) — `ec78bec59dfca5b2` — BTC 1h — card only (no spec yet)
 - [50 Moving Average Trading Strategies for Entries and Exits](f6a1b788abd6f49b.md) — `f6a1b788abd6f49b` — n/a n/a — card only (no spec yet)
-- [50 Moving Average Trading Strategies for Entries and Exits](f7b257ac02d48bb2.md) — `f7b257ac02d48bb2` — BTC 1d — blocked: The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.
+- [50 Moving Average Trading Strategies for Entries and Exits](f7b257ac02d48bb2.md) — `f7b257ac02d48bb2` — BTC 1d — blocked: 2027-01-01: The post states the 200-day trend filter but gives no Turtle breakout lookback and no exit rule; defaults.py has no breakout-lookback default and DEFAULT_HOLD_BARS alone cannot supply the entry.
 - [57 Pullback Trading Strategies for Buying Weakness](026bc805c7de175a.md) — `026bc805c7de175a` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](033a239eac7b5c5a.md) — `033a239eac7b5c5a` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](040f45e6ab91465a.md) — `040f45e6ab91465a` — SPY n/a — card only (no spec yet)
@@ -2961,8 +3197,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [57 Pullback Trading Strategies for Buying Weakness](1270c01dfda3170b.md) — `1270c01dfda3170b` — n/a n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](12c38ab7f2c40980.md) — `12c38ab7f2c40980` — SPY daily — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](17b16d102cec334d.md) — `17b16d102cec334d` — SPY daily — card only (no spec yet)
-- [57 Pullback Trading Strategies for Buying Weakness](1f55d57cde605c48.md) — `1f55d57cde605c48` — SPY 1d — blocked: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
-- [57 Pullback Trading Strategies for Buying Weakness](22114ca0e58188ff.md) — `22114ca0e58188ff` — SPY 1d — blocked: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- [57 Pullback Trading Strategies for Buying Weakness](1f55d57cde605c48.md) — `1f55d57cde605c48` — SPY 1d — blocked: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- [57 Pullback Trading Strategies for Buying Weakness](22114ca0e58188ff.md) — `22114ca0e58188ff` — SPY 1d — blocked: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - [57 Pullback Trading Strategies for Buying Weakness](26fb9048847f3c9d.md) — `26fb9048847f3c9d` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](27bf423a1e38d251.md) — `27bf423a1e38d251` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](2e6e022aad6a520f.md) — `2e6e022aad6a520f` — SPY n/a — card only (no spec yet)
@@ -2987,7 +3223,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [57 Pullback Trading Strategies for Buying Weakness](7960604a93b12f85.md) — `7960604a93b12f85` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](7b385de98db2bb5d.md) — `7b385de98db2bb5d` — n/a n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](7b7f0159f27e3339.md) — `7b7f0159f27e3339` — SPY n/a — card only (no spec yet)
-- [57 Pullback Trading Strategies for Buying Weakness](7c59306b69731f33.md) — `7c59306b69731f33` — SPY 1d — blocked: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- [57 Pullback Trading Strategies for Buying Weakness](7c59306b69731f33.md) — `7c59306b69731f33` — SPY 1d — blocked: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - [57 Pullback Trading Strategies for Buying Weakness](7d9979c80d3d4319.md) — `7d9979c80d3d4319` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](802366b82403e301.md) — `802366b82403e301` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](8e42517d47162be0.md) — `8e42517d47162be0` — SPY n/a — card only (no spec yet)
@@ -2996,7 +3232,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [57 Pullback Trading Strategies for Buying Weakness](9cb05a4785895a8a.md) — `9cb05a4785895a8a` — QQQ n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](a78973612963f7d5.md) — `a78973612963f7d5` — n/a n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](af6ed603824cbeb3.md) — `af6ed603824cbeb3` — n/a n/a — card only (no spec yet)
-- [57 Pullback Trading Strategies for Buying Weakness](b9e4267e3ba95657.md) — `b9e4267e3ba95657` — SPY 1d — blocked: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- [57 Pullback Trading Strategies for Buying Weakness](b9e4267e3ba95657.md) — `b9e4267e3ba95657` — SPY 1d — blocked: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - [57 Pullback Trading Strategies for Buying Weakness](bc5d34940fdbc5f4.md) — `bc5d34940fdbc5f4` — SPY n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](bf6872fe22c1a214.md) — `bf6872fe22c1a214` — QQQ n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](c495056adf96b2e5.md) — `c495056adf96b2e5` — SPY 1d — 682 trades, profit factor 0.91 (5 bp) / 1.04 (2 bp)
@@ -3004,7 +3240,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [57 Pullback Trading Strategies for Buying Weakness](cb070b4638ec003a.md) — `cb070b4638ec003a` — SPY weekly — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](d52ab6961fe5a3cd.md) — `d52ab6961fe5a3cd` — TLT n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](d685b0517e5934bf.md) — `d685b0517e5934bf` — SPY daily — card only (no spec yet)
-- [57 Pullback Trading Strategies for Buying Weakness](dbc785d7a36d8833.md) — `dbc785d7a36d8833` — SPY 1d — blocked: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
+- [57 Pullback Trading Strategies for Buying Weakness](dbc785d7a36d8833.md) — `dbc785d7a36d8833` — SPY 1d — blocked: 2027-01-01: The stored quote is generic article commentary on pullback concepts and data caveats; it gives no specific entry, exit, stop, lookback or threshold.
 - [57 Pullback Trading Strategies for Buying Weakness](de0ef9c7bdf29ad8.md) — `de0ef9c7bdf29ad8` — n/a n/a — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](e3db548fd7c7bb45.md) — `e3db548fd7c7bb45` — SPY daily — card only (no spec yet)
 - [57 Pullback Trading Strategies for Buying Weakness](f1c15ef8a7dce6fc.md) — `f1c15ef8a7dce6fc` — CL n/a — card only (no spec yet)
@@ -3047,11 +3283,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](0c14e6ebc9e499a3.md) — `0c14e6ebc9e499a3` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](111c64fe0ad3252d.md) — `111c64fe0ad3252d` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](1e8564ac72082ef8.md) — `1e8564ac72082ef8` — SPY daily — card only (no spec yet)
-- [65 SPY Trading Strategies (Settings, Rules And Backtests)](20b226096625e9ae.md) — `20b226096625e9ae` — SPY 1d — blocked: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period, the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
+- [65 SPY Trading Strategies (Settings, Rules And Backtests)](20b226096625e9ae.md) — `20b226096625e9ae` — SPY 1d — blocked: 2027-01-01: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period, the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](2c52333eee3f1c54.md) — `2c52333eee3f1c54` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](318bd60e6206e786.md) — `318bd60e6206e786` — SPY n/a — card only (no spec yet)
-- [65 SPY Trading Strategies (Settings, Rules And Backtests)](34886288fa24e0e4.md) — `34886288fa24e0e4` — SPY 1d — blocked: The VIX-breakout section states no breakout threshold or lookback window and the engine has no VIX-breakout entry block; defaults.py has no VIX default.
-- [65 SPY Trading Strategies (Settings, Rules And Backtests)](3752d7c70de0ed63.md) — `3752d7c70de0ed63` — SPY 1d — blocked: The VIX-breakout section states no breakout threshold or lookback window for the SPY short and the engine has no VIX-breakout entry block; defaults.py has no VIX default.
+- [65 SPY Trading Strategies (Settings, Rules And Backtests)](34886288fa24e0e4.md) — `34886288fa24e0e4` — SPY 1d — blocked: 2027-01-01: The VIX-breakout section states no breakout threshold, lookback window or stop, and the stored vix_term_entry block is a different RSI/VIX-term signal.
+- [65 SPY Trading Strategies (Settings, Rules And Backtests)](3752d7c70de0ed63.md) — `3752d7c70de0ed63` — SPY 1d — blocked: 2027-01-01: The VIX-breakout section states no breakout threshold, lookback window or stop for the SPY short, and the stored vix_term_entry block is a different RSI/VIX-term signal.
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](3806652b60661dfd.md) — `3806652b60661dfd` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](3f60902a0220d35f.md) — `3f60902a0220d35f` — SPY daily — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](4034e40cf2db955a.md) — `4034e40cf2db955a` — SPY n/a — card only (no spec yet)
@@ -3062,7 +3298,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](78540145e959a4fe.md) — `78540145e959a4fe` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](7ac06fc6e0092fb3.md) — `7ac06fc6e0092fb3` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](7c3be6e0a45c4bb9.md) — `7c3be6e0a45c4bb9` — SPY n/a — card only (no spec yet)
-- [65 SPY Trading Strategies (Settings, Rules And Backtests)](7c68c6a3e599114b.md) — `7c68c6a3e599114b` — SPY 1d — blocked: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period, the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
+- [65 SPY Trading Strategies (Settings, Rules And Backtests)](7c68c6a3e599114b.md) — `7c68c6a3e599114b` — SPY 1d — blocked: 2027-01-01: The quote names an RSI pullback that buys weakness with a previous-high exit, but gives neither the RSI period, the oversold threshold, nor the entry timing; defaults.py has no default for an RSI period or threshold.
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](833d6ebce64e27a3.md) — `833d6ebce64e27a3` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](851c347a84f80938.md) — `851c347a84f80938` — SPY, GOLD, TLT n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](852b22dd899201b3.md) — `852b22dd899201b3` — SPY n/a — card only (no spec yet)
@@ -3076,7 +3312,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](a30b470d4c4dfc27.md) — `a30b470d4c4dfc27` — SPY daily — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](a4742a828c2f2d3b.md) — `a4742a828c2f2d3b` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](ad489e1771b0e57b.md) — `ad489e1771b0e57b` — SPY weekly — card only (no spec yet)
-- [65 SPY Trading Strategies (Settings, Rules And Backtests)](b20b3bed1dd401f8.md) — `b20b3bed1dd401f8` — SPY 1d — blocked: The post states neither the RSI lookback nor the oversold threshold ("sharply oversold"); defaults.py has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default stop exist.
+- [65 SPY Trading Strategies (Settings, Rules And Backtests)](b20b3bed1dd401f8.md) — `b20b3bed1dd401f8` — SPY 1d — blocked: 2027-01-01: The post states neither the RSI lookback nor the oversold threshold ("sharply oversold"); defaults.py has no RSI period or threshold default, so the entry cannot be set even though the prev-high exit and default stop exist.
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](bb71ec214db8ae95.md) — `bb71ec214db8ae95` — SPY daily — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](bf6ab199b4778ac1.md) — `bf6ab199b4778ac1` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](c6c097309c365fd0.md) — `c6c097309c365fd0` — SPY n/a — card only (no spec yet)
@@ -3089,9 +3325,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](ef32e11756d8a7b2.md) — `ef32e11756d8a7b2` — SPY 5m — 1419 trades, profit factor 0.50 (5 bp) / 0.70 (2 bp)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](f8af4eb5f63e5c10.md) — `f8af4eb5f63e5c10` — SPY n/a — card only (no spec yet)
 - [65 SPY Trading Strategies (Settings, Rules And Backtests)](f94552fa5c303791.md) — `f94552fa5c303791` — SPY daily — card only (no spec yet)
-- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](0e1ebac63e564586.md) — `0e1ebac63e564586` — ES 1d — blocked: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.
-- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](10c6937ce7652fcf.md) — `10c6937ce7652fcf` — QQQ 1d — blocked: The article gives no numeric gap-down threshold and the first-hour rebound study names NQ futures, not QQQ daily; no default supplies the missing gap size, asset or intraday timeframe.
-- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](15bd8e1514196cba.md) — `15bd8e1514196cba` — SPY 1d — blocked: The stored quote discusses gap-fade evaluation and whether a target or stop came first; it states no qualifying gap, entry time, stop or exit rule.
+- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](0e1ebac63e564586.md) — `0e1ebac63e564586` — ES 1d — blocked: 2027-01-01: The stored article gives only trade counts for the ES gap-down reversal and states no qualifying gap size, entry time, stop or exit; defaults.py has no gap threshold or gap-exit default.
+- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](10c6937ce7652fcf.md) — `10c6937ce7652fcf` — QQQ 1d — blocked: 2027-01-01: The article gives no numeric gap-down threshold and the first-hour rebound study names NQ futures, not QQQ daily; no default supplies the missing gap size, asset or intraday timeframe.
+- [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](15bd8e1514196cba.md) — `15bd8e1514196cba` — SPY 1d — blocked: 2027-01-01: The stored quote discusses gap-fade evaluation and whether a target or stop came first; it states no qualifying gap, entry time, stop or exit rule.
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](51d06d6b8bb68a01.md) — `51d06d6b8bb68a01` — SPY n/a — card only (no spec yet)
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](52aaa3a360fbea2d.md) — `52aaa3a360fbea2d` — n/a n/a — card only (no spec yet)
 - [7 Gap Trading Strategies: When Should You Fade or Follow the Gap?](5a324c8727d115a0.md) — `5a324c8727d115a0` — SPY, QQQ n/a — card only (no spec yet)
@@ -3177,7 +3413,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [83 Price Action Trading Strategies for Breakouts and Reversals](14bf71997c4da73f.md) — `14bf71997c4da73f` — QQQ weekly — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](166a3f9050fbd36f.md) — `166a3f9050fbd36f` — SPY daily — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](1858f42877a32836.md) — `1858f42877a32836` — n/a daily — card only (no spec yet)
-- [83 Price Action Trading Strategies for Breakouts and Reversals](1964df721b64778a.md) — `1964df721b64778a` — TLT 1d — blocked: The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).
+- [83 Price Action Trading Strategies for Breakouts and Reversals](1964df721b64778a.md) — `1964df721b64778a` — TLT 1d — blocked: 2027-01-01: The article names no eligible weekday, IBS threshold, entry timing or previous-high lookback; defaults.py has no IBS-weekday default (only the 1-bar prev_high_exit lookback is documented).
 - [83 Price Action Trading Strategies for Breakouts and Reversals](1b22982f37492d5f.md) — `1b22982f37492d5f` — QQQ n/a — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](218679057a03a8f4.md) — `218679057a03a8f4` — n/a n/a — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](21d9f19b243dfd4c.md) — `21d9f19b243dfd4c` — n/a n/a — card only (no spec yet)
@@ -3195,7 +3431,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [83 Price Action Trading Strategies for Breakouts and Reversals](41cc86972b3504b6.md) — `41cc86972b3504b6` — n/a daily — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](4cc64b7bd7668d8c.md) — `4cc64b7bd7668d8c` — SPY n/a — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](4e91b5eb63cadc6f.md) — `4e91b5eb63cadc6f` — n/a n/a — card only (no spec yet)
-- [83 Price Action Trading Strategies for Breakouts and Reversals](50d7f47efbca0cd0.md) — `50d7f47efbca0cd0` — TLT 1d — blocked: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
+- [83 Price Action Trading Strategies for Breakouts and Reversals](50d7f47efbca0cd0.md) — `50d7f47efbca0cd0` — TLT 1d — blocked: 2027-01-01: The text names a weak-Monday low-IBS TLT pullback with a previous-high exit but gives no numeric IBS threshold, eligible weekday, entry timing or previous-high lookback.
 - [83 Price Action Trading Strategies for Breakouts and Reversals](54d95c8698840211.md) — `54d95c8698840211` — SPY, QQQ n/a — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](585d2c32fc264e37.md) — `585d2c32fc264e37` — SPY, QQQ daily — card only (no spec yet)
 - [83 Price Action Trading Strategies for Breakouts and Reversals](5d089c2e73cb03b1.md) — `5d089c2e73cb03b1` — ES, SPY, CL daily — card only (no spec yet)
@@ -3358,7 +3594,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Does Short Selling Work Better in Bear Markets? A Backtest](72c9cf0bb1f58f70.md) — `72c9cf0bb1f58f70` — SPY n/a — card only (no spec yet)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](76c51c27e9780e8c.md) — `76c51c27e9780e8c` — SPY 1d — 4571 trades, profit factor 0.57 (5 bp) / 0.76 (2 bp)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](79ab724c751a8fd8.md) — `79ab724c751a8fd8` — COIN n/a — card only (no spec yet)
-- [Does Short Selling Work Better in Bear Markets? A Backtest](87699d90fd0fb1e7.md) — `87699d90fd0fb1e7` — SPY 1d — blocked: The stored quote is an article introduction; it names no entry trigger and gives no exit, stop or threshold.
+- [Does Short Selling Work Better in Bear Markets? A Backtest](87699d90fd0fb1e7.md) — `87699d90fd0fb1e7` — SPY 1d — blocked: 2027-01-01: The stored quote is an article introduction; it names no entry trigger and gives no exit, stop or threshold.
 - [Does Short Selling Work Better in Bear Markets? A Backtest](b4542b7e2173accf.md) — `b4542b7e2173accf` — COIN n/a — card only (no spec yet)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](b7da56c41bdae224.md) — `b7da56c41bdae224` — SPY daily — card only (no spec yet)
 - [Does Short Selling Work Better in Bear Markets? A Backtest](c333885e9ac8d6ee.md) — `c333885e9ac8d6ee` — n/a n/a — card only (no spec yet)
@@ -3394,8 +3630,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Fair Value Trading Strategies: How Often Do Fair Value Gaps Fill?](f1d426cfd44d71b8.md) — `f1d426cfd44d71b8` — SPY n/a — card only (no spec yet)
 - [Five Algorithmic Trading Strategies for the Stock Market](01fafca5333c59e9.md) — `01fafca5333c59e9` — SPY 1d — 313 trades, profit factor 2.89 (5 bp) / 3.15 (2 bp)
 - [Five Algorithmic Trading Strategies for the Stock Market](0bc1ff5dcbb661b7.md) — `0bc1ff5dcbb661b7` — SPY n/a — card only (no spec yet)
-- [Five Algorithmic Trading Strategies for the Stock Market](10dabebb808a5f7a.md) — `10dabebb808a5f7a` — SPY 1d — blocked: The rule needs a five-day closing low plus an IBS-below-0.25 filter; the only IBS block (range_band_ibs) also requires a band lookback and range multiple that the claim does not give, and defaults.py has no defaults for them.
-- [Five Algorithmic Trading Strategies for the Stock Market](21d287080f1fc529.md) — `21d287080f1fc529` — SPY 1d — blocked: The quote defines the band from the 25-day average daily high-low range and the 10-day high minus that band, but gives no band multiplier; the only range_band_ibs block requires range_mult, and defaults.py has no default for it.
+- [Five Algorithmic Trading Strategies for the Stock Market](10dabebb808a5f7a.md) — `10dabebb808a5f7a` — SPY 1d — blocked: 2027-01-01: The rule needs a five-day closing low plus an IBS-below-0.25 filter; the only IBS block (range_band_ibs) also requires a band lookback and range multiple that the claim does not give, and defaults.py has no defaults for them.
+- [Five Algorithmic Trading Strategies for the Stock Market](21d287080f1fc529.md) — `21d287080f1fc529` — SPY 1d — blocked: 2027-01-01: The quote defines the band from the 25-day average daily high-low range and the 10-day high minus that band, but gives no band multiplier; the only range_band_ibs block requires range_mult, and defaults.py has no default for it.
 - [Five Algorithmic Trading Strategies for the Stock Market](39f90a04c3c34b17.md) — `39f90a04c3c34b17` — n/a n/a — card only (no spec yet)
 - [Five Algorithmic Trading Strategies for the Stock Market](3bfa0ffafa0b7da3.md) — `3bfa0ffafa0b7da3` — n/a n/a — card only (no spec yet)
 - [Five Algorithmic Trading Strategies for the Stock Market](8427e9ff6c19bebb.md) — `8427e9ff6c19bebb` — n/a n/a — card only (no spec yet)
@@ -3473,12 +3709,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Quantified Strategies on LinkedIn: Backtested Trading Strategies](ce4f00fcd92d4b49.md) — `ce4f00fcd92d4b49` — SPY n/a — card only (no spec yet)
 - [Quantified Strategies on LinkedIn: Backtested Trading Strategies](fb4046923a522d1a.md) — `fb4046923a522d1a` — n/a n/a — card only (no spec yet)
 - [RSI 30 50 Strategy for Beginners](5b828b053d2412db.md) — `5b828b053d2412db` — n/a n/a — card only (no spec yet)
-- [RSI 30 50 Strategy for Beginners](5eefad30b483a2a2.md) — `5eefad30b483a2a2` — SPY 1d — blocked: The stored quote stops after "Once you get confirmation, enter long" and "When To Sell"; it gives neither the confirmation trigger nor the exit rule, so no executable entry or exit can be built.
+- [RSI 30 50 Strategy for Beginners](5eefad30b483a2a2.md) — `5eefad30b483a2a2` — SPY 1d — blocked: 2027-01-01: The stored quote stops after "Once you get confirmation, enter long" and "When To Sell"; it gives neither the confirmation trigger nor the exit rule, so no executable entry or exit can be built.
 - [RSI 30 50 Strategy for Beginners](6a607b827acf9223.md) — `6a607b827acf9223` — SPY daily — card only (no spec yet)
 - [RSI 30 50 Strategy for Beginners](7657426800a0259a.md) — `7657426800a0259a` — n/a daily — card only (no spec yet)
 - [RSI 30 50 Strategy for Beginners](7979c71b320594d5.md) — `7979c71b320594d5` — SPY daily — card only (no spec yet)
 - [RSI 30 50 Strategy for Beginners](abc8e1d75abae965.md) — `abc8e1d75abae965` — SPY daily — card only (no spec yet)
-- [RSI 30 50 Strategy for Beginners](f3a68dbb70375802.md) — `f3a68dbb70375802` — SPY 1d — blocked: The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default.
+- [RSI 30 50 Strategy for Beginners](f3a68dbb70375802.md) — `f3a68dbb70375802` — SPY 1d — blocked: 2027-01-01: The post states the 5-day RSI, 30 entry pullback, 50 exit and 200-day trend filter but leaves the entry confirmation trigger undefined; defaults.py has no confirmation default.
 - [RSI 30 50 Strategy for Beginners](f82dcc3485a776a2.md) — `f82dcc3485a776a2` — n/a daily — card only (no spec yet)
 - [Russell 2000 Death Cross Trading Strategy: Backtesting and Returns Analysis](109852462eec43bc.md) — `109852462eec43bc` — IWM daily — card only (no spec yet)
 - [Russell 2000 Death Cross Trading Strategy: Backtesting and Returns Analysis](327b72a734611e7b.md) — `327b72a734611e7b` — SPY n/a — card only (no spec yet)
@@ -3493,19 +3729,19 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Survivorship Free Momentum And Trend-Following Strategies](b60cb604ddbde0bf.md) — `b60cb604ddbde0bf` — n/a n/a — card only (no spec yet)
 - [Survivorship Free Momentum And Trend-Following Strategies](d92d796f4bd9ed22.md) — `d92d796f4bd9ed22` — n/a n/a — card only (no spec yet)
 - [Survivorship Free Momentum And Trend-Following Strategies](fd10a2f2310cbc87.md) — `fd10a2f2310cbc87` — n/a n/a — card only (no spec yet)
-- [Systematic Intraday Trend-Following Strategy](1247869344578033.md) — `1247869344578033` — SPY 1d — blocked: The post states the boundary inputs (average move from the open over the past 14 days, adjusted for overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
+- [Systematic Intraday Trend-Following Strategy](1247869344578033.md) — `1247869344578033` — SPY 1d — blocked: 2027-01-01: The post states the boundary inputs (average move from the open over the past 14 days, adjusted for overnight gaps) but defers the exact boundary formula and width to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - [Systematic Intraday Trend-Following Strategy](24719052c8dc93a2.md) — `24719052c8dc93a2` — n/a n/a — card only (no spec yet)
 - [Systematic Intraday Trend-Following Strategy](577931f5880c1c81.md) — `577931f5880c1c81` — SPY n/a — card only (no spec yet)
 - [Systematic Intraday Trend-Following Strategy](97fe0376689840a9.md) — `97fe0376689840a9` — SPY n/a — card only (no spec yet)
-- [Systematic Intraday Trend-Following Strategy](b5ef2243a76d7b93.md) — `b5ef2243a76d7b93` — SPY 1d — blocked: The same article rule as 1247869344578033: the boundary formula and width are deferred to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
+- [Systematic Intraday Trend-Following Strategy](b5ef2243a76d7b93.md) — `b5ef2243a76d7b93` — SPY 1d — blocked: 2027-01-01: The same article rule as 1247869344578033: the boundary formula and width are deferred to code, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - [Systematic Intraday Trend-Following Strategy](e9fa998418529f3b.md) — `e9fa998418529f3b` — n/a n/a — card only (no spec yet)
-- [Systematic Intraday Trend-Following Strategy](f63337e73d146b44.md) — `f63337e73d146b44` — SPY 1d — blocked: The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
+- [Systematic Intraday Trend-Following Strategy](f63337e73d146b44.md) — `f63337e73d146b44` — SPY 1d — blocked: 2027-01-01: The post defers the Lower Boundary formula and width to code and gives no numeric rule for the volatility-based position sizing, and the hourly VWAP stop and semi-hourly intraday execution have no engine block or stored rule detail.
 - [The 10 Best Candlestick Patterns - Ranked by Data](1f1996753d237ae7.md) — `1f1996753d237ae7` — n/a n/a — card only (no spec yet)
 - [The 10 Best Candlestick Patterns - Ranked by Data](603d687f202760de.md) — `603d687f202760de` — n/a n/a — card only (no spec yet)
 - [The 10 Best Candlestick Patterns - Ranked by Data](b227f4951778bc66.md) — `b227f4951778bc66` — SPY daily — card only (no spec yet)
 - [The 10 Best Candlestick Patterns - Ranked by Data](ca4004d9cacca8eb.md) — `ca4004d9cacca8eb` — n/a n/a — card only (no spec yet)
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1d1923f7bbd3860d.md) — `1d1923f7bbd3860d` — QQQ 1d — 521 trades, profit factor 0.81 (5 bp) / 0.88 (2 bp)
-- [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1f566cb1bc01b34c.md) — `1f566cb1bc01b34c` — GLD 1d — blocked: The 15-day Choppiness Index block now exists, but the stored quote states no exit, stop or target; its exit_rule field is context-filled from a different Monday-close strategy, so the rule cannot run without guessing an exit.
+- [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](1f566cb1bc01b34c.md) — `1f566cb1bc01b34c` — GLD 1d — blocked: 2027-01-01: The 15-day Choppiness Index block now exists, but the stored quote states no exit, stop or target; its exit_rule field is context-filled from a different Monday-close strategy, so the rule cannot run without guessing an exit.
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](26d5c0d8ef27f1b8.md) — `26d5c0d8ef27f1b8` — GLD 1d — 419 trades, profit factor 0.82 (5 bp) / 0.91 (2 bp)
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](270561dd4374ec45.md) — `270561dd4374ec45` — n/a n/a — card only (no spec yet)
 - [The 7 Best Algo Trading Strategies for Beginners to Build a Portfolio of Strategies](29b73658e9e91d5b.md) — `29b73658e9e91d5b` — n/a daily — card only (no spec yet)
@@ -3624,7 +3860,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](202a84d56725f02e.md) — `202a84d56725f02e` — QQQ, PLTR n/a — card only (no spec yet)
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](2e3e554e5f155d17.md) — `2e3e554e5f155d17` — QQQ n/a — card only (no spec yet)
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](3b1c0d2ae5308ac6.md) — `3b1c0d2ae5308ac6` — QQQ n/a — card only (no spec yet)
-- [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](4201b14f9a181383.md) — `4201b14f9a181383` — QQQ 1d — blocked: The stored quote gives the Williams %R(2) entry below -90 at the close but cuts off at "Exit: Sell when either:" with no exit conditions, stop, or other threshold.
+- [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](4201b14f9a181383.md) — `4201b14f9a181383` — QQQ 1d — blocked: 2027-01-01: The stored quote gives the Williams %R(2) entry below -90 at the close but cuts off at "Exit: Sell when either:" with no exit conditions, stop, or other threshold.
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](96b7822e39b7527c.md) — `96b7822e39b7527c` — QQQ n/a — card only (no spec yet)
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](9dae3f8042a8c7ad.md) — `9dae3f8042a8c7ad` — QQQ, PLTR n/a — card only (no spec yet)
 - [We Tested Williams %R on All Nasdaq-100 Stocks: These 10 Worked Best](c900b14302c9e0d1.md) — `c900b14302c9e0d1` — QQQ n/a — card only (no spec yet)
@@ -3646,20 +3882,20 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [What Are Maximum Adverse Excursion (MAE) and Maximum Favorable Excursion (MFE)?](ebb492e3bf9c1a01.md) — `ebb492e3bf9c1a01` — n/a n/a — card only (no spec yet)
 - [What Happens to Stocks When They Are Added to the Nasdaq-100?](12cfa0e940fe2a56.md) — `12cfa0e940fe2a56` — QQQ n/a — card only (no spec yet)
 - [What Happens to Stocks When They Are Added to the Nasdaq-100?](39452a039c90ede7.md) — `39452a039c90ede7` — QQQ n/a — card only (no spec yet)
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](4780868ba7dbd38f.md) — `4780868ba7dbd38f` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](5480611e380b8a47.md) — `5480611e380b8a47` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](5f20080ff1a1c2b7.md) — `5f20080ff1a1c2b7` — QQQ 1d — blocked: The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily bars.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](4780868ba7dbd38f.md) — `4780868ba7dbd38f` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](5480611e380b8a47.md) — `5480611e380b8a47` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](5f20080ff1a1c2b7.md) — `5f20080ff1a1c2b7` — QQQ 1d — blocked: 2027-01-01: The article tests pre-inclusion entries 1 to 21 days before inclusion using Norgate historical constituents, but the repo stores no per-row additions calendar or added/delisted constituent daily bars.
 - [What Happens to Stocks When They Are Added to the Nasdaq-100?](6ce756d5e18a9b8f.md) — `6ce756d5e18a9b8f` — QQQ daily — card only (no spec yet)
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](87b46f83d5bd132c.md) — `87b46f83d5bd132c` — QQQ 1d — blocked: The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration), but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](981f993b53252bfe.md) — `981f993b53252bfe` — QQQ 1d — blocked: The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](9ba4ba09b0d19c74.md) — `9ba4ba09b0d19c74` — QQQ 1d — blocked: The quote states a 5-day hold after inclusion and the context gives the entry rules, but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](9e94d679be19444a.md) — `9e94d679be19444a` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](a35d814ba5f974b0.md) — `a35d814ba5f974b0` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c439e3fd426bb635.md) — `c439e3fd426bb635` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c92189cd56c7c913.md) — `c92189cd56c7c913` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c9603be479c5e50b.md) — `c9603be479c5e50b` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](d8c56c6818576de2.md) — `d8c56c6818576de2` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
-- [What Happens to Stocks When They Are Added to the Nasdaq-100?](e08e3495d4b7ad87.md) — `e08e3495d4b7ad87` — QQQ 1d — blocked: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](87b46f83d5bd132c.md) — `87b46f83d5bd132c` — QQQ 1d — blocked: 2027-01-01: The post gives the post-inclusion entry rules and tests 1-21 day holds (with a 5-day illustration), but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](981f993b53252bfe.md) — `981f993b53252bfe` — QQQ 1d — blocked: 2027-01-01: The post says to buy an added stock at the next open and sell at the close of day N, testing 1-21 days, but no historical Nasdaq-100 additions calendar or added/delisted constituent bars are stored.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](9ba4ba09b0d19c74.md) — `9ba4ba09b0d19c74` — QQQ 1d — blocked: 2027-01-01: The quote states a 5-day hold after inclusion and the context gives the entry rules, but the required historical Nasdaq-100 additions calendar and added/delisted constituent bars are not stored.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](9e94d679be19444a.md) — `9e94d679be19444a` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](a35d814ba5f974b0.md) — `a35d814ba5f974b0` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c439e3fd426bb635.md) — `c439e3fd426bb635` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c92189cd56c7c913.md) — `c92189cd56c7c913` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](c9603be479c5e50b.md) — `c9603be479c5e50b` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](d8c56c6818576de2.md) — `d8c56c6818576de2` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
+- [What Happens to Stocks When They Are Added to the Nasdaq-100?](e08e3495d4b7ad87.md) — `e08e3495d4b7ad87` — QQQ 1d — blocked: 2027-01-01: The article tests entry points from 1 to 21 trading days before Nasdaq-100 inclusion using Norgate historical constituents, but the repo has no per-row additions calendar or daily bars for added/delisted constituents.
 - [What Is the Best RSI Oversold Level? We Tested 1 Through 50](070a4f933a35ffed.md) — `070a4f933a35ffed` — SPY 1d — 306 trades, profit factor 0.92 (5 bp) / 1.06 (2 bp)
 - [What Is the Best RSI Oversold Level? We Tested 1 Through 50](14d51901eb1d09e8.md) — `14d51901eb1d09e8` — SPY daily — card only (no spec yet)
 - [What Is the Best RSI Oversold Level? We Tested 1 Through 50](1a91e32df2505728.md) — `1a91e32df2505728` — n/a n/a — card only (no spec yet)
@@ -3686,7 +3922,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Mean Reversion Trading Strategy That Works (86.84% Winning Rate)](72aa7f42e88b0d5f.md) — `72aa7f42e88b0d5f` — SPY 1d — 47 trades, profit factor 4.17 (5 bp) / 4.50 (2 bp)
 - [Mean Reversion Trading Strategy That Works (86.84% Winning Rate) — QQQ variant](fb76e13f78f9c2d1.md) — `fb76e13f78f9c2d1` — QQQ 1d — 45 trades, profit factor 3.65 (5 bp) / 3.91 (2 bp)
 
-## Simple Swing Trading (119)
+## Simple Swing Trading (148)
 
 - [+12% YTD! BTFD Bot Update New AI Models + Real  Money Results](114cd58a8cf8bd9d.md) — `114cd58a8cf8bd9d` — n/a n/a — card only (no spec yet)
 - [+12% YTD! BTFD Bot Update New AI Models + Real  Money Results](21cc5dbba5424b49.md) — `21cc5dbba5424b49` — n/a n/a — card only (no spec yet)
@@ -3720,6 +3956,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Are Stocks Oversold Enough to Buy the Dip? (BTFD Bot Signals)](9cb3687361a47db3.md) — `9cb3687361a47db3` — n/a n/a — card only (no spec yet)
 - [Are Stocks Oversold Enough to Buy the Dip? (BTFD Bot Signals)](aadd6018b5d87340.md) — `aadd6018b5d87340` — n/a n/a — card only (no spec yet)
 - [Are Stocks Oversold Enough to Buy the Dip? (BTFD Bot Signals)](d1d7d4ac42534418.md) — `d1d7d4ac42534418` — NVDA n/a — card only (no spec yet)
+- [BDC at Historic Lows: Are They a Buy Here? 26 Year Backtest!](8aa8702222054f28.md) — `8aa8702222054f28` — n/a n/a — card only (no spec yet)
+- [BDC at Historic Lows: Are They a Buy Here? 26 Year Backtest!](d38856564aaf5467.md) — `d38856564aaf5467` — n/a n/a — card only (no spec yet)
 - [Do BTFD Bot Signals Work   1 Month Review](002e5488e0d4cd3a.md) — `002e5488e0d4cd3a` — n/a n/a — card only (no spec yet)
 - [Do BTFD Bot Signals Work   1 Month Review](194ca07a502f8028.md) — `194ca07a502f8028` — n/a daily — card only (no spec yet)
 - [Do BTFD Bot Signals Work   1 Month Review](35e6562a201a06bb.md) — `35e6562a201a06bb` — n/a n/a — card only (no spec yet)
@@ -3729,6 +3967,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Do BTFD Bot Signals Work   1 Month Review](da9f95ac730bc869.md) — `da9f95ac730bc869` — n/a daily — card only (no spec yet)
 - [Do BTFD Bot Signals Work   1 Month Review](efc55b29d952a68b.md) — `efc55b29d952a68b` — n/a n/a — card only (no spec yet)
 - [Do BTFD Bot Signals Work   1 Month Review](fdcf4fbbe5e0a862.md) — `fdcf4fbbe5e0a862` — n/a n/a — card only (no spec yet)
+- [Does the Williams True Seasonal Index Work? Are Stock Prices Seasonal?](010912567c7746c0.md) — `010912567c7746c0` — n/a n/a — card only (no spec yet)
+- [Does the Williams True Seasonal Index Work? Are Stock Prices Seasonal?](7e969351aae970a7.md) — `7e969351aae970a7` — n/a n/a — card only (no spec yet)
+- [Does the Williams True Seasonal Index Work? Are Stock Prices Seasonal?](c220518e14f12325.md) — `c220518e14f12325` — n/a daily — card only (no spec yet)
+- [Does the Williams True Seasonal Index Work? Are Stock Prices Seasonal?](c8d3f1a57db7c754.md) — `c8d3f1a57db7c754` — n/a n/a — card only (no spec yet)
+- [Does the Williams True Seasonal Index Work? Are Stock Prices Seasonal?](d1dbdd289892ca0a.md) — `d1dbdd289892ca0a` — n/a n/a — card only (no spec yet)
 - [Find Undervalued UK Dividend Stocks (for FREE)](690c5a21a0d74aa1.md) — `690c5a21a0d74aa1` — n/a n/a — card only (no spec yet)
 - [Find Undervalued UK Dividend Stocks (for FREE)](ba0d1242a0ee6a73.md) — `ba0d1242a0ee6a73` — n/a n/a — card only (no spec yet)
 - [Find Undervalued UK Dividend Stocks (for FREE)](c2c2121d80d19242.md) — `c2c2121d80d19242` — n/a n/a — card only (no spec yet)
@@ -3783,6 +4026,28 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Market Meltdown!!! Buy The Dip?](ce123d8ce051d5a2.md) — `ce123d8ce051d5a2` — QQQ n/a — card only (no spec yet)
 - [Market Meltdown!!! Buy The Dip?](d0c846ef68aa25fe.md) — `d0c846ef68aa25fe` — n/a n/a — card only (no spec yet)
 - [Market Meltdown!!! Buy The Dip?](fa4e925b7250ca47.md) — `fa4e925b7250ca47` — n/a n/a — card only (no spec yet)
+- [My Super Oversold Strategy is now a Pine Script](480a6fc57fa6838a.md) — `480a6fc57fa6838a` — n/a n/a — card only (no spec yet)
+- [My Super Oversold Strategy is now a Pine Script](a7641554d1842169.md) — `a7641554d1842169` — n/a n/a — card only (no spec yet)
+- [My Super Oversold Strategy is now a Pine Script](ad1d408db007d5e7.md) — `ad1d408db007d5e7` — n/a n/a — card only (no spec yet)
+- [My Super Oversold Strategy is now a Pine Script](af2c81c99ee59f03.md) — `af2c81c99ee59f03` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](0186ff174fb9ca6d.md) — `0186ff174fb9ca6d` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](2cf0b092ad64cae7.md) — `2cf0b092ad64cae7` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](5560e9c782bc7e1f.md) — `5560e9c782bc7e1f` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](78d920d194f8db1f.md) — `78d920d194f8db1f` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](898012d6cb437a62.md) — `898012d6cb437a62` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](a94789b7f84681f8.md) — `a94789b7f84681f8` — n/a n/a — card only (no spec yet)
+- [Noob Trader Reviews Failed Long Term Swing Trades](af092b0b11c103a1.md) — `af092b0b11c103a1` — n/a n/a — card only (no spec yet)
+- [SOXX Down 20%! Are Semis Oversold Enough Yet?](1e81a01beac63aaa.md) — `1e81a01beac63aaa` — SOXX n/a — card only (no spec yet)
+- [SOXX Down 20%! Are Semis Oversold Enough Yet?](3a1d062fa58c8962.md) — `3a1d062fa58c8962` — SOXX n/a — card only (no spec yet)
+- [SOXX Down 20%! Are Semis Oversold Enough Yet?](3d21a9b1c87b5ef6.md) — `3d21a9b1c87b5ef6` — SOXX n/a — card only (no spec yet)
+- [SOXX Down 20%! Are Semis Oversold Enough Yet?](534a79a0fc781701.md) — `534a79a0fc781701` — SOXX n/a — card only (no spec yet)
+- [SOXX Down 20%! Are Semis Oversold Enough Yet?](b5c2c58d240f1fe9.md) — `b5c2c58d240f1fe9` — SOXX n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](7caf64ec004de90c.md) — `7caf64ec004de90c` — n/a n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](92f808457adb63fc.md) — `92f808457adb63fc` — n/a n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](a2429b425bc5fe2c.md) — `a2429b425bc5fe2c` — n/a n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](b6f9b5ac60e5d083.md) — `b6f9b5ac60e5d083` — n/a n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](c6f4afe05ca53327.md) — `c6f4afe05ca53327` — n/a n/a — card only (no spec yet)
+- [The Swing Trades That Broke My 2 Year Win Streak](e31dadcbf8d0db4c.md) — `e31dadcbf8d0db4c` — n/a n/a — card only (no spec yet)
 - [Two Years of Swing Trading - My Results](12597ad6194e626c.md) — `12597ad6194e626c` — n/a daily — card only (no spec yet)
 - [Two Years of Swing Trading - My Results](16a381e0e67144b9.md) — `16a381e0e67144b9` — n/a n/a — card only (no spec yet)
 - [Two Years of Swing Trading - My Results](534a0d80e5f9c08e.md) — `534a0d80e5f9c08e` — n/a n/a — card only (no spec yet)
@@ -3808,7 +4073,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [What Happens If You Only Swing Trade Extreme Fear? (Backtest)](ee7720ce424ce9ca.md) — `ee7720ce424ce9ca` — n/a daily — card only (no spec yet)
 - [What Happens If You Only Swing Trade Extreme Fear? (Backtest)](fed4a8cc7df257d1.md) — `fed4a8cc7df257d1` — n/a daily — card only (no spec yet)
 
-## Swing Trading and Coffee (257)
+## Swing Trading and Coffee (358)
 
 - [**Big Money Just Picked Its AI Winner (Not Google) — My Gameplan**](4ed2e18b2259c010.md) — `4ed2e18b2259c010` — GOOGL n/a — card only (no spec yet)
 - [AI-Assisted Trading: TradingView vs thinkorswim vs STAC Charts](54183c679765b869.md) — `54183c679765b869` — n/a n/a — card only (no spec yet)
@@ -4015,11 +4280,67 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [🚨Market Reversal In Progress?🚨Watch These Levels Monday!](b5335da2456850b1.md) — `b5335da2456850b1` — BTC n/a — card only (no spec yet)
 - [🚨Market Reversal In Progress?🚨Watch These Levels Monday!](bbdf0e0baa19da1c.md) — `bbdf0e0baa19da1c` — n/a daily — card only (no spec yet)
 - [🚨Market Reversal In Progress?🚨Watch These Levels Monday!](d493fc19a5e7e890.md) — `d493fc19a5e7e890` — n/a n/a — card only (no spec yet)
+- [🚨Market Short Squeeze Starting - Don't Trust it Yet🚨](5cfb98b18786d6d0.md) — `5cfb98b18786d6d0` — n/a n/a — card only (no spec yet)
+- [🚨Market Short Squeeze Starting - Don't Trust it Yet🚨](6c1ea8ddbed587a2.md) — `6c1ea8ddbed587a2` — NVDA n/a — card only (no spec yet)
+- [🚨Market Short Squeeze Starting - Don't Trust it Yet🚨](fe6570e4f7adc36c.md) — `fe6570e4f7adc36c` — META n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](6b92a1ee8757fcf2.md) — `6b92a1ee8757fcf2` — MU n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](6f7caa2655bcd8c0.md) — `6f7caa2655bcd8c0` — MU daily — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](c8bd8c78104de885.md) — `c8bd8c78104de885` — MU n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](cabfc23ab9102ad8.md) — `cabfc23ab9102ad8` — NFLX n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](d7eb8b681250180b.md) — `d7eb8b681250180b` — MU n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](db5b84fca7cea622.md) — `db5b84fca7cea622` — MU n/a — card only (no spec yet)
+- [🚨Micron Earnings Will Set Up The Market For A Massive Run🚨](f95659016f77b19b.md) — `f95659016f77b19b` — MU n/a — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](3507a7ce95f9bae8.md) — `3507a7ce95f9bae8` — MU n/a — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](4a62fd7b4c04d207.md) — `4a62fd7b4c04d207` — TSLA n/a — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](5dbf40df5b3e97bf.md) — `5dbf40df5b3e97bf` — MU n/a — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](65eb1d5939b9d3bd.md) — `65eb1d5939b9d3bd` — MU daily — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](70bf5e21e6470c6b.md) — `70bf5e21e6470c6b` — MU daily — card only (no spec yet)
+- [🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨](a9a7bc6a40cc6f89.md) — `a9a7bc6a40cc6f89` — MU n/a — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](08c72332a829b931.md) — `08c72332a829b931` — n/a daily — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](43b9773f95478f36.md) — `43b9773f95478f36` — n/a daily — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](5488b53f7dd54c0d.md) — `5488b53f7dd54c0d` — n/a daily — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](63054bd540d365aa.md) — `63054bd540d365aa` — n/a daily — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](72ef9ab1b87e9445.md) — `72ef9ab1b87e9445` — n/a n/a — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](7de5cb66a4b9698d.md) — `7de5cb66a4b9698d` — MSCI n/a — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](959419e427f464eb.md) — `959419e427f464eb` — n/a n/a — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](9fdb86059cd1985a.md) — `9fdb86059cd1985a` — n/a n/a — card only (no spec yet)
+- [🚨Morgan Stanley Says the Bottom Is In. Here's What I'm Buying🚨](c24465aafabf0ab2.md) — `c24465aafabf0ab2` — n/a daily — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](28d30c29735f076a.md) — `28d30c29735f076a` — n/a n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](2e4b3953f6cf977d.md) — `2e4b3953f6cf977d` — n/a n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](48a5eefc2924ec5f.md) — `48a5eefc2924ec5f` — n/a n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](4daf30a6a9ab9e02.md) — `4daf30a6a9ab9e02` — n/a n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](7c718aa317c16de0.md) — `7c718aa317c16de0` — n/a n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](801a5b21fdd85fa1.md) — `801a5b21fdd85fa1` — MSFT n/a — card only (no spec yet)
+- [🚨Next Week Could Shock Us All🚨Watch These Levels !](dec063c5a377b0a6.md) — `dec063c5a377b0a6` — n/a daily — card only (no spec yet)
 - [🚨NSA + OpenAI Just Tanked Bitcoin – Here’s Why I Bought the Dip🚨](14492781f81878e3.md) — `14492781f81878e3` — BTC n/a — card only (no spec yet)
 - [🚨NSA + OpenAI Just Tanked Bitcoin – Here’s Why I Bought the Dip🚨](2d6f3de7efe8e34e.md) — `2d6f3de7efe8e34e` — BTC n/a — card only (no spec yet)
 - [🚨NSA + OpenAI Just Tanked Bitcoin – Here’s Why I Bought the Dip🚨](8ee7c1a85509580c.md) — `8ee7c1a85509580c` — BTC n/a — card only (no spec yet)
 - [🚨NSA + OpenAI Just Tanked Bitcoin – Here’s Why I Bought the Dip🚨](b3d7d8d06b78d23f.md) — `b3d7d8d06b78d23f` — BTC n/a — card only (no spec yet)
 - [🚨NSA + OpenAI Just Tanked Bitcoin – Here’s Why I Bought the Dip🚨](ebb7cf0d67ed30b4.md) — `ebb7cf0d67ed30b4` — BTC weekly — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](0b7f48748db730a0.md) — `0b7f48748db730a0` — NVDA n/a — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](3053c18f9faba36d.md) — `3053c18f9faba36d` — NVDA n/a — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](5a36e5b4b3af72cb.md) — `5a36e5b4b3af72cb` — NVDA daily — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](6fa70bd3747baa6a.md) — `6fa70bd3747baa6a` — NFLX daily — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](7bc4f844407073ba.md) — `7bc4f844407073ba` — NVDA n/a — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](866c8689c00adc25.md) — `866c8689c00adc25` — NVDA n/a — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](92a801ae2be3aaad.md) — `92a801ae2be3aaad` — NVDA n/a — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](c2233ec45f3f1f44.md) — `c2233ec45f3f1f44` — MU daily — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](c888a32d75089e10.md) — `c888a32d75089e10` — NVDA daily — card only (no spec yet)
+- [🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨](c89b170bb142e017.md) — `c89b170bb142e017` — NVDA n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](0658d2130cce5a5e.md) — `0658d2130cce5a5e` — NVDA n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](3fa5da83c12ecf48.md) — `3fa5da83c12ecf48` — NVDA n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](4541ddff60535c02.md) — `4541ddff60535c02` — NVDA n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](6285c8bd56f7e963.md) — `6285c8bd56f7e963` — GOOGL n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](dea5cc36e2518805.md) — `dea5cc36e2518805` — AMD n/a — card only (no spec yet)
+- [🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨](ded8c397873f491a.md) — `ded8c397873f491a` — NVDA n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](27db945117114af4.md) — `27db945117114af4` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](47bdff18530e6b3e.md) — `47bdff18530e6b3e` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](4ef0e53470495ae9.md) — `4ef0e53470495ae9` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](96f338f4b0356717.md) — `96f338f4b0356717` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](b0d0e1a18a37ef2e.md) — `b0d0e1a18a37ef2e` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](b2d6d17066a1e0e4.md) — `b2d6d17066a1e0e4` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](f0a3d385f6835948.md) — `f0a3d385f6835948` — n/a n/a — card only (no spec yet)
+- [🚨Retail Just Got Trapped - Watch These Levels Monday !🚨](ffa5148fad24e100.md) — `ffa5148fad24e100` — n/a daily — card only (no spec yet)
 - [🚨Santa Rally Starts Next Week — But Chips Just Flashed a Warning🚨](075e837d4d2a4636.md) — `075e837d4d2a4636` — n/a n/a — card only (no spec yet)
 - [🚨Santa Rally Starts Next Week — But Chips Just Flashed a Warning🚨](0e899b25ed75a1a6.md) — `0e899b25ed75a1a6` — n/a n/a — card only (no spec yet)
 - [🚨Santa Rally Starts Next Week — But Chips Just Flashed a Warning🚨](123c0fa42d6fbd5e.md) — `123c0fa42d6fbd5e` — VST daily — card only (no spec yet)
@@ -4047,6 +4368,33 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [🚨SpaceX's Own Partner Just Backed ASTS🚨](b44556512e7dad55.md) — `b44556512e7dad55` — BTC daily — card only (no spec yet)
 - [🚨SpaceX's Own Partner Just Backed ASTS🚨](eba7f6935c0e1b77.md) — `eba7f6935c0e1b77` — n/a n/a — card only (no spec yet)
 - [🚨SpaceX's Own Partner Just Backed ASTS🚨](ec1b49dae1b2eff9.md) — `ec1b49dae1b2eff9` — n/a n/a — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](2ce8bf1a37c7ad08.md) — `2ce8bf1a37c7ad08` — n/a daily — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](6ad0745a846e9e38.md) — `6ad0745a846e9e38` — n/a daily — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](844c3036afc52000.md) — `844c3036afc52000` — n/a n/a — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](b221f954afe37650.md) — `b221f954afe37650` — n/a n/a — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](dc97b97ff5d542e4.md) — `dc97b97ff5d542e4` — n/a n/a — card only (no spec yet)
+- [🚨The $2.9 Trillion Day Wall Street Didn't See Coming🚨How I'm Trading This](e88ca0c1e3a7d4d7.md) — `e88ca0c1e3a7d4d7` — SPY daily — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](07498c2dd6cc554a.md) — `07498c2dd6cc554a` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](27eb6fb39d4d97ec.md) — `27eb6fb39d4d97ec` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](2b96a59891b0f82f.md) — `2b96a59891b0f82f` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](3eec5a51f91bcb77.md) — `3eec5a51f91bcb77` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](5bd8f5c2ec9a5185.md) — `5bd8f5c2ec9a5185` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](61cdb4b796d7769e.md) — `61cdb4b796d7769e` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](ba90fbb646fe1cc2.md) — `ba90fbb646fe1cc2` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](c2db5e703ea683c5.md) — `c2db5e703ea683c5` — n/a n/a — card only (no spec yet)
+- [🚨The Market Took 4 Hits Last Week - Start of Another Top?🚨](e26745be395217c4.md) — `e26745be395217c4` — NVDA n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](00bca8a6bfbd9731.md) — `00bca8a6bfbd9731` — MSFT n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](1482805cb7d978e5.md) — `1482805cb7d978e5` — MSFT daily — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](1a865796c051bd86.md) — `1a865796c051bd86` — AMZN n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](43c361085c5f6f53.md) — `43c361085c5f6f53` — n/a n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](6b04422d599eb0e6.md) — `6b04422d599eb0e6` — n/a n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](981137d1c78d2555.md) — `981137d1c78d2555` — MSFT n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](9b941020c591040b.md) — `9b941020c591040b` — n/a n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](9d05994d54dd9050.md) — `9d05994d54dd9050` — AMZN n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](aa9001bf5b0d5915.md) — `aa9001bf5b0d5915` — n/a daily — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](b620d17127662fd3.md) — `b620d17127662fd3` — n/a n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](e495f596e4bcee42.md) — `e495f596e4bcee42` — n/a n/a — card only (no spec yet)
+- [🚨This Market is Showing Weakness🚨Here's What I'm Doing..](edaa755972881be2.md) — `edaa755972881be2` — n/a n/a — card only (no spec yet)
 - [🚨This Market is Still Setting Up For a Big Move🚨Do This..](1b625c6109123325.md) — `1b625c6109123325` — n/a n/a — card only (no spec yet)
 - [🚨This Market is Still Setting Up For a Big Move🚨Do This..](467cf4cb1dff14c3.md) — `467cf4cb1dff14c3` — n/a n/a — card only (no spec yet)
 - [🚨This Market is Still Setting Up For a Big Move🚨Do This..](4e3b1934474bf9d1.md) — `4e3b1934474bf9d1` — n/a n/a — card only (no spec yet)
@@ -4067,6 +4415,24 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [🚨Tom Lee Says Buy, Citadel Says Wait 🚨Here's The Gameplan](dbe49a54820291ec.md) — `dbe49a54820291ec` — n/a n/a — card only (no spec yet)
 - [🚨Tom Lee Says Buy, Citadel Says Wait 🚨Here's The Gameplan](e2029641f15bd861.md) — `e2029641f15bd861` — n/a n/a — card only (no spec yet)
 - [🚨Tom Lee Says Buy, Citadel Says Wait 🚨Here's The Gameplan](fedd17034ab56797.md) — `fedd17034ab56797` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](288acd2f7c794aca.md) — `288acd2f7c794aca` — BTC n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](32f7270c89ed5e5d.md) — `32f7270c89ed5e5d` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](36eb37a94418c209.md) — `36eb37a94418c209` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](3882150c43f35992.md) — `3882150c43f35992` — BTC n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](4d5ff402b880d8e6.md) — `4d5ff402b880d8e6` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](641e80283d7ee2a9.md) — `641e80283d7ee2a9` — AMD n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](6434f1139f54ae5a.md) — `6434f1139f54ae5a` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](6c7a5799c5c42e43.md) — `6c7a5799c5c42e43` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](9444fccb54e1a440.md) — `9444fccb54e1a440` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](b3642218e0c29437.md) — `b3642218e0c29437` — n/a daily — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](c56baacfcdee0106.md) — `c56baacfcdee0106` — GOLD n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](d2b2a778ccfdc3f4.md) — `d2b2a778ccfdc3f4` — n/a n/a — card only (no spec yet)
+- [🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨](f40840d017889b90.md) — `f40840d017889b90` — NVDA n/a — card only (no spec yet)
+- [🚨Why I'm Getting Aggressive After Tomorrow's Fed🚨](462e724f38aef8ec.md) — `462e724f38aef8ec` — n/a daily — card only (no spec yet)
+- [🚨Why I'm Getting Aggressive After Tomorrow's Fed🚨](53cb4a8a1b658987.md) — `53cb4a8a1b658987` — n/a n/a — card only (no spec yet)
+- [🚨Why I'm Getting Aggressive After Tomorrow's Fed🚨](66df6b223893e026.md) — `66df6b223893e026` — n/a n/a — card only (no spec yet)
+- [🚨Why I'm Getting Aggressive After Tomorrow's Fed🚨](71ee7c20f55d205e.md) — `71ee7c20f55d205e` — n/a n/a — card only (no spec yet)
+- [🚨Why I'm Getting Aggressive After Tomorrow's Fed🚨](cd1c8c6136f180fd.md) — `cd1c8c6136f180fd` — n/a n/a — card only (no spec yet)
 
 ## The Algorithmic Advantage (360)
 
@@ -4431,8 +4797,62 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [What a Backtest is Really For!](f09740f3c3260a66.md) — `f09740f3c3260a66` — n/a n/a — card only (no spec yet)
 - [What a Backtest is Really For!](f11be2a62cf2f733.md) — `f11be2a62cf2f733` — n/a n/a — card only (no spec yet)
 
-## The Inner Circle Trader (2290)
+## The Inner Circle Trader (2389)
 
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](0f91c6a89569111b.md) — `0f91c6a89569111b` — EURUSD, NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](16274ddfd9504837.md) — `16274ddfd9504837` — GOLD n/a — card only (no spec yet)
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](65782f5b88a07018.md) — `65782f5b88a07018` — EURUSD, NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](80aaaff0153bbe5b.md) — `80aaaff0153bbe5b` — EURUSD, NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](ef530498a125f55d.md) — `ef530498a125f55d` — EURUSD, NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - EurUsd & NQ Futures June 11, 2025](ef6da03165e35f75.md) — `ef6da03165e35f75` — EURUSD, NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](28fb3137cb37a9f5.md) — `28fb3137cb37a9f5` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](34299c824b7b983f.md) — `34299c824b7b983f` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](4117b7428b50a4c4.md) — `4117b7428b50a4c4` — n/a daily — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](689f408f9c869a67.md) — `689f408f9c869a67` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](8c39818a2a1b2600.md) — `8c39818a2a1b2600` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](ab061365b40558a9.md) — `ab061365b40558a9` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](b919cef3ec8cbf27.md) — `b919cef3ec8cbf27` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](bfbcca0a7eed1f92.md) — `bfbcca0a7eed1f92` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](cb2dad92f4eda894.md) — `cb2dad92f4eda894` — n/a daily — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](d3d581bb2e91bd8d.md) — `d3d581bb2e91bd8d` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](daf0002f8625a0c9.md) — `daf0002f8625a0c9` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](de183ca9f5bce3a1.md) — `de183ca9f5bce3a1` — n/a daily — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](e1980ffa004dcdf4.md) — `e1980ffa004dcdf4` — n/a n/a — card only (no spec yet)
+- [2025 Lecture Series - Keys To Success In Troubled Markets June 16, 2025](fe9633aa1d2364c2.md) — `fe9633aa1d2364c2` — QQQ daily — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](3af5634ce364b8c2.md) — `3af5634ce364b8c2` — NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](3b7429484ad1577f.md) — `3b7429484ad1577f` — NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](7ab10834d4188b51.md) — `7ab10834d4188b51` — NQ daily — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](ab06ebc0a46ab6fd.md) — `ab06ebc0a46ab6fd` — NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](dd3d703bb833533e.md) — `dd3d703bb833533e` — NQ n/a — card only (no spec yet)
+- [2025 Lecture Series - NQ Review May 29, 2025](df3fe010fa764915.md) — `df3fe010fa764915` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](2566f3f6e5f4986a.md) — `2566f3f6e5f4986a` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](3c2de048e7c95e15.md) — `3c2de048e7c95e15` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](53307ea02d7dbba9.md) — `53307ea02d7dbba9` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](60c3a73495b0a680.md) — `60c3a73495b0a680` — n/a 1h — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](6292ef9862be2ad7.md) — `6292ef9862be2ad7` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](658dc08166a3f341.md) — `658dc08166a3f341` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](68d087f5b7c87f49.md) — `68d087f5b7c87f49` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](7b4eda726c695172.md) — `7b4eda726c695172` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](acc5edb3bf39c1e9.md) — `acc5edb3bf39c1e9` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](af920750512bd529.md) — `af920750512bd529` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](c89fad5cffce89ba.md) — `c89fad5cffce89ba` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](cec13731b6dc03e0.md) — `cec13731b6dc03e0` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](d14946ee801f9c96.md) — `d14946ee801f9c96` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](de6c46817b774726.md) — `de6c46817b774726` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Daily High To Low June 21, 2025](ed8a7d3fa647b5aa.md) — `ed8a7d3fa647b5aa` — n/a daily — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](0c920af69bf9209f.md) — `0c920af69bf9209f` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](16ae8591e66a861f.md) — `16ae8591e66a861f` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](1ae1ff977b2fb4a0.md) — `1ae1ff977b2fb4a0` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](241e183b56470288.md) — `241e183b56470288` — EURUSD weekly — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](49c57551cd4d10e3.md) — `49c57551cd4d10e3` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](54be1569cf8f6829.md) — `54be1569cf8f6829` — EURUSD weekly — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](597c71fd609a470e.md) — `597c71fd609a470e` — DXY weekly — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](77252c6e68975f44.md) — `77252c6e68975f44` — EURUSD weekly — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](7e3ab2a60a055101.md) — `7e3ab2a60a055101` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](8062d37fa445b50e.md) — `8062d37fa445b50e` — EURUSD n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](9223c11792773afb.md) — `9223c11792773afb` — DXY n/a — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](c14eab1b9d7aec7f.md) — `c14eab1b9d7aec7f` — EURUSD 1h — card only (no spec yet)
+- [2025 Storytellers Series - Dollar & EurUsd June 05, 2025](e829ddf712172579.md) — `e829ddf712172579` — EURUSD n/a — card only (no spec yet)
 - [2025 Storytellers Series - NQ Futures June 05, 2025](03ecd333ebf44e7b.md) — `03ecd333ebf44e7b` — NQ daily — card only (no spec yet)
 - [2025 Storytellers Series - NQ Futures June 05, 2025](1e9afa7affa4695c.md) — `1e9afa7affa4695c` — NQ n/a — card only (no spec yet)
 - [2025 Storytellers Series - NQ Futures June 05, 2025](63ad270aba94a962.md) — `63ad270aba94a962` — NQ n/a — card only (no spec yet)
@@ -4442,6 +4862,28 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [2025 Storytellers Series - NQ Futures June 05, 2025](add2afeafb183f92.md) — `add2afeafb183f92` — NQ n/a — card only (no spec yet)
 - [2025 Storytellers Series - NQ Futures June 05, 2025](ca66643dd616df88.md) — `ca66643dd616df88` — NQ n/a — card only (no spec yet)
 - [2025 Storytellers Series - NQ Futures June 05, 2025](d8a1bb4db053dfff.md) — `d8a1bb4db053dfff` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](01507b1cc40755fb.md) — `01507b1cc40755fb` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](077d221366044136.md) — `077d221366044136` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](20ca3ac5b2945b16.md) — `20ca3ac5b2945b16` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](4339b80892c07808.md) — `4339b80892c07808` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](7c66ed42fbb2341c.md) — `7c66ed42fbb2341c` — NQ 1h — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](8463832b37616806.md) — `8463832b37616806` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](9fd1ad7f3635d229.md) — `9fd1ad7f3635d229` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](a1c16246df8e2f78.md) — `a1c16246df8e2f78` — NQ 1m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](cce5c93cd69f7210.md) — `cce5c93cd69f7210` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](d7c3701c8de83764.md) — `d7c3701c8de83764` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](f2e5af37da268cb7.md) — `f2e5af37da268cb7` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](f3e14e2ea547aeb4.md) — `f3e14e2ea547aeb4` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](f8f2ac1cd3c03a18.md) — `f8f2ac1cd3c03a18` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 02, 2025](fd2b3241001d7c6d.md) — `fd2b3241001d7c6d` — NQ 15m — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](173233ff72cf0508.md) — `173233ff72cf0508` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](3af301d8b8adfb88.md) — `3af301d8b8adfb88` — NQ 1h — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](812926fad67d17f3.md) — `812926fad67d17f3` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](8ccc6e191b723dd1.md) — `8ccc6e191b723dd1` — NQ n/a — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](af3ec8557d3147dc.md) — `af3ec8557d3147dc` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](b743a5bf502a5c43.md) — `b743a5bf502a5c43` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](f6515b83156716b7.md) — `f6515b83156716b7` — NQ daily — card only (no spec yet)
+- [2025 Storytellers Series - NQ Review June 04, 2025](fa9de8cae38ef60e.md) — `fa9de8cae38ef60e` — NQ n/a — card only (no spec yet)
 - [Advanced ICT Liquidity Concepts \ October 11, 2025](02a85511c2b2d051.md) — `02a85511c2b2d051` — n/a daily — card only (no spec yet)
 - [Advanced ICT Liquidity Concepts \ October 11, 2025](043e9f4457d294fe.md) — `043e9f4457d294fe` — n/a n/a — card only (no spec yet)
 - [Advanced ICT Liquidity Concepts \ October 11, 2025](081a12fa4586fe27.md) — `081a12fa4586fe27` — n/a n/a — card only (no spec yet)
@@ -4546,6 +4988,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Chain Of Custody Of Price With RTH ORG](de1590b2b737f6ed.md) — `de1590b2b737f6ed` — n/a daily — card only (no spec yet)
 - [Chain Of Custody Of Price With RTH ORG](e83cdc7d537cbbd3.md) — `e83cdc7d537cbbd3` — n/a daily — card only (no spec yet)
 - [Chain Of Custody Of Price With RTH ORG](edc0bc0df830b1f5.md) — `edc0bc0df830b1f5` — n/a daily — card only (no spec yet)
+- [Cooking breakfast and NQ...](0d8f2e2853fbd1bb.md) — `0d8f2e2853fbd1bb` — NQ n/a — card only (no spec yet)
+- [Cooking breakfast and NQ...](343a59f1b41752fa.md) — `343a59f1b41752fa` — NQ n/a — card only (no spec yet)
+- [Cooking breakfast and NQ...](b0651e33e4c554eb.md) — `b0651e33e4c554eb` — NQ n/a — card only (no spec yet)
+- [Cooking breakfast and NQ...](cdc70c4396e36989.md) — `cdc70c4396e36989` — NQ n/a — card only (no spec yet)
+- [Cooking breakfast and NQ...](ce6429f7be79bf85.md) — `ce6429f7be79bf85` — NQ n/a — card only (no spec yet)
+- [Cooking breakfast and NQ...](f184393452172551.md) — `f184393452172551` — NQ n/a — card only (no spec yet)
 - [Enigma FVG Projections & Protractions & Review \ June 27, 2026](05ccd86677596fd8.md) — `05ccd86677596fd8` — DXY daily — card only (no spec yet)
 - [Enigma FVG Projections & Protractions & Review \ June 27, 2026](0931a2ca3dac11df.md) — `0931a2ca3dac11df` — n/a n/a — card only (no spec yet)
 - [Enigma FVG Projections & Protractions & Review \ June 27, 2026](0d78e46c0bb3c6b6.md) — `0d78e46c0bb3c6b6` — n/a n/a — card only (no spec yet)
@@ -5918,7 +6366,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [NQ Futures Trade Review - July 20, 2026](513ac2dd067de6be.md) — `513ac2dd067de6be` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](66444c631b828490.md) — `66444c631b828490` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](736c1933b62cefcf.md) — `736c1933b62cefcf` — NQ n/a — card only (no spec yet)
-- [NQ Futures Trade Review - July 20, 2026](775eef2485eeb021.md) — `775eef2485eeb021` — QQQ n/a — blocked: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ.
+- [NQ Futures Trade Review - July 20, 2026](775eef2485eeb021.md) — `775eef2485eeb021` — QQQ n/a — blocked: 2027-01-01: The quote is hypothetical retrospective commentary with no stated chart timeframe or repeatable entry rule, and the title names NQ futures while the claim stores QQQ.
 - [NQ Futures Trade Review - July 20, 2026](7d568ae90fa124d8.md) — `7d568ae90fa124d8` — NQ n/a — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](85d331965dbde2fd.md) — `85d331965dbde2fd` — NQ 1h — card only (no spec yet)
 - [NQ Futures Trade Review - July 20, 2026](a854962c6ddbb226.md) — `a854962c6ddbb226` — NQ n/a — card only (no spec yet)
@@ -6024,7 +6472,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [NQ Trade Review & Deep Dive Into Price Delivery](4f860e8d9e218bc0.md) — `4f860e8d9e218bc0` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](50e6abdd5b09121a.md) — `50e6abdd5b09121a` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](50ef337762f55301.md) — `50ef337762f55301` — NQ n/a — card only (no spec yet)
-- [NQ Trade Review & Deep Dive Into Price Delivery](580589a7dfcb1b44.md) — `580589a7dfcb1b44` — NQ n/a — blocked: The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger.
+- [NQ Trade Review & Deep Dive Into Price Delivery](580589a7dfcb1b44.md) — `580589a7dfcb1b44` — NQ n/a — blocked: 2027-01-01: The stored context around the quote is discretionary trade-review commentary and states neither the chart timeframe nor a repeatable entry trigger.
 - [NQ Trade Review & Deep Dive Into Price Delivery](5877f3ce97ce009e.md) — `5877f3ce97ce009e` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](5cd6a908ffb0d3f3.md) — `5cd6a908ffb0d3f3` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6ad1d9a34457766d.md) — `6ad1d9a34457766d` — NQ daily — card only (no spec yet)
@@ -6034,7 +6482,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [NQ Trade Review & Deep Dive Into Price Delivery](6f17bcfe50bcb8b7.md) — `6f17bcfe50bcb8b7` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6faba73b61d96d5c.md) — `6faba73b61d96d5c` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](6fc4c14c71e8c94d.md) — `6fc4c14c71e8c94d` — NQ daily — card only (no spec yet)
-- [NQ Trade Review & Deep Dive Into Price Delivery](73e9d41f62ddd389.md) — `73e9d41f62ddd389` — NQ n/a — blocked: The stored context around the quote is discretionary trade-review commentary and states neither a chart timeframe nor a repeatable entry trigger; stored NQ intraday data is 1m only, with no 15m series.
+- [NQ Trade Review & Deep Dive Into Price Delivery](73e9d41f62ddd389.md) — `73e9d41f62ddd389` — NQ n/a — blocked: 2027-01-01: No chart timeframe is stated and the stored context is discretionary trade-review commentary with no repeatable entry trigger, stop or target; NQ 15m bars are now stored.
 - [NQ Trade Review & Deep Dive Into Price Delivery](79e5cf415fb271a7.md) — `79e5cf415fb271a7` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](7aa580c6988f1810.md) — `7aa580c6988f1810` — NQ n/a — card only (no spec yet)
 - [NQ Trade Review & Deep Dive Into Price Delivery](7cd8da93cd8a5b1f.md) — `7cd8da93cd8a5b1f` — NQ n/a — card only (no spec yet)
@@ -6521,6 +6969,13 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Trading All Time Highs and Disregarding TGIF](7a17447a444365ef.md) — `7a17447a444365ef` — n/a daily — card only (no spec yet)
 - [Trading All Time Highs and Disregarding TGIF](979b36237f7fb8a8.md) — `979b36237f7fb8a8` — n/a n/a — card only (no spec yet)
 - [Trading All Time Highs and Disregarding TGIF](b30451ff823830ca.md) — `b30451ff823830ca` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](0205b04cc4628e45.md) — `0205b04cc4628e45` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](757b9da33dd83a3b.md) — `757b9da33dd83a3b` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](c68d8a9604b81756.md) — `c68d8a9604b81756` — QQQ n/a — card only (no spec yet)
+- [Trading All Time Market Highs](e60c9741c92b3052.md) — `e60c9741c92b3052` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](efaf809af86816aa.md) — `efaf809af86816aa` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](f4e71423d47c1a1d.md) — `f4e71423d47c1a1d` — n/a n/a — card only (no spec yet)
+- [Trading All Time Market Highs](fa331759eed43e84.md) — `fa331759eed43e84` — n/a n/a — card only (no spec yet)
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](0442dd37d0042040.md) — `0442dd37d0042040` — n/a n/a — card only (no spec yet)
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](076c849e015a44ee.md) — `076c849e015a44ee` — n/a n/a — card only (no spec yet)
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](0bd84a127bce4096.md) — `0bd84a127bce4096` — n/a n/a — card only (no spec yet)
@@ -6543,6 +6998,16 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](daeb196012671f5a.md) — `daeb196012671f5a` — n/a n/a — card only (no spec yet)
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](de4d2257e91b7cd0.md) — `de4d2257e91b7cd0` — n/a n/a — card only (no spec yet)
 - [Trading Complex Opening Ranges With Fed Impact 07/14/2026](f83b6b0e2c6237bd.md) — `f83b6b0e2c6237bd` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](3a9eb0a22333e6e8.md) — `3a9eb0a22333e6e8` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](61fe89dfe03a8b44.md) — `61fe89dfe03a8b44` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](6d490cfdf27675fc.md) — `6d490cfdf27675fc` — n/a daily — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](83789f0e10e1a4dc.md) — `83789f0e10e1a4dc` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](87b56274d8c04e95.md) — `87b56274d8c04e95` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](a107b511b6cc22d6.md) — `a107b511b6cc22d6` — n/a n/a — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](a33e63c0c1783beb.md) — `a33e63c0c1783beb` — GOLD daily — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](bba06321988790e8.md) — `bba06321988790e8` — n/a daily — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](db088ff81c6fa91f.md) — `db088ff81c6fa91f` — n/a daily — card only (no spec yet)
+- [Trading FOMC Two Stage Delivery](f29eb58e93f38620.md) — `f29eb58e93f38620` — n/a daily — card only (no spec yet)
 - [Trading Friday Sellside Under 1st Presented FVG](07e1c987af87de58.md) — `07e1c987af87de58` — n/a n/a — card only (no spec yet)
 - [Trading Friday Sellside Under 1st Presented FVG](1feaedd914311781.md) — `1feaedd914311781` — n/a n/a — card only (no spec yet)
 - [Trading Friday Sellside Under 1st Presented FVG](303b99c0e63646d7.md) — `303b99c0e63646d7` — n/a n/a — card only (no spec yet)
@@ -6726,7 +7191,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 
 ## The Rumers (1869)
 
-- [2 Monster Trades. 1 Boring Strategy.](0ad769c4e05ddc45.md) — `0ad769c4e05ddc45` — ES n/a — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [2 Monster Trades. 1 Boring Strategy.](0ad769c4e05ddc45.md) — `0ad769c4e05ddc45` — ES n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [2 Monster Trades. 1 Boring Strategy.](0cfbc738ad467a58.md) — `0cfbc738ad467a58` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](0f32cd345447697c.md) — `0f32cd345447697c` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](23816e94e7420847.md) — `23816e94e7420847` — n/a n/a — card only (no spec yet)
@@ -6740,7 +7205,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [2 Monster Trades. 1 Boring Strategy.](6ebd493732022ca0.md) — `6ebd493732022ca0` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](926dfa4c4dd72aaa.md) — `926dfa4c4dd72aaa` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](9cdf8c9901653f34.md) — `9cdf8c9901653f34` — n/a n/a — card only (no spec yet)
-- [2 Monster Trades. 1 Boring Strategy.](c3533c6ccf4afa5a.md) — `c3533c6ccf4afa5a` — ES 1h — blocked: No stored ES intraday bars exist and the rule additionally requires 15m confirmation data, so the spec remains data-blocked.
+- [2 Monster Trades. 1 Boring Strategy.](c3533c6ccf4afa5a.md) — `c3533c6ccf4afa5a` — ES 1h — blocked: 2027-01-01: ES 1h and 15m bars are stored, but the claim gives no entry trigger, exit rule or numeric stop/target beyond "just below" and "previous high".
 - [2 Monster Trades. 1 Boring Strategy.](c972854fd60559be.md) — `c972854fd60559be` — n/a n/a — card only (no spec yet)
 - [2 Monster Trades. 1 Boring Strategy.](e963af1a359b1e53.md) — `e963af1a359b1e53` — n/a n/a — card only (no spec yet)
 - [2 Stupid Simple VWAP Trading Strategies](02ea48241db62835.md) — `02ea48241db62835` — n/a n/a — card only (no spec yet)
@@ -6842,10 +7307,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Are you getting smoked right at the open 😩#trading #swingtrading #daytrading](853a8e3d9e11e463.md) — `853a8e3d9e11e463` — n/a 5m — card only (no spec yet)
 - [Do you trade these flag patterns? #trading #daytrading #futurestrading](0834f5dcf9135502.md) — `0834f5dcf9135502` — n/a n/a — card only (no spec yet)
 - [Do you trade these flag patterns? #trading #daytrading #futurestrading](129f3b5a2dc4d6aa.md) — `129f3b5a2dc4d6aa` — n/a n/a — card only (no spec yet)
-- [Do you trade these flag patterns? #trading #daytrading #futurestrading](7265874122edaca4.md) — `7265874122edaca4` — n/a 15m — blocked: Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
+- [Do you trade these flag patterns? #trading #daytrading #futurestrading](7265874122edaca4.md) — `7265874122edaca4` — n/a 15m — blocked: 2027-01-01: Scan-universe fields missing: the quote names no asset or ticker, no watchlist/universe and no rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
 - [Do you trade these flag patterns? #trading #daytrading #futurestrading](8dcb53f494b85cdd.md) — `8dcb53f494b85cdd` — n/a n/a — card only (no spec yet)
 - [Do you trade these flag patterns? #trading #daytrading #futurestrading](a23fb553757a1714.md) — `a23fb553757a1714` — n/a n/a — card only (no spec yet)
-- [Do you trade these flag patterns? #trading #daytrading #futurestrading](bf41de2ae5001ed0.md) — `bf41de2ae5001ed0` — n/a 15m — blocked: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
+- [Do you trade these flag patterns? #trading #daytrading #futurestrading](bf41de2ae5001ed0.md) — `bf41de2ae5001ed0` — n/a 15m — blocked: 2027-01-01: Scan-universe fields are missing: the quote names no asset or ticker, no watchlist or universe and no rank, and gives no max-holdings count or rebalance schedule.
 - [Give me 23 minutes — I’ll make you a SAVAGE trader](3f1b6f760fbdca51.md) — `3f1b6f760fbdca51` — n/a n/a — card only (no spec yet)
 - [Give me 23 minutes — I’ll make you a SAVAGE trader](66e711d3d38694ae.md) — `66e711d3d38694ae` — n/a n/a — card only (no spec yet)
 - [Give me 23 minutes — I’ll make you a SAVAGE trader](7b9bdafb53f16ec0.md) — `7b9bdafb53f16ec0` — n/a n/a — card only (no spec yet)
@@ -6988,7 +7453,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How to trade the " Box Theory " in less than 20 minutes](2633259b5bf59722.md) — `2633259b5bf59722` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](2ee43139154b2f74.md) — `2ee43139154b2f74` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](2fb2ff0267813e23.md) — `2fb2ff0267813e23` — n/a n/a — card only (no spec yet)
-- [How to trade the " Box Theory " in less than 20 minutes](31c6b999cb9c567e.md) — `31c6b999cb9c567e` — QQQ n/a — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [How to trade the " Box Theory " in less than 20 minutes](31c6b999cb9c567e.md) — `31c6b999cb9c567e` — QQQ n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [How to trade the " Box Theory " in less than 20 minutes](34251a7f843419c9.md) — `34251a7f843419c9` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](6fee63d39d1e5cc1.md) — `6fee63d39d1e5cc1` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](7747210fb808c698.md) — `7747210fb808c698` — n/a n/a — card only (no spec yet)
@@ -6999,7 +7464,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How to trade the " Box Theory " in less than 20 minutes](9d6097a4c3c6361b.md) — `9d6097a4c3c6361b` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](9e3be534e39e90bb.md) — `9e3be534e39e90bb` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](a8777b5ce06fa0b5.md) — `a8777b5ce06fa0b5` — n/a n/a — card only (no spec yet)
-- [How to trade the " Box Theory " in less than 20 minutes](adb89b74dde7ac7e.md) — `adb89b74dde7ac7e` — QQQ 5m — blocked: The QQQ 5m trade-box rule needs a box top/bottom entry block and a midpoint/opposite-side target block, and neither exists.
+- [How to trade the " Box Theory " in less than 20 minutes](adb89b74dde7ac7e.md) — `adb89b74dde7ac7e` — QQQ 5m — blocked: 2027-01-01: The QQQ 5m box uses the previous day's high/low, but the claim leaves the entry as "upper/lower part", the stop slightly beyond high/low of day and the target as midpoint or opposite side; range_midpoint exists but no block takes a prior-day box with those stop/target choices.
 - [How to trade the " Box Theory " in less than 20 minutes](af91264b0c127694.md) — `af91264b0c127694` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](b19764d3734b4163.md) — `b19764d3734b4163` — n/a n/a — card only (no spec yet)
 - [How to trade the " Box Theory " in less than 20 minutes](b6971b4a1b37abfe.md) — `b6971b4a1b37abfe` — n/a n/a — card only (no spec yet)
@@ -7018,12 +7483,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](0d092f6f05961d9a.md) — `0d092f6f05961d9a` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](246a40b18a8a8852.md) — `246a40b18a8a8852` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](287b5078176f41da.md) — `287b5078176f41da` — n/a 15m — card only (no spec yet)
-- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](39e71ecdd2371f00.md) — `39e71ecdd2371f00` — YM 15m — blocked: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.
+- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](39e71ecdd2371f00.md) — `39e71ecdd2371f00` — YM 15m — blocked: 2027-01-01: The entry needs a sneaky-pivot sequence block (three bars holding the pivot then a close above the prior high), and no matching engine block exists.
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](42748ed568bfb64d.md) — `42748ed568bfb64d` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](54be894fdf6b472b.md) — `54be894fdf6b472b` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](58875b405720a7d0.md) — `58875b405720a7d0` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](6c4f765cdf64aaea.md) — `6c4f765cdf64aaea` — n/a 15m — card only (no spec yet)
-- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](6d22629753820372.md) — `6d22629753820372` — n/a 15m — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](6d22629753820372.md) — `6d22629753820372` — n/a 15m — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](76d72d9a71631688.md) — `76d72d9a71631688` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](89450216f5174268.md) — `89450216f5174268` — n/a 15m — card only (no spec yet)
 - [How Trading Like an Idiot Made Me A Profitable Trader (15 Minutes a Day)](9c3144a80d31a3ac.md) — `9c3144a80d31a3ac` — n/a 15m — card only (no spec yet)
@@ -7243,14 +7708,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [I Wasted 3+ Years Trading the Wrong Time Frame (You’re Probably Doing It Too)](b6e295e8d3993341.md) — `b6e295e8d3993341` — n/a daily — card only (no spec yet)
 - [I Wasted 3+ Years Trading the Wrong Time Frame (You’re Probably Doing It Too)](ffc4a056b9993be1.md) — `ffc4a056b9993be1` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](084827747beea95d.md) — `084827747beea95d` — n/a n/a — card only (no spec yet)
-- [If I Could Only Trade ONE Strategy… This Would Be It](1d06f47299b8080d.md) — `1d06f47299b8080d` — AAPL 15m — blocked: No stored AAPL 15m or 5m bars exist (only daily AAPL), so the spec remains data-blocked.
+- [If I Could Only Trade ONE Strategy… This Would Be It](1d06f47299b8080d.md) — `1d06f47299b8080d` — AAPL 15m — blocked: 2027-01-01: The claim needs an exact power-of-tower/John Wick entry setup, ATR period and target range rather than a description, and AAPL 15m bars are not stored.
 - [If I Could Only Trade ONE Strategy… This Would Be It](2642437b4a835532.md) — `2642437b4a835532` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](2f98e0b4f398d81d.md) — `2f98e0b4f398d81d` — TSLA 15m — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](3193777836daff4a.md) — `3193777836daff4a` — n/a 15m — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](322a5b4d4c8301b9.md) — `322a5b4d4c8301b9` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](3b8dbf18199c51b3.md) — `3b8dbf18199c51b3` — n/a daily — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](3c26ed41608ccb4f.md) — `3c26ed41608ccb4f` — n/a n/a — card only (no spec yet)
-- [If I Could Only Trade ONE Strategy… This Would Be It](4a2d64586f793f45.md) — `4a2d64586f793f45` — META 15m — blocked: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number; only META 5m bars are absent.
+- [If I Could Only Trade ONE Strategy… This Would Be It](4a2d64586f793f45.md) — `4a2d64586f793f45` — META 15m — blocked: 2027-01-01: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number; only META 5m bars are absent.
 - [If I Could Only Trade ONE Strategy… This Would Be It](4df67aa85ad85138.md) — `4df67aa85ad85138` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](5589802e972937ef.md) — `5589802e972937ef` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](5c2b31752962402b.md) — `5c2b31752962402b` — n/a n/a — card only (no spec yet)
@@ -7269,8 +7734,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [If I Could Only Trade ONE Strategy… This Would Be It](d926b09a9a2dfb21.md) — `d926b09a9a2dfb21` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](e238c1bf92ff6150.md) — `e238c1bf92ff6150` — n/a n/a — card only (no spec yet)
 - [If I Could Only Trade ONE Strategy… This Would Be It](e58888876d4ecf58.md) — `e58888876d4ecf58` — n/a n/a — card only (no spec yet)
-- [If I Could Only Trade ONE Strategy… This Would Be It](f2eb96cd35bb62a1.md) — `f2eb96cd35bb62a1` — AAPL 15m — blocked: No stored AAPL 15m or 5m bars exist, and this setup duplicates 1d06f47299b8080d.
-- [If I Could Only Trade ONE Strategy… This Would Be It](f7b2d7db13ae8827.md) — `f7b2d7db13ae8827` — META 15m — blocked: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number.
+- [If I Could Only Trade ONE Strategy… This Would Be It](f2eb96cd35bb62a1.md) — `f2eb96cd35bb62a1` — AAPL 15m — blocked: 2027-01-01: This setup duplicates 1d06f47299b8080d and needs an exact power-of-tower/John Wick entry setup, ATR period and single numeric target; AAPL 15m bars are also not stored.
+- [If I Could Only Trade ONE Strategy… This Would Be It](f7b2d7db13ae8827.md) — `f7b2d7db13ae8827` — META 15m — blocked: 2027-01-01: Stored META 15m bars exist, but the engine lacks the power-of-tower/John Wick entry block, the ATR period is not stated, and the target is a 50-100% range rather than one number.
 - [If I Had To Learn To Trade In 30 days, I’d Use This 3-Step Strategy](01daf757e068dc8f.md) — `01daf757e068dc8f` — n/a n/a — card only (no spec yet)
 - [If I Had To Learn To Trade In 30 days, I’d Use This 3-Step Strategy](046c34d436ceb993.md) — `046c34d436ceb993` — n/a n/a — card only (no spec yet)
 - [If I Had To Learn To Trade In 30 days, I’d Use This 3-Step Strategy](08d8626b32e10457.md) — `08d8626b32e10457` — n/a n/a — card only (no spec yet)
@@ -7493,7 +7958,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [My Simple A+ Trading Strategy](f1691bceea5cf2c9.md) — `f1691bceea5cf2c9` — n/a n/a — card only (no spec yet)
 - [My Simple Box Trading Strategy for Small Accounts](044eec8a8886cb1c.md) — `044eec8a8886cb1c` — n/a n/a — card only (no spec yet)
 - [My Simple Box Trading Strategy for Small Accounts](0498a2a75c9485ab.md) — `0498a2a75c9485ab` — n/a weekly — card only (no spec yet)
-- [My Simple Box Trading Strategy for Small Accounts](0dade134e3b77712.md) — `0dade134e3b77712` — NQ 1h — blocked: No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.
+- [My Simple Box Trading Strategy for Small Accounts](0dade134e3b77712.md) — `0dade134e3b77712` — NQ 1h — blocked: 2027-01-01: NQ 1h bars are stored, but the quote gives no entry trigger, box lookback, stop buffer or target level beyond "lower part of the box".
 - [My Simple Box Trading Strategy for Small Accounts](2d4722f8ea8cebb3.md) — `2d4722f8ea8cebb3` — n/a n/a — card only (no spec yet)
 - [My Simple Box Trading Strategy for Small Accounts](2e69c2b1be42f6c1.md) — `2e69c2b1be42f6c1` — n/a n/a — card only (no spec yet)
 - [My Simple Box Trading Strategy for Small Accounts](3e4c0bab0dbbb1b2.md) — `3e4c0bab0dbbb1b2` — n/a n/a — card only (no spec yet)
@@ -7646,7 +8111,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The 15-Minute Candle Strategy I Will Use For Life](fc3b7629187c8881.md) — `fc3b7629187c8881` — TSLA daily — card only (no spec yet)
 - [The box theory #trading #daytrading](2591985d0786f5c2.md) — `2591985d0786f5c2` — n/a n/a — card only (no spec yet)
 - [The box theory #trading #daytrading](580bdd31169b45fc.md) — `580bdd31169b45fc` — n/a n/a — card only (no spec yet)
-- [The box theory #trading #daytrading](e8c8f701091ab197.md) — `e8c8f701091ab197` — n/a 1d — blocked: Scan-universe fields missing: the quote only refers generically to the futures market and names no ticker, watchlist/universe or rank, with no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
+- [The box theory #trading #daytrading](e8c8f701091ab197.md) — `e8c8f701091ab197` — n/a 1d — blocked: 2027-01-01: Scan-universe fields missing: the quote only refers generically to the futures market and names no ticker, watchlist/universe or rank, with no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
 - [The Day Trading Strategy I Use for SNIPER ENTRIES](05aebc4b4142da0c.md) — `05aebc4b4142da0c` — n/a n/a — card only (no spec yet)
 - [The Day Trading Strategy I Use for SNIPER ENTRIES](0a3006cff38b8786.md) — `0a3006cff38b8786` — n/a n/a — card only (no spec yet)
 - [The Day Trading Strategy I Use for SNIPER ENTRIES](0e42648d682a7571.md) — `0e42648d682a7571` — n/a n/a — card only (no spec yet)
@@ -7790,7 +8255,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The One Line Indicator That Flat Out Delivers](6702346d9026d968.md) — `6702346d9026d968` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](71e1bc8eb9268129.md) — `71e1bc8eb9268129` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](7c2fd69dc34df020.md) — `7c2fd69dc34df020` — n/a n/a — card only (no spec yet)
-- [The One Line Indicator That Flat Out Delivers](7c65c9220b6d7f42.md) — `7c65c9220b6d7f42` — RKLB n/a — blocked: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.
+- [The One Line Indicator That Flat Out Delivers](7c65c9220b6d7f42.md) — `7c65c9220b6d7f42` — RKLB n/a — blocked: 2027-01-01: The transcript gives no numeric separation threshold or timeframe for the 9 EMA extension; HMA_MIN_PERIOD is structural only and defaults.py has no EMA-distance default.
 - [The One Line Indicator That Flat Out Delivers](82bce696bdd49512.md) — `82bce696bdd49512` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](8d1429f3e48508eb.md) — `8d1429f3e48508eb` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](9e72f84dda7f0f18.md) — `9e72f84dda7f0f18` — QQQ n/a — card only (no spec yet)
@@ -7804,7 +8269,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The One Line Indicator That Flat Out Delivers](c4dbf9b781939e5b.md) — `c4dbf9b781939e5b` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](c64fa094635ac7e6.md) — `c64fa094635ac7e6` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](cacb9eeb2fcfe644.md) — `cacb9eeb2fcfe644` — n/a n/a — card only (no spec yet)
-- [The One Line Indicator That Flat Out Delivers](d0257dfadc332837.md) — `d0257dfadc332837` — RKLB n/a — blocked: The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.
+- [The One Line Indicator That Flat Out Delivers](d0257dfadc332837.md) — `d0257dfadc332837` — RKLB n/a — blocked: 2027-01-01: The transcript states the 9 EMA, target reconnection and low/9-EMA stop, but never states a numeric extension/separation threshold or timeframe, so the separator entry cannot be parameterized.
 - [The One Line Indicator That Flat Out Delivers](d9cb50b546fb2a5b.md) — `d9cb50b546fb2a5b` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](da185827ec780546.md) — `da185827ec780546` — n/a n/a — card only (no spec yet)
 - [The One Line Indicator That Flat Out Delivers](ee9150b1b459b100.md) — `ee9150b1b459b100` — n/a n/a — card only (no spec yet)
@@ -7875,14 +8340,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY 2 TIME FRAMES That Work in Any Market](06197f121fc5708f.md) — `06197f121fc5708f` — n/a n/a — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](085952ae8e8d2ee1.md) — `085952ae8e8d2ee1` — n/a daily — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](0eb5412e021310e5.md) — `0eb5412e021310e5` — NQ n/a — card only (no spec yet)
-- [The ONLY 2 TIME FRAMES That Work in Any Market](1b1af4bfa1be32fb.md) — `1b1af4bfa1be32fb` — n/a 1h — blocked: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
+- [The ONLY 2 TIME FRAMES That Work in Any Market](1b1af4bfa1be32fb.md) — `1b1af4bfa1be32fb` — n/a 1h — blocked: 2027-01-01: The stored quote is discretionary trade-management commentary with no asset, no stated chart timeframe and no repeatable entry trigger.
 - [The ONLY 2 TIME FRAMES That Work in Any Market](1de58bfc2ae02e3f.md) — `1de58bfc2ae02e3f` — n/a n/a — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](2169ce5f33ce1370.md) — `2169ce5f33ce1370` — n/a n/a — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](2572239b9e83cce1.md) — `2572239b9e83cce1` — n/a 1h — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](334b8b7cdf856793.md) — `334b8b7cdf856793` — n/a 1h — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](356aa8e70398dbf7.md) — `356aa8e70398dbf7` — n/a n/a — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](36b66f04887f3bf9.md) — `36b66f04887f3bf9` — n/a n/a — card only (no spec yet)
-- [The ONLY 2 TIME FRAMES That Work in Any Market](3dac300833062768.md) — `3dac300833062768` — NQ 1h — blocked: No stored NQ 1h bars exist (only NQ 1m), so the spec remains data-blocked.
+- [The ONLY 2 TIME FRAMES That Work in Any Market](3dac300833062768.md) — `3dac300833062768` — NQ 1h — blocked: 2027-01-01: NQ 1h bars are stored, but the quote only describes re-entry below a red candle low and a break-even stop after a partial close; the target rule is empty and the candle identifiers are undefined.
 - [The ONLY 2 TIME FRAMES That Work in Any Market](3fb54fdbb7affde7.md) — `3fb54fdbb7affde7` — n/a 1h — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](461901dfea5da760.md) — `461901dfea5da760` — n/a n/a — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](46aabd89a708711e.md) — `46aabd89a708711e` — n/a n/a — card only (no spec yet)
@@ -7913,7 +8378,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY 2 TIME FRAMES That Work in Any Market](e25b799be7dd345d.md) — `e25b799be7dd345d` — n/a 1h — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](e37e2bec5a5bf47c.md) — `e37e2bec5a5bf47c` — DIA 1h — card only (no spec yet)
 - [The ONLY 2 TIME FRAMES That Work in Any Market](eb1f7e9cb6407f55.md) — `eb1f7e9cb6407f55` — n/a 1h — card only (no spec yet)
-- [The ONLY 2 TIME FRAMES That Work in Any Market](faeed49f5ecc3643.md) — `faeed49f5ecc3643` — n/a 1h — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [The ONLY 2 TIME FRAMES That Work in Any Market](faeed49f5ecc3643.md) — `faeed49f5ecc3643` — n/a 1h — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [The Only 2 TIMEFRAMES and 2 LINES I Use for Big Trades](11d382d6628e3791.md) — `11d382d6628e3791` — n/a n/a — card only (no spec yet)
 - [The Only 2 TIMEFRAMES and 2 LINES I Use for Big Trades](160aabce32f12401.md) — `160aabce32f12401` — n/a n/a — card only (no spec yet)
 - [The Only 2 TIMEFRAMES and 2 LINES I Use for Big Trades](2f6f365106d84cc5.md) — `2f6f365106d84cc5` — n/a n/a — card only (no spec yet)
@@ -7927,7 +8392,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](137427053eb2895e.md) — `137427053eb2895e` — IWM 1h — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](1d089cba50ca57cd.md) — `1d089cba50ca57cd` — ES 1h — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](20bf569a5c4e43a2.md) — `20bf569a5c4e43a2` — n/a n/a — card only (no spec yet)
-- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](2e5bbcce52833469.md) — `2e5bbcce52833469` — GOLD 1h — blocked: No stored 1h gold series exists (stored GLD is daily only), and the quote gives no numeric entry or exit levels for the candlestick zones.
+- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](2e5bbcce52833469.md) — `2e5bbcce52833469` — GOLD 1h — blocked: 2027-01-01: GLD 1h bars are stored, but the quote gives no numeric entry or exit levels for the candlestick zones and no engine block models them.
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](3451ec7d402b04fe.md) — `3451ec7d402b04fe` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](427b8738fb2129c1.md) — `427b8738fb2129c1` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](482cc668973c0193.md) — `482cc668973c0193` — n/a n/a — card only (no spec yet)
@@ -7943,11 +8408,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](7c6006c7e1f56883.md) — `7c6006c7e1f56883` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](80b4547b7fae2706.md) — `80b4547b7fae2706` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](817241f7d3c0a85f.md) — `817241f7d3c0a85f` — n/a n/a — card only (no spec yet)
-- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](8939411ec25d22be.md) — `8939411ec25d22be` — GOLD 1h — blocked: No stored 1h gold series exists (stored GLD is daily only), so the rule cannot be run without new data.
+- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](8939411ec25d22be.md) — `8939411ec25d22be` — GOLD 1h — blocked: 2027-01-01: GLD 1h bars are stored, but the quote gives no numeric entry or exit levels for the candlestick zones and no engine block models them.
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](95044384d5c64c06.md) — `95044384d5c64c06` — n/a 1h — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](9854aa0927260365.md) — `9854aa0927260365` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](a6c77be030f37ec7.md) — `a6c77be030f37ec7` — n/a 1h — card only (no spec yet)
-- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](ae4dc0b24e53887c.md) — `ae4dc0b24e53887c` — GOLD 1h — blocked: No stored 1h gold series exists (stored GLD is daily only), and the quote gives no numeric entry or exit levels for the candlestick zones.
+- [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](ae4dc0b24e53887c.md) — `ae4dc0b24e53887c` — GOLD 1h — blocked: 2027-01-01: GLD 1h bars are stored, but the quote gives no numeric entry or exit levels for the candlestick zones and no engine block models them.
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](b5a089959a95fba5.md) — `b5a089959a95fba5` — n/a n/a — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](b99e88f23a5de1d4.md) — `b99e88f23a5de1d4` — n/a 1h — card only (no spec yet)
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](c2900f2eea9a71b2.md) — `c2900f2eea9a71b2` — n/a n/a — card only (no spec yet)
@@ -7958,11 +8423,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY CANDLESTICK I Use to Make $2,495 a Day Trading (Steal It)](fe7a4e7289e9c1dd.md) — `fe7a4e7289e9c1dd` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](063f403799997e91.md) — `063f403799997e91` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](2bcefd75aeacc4e4.md) — `2bcefd75aeacc4e4` — n/a 15m — card only (no spec yet)
-- [The Only Day Trading Strategy I Have Used For 20 Years](381dc039380965f2.md) — `381dc039380965f2` — TSM n/a — blocked: The TSM example never states a chart timeframe, and the stored data has no TSM intraday bars.
+- [The Only Day Trading Strategy I Have Used For 20 Years](381dc039380965f2.md) — `381dc039380965f2` — TSM n/a — blocked: 2027-01-01: The claim never states a chart timeframe or executable entry, stop and exit for TSM, so no dataset can be selected.
 - [The Only Day Trading Strategy I Have Used For 20 Years](41c9b79df53ebf4d.md) — `41c9b79df53ebf4d` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](42e84e8725be4425.md) — `42e84e8725be4425` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](487496b7b1956c0b.md) — `487496b7b1956c0b` — n/a n/a — card only (no spec yet)
-- [The Only Day Trading Strategy I Have Used For 20 Years](4aead28691501412.md) — `4aead28691501412` — AMD n/a — blocked: The quoted passage is retrospective TSM commentary ('short selling is the dumbest possible thing') and the ±4000 window never states TSM's chart timeframe or a fresh entry trigger for this quote.
+- [The Only Day Trading Strategy I Have Used For 20 Years](4aead28691501412.md) — `4aead28691501412` — AMD n/a — blocked: 2027-01-01: The quoted passage is retrospective TSM commentary ('short selling is the dumbest possible thing') and the ±4000 window never states TSM's chart timeframe or a fresh entry trigger for this quote.
 - [The Only Day Trading Strategy I Have Used For 20 Years](596c0ac36e490e6e.md) — `596c0ac36e490e6e` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](5fa59b5168e5ec3e.md) — `5fa59b5168e5ec3e` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy I Have Used For 20 Years](64fc64f9a2a9eb8c.md) — `64fc64f9a2a9eb8c` — n/a n/a — card only (no spec yet)
@@ -8007,7 +8472,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The Only Day Trading Strategy That Actually Works (Powerful And Proven)](f245d02ae7794822.md) — `f245d02ae7794822` — n/a n/a — card only (no spec yet)
 - [The Only Day Trading Strategy That Actually Works (Powerful And Proven)](f7b0932c3cc88b36.md) — `f7b0932c3cc88b36` — n/a 15m — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](01436c1d256d7022.md) — `01436c1d256d7022` — n/a n/a — card only (no spec yet)
-- [The ONLY INDICATOR I Use Everyday](019f11cf75bc2bfb.md) — `019f11cf75bc2bfb` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- [The ONLY INDICATOR I Use Everyday](019f11cf75bc2bfb.md) — `019f11cf75bc2bfb` — QQQ n/a — blocked: 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](064f6ef995e4c5c4.md) — `064f6ef995e4c5c4` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](08ac5c9f4728cb9e.md) — `08ac5c9f4728cb9e` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](1415072e934bd321.md) — `1415072e934bd321` — n/a daily — card only (no spec yet)
@@ -8016,20 +8481,20 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY INDICATOR I Use Everyday](26814f09e5a63727.md) — `26814f09e5a63727` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](28f87e67dce2249c.md) — `28f87e67dce2249c` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](2d958a31e1e8a792.md) — `2d958a31e1e8a792` — n/a n/a — card only (no spec yet)
-- [The ONLY INDICATOR I Use Everyday](31bdaa43a8acdbaf.md) — `31bdaa43a8acdbaf` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- [The ONLY INDICATOR I Use Everyday](31bdaa43a8acdbaf.md) — `31bdaa43a8acdbaf` — QQQ n/a — blocked: 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](372ae1b4d355bada.md) — `372ae1b4d355bada` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](383246b93d24f417.md) — `383246b93d24f417` — QQQ n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](38332e02e3418750.md) — `38332e02e3418750` — QQQ n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](38821d328cc985e1.md) — `38821d328cc985e1` — AMD n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](45e28bc2b5f70442.md) — `45e28bc2b5f70442` — QQQ n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](4898949720d3c159.md) — `4898949720d3c159` — QQQ n/a — card only (no spec yet)
-- [The ONLY INDICATOR I Use Everyday](48ea91169b62dd9a.md) — `48ea91169b62dd9a` — QQQ n/a — blocked: The chart timeframe is not stated inside the ±4,000-character context window, so the spec cannot select a dataset.
+- [The ONLY INDICATOR I Use Everyday](48ea91169b62dd9a.md) — `48ea91169b62dd9a` — QQQ n/a — blocked: 2027-01-01: The chart timeframe is not stated inside the ±4,000-character context window, so the spec cannot select a dataset.
 - [The ONLY INDICATOR I Use Everyday](4bbb9af0d849de21.md) — `4bbb9af0d849de21` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](52aaf852eebccf1d.md) — `52aaf852eebccf1d` — QQQ n/a — card only (no spec yet)
-- [The ONLY INDICATOR I Use Everyday](538ead36075ff718.md) — `538ead36075ff718` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- [The ONLY INDICATOR I Use Everyday](538ead36075ff718.md) — `538ead36075ff718` — QQQ n/a — blocked: 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](53ffe3b060b8b448.md) — `53ffe3b060b8b448` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](55aa6fde4b69100a.md) — `55aa6fde4b69100a` — AMD n/a — card only (no spec yet)
-- [The ONLY INDICATOR I Use Everyday](5d9cc4dbed92f7bf.md) — `5d9cc4dbed92f7bf` — QQQ n/a — blocked: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
+- [The ONLY INDICATOR I Use Everyday](5d9cc4dbed92f7bf.md) — `5d9cc4dbed92f7bf` — QQQ n/a — blocked: 2027-01-01: The chart timeframe is not stated in the stored quote, so no dataset can be selected; the quote also gives no executable entry trigger beyond price being above the 9 EMA and calls the stop an example rather than a fixed rule.
 - [The ONLY INDICATOR I Use Everyday](6690d0f7c8871a32.md) — `6690d0f7c8871a32` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](6ba4e4b1c92cb9a2.md) — `6ba4e4b1c92cb9a2` — n/a n/a — card only (no spec yet)
 - [The ONLY INDICATOR I Use Everyday](731805c16a4a331c.md) — `731805c16a4a331c` — n/a n/a — card only (no spec yet)
@@ -8118,7 +8583,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The Only OPENING CANDLE Strategy You Will Ever Need](fe0b24a0c9ff49fd.md) — `fe0b24a0c9ff49fd` — n/a 4h — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](030e940df7c56449.md) — `030e940df7c56449` — ES n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](0a1340b778ec5f47.md) — `0a1340b778ec5f47` — n/a n/a — card only (no spec yet)
-- [The Only Trading Indicator I’ve Used For 20 Years](0d1e7f02ea4e3a74.md) — `0d1e7f02ea4e3a74` — YM 5m — blocked: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.
+- [The Only Trading Indicator I’ve Used For 20 Years](0d1e7f02ea4e3a74.md) — `0d1e7f02ea4e3a74` — YM 5m — blocked: 2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing entry block.
 - [The Only Trading Indicator I’ve Used For 20 Years](12ae1b41daea83ce.md) — `12ae1b41daea83ce` — META daily — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](2bdd2acbfe884c09.md) — `2bdd2acbfe884c09` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](2dcef307385f6e62.md) — `2dcef307385f6e62` — n/a n/a — card only (no spec yet)
@@ -8128,7 +8593,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The Only Trading Indicator I’ve Used For 20 Years](5401e718eed61375.md) — `5401e718eed61375` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](58da48c2c81f2448.md) — `58da48c2c81f2448` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](5e34293ebfcb84f0.md) — `5e34293ebfcb84f0` — n/a n/a — card only (no spec yet)
-- [The Only Trading Indicator I’ve Used For 20 Years](6d2d37c2099ab0f1.md) — `6d2d37c2099ab0f1` — META 5m — blocked: No stored META 5m bars exist (only 15m), the ATR period is not stated, and the stop/target include VWAP/2:1 alternatives.
+- [The Only Trading Indicator I’ve Used For 20 Years](6d2d37c2099ab0f1.md) — `6d2d37c2099ab0f1` — META 5m — blocked: 2027-01-01: META 5m bars are not stored (free Yahoo 5m history is limited to 60 days), the ATR period is not stated, and the stop/target include daily-high/low and VWAP/2:1 alternatives.
 - [The Only Trading Indicator I’ve Used For 20 Years](765f6a28538a436e.md) — `765f6a28538a436e` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](8311911a028f05d1.md) — `8311911a028f05d1` — n/a n/a — card only (no spec yet)
 - [The Only Trading Indicator I’ve Used For 20 Years](84f128397b659213.md) — `84f128397b659213` — n/a n/a — card only (no spec yet)
@@ -8186,7 +8651,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](f64e3915ce1a2261.md) — `f64e3915ce1a2261` — n/a 5m — card only (no spec yet)
 - [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](f859652e9fd283a2.md) — `f859652e9fd283a2` — n/a 5m — card only (no spec yet)
 - [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](f8c482189373d5b1.md) — `f8c482189373d5b1` — n/a 5m — card only (no spec yet)
-- [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](fcbcf704904da589.md) — `fcbcf704904da589` — QQQ 1h — blocked: The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h.
+- [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](fcbcf704904da589.md) — `fcbcf704904da589` — QQQ 1h — blocked: 2027-01-01: The entry is a chart-pattern sequence (pitchfork) not yet represented by an existing entry block, and context names ENQ futures with a 5-minute entry rather than QQQ 1h.
 - [The ONLY WAY To Trade The 5-MINUTE TIME FRAME (99% of Retail Traders Fail)](fe9904d916986f7e.md) — `fe9904d916986f7e` — n/a 1h — card only (no spec yet)
 - [The OPEN CANDLE REVERSAL Strategy I Use Every Morning](0f3b008afab2331b.md) — `0f3b008afab2331b` — n/a daily — card only (no spec yet)
 - [The OPEN CANDLE REVERSAL Strategy I Use Every Morning](17da70e6d134a1d9.md) — `17da70e6d134a1d9` — n/a n/a — card only (no spec yet)
@@ -8293,7 +8758,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [This 15-Minute Scalping Strategy Shouldn't Work... But It Made Me Profitable](e22b02c400365481.md) — `e22b02c400365481` — n/a 15m — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](00f1555d70aeabd6.md) — `00f1555d70aeabd6` — n/a n/a — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](09596bba17a1f4d2.md) — `09596bba17a1f4d2` — IWM 1h — 470 trades, profit factor 0.82 (5 bp) / 0.94 (2 bp)
-- [This One Indicator Spots Every Big Reversal (Simple & Proven)](12347f0f41fb8cd8.md) — `12347f0f41fb8cd8` — ES 1h — blocked: The RSI period is not stated (only “standard settings”) and no stored ES 1h or 15m bars exist, so the spec remains blocked.
+- [This One Indicator Spots Every Big Reversal (Simple & Proven)](12347f0f41fb8cd8.md) — `12347f0f41fb8cd8` — ES 1h — blocked: 2027-01-01: ES 1h and 15m bars are stored, but the claim states only "standard settings" for the RSI period and gives no numeric stop or target level.
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](16fde1c5ad4b3092.md) — `16fde1c5ad4b3092` — NQ 1h — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](330b75229c5a781c.md) — `330b75229c5a781c` — n/a n/a — card only (no spec yet)
 - [This One Indicator Spots Every Big Reversal (Simple & Proven)](41c9ce60ee8d1a18.md) — `41c9ce60ee8d1a18` — SPY, QQQ, DIA 1h — card only (no spec yet)
@@ -8492,9 +8957,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [What You Never Learn About Candlesticks Until It's Too Late](23b95f901a15291b.md) — `23b95f901a15291b` — n/a n/a — card only (no spec yet)
 - [What You Never Learn About Candlesticks Until It's Too Late](2b9cffb59fd7babc.md) — `2b9cffb59fd7babc` — TSLA n/a — card only (no spec yet)
 - [What You Never Learn About Candlesticks Until It's Too Late](3fffc041b14af79e.md) — `3fffc041b14af79e` — n/a n/a — card only (no spec yet)
-- [What You Never Learn About Candlesticks Until It's Too Late](4207323825924254.md) — `4207323825924254` — TSLA 5m — blocked: No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked.
+- [What You Never Learn About Candlesticks Until It's Too Late](4207323825924254.md) — `4207323825924254` — TSLA 5m — blocked: 2027-01-01: TSLA 5m bars are not stored (free Yahoo 5m history is limited to 60 days), and the claim leaves "this type of candle", the stop low and the high target discretionary.
 - [What You Never Learn About Candlesticks Until It's Too Late](48edd63183e040f4.md) — `48edd63183e040f4` — n/a n/a — card only (no spec yet)
-- [What You Never Learn About Candlesticks Until It's Too Late](6526f7ad1e5b84ea.md) — `6526f7ad1e5b84ea` — TSLA 5m — blocked: No stored TSLA 5m intraday bars exist (only daily TSLA), so the spec remains data-blocked.
+- [What You Never Learn About Candlesticks Until It's Too Late](6526f7ad1e5b84ea.md) — `6526f7ad1e5b84ea` — TSLA 5m — blocked: 2027-01-01: TSLA 5m bars are not stored (free Yahoo 5m history is limited to 60 days), and the claim gives no direction or definition of the candle to breach.
 - [What You Never Learn About Candlesticks Until It's Too Late](66fbcf8c11e589a2.md) — `66fbcf8c11e589a2` — TSLA 1d — 437 trades, profit factor 0.97 (5 bp) / 1.00 (2 bp)
 - [What You Never Learn About Candlesticks Until It's Too Late](6b3db3429cd38ee2.md) — `6b3db3429cd38ee2` — n/a n/a — card only (no spec yet)
 - [What You Never Learn About Candlesticks Until It's Too Late](6cd119104864b216.md) — `6cd119104864b216` — META, TSLA n/a — card only (no spec yet)
@@ -8596,7 +9061,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [You Will Never Win At Trading Until You Do This ( 30 Minute Fix )](de102e053774f156.md) — `de102e053774f156` — n/a n/a — card only (no spec yet)
 - [You Will Never Win At Trading Until You Do This ( 30 Minute Fix )](f9d2bc6ffe78097c.md) — `f9d2bc6ffe78097c` — n/a n/a — card only (no spec yet)
 
-## Trade with Pat (197)
+## Trade with Pat (271)
 
 - [18 YEAR Trading Stategy in 42 seconds](05c051ad22d9e242.md) — `05c051ad22d9e242` — n/a n/a — card only (no spec yet)
 - [18 YEAR Trading Stategy in 42 seconds](1c6b3a30a70a7cf4.md) — `1c6b3a30a70a7cf4` — n/a n/a — card only (no spec yet)
@@ -8619,11 +9084,23 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Don’t Give Up on Trading… My Story (18 years)](5f3f1cb1ad96aec4.md) — `5f3f1cb1ad96aec4` — n/a n/a — card only (no spec yet)
 - [Don’t Give Up on Trading… My Story (18 years)](b394782e188b4146.md) — `b394782e188b4146` — n/a n/a — card only (no spec yet)
 - [Don’t Give Up on Trading… My Story (18 years)](e232ffe563ebd034.md) — `e232ffe563ebd034` — n/a n/a — card only (no spec yet)
-- [EUR/AUD | Potential Upward Movement](c1b5c8050ffccf71.md) — `c1b5c8050ffccf71` — EURAUD n/a — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [EUR/AUD | Potential Upward Movement](c1b5c8050ffccf71.md) — `c1b5c8050ffccf71` — EURAUD n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](0f536959828842bb.md) — `0f536959828842bb` — n/a n/a — card only (no spec yet)
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](5e0fda8553370d0d.md) — `5e0fda8553370d0d` — n/a n/a — card only (no spec yet)
 - [How to Use Fibonacci Retracement (Golden Zone Strategy)](8473a844d577330d.md) — `8473a844d577330d` — n/a n/a — card only (no spec yet)
 - [I Don’t FLEX, My Trading Results Speak for Themselves](e319f6bde4fa644c.md) — `e319f6bde4fa644c` — FLEX n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](11b042d942547a55.md) — `11b042d942547a55` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](1ac666322ca64d8e.md) — `1ac666322ca64d8e` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](2fd157c40a2c3c4d.md) — `2fd157c40a2c3c4d` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](4c8def69c7c0aed5.md) — `4c8def69c7c0aed5` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](59762642aa3054ae.md) — `59762642aa3054ae` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](7d415a96d187cf8a.md) — `7d415a96d187cf8a` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](a5036ed051316e3e.md) — `a5036ed051316e3e` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](a93ab780292f7ca4.md) — `a93ab780292f7ca4` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](af42f41126b0b2ab.md) — `af42f41126b0b2ab` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](c6fa2506006459f7.md) — `c6fa2506006459f7` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](ce2935ab26cc811a.md) — `ce2935ab26cc811a` — n/a n/a — card only (no spec yet)
+- [If You Only Have $50 to Start Trading, Do This Every Morning](e85536243d1ddc83.md) — `e85536243d1ddc83` — n/a n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)](019025b8f46dd20a.md) — `019025b8f46dd20a` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)](22a95dbe4b00c0d8.md) — `22a95dbe4b00c0d8` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Christmas EVE!)](468fb67ab1b4b47a.md) — `468fb67ab1b4b47a` — GOLD, NQ n/a — card only (no spec yet)
@@ -8709,6 +9186,25 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)](f594424c845fa947.md) — `f594424c845fa947` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)](f70291ad276f4f05.md) — `f70291ad276f4f05` — GOLD n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Market MAYHEM Monday!)](fd7a10ff261ad9b1.md) — `fd7a10ff261ad9b1` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](0028eaded7bf39cf.md) — `0028eaded7bf39cf` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](089e5e30888b22ef.md) — `089e5e30888b22ef` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](1724b414bc379a62.md) — `1724b414bc379a62` — GOLD, NQ 1h — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](1b8401cff69b1870.md) — `1b8401cff69b1870` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](3433c62590e577ab.md) — `3433c62590e577ab` — GOLD n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](450a90a9989b1cc5.md) — `450a90a9989b1cc5` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](4d018a4cdf9e0f96.md) — `4d018a4cdf9e0f96` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](55bd9c325e0d48d1.md) — `55bd9c325e0d48d1` — DXY n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](5a51af8607bc0536.md) — `5a51af8607bc0536` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](70ed4b77d5acaa88.md) — `70ed4b77d5acaa88` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](aaf86a2a23c08021.md) — `aaf86a2a23c08021` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](b2ffd57b02995dab.md) — `b2ffd57b02995dab` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](b66e9dd273e1f3c7.md) — `b66e9dd273e1f3c7` — GOLD n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](c97b7e04cbf6bc56.md) — `c97b7e04cbf6bc56` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](d15832c9f4abefb3.md) — `d15832c9f4abefb3` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](d9159484ba783502.md) — `d9159484ba783502` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](db734058ab3aacb1.md) — `db734058ab3aacb1` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](de12ba8a2d605fa0.md) — `de12ba8a2d605fa0` — GOLD, NQ n/a — card only (no spec yet)
+- [Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)](e99a7fcb543f2e25.md) — `e99a7fcb543f2e25` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)](019e5f47a01293f3.md) — `019e5f47a01293f3` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)](0bd2e6d25e6d341c.md) — `0bd2e6d25e6d341c` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD Take PROFIT Tuesday!)](1649b47bf30dc97f.md) — `1649b47bf30dc97f` — GOLD, NQ n/a — card only (no spec yet)
@@ -8791,10 +9287,53 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)](de56a0f2709f9ad1.md) — `de56a0f2709f9ad1` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)](e693d8085a0e3093.md) — `e693d8085a0e3093` — GOLD, NQ n/a — card only (no spec yet)
 - [Live Trading Forex, Gold & NQ (XAUUSD WILD West Wednesday!)](ef91d30d5e095a8e.md) — `ef91d30d5e095a8e` — GOLD, NQ n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](33d001e64026a054.md) — `33d001e64026a054` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](3fb15a8300fbc935.md) — `3fb15a8300fbc935` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](510a363312cba727.md) — `510a363312cba727` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](61e98601391ab399.md) — `61e98601391ab399` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](6f2619b5755b3afe.md) — `6f2619b5755b3afe` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](78a09e7a1fa55142.md) — `78a09e7a1fa55142` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](943c86f9722b1c92.md) — `943c86f9722b1c92` — n/a n/a — card only (no spec yet)
+- [MetaTrader 5 Tutorial for Beginners (Complete Guide)](df8a83f83b5b4f5d.md) — `df8a83f83b5b4f5d` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](0bfc3c712e3973e7.md) — `0bfc3c712e3973e7` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](10b2d44d1251b140.md) — `10b2d44d1251b140` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](3aa9ed9d5f043c98.md) — `3aa9ed9d5f043c98` — GOLD n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](5bff917afef958fd.md) — `5bff917afef958fd` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](7c506d95f93de459.md) — `7c506d95f93de459` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](804058c817ac1b42.md) — `804058c817ac1b42` — GOLD n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](9bccdeafba9a5dfd.md) — `9bccdeafba9a5dfd` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](a972c70fc83e23e7.md) — `a972c70fc83e23e7` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](ab9eb80f3a66e593.md) — `ab9eb80f3a66e593` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](b10cb0e2982e46c3.md) — `b10cb0e2982e46c3` — GOLD n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](b44994cd92ba02a8.md) — `b44994cd92ba02a8` — n/a n/a — card only (no spec yet)
+- [Scalping Strategy Made Stupidly Simple (11 Minutes)](dd441edda417159c.md) — `dd441edda417159c` — n/a n/a — card only (no spec yet)
 - [The #1 Trading Entry Mistake Beginners Make](22aa91fc241c8442.md) — `22aa91fc241c8442` — n/a n/a — card only (no spec yet)
 - [The #1 Trading Entry Mistake Beginners Make](726e5ba187436abe.md) — `726e5ba187436abe` — n/a n/a — card only (no spec yet)
 - [The #1 Trading Entry Mistake Beginners Make](a1019f74240498c9.md) — `a1019f74240498c9` — n/a n/a — card only (no spec yet)
 - [The #1 Trading Entry Mistake Beginners Make](dd8c53751f3b323e.md) — `dd8c53751f3b323e` — n/a n/a — card only (no spec yet)
+- [The BEST Session Trading Strategy for Scalping](3b11175fc483e472.md) — `3b11175fc483e472` — n/a n/a — card only (no spec yet)
+- [The BEST Session Trading Strategy for Scalping](c374c4df95fbfd44.md) — `c374c4df95fbfd44` — n/a n/a — card only (no spec yet)
+- [The BEST Session Trading Strategy for Scalping](e9f4fb95198c90f7.md) — `e9f4fb95198c90f7` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](343eddf50262ad0d.md) — `343eddf50262ad0d` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](3d795bd675b3ae5d.md) — `3d795bd675b3ae5d` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](6a1266968eaaf3b4.md) — `6a1266968eaaf3b4` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](7395ef1cf854425d.md) — `7395ef1cf854425d` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](962d2b3d09904181.md) — `962d2b3d09904181` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](a4d4d7434e9ec16a.md) — `a4d4d7434e9ec16a` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](c85a2d4d59758bb6.md) — `c85a2d4d59758bb6` — n/a n/a — card only (no spec yet)
+- [The Trading Strategy That Can Be WRONG and Still WIN](fb0119cd75c09144.md) — `fb0119cd75c09144` — n/a n/a — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](2075c64a516b6544.md) — `2075c64a516b6544` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](53c9e457c690b0a3.md) — `53c9e457c690b0a3` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](696a2e792d0ef8f8.md) — `696a2e792d0ef8f8` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](6a57e8599fbd2837.md) — `6a57e8599fbd2837` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](783a1723f8307d61.md) — `783a1723f8307d61` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](9aa33d788b59463f.md) — `9aa33d788b59463f` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](ac58ef9e7611e5da.md) — `ac58ef9e7611e5da` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](b3b63bd19b094500.md) — `b3b63bd19b094500` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](c052abde0fc7aee4.md) — `c052abde0fc7aee4` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](d72a632836973f8f.md) — `d72a632836973f8f` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](eba0d800c69453f3.md) — `eba0d800c69453f3` — GOLD 15m — card only (no spec yet)
+- [The ULTIMATE Gold Scalping Strategy (15 Minute ORB)](ef767c44c6e57b13.md) — `ef767c44c6e57b13` — GOLD 15m — card only (no spec yet)
 
 ## Trading to Freedom (1)
 
@@ -9507,14 +10046,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](a0c4b4324c2dba8a.md) — `a0c4b4324c2dba8a` — n/a n/a — card only (no spec yet)
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](b5c6b294f8220bab.md) — `b5c6b294f8220bab` — n/a daily — card only (no spec yet)
 - [Elliott Wave Theory: A Practical Introduction for Traders | ChartMini Blog](e5caf9cdefd3c3c3.md) — `e5caf9cdefd3c3c3` — n/a n/a — card only (no spec yet)
-- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](1685cf36fe43c450.md) — `1685cf36fe43c450` — QQQ 1d — blocked: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.
+- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](1685cf36fe43c450.md) — `1685cf36fe43c450` — QQQ 1d — blocked: 2027-01-01: The quote is a QQQ/SQQQ hedge example ("Buy $5,000 of SQQQ") plus the sector-ETF exit below its 21 EMA; it gives no entry condition for QQQ, hedge ratio/size rule beyond the example, stop or target.
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](26e411bad5e5fa4c.md) — `26e411bad5e5fa4c` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](44a07b0f0ce0f294.md) — `44a07b0f0ce0f294` — SPY 1d — 454 trades, profit factor 1.15 (5 bp) / 1.30 (2 bp)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](46271d90ceb35bfd.md) — `46271d90ceb35bfd` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](4c31a874a7df6b48.md) — `4c31a874a7df6b48` — SPY, QQQ n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](7bd4729019591934.md) — `7bd4729019591934` — n/a n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](7e2c2ad95bc9bbf5.md) — `7e2c2ad95bc9bbf5` — SPY n/a — card only (no spec yet)
-- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](9d3c02db643496d5.md) — `9d3c02db643496d5` — SPY 5m — blocked: Rule needs indicator(s) the existing backtest engine does not support: EMA.
+- [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](9d3c02db643496d5.md) — `9d3c02db643496d5` — SPY 5m — blocked: 2027-01-01: The claim gives no trend definition and leaves the pullback entry as 9 or 21 EMA; the engine supports EMA, but the entry choice and trend filter are not fixed.
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](a12a2d40a88a50ab.md) — `a12a2d40a88a50ab` — SPY n/a — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](be84a285bef21fa3.md) — `be84a285bef21fa3` — SPY weekly — card only (no spec yet)
 - [ETF Trading for Beginners: How to Trade Exchange-Traded Funds Like a Pro | ChartMini Blog](c00d41a0a47a1a94.md) — `c00d41a0a47a1a94` — QQQ n/a — card only (no spec yet)
@@ -9707,7 +10246,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Forex trading journal template: what to track and why | ChartMini Blog](9d16c40643b32f65.md) — `9d16c40643b32f65` — n/a n/a — card only (no spec yet)
 - [Forex trading journal template: what to track and why | ChartMini Blog](e41ebf0b7a52632f.md) — `e41ebf0b7a52632f` — n/a n/a — card only (no spec yet)
 - [Forex trading journal template: what to track and why | ChartMini Blog](e6127e81c9d96f47.md) — `e6127e81c9d96f47` — n/a n/a — card only (no spec yet)
-- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0a40d9d2b2e36534.md) — `0a40d9d2b2e36534` — EURUSD 15m — blocked: Entry rule is only a generic mention with no executable condition.
+- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0a40d9d2b2e36534.md) — `0a40d9d2b2e36534` — EURUSD 15m — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](0b72dbb3fe2cf962.md) — `0b72dbb3fe2cf962` — EURUSD 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](1ef00791bb50a1db.md) — `1ef00791bb50a1db` — EURUSD 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](2006607ee8da077f.md) — `2006607ee8da077f` — n/a 15m — card only (no spec yet)
@@ -9717,7 +10256,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](38ed21c7199c673e.md) — `38ed21c7199c673e` — EURUSD 4h — 131 trades, profit factor 0.00 (5 bp) / 0.00 (2 bp)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](3bb12512eb83205a.md) — `3bb12512eb83205a` — EURUSD 15m — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](3c36eca8c226bf22.md) — `3c36eca8c226bf22` — EURUSD 4h — card only (no spec yet)
-- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](656a5c6645cfa930.md) — `656a5c6645cfa930` — EURUSD 1h — blocked: Entry rule is only a generic mention with no executable condition.
+- [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](656a5c6645cfa930.md) — `656a5c6645cfa930` — EURUSD 1h — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](80ee0729870b7bcf.md) — `80ee0729870b7bcf` — EURUSD 15m — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](814aa769eec790ad.md) — `814aa769eec790ad` — n/a 1h — card only (no spec yet)
 - [Forex trading strategies for beginners: 3 approaches that actually work | ChartMini Blog](87532b9cd144c993.md) — `87532b9cd144c993` — EURUSD 4h — card only (no spec yet)
@@ -10094,7 +10633,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](7955fb4700257a54.md) — `7955fb4700257a54` — EURUSD n/a — card only (no spec yet)
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](7a13186645a6cefe.md) — `7a13186645a6cefe` — EURUSD n/a — card only (no spec yet)
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](9a91c8d5d2e1cd7b.md) — `9a91c8d5d2e1cd7b` — EURUSD n/a — card only (no spec yet)
-- [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](efd22f7a0fe6a899.md) — `efd22f7a0fe6a899` — EURUSD 1h — blocked: Entry rule is only a generic mention with no executable condition.
+- [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](efd22f7a0fe6a899.md) — `efd22f7a0fe6a899` — EURUSD 1h — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
 - [How to Practice Trading With Historical Charts in 15 Minutes a Day | ChartMini Blog](f609286be2fa4f49.md) — `f609286be2fa4f49` — EURUSD n/a — card only (no spec yet)
 - [How to Read a Level 2 Order Book: Worked Examples | ChartMini Blog](01126906867224d5.md) — `01126906867224d5` — n/a n/a — card only (no spec yet)
 - [How to Read a Level 2 Order Book: Worked Examples | ChartMini Blog](016b78d034a779ea.md) — `016b78d034a779ea` — n/a n/a — card only (no spec yet)
@@ -11416,7 +11955,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](ada93eca2a288031.md) — `ada93eca2a288031` — n/a n/a — card only (no spec yet)
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](d647b4088b1eb75c.md) — `d647b4088b1eb75c` — n/a daily — card only (no spec yet)
 - [Webull Paper Trading (2026): Setup, Reset & Alternatives | ChartMini Blog](d986fbc650919556.md) — `d986fbc650919556` — NVDA, SPY n/a — card only (no spec yet)
-- [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](06510f62dace7168.md) — `06510f62dace7168` — SPY 1h — blocked: Direction is missing and cannot be inferred from the entry rule.
+- [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](06510f62dace7168.md) — `06510f62dace7168` — SPY 1h — blocked: 2027-01-01: Direction is missing and cannot be inferred from the entry rule.
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](71105373ed840e07.md) — `71105373ed840e07` — QQQ 1h — card only (no spec yet)
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](7b35effdd2de6a40.md) — `7b35effdd2de6a40` — n/a n/a — card only (no spec yet)
 - [Wedge Patterns: Rising and Falling Wedge Strategies | ChartMini Blog](8d371f2547fe1b01.md) — `8d371f2547fe1b01` — n/a n/a — card only (no spec yet)
@@ -11595,7 +12134,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [邪修量化新思路！如何简单实现“多一空一中性”动量对冲策略，含源码](803d0fe6793251e5.md) — `803d0fe6793251e5` — n/a n/a — card only (no spec yet)
 - [邪修量化新思路！如何简单实现“多一空一中性”动量对冲策略，含源码](ac07c8336d44e64f.md) — `ac07c8336d44e64f` — n/a n/a — card only (no spec yet)
 
-## 投机实验室 (1423)
+## 投机实验室 (1475)
 
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](0780cc839d2fcee6.md) — `0780cc839d2fcee6` — n/a daily — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](0c966a63de8eba1e.md) — `0c966a63de8eba1e` — n/a daily — card only (no spec yet)
@@ -11612,14 +12151,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](7f49fa0e288c55bc.md) — `7f49fa0e288c55bc` — n/a n/a — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](8237861d542cf10d.md) — `8237861d542cf10d` — n/a n/a — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](854754c19f6c7b77.md) — `854754c19f6c7b77` — n/a n/a — card only (no spec yet)
-- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](8b0afcdd280dfdaa.md) — `8b0afcdd280dfdaa` — AMD 1d — blocked: The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
+- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](8b0afcdd280dfdaa.md) — `8b0afcdd280dfdaa` — AMD 1d — blocked: 2027-01-01: The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](8b47d510ec6f989b.md) — `8b47d510ec6f989b` — AMD daily — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](b63024da5c0c2b30.md) — `b63024da5c0c2b30` — n/a n/a — card only (no spec yet)
-- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](c3032ba381a1b763.md) — `c3032ba381a1b763` — AMD 1d — blocked: The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
+- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](c3032ba381a1b763.md) — `c3032ba381a1b763` — AMD 1d — blocked: 2027-01-01: The quote is a historical worked example on 药明生物 (entry 85, stop 79.5, sell at prior resistance or several R); the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](cd0ad16758639403.md) — `cd0ad16758639403` — n/a daily — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](d4ae22ae12ea0203.md) — `d4ae22ae12ea0203` — n/a n/a — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](d65052ed24db74a5.md) — `d65052ed24db74a5` — n/a daily — card only (no spec yet)
-- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](d8648f8a13ae2d87.md) — `d8648f8a13ae2d87` — AMD 1d — blocked: The quote gives only the 药明生物 example with fixed prices 85 and 79.5; the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
+- [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](d8648f8a13ae2d87.md) — `d8648f8a13ae2d87` — AMD 1d — blocked: 2027-01-01: The quote gives only the 药明生物 example with fixed prices 85 and 79.5; the VCP pattern and the alternative sells are not a repeatable numeric rule for AMD, and the quote names no AMD trade.
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](deb06727ccd2896d.md) — `deb06727ccd2896d` — n/a n/a — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](f25e752d2c163cba.md) — `f25e752d2c163cba` — n/a n/a — card only (no spec yet)
 - [100万美元组交易双冠王！！香港教师J Law把100万美元两年做到1600万，拿下美国投资锦标赛100万美元大级别组二连冠，破了Minervini的盈利纪录，他爱人用他的策略也同时得了亚军，绝了！！](fe1097b17be46709.md) — `fe1097b17be46709` — n/a n/a — card only (no spec yet)
@@ -11632,7 +12171,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](93b1d22ee4951f81.md) — `93b1d22ee4951f81` — BTC daily — card only (no spec yet)
 - [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](970113f5acf3f5b9.md) — `970113f5acf3f5b9` — BTC n/a — card only (no spec yet)
 - [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](a4e827cfb25bf684.md) — `a4e827cfb25bf684` — n/a daily — card only (no spec yet)
-- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](ccf613cd5d54e205.md) — `ccf613cd5d54e205` — BTC 1d — blocked: The quote compares hit rates for an any-day entry control and says its stop and exit follow the outside-bar system; it does not state an executable entry, stop or exit rule of its own, and defaults.py has no any-day stop/exit values.
+- [11376%收益率的交易冠军Larry，他这方法随便入场都有80%胜率的窍门在这！！ 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开！！](ccf613cd5d54e205.md) — `ccf613cd5d54e205` — BTC 1d — blocked: 2027-01-01: The quote compares hit rates for an any-day entry control and says its stop and exit follow the outside-bar system; it does not state an executable entry, stop or exit rule of its own, and defaults.py has no any-day stop/exit values.
 - [11376%收益率的交易冠军！！... Larry 外包线策略](93f4fb89a10d5b58.md) — `93f4fb89a10d5b58` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！... 随便哪天买（每天都买一笔）](df5415f05762e4e7.md) — `df5415f05762e4e7` — BTC-USD 1d — 1260 trades, profit factor 1.10 (5 bp) / 1.14 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](0afcee4038ae1024.md) — `0afcee4038ae1024` — ES, BTC daily — card only (no spec yet)
@@ -11642,12 +12181,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](3c45be8ec2a0df72.md) — `3c45be8ec2a0df72` — BTC, SPY daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](474f824ee32a8edc.md) — `474f824ee32a8edc` — BTC n/a — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](5b8a2bbde9a8f985.md) — `5b8a2bbde9a8f985` — BTC-USD 1d — 68 trades, profit factor 1.47 (5 bp) / 1.55 (2 bp)
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f2ddea4590cc7e6.md) — `6f2ddea4590cc7e6` — BTC 1d — blocked: The quote reports a code omission in which no stop is active on the entry day (the stop is only placed after the entry-day close, and the trade exits at the next open after a gap); the engine cannot model a position left unprotected until the next daily close.
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f2ddea4590cc7e6.md) — `6f2ddea4590cc7e6` — BTC 1d — blocked: 2027-01-01: The quote reports a code omission in which no stop is active on the entry day (the stop is only placed after the entry-day close, and the trade exits at the next open after a gap); the engine cannot model a position left unprotected until the next daily close.
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](6f4f37933ef256a3.md) — `6f4f37933ef256a3` — BTC-USD 1d — 70 trades, profit factor 1.70 (5 bp) / 1.78 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9081addfaa6f0a08.md) — `9081addfaa6f0a08` — BTC-USD 1d — 137 trades, profit factor 1.53 (5 bp) / 1.61 (2 bp)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](91d5c71291823fd9.md) — `91d5c71291823fd9` — ES, BTC daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](963e082737b104d2.md) — `963e082737b104d2` — BTC daily — card only (no spec yet)
-- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9d0617ff3d1b389d.md) — `9d0617ff3d1b389d` — ES 1d — blocked: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
+- [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](9d0617ff3d1b389d.md) — `9d0617ff3d1b389d` — ES 1d — blocked: 2027-01-01: The claim enters long only when the next open is below the outside-bar close, uses a fixed-dollar stop whose amount is not stated, and exits at the first profitable open; the fixed-dollar amount and an open-below-signal-close entry block are missing.
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](ae63523cd73b1d68.md) — `ae63523cd73b1d68` — BTC, SPY daily — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](b7f7f6aa67d42707.md) — `b7f7f6aa67d42707` — BTC n/a — card only (no spec yet)
 - [11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！](b8b8e386958b5a36.md) — `b8b8e386958b5a36` — BTC n/a — card only (no spec yet)
@@ -11679,21 +12218,21 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](ae6d1e89509f7e62.md) — `ae6d1e89509f7e62` — QQQ 1h — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](be1aea9a1e1d6fef.md) — `be1aea9a1e1d6fef` — QQQ 5m — 646 trades, profit factor 0.49 (5 bp) / 0.70 (2 bp)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](c6ba23b82c438bbe.md) — `c6ba23b82c438bbe` — QQQ 5m — card only (no spec yet)
-- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](c81acb0abd8f34c9.md) — `c81acb0abd8f34c9` — QQQ 5m — blocked: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
+- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](c81acb0abd8f34c9.md) — `c81acb0abd8f34c9` — QQQ 5m — blocked: 2027-01-01: Needs Micro E-mini Nasdaq-100 5m volume plus order-flow footprint/delta, value-area/POC and options GEX data.
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](ce3fa882e6ade30d.md) — `ce3fa882e6ade30d` — QQQ 5m — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](d0d3f73f07002150.md) — `d0d3f73f07002150` — QQQ 5m — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](d3e427fa18588940.md) — `d3e427fa18588940` — QQQ 5m — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](d8e52813260db746.md) — `d8e52813260db746` — n/a n/a — card only (no spec yet)
-- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](daa6bc9c8d34da4d.md) — `daa6bc9c8d34da4d` — QQQ 5m — blocked: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
+- [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](daa6bc9c8d34da4d.md) — `daa6bc9c8d34da4d` — QQQ 5m — blocked: 2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow block) before the stated absorption setup is executable.
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](e7341ae2fb063222.md) — `e7341ae2fb063222` — QQQ 5m — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](e7d3fe95a2d1caa4.md) — `e7d3fe95a2d1caa4` — QQQ 1h — card only (no spec yet)
 - [180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！](fc79c741ddf2dced.md) — `fc79c741ddf2dced` — QQQ 5m — card only (no spec yet)
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](097f91aadb34484a.md) — `097f91aadb34484a` — n/a daily — card only (no spec yet)
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](1326c7f9358e8599.md) — `1326c7f9358e8599` — n/a daily — card only (no spec yet)
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](1904c4022a656052.md) — `1904c4022a656052` — n/a daily — card only (no spec yet)
-- [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](1ba34fb5609c1898.md) — `1ba34fb5609c1898` — n/a 1d — blocked: Scan-universe fields partially stated: the transcript names crypto daily gainers and a stock no-news 30-50% short watchlist, but gives no max-holdings count and no rebalance schedule; the 3+ "big rise" entry threshold and the "holds above prior close" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.
+- [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](1ba34fb5609c1898.md) — `1ba34fb5609c1898` — n/a 1d — blocked: 2027-01-01: Scan-universe fields partially stated: the transcript names crypto daily gainers and a stock no-news 30-50% short watchlist, but gives no max-holdings count and no rebalance schedule; the 3+ "big rise" entry threshold and the "holds above prior close" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](48b15c5c8149263e.md) — `48b15c5c8149263e` — n/a daily — card only (no spec yet)
-- [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](62fabcf407558fbb.md) — `62fabcf407558fbb` — n/a 1d — blocked: Scan-universe fields partially stated: crypto daily gainers and a stock short watchlist (no-news 30-50% rises) are named, but no max-holdings count and no rebalance schedule are stated; the 3+ "big rise" entry threshold and the "holds above prior close" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.
+- [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](62fabcf407558fbb.md) — `62fabcf407558fbb` — n/a 1d — blocked: 2027-01-01: Scan-universe fields partially stated: crypto daily gainers and a stock short watchlist (no-news 30-50% rises) are named, but no max-holdings count and no rebalance schedule are stated; the 3+ "big rise" entry threshold and the "holds above prior close" stop confirmation also have no numeric definition. Missing: max_holdings, rebalance, big-rise threshold, exact stop confirmation.
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](77cf094e4ed335bd.md) — `77cf094e4ed335bd` — n/a n/a — card only (no spec yet)
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](81cb57977e80724a.md) — `81cb57977e80724a` — n/a daily — card only (no spec yet)
 - [20多岁的胡子哥Alex Temiz，用2000做交易赚到了1156万美金，终极版本的“首阴日”交易策略曝光，这是继他55天赚到100万美金后达成的又一里程碑！！！#空头大作手 #交易系统 #高胜率](87025b4990357632.md) — `87025b4990357632` — n/a n/a — card only (no spec yet)
@@ -11716,11 +12255,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](6af55216db286a56.md) — `6af55216db286a56` — NQ 5m — card only (no spec yet)
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](71874787997c9249.md) — `71874787997c9249` — NQ 5m — card only (no spec yet)
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](8108a2bd8c1ae68f.md) — `8108a2bd8c1ae68f` — NQ 1m — card only (no spec yet)
-- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](843aff8604e1485e.md) — `843aff8604e1485e` — NQ 5m — blocked: No stored NQ 5-minute price series exists.
-- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](876c5be355ad8a9e.md) — `876c5be355ad8a9e` — n/a 5m — card only (no spec yet)
-- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](8df7d38883a68b5d.md) — `8df7d38883a68b5d` — n/a 1m — blocked: Direction is missing and cannot be inferred from the entry rule.
+- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](843aff8604e1485e.md) — `843aff8604e1485e` — NQ 5m — blocked: 2027-01-01: NQ 5m bars are stored, but the claim needs a fixed 50-point stop / 76-point target block and the second entry-signal definition (FVG/displacement) is incomplete.
+- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](876c5be355ad8a9e.md) — `876c5be355ad8a9e` — n/a 5m — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](8df7d38883a68b5d.md) — `8df7d38883a68b5d` — n/a 1m — blocked: 2027-01-01: Direction is missing and cannot be inferred from the entry rule.
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](bed14242606af967.md) — `bed14242606af967` — n/a n/a — card only (no spec yet)
-- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](c7ea89b2802ed2b8.md) — `c7ea89b2802ed2b8` — n/a 1m — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](c7ea89b2802ed2b8.md) — `c7ea89b2802ed2b8` — n/a 1m — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](cde934aaa95f6f8a.md) — `cde934aaa95f6f8a` — n/a 1m — card only (no spec yet)
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](d2b5fef3c6ad8dfa.md) — `d2b5fef3c6ad8dfa` — n/a 1m — card only (no spec yet)
 - [20岁出头就这么牛了！！华盛顿大学金融男 JJ Simon，用打扑克赢的5000美元去做交易，一年多赚了 180 多万美元，相当于1000多万人民币，我把他的策略曝光了！！](dcc76e19d1f72f0f.md) — `dcc76e19d1f72f0f` — n/a n/a — card only (no spec yet)
@@ -11737,10 +12276,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](7609a10de27b65e3.md) — `7609a10de27b65e3` — n/a n/a — card only (no spec yet)
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](76685fca5e5f9e5d.md) — `76685fca5e5f9e5d` — n/a daily — card only (no spec yet)
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](959be97ca576f48f.md) — `959be97ca576f48f` — n/a daily — card only (no spec yet)
-- [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](97b185bb14f4d296.md) — `97b185bb14f4d296` — n/a weekly — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](97b185bb14f4d296.md) — `97b185bb14f4d296` — n/a weekly — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](a9516f7842813cce.md) — `a9516f7842813cce` — n/a daily — card only (no spec yet)
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](b7a098019cf2dd8c.md) — `b7a098019cf2dd8c` — n/a n/a — card only (no spec yet)
-- [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](b998bd3bfdc8412c.md) — `b998bd3bfdc8412c` — n/a 1d — blocked: Scan-universe fields missing: the quote names discretionary "hottest liquid sectors" (with quantum computing and AI as examples) and a watchlist of stocks that volume-spiked then consolidated, but gives no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule. Missing: fixed universe, rank, max_holdings, rebalance.
+- [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](b998bd3bfdc8412c.md) — `b998bd3bfdc8412c` — n/a 1d — blocked: 2027-01-01: Scan-universe fields missing: the quote names discretionary "hottest liquid sectors" (with quantum computing and AI as examples) and a watchlist of stocks that volume-spiked then consolidated, but gives no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule. Missing: fixed universe, rank, max_holdings, rebalance.
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](bce867bf2106c996.md) — `bce867bf2106c996` — n/a weekly — card only (no spec yet)
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](d991e73f28f17936.md) — `d991e73f28f17936` — n/a daily — card only (no spec yet)
 - [22岁香港大学生Martin，交易胜率22%却在1年内狂赚969%，拿下2025年的美国投资锦标赛冠军，揭开“低胜率暴利“的秘密！！ #实盘交易员 #趋势策略 #MartinLuk](e66b12409658ac3c.md) — `e66b12409658ac3c` — n/a 15m — card only (no spec yet)
@@ -11827,7 +12366,31 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Polymarket被套利大神当成了提款机，Coinman套利120万美金背后的28件工具，6层套利技术栈搭建一次全公开！麦通MSX的Polymarket Pre-IPO认购通道#麦通MSX#链上美股](0ee73266c5dfc2f9.md) — `0ee73266c5dfc2f9` — n/a 4h — card only (no spec yet)
 - [Polymarket被套利大神当成了提款机，Coinman套利120万美金背后的28件工具，6层套利技术栈搭建一次全公开！麦通MSX的Polymarket Pre-IPO认购通道#麦通MSX#链上美股](8cd40c323c722475.md) — `8cd40c323c722475` — n/a 4h — card only (no spec yet)
 - [Polymarket被套利大神当成了提款机，Coinman套利120万美金背后的28件工具，6层套利技术栈搭建一次全公开！麦通MSX的Polymarket Pre-IPO认购通道#麦通MSX#链上美股](aa6f31d8fe336fc6.md) — `aa6f31d8fe336fc6` — n/a n/a — card only (no spec yet)
-- [一次看懂财报！！有人财报季能赚几千万美元，最适合财报季的 PEAD 漂移策略怎么用？？](34eea1e183ebc253.md) — `34eea1e183ebc253` — QQQ 1d — blocked: No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback open; defaults.py covers none of these.
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](3457e1c7c5e6949d.md) — `3457e1c7c5e6949d` — BTC n/a — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](4a25895482cff9f2.md) — `4a25895482cff9f2` — n/a 1m — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](53df8db48856adb8.md) — `53df8db48856adb8` — BTC daily — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](5417dc1da7541cc1.md) — `5417dc1da7541cc1` — BTC daily — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](637f6177c621dadf.md) — `637f6177c621dadf` — BTC 1m — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](9337b0322929a1a3.md) — `9337b0322929a1a3` — BTC n/a — card only (no spec yet)
+- [【不服碰碰！】实盘交易9个月净盈利1000万美金，单人750万美金盈利夺得币安团队大赛冠军，巅峰短线操作手的交易策略大公开！！#实盘交易 #crypto #交易系统](d0ab522930688eba.md) — `d0ab522930688eba` — BTC daily — card only (no spec yet)
+- [【小搏大最快的交易员！！】据说是99.9%胜率的短线策略，币圈研究山寨币最透彻的川沐35天赚了700万，交易策略和交易体系大公开，来一起搬走他的印钞机！！#川沐 #交易策略 #币圈高手](4e9c7c77b536ac17.md) — `4e9c7c77b536ac17` — n/a n/a — card only (no spec yet)
+- [【小搏大最快的交易员！！】据说是99.9%胜率的短线策略，币圈研究山寨币最透彻的川沐35天赚了700万，交易策略和交易体系大公开，来一起搬走他的印钞机！！#川沐 #交易策略 #币圈高手](62e35db02abd8eed.md) — `62e35db02abd8eed` — BTC n/a — card only (no spec yet)
+- [【小搏大最快的交易员！！】据说是99.9%胜率的短线策略，币圈研究山寨币最透彻的川沐35天赚了700万，交易策略和交易体系大公开，来一起搬走他的印钞机！！#川沐 #交易策略 #币圈高手](abe962b393b647e0.md) — `abe962b393b647e0` — BTC n/a — card only (no spec yet)
+- [【小搏大最快的交易员！！】据说是99.9%胜率的短线策略，币圈研究山寨币最透彻的川沐35天赚了700万，交易策略和交易体系大公开，来一起搬走他的印钞机！！#川沐 #交易策略 #币圈高手](e53219e0b25e2f98.md) — `e53219e0b25e2f98` — n/a n/a — card only (no spec yet)
+- [【小搏大最快的交易员！！】据说是99.9%胜率的短线策略，币圈研究山寨币最透彻的川沐35天赚了700万，交易策略和交易体系大公开，来一起搬走他的印钞机！！#川沐 #交易策略 #币圈高手](ee9d9298a0bd752d.md) — `ee9d9298a0bd752d` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](0f9780caae733b76.md) — `0f9780caae733b76` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](1374b5a64757f9cc.md) — `1374b5a64757f9cc` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](464ec16486772a44.md) — `464ec16486772a44` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](5537cbffca85f23c.md) — `5537cbffca85f23c` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](5e35a4d885bcec98.md) — `5e35a4d885bcec98` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](7a3b518e9348df18.md) — `7a3b518e9348df18` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](80cedfbc7fc9d560.md) — `80cedfbc7fc9d560` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](c17ca27f7b5e4161.md) — `c17ca27f7b5e4161` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](c64d75052308d656.md) — `c64d75052308d656` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](d6e865efd7790ca9.md) — `d6e865efd7790ca9` — EURUSD n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](eecf89298076ab11.md) — `eecf89298076ab11` — n/a n/a — card only (no spec yet)
+- [【意大利剥皮手！】世界头号剥头皮交易员Fabio Valentini，一手订单流剥头皮策略4次入围顶级交易者排名，收益率超过350%！！#短线交易 #crypto #订单流](fa0e6dd35343e561.md) — `fa0e6dd35343e561` — n/a n/a — card only (no spec yet)
+- [一次看懂财报！！有人财报季能赚几千万美元，最适合财报季的 PEAD 漂移策略怎么用？？](34eea1e183ebc253.md) — `34eea1e183ebc253` — QQQ 1d — blocked: 2027-01-01: No stored earnings-release dates or PEAD consolidation block exist, and the video leaves the box length, contraction thresholds, exit day (3-5), partial fraction (1/3-1/2), trailing MA (10/20/50) and usual-daily-move lookback open; defaults.py covers none of these.
 - [一次看懂财报！！有人财报季能赚几千万美元，最适合财报季的 PEAD 漂移策略怎么用？？](4c2516d3d2513af8.md) — `4c2516d3d2513af8` — n/a daily — card only (no spec yet)
 - [一次看懂财报！！有人财报季能赚几千万美元，最适合财报季的 PEAD 漂移策略怎么用？？](4e05b71e4b7686d7.md) — `4e05b71e4b7686d7` — AMZN daily — card only (no spec yet)
 - [一次看懂财报！！有人财报季能赚几千万美元，最适合财报季的 PEAD 漂移策略怎么用？？](6d846c63e842ed18.md) — `6d846c63e842ed18` — NVDA daily — card only (no spec yet)
@@ -11901,10 +12464,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](12165c2d64cc91b5.md) — `12165c2d64cc91b5` — n/a n/a — card only (no spec yet)
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](2fba533032daf42a.md) — `2fba533032daf42a` — n/a weekly — card only (no spec yet)
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](3da6821e9a3e61d6.md) — `3da6821e9a3e61d6` — n/a 15m — card only (no spec yet)
-- [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](3f4910ea6fc35ff9.md) — `3f4910ea6fc35ff9` — n/a weekly — blocked: No single asset is named (examples are WTI crude and DAX futures), and the PBD value-area/box logic needs a volume-profile block the engine lacks.
+- [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](3f4910ea6fc35ff9.md) — `3f4910ea6fc35ff9` — n/a weekly — blocked: 2027-01-01: No single asset is named (examples are WTI crude and DAX futures), and the PBD value-area/box logic needs a volume-profile block the engine lacks.
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](4f54e928a3c3d576.md) — `4f54e928a3c3d576` — n/a n/a — card only (no spec yet)
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](635115888834341a.md) — `635115888834341a` — n/a n/a — card only (no spec yet)
-- [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](68f90c5f22b0ea5f.md) — `68f90c5f22b0ea5f` — n/a weekly — card only (no spec yet)
+- [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](68f90c5f22b0ea5f.md) — `68f90c5f22b0ea5f` — n/a weekly — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](6fe053c725dc0898.md) — `6fe053c725dc0898` — n/a n/a — card only (no spec yet)
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](731169fc5e0e4c64.md) — `731169fc5e0e4c64` — n/a n/a — card only (no spec yet)
 - [世界最强交易三冠王，德国交易员Patrick Nill 又把账户翻了三倍，他的PBD策略太精妙了，德国人的策略真是稳！！](783f9f09029d4a6e.md) — `783f9f09029d4a6e` — n/a n/a — card only (no spec yet)
@@ -11956,14 +12519,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](7df21d51206c5c03.md) — `7df21d51206c5c03` — n/a n/a — card only (no spec yet)
 - [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](8e3dc17cd3faef42.md) — `8e3dc17cd3faef42` — n/a n/a — card only (no spec yet)
 - [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](aed996333192be9c.md) — `aed996333192be9c` — n/a 5m — card only (no spec yet)
-- [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](ba1d93ebe1fd19db.md) — `ba1d93ebe1fd19db` — n/a 5m — blocked: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
+- [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](ba1d93ebe1fd19db.md) — `ba1d93ebe1fd19db` — n/a 5m — blocked: 2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
 - [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](bb18b59be3b74d91.md) — `bb18b59be3b74d91` — n/a 5m — card only (no spec yet)
 - [交易开挂，堪称瑞士军刀的年度最强 ICT 指标！！泄漏个贼好用的 ICT 交易策略，短线交易步骤全公开 #ictstrategy #ict策略 #短线交易](f9de396b625f33b3.md) — `f9de396b625f33b3` — n/a 5m — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](0b992ef4bff349f9.md) — `0b992ef4bff349f9` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](0d7f5eb3bdc4eef6.md) — `0d7f5eb3bdc4eef6` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](0e0a5224c068e3a7.md) — `0e0a5224c068e3a7` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](0f4548de73f6b20a.md) — `0f4548de73f6b20a` — BTC daily — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1005d2264e55746c.md) — `1005d2264e55746c` — BTC daily — card only (no spec yet)
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1005d2264e55746c.md) — `1005d2264e55746c` — BTC 1d — blocked: The claim quote gives the MACD divergence entry and the third-swing stop, but no MACD parameters and no executable target or exit; the stored source states 12/26/9 and a discretionary wave/15-50-bar exit. The auto-generated spec guessed MACD 12/26/9 and a 2R target, which the quote does not support.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](12918b08cc5198fb.md) — `12918b08cc5198fb` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](148ab04ac588b092.md) — `148ab04ac588b092` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](14e77eb172450c40.md) — `14e77eb172450c40` — n/a n/a — card only (no spec yet)
@@ -11972,10 +12535,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1bae6f5daf0af8c3.md) — `1bae6f5daf0af8c3` — BTC daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1bef4133d10f8d5e.md) — `1bef4133d10f8d5e` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1d41c2d8f2a88e33.md) — `1d41c2d8f2a88e33` — n/a n/a — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1d95ad66bb2012ee.md) — `1d95ad66bb2012ee` — n/a 1d — blocked: Scan-universe fields missing: the transcript gives a stock filter (30-100% gain over 1-3 months, then 2 weeks-2 months of consolidation) but names no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule; the extracted claim quote is an exit/risk sentence and gives no complete entry or asset. Missing: universe watchlist, rank, max_holdings, rebalance.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1d95ad66bb2012ee.md) — `1d95ad66bb2012ee` — n/a 1d — blocked: 2027-01-01: Scan-universe fields missing: the transcript gives a stock filter (30-100% gain over 1-3 months, then 2 weeks-2 months of consolidation) but names no fixed stored watchlist/universe or rank, no max-holdings count and no rebalance schedule; the extracted claim quote is an exit/risk sentence and gives no complete entry or asset. Missing: universe watchlist, rank, max_holdings, rebalance.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1fd9e90d241d4e2b.md) — `1fd9e90d241d4e2b` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](1ff25b92ac41041f.md) — `1ff25b92ac41041f` — BTC 4h — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](25df7b25bb46ab8f.md) — `25df7b25bb46ab8f` — n/a daily — card only (no spec yet)
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](25df7b25bb46ab8f.md) — `25df7b25bb46ab8f` — n/a 1d — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](267afbc9f2db04c5.md) — `267afbc9f2db04c5` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](27fc8ca50fba5d14.md) — `27fc8ca50fba5d14` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](283f64f85310e02a.md) — `283f64f85310e02a` — n/a n/a — card only (no spec yet)
@@ -11996,7 +12559,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](44180427e6edbc57.md) — `44180427e6edbc57` — BTC-USD 4h — 1 trades, profit factor n/a (5 bp) / n/a (2 bp)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](458bc40e7e2b9c42.md) — `458bc40e7e2b9c42` — BTC-USD 4h — no signal (0 trades)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](45a83a5a7e717fe1.md) — `45a83a5a7e717fe1` — BTC n/a — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](46e019435d3ecf7e.md) — `46e019435d3ecf7e` — BTC 1d — blocked: The quote states a 50x perpetual leverage ladder (margin doubling, leverage cuts from 50x to 5x, liquidation near a 1.5% drop) with no entry signal; the engine caps notional at 1x equity and models no leverage ladder, add-on or liquidation.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](46e019435d3ecf7e.md) — `46e019435d3ecf7e` — BTC 1d — blocked: 2027-01-01: The quote states a 50x perpetual leverage ladder (margin doubling, leverage cuts from 50x to 5x, liquidation near a 1.5% drop) with no entry signal; the engine caps notional at 1x equity and models no leverage ladder, add-on or liquidation.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](492466d136e815a2.md) — `492466d136e815a2` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](49260b6e80fed5fc.md) — `49260b6e80fed5fc` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](4b3055a99775e549.md) — `4b3055a99775e549` — n/a n/a — card only (no spec yet)
@@ -12035,7 +12598,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](84e92ad3932dd1cb.md) — `84e92ad3932dd1cb` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](88a64f3d1e80d3cd.md) — `88a64f3d1e80d3cd` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](88db2c4fc1d83a26.md) — `88db2c4fc1d83a26` — n/a n/a — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](8b93d7c58e3d741d.md) — `8b93d7c58e3d741d` — BTC 1d — blocked: Needs a 4-Stochastic divergence block: four stochastic settings (9/3/1, 14/3/1, 44/1/1 and 60/1/1), all four below 20, price lower low with 93 divergence, entry after the 93 turns up; the engine has no stochastic-divergence block, the stop buffer is unstated, and the claim timeframes are 5m/15m/1h, not daily BTC.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](8b93d7c58e3d741d.md) — `8b93d7c58e3d741d` — BTC 1d — blocked: 2027-01-01: Needs a 4-Stochastic divergence block: four stochastic settings (9/3/1, 14/3/1, 44/1/1 and 60/1/1), all four below 20, price lower low with 93 divergence, entry after the 93 turns up; the engine has no stochastic-divergence block, the stop buffer is unstated, and the claim timeframes are 5m/15m/1h, not daily BTC.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](8d1f6a2cf65940d8.md) — `8d1f6a2cf65940d8` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](8e0112a3ce4af653.md) — `8e0112a3ce4af653` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](8e595256dd6d263a.md) — `8e595256dd6d263a` — n/a daily — card only (no spec yet)
@@ -12064,7 +12627,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](cb3774822239f596.md) — `cb3774822239f596` — BTC daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](cc293672ed7a9860.md) — `cc293672ed7a9860` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](cc8340566fbea59d.md) — `cc8340566fbea59d` — BTC daily — card only (no spec yet)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ce1d765fa6135c04.md) — `ce1d765fa6135c04` — BTC 1d — blocked: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ce1d765fa6135c04.md) — `ce1d765fa6135c04` — BTC 1d — blocked: 2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](d0975f6fda0ef7dd.md) — `d0975f6fda0ef7dd` — BTC daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](d0f5711d953bad23.md) — `d0f5711d953bad23` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](d60deccfd7b2927e.md) — `d60deccfd7b2927e` — n/a daily — card only (no spec yet)
@@ -12074,8 +12637,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](dc51abb6d07af55a.md) — `dc51abb6d07af55a` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](dee736bb5e6d3175.md) — `dee736bb5e6d3175` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](e5a30d4755130bf1.md) — `e5a30d4755130bf1` — BTC-USD 1d — 412 trades, profit factor 0.75 (5 bp) / 0.78 (2 bp)
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](e71501caca3dbaa5.md) — `e71501caca3dbaa5` — BTC 1d — blocked: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
-- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](eabf8a3475c19c76.md) — `eabf8a3475c19c76` — n/a 1d — blocked: Scan-universe fields missing: the quote states the daily outside-bar rule but names no tradeable asset, watchlist/universe or rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](e71501caca3dbaa5.md) — `e71501caca3dbaa5` — BTC 1d — blocked: 2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000); it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.
+- [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](eabf8a3475c19c76.md) — `eabf8a3475c19c76` — n/a 1d — blocked: 2027-01-01: Scan-universe fields missing: the quote states the daily outside-bar rule but names no tradeable asset, watchlist/universe or rank, and gives no max-holdings count or rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ec4fdb51b8c10437.md) — `ec4fdb51b8c10437` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](edcf365f34fd366b.md) — `edcf365f34fd366b` — n/a daily — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](f478590f9b0f7e2e.md) — `f478590f9b0f7e2e` — n/a n/a — card only (no spec yet)
@@ -12088,10 +12651,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ff08a423d4d9b432.md) — `ff08a423d4d9b432` — n/a n/a — card only (no spec yet)
 - [交易的神们！！全网100多种交易方法中测出的最强的10个！！个个被实盘验证过，个个有人赚了几百万上千万美金！#bit浪浪 #瑞典交易员Christian #Mark Minervini](ff6f8ed6205324e0.md) — `ff6f8ed6205324e0` — BTC 4h — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](01ba8ce820f971d1.md) — `01ba8ce820f971d1` — BTC 1h — card only (no spec yet)
-- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](110c63a2b1dcee31.md) — `110c63a2b1dcee31` — BTC 1d — blocked: Percentage target is not anchored to entry price in a reproducible way in the claim.
+- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](110c63a2b1dcee31.md) — `110c63a2b1dcee31` — BTC 1d — blocked: 2027-01-01: Percentage target is not anchored to entry price in a reproducible way in the claim.
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](1b0e8456344f64c8.md) — `1b0e8456344f64c8` — BTC daily — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](1e25d065e44e5663.md) — `1e25d065e44e5663` — BTC daily — card only (no spec yet)
-- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](7f0e337371e892c5.md) — `7f0e337371e892c5` — BTC 1d — blocked: The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows both long and short examples but no mechanical entry rule.
+- [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](7f0e337371e892c5.md) — `7f0e337371e892c5` — BTC 1d — blocked: 2027-01-01: The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows both long and short examples but no mechanical entry rule.
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](a3df925de4f7f749.md) — `a3df925de4f7f749` — BTC daily — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](a5d72345717f3e62.md) — `a5d72345717f3e62` — BTC daily — card only (no spec yet)
 - [从3000美金开始到月赚5万美金，六十多万人关注的超人气交易员Mayne，“结构+OTE交易模型”大公开！！策略的参数太精确，人人能学能复制的机械设置！！#交易策略 #btc #流动性策略](a98ddae1f4ac80ba.md) — `a98ddae1f4ac80ba` — BTC n/a — card only (no spec yet)
@@ -12108,25 +12671,25 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](3993dd9d35c5ab10.md) — `3993dd9d35c5ab10` — n/a daily — card only (no spec yet)
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](48fd64f60f97ae7c.md) — `48fd64f60f97ae7c` — n/a daily — card only (no spec yet)
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](5f873139d3de072c.md) — `5f873139d3de072c` — QQQ daily — card only (no spec yet)
-- [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](67703e1488e21e18.md) — `67703e1488e21e18` — QQQ daily — card only (no spec yet)
+- [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](67703e1488e21e18.md) — `67703e1488e21e18` — QQQ 1d — blocked: Percentage target is not anchored to entry price in a reproducible way in the claim.
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](a2cf94063675dffb.md) — `a2cf94063675dffb` — QQQ daily — card only (no spec yet)
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](a3d66bc34cbfc2a0.md) — `a3d66bc34cbfc2a0` — QQQ daily — card only (no spec yet)
 - [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](ad92e00a7cfba3aa.md) — `ad92e00a7cfba3aa` — QQQ daily — card only (no spec yet)
-- [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](b149452a848ff79c.md) — `b149452a848ff79c` — QQQ 1d — blocked: The target is "10% of the day's decline", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default.
+- [他实盘赚了780万美金后，把给自己赚钱的策略全公开了，Kyle 的“买盘高潮空”策略真是好用！！#价格行为 #做空策略 #实盘交易](b149452a848ff79c.md) — `b149452a848ff79c` — QQQ 1d — blocked: 2027-01-01: The target is "10% of the day's decline", which is not anchored to the entry price, and the small-cap rally thresholds (80-100% run, record volume, prior-close break) are not defined for QQQ; defaults.py has no matching default.
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](008213b7553d59f9.md) — `008213b7553d59f9` — n/a daily — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](0ee0928d6d91c6fc.md) — `0ee0928d6d91c6fc` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](10c549e82e279589.md) — `10c549e82e279589` — n/a 15m — card only (no spec yet)
-- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](1fd9812efa6fdce7.md) — `1fd9812efa6fdce7` — n/a 5m — blocked: The stored quote names no asset and gives only the short EMA-pullback (bearish rider) entry; the four stochastic indicators' parameter sets are garbled and no engine block models stochastic divergence or the EMA rider pattern, so no executable entry, stop or target is stated.
+- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](1fd9812efa6fdce7.md) — `1fd9812efa6fdce7` — n/a 5m — blocked: 2027-01-01: The stored quote names no asset and gives only the short EMA-pullback (bearish rider) entry; the four stochastic indicators' parameter sets are garbled and no engine block models stochastic divergence or the EMA rider pattern, so no executable entry, stop or target is stated.
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](3bd50c51010d1100.md) — `3bd50c51010d1100` — n/a 5m — card only (no spec yet)
-- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](4137deae1b4465da.md) — `4137deae1b4465da` — n/a 5m — blocked: The stored quote names no asset; the short entry needs four stochastic oscillators with garbled parameter sets and bearish divergence that no engine block models (only RSI divergence exists), and the target is an unspecified fixed proportion.
+- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](4137deae1b4465da.md) — `4137deae1b4465da` — n/a 5m — blocked: 2027-01-01: The stored quote names no asset; the short entry needs four stochastic oscillators with garbled parameter sets and bearish divergence that no engine block models (only RSI divergence exists), and the target is an unspecified fixed proportion.
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](44d5983f48fd224e.md) — `44d5983f48fd224e` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](46cd8879453e77e9.md) — `46cd8879453e77e9` — n/a n/a — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](921b04b5d62ebc15.md) — `921b04b5d62ebc15` — n/a daily — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](bf497850a62a8caa.md) — `bf497850a62a8caa` — n/a 5m — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](da164cb4c76de685.md) — `da164cb4c76de685` — n/a 5m — card only (no spec yet)
 - [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](e18b116fdcda977c.md) — `e18b116fdcda977c` — n/a n/a — card only (no spec yet)
-- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](edc44f6043dcd743.md) — `edc44f6043dcd743` — n/a 5m — blocked: The stored quote names no asset and covers only the bearish stochastic-divergence short plus the start of the EMA rider setup with no numeric stop or target; no engine block models stochastic divergence or the EMA rider pattern.
-- [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](073862ac87b03bd5.md) — `073862ac87b03bd5` — SPY, QQQ daily — card only (no spec yet)
+- [以交易为生30年的交易员John Kurisko，91万人围观的超人气四重背离策略，他说这是他的超级信号，强的离谱！！ #四重轮动交易系统 #交易系统 #交易策略](edc44f6043dcd743.md) — `edc44f6043dcd743` — n/a 5m — blocked: 2027-01-01: The stored quote names no asset and covers only the bearish stochastic-divergence short plus the start of the EMA rider setup with no numeric stop or target; no engine block models stochastic divergence or the EMA rider pattern.
+- [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](073862ac87b03bd5.md) — `073862ac87b03bd5` — SPY 1d — blocked: No existing backtest exit condition matches the claim target rule (close).
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](22b65b03c9dadd2f.md) — `22b65b03c9dadd2f` — SPY 1d — 869 trades, profit factor 0.65 (5 bp) / 0.76 (2 bp)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](2f55c5da030ca699.md) — `2f55c5da030ca699` — SPY, QQQ daily — card only (no spec yet)
 - [传疯了，130多万人看！外网特别火的越南交易员 Brando，6000美元做到1000多万的价格行为策略全曝光！！](40bb35b0cbb11b83.md) — `40bb35b0cbb11b83` — SPY, QQQ daily — card only (no spec yet)
@@ -12144,7 +12707,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [全世界最自由的男人赵长鹏，是怎么赚到千亿美金无损洗白，又被总统特赦不得再诉的？金融帝国的崛起超长纪录片，拿到免罪金牌的世界首富！#crypto #赵长鹏 #加密货币](7f7fe3a75e57547a.md) — `7f7fe3a75e57547a` — n/a n/a — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](00127a451b488a7a.md) — `00127a451b488a7a` — n/a n/a — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](11f29203505ac6d7.md) — `11f29203505ac6d7` — QQQ, NQ 1m — card only (no spec yet)
-- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](1476abb0f1665be8.md) — `1476abb0f1665be8` — QQQ 1m — blocked: The two missing QQQ 1m sessions, order-flow/options data and a value-area/POC engine block are unavailable, and the transcript cannot fill them.
+- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](1476abb0f1665be8.md) — `1476abb0f1665be8` — QQQ 1m — blocked: 2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options data plus a value-area/POC engine block are unavailable; the transcript cannot fill them.
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](210e2f2cec649acc.md) — `210e2f2cec649acc` — n/a 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](22b08e10938dec3d.md) — `22b08e10938dec3d` — QQQ 5m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](2394bc67b18b7e39.md) — `2394bc67b18b7e39` — NQ, QQQ 5m — card only (no spec yet)
@@ -12156,11 +12719,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](4f1ba80bfa53017a.md) — `4f1ba80bfa53017a` — QQQ 5m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](50794472a57231ec.md) — `50794472a57231ec` — QQQ 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](7170b68db7e0558c.md) — `7170b68db7e0558c` — QQQ 1m — card only (no spec yet)
-- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](8477b0908b514df5.md) — `8477b0908b514df5` — QQQ 5m — blocked: The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide.
+- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](8477b0908b514df5.md) — `8477b0908b514df5` — QQQ 5m — blocked: 2027-01-01: The entry requires order-flow footprint/delta imbalance and value-area signals that the engine and stored data do not provide.
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](970f20a2c0b9e90d.md) — `970f20a2c0b9e90d` — QQQ 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](a07868e060daaf4b.md) — `a07868e060daaf4b` — QQQ 5m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](a5d0e1f1529dea9a.md) — `a5d0e1f1529dea9a` — QQQ 1m — card only (no spec yet)
-- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](a64118e0dd753009.md) — `a64118e0dd753009` — QQQ 1m — blocked: The entry requires order-flow footprint/delta absorption and value-area signals that are not stored and have no engine block.
+- [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](a64118e0dd753009.md) — `a64118e0dd753009` — QQQ 1m — blocked: 2027-01-01: The entry requires order-flow footprint/delta absorption and value-area signals that are not stored and have no engine block.
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](a99352994563cd64.md) — `a99352994563cd64` — QQQ 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](aca860faabd0a9a3.md) — `aca860faabd0a9a3` — QQQ 1m — card only (no spec yet)
 - [全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！](b0d75962afc0a15b.md) — `b0d75962afc0a15b` — QQQ 1m — card only (no spec yet)
@@ -12185,16 +12748,16 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](4233a1dfb52ffd1a.md) — `4233a1dfb52ffd1a` — BTC, ETH 5m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](42ee30e28c2921bc.md) — `42ee30e28c2921bc` — n/a n/a — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](437102ddc5a0c696.md) — `437102ddc5a0c696` — BTC, ETH daily — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](4786d6ed9a74a9e4.md) — `4786d6ed9a74a9e4` — BTC 5m — blocked: Needs a box-top double-top and lower-third retest/pivot entry block; the quote states no numeric box lookback or pivot confirmation window, and the target is a daily prior high or unspecified consolidation zone.
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](4786d6ed9a74a9e4.md) — `4786d6ed9a74a9e4` — BTC 5m — blocked: 2027-01-01: Needs a box-top double-top and lower-third retest/pivot entry block; the quote states no numeric box lookback or pivot confirmation window, and the target is a daily prior high or unspecified consolidation zone.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](57972a67a71933b0.md) — `57972a67a71933b0` — BTC 15m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](59dc4385cedfcdb2.md) — `59dc4385cedfcdb2` — BTC, ETH 5m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](645d4465878a9947.md) — `645d4465878a9947` — n/a n/a — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](6a22e371a10acab1.md) — `6a22e371a10acab1` — BTC 15m — blocked: Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented.
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](6a22e371a10acab1.md) — `6a22e371a10acab1` — BTC 15m — blocked: 2027-01-01: Direction is explicit, but the current spec uses a single SOL example rule on BTC and the general long-only leader-pivot entry block is not implemented.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](7dd6fd12073be52e.md) — `7dd6fd12073be52e` — BTC, ETH 5m — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](80fe2e11d7ecd6c5.md) — `80fe2e11d7ecd6c5` — BTC daily — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](838a3f34c4da7379.md) — `838a3f34c4da7379` — ETH 1d — blocked: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](838a3f34c4da7379.md) — `838a3f34c4da7379` — ETH 1d — blocked: 2027-01-01: The quote is a worked example on the PEOPLE token (no stored data); the entry is a discretionary volume break of a small pullback platform after a turning point, the stop sits below an undefined solid support zone, and the partial exit is at a prior high; no engine block or numeric threshold defines these.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](8ed16ca5ff31ff8a.md) — `8ed16ca5ff31ff8a` — BTC 15m — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](923ce8301b7b791b.md) — `923ce8301b7b791b` — ETH 1d — blocked: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](923ce8301b7b791b.md) — `923ce8301b7b791b` — ETH 1d — blocked: 2027-01-01: The quote is a worked PEOPLE-token example: entry on a discretionary volume break of a small pullback platform, stop below an undefined solid support zone, a partial exit at a prior high and an added position; no engine block or numeric threshold defines these, and PEOPLE has no stored data.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](934503589fb9492a.md) — `934503589fb9492a` — BTC-USD 5m — 4107 trades, profit factor 0.54 (5 bp) / 0.69 (2 bp)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](a29770d44ac4c32a.md) — `a29770d44ac4c32a` — BTC weekly — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](a4f3f459da056cf0.md) — `a4f3f459da056cf0` — BTC n/a — card only (no spec yet)
@@ -12213,9 +12776,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e0db8c0630c261d1.md) — `e0db8c0630c261d1` — BTC, ETH daily — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e1ed971c13d7138b.md) — `e1ed971c13d7138b` — n/a daily — card only (no spec yet)
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](e46ae39640ab27e8.md) — `e46ae39640ab27e8` — BTC n/a — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](f355067c5b299187.md) — `f355067c5b299187` — ETH 1d — blocked: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](f355067c5b299187.md) — `f355067c5b299187` — ETH 1d — blocked: 2027-01-01: The quote is a worked PEOPLE-token example (no stored data): a discretionary volume breakout of a 25-day box and a small pullback platform with the stop below an undefined solid support zone; no engine block or numeric threshold defines these.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](fd51ed3fa26bf901.md) — `fd51ed3fa26bf901` — BTC n/a — card only (no spec yet)
-- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](fe0a406f1e5cf480.md) — `fe0a406f1e5cf480` — BTC, ETH 5m — card only (no spec yet)
+- [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](fe0a406f1e5cf480.md) — `fe0a406f1e5cf480` — BTC 5m — blocked: The auto-generated entry block is a stop-loss sentence (止损在开单之前就要想好 ... 放在进场那个拐点的低点下面), not an entry condition, and the rule states long-only in an uptrend while the claim says both sides. The stored source entry (low holds 3 bars, then a bullish candle closes above the prior high) has no existing engine block, and the target (first resistance take half, second resistance) is discretionary with no numeric level.
 - [全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！](ffefb92712937bba.md) — `ffefb92712937bba` — BTC, ETH 5m — card only (no spec yet)
 - [全网首发！！法国巨鲸 Théo 在预测市场赚了 7870 万美元，长期霸榜Polymarket 盈利榜第一人，他的四步交易策略首次曝光！！](b713474eb5908d2d.md) — `b713474eb5908d2d` — n/a n/a — card only (no spec yet)
 - [全网首发！！法国巨鲸 Théo 在预测市场赚了 7870 万美元，长期霸榜Polymarket 盈利榜第一人，他的四步交易策略首次曝光！！](c142e2de963a7541.md) — `c142e2de963a7541` — n/a n/a — card only (no spec yet)
@@ -12266,7 +12829,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](2189ed9f6760894b.md) — `2189ed9f6760894b` — EURUSD, QQQ, BTC daily — card only (no spec yet)
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](289c24f582748898.md) — `289c24f582748898` — EURUSD, QQQ, BTC daily — card only (no spec yet)
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](3c3792926753f9ef.md) — `3c3792926753f9ef` — EURUSD, QQQ, BTC daily — card only (no spec yet)
-- [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](4188bc31ba3ce08a.md) — `4188bc31ba3ce08a` — EURUSD 1d — blocked: The swing anchors, confirmation trigger and Fib levels are explicit, but a new OTE/Fib entry block and stored EURUSD 15m/30m data are still needed.
+- [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](4188bc31ba3ce08a.md) — `4188bc31ba3ce08a` — EURUSD 1d — blocked: 2027-01-01: The OTE/Fibonacci entry block is not implemented and EURUSD 30m bars are not stored; the 15m bars are stored.
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](86cf64ba6f7d4f90.md) — `86cf64ba6f7d4f90` — EURUSD, QQQ, BTC daily — card only (no spec yet)
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](a122462bbb9cec7d.md) — `a122462bbb9cec7d` — EURUSD, QQQ, BTC daily — card only (no spec yet)
 - [另辟蹊径，不再用自己的钱交易！交易员Omor套取100多万美金后，告诉你怎么用别人的钱赚钱，已有累积3000万美金被成功套取！！#NBB Trader #交易策略 #做市商OTE入场模型](a4284d03bcc41812.md) — `a4284d03bcc41812` — n/a n/a — card only (no spec yet)
@@ -12283,6 +12846,15 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [在日本凶宅里做交易的明星，35万的账户做日内交易赚6个亿，日本最神秘的交易员梅木！！](a0d96b551c60c861.md) — `a0d96b551c60c861` — n/a daily — card only (no spec yet)
 - [在日本凶宅里做交易的明星，35万的账户做日内交易赚6个亿，日本最神秘的交易员梅木！！](cf95e3ac6b153408.md) — `cf95e3ac6b153408` — n/a 1m — card only (no spec yet)
 - [在日本凶宅里做交易的明星，35万的账户做日内交易赚6个亿，日本最神秘的交易员梅木！！](e3462f770cd06ec0.md) — `e3462f770cd06ec0` — n/a n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](17d6f1bc515b406f.md) — `17d6f1bc515b406f` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](2495f683ad81cbca.md) — `2495f683ad81cbca` — BTC daily — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](2521eb28408cc1b0.md) — `2521eb28408cc1b0` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](388f638be4887832.md) — `388f638be4887832` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](4cfb85262f6e6958.md) — `4cfb85262f6e6958` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](4f5bb94c1a6b24ab.md) — `4f5bb94c1a6b24ab` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](7ee5cae4528f6b06.md) — `7ee5cae4528f6b06` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](935d0116b230c172.md) — `935d0116b230c172` — BTC n/a — card only (no spec yet)
+- [大空头凉兮翻身爆赚上千万，实盘巨鲸“先定十个大目标” 两天赚1亿，高波动行情下的能赚大钱的三个秘密！！#凉兮 #先定十个大目标 #实盘交易员](ce834562ce9d438d.md) — `ce834562ce9d438d` — BTC n/a — card only (no spec yet)
 - [孙正义日思夜想的男人，日本史上最传奇的人物 BNF，日内交易之神的超燃纪录片！！靠一套方法赚到210亿 + 拿下多栋商业楼盘 + 19家上市集团股东！#bnf #小手川隆 #日内交易](12437a7799c145a5.md) — `12437a7799c145a5` — n/a n/a — card only (no spec yet)
 - [孙正义日思夜想的男人，日本史上最传奇的人物 BNF，日内交易之神的超燃纪录片！！靠一套方法赚到210亿 + 拿下多栋商业楼盘 + 19家上市集团股东！#bnf #小手川隆 #日内交易](3e9ba815fd4545e9.md) — `3e9ba815fd4545e9` — n/a n/a — card only (no spec yet)
 - [孙正义日思夜想的男人，日本史上最传奇的人物 BNF，日内交易之神的超燃纪录片！！靠一套方法赚到210亿 + 拿下多栋商业楼盘 + 19家上市集团股东！#bnf #小手川隆 #日内交易](6e1c3cb555017c18.md) — `6e1c3cb555017c18` — n/a n/a — card only (no spec yet)
@@ -12353,7 +12925,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [当冲王巨人杰17岁用 17000 美元起步，十年后已经能年赚700万美元，最多的一个月赚了250多万美元，这人做日内短线太猛了！当冲王巨人杰的五步当冲策略一定要看！！](fa57c89f84f18da4.md) — `fa57c89f84f18da4` — n/a 15m — card only (no spec yet)
 - [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](0b0dc8e5ca5f4ad8.md) — `0b0dc8e5ca5f4ad8` — EURUSD n/a — card only (no spec yet)
 - [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](0d3672a1a9e64765.md) — `0d3672a1a9e64765` — n/a n/a — card only (no spec yet)
-- [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](16883c57d299fbed.md) — `16883c57d299fbed` — EURUSD n/a — blocked: The transcript names EURUSD/USDJPY and the New York session but no chart timeframe, and its entry needs live order-flow/low-volume-node confirmation the engine cannot evaluate.
+- [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](16883c57d299fbed.md) — `16883c57d299fbed` — EURUSD n/a — blocked: 2027-01-01: The transcript names EURUSD/USDJPY and the New York session but no chart timeframe, and its entry needs live order-flow/low-volume-node confirmation the engine cannot evaluate.
 - [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](2a8fc38a747be468.md) — `2a8fc38a747be468` — n/a n/a — card only (no spec yet)
 - [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](2d177a09146bfad4.md) — `2d177a09146bfad4` — n/a n/a — card only (no spec yet)
 - [必看！！顶级订单流交易员Fabio Valentino，今年最火的剥头皮交易模型全公开，他一年盈利500%的超精准交易策略！！！#Fabio Valentino #订单流策略 #高胜率策略](3ca2ceca5d672bad.md) — `3ca2ceca5d672bad` — n/a n/a — card only (no spec yet)
@@ -12394,10 +12966,10 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](3590468628944974.md) — `3590468628944974` — n/a n/a — card only (no spec yet)
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](5abdf7d6995b0fb7.md) — `5abdf7d6995b0fb7` — n/a daily — card only (no spec yet)
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](607851e3c1694600.md) — `607851e3c1694600` — n/a n/a — card only (no spec yet)
-- [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](663af584c0b6862d.md) — `663af584c0b6862d` — n/a 1d — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](663af584c0b6862d.md) — `663af584c0b6862d` — n/a 1d — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](704badce37ef5afb.md) — `704badce37ef5afb` — n/a daily — card only (no spec yet)
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](871824096fb5f908.md) — `871824096fb5f908` — n/a daily — card only (no spec yet)
-- [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](9cf3bd72ebe969ea.md) — `9cf3bd72ebe969ea` — n/a 1m — blocked: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
+- [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](9cf3bd72ebe969ea.md) — `9cf3bd72ebe969ea` — n/a 1m — blocked: 2027-01-01: No single tradeable ticker is named (only discretionary small-cap examples) and the rule requires news, float and order-book screening data.
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](a295d7623b57936c.md) — `a295d7623b57936c` — n/a 1m — card only (no spec yet)
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](ad473bb7eb2696ab.md) — `ad473bb7eb2696ab` — n/a n/a — card only (no spec yet)
 - [我终于找到Cameron用了20年的超级策略！赚了1881万美元的顶级交易员，又用46天把账户翻了50多倍，把2000美元做到了105000美元！！#rosscameron #实盘交易](b0dfb75a9c1c6531.md) — `b0dfb75a9c1c6531` — n/a 1m — card only (no spec yet)
@@ -12414,7 +12986,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [把3万美元做到了300多万美元的日本宝妈Choruko，！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](de6ee387d06efb7d.md) — `de6ee387d06efb7d` — n/a n/a — card only (no spec yet)
 - [把3万美元做到了300多万美元的日本宝妈Choruko，！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](e2c56c310097c759.md) — `e2c56c310097c759` — n/a n/a — card only (no spec yet)
 - [把3万美元做到了300多万美元的日本宝妈Choruko，！东京电视台都去跟踪采访，她专等暴跌抄底权重股的策略被我爬到了！！她写的交易书十几万本都被抢空，太疯狂了这个！！！](ec0163e3925ae10c.md) — `ec0163e3925ae10c` — n/a 1m — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](00858751e26b8a58.md) — `00858751e26b8a58` — n/a 1h — blocked: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](00858751e26b8a58.md) — `00858751e26b8a58` — n/a 1h — blocked: 2027-01-01: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](0143249456f09bb3.md) — `0143249456f09bb3` — n/a daily — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](070c3d8483334235.md) — `070c3d8483334235` — NQ 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](0c0f99f8e886bf2d.md) — `0c0f99f8e886bf2d` — n/a n/a — card only (no spec yet)
@@ -12424,13 +12996,13 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](1e1d3c2c7411b6a1.md) — `1e1d3c2c7411b6a1` — NQ 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](1e2e3b13d0984ee1.md) — `1e2e3b13d0984ee1` — n/a 1h — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](2a62521550d9fccd.md) — `2a62521550d9fccd` — NQ n/a — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](2b30fb9c7de0d80a.md) — `2b30fb9c7de0d80a` — NQ 1m — blocked: Asset NQ and timeframe 1m are explicit, but the claim rules still capture only one example trade and the engine lacks an IFVG/liquidity-sweep block; stored NQ 1m data also ends 2025-07-25.
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](2b30fb9c7de0d80a.md) — `2b30fb9c7de0d80a` — NQ 1m — blocked: 2027-01-01: Stored NQ 1m data ends 2025-07-25 and misses the 2026 test window, the claim captures only one example trade, and the engine lacks an IFVG/liquidity-sweep block.
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](2b8e9f16b698fd9e.md) — `2b8e9f16b698fd9e` — n/a daily — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](3413977e6a0838f8.md) — `3413977e6a0838f8` — n/a 1h — blocked: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](3413977e6a0838f8.md) — `3413977e6a0838f8` — n/a 1h — blocked: 2027-01-01: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](39faadb55e99a723.md) — `39faadb55e99a723` — n/a 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](3ad629a95a032e41.md) — `3ad629a95a032e41` — n/a n/a — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](4776ba254c4ae388.md) — `4776ba254c4ae388` — n/a 1m — card only (no spec yet)
-- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](60e8393e10c8a7b1.md) — `60e8393e10c8a7b1` — n/a 1h — blocked: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
+- [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](60e8393e10c8a7b1.md) — `60e8393e10c8a7b1` — n/a 1h — blocked: 2027-01-01: The stored quote names no asset and gives only one example trade (32-point stop, about 179-point target); the short entry is a discretionary ICT combination (sweep of a row of highs, 1h gap, daily gap lower edge) that no engine block models.
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](6691565c589fd7f4.md) — `6691565c589fd7f4` — n/a 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](66a7c82def0dc2ee.md) — `66a7c82def0dc2ee` — n/a 1m — card only (no spec yet)
 - [排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！](6ab2b0b2623a9a1b.md) — `6ab2b0b2623a9a1b` — n/a 1m — card only (no spec yet)
@@ -12465,7 +13037,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](caf4f8bb245a6d98.md) — `caf4f8bb245a6d98` — XRP, BTC daily — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](ce7e69198fad508c.md) — `ce7e69198fad508c` — BTC n/a — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](d2b8ef4f7f77e905.md) — `d2b8ef4f7f77e905` — XRP, BTC daily — card only (no spec yet)
-- [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](d89b7d7bba9ece1c.md) — `d89b7d7bba9ece1c` — XRP 1d — blocked: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
+- [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](d89b7d7bba9ece1c.md) — `d89b7d7bba9ece1c` — XRP 1d — blocked: 2027-01-01: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](decfcc5480f3e43e.md) — `decfcc5480f3e43e` — BTC n/a — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](e28804b61e7da479.md) — `e28804b61e7da479` — BTC n/a — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](e58bd082003aea67.md) — `e58bd082003aea67` — XRP, BTC daily — card only (no spec yet)
@@ -12473,7 +13045,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](ecb43fcb982103dd.md) — `ecb43fcb982103dd` — BTC daily — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](ed453efd003d1b57.md) — `ed453efd003d1b57` — BTC n/a — card only (no spec yet)
 - [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](f221dce9dc34aa51.md) — `f221dce9dc34aa51` — XRP daily — card only (no spec yet)
-- [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](fa9e99ee378c2918.md) — `fa9e99ee378c2918` — XRP 1d — blocked: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
+- [极其离谱的刺客打法！一年把一万的账户做到1137600美金，比特币胜率连续八年稳定在81.74%，世界最强交易员Larry Williams的外包线策略，策略代码限时全公开！！！#超高胜率 #交易系统](fa9e99ee378c2918.md) — `fa9e99ee378c2918` — XRP 1d — blocked: 2027-01-01: The claim defines the short outside-bar entry but says there are three stop-loss methods and three profit-target methods that can be combined freely, and it does not select one combination; no single executable stop, exit or target is stated.
 - [段永平抄底秒赚 232 万美元！段永平的“保险公司式”交易策略，一笔1150万的SpaceX交易，揭开段永平运转了20年的印钞机！！#段永平 #spacex #美股](16a1d41a7cb66e2f.md) — `16a1d41a7cb66e2f` — AAPL n/a — card only (no spec yet)
 - [段永平抄底秒赚 232 万美元！段永平的“保险公司式”交易策略，一笔1150万的SpaceX交易，揭开段永平运转了20年的印钞机！！#段永平 #spacex #美股](338df540ce86d8a9.md) — `338df540ce86d8a9` — n/a n/a — card only (no spec yet)
 - [段永平抄底秒赚 232 万美元！段永平的“保险公司式”交易策略，一笔1150万的SpaceX交易，揭开段永平运转了20年的印钞机！！#段永平 #spacex #美股](3aaccf001fba11a3.md) — `3aaccf001fba11a3` — AAPL, MU, TSLA, PLTR, GOOGL n/a — card only (no spec yet)
@@ -12534,24 +13106,24 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？](f93c147caed68f1a.md) — `f93c147caed68f1a` — ETH n/a — card only (no spec yet)
 - [现在最火的就是滚仓哥吧，4个月把12万滚仓到4300多万美元，差不多3亿人民币！！翻了340多倍，然后亏光还倒亏18万。怎么赚的？怎么亏的？？](fa986267c0a693e4.md) — `fa986267c0a693e4` — ETH n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](112753a266df1794.md) — `112753a266df1794` — QQQ daily — card only (no spec yet)
-- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](2898e44b7bd296ec.md) — `2898e44b7bd296ec` — NQ 15m — blocked: No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
+- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](2898e44b7bd296ec.md) — `2898e44b7bd296ec` — NQ 15m — blocked: 2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](3e3b2f52ad48d87f.md) — `3e3b2f52ad48d87f` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](46316d1846e535b3.md) — `46316d1846e535b3` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](6d46d028cdaa5653.md) — `6d46d028cdaa5653` — NQ daily — card only (no spec yet)
-- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](860d1638fc9dc24e.md) — `860d1638fc9dc24e` — NQ 15m — blocked: No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
+- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](860d1638fc9dc24e.md) — `860d1638fc9dc24e` — NQ 15m — blocked: 2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](9388b05666c6b1f0.md) — `9388b05666c6b1f0` — QQQ daily — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](9b1c5530a0abdfd2.md) — `9b1c5530a0abdfd2` — QQQ 15m — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](9c5bb370973652f7.md) — `9c5bb370973652f7` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](9f3b59d8ae8a704f.md) — `9f3b59d8ae8a704f` — n/a daily — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](b944751af4f4d4f3.md) — `b944751af4f4d4f3` — n/a n/a — card only (no spec yet)
-- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](b971e4fa09ce47ef.md) — `b971e4fa09ce47ef` — NQ 15m — blocked: No stored NQ 15m bars exist (only META has 15m data; NQ has 1m only), and the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
+- [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](b971e4fa09ce47ef.md) — `b971e4fa09ce47ef` — NQ 15m — blocked: 2027-01-01: NQ 15m bars are stored, but the rule needs prior-day 70% volume value-area, structure high/low, 6-tick engulfing and news-day filters that no engine block models.
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](ba580f2335ec9c8f.md) — `ba580f2335ec9c8f` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](bc9d688fbed0c6f9.md) — `bc9d688fbed0c6f9` — NQ 15m — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](c8f725a7aa4f979e.md) — `c8f725a7aa4f979e` — n/a n/a — card only (no spec yet)
 - [用期望值法做交易堪比外挂！23岁他已经拿了三次世界交易赛冠军，意大利交易员Gianluca的期望值交易法，2026年3季度他又排第一，收益率做到了245%，非常的强！！](ee754bc1145c5e57.md) — `ee754bc1145c5e57` — QQQ n/a — card only (no spec yet)
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](0bfd3e15637df581.md) — `0bfd3e15637df581` — BTC n/a — card only (no spec yet)
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](208fe39420100c93.md) — `208fe39420100c93` — BTC daily — card only (no spec yet)
-- [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](29701cf3e07336d8.md) — `29701cf3e07336d8` — BTC 1d — blocked: The video gives bear-market commentary and says to wait for a subjectively good price or resistance zone; it has no fixed entry trigger, stop or target.
+- [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](29701cf3e07336d8.md) — `29701cf3e07336d8` — BTC 1d — blocked: 2027-01-01: The video gives bear-market commentary and says to wait for a subjectively good price or resistance zone; it has no fixed entry trigger, stop or target.
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](3edf8fbf64787c20.md) — `3edf8fbf64787c20` — BTC n/a — card only (no spec yet)
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](5d2384f62a505330.md) — `5d2384f62a505330` — BTC daily — card only (no spec yet)
 - [真干货！！比特币60000多怎么抄底，学会在极端行情中建立头寸，熊市的生存指南。 #btc #crypto #如何抄底](8852a3f02795be78.md) — `8852a3f02795be78` — BTC daily — card only (no spec yet)
@@ -12577,9 +13149,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bc0c408da057aec.md) — `2bc0c408da057aec` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](2bf40b93f3d87b9c.md) — `2bf40b93f3d87b9c` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](3ef2d70027374818.md) — `3ef2d70027374818` — BTC daily — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](44453f76aec71ee9.md) — `44453f76aec71ee9` — BTC 4h — blocked: The quote is the 半神 MACD 4h example plus the ATR(14) stop-distance tier; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](44453f76aec71ee9.md) — `44453f76aec71ee9` — BTC 4h — blocked: 2027-01-01: The quote is the 半神 MACD 4h example plus the ATR(14) stop-distance tier; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](46fa43b22ad6b20d.md) — `46fa43b22ad6b20d` — BTC-USD 1h — 88 trades, profit factor 0.64 (5 bp) / 0.72 (2 bp)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](4d0bb112c0f237eb.md) — `4d0bb112c0f237eb` — NVDA 4h — blocked: No NVDA 4h series is stored, so the explicit Supertrend/AI long rule cannot run without new data.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](4d0bb112c0f237eb.md) — `4d0bb112c0f237eb` — NVDA 4h — blocked: 2027-01-01: The claim omits an exit/target rule (its target_rule quotes a different order-block example) and needs a Supertrend/AI indicator block; NVDA 4h bars can be resampled from stored 1h bars.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](4db2615899e737ee.md) — `4db2615899e737ee` — NVDA, BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](4eb7dc1adc0fbcf3.md) — `4eb7dc1adc0fbcf3` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](58e62cd09b1f9068.md) — `58e62cd09b1f9068` — BTC 1h — card only (no spec yet)
@@ -12587,22 +13159,22 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](6534b00face36a12.md) — `6534b00face36a12` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](697f3f3c939182ae.md) — `697f3f3c939182ae` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](6e9d89d0ac82f190.md) — `6e9d89d0ac82f190` — BTC daily — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](7505c4d8eb0901e0.md) — `7505c4d8eb0901e0` — BTC 1d — blocked: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676 trailing exit is not an existing block.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](7505c4d8eb0901e0.md) — `7505c4d8eb0901e0` — BTC 1d — blocked: 2027-01-01: The engine lacks the Vegas-tunnel band pullback entry (price touching the 144/169 EMA band while 12 is above it and 144/169 above 576/676), the volume-average lookback is unstated, and the 1R partial-then-EMA676 trailing exit is not an existing block.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](76714bfa091af60d.md) — `76714bfa091af60d` — BTC daily — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](786efa8876e61b8d.md) — `786efa8876e61b8d` — BTC 4h — blocked: The quote states only the ATR(14) stop-distance tiers (1/2/3 ATR by signal-bar range) for indicators without a built-in stop; it gives no entry or exit, and existing stop blocks support only a fixed ATR multiple, not a range-dependent one.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](786efa8876e61b8d.md) — `786efa8876e61b8d` — BTC 4h — blocked: 2027-01-01: The quote states only the ATR(14) stop-distance tiers (1/2/3 ATR by signal-bar range) for indicators without a built-in stop; it gives no entry or exit, and existing stop blocks support only a fixed ATR multiple, not a range-dependent one.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](7b7b177c3f18b70c.md) — `7b7b177c3f18b70c` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](7dde0afe9985624a.md) — `7dde0afe9985624a` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](81e97ee9558dd2bd.md) — `81e97ee9558dd2bd` — NVDA, BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](8e1ce69893d8c776.md) — `8e1ce69893d8c776` — BTC, NVDA 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](8ef29070222d1140.md) — `8ef29070222d1140` — BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](8f3ea8d21dcbda29.md) — `8f3ea8d21dcbda29` — BTC, NVDA 1h — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](94780e4715620af5.md) — `94780e4715620af5` — BTC 4h — blocked: The quote is the 半神 MACD 4h example plus the ATR(14) definition; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](94780e4715620af5.md) — `94780e4715620af5` — BTC 4h — blocked: 2027-01-01: The quote is the 半神 MACD 4h example plus the ATR(14) definition; the conditional 1/2/3 ATR stop by signal-bar range and the 1:1 partial exit with an unspecified remainder exit are not modeled by existing blocks.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](9b8ab8c8914ed2c0.md) — `9b8ab8c8914ed2c0` — n/a n/a — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](9f511fb8bb233fb7.md) — `9f511fb8bb233fb7` — n/a n/a — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](9ff063a87de8fb16.md) — `9ff063a87de8fb16` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](ab89684289807a06.md) — `ab89684289807a06` — n/a n/a — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](ae67851aa0121738.md) — `ae67851aa0121738` — BTC daily — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](b37308f83e9507e0.md) — `b37308f83e9507e0` — BTC 4h — blocked: ADX entry condition has no numeric threshold in the claim.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](b37308f83e9507e0.md) — `b37308f83e9507e0` — BTC 4h — blocked: 2027-01-01: ADX entry condition has no numeric threshold in the claim.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](b5174401862d3bae.md) — `b5174401862d3bae` — BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c2b4d90956af2376.md) — `c2b4d90956af2376` — BTC-USD 1d — 64 trades, profit factor 1.11 (5 bp) / 1.13 (2 bp)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](c38779b75e6431b3.md) — `c38779b75e6431b3` — NVDA 1h — card only (no spec yet)
@@ -12613,7 +13185,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db2662385b4eadaf.md) — `db2662385b4eadaf` — BTC 1h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](db7c0a5307aaa714.md) — `db7c0a5307aaa714` — BTC 4h — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](dbca4cf76be47258.md) — `dbca4cf76be47258` — BTC 4h — card only (no spec yet)
-- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](f23b2e4713493d16.md) — `f23b2e4713493d16` — BTC 4h — blocked: The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined.
+- [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](f23b2e4713493d16.md) — `f23b2e4713493d16` — BTC 4h — blocked: 2027-01-01: The ADX threshold is 50, but the claim quote points at the preceding Vegas section and the custom community-ADX line plus the chart stop line are undefined.
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](f2b2099c93a2668d.md) — `f2b2099c93a2668d` — BTC 15m — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](f42bc361d4219e8c.md) — `f42bc361d4219e8c` — BTC daily — card only (no spec yet)
 - [真正有用的指标只有10个了，一次讲完！！半神MACD三背离这么用胜率100%，那么用就会亏钱，洛伦兹胜率72%，聪明钱盈亏比能到8倍多等等。。。几十期指标全部重新回测后，没用的已经全部下架！](f593bb698630e805.md) — `f593bb698630e805` — BTC 15m — card only (no spec yet)
@@ -12622,13 +13194,13 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](061751049730d8a9.md) — `061751049730d8a9` — n/a daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](070c460c055ff464.md) — `070c460c055ff464` — BTC n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1147c15dd06bef59.md) — `1147c15dd06bef59` — BTC daily — card only (no spec yet)
-- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](133d61d8098dad49.md) — `133d61d8098dad49` — BTC weekly — blocked: No stored weekly BTC series exists, and the transcript only lists example timeframes (weekly/daily/4h with 1h/15m/5m) rather than one executable pair.
+- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](133d61d8098dad49.md) — `133d61d8098dad49` — BTC weekly — blocked: 2027-01-01: BTC daily bars are stored and weekly bars are derivable, but the transcript only lists example timeframes (weekly/daily/4h with 1h/15m/5m) and no single executable pair or rule.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1427715b9297f559.md) — `1427715b9297f559` — n/a n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](16de0bd7621a1d1e.md) — `16de0bd7621a1d1e` — BTC-USD 4h — 507 trades, profit factor 1.15 (5 bp) / 1.19 (2 bp)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1958f76b77234d8f.md) — `1958f76b77234d8f` — n/a n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1a8dd46070578b98.md) — `1a8dd46070578b98` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1b2f6789ee4e6973.md) — `1b2f6789ee4e6973` — n/a daily — card only (no spec yet)
-- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1f79f64c794c7db5.md) — `1f79f64c794c7db5` — n/a 1d — blocked: Scan-universe fields missing: the quote is a ten-trader crypto compilation and names PEOPLE only as one example; it gives no fixed stored watchlist/universe or rank, no single asset, no max-holdings count and no rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
+- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](1f79f64c794c7db5.md) — `1f79f64c794c7db5` — n/a 1d — blocked: 2027-01-01: Scan-universe fields missing: the quote is a ten-trader crypto compilation and names PEOPLE only as one example; it gives no fixed stored watchlist/universe or rank, no single asset, no max-holdings count and no rebalance schedule. Missing: universe, rank, max_holdings, rebalance.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](2036db17cc36ef9e.md) — `2036db17cc36ef9e` — n/a n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](2065479bfebc31ed.md) — `2065479bfebc31ed` — n/a daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](20bc27b942ac02dc.md) — `20bc27b942ac02dc` — n/a n/a — card only (no spec yet)
@@ -12714,7 +13286,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d1017bbd67f6c7a7.md) — `d1017bbd67f6c7a7` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d56b06f410aeee8e.md) — `d56b06f410aeee8e` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](d6e1ca592c69baab.md) — `d6e1ca592c69baab` — n/a n/a — card only (no spec yet)
-- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](daf9ffa034ac3465.md) — `daf9ffa034ac3465` — BTC 1d — blocked: The quoted passage is a trader story about a discretionary bull-flag bet with no explicit entry trigger, stop or exit.
+- [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](daf9ffa034ac3465.md) — `daf9ffa034ac3465` — BTC 1d — blocked: 2027-01-01: The quoted passage is a trader story about a discretionary bull-flag bet with no explicit entry trigger, stop or exit.
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](dcae2479bfdb516b.md) — `dcae2479bfdb516b` — BTC 15m — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](dfd796b6ce19b0a2.md) — `dfd796b6ce19b0a2` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](e0f24744accb9ae6.md) — `e0f24744accb9ae6` — BTC 15m — card only (no spec yet)
@@ -12730,6 +13302,25 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](fa355a5d2234f060.md) — `fa355a5d2234f060` — BTC daily — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](fb4d2f1c954c49ab.md) — `fb4d2f1c954c49ab` — n/a n/a — card only (no spec yet)
 - [神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白](fddc47bea9385aa1.md) — `fddc47bea9385aa1` — BTC daily — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](0683755ad0e70d43.md) — `0683755ad0e70d43` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](1a229840c1a354af.md) — `1a229840c1a354af` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](2d95b26a5a8f199b.md) — `2d95b26a5a8f199b` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](315055c50236c515.md) — `315055c50236c515` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](49db00b9571fcd40.md) — `49db00b9571fcd40` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](571307a5d5977ab6.md) — `571307a5d5977ab6` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](5a3e68b74289c97f.md) — `5a3e68b74289c97f` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](5fef32fe29be4e5c.md) — `5fef32fe29be4e5c` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](6e6b39b814dbbb5a.md) — `6e6b39b814dbbb5a` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](7743a0da1ee1fc1a.md) — `7743a0da1ee1fc1a` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](7f7963eea458f21d.md) — `7f7963eea458f21d` — BTC 4h — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](a07b371565ed162b.md) — `a07b371565ed162b` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](a762e3f71f97801b.md) — `a762e3f71f97801b` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](b9abbfb46ed3de9b.md) — `b9abbfb46ed3de9b` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](d656aa66420c6793.md) — `d656aa66420c6793` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](da178afef085a264.md) — `da178afef085a264` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](e4223e08b87dcada.md) — `e4223e08b87dcada` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](f1aea1791a729167.md) — `f1aea1791a729167` — n/a n/a — card only (no spec yet)
+- [究极版半神MACD策略指标全公开，胜率超高的MACD用法+指标功能最全讲解，一口气讲清楚！！#半神macd #半木夏 #交易策略](fac1c4866aafcf24.md) — `fac1c4866aafcf24` — n/a n/a — card only (no spec yet)
 - [绝了！！29岁华裔交易员Steven单日赚600万，独特的做空策略细节全公开，可以在Tradingview筛选器完美布置他的选币选股设置，非常高效！！ #实盘交易 #daytrading #大空头](0b7ba076a85a9f08.md) — `0b7ba076a85a9f08` — n/a 1h — card only (no spec yet)
 - [绝了！！29岁华裔交易员Steven单日赚600万，独特的做空策略细节全公开，可以在Tradingview筛选器完美布置他的选币选股设置，非常高效！！ #实盘交易 #daytrading #大空头](1a7de358347da469.md) — `1a7de358347da469` — n/a daily — card only (no spec yet)
 - [绝了！！29岁华裔交易员Steven单日赚600万，独特的做空策略细节全公开，可以在Tradingview筛选器完美布置他的选币选股设置，非常高效！！ #实盘交易 #daytrading #大空头](1e1647a104f13f87.md) — `1e1647a104f13f87` — n/a 15m — card only (no spec yet)
@@ -12758,14 +13349,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [网红交易员 Lance 交易赚了1亿美金，他泄露了赚钱最快的“极端失控策略”，《市场奇才》的作者验证了他的实盘数据，并把他写书里！！#短线交易 #美股 #加密货币 #交易策略](ac791869d7b52352.md) — `ac791869d7b52352` — n/a n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](156dc433bca9fcc1.md) — `156dc433bca9fcc1` — n/a n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](1a55e481f7fe0a0e.md) — `1a55e481f7fe0a0e` — QQQ, SPY 5m — card only (no spec yet)
-- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](1f7d5f1e9df4a0ff.md) — `1f7d5f1e9df4a0ff` — QQQ 5m — blocked: The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL block, which the engine lacks and the transcript does not turn into a clean single-asset trigger.
-- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](379ba5de8f0d8d81.md) — `379ba5de8f0d8d81` — QQQ 5m — blocked: Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT entry block needed to run it.
+- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](1f7d5f1e9df4a0ff.md) — `1f7d5f1e9df4a0ff` — QQQ 5m — blocked: 2027-01-01: The rule needs a bull/bear-flag and four-index SMT divergence model plus a supported LEVEL block, which the engine lacks and the transcript does not turn into a clean single-asset trigger.
+- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](379ba5de8f0d8d81.md) — `379ba5de8f0d8d81` — QQQ 5m — blocked: 2027-01-01: Target/exit is explicit, but the engine still lacks the partial swing-level exit and bull-flag/SMT entry block needed to run it.
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](4123a826464cf2bb.md) — `4123a826464cf2bb` — QQQ, SPY n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](536cbd3c35f19257.md) — `536cbd3c35f19257` — QQQ, SPY 5m — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](55db0a05fefcdb85.md) — `55db0a05fefcdb85` — QQQ, SPY n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](696cff58e7bf22ef.md) — `696cff58e7bf22ef` — QQQ, SPY 5m — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](79f7c5935ac42568.md) — `79f7c5935ac42568` — QQQ, SPY 5m — card only (no spec yet)
-- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](977cced420f866c0.md) — `977cced420f866c0` — QQQ 5m — blocked: The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges.
+- [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](977cced420f866c0.md) — `977cced420f866c0` — QQQ 5m — blocked: 2027-01-01: The quote gives a flag-break short with a long upper-wick rejection and bearish engulfing candle, a 4-index SMT divergence filter and an optional 25-50% partial exit, but the engine lacks a bull-flag boundary plus bearish-engulfing rejection block and an SMT filter; the stop buffer and partial fraction are unstated ranges.
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](a05e1969ebac70e9.md) — `a05e1969ebac70e9` — SPY n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](a9b40fab0b6d3b5b.md) — `a9b40fab0b6d3b5b` — SPY n/a — card only (no spec yet)
 - [美国交易员Vincent用美式突破策略，狂赚100万美金！！99%的人做突破都在亏就是漏看了SMT背离，交易赢在防守不在攻！！#交易系统 #高胜率交易策略 #smt背离](ace135bf56fc150a.md) — `ace135bf56fc150a` — SPY n/a — card only (no spec yet)
@@ -12795,7 +13386,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](242f92a1d357b3f2.md) — `242f92a1d357b3f2` — TSLA 1d — 35 trades, profit factor 1.97 (5 bp) / 2.05 (2 bp)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](260f2c58091a7c70.md) — `260f2c58091a7c70` — QQQ daily — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](27dd7fa6e1793a62.md) — `27dd7fa6e1793a62` — n/a n/a — card only (no spec yet)
-- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](32a21c6012053ed2.md) — `32a21c6012053ed2` — QQQ 1d — blocked: Rule needs indicator(s) the existing backtest engine does not support: VWAP.
+- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](32a21c6012053ed2.md) — `32a21c6012053ed2` — QQQ 1d — blocked: 2027-01-01: The quote mixes Qullamaggie filter examples, an EP setup and a parabolic VWAP short without selecting one entry, exit or threshold; VWAP blocks exist but the claim does not fix a single rule.
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](35243ab395b9abd4.md) — `35243ab395b9abd4` — TSLA weekly — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](3cc84252a7e56f7b.md) — `3cc84252a7e56f7b` — QQQ daily — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](447493867ff60685.md) — `447493867ff60685` — TSLA 1d — 35 trades, profit factor 1.97 (5 bp) / 2.05 (2 bp)
@@ -12805,9 +13396,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](5ffb918ab4cf6dd1.md) — `5ffb918ab4cf6dd1` — QQQ daily — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](63a268c5c0e8de90.md) — `63a268c5c0e8de90` — QQQ daily — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6456004edd6b8404.md) — `6456004edd6b8404` — QQQ daily — card only (no spec yet)
-- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6bcc23ad2e3b959c.md) — `6bcc23ad2e3b959c` — TSLA weekly — blocked: No existing backtest stop block matches the claim stop rule (percentage / no indicator).
+- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6bcc23ad2e3b959c.md) — `6bcc23ad2e3b959c` — TSLA weekly — blocked: 2027-01-01: The quote gives only a 1% account-risk sizing example and a 5% ADR filter, not an entry base, breakout trigger or price stop level; percent_from_entry exists but no stop percentage is stated.
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6dd46fbabf9fbf4e.md) — `6dd46fbabf9fbf4e` — n/a 1m — card only (no spec yet)
-- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6e4d703c654981c1.md) — `6e4d703c654981c1` — QQQ 1d — blocked: The claim maps an intraday parabolic short to daily QQQ: the engine has no intraday VWAP block for the failed-bounce entry, the stated prior-gain and lookback thresholds are not fixed, and the 10/20-day MA exits are daily; QQQ 5m bars exist, so the missing piece is the block and mapping, not data.
+- [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](6e4d703c654981c1.md) — `6e4d703c654981c1` — QQQ 1d — blocked: 2027-01-01: The parabolic short gives three entry choices and gain thresholds (50-100% large caps, 3-10x small caps) with no selected variant and no 1m/5m intraday spec; QQQ 5m VWAP and MA exits exist but the daily mapping is not fixed.
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](856a6c07f9290db4.md) — `856a6c07f9290db4` — TSLA, NVDA daily — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](92deabde155f2b64.md) — `92deabde155f2b64` — n/a n/a — card only (no spec yet)
 - [胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！](a751f95c20553cdf.md) — `a751f95c20553cdf` — QQQ daily — card only (no spec yet)
@@ -12826,7 +13417,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](a99152bd405852c3.md) — `a99152bd405852c3` — n/a daily — card only (no spec yet)
 - [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](b9cd8d1899cbe2f8.md) — `b9cd8d1899cbe2f8` — n/a n/a — card only (no spec yet)
 - [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](c046ee0c39c3852b.md) — `c046ee0c39c3852b` — n/a daily — card only (no spec yet)
-- [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](d5bd66e125fa8865.md) — `d5bd66e125fa8865` — n/a 1d — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](d5bd66e125fa8865.md) — `d5bd66e125fa8865` — n/a 1d — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [被称为韩国股神的超人气交易员金亨俊，胜率太高了！！做交易赚了1500万美元，拿过四次实盘大赛第一，15年交易生涯只有两个月发生过亏损，股神的新高法策略被我挖到了！！](fef3ac36514ec7b9.md) — `fef3ac36514ec7b9` — n/a n/a — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](02417c66d2404333.md) — `02417c66d2404333` — GOLD daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](03f9535c9f3f7d33.md) — `03f9535c9f3f7d33` — QQQ 1d — 776 trades, profit factor 0.94 (5 bp) / 1.03 (2 bp)
@@ -12845,14 +13436,14 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](4d2a3133545adb7e.md) — `4d2a3133545adb7e` — QQQ n/a — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](54179b1645c1d39e.md) — `54179b1645c1d39e` — QQQ, NQ, GOLD daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](70985ad750fac76b.md) — `70985ad750fac76b` — QQQ, NQ daily — card only (no spec yet)
-- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](7c516c7303459e38.md) — `7c516c7303459e38` — NQ 1m — blocked: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block.
+- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](7c516c7303459e38.md) — `7c516c7303459e38` — NQ 1m — blocked: 2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence lookback and Fibonacci entry/target block.
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](82db05c8241e1d2a.md) — `82db05c8241e1d2a` — NQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](839933bc2506d4bc.md) — `839933bc2506d4bc` — QQQ 1h — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](87636fc3f99e1c97.md) — `87636fc3f99e1c97` — n/a n/a — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](8b1fd4fe6665f1ad.md) — `8b1fd4fe6665f1ad` — QQQ, NQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](96d59ff46004ed67.md) — `96d59ff46004ed67` — NQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9aaefd92afe46237.md) — `9aaefd92afe46237` — NQ 1h — card only (no spec yet)
-- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9de8c230f77bfd60.md) — `9de8c230f77bfd60` — NQ 1d — blocked: No stored NQ daily price series exists.
+- [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](9de8c230f77bfd60.md) — `9de8c230f77bfd60` — NQ 1d — blocked: blocked
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](a705487a122f33fb.md) — `a705487a122f33fb` — QQQ 1d — 3 trades, profit factor 1.30 (5 bp) / 1.50 (2 bp)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](c4298b2cec991b7f.md) — `c4298b2cec991b7f` — QQQ daily — card only (no spec yet)
 - [西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！](c8bf3f586a81511a.md) — `c8bf3f586a81511a` — QQQ, NQ, GOLD daily — card only (no spec yet)
@@ -12880,11 +13471,11 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](61f18400c62b7374.md) — `61f18400c62b7374` — n/a n/a — card only (no spec yet)
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](942857dd75288f3c.md) — `942857dd75288f3c` — n/a daily — card only (no spec yet)
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](c658df5ae7d12727.md) — `c658df5ae7d12727` — GOLD daily — card only (no spec yet)
-- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](c8d70d7a1b7bddb7.md) — `c8d70d7a1b7bddb7` — GOLD 1d — blocked: The rule trades Shanghai gold options (看涨/看跌期权 quotes in yuan per gram, 1000g lots, night-session orders, daily settlement price); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.
-- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](d30d097c57720926.md) — `d30d097c57720926` — GOLD 1d — blocked: The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement); no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.
+- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](c8d70d7a1b7bddb7.md) — `c8d70d7a1b7bddb7` — GOLD 1d — blocked: 2027-01-01: The rule trades Shanghai gold options (看涨/看跌期权 quotes in yuan per gram, 1000g lots, night-session orders, daily settlement price); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.
+- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](d30d097c57720926.md) — `d30d097c57720926` — GOLD 1d — blocked: 2027-01-01: The quote is a worked gold-option example (856 strike call, 0.3 to 0.6/1.0 premiums, expiry settlement); no options data or options execution exists in the repo, and the quote names no GOLD daily-bar rule.
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](d9afb0438c840a3a.md) — `d9afb0438c840a3a` — GOLD daily — card only (no spec yet)
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](df73047a72699813.md) — `df73047a72699813` — GOLD n/a — card only (no spec yet)
-- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](f16903b942f2cf3a.md) — `f16903b942f2cf3a` — GOLD 1d — blocked: The rule trades Shanghai gold and commodity options (premium quotes, bid-ask queue orders, night-session orders, daily settlement); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.
+- [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](f16903b942f2cf3a.md) — `f16903b942f2cf3a` — GOLD 1d — blocked: 2027-01-01: The rule trades Shanghai gold and commodity options (premium quotes, bid-ask queue orders, night-session orders, daily settlement); no options data or options execution exists in the repo, and GOLD was only context-filled from the interview.
 - [资金小的交易员必看！！半年的收益率17500%多，把1000块的账户做到17万，实盘冠军吾剑的小资金高倍策略全公开！！](f31cd139c2201023.md) — `f31cd139c2201023` — n/a n/a — card only (no spec yet)
 - [超神！被围攻的陈小群，一年2023%收益的顶级交易天才，用30万赚到十几亿，超绝的情绪合力龙头策略大拆解！！#陈小群 #股神 #顶级交易员](3e0a753973e8decf.md) — `3e0a753973e8decf` — n/a n/a — card only (no spec yet)
 - [超神！被围攻的陈小群，一年2023%收益的顶级交易天才，用30万赚到十几亿，超绝的情绪合力龙头策略大拆解！！#陈小群 #股神 #顶级交易员](4ae34b2655af1d78.md) — `4ae34b2655af1d78` — n/a n/a — card only (no spec yet)
@@ -12911,12 +13502,12 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](042241ff40e2e41d.md) — `042241ff40e2e41d` — BTC 1h — card only (no spec yet)
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](13a0cd42d2206761.md) — `13a0cd42d2206761` — BTC 1h — card only (no spec yet)
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](273ce129501892d9.md) — `273ce129501892d9` — BTC 15m — card only (no spec yet)
-- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](3951d81c4139ea9f.md) — `3951d81c4139ea9f` — BTC 15m — card only (no spec yet)
+- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](3951d81c4139ea9f.md) — `3951d81c4139ea9f` — BTC 15m — blocked: No existing backtest exit condition matches the claim target rule (price).
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](5a7e58b154fe3275.md) — `5a7e58b154fe3275` — BTC 1h — card only (no spec yet)
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](7136def4b00a851f.md) — `7136def4b00a851f` — BTC 15m — card only (no spec yet)
-- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](b0edc5923d4820c4.md) — `b0edc5923d4820c4` — BTC 15m — blocked: No existing backtest exit condition matches the claim target rule (price).
+- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](b0edc5923d4820c4.md) — `b0edc5923d4820c4` — BTC 15m — blocked: 2027-01-01: The rule needs a floor-pivot P/S1/R1 block (Pivot Points) and leaves the stop as S1 or a short-term low; no engine block computes the Pivot Points values.
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](c0509fc6cd0da26a.md) — `c0509fc6cd0da26a` — BTC 15m — card only (no spec yet)
-- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](e7ae0bab3518585e.md) — `e7ae0bab3518585e` — BTC 1h — blocked: The quote is a general SMC order-block tutorial: short after price breaks a painted red order block at discretion, stop near a recent high or the block top, target near a lower blue order block; no exact block definition, entry confirmation, stop buffer or numeric target is stated, and the quote examples are 15m charts rather than the spec 1h BTC.
+- [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](e7ae0bab3518585e.md) — `e7ae0bab3518585e` — BTC 1h — blocked: 2027-01-01: The quote is a general SMC order-block tutorial: short after price breaks a painted red order block at discretion, stop near a recent high or the block top, target near a lower blue order block; no exact block definition, entry confirmation, stop buffer or numeric target is stated, and the quote examples are 15m charts rather than the spec 1h BTC.
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](f0728787ee49b664.md) — `f0728787ee49b664` — n/a n/a — card only (no spec yet)
 - [这个指标工具必须有！！史上最强聪明钱指标Smart Money Concepts，超好用的枢轴点工具全公开！！！ #价格行为 #聪明钱指标 #crypto](f7716fb15b372458.md) — `f7716fb15b372458` — BTC 1h — card only (no spec yet)
 - [这个罕见！！美国《60分钟》节目请去的预测市场顶级交易员Domer，他在Polymarket成交了 4.9 亿多美元，交易赚了 228 万，还薅走平台120 多万美元，我爬到了他高胜率的交易策略！！](89323a6113a2ea1f.md) — `89323a6113a2ea1f` — n/a n/a — card only (no spec yet)
@@ -12959,7 +13550,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](6cbef2ceafaf4ef6.md) — `6cbef2ceafaf4ef6` — BTC daily — card only (no spec yet)
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](7760f00f105359f0.md) — `7760f00f105359f0` — CL n/a — card only (no spec yet)
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](908da9582b35a87a.md) — `908da9582b35a87a` — CL n/a — card only (no spec yet)
-- [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](ad8736b53615f2f4.md) — `ad8736b53615f2f4` — BTC 1d — blocked: Entry sentence describes market behavior but gives no executable buy or sell action.
+- [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](ad8736b53615f2f4.md) — `ad8736b53615f2f4` — BTC 1d — blocked: 2027-01-01: Entry sentence describes market behavior but gives no executable buy or sell action.
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](ce4a8e2b24fb74be.md) — `ce4a8e2b24fb74be` — BTC-USD 1d — no signal (0 trades)
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](cf6394eb744cf5fb.md) — `cf6394eb744cf5fb` — CL n/a — card only (no spec yet)
 - [这是高手，把5万账户做到3500万的币圈交易员Tony，顶部做空原油一天又赚150万：“用适合自己资金和性格的仓位去开仓，就是交易的一切。” #交易系统 #crypto #合约交易](e401bca843663e6b.md) — `e401bca843663e6b` — BTC n/a — card only (no spec yet)
@@ -12994,7 +13585,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](8068a7212d736979.md) — `8068a7212d736979` — n/a n/a — card only (no spec yet)
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](8506f6424f800918.md) — `8506f6424f800918` — n/a daily — card only (no spec yet)
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](a528acae219d35c4.md) — `a528acae219d35c4` — n/a daily — card only (no spec yet)
-- [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](cc1846b029c1f5b3.md) — `cc1846b029c1f5b3` — n/a 1d — blocked: No single tradeable ticker or executable entry rule is given; the clip is discretionary scalping on hot Korean stocks and needs Level-2 order-book/tick data.
+- [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](cc1846b029c1f5b3.md) — `cc1846b029c1f5b3` — n/a 1d — blocked: 2027-01-01: No single tradeable ticker or executable entry rule is given; the clip is discretionary scalping on hot Korean stocks and needs Level-2 order-book/tick data.
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](d6c794db0cf04917.md) — `d6c794db0cf04917` — n/a n/a — card only (no spec yet)
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](e66f0f79eef3ad92.md) — `e66f0f79eef3ad92` — n/a daily — card only (no spec yet)
 - [韩国交易员的超短马上赚策略！策略就是买进去必须马上赚，不赚马上走！韩奉镐拿了 7 次实盘交易赛冠军，两个半月收益率408%，他的剥头皮策略大曝光！！](ee46626cc2f1939b.md) — `ee46626cc2f1939b` — n/a daily — card only (no spec yet)
@@ -13009,7 +13600,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](47e53491ae34f124.md) — `47e53491ae34f124` — GOLD 1m — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](53264bb8761c0647.md) — `53264bb8761c0647` — GOLD n/a — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](532fea221ea3d441.md) — `532fea221ea3d441` — GOLD n/a — card only (no spec yet)
-- [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](553e07db42ba7fb1.md) — `553e07db42ba7fb1` — GOLD 15m — blocked: No stored '15m' data for GLD; the engine has no intraday series for this asset.
+- [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](553e07db42ba7fb1.md) — `553e07db42ba7fb1` — GOLD 15m — blocked: 2027-01-01: GLD 15m bars are stored, but the claim gives no direction, defines the fake-breakout confirmation only vaguely and leaves the stop, partial exit and trailing exit unquantified.
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](658fd67dfc9ca8f9.md) — `658fd67dfc9ca8f9` — GOLD n/a — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](674a89d5618846e7.md) — `674a89d5618846e7` — GOLD 1m — card only (no spec yet)
 - [马来西亚25岁交易员Mr. T，1000美元的小账户做到了100万美元，一年半翻了1000倍！！他只做黄金，胜率极高，他的SnR支撑阻力策略被我挖到了！！](6cfaa7badadffa98.md) — `6cfaa7badadffa98` — GOLD 1m — card only (no spec yet)
@@ -13269,7 +13860,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [韩媒说AOA是韩国顶级的炒币高手！一个人赚了2.4 亿美元，把账户翻了40000多倍，公开了140多万条成交记录！ · 好文集](dda2430d5671bae7.md) — `dda2430d5671bae7` — n/a n/a — card only (no spec yet)
 - [韩媒说AOA是韩国顶级的炒币高手！一个人赚了2.4 亿美元，把账户翻了40000多倍，公开了140多万条成交记录！ · 好文集](e78224643dfbc344.md) — `e78224643dfbc344` — ETH n/a — card only (no spec yet)
 
-## 罗尼交易指南 (623)
+## 罗尼交易指南 (637)
 
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](07bd9409e8168214.md) — `07bd9409e8168214` — BTC daily — card only (no spec yet)
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](2b13e8706a38c758.md) — `2b13e8706a38c758` — BTC daily — card only (no spec yet)
@@ -13278,7 +13869,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](8117876be4fdae9e.md) — `8117876be4fdae9e` — BTC daily — card only (no spec yet)
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](ad036925f5a228ad.md) — `ad036925f5a228ad` — GOLD daily — card only (no spec yet)
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](b6f5e533403745fb.md) — `b6f5e533403745fb` — GOLD 4h — card only (no spec yet)
-- [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](d81a435260975a9d.md) — `d81a435260975a9d` — GLD 1d — blocked: The gold commentary is discretionary: it says to short a shallow high breakout/triple pressure but gives no numeric entry trigger, stop distance or target.
+- [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](d81a435260975a9d.md) — `d81a435260975a9d` — GLD 1d — blocked: 2027-01-01: The gold commentary is discretionary: it says to short a shallow high breakout/triple pressure but gives no numeric entry trigger, stop distance or target.
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](f62a2a03bd0be7e4.md) — `f62a2a03bd0be7e4` — GOLD daily — card only (no spec yet)
 - [10月12日-支撑反弹3000点之后，比特币本周能摸到90000吗？](f69453c76b497063.md) — `f69453c76b497063` — GOLD 4h — card only (no spec yet)
 - [10月14日-大饼 83000 关口反复洗盘，CPI 与美债风暴来袭前务必管住手！](08dba3441265fd2d.md) — `08dba3441265fd2d` — BTC, TLT daily — card only (no spec yet)
@@ -13532,21 +14123,21 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12月23日-比特币小时图冲高回落，4小时震荡坚持区间交易思路](e7d33555989dfda3.md) — `e7d33555989dfda3` — BTC 4h — card only (no spec yet)
 - [12月23日-比特币小时图冲高回落，4小时震荡坚持区间交易思路](fd28b2b98e4f47f3.md) — `fd28b2b98e4f47f3` — CL 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0575b6666c12cd1f.md) — `0575b6666c12cd1f` — BTC n/a — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0665fe0baeeda459.md) — `0665fe0baeeda459` — GOLD 1d — blocked: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger, stop distance or target.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0665fe0baeeda459.md) — `0665fe0baeeda459` — GOLD 1d — blocked: 2027-01-01: The gold commentary only names a resistance/trendline short area and gives no executable entry trigger, stop distance or target.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0ab8021fcb04eb4d.md) — `0ab8021fcb04eb4d` — CL 1d — 1199 trades, profit factor 0.32 (5 bp) / 0.35 (2 bp)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](0bbea590b407ff65.md) — `0bbea590b407ff65` — CL daily — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](15a0e1be6d4ee4e7.md) — `15a0e1be6d4ee4e7` — ETH 4h — blocked: The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](15a0e1be6d4ee4e7.md) — `15a0e1be6d4ee4e7` — ETH 4h — blocked: 2027-01-01: The quote is Bitcoin commentary and the nearby ETH remarks only describe a discretionary trendline/Fibonacci pullback with no executable entry trigger, stop or exit on 4h.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](41947d42e4817f0f.md) — `41947d42e4817f0f` — ETH 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](45e03c54e4d4f62c.md) — `45e03c54e4d4f62c` — CL 1d — 763 trades, profit factor 0.37 (5 bp) / 0.40 (2 bp)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](5aa6e43374e15c38.md) — `5aa6e43374e15c38` — BTC n/a — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](6dda3f7c3b31c4ca.md) — `6dda3f7c3b31c4ca` — BTC 4h — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](71a036839ceda9d3.md) — `71a036839ceda9d3` — BTC-USD 4h — blocked: The 4-hour passage describes a trendline breakdown/retest and range top without a numeric entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](71a036839ceda9d3.md) — `71a036839ceda9d3` — BTC-USD 4h — blocked: 2027-01-01: The 4-hour passage describes a trendline breakdown/retest and range top without a numeric entry trigger, stop or target, and part of the quoted window refers to another product rather than BTC.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](7eac43895cbb2a87.md) — `7eac43895cbb2a87` — BTC, ETH 4h — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](828481f65ad47b1b.md) — `828481f65ad47b1b` — ETH weekly — blocked: The excerpt mixes long and short ETH remarks on small intraday timeframes and states no weekly direction or executable entry, stop or exit for ETH.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](828481f65ad47b1b.md) — `828481f65ad47b1b` — ETH weekly — blocked: 2027-01-01: The excerpt mixes long and short ETH remarks on small intraday timeframes and states no weekly direction or executable entry, stop or exit for ETH.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8d13882e8ef0747e.md) — `8d13882e8ef0747e` — ETH 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8e4d8095155331e3.md) — `8e4d8095155331e3` — GOLD daily — card only (no spec yet)
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8e845fcbc489dd7e.md) — `8e845fcbc489dd7e` — BTC 4h — blocked: The quote mixes bullish small-timeframe retest remarks with 4-hour range-top short comments and gives no single direction, numeric entry trigger, stop or target.
-- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](b6c033757dba3b7f.md) — `b6c033757dba3b7f` — CL weekly — blocked: The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a weekly chart, and gives no numeric entry trigger, stop or target.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](8e845fcbc489dd7e.md) — `8e845fcbc489dd7e` — BTC 4h — blocked: 2027-01-01: The quote mixes bullish small-timeframe retest remarks with 4-hour range-top short comments and gives no single direction, numeric entry trigger, stop or target.
+- [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](b6c033757dba3b7f.md) — `b6c033757dba3b7f` — CL weekly — blocked: 2027-01-01: The crude-oil excerpt refers to a small-timeframe Fibonacci pullback, does not state a weekly chart, and gives no numeric entry trigger, stop or target.
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](c5c0144610220eae.md) — `c5c0144610220eae` — BTC daily — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](cf60bb766dc0e44c.md) — `cf60bb766dc0e44c` — BTC, ETH 4h — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](d511411bd3bba8b3.md) — `d511411bd3bba8b3` — BTC daily — card only (no spec yet)
@@ -13554,7 +14145,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](f42269e111c8d325.md) — `f42269e111c8d325` — BTC n/a — card only (no spec yet)
 - [12月25日-比特币强势反弹近4000点！小周期回踩启动，剑指51000？](ff247c68bc66a88b.md) — `ff247c68bc66a88b` — CL daily — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](057b80f794275dfc.md) — `057b80f794275dfc` — ETH, BTC 1h — card only (no spec yet)
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](075f5b1c6a06b2ba.md) — `075f5b1c6a06b2ba` — CL 1d — blocked: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](075f5b1c6a06b2ba.md) — `075f5b1c6a06b2ba` — CL 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](38c841fa9b3a680e.md) — `38c841fa9b3a680e` — BTC-USD 4h — 11 trades, profit factor 198.25 (5 bp) / 209.79 (2 bp)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](47ab738defc93b91.md) — `47ab738defc93b91` — CL 1h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](47f1d1db8cbc37f7.md) — `47f1d1db8cbc37f7` — BTC, ETH 4h — card only (no spec yet)
@@ -13562,8 +14153,8 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](6119a9c3e1bf36c8.md) — `6119a9c3e1bf36c8` — BTC, ETH 4h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](682dd0b291123ef6.md) — `682dd0b291123ef6` — BTC, ETH 4h — card only (no spec yet)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](6aeaa3b0c919efa7.md) — `6aeaa3b0c919efa7` — n/a n/a — card only (no spec yet)
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](7fbcd28d7060e30e.md) — `7fbcd28d7060e30e` — CL 1h — blocked: The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target.
-- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](8cc20ee4a5e2223e.md) — `8cc20ee4a5e2223e` — CL 1d — blocked: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](7fbcd28d7060e30e.md) — `7fbcd28d7060e30e` — CL 1h — blocked: 2027-01-01: The crude-oil commentary only says to watch a support/resistance flip and retest and gives no executable entry trigger, stop distance or target.
+- [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](8cc20ee4a5e2223e.md) — `8cc20ee4a5e2223e` — CL 1d — blocked: 2027-01-01: The quote states Fibonacci 50%/61.8% pullback zones, but no Fibonacci-retracement entry block exists, the stop is only here or here (no numeric level or buffer), and the targets are first here, second here (no entry-anchored target).
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](90d132fdb617a4eb.md) — `90d132fdb617a4eb` — BTC-USD 4h — 391 trades, profit factor 0.97 (5 bp) / 1.01 (2 bp)
 - [12月28日-BTC小时图承压回落！关注日内趋势线支撑，做多机会来了？](a0570f6d7d2cdf46.md) — `a0570f6d7d2cdf46` — ETH, BTC 1h — card only (no spec yet)
 - [12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会](022c84dda31183f0.md) — `022c84dda31183f0` — n/a 4h — card only (no spec yet)
@@ -13578,6 +14169,20 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会](bf869f270aa748cd.md) — `bf869f270aa748cd` — n/a 4h — card only (no spec yet)
 - [12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会](c62a2401358c3946.md) — `c62a2401358c3946` — n/a daily — card only (no spec yet)
 - [12月29日-BTC小时图震荡上行别追高！耐心等待趋势线做多机会](cf635a624e6b6e3b.md) — `cf635a624e6b6e3b` — n/a 4h — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](0e28f8354de2f32f.md) — `0e28f8354de2f32f` — BTC 15m — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](264feede25bc5a57.md) — `264feede25bc5a57` — BTC 1h — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](2c224cb1ae263ae3.md) — `2c224cb1ae263ae3` — BTC daily — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](3716231d6f9f1ceb.md) — `3716231d6f9f1ceb` — BTC 1h — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](42cd92bb0248f787.md) — `42cd92bb0248f787` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](52689247726f5cb2.md) — `52689247726f5cb2` — BTC daily — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](550f50115e944923.md) — `550f50115e944923` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](88233bb965755b7f.md) — `88233bb965755b7f` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](9eb8b2ced41a55bd.md) — `9eb8b2ced41a55bd` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](a43d4059bd1f8950.md) — `a43d4059bd1f8950` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](d4c4f5cf5a775553.md) — `d4c4f5cf5a775553` — GOLD 4h — blocked: No stored '4h' data for GLD; the engine has no intraday series for this asset.
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](d50e1216d13375c1.md) — `d50e1216d13375c1` — BTC daily — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](d8f6effed6bf27aa.md) — `d8f6effed6bf27aa` — BTC n/a — card only (no spec yet)
+- [12月31日-比特币4000点行情拿下！2026最后一口饭吃到嘴了吗？](f001d0789c23699a.md) — `f001d0789c23699a` — BTC n/a — card only (no spec yet)
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](0d8cb979aceb0d67.md) — `0d8cb979aceb0d67` — BTC 4h — card only (no spec yet)
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](3a23781dc4f7f7f3.md) — `3a23781dc4f7f7f3` — BTC 4h — card only (no spec yet)
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](49d80356c0ae92e9.md) — `49d80356c0ae92e9` — BTC n/a — card only (no spec yet)
@@ -13588,9 +14193,9 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](b8faaf14c629d795.md) — `b8faaf14c629d795` — BTC n/a — card only (no spec yet)
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](c0e3a5210b4d4675.md) — `c0e3a5210b4d4675` — BTC n/a — card only (no spec yet)
 - [8月10日-比特币本周继续上行，67500这个位置我一直在盯。](ff7e55aa482edbaf.md) — `ff7e55aa482edbaf` — BTC 4h — card only (no spec yet)
-- [8月11日-黄金4400破了，接下来是加速还是回踩？](068316c27a5d07b9.md) — `068316c27a5d07b9` — GOLD 1d — blocked: Entry rule is only a generic mention with no executable condition.
+- [8月11日-黄金4400破了，接下来是加速还是回踩？](068316c27a5d07b9.md) — `068316c27a5d07b9` — GOLD 1d — blocked: 2027-01-01: Entry rule is only a generic mention with no executable condition.
 - [8月11日-黄金4400破了，接下来是加速还是回踩？](0cf5581f18f5c8d5.md) — `0cf5581f18f5c8d5` — GOLD n/a — card only (no spec yet)
-- [8月11日-黄金4400破了，接下来是加速还是回踩？](1188e08f8f00aec1.md) — `1188e08f8f00aec1` — GOLD n/a — blocked: Asset or timeframe is missing from the rule, so no market data can be selected.
+- [8月11日-黄金4400破了，接下来是加速还是回踩？](1188e08f8f00aec1.md) — `1188e08f8f00aec1` — GOLD n/a — blocked: 2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.
 - [8月11日-黄金4400破了，接下来是加速还是回踩？](2d6b684b3b175b8a.md) — `2d6b684b3b175b8a` — GOLD 4h — card only (no spec yet)
 - [8月11日-黄金4400破了，接下来是加速还是回踩？](334d638f4e1947fb.md) — `334d638f4e1947fb` — GOLD 4h — card only (no spec yet)
 - [8月11日-黄金4400破了，接下来是加速还是回踩？](33811ba0faa9f8e6.md) — `33811ba0faa9f8e6` — GOLD n/a — card only (no spec yet)
@@ -13790,16 +14395,16 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [9月15日-比特币从支撑位涨超2000点，接下来该怎么操作？](e7e0debe0ddbe23e.md) — `e7e0debe0ddbe23e` — BTC 4h — card only (no spec yet)
 - [9月15日-比特币从支撑位涨超2000点，接下来该怎么操作？](ff2addc9a22879b7.md) — `ff2addc9a22879b7` — GOLD 4h — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](05fd8d67603f9130.md) — `05fd8d67603f9130` — BTC daily — card only (no spec yet)
-- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](06c9dd802ffd914c.md) — `06c9dd802ffd914c` — GOLD 15m — blocked: No stored GLD 15m price series exists, and the discretionary 15-minute gold commentary also gives no executable entry trigger, stop or target.
+- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](06c9dd802ffd914c.md) — `06c9dd802ffd914c` — GOLD 15m — blocked: 2027-01-01: GLD 15m bars are stored, but the discretionary 15-minute gold commentary gives no executable entry trigger, stop or target.
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](094b0c69ef609600.md) — `094b0c69ef609600` — BTC n/a — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](42b8005c81868521.md) — `42b8005c81868521` — BTC n/a — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](53d2f839351cf4c7.md) — `53d2f839351cf4c7` — BTC daily — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](5464fc44479007b9.md) — `5464fc44479007b9` — GOLD daily — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](64350ba39130a51a.md) — `64350ba39130a51a` — GOLD daily — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](65506099d1b7ab84.md) — `65506099d1b7ab84` — BTC n/a — card only (no spec yet)
-- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](7dd7a2e59fa9c354.md) — `7dd7a2e59fa9c354` — GOLD 1d — blocked: The quoted passage discusses a different product around its price levels and gives a 1:1/1:2 short target without an entry-anchored target or executable entry/stop for GOLD.
+- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](7dd7a2e59fa9c354.md) — `7dd7a2e59fa9c354` — GOLD 1d — blocked: 2027-01-01: The quoted passage discusses a different product around its price levels and gives a 1:1/1:2 short target without an entry-anchored target or executable entry/stop for GOLD.
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](89bc57c78513e8a9.md) — `89bc57c78513e8a9` — BTC daily — card only (no spec yet)
-- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](8bbb9c03af4f2f80.md) — `8bbb9c03af4f2f80` — GOLD 1d — blocked: The quote actually discusses a different market (SOL) and gives extension targets (100%/161.8%) without an entry price, stop or reproducible exit rule for GOLD.
+- [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](8bbb9c03af4f2f80.md) — `8bbb9c03af4f2f80` — GOLD 1d — blocked: 2027-01-01: The quote actually discusses a different market (SOL) and gives extension targets (100%/161.8%) without an entry price, stop or reproducible exit rule for GOLD.
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](c3c42c755b893e2c.md) — `c3c42c755b893e2c` — BTC n/a — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](c7aa7a5d282edb00.md) — `c7aa7a5d282edb00` — GOLD daily — card only (no spec yet)
 - [9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？](db1a43995085ba37.md) — `db1a43995085ba37` — BTC daily — card only (no spec yet)
@@ -13911,14 +14516,17 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [Wait and see ! BTCUSD](84da1060c0a6f5ad.md) — `84da1060c0a6f5ad` — n/a n/a — card only (no spec yet)
 - [Wait and see! BTCUSD](319b2286c753ee9a.md) — `319b2286c753ee9a` — n/a n/a — card only (no spec yet)
 
-## 美股大数据 (63)
+## 美股大数据 (67)
 
+- [1年狂飙380%！这家被低估的美股AI软件黑马，手握8亿“AI基建”合同](3377438088a93f13.md) — `3377438088a93f13` — n/a n/a — card only (no spec yet)
 - [2026年涨超600%跑赢美光、西部数据，Netlist(NLST)摘牌七年后重返纳斯达克获华尔街看多](a13004cd1901b0db.md) — `a13004cd1901b0db` — MU, QQQ n/a — card only (no spec yet)
 - [2027年美股一大趋势！](19d0ce1b43c9cedd.md) — `19d0ce1b43c9cedd` — n/a n/a — card only (no spec yet)
 - [2027年美股一大趋势！](5d7526ebdf7cb687.md) — `5d7526ebdf7cb687` — n/a n/a — card only (no spec yet)
 - [2027年美股一大趋势！](610aad4db5afa1c0.md) — `610aad4db5afa1c0` — n/a n/a — card only (no spec yet)
 - [2027年美股一大趋势！](7b27682ec720b346.md) — `7b27682ec720b346` — n/a n/a — card only (no spec yet)
 - [2027年美股一大趋势！](9075ad4daaad79e5.md) — `9075ad4daaad79e5` — n/a n/a — card only (no spec yet)
+- [2027年，AMD要翻身了？AI正在引爆一场被低估的CPU革命！#amd](3ab0f677a37f9eb3.md) — `3ab0f677a37f9eb3` — AMD n/a — card only (no spec yet)
+- [2027年，AMD要翻身了？AI正在引爆一场被低估的CPU革命！#amd](9dcf761753cf171c.md) — `9dcf761753cf171c` — AMD n/a — card only (no spec yet)
 - [25基点只是开始？美联储释放更鹰信号](d07e61c8cce73d46.md) — `d07e61c8cce73d46` — n/a n/a — card only (no spec yet)
 - [AI推理越便宜，台积电(TSM)晶圆越抢手？大摩看好“AI通缩交易”大赢家，股价还有近46%上涨空间](49cb590585a68054.md) — `49cb590585a68054` — TSM n/a — card only (no spec yet)
 - [GTA-6卖爆仍难撑起股价，Take-Two(TTWO)2027年要靠什么续写下一章？](1e66bdf039c5739c.md) — `1e66bdf039c5739c` — TTWO n/a — card only (no spec yet)
@@ -13964,6 +14572,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [美股前瞻---三大股指期货齐跌-美军打击古巴引发避险-OpenAI被曝营收增速已放缓](e506a541027f56cf.md) — `e506a541027f56cf` — SPCX n/a — card only (no spec yet)
 - [美股前瞻---三大股指期货齐跌-美军打击古巴引发避险-OpenAI被曝营收增速已放缓](f0bfbf06dc12c84d.md) — `f0bfbf06dc12c84d` — ORCL n/a — card only (no spec yet)
 - [美股前瞻---三大股指期货齐跌-美军打击古巴引发避险-OpenAI被曝营收增速已放缓](fdf2c82b8a35b473.md) — `fdf2c82b8a35b473` — n/a n/a — card only (no spec yet)
+- [美股深度分析:科技巨头在AI资本支出与回报方面的现状与前景 Meta GOOG AMZN MSFT](2c1a970261b1fa83.md) — `2c1a970261b1fa83` — META, GOOG, AMZN, MSFT n/a — card only (no spec yet)
 - [艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%](afd0017796183a84.md) — `afd0017796183a84` — GOOGL n/a — card only (no spec yet)
 - [艾夫斯力挺Alphabet(GOOGL)：云业务与自研AI芯片双引擎驱动，2027年股价有望上涨38%](d29e53dd717baca3.md) — `d29e53dd717baca3` — GOOGL n/a — card only (no spec yet)
 - [花旗：下调燃料电池能源(FCEL)目标价逾六成至7.5美元-数据中心订单转化仍存不确定性](4f155356dd26d347.md) — `4f155356dd26d347` — n/a n/a — card only (no spec yet)
@@ -13977,7 +14586,7 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [让“大象”跑起来！谷歌(GOOGL)靠小团队快速试错，哪怕项目被“堆肥”也要博出下一个AI爆款](368c6c620900524b.md) — `368c6c620900524b` — GOOGL n/a — card only (no spec yet)
 - [马斯克：星舰未来3至4年单日入轨载荷或超全球全年总和！高盛看好SpaceX(SPCX)再涨60%](e6d3c920f7f0f3c9.md) — `e6d3c920f7f0f3c9` — SPCX n/a — card only (no spec yet)
 
-## 老冯交易 | Laofeng Trading (170)
+## 老冯交易 | Laofeng Trading (246)
 
 - [12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈](11122a2f9f8238f3.md) — `11122a2f9f8238f3` — n/a n/a — card only (no spec yet)
 - [12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈](2cbef4b7de99db8e.md) — `2cbef4b7de99db8e` — MNQ 15m — card only (no spec yet)
@@ -13989,12 +14598,64 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈](984f65364c303f23.md) — `984f65364c303f23` — n/a n/a — card only (no spec yet)
 - [12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈](c87ad8ef487d9291.md) — `c87ad8ef487d9291` — MNQ 5m — card only (no spec yet)
 - [12月21日 MNQ 实盘复盘｜从盘前计划到首单止盈](e22ae718f8c72ebd.md) — `e22ae718f8c72ebd` — MNQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](01e0c416a7a40771.md) — `01e0c416a7a40771` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](09f64d770878d0af.md) — `09f64d770878d0af` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](0e72f68613b7b29e.md) — `0e72f68613b7b29e` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](322f45dd93791663.md) — `322f45dd93791663` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](328553a6ca99cb63.md) — `328553a6ca99cb63` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](38705f0071411a8b.md) — `38705f0071411a8b` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](546fcd17039259a6.md) — `546fcd17039259a6` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](584be0b82016f9e8.md) — `584be0b82016f9e8` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](5965ecf496b6c991.md) — `5965ecf496b6c991` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](6d9cdf945a9d84e1.md) — `6d9cdf945a9d84e1` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](6ee47e02859c6f3c.md) — `6ee47e02859c6f3c` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](72c1a2e71545bac3.md) — `72c1a2e71545bac3` — NQ daily — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](72c3cfe15298f337.md) — `72c3cfe15298f337` — NQ daily — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](770726ef600ab7de.md) — `770726ef600ab7de` — NQ n/a — blocked: Direction is missing and cannot be inferred from the entry rule.
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](825c53bb9e21ec99.md) — `825c53bb9e21ec99` — NQ 1m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](8fc2d90f5d7077f3.md) — `8fc2d90f5d7077f3` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](aa001ecc55cc564b.md) — `aa001ecc55cc564b` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](b1937eac16c2afe2.md) — `b1937eac16c2afe2` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](bdc7123eca7b62b2.md) — `bdc7123eca7b62b2` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](c1289753280b3f7d.md) — `c1289753280b3f7d` — NQ 15m — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](c28a2df064d0b7ca.md) — `c28a2df064d0b7ca` — NQ daily — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](cf7fda82d614b423.md) — `cf7fda82d614b423` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](d3316582d8479722.md) — `d3316582d8479722` — NQ n/a — card only (no spec yet)
+- [ICT纳指期货实战｜盘前计划到两笔做多：浮盈120点BE，最后落袋100点](d9e01d067abaee74.md) — `d9e01d067abaee74` — NQ daily — card only (no spec yet)
+- [MNQ Macro 自动交易策略｜近三年回测与参数设置](00f11353fff38969.md) — `00f11353fff38969` — MNQ n/a — card only (no spec yet)
+- [MNQ Macro 自动交易策略｜近三年回测与参数设置](2071f913926580cb.md) — `2071f913926580cb` — MNQ n/a — card only (no spec yet)
+- [MNQ Macro 自动交易策略｜近三年回测与参数设置](3a7279e2f96bf376.md) — `3a7279e2f96bf376` — MNQ n/a — card only (no spec yet)
+- [MNQ Macro 自动交易策略｜近三年回测与参数设置](6a79326cbb96275b.md) — `6a79326cbb96275b` — MNQ n/a — card only (no spec yet)
+- [MNQ Macro 自动交易策略｜近三年回测与参数设置](dc1cfb07bfb985e6.md) — `dc1cfb07bfb985e6` — MNQ n/a — card only (no spec yet)
+- [MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈](2fa234b4c0e2aa73.md) — `2fa234b4c0e2aa73` — MNQ n/a — card only (no spec yet)
+- [MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈](7388d314a4187a21.md) — `7388d314a4187a21` — MNQ n/a — card only (no spec yet)
+- [MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈](743b0fd50482f679.md) — `743b0fd50482f679` — MNQ n/a — card only (no spec yet)
+- [MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈](b3d9a69ea030d8a8.md) — `b3d9a69ea030d8a8` — MNQ n/a — card only (no spec yet)
+- [MNQ 实盘复盘｜首笔盈利 250 多点，折价区做多到 FVG 止盈](f2d8778ea95a34a4.md) — `f2d8778ea95a34a4` — MNQ n/a — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](0289a38403780a84.md) — `0289a38403780a84` — NQ n/a — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](188886a6a90e520b.md) — `188886a6a90e520b` — NQ 15m — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](1c8270473929232b.md) — `1c8270473929232b` — NQ n/a — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](29ff9846b001cb6e.md) — `29ff9846b001cb6e` — NQ 15m — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](3003f872a7e89c94.md) — `3003f872a7e89c94` — NQ 15m — card only (no spec yet)
 - [MNQ 实盘｜第一目标到位后，我为什么下移止损？#MNQ #纳指期货 #实盘复盘 #ICT交易 #交易管理](a4c557e0db27eaae.md) — `a4c557e0db27eaae` — NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](08038db96b8cb75d.md) — `08038db96b8cb75d` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](0809749ef6fbc1b9.md) — `0809749ef6fbc1b9` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](2a6de7f99d52cb08.md) — `2a6de7f99d52cb08` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](4f8e32c3badda6fe.md) — `4f8e32c3badda6fe` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](56106dd92e5ae8b6.md) — `56106dd92e5ae8b6` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](648af8e2f8f56cec.md) — `648af8e2f8f56cec` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](796b9b3c2e72c471.md) — `796b9b3c2e72c471` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](7c08339e79ecb0e2.md) — `7c08339e79ecb0e2` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](8c7501767f174488.md) — `8c7501767f174488` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](95cbea6b6fd0a159.md) — `95cbea6b6fd0a159` — MNQ, NQ 1h — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](9a62ffca8fccdaa4.md) — `9a62ffca8fccdaa4` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](a00a4334c4bd2694.md) — `a00a4334c4bd2694` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](a38733d842ed8281.md) — `a38733d842ed8281` — MNQ, NQ 1m — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](b3c422dc8c6ff934.md) — `b3c422dc8c6ff934` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](b42dbd050a311d1b.md) — `b42dbd050a311d1b` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](c25eb4437dd792b5.md) — `c25eb4437dd792b5` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](c2770a32019ff956.md) — `c2770a32019ff956` — MNQ, NQ n/a — card only (no spec yet)
+- [MNQ 纳指期货两笔空单复盘：扫高入场、FVG 与移动止损｜老冯交易](fffd62fa4c2416e2.md) — `fffd62fa4c2416e2` — MNQ, NQ n/a — card only (no spec yet)
 - [【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月11日 星期五](0024f669373bddf7.md) — `0024f669373bddf7` — NQ n/a — card only (no spec yet)
 - [【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月11日 星期五](014a7767a253e0c8.md) — `014a7767a253e0c8` — NQ n/a — card only (no spec yet)
 - [【直播】 NQ日内交易  ICT交易策略 Prop Firm实盘交易  老冯交易 2026年12月11日 星期五](06ece61020787afb.md) — `06ece61020787afb` — NQ n/a — card only (no spec yet)
@@ -14146,6 +14807,46 @@ Total cards: 14044 (190 done, 0 ready/pending backtest, 211 blocked, 2 no signal
 - [开盘首单拿下110多点｜First FVG 做多实盘](d06ca03d1ef5d1a6.md) — `d06ca03d1ef5d1a6` — n/a 1h — card only (no spec yet)
 - [开盘首单拿下110多点｜First FVG 做多实盘](e4efb87c2fd2f075.md) — `e4efb87c2fd2f075` — n/a n/a — card only (no spec yet)
 - [开盘首单拿下110多点｜First FVG 做多实盘](efb425955f9864de.md) — `efb425955f9864de` — n/a 1h — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](23977347654778fb.md) — `23977347654778fb` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](248eb59cb845a734.md) — `248eb59cb845a734` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](3dfcb0e1d93b711a.md) — `3dfcb0e1d93b711a` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](4a9d3c02a96aebb6.md) — `4a9d3c02a96aebb6` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](5952e8594900cb0d.md) — `5952e8594900cb0d` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](631ddcd0a3e8e79a.md) — `631ddcd0a3e8e79a` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](6bda2d74bb9f5da1.md) — `6bda2d74bb9f5da1` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](aaf7e4283e20a388.md) — `aaf7e4283e20a388` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](bb41fec4492bce2c.md) — `bb41fec4492bce2c` — NQ n/a — card only (no spec yet)
+- [盘前看多，开盘先扫低点：NQ第一单完整复盘｜ICT交易实录](fe4256165e76aaa4.md) — `fe4256165e76aaa4` — NQ n/a — card only (no spec yet)
 - [节前纳指怎么做？12 月 23 日 MNQ 实盘复盘｜开盘计划、空单管理与止盈](2bcc5012183cfaf3.md) — `2bcc5012183cfaf3` — ES daily — card only (no spec yet)
 - [节前纳指怎么做？12 月 23 日 MNQ 实盘复盘｜开盘计划、空单管理与止盈](4e5a29113799410a.md) — `4e5a29113799410a` — QQQ n/a — card only (no spec yet)
 - [节前纳指怎么做？12 月 23 日 MNQ 实盘复盘｜开盘计划、空单管理与止盈](a776bbeb97916430.md) — `a776bbeb97916430` — ES 15m — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](10ccc4fd6cc562cd.md) — `10ccc4fd6cc562cd` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](1398fcf564ccb12c.md) — `1398fcf564ccb12c` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](1a6efe128044fbb7.md) — `1a6efe128044fbb7` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](1ecbf45f3ccc2b73.md) — `1ecbf45f3ccc2b73` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](211f665e8ff4b90a.md) — `211f665e8ff4b90a` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](3b08762de92f95c4.md) — `3b08762de92f95c4` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](40787a84e897e0a2.md) — `40787a84e897e0a2` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](4a9543c0e87718f6.md) — `4a9543c0e87718f6` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](668dc7cc1649259e.md) — `668dc7cc1649259e` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](77c3e9decbcd7dd7.md) — `77c3e9decbcd7dd7` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](c266767ad1e8ac7b.md) — `c266767ad1e8ac7b` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](d59516559969ea3c.md) — `d59516559969ea3c` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](db50583b29f7fa3c.md) — `db50583b29f7fa3c` — NVDA n/a — card only (no spec yet)
+- [黄仁勋复职英伟达CEO 市场情绪极度看涨的清空下 MNQ能作空吗？](f10c641dfe402e86.md) — `f10c641dfe402e86` — NVDA n/a — card only (no spec yet)
+
+## 赛博泰 (13)
+
+- [2026港股打新还有机会吗？大陆用户还能开户吗？真实收益与风险分析｜港股打新从0到1：开户、入金、申购全流程实测](3ea52e04cbd18f00.md) — `3ea52e04cbd18f00` — APP n/a — card only (no spec yet)
+- [2026港股打新还有机会吗？大陆用户还能开户吗？真实收益与风险分析｜港股打新从0到1：开户、入金、申购全流程实测](5ce232e095dd5691.md) — `5ce232e095dd5691` — APP n/a — card only (no spec yet)
+- [2026港股打新还有机会吗？大陆用户还能开户吗？真实收益与风险分析｜港股打新从0到1：开户、入金、申购全流程实测](7bae8a79f5a5c825.md) — `7bae8a79f5a5c825` — n/a n/a — card only (no spec yet)
+- [2026港股打新还有机会吗？大陆用户还能开户吗？真实收益与风险分析｜港股打新从0到1：开户、入金、申购全流程实测](c9510d85fd0884c5.md) — `c9510d85fd0884c5` — APP n/a — card only (no spec yet)
+- [2026港股打新还有机会吗？大陆用户还能开户吗？真实收益与风险分析｜港股打新从0到1：开户、入金、申购全流程实测](da517768090a70c4.md) — `da517768090a70c4` — APP n/a — card only (no spec yet)
+- [同一杯成本 5 块的咖啡，凭什么卖你 50、卖他 15？3 分钟看懂「大数据杀熟」#价格歧视 #大数据杀熟 #商业思维 #经济学 #消费主义 #认知提升 #咖啡 #3D动画 #科普 #理性消费](0b120f3a6b782dfb.md) — `0b120f3a6b782dfb` — n/a n/a — card only (no spec yet)
+- [同一杯成本 5 块的咖啡，凭什么卖你 50、卖他 15？3 分钟看懂「大数据杀熟」#价格歧视 #大数据杀熟 #商业思维 #经济学 #消费主义 #认知提升 #咖啡 #3D动画 #科普 #理性消费](a62b263518890a91.md) — `a62b263518890a91` — n/a n/a — card only (no spec yet)
+- [同一杯成本 5 块的咖啡，凭什么卖你 50、卖他 15？3 分钟看懂「大数据杀熟」#价格歧视 #大数据杀熟 #商业思维 #经济学 #消费主义 #认知提升 #咖啡 #3D动画 #科普 #理性消费](fc8d7c6988a3d626.md) — `fc8d7c6988a3d626` — n/a n/a — card only (no spec yet)
+- [嘉信理财终极指南【0佣金】开户/Wise入金/出金/Thinkorswim/碎股交易 全流程保姆级教程](1ccb824fc86793d8.md) — `1ccb824fc86793d8` — n/a n/a — card only (no spec yet)
+- [美股账户里的闲钱怎么处理？美股空仓时，美元到底放哪最划算？SGOV、BOXX、T-Bill 深度测评](2b625ccca324c6b4.md) — `2b625ccca324c6b4` — n/a n/a — card only (no spec yet)
+- [美股账户里的闲钱怎么处理？美股空仓时，美元到底放哪最划算？SGOV、BOXX、T-Bill 深度测评](3e1800a6a904c286.md) — `3e1800a6a904c286` — n/a n/a — card only (no spec yet)
+- [美股账户里的闲钱怎么处理？美股空仓时，美元到底放哪最划算？SGOV、BOXX、T-Bill 深度测评](7fb37fb4f05bf608.md) — `7fb37fb4f05bf608` — n/a n/a — card only (no spec yet)
+- [美股账户里的闲钱怎么处理？美股空仓时，美元到底放哪最划算？SGOV、BOXX、T-Bill 深度测评](f92cdaf7f22217d8.md) — `f92cdaf7f22217d8` — n/a n/a — card only (no spec yet)

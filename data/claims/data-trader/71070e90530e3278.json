@@ -1,0 +1,83 @@
+{
+  "claim_id": "71070e90530e3278",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "O5eC5lY7ZXY",
+  "source_url": "https://www.youtube.com/watch?v=O5eC5lY7ZXY",
+  "published_at": "2025-08-29T11:38:06Z",
+  "title": "The BEST 5 Minute Scalping Strategy Ever (Simple and Proven)",
+  "language": "en",
+  "quoted_text": "It closed above the range high but then closed back inside. That signaled a valid short entry. Stop loss goes at the range high take profit at two times risk. And here price also hits the profit target giving us another two R profit. Later in the same day price made a huge dip but then re-entered inside the range.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "5m",
+  "direction": "short",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "Stop loss goes at the range high take profit at two times risk.",
+  "stop_rule": "Stop loss goes at the range high take profit at two times risk.",
+  "target_rule": "Stop loss goes at the range high take profit at two times risk.",
+  "risk_rule": "Stop loss goes at the range high take profit at two times risk.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "5m",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "Stop loss goes at the range high take profit at two times risk."
+    },
+    "target_rule": {
+      "block": "price_level",
+      "indicator": "range",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "Stop loss goes at the range high take profit at two times risk."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 14,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

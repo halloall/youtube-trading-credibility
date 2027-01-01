@@ -1,0 +1,116 @@
+{
+  "claim_id": "c5d86dbbec9ae9d4",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "mZ4qFpFCYTg",
+  "source_url": "https://www.youtube.com/watch?v=mZ4qFpFCYTg",
+  "published_at": null,
+  "title": "This 12-Year Stock Study Found a Simple Market-Beating Rule",
+  "language": "en",
+  "quoted_text": "Buying is easy but selling is where most private investors destroy their returns. Stockopedia's researchers tested two methods net of all real dealing costs, stamp duty, and broker commissions. A calendar exit and a rank-based exit. A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year.",
+  "context": "If you run a concentrated five-stock portfolio, you run an 84% risk of missing the big winners entirely, resulting in a wild volatility and a deep minus 40% drawdown. For a 20-slot book, you will open about 22 positions a year meaning the portfolio turns over roughly once every 12 months. Finally, let's talk about the engine that makes this entire portfolio work, mastering the exits. Buying is easy but selling is where most private investors destroy their returns. Stockopedia's researchers tested two methods net of all real dealing costs, stamp duty, and broker commissions. A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year. But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net. In the fully optimized 20 stock portfolio simulation, this discipline compound returned a staggering 18.3% net CAGR. This rank-based sell and an extra 3 to 4% a year of pure return because the stock rank knows more than the calendar does. Under this rule, the typical median holding period naturally lands at 9 and 1/2 months. Let's start with the ultimate illustration of the right tail winner, the U Group.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net.",
+  "exit_rule": "A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": "Buying is easy but selling is where most private investors destroy their returns. A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "13.5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6047,
+    6318
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "exit"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net.",
+  "context_fill_quotes": {
+    "entry_condition": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net.",
+    "exit": "A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    },
+    "exit": {
+      "field": "exit_rule",
+      "quote": "A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net.",
+      "window": "bounded_1500",
+      "distance_chars": 109
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "A fixed calendar exit where you buy a stock and sell it exactly 12 months later compounded at 13.5% a year.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "close",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "But when they tested the 90 80 rule buying a jump into 90 plus stock rank and selling on the very first weekly close back below 80, the return jumped to 16.5% net."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 13.5,
+      "unit": "percent",
+      "fraction": null,
+      "text": "and sell it exactly 12 months later compounded at 13.5% a year."
+    }
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

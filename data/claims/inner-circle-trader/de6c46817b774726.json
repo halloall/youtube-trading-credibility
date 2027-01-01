@@ -1,0 +1,72 @@
+{
+  "claim_id": "de6c46817b774726",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "ixKzHykP0CY",
+  "source_url": "https://www.youtube.com/watch?v=ixKzHykP0CY",
+  "published_at": null,
+  "title": "2025 Storytellers Series - Daily High To Low June 21, 2025",
+  "language": "en",
+  "quoted_text": "And I know I'm jawboning right now, but I want you to understand that I had this recorded, but it just doesn't have that full play out because I was pushing the uh screenshots into X as it was going along. And you can see me entering up here above the Wednesday daily high and inversion fair value gap and it drops down.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And you can see me entering up here above the Wednesday daily high and inversion fair value gap and it drops down.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "And you can see me entering up here above the Wednesday daily high and inversion fair value gap and it drops down."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 4,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

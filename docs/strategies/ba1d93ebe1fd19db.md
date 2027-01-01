@@ -28,13 +28,13 @@
 - **Filters (claim record):** breakout / gap / trend
 - **Regime (claim record):** 趋势
 
-- **Blocked:** No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
+- **Blocked:** 2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
+- **Status:** blocked — 2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
 
 ## Ambiguity
 
@@ -43,7 +43,7 @@
 - **Missing — direction:** creator did not state a direction (long or short).
 - **Missing — size:** creator did not state position size or risk per trade.
 - **Missing — costs:** creator did not state costs.
-- **Existing spec blocked reason:** No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
+- **Existing spec blocked reason:** 2027-01-01: No specific Forex pair is named and the ICT FVG/liquidity-sweep entry is described only as a general model.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

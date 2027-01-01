@@ -1,0 +1,91 @@
+{
+  "claim_id": "04e2119469d15aca",
+  "channel": "Day Trading Geek",
+  "channel_id": "UC0kZJEdb71gpMuJ9q04WyYg",
+  "source_type": "video",
+  "source_id": "stFO37SMrtk",
+  "source_url": "https://www.youtube.com/watch?v=stFO37SMrtk",
+  "published_at": null,
+  "title": "How I spot Invalidated Trade",
+  "language": "en",
+  "quoted_text": "Buyers will start taking charge at that buy zone. And this is what happens right here. It got to a major sell zone and then it started selling. If you are still buying, you are wrong. Meaning you get stopped out.",
+  "context": "This premium zone at the top. So this a sell zone at the top. Price has gotten there and then it's selling from there, but now you still kept on buying. When you were looking for buys, it clearly showed that buyers were dominating. That's why price keep breaking structure to the upside. But now that it has gotten to a major sell zone, a major reversal zone, right? Meaning buyers are going to be weaker. And then sellers will start taking charge. Why? Because that's their That's their zone. Just the vice versa if it's gotten to a major buy zone. Meaning sellers are now weaker. Buyers will start taking charge at that buy zone. And this is what happens right here. If you are still buying, you are wrong. Meaning you get stopped out. Right? So this one way price going to create it and then showed that okay, this setup is no longer valid. This trade is invalidated. And once you know this now, high chance that you won't be buying from this zone.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "both",
+  "regime": null,
+  "entry_rule": "And once you know this now, high chance that you won't be buying from this zone.",
+  "exit_rule": "It got to a major sell zone and then it started selling.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3265,
+    3345
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And once you know this now, high chance that you won't be buying from this zone.",
+  "context_fill_quotes": {
+    "entry_condition": "And once you know this now, high chance that you won't be buying from this zone."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And once you know this now, high chance that you won't be buying from this zone.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And once you know this now, high chance that you won't be buying from this zone.",
+      "window": "bounded_1500",
+      "distance_chars": 203
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And once you know this now, high chance that you won't be buying from this zone."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

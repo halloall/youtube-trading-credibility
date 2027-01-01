@@ -1,0 +1,81 @@
+{
+  "claim_id": "3fa5da83c12ecf48",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "HYpxBQT4w2U",
+  "source_url": "https://www.youtube.com/watch?v=HYpxBQT4w2U",
+  "published_at": null,
+  "title": "🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨",
+  "language": "en",
+  "quoted_text": "So if this move holds into tomorrow, we get a nice close on volume to the upside, then this might be the beginning of at least a snap back to the upside. And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance. And next up is SpaceX, which is still struggling below the 21 EMA, but we have reclaimed the 9 EMA here.",
+  "context": "So if we start reversing and this is the main area I'm watching at about 379. If we get a close above 379, then I'm going to consider taking a long back up to the top here. All right, next up is Bloom Energy and we are back in this support area. This is where we likely will see accumulation begin happening again. We bounced here once, twice and this is the third time. So if this move holds into tomorrow, we get a nice close on volume to the upside, then this might be the beginning of at least a snap back to the upside. And next up is SpaceX, which is still struggling below the 21 EMA, but we have reclaimed the 9 EMA here. Now, the area that we need to cross above is this 143 144 area. This is where we have supply because we had a bunch of people that bought into this area. They got trapped and now they're trying to get out. So, it's going to take a while. We could see some resistance here, some downward pressure until most of those people get out and then we start to see a move to the upside. But today we were up 3% on a pretty nasty red day. So, overall holding pretty well. And likewise for Tesla.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+  "stop_rule": null,
+  "target_rule": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

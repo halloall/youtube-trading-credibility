@@ -1,0 +1,89 @@
+{
+  "claim_id": "1724b414bc379a62",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "aHHaTZQ9K34",
+  "source_url": "https://www.youtube.com/watch?v=aHHaTZQ9K34",
+  "published_at": "2026-12-31T19:51:33Z",
+  "title": "Live Trading Forex, Gold & NQ (XAUUSD NYE Thunder Thursday!)",
+  "language": "en",
+  "quoted_text": "You know, if we're reject the bottom of the orb here, I'll just go break even. No problem. I'll try another entry somewhere else. We're teasing it. Looks like a bit of an orb play this morning.",
+  "context": "Let's time this guy out. I don't know what the hell he's talking about, but he's bugging me. Everybody wants a free copy of the robot. I get it. It's a great system. Jeez, the slippage is crazy this morning, guys. Up to 200. Come on, baby. Let's go. >> Come on, baby. Let's go. 400. Let's go. Come on, baby. Come on. >> Let's go. I'm going to buy. Come on, baby. Let's go. Come on, baby. Let's go. All right, I'm setting break even. I don't trust this today. Break even set. Uh, no, I'll close like three of the position. I need to close back in the orb here. I am break even already. You know, if we're reject the bottom of the orb here, I'll just go break even. No problem. We're teasing it. Looks like a bit of an orb play this morning. So, I'm I'm not risking it. You see here like this. >> So, I'm going to I'm going to chill. I got break even set. I'm risk- free. No profit yet, but I'm risk- free. I just need price to get back into the orb, guys. I I am uh I am scalping. It's a little bit different than what you're talking about with the hourly charts. I'm playing my flip zone right now. I need to get the price to close back inside the range. I might be okay if it does. I have I have break even set already. I'm floating three. Let's go. There we go. There we go. Social media. Let's go. That's my W pose right there. 3,000 people in here. Smash that like button. You know what?",
+  "asset_class": "futures",
+  "assets": [
+    "GOLD",
+    "NQ"
+  ],
+  "timeframe": "1h",
+  "direction": null,
+  "regime": null,
+  "entry_rule": "I'll try another entry somewhere else.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    37000,
+    37082
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "It's a little bit different than what you're talking about with the hourly charts.",
+  "context_fill_quotes": {
+    "timeframe": "It's a little bit different than what you're talking about with the hourly charts."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "It's a little bit different than what you're talking about with the hourly charts.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "It's a little bit different than what you're talking about with the hourly charts.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": "GOLD",
+    "timeframe": "1h",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

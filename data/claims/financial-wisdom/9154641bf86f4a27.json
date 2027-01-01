@@ -1,0 +1,84 @@
+{
+  "claim_id": "9154641bf86f4a27",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "KH-HVQR69sk",
+  "source_url": "https://www.youtube.com/watch?v=KH-HVQR69sk",
+  "published_at": null,
+  "title": "How Chris Camillo Finds Stock Trends Before Wall Street | Social Arbitrage",
+  "language": "en",
+  "quoted_text": "With ticker tags, Cameo turned social listening into a high-precision science. He used umbrella tags to detect when any topic was erupting in a specific sector, such as obsessed plus new plus game to find the next breakout hit in toys or tech.",
+  "context": "He hired 40 students to curate a massive library of over 1.5 million tags, specific words or word combinations representing every brand, product, CEO, and cultural movements related to thousands of publicly traded companies. By ingesting unstructured data from social platforms like Twitter and Facebook, the software could measure conversational volume anomalies in real time, allowing Cameo to identify information imbalances that Wall Street analysts were completely blind to. With ticker tags, Cameo turned social listening into a high-precision science. After identifying a trade, Chris does extensive due diligence that involves transitioning from general social listening to committing 15 hours daily for weeks to validate a high-conviction thesis. He identifies observed trends and conducts boots-on-the-ground research, such as interviewing store managers to gauge real-world demand. Cameo also scours social media for conversational anomalies to confirm an information imbalance, significant undisseminated data that moves the needle for a company. Finally, he screens for external Trump factors like lawsuits or management changes that could nullify his thesis before committing capital.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    5771,
+    5967
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "After identifying a trade, Chris does extensive due diligence that involves transitioning from general social listening to committing 15 hours daily for weeks to validate a high-conviction thesis.",
+  "context_fill_quotes": {
+    "timeframe": "After identifying a trade, Chris does extensive due diligence that involves transitioning from general social listening to committing 15 hours daily for weeks to validate a high-conviction thesis."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "After identifying a trade, Chris does extensive due diligence that involves transitioning from general social listening to committing 15 hours daily for weeks to validate a high-conviction thesis.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "After identifying a trade, Chris does extensive due diligence that involves transitioning from general social listening to committing 15 hours daily for weeks to validate a high-conviction thesis.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

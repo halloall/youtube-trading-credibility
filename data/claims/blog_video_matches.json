@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:54:30+00:00",
+  "generated_at": "2027-01-01T02:05:10+00:00",
   "source": "data/blog/ + data/youtube/ (catalog and transcripts)",
   "rule": "same creator (channel id or normalised channel name) AND score >= 0.45 (0.35*text_sim + 0.40*title_sim + 0.15*asset_sim + 0.10*date_sim), with title_sim >= 0.50 and text_sim >= 0.15",
   "thresholds": {
@@ -17,11 +17,11 @@
     "shingle_size": 3
   },
   "counts": {
-    "posts_checked": 3001,
-    "posts_with_text": 3001,
-    "posts_with_creator_videos": 940,
-    "videos_with_text": 886,
-    "pairs_matched": 19,
+    "posts_checked": 3556,
+    "posts_with_text": 3556,
+    "posts_with_creator_videos": 2708,
+    "videos_with_text": 1058,
+    "pairs_matched": 20,
     "pairs_with_both_testable_claims": 0
   },
   "by_channel": {
@@ -43,7 +43,7 @@
     },
     "ark-invest": {
       "channel": "ARK Invest",
-      "posts_checked": 308,
+      "posts_checked": 341,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -51,7 +51,7 @@
     },
     "brooks-trading-course": {
       "channel": "Brooks Trading Course",
-      "posts_checked": 11,
+      "posts_checked": 13,
       "matched_pairs": 2,
       "preferred_post": 1,
       "preferred_video": 1,
@@ -59,7 +59,7 @@
     },
     "data-trader": {
       "channel": "Data Trader",
-      "posts_checked": 11,
+      "posts_checked": 35,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -75,7 +75,7 @@
     },
     "financial-wisdom": {
       "channel": "Financial Wisdom",
-      "posts_checked": 21,
+      "posts_checked": 29,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -115,11 +115,11 @@
     },
     "meitou": {
       "channel": "美投讲美股",
-      "posts_checked": 1213,
-      "matched_pairs": 0,
+      "posts_checked": 1679,
+      "matched_pairs": 1,
       "preferred_post": 0,
       "preferred_video": 0,
-      "preferred_equal": 0
+      "preferred_equal": 1
     },
     "pyquant-news": {
       "channel": "PyQuant News",
@@ -155,7 +155,7 @@
     },
     "stockwe": {
       "channel": "美股大数据",
-      "posts_checked": 40,
+      "posts_checked": 50,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -171,7 +171,7 @@
     },
     "trade-with-pat": {
       "channel": "Trade with Pat",
-      "posts_checked": 11,
+      "posts_checked": 13,
       "matched_pairs": 0,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -179,7 +179,7 @@
     },
     "tradesmax": {
       "channel": "美股投资网",
-      "posts_checked": 37,
+      "posts_checked": 47,
       "matched_pairs": 5,
       "preferred_post": 0,
       "preferred_video": 0,
@@ -266,6 +266,51 @@
       },
       "preferred_source": "video",
       "preferred_reason": "post 146 chars vs video 139604 chars (post 0.00x); rule parts post 1/7 vs video 7/7; video transcript partial=false"
+    },
+    {
+      "post_id": "047f11f2896901bc",
+      "post_url": "https://www.jdbinvesting.com/tofu/UGcG2-TOFU",
+      "post_title": "最担心的来了！AI泡沫破裂？美股还有救吗？",
+      "post_date": "2026-11-22T13:58:32Z",
+      "post_chars": 7170,
+      "post_rule_parts": 3,
+      "channel": "美投讲美股",
+      "channel_id": "UCBUH38E0ngqvmTqdchWunwQ",
+      "channel_slug": "meitou",
+      "video_id": "v_2Q_rdJPf0",
+      "video_url": "https://www.youtube.com/watch?v=v_2Q_rdJPf0",
+      "video_title": "最担心的来了！AI泡沫破裂？美股还有救吗？",
+      "video_date": "2026-11-22T13:00:00Z",
+      "video_chars": 7444,
+      "video_rule_parts": 3,
+      "video_partial": false,
+      "score": 0.7595,
+      "evidence": {
+        "same_channel_id": true,
+        "same_channel_name": true,
+        "title_similarity": 1.0,
+        "text_similarity": 0.352,
+        "shingle_containment": 0.3276,
+        "token_coverage": 0.5866,
+        "shared_assets": [
+          "AMD",
+          "AMZN",
+          "CL",
+          "GOOGL",
+          "MSFT",
+          "MU",
+          "NVDA",
+          "QQQ",
+          "SPY",
+          "TSM"
+        ],
+        "asset_similarity": 0.9091,
+        "date_gap_days": 0,
+        "date_similarity": 1.0,
+        "creator_match": "channel_id"
+      },
+      "preferred_source": "equal",
+      "preferred_reason": "post 7170 chars vs video 7444 chars (post 0.96x); rule parts post 3/7 vs video 3/7; video transcript partial=false"
     },
     {
       "post_id": "848f60ea0cdf2a39",

@@ -1,0 +1,107 @@
+{
+  "claim_id": "eb710adefbf912d3",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "BrU_CeRB5qY",
+  "source_url": "https://www.youtube.com/watch?v=BrU_CeRB5qY",
+  "published_at": null,
+  "title": "The Only Swing Trading Strategy You Need | Weekly Breakout Strategy",
+  "language": "en",
+  "quoted_text": "The desired consolidation range. The desired distance of the stop loss from the box bottom. The max allowable stop-loss calculated using the breakout week close and distance specified from the box bottom specified in this step. The minimum breakout close above box resistance. the minimum close position towards the breakout candle high and volume increase through the breakout week.",
+  "context": "If you tried to scan for all of these characteristics yourself, you'd find that standard scanners can only filter for three of them. And even after applying those filters, you'd still be left with hundreds of stocks to go through manually. The scanner that I and other community members use is built specifically for this strategy with all of those criteria already built in and ready to go. Here's what the box scanner looks like. Here I can build my own box specifying these characteristics of the consolidation and breakouts. The minimum number of candles required. The desired consolidation range. The desired distance of the stop loss from the box bottom. The minimum breakout close above box resistance. the minimum close position towards the breakout candle high and volume increase through the breakout week. On top of these, I can also apply quality growth and momentum ranks to further narrow down the list. Empirical evidence suggests that the higher these ranks are, the better the trading outcomes tend to be. To understand how these factors can theoretically affect your trading results, you can use my score-based equity curve simulator. It allows you to adjust these scores and see how they could impact your win rate, reward to loss ratio, and expectancy per trade.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "neutral",
+  "regime": "range",
+  "entry_rule": null,
+  "exit_rule": "the minimum close position towards the breakout candle high and volume increase through the breakout week.",
+  "stop_rule": "The max allowable stop-loss calculated using the breakout week close and distance specified from the box bottom specified in this step.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "breakout",
+    "volume",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    3465,
+    3571
+  ],
+  "context_fill_parts": [
+    "exit"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "the minimum close position towards the breakout candle high and volume increase through the breakout week.",
+  "context_fill_quotes": {
+    "exit": "the minimum close position towards the breakout candle high and volume increase through the breakout week."
+  },
+  "context_fill_details": {
+    "exit": {
+      "field": "exit_rule",
+      "quote": "the minimum close position towards the breakout candle high and volume increase through the breakout week.",
+      "window": "bounded_1500",
+      "distance_chars": 50
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    },
+    "exit_rule": {
+      "source": "context",
+      "quote": "the minimum close position towards the breakout candle high and volume increase through the breakout week.",
+      "window": "bounded_1500",
+      "distance_chars": 50
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "The max allowable stop-loss calculated using the breakout week close and distance specified from the box bottom specified in this step."
+    },
+    "target_rule": {
+      "block": "exit_condition",
+      "indicator": "close",
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "the minimum close position towards the breakout candle high and volume increase through the breakout week."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition.",
+  "missing_field": "entry condition",
+  "short_reason": "No explicit entry condition statement in the quote or its lookup context; left short, nothing inferred.",
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 6d2d37c2099ab0f1 — The Only Trading Indicator I’ve Used For 20 Years</h1>
@@ -33,9 +33,13 @@ source_type: video
 status: blocked
 rule_source: quoted
 blocker: both
-blocked_reason: No stored META 5m bars exist (only 15m), the ATR period is not stated,
-  and the stop/target include VWAP/2:1 alternatives.
+blocked_reason: &#x27;2027-01-01: META 5m bars are not stored (free Yahoo 5m history is
+  limited to 60 days), the ATR period is not stated, and the stop/target include daily-high/low
+  and VWAP/2:1 alternatives.&#x27;
 direction_source: quoted
+needed_data:
+- META 5m OHLCV bars
+- ATR period for the 20% daily ATR VWAP extension
 notes:
 - &#x27;Cluster repeat_count: 1; source videos: 1; latest claim date: 2026-01-03.&#x27;
 - &#x27;Context review 2026-12-30: field_source quote — Now, the first example we&#x27;&#x27;re going
@@ -43,9 +47,6 @@ notes:
   I&#x27;&#x27;m going to remain here on a five-minute chart.&#x27;
 asset: META
 timeframe: 5m
-needed_data:
-- META 5m OHLCV bars
-- ATR period for the 20% daily ATR VWAP extension
 </code></pre>
 </main>
 <footer>Generated from the repository scorecards and backtest results. No result is investment advice.</footer>

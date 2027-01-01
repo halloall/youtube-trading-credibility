@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 6e4d703c654981c1 — 胜率只有30%，还能把5000的账户做到1亿美元！！瑞典传奇交易员Qullamaggie的交易系统最新完整版。当过保安爆过仓，最后靠交易挤进瑞典收入榜第15人的传奇！！</h1>
@@ -34,11 +34,11 @@ status: blocked
 rule_source: quoted
 asset: QQQ
 timeframe: 1d
-blocker: indicator
-blocked_reason: &#x27;The claim maps an intraday parabolic short to daily QQQ: the engine
-  has no intraday VWAP block for the failed-bounce entry, the stated prior-gain and
-  lookback thresholds are not fixed, and the 10/20-day MA exits are daily; QQQ 5m
-  bars exist, so the missing piece is the block and mapping, not data.&#x27;
+blocker: rule
+blocked_reason: &#x27;2027-01-01: The parabolic short gives three entry choices and gain
+  thresholds (50-100% large caps, 3-10x small caps) with no selected variant and no
+  1m/5m intraday spec; QQQ 5m VWAP and MA exits exist but the daily mapping is not
+  fixed.&#x27;
 direction_source: quoted
 indicator: VWAP
 notes:

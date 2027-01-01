@@ -1,0 +1,104 @@
+{
+  "claim_id": "25d5e1cd0949576b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "NMSnIl8qqMU",
+  "source_url": "https://www.youtube.com/watch?v=NMSnIl8qqMU",
+  "published_at": null,
+  "title": "I Tested The Darvas Box Strategy For 5 Years (Here Are The Results)",
+  "language": "en",
+  "quoted_text": "Next up is the box characteristics filter. I've selected the weekly time frame, though you can switch it to daily. For trade direction, you can pick long or short, and I am back testing long. Then, there's the minimum number of weekly bars in the consolidation. For my strategy, I prefer six bars.",
+  "context": "Here, we can set ranges for the quality and growth scores. I've chosen a minimum of 60 on both. Members can change these numbers to see how different quality and growth scores change the equity curve in the backtest. Then, we select exchanges. I've selected four US exchanges from the drop-down, but you can choose from exchanges in multiple countries. Next, I've specified the minimum market cap for the backtest, which is $1 billion in this case. And finally, I've chosen an analysis period from January 2022 to October 2026, ensuring that we capture the bear market. Next up is the box characteristics filter. I've selected the weekly time frame, though you can switch it to daily. Then, there's the minimum number of weekly bars in the consolidation. For my strategy, I prefer six bars. For the minimum consolidation range, I've set 20%. The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%. Now, the breakout rules. Breakout clearance is how far the breakout week's close must be above the box resistance. I've set it at 4%. Close strength tells us where the stock closed within the week's range. At 75%, the stock closed in the top quarter of its range, which means it held its gains and didn't give much back during the breakout week. For volume, I want breakout week volume at least 1%higher than the prior week.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": "both",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%.",
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1879,
+    2151
+  ],
+  "context_fill_parts": [
+    "stop",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%.",
+  "context_fill_quotes": {
+    "stop": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%.",
+    "timeframe": "Then, there's the minimum number of weekly bars in the consolidation."
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%.",
+      "window": "bounded_1500",
+      "distance_chars": 158
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "Then, there's the minimum number of weekly bars in the consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "stop_rule": {
+      "source": "context",
+      "quote": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%.",
+      "window": "bounded_1500",
+      "distance_chars": 158
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "Then, there's the minimum number of weekly bars in the consolidation.",
+      "window": "bounded_1500",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 33.0,
+      "unit": "percent",
+      "text": "The stop is placed at 33%of the box range, measured up from the box bottom, and I cap the maximum stop loss at 16%."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

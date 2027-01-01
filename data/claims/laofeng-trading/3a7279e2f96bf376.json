@@ -1,0 +1,96 @@
+{
+  "claim_id": "3a7279e2f96bf376",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SVOxc9JBy3g",
+  "source_url": "https://www.youtube.com/watch?v=SVOxc9JBy3g",
+  "published_at": null,
+  "title": "MNQ Macro 自动交易策略｜近三年回测与参数设置",
+  "language": "zh-Hans",
+  "quoted_text": "那么 到了下一个 合适的 Macro 时段 并遇到合适的 交易模型呢 它会自动再去入场 那么打开以后呢 所有的仓位 都是按照新仓来计算啊 这个防止呢就是 新仓亏损",
+  "context": "全天候啊 只要符合交易规则 就会入场 主要时间呢集中在伦敦和纽约 也就是 2 点到 5 点和 6 点到 11 点之间 你可以选择稳定版 这里是激进版 稳定版的数据呢 更加 稳健一些 激进版呢盈利呢更多一些 当然呢 最大的回撤也稍微大一些 这个根据个人的这个需要呢进行选择 然后是 FVG 最小缺口 这些位置都可以使用默认 当然 你也可以调整啊 调整以后呢 需要自己去观察这个数据的这个变化 目前呢 我觉得这个默认的设置就是可以了 每次成交的手数是 3 手 这里设置 1R 止盈 1 手 2R 止盈 0 手 3R 止盈 2 手 如果你的手数比较多 你可以考虑啊 在其他止盈档位 也可以分配一些 根据你个人的这个习惯啊 你也可以比方说我每次不想分批止盈 我到 1:2 的盈亏比啊就走 也可以啊 但是要注意 设置手数时 总手数要等于各档止盈手数之和 如果总手数是 3 那么各档分批止盈的手数加起来也要是 3 要不然 程序可能会出错 拉 BE 的触发条件 可以选择 0.8R、1R、2R 或 3R 我选的是 1R 也就是价格到了 1R 做一部分止盈以后呢 就会把止损移到保本位 最长的持单时间是我这里默认设置的是 100 分钟 因为 Macro 时段的这个交易呢 毕竟还是一个短期交易 原来设置的是 40 分钟 目前呢把这个时间延长到 100 分钟 我觉得 100 分钟的这个时间呢会更好一些 当前有持单 是否继续开新仓 这个呢默认是关闭的 如果你选择开启 那么当你目前已经有一单在手 没有止盈也没有止损的情况下 那么 到了下一个 合适的 Macro 时段 并遇到合适的 交易模型呢 所有的仓位 都是按照新仓来计算啊 这个防止呢就是 新仓亏损 老仓BE 啊 防止这种情况 所以呢 如果你开以后 所有的仓位老仓、 新仓都是按照新仓的这个 止损和止盈来设置 自动设置 无需手动处理 这里可以选择显示入场、止损和目标 这些呢呃都是 如果说你不想折腾的话啊 你就可以只选择稳定版或者激进版 其他的都使用默认 然后呢 把新仓关闭就可以了 使用默认程序 我们可以看一下这边呢是默认的啊 5 万 然后呢这些呢也都使用默认 这个是为了我们 回测呢数据更准确一些 然后呢 commission 啊也就是佣金、 手续费 我们设置的是单笔交易 0.8 0.8 美元是比较高的 因为呢 一般情况下 一笔大概是一块左右 我们设置 0.8 这是往返收费 合计 1.6 20 倍杠杆 这些都是为了我们 回测能够顺利进行设置的 这个都不用动啊 滑点呢 这里设置了一个 tick 其他的都没有任何要动的地方 那么如何使用这个指标啊 我觉得呢需要等回撤 我们可以看一下这个三年的数据 整体三年的数据最大回撤呢是 1761 那么什么时候入场是比较安全的 如果按照我们这个目前的这个数据来看的话 那么你可以等待回撤达到 1500 左右 再考虑入场 然后呢 再说一下风险啊 所有的历史数据啊 不管再好 它 都只代表历史数据 不代表未来 我们可以根据历史数据啊期待未来的发展 但是呢 完全不能取代啊 将来我们一定会怎么样怎么样 所以呢 如果你想要使用这个指标 并不是百分之百保证你一定能赢钱 也不能保证百分之百你一定没有亏损 所以呢 风险控制非常重要 我会怎么样使用 这个策略啊 首先呢 我会买入一个 50K 的账号",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "它会自动再去入场 那么打开以后呢",
+  "exit_rule": null,
+  "stop_rule": "就会把止损移到保本位",
+  "target_rule": null,
+  "risk_rule": "所有的仓位 都是按照新仓来计算啊",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2091,
+    2101
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "就会把止损移到保本位",
+  "context_fill_quotes": {
+    "stop": "就会把止损移到保本位"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "就会把止损移到保本位",
+      "window": "bounded_1500",
+      "distance_chars": 217
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "就会把止损移到保本位",
+      "window": "bounded_1500",
+      "distance_chars": 217
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "就会把止损移到保本位"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

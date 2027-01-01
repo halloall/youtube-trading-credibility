@@ -1,0 +1,93 @@
+{
+  "claim_id": "a1ea10fbff20d6cf",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "ifnMeFyFyRc",
+  "source_url": "https://www.youtube.com/watch?v=ifnMeFyFyRc",
+  "published_at": "2026-09-29T00:00:00Z",
+  "title": "Macro Automated Trading Indicator Challenge Day 1: $286 Profit on 150K Account, Reviewing Two Tra...",
+  "language": "en",
+  "quoted_text": "Eight accounts now use this for auto trading. This series follows the newest 150K account, which was added yesterday afternoon. We'll see if it reaches the $9,000 profit target and eventually makes a payout. This is day one of the indicator challenge. That's all for today.",
+  "context": "Each entry uses three MNQ contracts. I selected these trading windows: 00:50, 09:50, 11:50, 14:50, and 23:50, or 11:50 p.m. I originally used only 09:50, 11:50 and 14:50. In backtests, 00:50 and 23:50 also worked well, so I added those two windows. There are now five trading windows. Let's look at the backtest results. These figures cover the past 365 days. Total backtested profit was $18,752.50. Maximum drawdown was $2,193. The win rate was 48.42%. The profit factor was 1.5. The overall equity curve also looks quite steady. That's why I added another account. Eight accounts now use this for auto trading. This series follows the newest 150K account, which was added yesterday afternoon. This is day one of the indicator challenge. That's all for today. Thank you, and bye!",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "We'll see if it reaches the $9,000 profit target and eventually makes a payout.",
+  "stop_rule": null,
+  "target_rule": "We'll see if it reaches the $9,000 profit target and eventually makes a payout.",
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1212,
+    1248
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Each entry uses three MNQ contracts.",
+  "context_fill_quotes": {
+    "asset": "Each entry uses three MNQ contracts."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Each entry uses three MNQ contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 659
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Each entry uses three MNQ contracts.",
+      "window": "bounded_1500",
+      "distance_chars": 659
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "We'll see if it reaches the $9,000 profit target and eventually makes a payout."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

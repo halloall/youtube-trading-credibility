@@ -2,6 +2,27 @@
 
 > Site split (2026-12-31): the public site now has two separate parts, **Creators: who to follow** (`site/creators.html`) and **Strategies and ideas: what tested well** (`site/strategies.html`). The home page opens with those two entry points only, the page header of every page links both parts, creator pages and strategy pages cross-link in both directions, and Part 2 groups tested strategies by family (`config/strategy_families.yaml`; 83 families have a tested strategy) and shows the engine block fields per family. See `docs/site.md`. No rule, spec, fee, cost, threshold or cap changed, and no backtest ran for this split; all result numbers below are unchanged.
 
+## Transcript extraction pass (2027-01-01): 414 specs = 191 done, 2 no signal, 221 blocked; 10 new specs all blocked
+
+The incremental rule extractor processed 88 stored transcripts (449 already processed, 2 empty skipped) and added **698 claims** (7 testable, 455 partly, 236 not): **14,734 claims = 861 testable / 6,349 partly / 7,524 not** (before 14,036 = 854 / 5,894 / 7,288). `build_clusters.py --idea-window-days 14` rebuilt **450 clusters on 861 testable claims** (was 443 on 854).
+
+`scripts/backtest/make_specs.py` created **10 new specs** (inside the 40-spec batch cap): **10 blocked (9 rule, 1 data), 0 ready, 0 no signal; no backtest ran by this pass**. Two auto-ready specs were reviewed and hand-blocked with exact stored quotes: `1005d2264e55746c` and `fe0a406f1e5cf480`. `data/backtest/summary.json` (rebased over `91b6fe25a`): **414 specs = 191 done / 2 no_signal / 221 blocked / 0 not_run** (404 = 191 / 2 / 211 / 0 before the 10 blocked specs).
+
+| New spec | Channel | Blocker | Why blocked |
+| --- | --- | --- | --- |
+| `770726ef600ab7de` | 老冯交易 \| Laofeng Trading | rule | direction missing |
+| `67703e1488e21e18` | 投机实验室 | rule | unanchored % target |
+| `3951d81c4139ea9f` | 投机实验室 | rule | no matching exit |
+| `073862ac87b03bd5` | 投机实验室 | rule | no matching exit |
+| `25df7b25bb46ab8f` | 投机实验室 | rule | asset/timeframe missing |
+| `1005d2264e55746c` | 投机实验室 | rule | hand-blocked: no MACD parameters or target in quote |
+| `68f90c5f22b0ea5f` | 投机实验室 | rule | asset/timeframe missing |
+| `876c5be355ad8a9e` | 投机实验室 | rule | asset/timeframe missing |
+| `fe0a406f1e5cf480` | 投机实验室 | rule | hand-blocked: stop sentence as entry, side conflict, discretionary target |
+| `d4c4f5cf5a775553` | 罗尼交易指南 | data | no stored GLD 4h series |
+
+Scorecards: **22 channels, 16 gray / 6 black at both costs, 130 counted rules, 92,529 trades, N = 191; passes 55 at 5 bp / 67 at 2 bp / 55 both** (merged with `91b6fe25a`; this pass added only the gray `老冯交易 | Laofeng Trading` row and changed no score or band). What-survives: **130 rules, 55 pass both, 120 distinct (49 both)**. Site: **15,727 pages**.
+
 ## Blocked-spec sort and free-series unblock (2027-01-01): 404 specs = 191 done, 2 no signal, 211 blocked; 1 spec unblocked
 
 All **212** blocked specs were sorted against stored free data and existing engine blocks. **1 spec moved to ready and ran** (`9de8c230f77bfd60`); **211 stay blocked**, each with a plain one-line reason dated `2027-01-01:` that names the real missing field, block or dataset. No default, threshold, cost, cap, `scan:` switch or engine block was changed; no paid API, login, new secret or Apify was used; `data/youtube/`, `data/claims/`, `docs/strategies/` and `site/` were not touched.

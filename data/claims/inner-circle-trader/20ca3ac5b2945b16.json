@@ -1,0 +1,99 @@
+{
+  "claim_id": "20ca3ac5b2945b16",
+  "channel": "The Inner Circle Trader",
+  "channel_id": "UCtjxa77NqamhVC8atV85Rog",
+  "source_type": "video",
+  "source_id": "kYw7zlxTqvA",
+  "source_url": "https://www.youtube.com/watch?v=kYw7zlxTqvA",
+  "published_at": null,
+  "title": "2025 Storytellers Series - NQ Review June 02, 2025",
+  "language": "en",
+  "quoted_text": "And I'm intending it to be that way because their books are going to be literally ridiculously misinformation. You can see all the accumulation of 1012's uh fair gap from Friday. They're accumulating it there and setting it up into the buy side above the high was formed here. And then they started taking out relative equal lows where sellside would be.",
+  "context": "that I liked and you're going to ask me what that was, okay? And I'm going to just tell you honestly, it's another PDA that that Fairbag gap is and I don't want to teach it publicly. It will be in book, but it won't be public because there's so many people right now scratching together some Mickey Mouse version of what I'm teaching ongoing here, and they're just trying to get a book out ahead of me, but they're going to be incomplete. And I'm intending it to be that way because their books are going to be literally ridiculously misinformation. You can see all the accumulation of 1012's uh fair gap from Friday. And then they started taking out relative equal lows where sellside would be. So they drop it down to accumulate more sellside liquidity to go long. rallies up and then once more we have sell side here. They take it down below that accumulate that sellside side liquidity to be counterparty to smart money being long and they send it up higher. Moving into the future, same thing here. There's those lows we were just talking about and then there's the fair value gap there. They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+  "asset_class": "futures",
+  "assets": [
+    "NQ"
+  ],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "They're accumulating it there and setting it up into the buy side above the high was formed here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    18112,
+    18313
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+  "context_fill_quotes": {
+    "timeframe": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "They hit it once more, rally up, another fair value gap there in the PM session and they accumulate into the final 15 minutes or so, 10 minutes of uh trading market on close and they pump it once more.",
+      "window": "bounded_1500",
+      "distance_chars": 476
+    }
+  },
+  "rules_normalised": {
+    "asset": "NQ",
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "high",
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "They're accumulating it there and setting it up into the buy side above the high was formed here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

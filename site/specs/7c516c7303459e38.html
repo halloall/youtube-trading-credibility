@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 7c516c7303459e38 — 西班牙交易员 David 连拿五届交易冠军，这个MACD三背离策略太强了，90天收益率 2200% 又破了世界杯交易赛纪录！！</h1>
@@ -34,13 +34,11 @@ rule_source: quoted
 asset: NQ
 timeframe: 1m
 blocker: both
-blocked_reason: Needs 30-second and 2026 NQ 1-minute bars plus an explicit pivot/divergence
-  lookback and Fibonacci entry/target block.
+blocked_reason: &#x27;2027-01-01: Needs 30-second and 2026 NQ 1-minute bars plus an explicit
+  pivot/divergence lookback and Fibonacci entry/target block.&#x27;
 needed_data:
-- CME NQ futures 1m bars for 2026-01-01..2026-12-28 (stored NQ 1m ends 2025-07-25;
-  no 2026 bars found free).
-- CME NQ futures 30s bars for 2026-01-01..2026-12-28 if the rule uses the 30s chart;
-  no QQQ proxy.
+- NQ 30-second and 2026 1-minute bars
+- pivot/divergence lookback and Fibonacci entry/target definition
 notes:
 - &#x27;Data note 2026-12-29: added NQ 1m from HF mdelcristo/NQ-F_1min_OHLCV_Parquet (11
   yearly files, MIT, 3,666,547 rows). The rule itself also needs Fibonacci retracement

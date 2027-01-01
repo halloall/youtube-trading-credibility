@@ -1,0 +1,102 @@
+{
+  "claim_id": "65eb1d5939b9d3bd",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "2dzu_NQFYQw",
+  "source_url": "https://www.youtube.com/watch?v=2dzu_NQFYQw",
+  "published_at": "2026-12-17T02:13:13Z",
+  "title": "🚨Micron Just Locked in an $8.5 Billion Apple Deal — Market Finally Turns Green🚨",
+  "language": "en",
+  "quoted_text": "The main area I'm targeting is this 512, 513. There is no guarantee that we're going to make it up there, but we still have quite a decent bit to go here. Roughly about 12% if we hit that target, and even if we just hit half of that target up to the 50 EMA, that's about 5% more. So I'm riding this one and we'll see how it goes.",
+  "context": "If this can break, then I would start believing that we do have a possible double bottom and we might be reversing to the upside. So I might be rotating some of that money from the Micron trade into SanDisk. Now, today I did add into my AMD position small add. And the reason I added in is because we reclaimed the 21 day EMA and we reclaimed the 200 day. So this is the first step towards a recovery. Now, it could be a fake out. It's still early, so I am, you know, very slowly adding into my position. The main area I'm targeting is this 512, 513. There is no guarantee that we're going to make it up there, but we still have quite a decent bit to go here. So I'm riding this one and we'll see how it goes. If we get really big volume and we start smashing through these areas, then we could see AMD go on a bigger run. Now, as we saw earlier on the net impact chart, Oracle got some decent premium today. And I actually went chasing after this move yesterday and uh I know it looks a bit risky because we are still in a downtrend, but when you zoom out and you go all the way back to November of 2023, this is the zone where we had support. So we came back down into it, we pierced it and then we are starting our way back up. And also you got to note that this move here, these two candles are post earnings.",
+  "asset_class": "equity",
+  "assets": [
+    "MU"
+  ],
+  "timeframe": "daily",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": "Roughly about 12% if we hit that target, and even if we just hit half of that target up to the 50 EMA, that's about 5% more.",
+  "stop_rule": null,
+  "target_rule": "Roughly about 12% if we hit that target, and even if we just hit half of that target up to the 50 EMA, that's about 5% more.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "12%",
+      "5%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8448,
+    8542
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And the reason I added in is because we reclaimed the 21 day EMA and we reclaimed the 200 day.",
+  "context_fill_quotes": {
+    "timeframe": "And the reason I added in is because we reclaimed the 21 day EMA and we reclaimed the 200 day."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "And the reason I added in is because we reclaimed the 21 day EMA and we reclaimed the 200 day.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "And the reason I added in is because we reclaimed the 21 day EMA and we reclaimed the 200 day.",
+      "window": "bounded_1500",
+      "distance_chars": 305
+    }
+  },
+  "rules_normalised": {
+    "asset": "MU",
+    "timeframe": "daily",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 12.0,
+      "unit": "percent",
+      "fraction": 0.5,
+      "text": "Roughly about 12% if we hit that target, and even if we just hit half of that target up to the 50 EMA, that's about 5% more."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

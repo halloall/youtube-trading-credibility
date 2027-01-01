@@ -1,0 +1,79 @@
+{
+  "claim_id": "92a801ae2be3aaad",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXTJUiDaEhE",
+  "source_url": "https://www.youtube.com/watch?v=VXTJUiDaEhE",
+  "published_at": null,
+  "title": "🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨",
+  "language": "en",
+  "quoted_text": "So, [gasps] is this a turning point here for small caps? I mean, we did have a nice recovery here about three sessions back, but that is you know, it's been kind of shaky. So, you know, if it breaks down below here at about 278, I might take a short on this. Also, we got the 10-year yield up over 5% here and we have broken through all the EMAs.",
+  "context": "Now, if oil begins to pump again to the upside, that's downward pressure on the market. Everybody right now is fixated on what semis are doing, but there's a lot more going on right here. Also, if you take a look today at small caps, small caps took a decent hit here, down about 1.6%. So, the question here into tomorrow is do we reclaim the 200-day moving average? And more importantly, here is the 50 EMA. We've peeked above it once, twice, three, four, five, six times and failed all six times. So, [gasps] is this a turning point here for small caps? I mean, we did have a nice recovery here about three sessions back, but that is you know, it's been kind of shaky. Also, we got the 10-year yield up over 5% here and we have broken through all the EMAs. So, it's looking like we might be getting another push to the upside. So, we got a lot of different forces all acting at the same time, and we're going to see where this tug of war ends. Right now, I don't think that we're going to have a crazy breakout into next week, but it's possible, you know, especially if Nvidia begins to snap back and especially if they have great earnings. Now, let's talk about some of the names on my watch list. First up is Micron, and I'm still holding on to my Micron position. Today, it held up pretty well above the 200 day.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "So, you know, if it breaks down below here at about 278, I might take a short on this.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "5%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So, you know, if it breaks down below here at about 278, I might take a short on this."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

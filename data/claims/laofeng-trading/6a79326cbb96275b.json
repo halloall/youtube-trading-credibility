@@ -1,0 +1,68 @@
+{
+  "claim_id": "6a79326cbb96275b",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SVOxc9JBy3g",
+  "source_url": "https://www.youtube.com/watch?v=SVOxc9JBy3g",
+  "published_at": null,
+  "title": "MNQ Macro 自动交易策略｜近三年回测与参数设置",
+  "language": "zh-Hans",
+  "quoted_text": "我们不建议呢 一下啊 自己就直接买入 10 个号 直接进去 因为 任何的这个 交易策略呢",
+  "context": "你就可以只选择稳定版或者激进版 其他的都使用默认 然后呢 把新仓关闭就可以了 使用默认程序 我们可以看一下这边呢是默认的啊 5 万 然后呢这些呢也都使用默认 这个是为了我们 回测呢数据更准确一些 然后呢 commission 啊也就是佣金、 手续费 我们设置的是单笔交易 0.8 0.8 美元是比较高的 因为呢 一般情况下 一笔大概是一块左右 我们设置 0.8 这是往返收费 合计 1.6 20 倍杠杆 这些都是为了我们 回测能够顺利进行设置的 这个都不用动啊 滑点呢 这里设置了一个 tick 其他的都没有任何要动的地方 那么如何使用这个指标啊 我觉得呢需要等回撤 我们可以看一下这个三年的数据 整体三年的数据最大回撤呢是 1761 那么什么时候入场是比较安全的 如果按照我们这个目前的这个数据来看的话 那么你可以等待回撤达到 1500 左右 再考虑入场 然后呢 再说一下风险啊 所有的历史数据啊 不管再好 它 都只代表历史数据 不代表未来 我们可以根据历史数据啊期待未来的发展 但是呢 完全不能取代啊 将来我们一定会怎么样怎么样 所以呢 如果你想要使用这个指标 并不是百分之百保证你一定能赢钱 也不能保证百分之百你一定没有亏损 所以呢 风险控制非常重要 我会怎么样使用 这个策略啊 首先呢 我会买入一个 50K 的账号 这个 50K 的账号 如果能够达到出金条件 那么我先出金 出金以后呢 用出金的钱再增加一到两个账号 如果下一次我再能出金 我再使用下一次出金的钱 再去增加两到三个账号 扩大你的交易规模 也可以扩大盈利 所以呢 我们不建议呢 一下啊 直接进去 因为 任何的这个 交易策略呢 啊 它总有失效的时候 虽然呢我们三年的这个数据呢都是非常稳健 但是我们依然不能保证它未来呢就没有最大的回撤 那么现在回撤 1761 也许呢再给你回撤更深 回撤 3000 回撤 4000 这些都是有可能的 所以呢 我们不要一下去进入很多账号 最好是一个账号 先进 然后呢使用盈利的钱再去进其他账号 如果这个账号亏损了 那么我们可以 再进一个啊 依然是只进一个 如果你仍然是亏损 那么我觉得你就可以放弃啊这个指标了 OK 这是 我们 新版本的这个 Macro 交易策略 做一个简单的介绍 我们目前呢 这个交易策略呢 是 分享给这个我们终身会员免费使用的 如果你是老冯交易的终身会员 你就可以免费使用这个交易策略 目前呢我们终身会员呢 也是最后一个周的活动 299 原价 899 1 月 30 号截止以后呢 我们这个终身会员的活动就停 暂时不开启 如果有需要的话啊 可以加入老冯交易的终身会员 OK 今天的视频呢就到这里 谢谢大家 拜拜",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "自己就直接买入 10 个号",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.25,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

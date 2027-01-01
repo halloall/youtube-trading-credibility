@@ -1,0 +1,91 @@
+{
+  "claim_id": "9444fccb54e1a440",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VDmg21qmdwI",
+  "source_url": "https://www.youtube.com/watch?v=VDmg21qmdwI",
+  "published_at": "2026-11-25T01:48:55Z",
+  "title": "🚨Tomorrow’s PCE vs Dell’s AI Boom – Markets Could Get Wild🚨",
+  "language": "en",
+  "quoted_text": "So we'll see if this wick we have here is actually the bottom or not. And tomorrow the price action is going to confirm that. But so far it's looking pretty ugly and I don't really know all the details of the IPO, but what I'm reading is that a lot of the insiders could sell on day one. And I don't know. It's just looking like you know, institutions loaded up and then they're just dumping now.",
+  "context": "However, this still needs to confirm into tomorrow. All right, next up is Anthropic and surprise surprise. It's now below its IPO price. And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day. But today it came down much lower and to be honest, I didn't even touch it. I'm waiting for it to just balance out here and find a floor. You know, SpaceX sold off after like 21 days. But Anthropic here just right off the bat. So we'll see if this wick we have here is actually the bottom or not. And tomorrow the price action is going to confirm that. And I don't know. It's just looking like you know, institutions loaded up and then they're just dumping now. Even I believe it was Morgan Stanley which was supposed to step in and hold up the IPO price. Apparently they're not doing much. So we'll see how this goes. This might be a bit of an overreaction, but it's pretty choppy and it's hard to call the bottom just yet. Now Nvidia again gapping all over the place. Here's the Jensen resignation low and then we had the gap up and then today we gapped down a bit. We had buyers step in a bit, but it's still hard to call any kind of bottom.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+  "exit_rule": "But so far it's looking pretty ugly and I don't really know all the details of the IPO, but what I'm reading is that a lot of the insiders could sell on day one.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8769,
+    8875
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+  "context_fill_quotes": {
+    "entry_condition": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+      "window": "bounded_1500",
+      "distance_chars": 354
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day.",
+      "window": "bounded_1500",
+      "distance_chars": 354
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "And I did mention on X that hey, I might actually buy this below $83 and I posted that I think on IPO day."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

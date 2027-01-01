@@ -1,0 +1,99 @@
+{
+  "claim_id": "4541ddff60535c02",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "HYpxBQT4w2U",
+  "source_url": "https://www.youtube.com/watch?v=HYpxBQT4w2U",
+  "published_at": null,
+  "title": "🚨Nvidia Crushed Earnings and Barely Moved. Here’s Why🚨",
+  "language": "en",
+  "quoted_text": "And next up is SpaceX, which is still struggling below the 21 EMA, but we have reclaimed the 9 EMA here. Now, the area that we need to cross above is this 143 144 area. This is where we have supply because we had a bunch of people that bought into this area. They got trapped and now they're trying to get out. So, it's going to take a while.",
+  "context": "All right, next up is Bloom Energy and we are back in this support area. This is where we likely will see accumulation begin happening again. We bounced here once, twice and this is the third time. So if this move holds into tomorrow, we get a nice close on volume to the upside, then this might be the beginning of at least a snap back to the upside. And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance. And next up is SpaceX, which is still struggling below the 21 EMA, but we have reclaimed the 9 EMA here. Now, the area that we need to cross above is this 143 144 area. They got trapped and now they're trying to get out. So, it's going to take a while. We could see some resistance here, some downward pressure until most of those people get out and then we start to see a move to the upside. But today we were up 3% on a pretty nasty red day. So, overall holding pretty well. And likewise for Tesla. Now, my only worry about Tesla here is we put in sort of like a double top off of this upper trend line. So, I'm not getting too aggressive here with Tesla, no position. Now, if we can reclaim $400, this is where things begin to sweeten up because you start opening up more upside up to about 440, maybe even higher.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+  "risk_rule": null,
+  "filters": [
+    "ema"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    8444,
+    8580
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+  "context_fill_quotes": {
+    "target": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 170
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "And I would say roughly about 213 up to 219 would be the first target before we run into those EMAs and we start to see some resistance."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

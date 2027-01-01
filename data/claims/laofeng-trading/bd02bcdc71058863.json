@@ -1,0 +1,113 @@
+{
+  "claim_id": "bd02bcdc71058863",
+  "channel": "Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "1gq2VxL2S_M",
+  "source_url": "https://www.youtube.com/watch?v=1gq2VxL2S_M",
+  "published_at": "2026-01-08T00:00:00Z",
+  "title": "在如此choppy的市场，抓到100点是极限了 ICT交易策略 老冯交易",
+  "language": "zh-Hans",
+  "quoted_text": "也完全回补了这个日线的F1G价格再次上行 在这一份的这个位置呢 形成了一个创展的读页模型 那我从这个辣度结束以后呢 在这里去做多 10.04的辣度结束以后 我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了 在这里做多两个 然后在上方除掉 这笔交易一共获得了一笔2.5的盈亏笔 点数也刚刚好是100点",
+  "context": "Hello 大家好 欢迎来到老冯交易 今天在开盘以后 直播期间做了两笔交易 第一笔在这里的BPR 价格来到日线FEG的中线处 然后在这里产生一个BPR 我在BPR的位置去做多 然后这单是在这里支持 第一单损掉了 然后呢 价格完全回补了下方的这个开盘缺口 这里呢 也完全回补了这个日线的F1G价格再次上行 在这一份的这个位置呢 形成了一个创展的读页模型 那我从这个辣度结束以后呢 我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了 在这里做多两个 然后在上方除掉 这笔交易一共获得了一笔2.5的盈亏笔 点数也刚刚好是100点 100点的利润 这是今天做的一笔交易 给大家进行一个汇报 感谢大家我们下个视频见 拜拜",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "15m",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    209,
+    254
+  ],
+  "context_fill_parts": [
+    "entry_condition",
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+  "context_fill_quotes": {
+    "entry_condition": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+    "timeframe": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了"
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+      "window": "paragraph",
+      "distance_chars": 1
+    },
+    "timeframe": {
+      "source": "context",
+      "quote": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了",
+      "window": "paragraph",
+      "distance_chars": 1
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "15m",
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "我在下一个辣度做多 然后目标是上方15分钟的F1G 这个单单成功的达到目标 我在这里做多了"
+      },
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "在这里做多两个 然后在上方除掉 这笔交易一共获得了一笔2.5的盈亏笔 点数也刚刚好是100点"
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy trade_case_study: historical trade example or anecdote; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "trade_case_study",
+  "merged_count": 2,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

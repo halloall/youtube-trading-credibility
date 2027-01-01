@@ -11,7 +11,7 @@
 <a class="brand" href="../index.html">Red and black list</a>
 <nav aria-label="Site"><a href="../index.html">Home</a><a href="../creators.html">Creators</a><a href="../strategies.html">Strategies and ideas</a><a href="../methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="../strategies.html">← Back to Strategies and ideas</a></p>
 <h1>Spec 1476abb0f1665be8 — 全网最火的订单流高手！！意大利交易员 Fabio 的 IVB 策略是真好用，唯一能在专业做市商回测中活下来的策略！三套Fabio的订单流策略全网最新最全！！</h1>
@@ -34,15 +34,12 @@ rule_source: quoted
 asset: QQQ
 timeframe: 1m
 blocker: both
-blocked_reason: The two missing QQQ 1m sessions, order-flow/options data and a value-area/POC
-  engine block are unavailable, and the transcript cannot fill them.
+blocked_reason: &#x27;2027-01-01: QQQ 1m bars are missing two sessions, and order-flow/options
+  data plus a value-area/POC engine block are unavailable; the transcript cannot fill
+  them.&#x27;
 needed_data:
-- QQQ 1m bars covering 2026-01-02..2026-12-28 including the missing sessions 2026-02-02
-  and 2026-02-03 (and any earlier QQQ 1m history the rule needs).
-- NQ futures 1m bars for the same window if the rule uses futures open/initial balance;
-  stored NQ 1m ends 2025-07-25.
-- Order-flow (bid/ask or delta/tape) or options data if the IVB filters need them;
-  no proxy data.
+- QQQ 1m bars for the two missing sessions
+- order-flow/options and value-area data
 notes:
 - &#x27;Data note 2026-12-29: NQ 1m added for 2015-01-01..2025-07-25; QQQ 5m gap filled
   from derived syncster bars; QQQ 1m missing sessions and order-flow data are not

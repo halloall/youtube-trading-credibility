@@ -1,0 +1,91 @@
+{
+  "claim_id": "a2429b425bc5fe2c",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "owtItGIkhok",
+  "source_url": "https://www.youtube.com/watch?v=owtItGIkhok",
+  "published_at": null,
+  "title": "The Swing Trades That Broke My 2 Year Win Streak",
+  "language": "en",
+  "quoted_text": "So I pretty much perfectly timed the bottom in utilities and bonds in early October. And real estate looks like it has also bottomed. One that has been selling on me is Vici Properties. So I timed this perfectly I think. Yeah, so I was buying this around here early October and look at that it's soared back up.",
+  "context": "So if you think it's really oversold then you may fall into a trap. The same with semiconductors. So this may not always be right, but in back tests this score does a lot better than this score here. So I've done an awful lot of research and basically if you buy an oversold stock when the market sector is also oversold then you'll have a much better chance of profits. And it's definitely working with real money as well because August was terrible, but then I started using the sector data at the end of September and September was somewhat better, but October has been really good. So I pretty much perfectly timed the bottom in utilities and bonds in early October. And real estate looks like it has also bottomed. So I timed this perfectly I think. Yeah, so I was buying this around here early October and look at that it's soared back up. And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back. I believe BDCs have recently bottomed. A few have exited now for a profit, mostly the higher quality ones. I did make a video about those. So that was my August. Maybe some of the stocks will recover. September's not looking too bad actually. I have to have a look at the chart again, but it may be recovering and October's looking pretty good. So I think October will be back to normal.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back.",
+  "exit_rule": "One that has been selling on me is Vici Properties.",
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    7681,
+    7882
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back.",
+  "context_fill_quotes": {
+    "entry_condition": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back.",
+      "window": "bounded_1500",
+      "distance_chars": 127
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And if it goes up there I think I've mostly sold out of them now, but that was a sign that if you buy an oversold stock when the sector itself is on its knees then it almost certainly will bounce back."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

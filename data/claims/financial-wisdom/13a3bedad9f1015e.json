@@ -1,0 +1,81 @@
+{
+  "claim_id": "13a3bedad9f1015e",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "BrU_CeRB5qY",
+  "source_url": "https://www.youtube.com/watch?v=BrU_CeRB5qY",
+  "published_at": null,
+  "title": "The Only Swing Trading Strategy You Need | Weekly Breakout Strategy",
+  "language": "en",
+  "quoted_text": "The stock closed 3.5% above the resistance of the box, giving me a potential setup for the following Monday. The entry was triggered on Monday when the stock moved above the previous week's close. I entered at $96.75 with a stop loss at $896, giving me a risk of around 8%. Since then, the stock has gained 9% in 64 days to date, which works out to an annualized return of around 63%.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "I entered at $96.75 with a stop loss at $896, giving me a risk of around 8%.",
+  "target_rule": null,
+  "risk_rule": "I entered at $96.75 with a stop loss at $896, giving me a risk of around 8%.",
+  "filters": [
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "The stock closed 3.5% above the resistance of the box, giving me a potential setup for the following Monday. I entered at $96.75 with a stop loss at $896, giving me a risk of around 8%.",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": 9.0,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "3.5%",
+      "8%",
+      "9%",
+      "63%"
+    ]
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "percentage",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": 8.0,
+      "unit": "percent",
+      "text": "I entered at $96.75 with a stop loss at $896, giving me a risk of around 8%."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.55,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

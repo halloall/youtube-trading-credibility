@@ -1,0 +1,77 @@
+{
+  "claim_id": "54c8947c9e6e3017",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "BrU_CeRB5qY",
+  "source_url": "https://www.youtube.com/watch?v=BrU_CeRB5qY",
+  "published_at": null,
+  "title": "The Only Swing Trading Strategy You Need | Weekly Breakout Strategy",
+  "language": "en",
+  "quoted_text": "For example, if both the breakout and risk scores are 90, it means the stock closed strongly above resistance, but is still reasonably close to the stop-loss zone around the middle of the box. On the other hand, if the breakout score is 90, but the risk score is only 10, the stock may have closed well above resistance, but it has already moved too far away from the stop-loss zone.",
+  "context": "Apart from these scores, I can also filter stocks using the breakout rank and risk rank. A high breakout rank means the stock broke out strongly during the week without giving much back, perhaps closing near its high for the week. A high-risk rank means that despite that strong breakout, the stock still offers a reasonable risk profile.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "weekly",
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "On the other hand, if the breakout score is 90, but the risk score is only 10, the stock may have closed well above resistance, but it has already moved too far away from the stop-loss zone.",
+  "target_rule": null,
+  "risk_rule": "On the other hand, if the breakout score is 90, but the risk score is only 10, the stock may have closed well above resistance, but it has already moved too far away from the stop-loss zone.",
+  "filters": [
+    "breakout",
+    "resistance"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": "post_header",
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {
+    "timeframe": {
+      "source": "post_header",
+      "quote": null
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "weekly",
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": "close",
+      "operator": "above",
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "On the other hand, if the breakout score is 90, but the risk score is only 10, the stock may have closed well above resistance, but it has already moved too far away from the stop-loss zone."
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.5,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

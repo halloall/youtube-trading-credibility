@@ -27,13 +27,13 @@
 - **Costs:** missing — creator did not state costs.
 - **Filters (claim record):** breakout / pullback / support
 
-- **Blocked:** The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
+- **Blocked:** 2027-01-01: The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
 
 ## Costs and results
 
 - **Costs at 5 bp per side (headline):** not yet run — the existing spec is blocked.
 - **Costs at 2 bp per side (optimistic):** not yet run — the existing spec is blocked.
-- **Status:** blocked — The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
+- **Status:** blocked — 2027-01-01: The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
 
 ## Ambiguity
 
@@ -41,7 +41,7 @@
 - **Missing — direction:** creator did not state a direction (long or short).
 - **Missing — costs:** creator did not state costs.
 - **Context-filled fields in the claim record:** exit, target_or_exit, asset, timeframe. The generator used the stored record as-is and added no other values.
-- **Existing spec blocked reason:** The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
+- **Existing spec blocked reason:** 2027-01-01: The entry is discretionary 'multiple supports stacked at one price' and the stop buffer is qualitative (3-5 points, 7-8 max); the sell rule offers two unchosen methods (prior resistance or several R, all or part) with no fixed target or fraction, and the quote names no AMD trade.
 - **Claim testability reason:** Names an explicit entry condition, stop/invalidation, target or exit, and a timeframe or asset.
 
 ## Data and links

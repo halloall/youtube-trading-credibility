@@ -1,0 +1,100 @@
+{
+  "claim_id": "fb0119cd75c09144",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "TQVMBcv13oQ",
+  "source_url": "https://www.youtube.com/watch?v=TQVMBcv13oQ",
+  "published_at": null,
+  "title": "The Trading Strategy That Can Be WRONG and Still WIN",
+  "language": "en",
+  "quoted_text": "When the first position didn't work out, I set up my second position, so I'll set up a limit order at this level right here. And if that level doesn't work out, I'll enter here. If that level doesn't work out, I'll enter here. And each time I'm going to be increasing my lot size using a little bit of martingale so that even just a small move will get me a winning trading position.",
+  "context": "I would enter my first position right here at about 1.5 lots. I would enter my second position here at about three lots and then I would have a position here at maybe six and here at 12 if I really needed it. But the amount of times I've ever had to use a fourth grid on live stream in like six to eight months is less than the fingers on one hand. So step one was our uptrend. Step two was setting up our one, two, three, four levels. Sometimes it's just three levels, usually it's just three levels. And step three is the grid. When the first position didn't work out, I set up my second position, so I'll set up a limit order at this level right here. And if that level doesn't work out, I'll enter here. And each time I'm going to be increasing my lot size using a little bit of martingale so that even just a small move will get me a winning trading position. And the final step, step four, is managing the trading position. So, right now, I'd have a floating drawdown of about minus 600, something like that. And then as I enter this second position off of the first candle, I immediately will be in profit on both trading positions. At which point, right here, I will take a partial take profit. So, let's say I pull off a thousand from the position now, in profit, and then I let another thousand run while also taking my stop loss and pulling it to break even. So, managing my trade right now, I'm in profit 1,000.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "If that level doesn't work out, I'll enter here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "At which point, right here, I will take a partial take profit.",
+  "risk_rule": "And each time I'm going to be increasing my lot size using a little bit of martingale so that even just a small move will get me a winning trading position.",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6527,
+    6589
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "At which point, right here, I will take a partial take profit.",
+  "context_fill_quotes": {
+    "target": "At which point, right here, I will take a partial take profit."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "At which point, right here, I will take a partial take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 433
+    }
+  },
+  "field_sources": {
+    "target_rule": {
+      "source": "context",
+      "quote": "At which point, right here, I will take a partial take profit.",
+      "window": "bounded_1500",
+      "distance_chars": 433
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "If that level doesn't work out, I'll enter here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": null,
+      "text": "At which point, right here, I will take a partial take profit."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

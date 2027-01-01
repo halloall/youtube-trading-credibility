@@ -1,0 +1,100 @@
+{
+  "claim_id": "b5c2c58d240f1fe9",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "FpBa4eykpoE",
+  "source_url": "https://www.youtube.com/watch?v=FpBa4eykpoE",
+  "published_at": null,
+  "title": "SOXX Down 20%! Are Semis Oversold Enough Yet?",
+  "language": "en",
+  "quoted_text": "The reason it's zero is that if it's 56%, it's really no use to anyone. It's neither oversold nor overbought. But, if you buy consumer discretionary right now, that's really not a great position. It was 85%on September the 25th, so that wasn't too long ago. I was buying a few stocks, but mostly I was buying other sectors.",
+  "context": "You can see this in the S&P itself. So, since August, we've kind of been going sideways. Although, many many sectors are down or up. So, we've seen huge sector rotation but the market itself is going sideways. What else matters with semiconductors? Consumer discretionary, that matters a lot. So, BTFD bought consumer discretionary score should be above 80%. That means it's really oversold. So, where is it right now? So, consumer discretionary is currently a big fat zero. Okay, so the score is zero, but the true score is 56%. So, I'll try and add the true scores to these sites. The reason it's zero is that if it's 56%, it's really no use to anyone. It's neither oversold nor overbought. It was 85%on September the 25th, so that wasn't too long ago. I was buying a few stocks, but mostly I was buying other sectors. So again, I assign a sector a score of zero if it just isn't oversold enough to guarantee a really nice bounce back. So again, BTFD bot says caution. And here's the charts. So this is similar to the one earlier. So this is the average percent profit from trading semi conductors, and it's plotted against the consumer discretionary sector score along the bottom. So really we need to be buying if consumer discretionary was 80 What did I say it was the other day? It was 85, so that could have been a good time to be buying semiconductors. This would be the best.",
+  "asset_class": "etf",
+  "assets": [
+    "SOXX"
+  ],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, BTFD bought consumer discretionary score should be above 80%.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "56%",
+      "85%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    4068,
+    4133
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "So, BTFD bought consumer discretionary score should be above 80%.",
+  "context_fill_quotes": {
+    "entry_condition": "So, BTFD bought consumer discretionary score should be above 80%."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, BTFD bought consumer discretionary score should be above 80%.",
+      "window": "bounded_1500",
+      "distance_chars": 335
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, BTFD bought consumer discretionary score should be above 80%.",
+      "window": "bounded_1500",
+      "distance_chars": 335
+    }
+  },
+  "rules_normalised": {
+    "asset": "SOXX",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": null,
+        "operator": "above",
+        "period": null,
+        "value": null,
+        "text": "So, BTFD bought consumer discretionary score should be above 80%."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

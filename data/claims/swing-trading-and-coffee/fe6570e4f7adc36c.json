@@ -1,0 +1,86 @@
+{
+  "claim_id": "fe6570e4f7adc36c",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "BdkIC3EGQdA",
+  "source_url": "https://www.youtube.com/watch?v=BdkIC3EGQdA",
+  "published_at": null,
+  "title": "🚨Market Short Squeeze Starting - Don't Trust it Yet🚨",
+  "language": "en",
+  "quoted_text": "So we do have volume and this is where we began to rebound. Now tomorrow, if we can actually get through this area and if we just put down a little bit of volume profile here, you can see that this area at about $41, this is where we need to clear. So I'm going to watch this and if it gets through it, we could start seeing a bit of a short squeeze. All right, next up on the list is Meta.",
+  "context": "We come back down for the retest to just latch onto that area. Then we start working our way back up. Now we did have Rocket Lab and ASTS Space Mobile both reported after the close. Rocket Lab got knocked down about 6%, but ASTS is doing pretty decently here. And this is the one that I'm actually looking at for tomorrow. So we have had a pretty nasty drawdown here and we're back into this area where we had a bit of a base. So we do have volume and this is where we began to rebound. Now tomorrow, if we can actually get through this area and if we just put down a little bit of volume profile here, you can see that this area at about $41, this is where we need to clear. All right, next up on the list is Meta. Now Meta has broken out of that long-term resistance. We had a double top. Everything happened very fast. We came back down and now we're trying to break back up. So today what happened is we broke through this area. We rejected a bit and what I'm going to do here is watch what happens into If it begins rolling over, this could set up for a short. However, in my opinion, it has likely bottomed. This is where we had a tremendous amount of volume in this zone. I'd like to see here two candles or a nice pop to the upside and continuation. Now, if that happens, this could just be a consolidation after the big move and then we continue to the upside.",
+  "asset_class": "equity",
+  "assets": [
+    "META"
+  ],
+  "timeframe": null,
+  "direction": "short",
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "volume"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    10517,
+    10570
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "Now Meta has broken out of that long-term resistance.",
+  "context_fill_quotes": {
+    "asset": "Now Meta has broken out of that long-term resistance."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "Now Meta has broken out of that long-term resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "Now Meta has broken out of that long-term resistance.",
+      "window": "bounded_1500",
+      "distance_chars": 41
+    }
+  },
+  "rules_normalised": {
+    "asset": "META",
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.3,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

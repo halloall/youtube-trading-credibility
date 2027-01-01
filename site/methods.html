@@ -11,7 +11,7 @@
 <a class="brand" href="index.html">Red and black list</a>
 <nav aria-label="Site"><a href="index.html">Home</a><a href="creators.html">Creators</a><a href="strategies.html">Strategies and ideas</a><a href="methods.html">Methods</a></nav>
 </header>
-<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="129">Scorecard computed on <strong>2027-01-01</strong> · <strong>129</strong> claims tested in total</div>
+<div class="banner" role="status" data-computed-on="2027-01-01" data-tested-claims="130">Scorecard computed on <strong>2027-01-01</strong> · <strong>130</strong> claims tested in total</div>
 <main>
 <p class="back"><a href="index.html">← Back to the red and black list</a></p>
 <h1>Methods</h1>
@@ -23,7 +23,7 @@
 <li><strong>Red threshold:</strong> score at least 65.0 with at least 2 counted winning claims (one winning claim never makes a channel red).</li>
 <li><strong>Gray default:</strong> fewer than 3 tested claims or fewer than 100 total trades stays gray; a score between the thresholds or fewer than 2 winning claims is also gray.</li>
 <li><strong>Duplicate penalty:</strong> 5.0 points per extra repeat of the same rule from the same video, capped at 20.0 points per channel.</li>
-<li><strong>Multiple-testing correction:</strong> N = 190 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
+<li><strong>Multiple-testing correction:</strong> N = 191 backtest attempts; adjusted percentile p_adj = max(0, 1 - N * (1 - p)).</li>
 <li><strong>Costs:</strong> 0.05% fee per side, 1 tick of adverse slippage per fill, 1% equity risk per trade, notional capped at 1x equity.</li>
 <li><strong>Two cost levels:</strong> headline = 5 bp commission/fee per side plus 1 tick adverse slippage per fill; optimistic = 2 bp per side plus the same 1 tick slippage (round-trip fee 4 bp). A rule that only works at 2 bp is not a good rule. Headline stays the published number.</li>
 <li><strong>Every tracked channel has a page:</strong> a channel with no tested rule is gray and says so plainly; gray with no tested rule is an honest result, not a missing page.</li>
@@ -128,6 +128,8 @@
 <ul><li><strong>Batch cap:</strong> 40 new specs per run, with one job per workflow so Actions</li></ul>
 <p>stays under 8 jobs. The cap can be set lower, never above 40.</p>
 <p>Current creators: credible are Algomatic Trading Database, The Algorithmic Advantage, PyQuant News, Quantified Strategies, The Rumers and HangukQuant Research; non-credible are 罗尼交易指南 and 投机实验室. The priority order only decides which eligible clusters fill the slots first. <code>scripts/backtest/make_specs.py</code> passes uncapped credible channel slugs to <code>select_top_clusters</code> and prints <code>skipped_black_band_repeat</code> in its summary JSON; <code>scripts/backtest/priority_report.py</code> writes <code>docs/test-priority.md</code> with the policy, the owner quote and both channel lists.</p>
+<h2>Current snapshot (2027-01-01)</h2>
+<p><strong>22 scorecard channels (16 gray / 6 black at both cost levels, 0 red), 130 counted rules, 92,529 trades, N = 191; 55 counted rules pass at 5 bp per side, 67 at 2 bp, 55 at both.</strong> The extra gray row is <code>老冯交易 | Laofeng Trading</code> (0 tested claims, 0 trades) from its first blocked spec. The 130th counted rule is <code>9de8c230f77bfd60</code> (投机实验室 NQ 1d) from the concurrent blocked-spec pass (129 -&gt; 130 counted rules, 92,451 -&gt; 92,529 trades, N 190 -&gt; 191; <code>投机实验室</code> stays black at both costs); no existing channel score or band changed. The rules, weights, thresholds, costs, caps and N formula on this page are unchanged.</p>
 <h2>Outputs and commands</h2>
 <p><code>scripts/scoring/build_scorecards.py</code> reads <code>data/backtest/summary.json</code>, the specs and the claims index for channel ids. It writes:</p>
 <ul><li><code>data/scorecards/index.json</code>: one entry per channel with name, channel id,</li></ul>

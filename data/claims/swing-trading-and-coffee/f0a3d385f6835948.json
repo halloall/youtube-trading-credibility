@@ -1,0 +1,96 @@
+{
+  "claim_id": "f0a3d385f6835948",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "kIAOSYJi8pk",
+  "source_url": "https://www.youtube.com/watch?v=kIAOSYJi8pk",
+  "published_at": null,
+  "title": "🚨Retail Just Got Trapped - Watch These Levels Monday !🚨",
+  "language": "en",
+  "quoted_text": "But for the majority of the day, Google was showing very good relative strength to the market. Now another name which is down but also in my opinion showed good strength was Apple. We did dip nearly 2 %, but we are holding at the 50 EMA. So if you go back all the way to August, we are still holding this line here. We did have one gap down here, but aside from that, this has been holding.",
+  "context": "I still have not added into it small position to start. Next up is Moderna and looking for a recovery above the 50 EMA. A close above 206 207 would start my interest in this. Now Google today was acting incredibly strong the majority of the session and that said a lot, but towards the end of the session, it actually broke down and you can see in the after hours it's actually trying to reclaim this area, this orange box we got here. If this cannot reclaim on Monday, then we will likely see further downside to about 252. But for the majority of the day, Google was showing very good relative strength to the market. Now another name which is down but also in my opinion showed good strength was Apple. So if you go back all the way to August, we are still holding this line here. We did have one gap down here, but aside from that, this has been holding. So if we get another retest of this area and it begins to snap back, then I might consider a long on Apple. And next on the list is Cisco. This one I'm looking at for a short. And what I'm looking for is a rejection off of this area at about $93. If we try to come back up here on Monday and it begins to reject again, I think this could come down to as low as $79 or $80. So that opens up roughly a 10% move if you take a short from the top here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So that opens up roughly a 10% move if you take a short from the top here.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "ema",
+    "gap"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "2 %"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    13723,
+    13797
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So that opens up roughly a 10% move if you take a short from the top here.",
+  "context_fill_quotes": {
+    "entry_condition": "So that opens up roughly a 10% move if you take a short from the top here."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So that opens up roughly a 10% move if you take a short from the top here.",
+      "window": "bounded_1500",
+      "distance_chars": 527
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So that opens up roughly a 10% move if you take a short from the top here.",
+      "window": "bounded_1500",
+      "distance_chars": 527
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "short",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So that opens up roughly a 10% move if you take a short from the top here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

@@ -1,0 +1,84 @@
+{
+  "claim_id": "dc1dafa95ae4053b",
+  "channel": "Financial Wisdom",
+  "channel_id": "UC3z9dDPBBClk-9IJJlXuMQg",
+  "source_type": "video",
+  "source_id": "HX5UAyS6RUg",
+  "source_url": "https://www.youtube.com/watch?v=HX5UAyS6RUg",
+  "published_at": null,
+  "title": "How to Make Your First Million Trading Stocks Passively",
+  "language": "en",
+  "quoted_text": "On top of that, you can filter it further by putting in a combination of breakout and risk scores, which is a useful feature to cut out potentially risky trades whilst highlighting the trades that offer the best low-risk entry points. After all the scanning, you have to look closely at a few of the shortlisted stocks and place stop buy orders for your Monday trades.",
+  "context": "Or if you want to smooth in the process and compress your scanning time from hours to a few minutes, you can use our breakout scanner, programmed to find box patterns in quality stocks. I have refined the system so much over the years that you can simply edit the box parameters along with qualitative and quantitative parameters to shrink your scan list from thousands to less than 20 in seconds. On top of that, you can filter it further by putting in a combination of breakout and risk scores, which is a useful feature to cut out potentially risky trades whilst highlighting the trades that offer the best low-risk entry points. The stop loss orders can be placed alongside buy orders. The process to raise stops and exit is also objective and straightforward, which completely eliminates the anxiety that comes with profitable trades. The strategy and scanner have taken almost all the compounding stress out of my life. You don't need to stress about the daily movements, the daily news, the Fed rates, the wars, because all of the safeguards are built into the system. There are clearly He out rules on when to trade, when not to trade, where to enter, where to put stop losses, when to be aggressive, and when to be defensive. All of it is neatly programmed into the scanner and dashboard.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": "daily",
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "After all the scanning, you have to look closely at a few of the shortlisted stocks and place stop buy orders for your Monday trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": "On top of that, you can filter it further by putting in a combination of breakout and risk scores, which is a useful feature to cut out potentially risky trades whilst highlighting the trades that offer the best low-risk entry points.",
+  "filters": [
+    "breakout"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    6332,
+    6481
+  ],
+  "context_fill_parts": [
+    "timeframe"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "You don't need to stress about the daily movements, the daily news, the Fed rates, the wars, because all of the safeguards are built into the system.",
+  "context_fill_quotes": {
+    "timeframe": "You don't need to stress about the daily movements, the daily news, the Fed rates, the wars, because all of the safeguards are built into the system."
+  },
+  "context_fill_details": {
+    "timeframe": {
+      "field": "timeframe",
+      "quote": "You don't need to stress about the daily movements, the daily news, the Fed rates, the wars, because all of the safeguards are built into the system.",
+      "window": "bounded_1500",
+      "distance_chars": 294
+    }
+  },
+  "field_sources": {
+    "timeframe": {
+      "source": "context",
+      "quote": "You don't need to stress about the daily movements, the daily news, the Fed rates, the wars, because all of the safeguards are built into the system.",
+      "window": "bounded_1500",
+      "distance_chars": 294
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": "daily",
+    "direction": "long",
+    "entry_blocks": null,
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 2,
+  "confidence": 0.35,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

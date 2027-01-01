@@ -1,0 +1,93 @@
+{
+  "claim_id": "00bca8a6bfbd9731",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "PNyoouqQ54A",
+  "source_url": "https://www.youtube.com/watch?v=PNyoouqQ54A",
+  "published_at": "2026-12-31T01:59:59Z",
+  "title": "🚨This Market is Showing Weakness🚨Here's What I'm Doing..",
+  "language": "en",
+  "quoted_text": "And then I hovered over it and it's a 2X ETF for Anthropic. That's pretty interesting. And they're buying calls on this one, close to $4 million. And this came off the floor. So keep that one in your back [clears throat] pocket.",
+  "context": "And at the bottom, Micron, net premium negative 74 million. And at the top, we actually have Microsoft. Now, Microsoft had taken a really nasty beating recently and it's been clawing its way back up. And I think, not based off of this, but off the chart, I think that Microsoft may be setting up for an even bigger move. So that's going to be one of the picks that we're going to break down. Let's talk about the actual flow now for a moment. So what I like to do is filter for trades that are out of the money and aggressive in nature. So one that I spotted today, and I'm not really familiar with this one, a n t o. And then I hovered over it and it's a 2X ETF for Anthropic. That's pretty interesting. And this came off the floor. So keep that one in your back [clears throat] pocket. Now, aside from that, the volume was pretty dry, in my opinion. A little bit coming in on Palo Alto, but overall not a very active trading day. All right, let's flip back into the charts here so we can talk about the indices and the top picks. So on the Qs, there has been a bit of discussion about whether this is an inverse head and shoulders. Now, for it to be an actual inverse head and shoulders, we need to break through the neckline. So you got your left shoulder here, you got the head here, and then you got the right shoulder.",
+  "asset_class": "equity",
+  "assets": [
+    "MSFT"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "And they're buying calls on this one, close to $4 million.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1749,
+    1869
+  ],
+  "context_fill_parts": [
+    "asset"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "And I think, not based off of this, but off the chart, I think that Microsoft may be setting up for an even bigger move.",
+  "context_fill_quotes": {
+    "asset": "And I think, not based off of this, but off the chart, I think that Microsoft may be setting up for an even bigger move."
+  },
+  "context_fill_details": {
+    "asset": {
+      "field": "assets",
+      "quote": "And I think, not based off of this, but off the chart, I think that Microsoft may be setting up for an even bigger move.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "context",
+      "quote": "And I think, not based off of this, but off the chart, I think that Microsoft may be setting up for an even bigger move.",
+      "window": "bounded_1500",
+      "distance_chars": 385
+    }
+  },
+  "rules_normalised": {
+    "asset": "MSFT",
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "And they're buying calls on this one, close to $4 million."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.4,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

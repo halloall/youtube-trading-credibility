@@ -1,0 +1,72 @@
+{
+  "claim_id": "61e98601391ab399",
+  "channel": "Trade with Pat",
+  "channel_id": "UC04-HvUvHG4hpMnQx07ObYQ",
+  "source_type": "video",
+  "source_id": "AqIQ7kbRQ2E",
+  "source_url": "https://www.youtube.com/watch?v=AqIQ7kbRQ2E",
+  "published_at": null,
+  "title": "MetaTrader 5 Tutorial for Beginners (Complete Guide)",
+  "language": "en",
+  "quoted_text": "And then you can draw trend lines by simply clicking on a trend line here, clicking here and holding it and then dragging that across. So if I was drawing a trend line here, maybe we would be thinking that because that trend line is broken, we'd be looking for buy trades. But, let's do a little bit of basic analysis here and actually open a live trade and manage it.",
+  "context": "Now there's only a couple other things I want to show you here. At the top left, you could see there's different types of charts. I always like to use the candlestick chart. You can zoom in closer to that chart or you can zoom out further, but I generally use the default zoom, which means if you're changing time frame, I generally just use that zoom. And if you want to draw on the charts, usually I'll click on this indent button to give myself a little more room to draw. And then you can draw trend lines by simply clicking on a trend line here, clicking here and holding it and then dragging that across. But, let's do a little bit of basic analysis here and actually open a live trade and manage it. So, now it's the best part. It's placing a trade, managing a position. On a position like this, we have the trend line break. Maybe we'd be looking for buys right now. Normally, I'd be looking for price to come down to a level like this, maybe 4018 because I'm a pullback trader. And if I was doing that, I would come select new order. I would come to limit order and I would type 4018. I would set my volume, the size of the trading position, and I would select buy.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So if I was drawing a trend line here, maybe we would be thinking that because that trend line is broken, we'd be looking for buy trades.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So if I was drawing a trend line here, maybe we would be thinking that because that trend line is broken, we'd be looking for buy trades."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 6,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

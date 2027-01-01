@@ -1,0 +1,95 @@
+{
+  "claim_id": "8aa8702222054f28",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "9WY2qbZZt8E",
+  "source_url": "https://www.youtube.com/watch?v=9WY2qbZZt8E",
+  "published_at": null,
+  "title": "BDC at Historic Lows: Are They a Buy Here? 26 Year Backtest!",
+  "language": "en",
+  "quoted_text": "They have a 96%score. So, as you saw in the introduction, there are ones like TSLX, which looks right on long-term support here. So, if we buy BDCs when they're severely oversold like they are at present, what did the backtest results show us? So, I'm using pretty much the same backtest that I have been using in my other videos and just for reference, these are all of the BDCs in my database.",
+  "context": "So, this is the Golub Capital BDC and as you can see, it's right on long-term support here. Triple Point Venture Growth BDC looks a lot more sickly. But, it has been bouncing along the way. TSLX looks a lot better. Again, we look to be on very long-term support here. So, I've added some more subsectors to BTFD bots and the new one I've added is business development companies or BDCs and currently they're extremely oversold. They have a 96%score. So, as you saw in the introduction, there are ones like TSLX, which looks right on long-term support here. So, I'm using pretty much the same backtest that I have been using in my other videos and just for reference, these are all of the BDCs in my database. BISTY is actually the exchange-traded fund or ETF, which contains all of them. And note that the data from earlier years may be less accurate because there weren't so many tickers trading at that time. So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database. So, 2020 was pretty terrible. So, we made a big loss here.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [
+    "support"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": "They have a 96%score. So, if we buy BDCs when they're severely oversold like they are at present, what did the backtest results show us?",
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": [
+      "96%"
+    ]
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1026,
+    1204
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+  "context_fill_quotes": {
+    "entry_condition": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+      "window": "bounded_1500",
+      "distance_chars": 355
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database.",
+      "window": "bounded_1500",
+      "distance_chars": 355
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So, since 2020, if you had bought the BDCs at the same oversoldness level that they are in October 2026, this is the potential return you would have had according to my database."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 10,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

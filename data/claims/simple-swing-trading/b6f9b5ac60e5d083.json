@@ -1,0 +1,91 @@
+{
+  "claim_id": "b6f9b5ac60e5d083",
+  "channel": "Simple Swing Trading",
+  "channel_id": "UCE07m5dviDYGkJsnvXJNvBg",
+  "source_type": "video",
+  "source_id": "owtItGIkhok",
+  "source_url": "https://www.youtube.com/watch?v=owtItGIkhok",
+  "published_at": null,
+  "title": "The Swing Trades That Broke My 2 Year Win Streak",
+  "language": "en",
+  "quoted_text": "So what happened with BTFD bot UK? So I did lose money on every trade, but it does look worse than it actually is. So I had two trades in Pennon, that's a water services company, and I bought them a couple of days before a rights issue was announced. Amazing timing. So if you took those out, then the expectancy would just be minus 0.4, which means we pretty much broke even that month.",
+  "context": "What on earth happened? Let's dive in and find out. So I've done some analysis and the first thing I found out that the problem is mostly with stocks. The ETFs were also down. So that suggests that the market itself wasn't that great. But look at the stocks expectancy of minus two. That's much worse than the ETFs. So I've also analyzed the source of the entry signals. So at the top BTFD bot, that's the US stocks and that's the one on the public site. They haven't done too badly. They are still positive. The UK BTFD bot isn't quite so good. So what happened with BTFD bot UK? So I did lose money on every trade, but it does look worse than it actually is. Amazing timing. So if you took those out, then the expectancy would just be minus 0.4, which means we pretty much broke even that month. So I did take up my entitlement to buy new shares in Pennon at a steep discount. So I don't think I'm down as much as I recorded in my trading diary. And they have been going up every day, actually. And National Grid had a rights issue, so I did end up with profitable trades despite the huge sell-off on that announcement. So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": null,
+  "risk_rule": null,
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    1326,
+    1474
+  ],
+  "context_fill_parts": [
+    "entry_condition"
+  ],
+  "field_source": "context",
+  "field_source_sentence": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+  "context_fill_quotes": {
+    "entry_condition": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced."
+  },
+  "context_fill_details": {
+    "entry_condition": {
+      "field": "entry_rule",
+      "quote": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "field_sources": {
+    "entry_rule": {
+      "source": "context",
+      "quote": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced.",
+      "window": "bounded_1500",
+      "distance_chars": 462
+    }
+  },
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "generic",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "So here's Pennon Group and I must have bought about here, thinking it was going to recover, only for it to drop when the rights issue was announced."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Policy own_position: personal position update or stated plan for the creator's own position; not a repeatable rule.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": "own_position",
+  "merged_count": 1,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

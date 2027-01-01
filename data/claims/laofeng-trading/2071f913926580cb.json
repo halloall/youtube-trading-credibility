@@ -1,0 +1,96 @@
+{
+  "claim_id": "2071f913926580cb",
+  "channel": "老冯交易 | Laofeng Trading",
+  "channel_id": "UC6WClMPoj6kuZCG556SWnBg",
+  "source_type": "video",
+  "source_id": "SVOxc9JBy3g",
+  "source_url": "https://www.youtube.com/watch?v=SVOxc9JBy3g",
+  "published_at": null,
+  "title": "MNQ Macro 自动交易策略｜近三年回测与参数设置",
+  "language": "zh-Hans",
+  "quoted_text": "目前呢 我觉得这个默认的设置就是可以了 每次成交的手数是 3 手 这里设置 1R 止盈 1 手 2R 止盈 0 手",
+  "context": "回撤也会更小一些 这是稳定版三年的数据 利润呢是 27.46% 盈利 13 742 美元 最大回撤是 1 761 3.2% 的回撤 胜率呢是 48% 盈利因子 1.9 跑最近一年的 最近一年的这个曲线呢 也还是比较稳健 盈利 16.75% 即 8 376 美元 然后呢 最大的回撤是 1199 啊 非常小 胜率呢是 50% 盈利因子呢是 2.3 90 天 我们可以看到这个交易的次数呢 是明显减少 比我们的老版本是明显减少 当然呢 我们最主要的目的呢 是控制这个最大回撤 以及收益曲线的稳定性 能够长期的使用 盈利 5.7% 即 2 882 最大回撤 1199 胜率呢是 53% 盈利因子 2.6 30 天 2% 的利润 即 1 100 美元 最大回撤也是 1199 这个最大回撤呢 是目前从这个高点啊 向这个低点产生的 胜率 50% 这是我们这个两个版本啊 一个稳定版 一个激进版 两个版本啊 所有的这个数据 我们现在来看一下如何设置 我们的这个设置呢 所有的设置呢都已经内置了 没有太多需要你设置的地方 也不需要选择 交易时段已经内置 全天候啊 只要符合交易规则 就会入场 主要时间呢集中在伦敦和纽约 也就是 2 点到 5 点和 6 点到 11 点之间 你可以选择稳定版 这里是激进版 稳定版的数据呢 更加 稳健一些 激进版呢盈利呢更多一些 当然呢 最大的回撤也稍微大一些 这个根据个人的这个需要呢进行选择 然后是 FVG 最小缺口 这些位置都可以使用默认 当然 你也可以调整啊 调整以后呢 需要自己去观察这个数据的这个变化 目前呢 我觉得这个默认的设置就是可以了 这里设置 1R 止盈 1 手 2R 止盈 0 手 3R 止盈 2 手 如果你的手数比较多 你可以考虑啊 在其他止盈档位 也可以分配一些 根据你个人的这个习惯啊 你也可以比方说我每次不想分批止盈 我到 1:2 的盈亏比啊就走 也可以啊 但是要注意 设置手数时 总手数要等于各档止盈手数之和 如果总手数是 3 那么各档分批止盈的手数加起来也要是 3 要不然 程序可能会出错 拉 BE 的触发条件 可以选择 0.8R、1R、2R 或 3R 我选的是 1R 也就是价格到了 1R 做一部分止盈以后呢 就会把止损移到保本位 最长的持单时间是我这里默认设置的是 100 分钟 因为 Macro 时段的这个交易呢 毕竟还是一个短期交易 原来设置的是 40 分钟 目前呢把这个时间延长到 100 分钟 我觉得 100 分钟的这个时间呢会更好一些 当前有持单 是否继续开新仓 这个呢默认是关闭的 如果你选择开启 那么当你目前已经有一单在手 没有止盈也没有止损的情况下 那么 到了下一个 合适的 Macro 时段 并遇到合适的 交易模型呢 它会自动再去入场 那么打开以后呢 所有的仓位 都是按照新仓来计算啊 这个防止呢就是 新仓亏损 老仓BE 啊 防止这种情况 所以呢 如果你开以后 所有的仓位老仓、 新仓都是按照新仓的这个 止损和止盈来设置 自动设置 无需手动处理 这里可以选择显示入场、止损和目标 这些呢呃都是 如果说你不想折腾的话啊 你就可以只选择稳定版或者激进版 其他的都使用默认 然后呢 把新仓关闭就可以了 使用默认程序 我们可以看一下这边呢是默认的啊 5 万 然后呢这些呢也都使用默认",
+  "asset_class": "futures",
+  "assets": [
+    "MNQ"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": null,
+  "exit_rule": null,
+  "stop_rule": "就会把止损移到保本位",
+  "target_rule": null,
+  "risk_rule": "每次成交的手数是 3 手",
+  "filters": [],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    2091,
+    2101
+  ],
+  "context_fill_parts": [
+    "stop"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "就会把止损移到保本位",
+  "context_fill_quotes": {
+    "stop": "就会把止损移到保本位"
+  },
+  "context_fill_details": {
+    "stop": {
+      "field": "stop_rule",
+      "quote": "就会把止损移到保本位",
+      "window": "bounded_1500",
+      "distance_chars": 269
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "stop_rule": {
+      "source": "context",
+      "quote": "就会把止损移到保本位",
+      "window": "bounded_1500",
+      "distance_chars": 269
+    }
+  },
+  "rules_normalised": {
+    "asset": "MNQ",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": null,
+    "stop_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "text": "就会把止损移到保本位"
+    },
+    "target_rule": null
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: entry condition, target/exit.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 3,
+  "confidence": 0.45,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

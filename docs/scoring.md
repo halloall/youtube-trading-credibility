@@ -278,6 +278,10 @@ passes uncapped credible channel slugs to `select_top_clusters` and prints
 writes `docs/test-priority.md` with the policy, the owner quote and both channel
 lists.
 
+## Current snapshot (2027-01-01)
+
+**22 scorecard channels (16 gray / 6 black at both cost levels, 0 red), 130 counted rules, 92,529 trades, N = 191; 55 counted rules pass at 5 bp per side, 67 at 2 bp, 55 at both.** The extra gray row is `老冯交易 | Laofeng Trading` (0 tested claims, 0 trades) from its first blocked spec. The 130th counted rule is `9de8c230f77bfd60` (投机实验室 NQ 1d) from the concurrent blocked-spec pass (129 -> 130 counted rules, 92,451 -> 92,529 trades, N 190 -> 191; `投机实验室` stays black at both costs); no existing channel score or band changed. The rules, weights, thresholds, costs, caps and N formula on this page are unchanged.
+
 ## Outputs and commands
 
 `scripts/scoring/build_scorecards.py` reads `data/backtest/summary.json`, the

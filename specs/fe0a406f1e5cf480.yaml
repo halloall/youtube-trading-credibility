@@ -1,0 +1,16 @@
+claim_id: fe0a406f1e5cf480
+channel: 投机实验室
+title: '全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！'
+source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
+source_type: video
+status: blocked
+rule_source: quoted
+asset: BTC
+timeframe: 5m
+blocker: rule
+blocked_reason: The auto-generated entry block is a stop-loss sentence (止损在开单之前就要想好 ... 放在进场那个拐点的低点下面), not an entry condition, and the rule states long-only in an uptrend while the claim says both sides. The stored source entry (low holds 3 bars, then a bullish candle closes above the prior high) has no existing engine block, and the target (first resistance take half, second resistance) is discretionary with no numeric level.
+notes:
+- Blocked by hand after review: the generated ready spec used a stop sentence as the entry block and a plain default 2R target that the quote does not support.
+- Quote entry: 价格跌出一个低点 后面3根K线都没有跌破它 再等一根阳线 收盘价高过前一根K线的最高价 这根一收盘就进 (no matching engine block).
+- Quote direction: 主升浪里只做多单 涨上去了也不要去摸顶做空 (long only).
+- Quote target: 看大周期上方的压力 比如日线上的前高 ... 到了第一个压力位先出一半 ... 可以拿到第二个压力位 (discretionary levels).

@@ -1,0 +1,72 @@
+{
+  "claim_id": "a3771a7628032eed",
+  "channel": "Data Trader",
+  "channel_id": "UCwIsRM8qBXobpAnzVJ0c4IQ",
+  "source_type": "video",
+  "source_id": "cReaqWRtd_I",
+  "source_url": "https://www.youtube.com/watch?v=cReaqWRtd_I",
+  "published_at": "2025-12-21T10:31:47Z",
+  "title": "The BEST Heikin Ashi Trading Guide You'll EVER FIND",
+  "language": "en",
+  "quoted_text": "[music] So now we have price touching a trend line plus the hike and ashi confirming the uptrend which means we can now move to the final step which is the entry. So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here. Price ends up hitting the takerit target.",
+  "context": "",
+  "asset_class": null,
+  "assets": [],
+  "timeframe": null,
+  "direction": "long",
+  "regime": null,
+  "entry_rule": "So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here.",
+  "exit_rule": "So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here.",
+  "stop_rule": "So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here.",
+  "target_rule": "So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here.",
+  "risk_rule": null,
+  "filters": [
+    "trend"
+  ],
+  "costs_mentioned": true,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": false,
+  "context_fill_range": null,
+  "context_fill_parts": [],
+  "field_source": null,
+  "field_source_sentence": null,
+  "context_fill_quotes": {},
+  "context_fill_details": {},
+  "field_sources": {},
+  "rules_normalised": {
+    "asset": null,
+    "timeframe": null,
+    "direction": "long",
+    "entry_blocks": [
+      {
+        "block": "price_action",
+        "indicator": "SUPPORT_RESISTANCE",
+        "operator": "below",
+        "period": null,
+        "value": null,
+        "text": "So we place a buy position here set a stop loss slightly below the key level and take profit target at two times stop-loss here."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": null
+  },
+  "testability": "not_testable",
+  "testability_reason": "No asset and no timeframe named; cannot map the rule to market data.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 5,
+  "confidence": 0.2,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}

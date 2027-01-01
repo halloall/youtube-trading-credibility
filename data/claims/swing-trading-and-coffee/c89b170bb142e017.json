@@ -1,0 +1,109 @@
+{
+  "claim_id": "c89b170bb142e017",
+  "channel": "Swing Trading and Coffee",
+  "channel_id": "UC8RPLwZ7_EgF4kR0KlBQEOQ",
+  "source_type": "video",
+  "source_id": "VXTJUiDaEhE",
+  "source_url": "https://www.youtube.com/watch?v=VXTJUiDaEhE",
+  "published_at": null,
+  "title": "🚨NVDA 5X Volume Capitulation? The Signal For Tomorrow🚨",
+  "language": "en",
+  "quoted_text": "Nvidia today traded over five times its normal volume. That could, in my opinion, signal capitulation. At the bottom of a trend you typically get a crazy dip on very high volume and it gets bought up the same day, and it can mark the bottom. So is the bad news already baked in here? Well, Wall Street basically took a chainsaw to Nvidia's price targets today.",
+  "context": "What is a company actually worth when the guy who built it walks out the door? That's not a riddle. Wall Street had to answer that very question today on the most important company in the market. Jensen Huang is out at Nvidia effective immediately. Nvidia was down today over 14% right at the open, and by the close it was only down about 4%. So either Jensen wasn't worth as much as everybody thought to Wall Street fund managers, or possibly somebody with very deep pockets was sitting right down in that zone waiting for this kind of dip. Now get this. Nvidia today traded over five times its normal volume. That could, in my opinion, signal capitulation. So is the bad news already baked in here? Well, Wall Street basically took a chainsaw to Nvidia's price targets today. Evercore had the biggest price cut. They dropped their target from $465 all the way down to 186. And the comparison they used was Apple in 2012 right after Steve Jobs left. Still a great business by all means, but the market stopped paying up for the future vision, and it took a while to change that kind of sentiment around. Now Truist's note is an interesting one. They said the valuation looks incredibly attractive here, but the risks matter more than the valuation right now.",
+  "asset_class": "equity",
+  "assets": [
+    "NVDA"
+  ],
+  "timeframe": null,
+  "direction": null,
+  "regime": null,
+  "entry_rule": "At the bottom of a trend you typically get a crazy dip on very high volume and it gets bought up the same day, and it can mark the bottom.",
+  "exit_rule": null,
+  "stop_rule": null,
+  "target_rule": "They dropped their target from $465 all the way down to 186.",
+  "risk_rule": null,
+  "filters": [
+    "volume",
+    "trend"
+  ],
+  "costs_mentioned": false,
+  "claimed_result": null,
+  "claimed_numbers": {
+    "win_rate_pct": null,
+    "return_pct": null,
+    "multiple": null,
+    "trade_count": null,
+    "period": null,
+    "raw": []
+  },
+  "filled_from_context": true,
+  "context_fill_range": [
+    978,
+    1038
+  ],
+  "context_fill_parts": [
+    "target"
+  ],
+  "field_source": "post_header",
+  "field_source_sentence": "They dropped their target from $465 all the way down to 186.",
+  "context_fill_quotes": {
+    "target": "They dropped their target from $465 all the way down to 186."
+  },
+  "context_fill_details": {
+    "target": {
+      "field": "target_rule",
+      "quote": "They dropped their target from $465 all the way down to 186.",
+      "window": "bounded_1500",
+      "distance_chars": 156
+    }
+  },
+  "field_sources": {
+    "assets": {
+      "source": "post_header",
+      "quote": null
+    },
+    "target_rule": {
+      "source": "context",
+      "quote": "They dropped their target from $465 all the way down to 186.",
+      "window": "bounded_1500",
+      "distance_chars": 156
+    }
+  },
+  "rules_normalised": {
+    "asset": "NVDA",
+    "timeframe": null,
+    "direction": null,
+    "entry_blocks": [
+      {
+        "block": "pullback",
+        "indicator": null,
+        "operator": null,
+        "period": null,
+        "value": null,
+        "text": "At the bottom of a trend you typically get a crazy dip on very high volume and it gets bought up the same day, and it can mark the bottom."
+      }
+    ],
+    "stop_rule": null,
+    "target_rule": {
+      "block": "price_level",
+      "indicator": null,
+      "operator": null,
+      "period": null,
+      "value": null,
+      "unit": "price",
+      "fraction": 1.0,
+      "text": "They dropped their target from $465 all the way down to 186."
+    }
+  },
+  "testability": "partly_testable",
+  "testability_reason": "Missing: stop/invalidation.",
+  "missing_field": null,
+  "short_reason": null,
+  "policy_reason": null,
+  "merged_count": 1,
+  "confidence": 0.6,
+  "extractor": "rule_based",
+  "extractor_version": "rules-v2",
+  "review": "needs_human",
+  "field_window": null
+}
