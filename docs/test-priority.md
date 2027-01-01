@@ -1,6 +1,6 @@
 # Test priority queue
 
-Generated: 2027-01-01T10:55:52+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
+Generated: 2027-01-01T20:57:30+00:00 from `data/claims/clusters.json`. Generated file: do not edit by hand.
 
 Cross-video idea window: **14 days**. The priority order only changes which cluster gets a spec next. It never changes the scoring thresholds or how a result is scored. Credible creators have no per-channel cap; non-credible creators keep an 8-rule cap; the batch cap is 40 new specs per run.
 
@@ -54,16 +54,16 @@ Cross-video idea window: **14 days**. The priority order only changes which clus
 
 - Clusters total: 450
 - Clusters eligible (complete rule): 423
-- Clusters waiting for a spec: 133
-- Clusters already covered by an existing spec (same cluster): 281
-- **Specs skipped because the creator has a black band and the idea repeats:** 9
+- Clusters waiting for a spec: 116
+- Clusters already covered by an existing spec (same cluster): 297
+- **Specs skipped because the creator has a black band and the idea repeats:** 10
 - Incomplete clusters (not eligible): 27
 
 ## Creators that move to the front
 
 - None
 
-Skipped now because the creator has a black band and the idea repeats: **9**.
+Skipped now because the creator has a black band and the idea repeats: **10**.
 
 ## Queue per creator
 
@@ -93,7 +93,7 @@ Skipped now because the creator has a black band and the idea repeats: **9**.
 | Trade with Pat | yes | gray | 0 | no | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
 | Algomatic Trading Database | no | black | 5 | no | 2 | 17 | 14 | 0 | 0 | 14 | 3 |
 | 罗尼交易指南 | no | black | 3 | no | 2 | 20 | 20 | 0 | 0 | 20 | 0 |
-| 投机实验室 | no | black | 36 | no | 2 | 252 | 252 | 133 | 9 | 110 | 0 |
+| 投机实验室 | no | black | 38 | no | 2 | 252 | 252 | 116 | 10 | 126 | 0 |
 
 ## Open question
 

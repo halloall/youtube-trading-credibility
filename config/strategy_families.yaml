@@ -3,15 +3,15 @@
 # member_fixed hold non-variable spec fields. Refresh with the script after spec changes.
 schema: strategy-families-v1
 counts:
-  specs: 440
+  specs: 448
   done: 200
   no_signal: 2
-  blocked: 238
+  blocked: 246
   families: 114
   rule_families: 110
   blocked_families: 4
   rule_cards_read: 16840
-  rule_cards_matched: 439
+  rule_cards_matched: 447
   variable_entries: 957
   numeric_variables: 434
   free_variables: 69
@@ -18549,6 +18549,7 @@ families:
   - 075f5b1c6a06b2ba
   - 0a40d9d2b2e36534
   - 0ad769c4e05ddc45
+  - 0afcee4038ae1024
   - 0d1e7f02ea4e3a74
   - 0dade134e3b77712
   - 0e1ebac63e564586
@@ -18559,6 +18560,7 @@ families:
   - 1188e08f8f00aec1
   - 12347f0f41fb8cd8
   - '1247869344578033'
+  - 12d8a46c7d4eba79
   - 12db3a92b4b0e410
   - 133d61d8098dad49
   - 15a0e1be6d4ee4e7
@@ -18575,6 +18577,7 @@ families:
   - 1f7d5f1e9df4a0ff
   - 1fd9812efa6fdce7
   - 20b226096625e9ae
+  - 20f35e0ec77a749e
   - 21d287080f1fc529
   - 22114ca0e58188ff
   - 2394bc67b18b7e39
@@ -18650,6 +18653,7 @@ families:
   - 7c59306b69731f33
   - 7c68c6a3e599114b
   - 7dd7a2e59fa9c354
+  - 7e9213ab4b02c5cd
   - 7f0e337371e892c5
   - 7fbcd28d7060e30e
   - 828481f65ad47b1b
@@ -18707,6 +18711,7 @@ families:
   - c3032ba381a1b763
   - c3533c6ccf4afa5a
   - c439e3fd426bb635
+  - c58681b8d4a58612
   - c6dd2378ce5e5807
   - c7ea89b2802ed2b8
   - c8d70d7a1b7bddb7
@@ -18727,10 +18732,13 @@ families:
   - d89b7d7bba9ece1c
   - d8c56c6818576de2
   - d984144ef4209d2f
+  - d9f1c8a98381c4ac
   - daa6bc9c8d34da4d
   - daf9ffa034ac3465
   - dbc785d7a36d8833
   - e08e3495d4b7ad87
+  - e0db8c0630c261d1
+  - e0f24744accb9ae6
   - e71501caca3dbaa5
   - e7ae0bab3518585e
   - e8c8f701091ab197
@@ -18755,7 +18763,7 @@ families:
   status_counts:
     done: 0
     no_signal: 0
-    blocked: 213
+    blocked: 221
   fixed:
     blocker: rule
     status: blocked
@@ -18897,6 +18905,21 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=dOl7kKPXrnA
       title: 2 Monster Trades. 1 Boring Strategy.
+    0afcee4038ae1024:
+      blocked_reason: '2027-01-01: Original ES rule has no fixed-dollar stop amount and no open-below-signal-close entry block;
+        the BTC adaptation cuts off at the 14-day ATR fragment and repeats the same-video tested BTC specs.'
+      channel: 投机实验室
+      claim_id: 0afcee4038ae1024
+      direction_source: quoted
+      notes:
+      - 也就是开盘价比外包线的收盘价还低 就在开盘买 止损用固定的金额 出场用他说的第一个赚钱的开盘 也就是买进以后 哪天开盘是赚的就走 他拿标普期货测了十六年 一百零九笔 胜率百分之八十五 我们把它用到比特币上 改了好几处 先是加了一条
+        外包线的实体要有前一根的两倍以上 实体就是开盘价到收盘价这一段 还加了做空 外包线收盘涨过昨天的最高价 第二天一开盘就空 说实体这一条是 Larry 书里的 其实书里没有 做空也是我们自己加的 止损改成放在外包线的最低价下面 再多留一个
+        ATR ATR 就是过去十四天里
+      published_at: '2026-12-12T04:12:43Z'
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=3Fxp9ZWWD3A
+      title: 11376%收益率的交易冠军！！Larry 用10000美元做到110多万美元，他八年胜率81.74%的外包线策略全公开，这方法随便入场都有80%胜率的窍门在这！！
     0d1e7f02ea4e3a74:
       blocked_reason: '2027-01-01: No engine block measures VWAP extension in daily-ATR units (rolling_vwap_discount uses
         percent), and the video gives no ATR period or single target; the ATR(14) default and 2:1 target do not fix the missing
@@ -19043,6 +19066,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/systematic-intraday-trend-following
       title: Systematic Intraday Trend-Following Strategy
+    12d8a46c7d4eba79:
+      blocked_reason: '2027-01-01: The rule needs footprint/Delta bars, POC/value-area and GEX data plus numeric absorption
+        thresholds; none of those data or engine blocks exist, so the entry, stop and target cannot be built.'
+      channel: 投机实验室
+      claim_id: 12d8a46c7d4eba79
+      direction_source: quoted
+      notes:
+      - 下降结构就反过来 在溢价区找做空的位置 第三步是等确认 价格到了进场区 也不能直接买要看订单流 他看的是足迹图 每根k线里每个价位上主动买了多少主动卖了多少 都能看到主动买减去主动卖就是Delta 它开两种五分钟的足迹k线 一种显示成交量分布
+        一种显示Delta分布 做多要等三个信号 第一是价格跌进了进场区 k线的下影线里出现了大量负Delta 成交量最大的价位也在下影线里 但价格就是跌不下去 这就说明卖单被接住 已经被吸收第二是这根k线收成了阳线 第三是下一根k线开盘后先往下回落
+        卖方再砸一次但这次在更高的位置就失败了
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=fklnLclljFQ
+      title: 180多万人围观的Chris Creamer订单流策略，连胜31天真无敌！26岁拿下罗宾斯日内交易赛冠军的含金量！！！
     12db3a92b4b0e410:
       blocked_reason: '2027-01-01: Asset or timeframe is missing from the rule, so no market data can be selected.'
       channel: 投机实验室
@@ -19280,6 +19317,20 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/spy-trading-strategies
       title: 65 SPY Trading Strategies (Settings, Rules And Backtests)
+    20f35e0ec77a749e:
+      blocked_reason: '2027-01-01: The two-week box and 3x 7-day volume are quoted, but the box high/low, post-breakout pullback
+        trigger, numeric stop and second target are missing; the quote also says not to chase the breakout.'
+      channel: 投机实验室
+      claim_id: 20f35e0ec77a749e
+      direction_source: quoted
+      notes:
+      - 第三步是等位置 同样一个形态 位置不一样 结果就完全不一样 他把一个币从启动到见顶分成六个阶段 每个阶段有固定的介入位置 除此之外的任何一笔交易 都不能做 六个里面有两个是逆势 一个走得没有规律 这不建议做 顺势做多的就剩下三个
+        第一个位置是启动 一个币在箱体里盘整了很久 刚往上冲出去 就是启动 箱体 就是价格在一个高点和一个低点之间来回震荡 盘整得越久 收得越窄 突破就越可靠 给新手定的标准是 日线上至少盘整了两周 突破那天的成交量是前7天平均的3倍以上
+        这里不能等价格冲过去以后再追
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
+      title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
     21d287080f1fc529:
       blocked_reason: '2027-01-01: The quote defines the band from the 25-day average daily high-low range and the 10-day
         high minus that band, but gives no band multiplier; the only range_band_ibs block requires range_mult, and defaults.py
@@ -20366,6 +20417,19 @@ families:
       source_type: video
       source_url: https://www.youtube.com/watch?v=INZW8VnDtM4
       title: 9月23日-比特币高位出现小阴线意味着什么？回调与蓄力怎么区分？
+    7e9213ab4b02c5cd:
+      blocked_reason: '2027-01-01: No traded asset or venue is stated; the sweep entry has no numeric trigger or lookback,
+        and the liquidity-pool target, 5-10% partial exit and trailing stop are discretionary.'
+      channel: 投机实验室
+      claim_id: 7e9213ab4b02c5cd
+      direction_source: quoted
+      notes:
+      - 做多的止损放在扫出来的那个低点下面 做空就放在高点上面 伦敦时段最多二十五个点 纽约时段最多四十个点 止损要放得更大才能进的 这笔就不做 止盈先按两倍盈亏比放 再挪到最近的一个流动性池 过程中要是有一小时图的缺口 到了至少先平掉一部分
+        一整段行情 她有时候只吃百分之五到十 到了目标就走 进场以后也可以移动止损 价格每扫掉一个小的高点或者低点 就把止损挪一次 不一定要挪到保本 但一定要挪 因为她是反着做 有时候价格只弹一下 就接着往原来的方向走 不挪止损就会把赚的亏回去
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=LdxTmGDplm4
+      title: 排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！
     7f0e337371e892c5:
       blocked_reason: '2027-01-01: The ICT POI/liquidity-sweep entry trigger is not explicit enough to code; context shows
         both long and short examples but no mechanical entry rule.'
@@ -21150,6 +21214,21 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    c58681b8d4a58612:
+      blocked_reason: '2027-01-01: Options-spread short commentary with no numeric trigger, exit, target, strike or expiry;
+        SPY daily is context-filled and the quote says he does not short stock directly, so no stock-short rule or options
+        block exists.'
+      channel: 投机实验室
+      claim_id: c58681b8d4a58612
+      direction_source: quoted
+      notes:
+      - 最后一批卖到了四块五 期权的价格直接翻了一倍还多 做空的规则有点不一样 涨了很多的股票 要等最后冲过头的那一下暴涨他才会空 还在稳步往上走的时候不能空 指数涨不动 开始走弱了 他也会空 工具大多是用 卖看涨价差 就是赌股价到期前涨不过某个价位
+        先卖出一个看涨期权收一笔钱 再花少一点的钱 买一个价位更高的当保险 到期股价没涨过去 收的钱就全部留下 涨过去了 最多亏多少 开仓的时候也就定了 他不直接做空股票 因为下跌途中的反弹太难扛 买看跌期权也能做空 股价跌了它才值钱
+        但横着不动就会亏 卖看涨价差在大跌和横着走的时候都能赚 只有继续涨才会亏
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=NeHq9a51py8
+      title: 小资金翻倍的神！又是 Barkawi 拿了交易冠军，8个月收益率2854%，50000美元的账户翻了28倍！我爬到了让他小账户一直翻倍的策略，美国投资锦标赛2万美元以上组排名第一的人！！
     c6dd2378ce5e5807:
       blocked_reason: '2027-01-01: The post gives no fast or slow SMA periods, and the 20% trailing-stop definition and shared
         1h/4h/1d portfolio allocation (5%/10%/20%) have no matching engine block.'
@@ -21440,6 +21519,19 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/rsi-trading-strategies-backtests
       title: 42 RSI Trading Strategies for Pullbacks and Momentum
+    d9f1c8a98381c4ac:
+      blocked_reason: '2027-01-01: Retrospective journal of one trade with fixed example prices; no asset, side or repeatable
+        entry, stop or target is stated, and the narrative charts are 1h while the stored daily timeframe is context-filled.'
+      channel: 投机实验室
+      claim_id: d9f1c8a98381c4ac
+      direction_source: inferred
+      notes:
+      - 目标是下面那一串小低点 价格往下走了以后 她把止损挪了两次 第二次挪到保本 十分钟以后价格跌到两万八千五百三十八附近 她就全部平仓 将近五十一个点 赚了四千零六十五美元 她走了以后价格又跌了八十多个点 可到了四点多 又涨回了她的进场价上面
+        所以说伦敦时段不能贪 再看一个纽约时段的多单 这一笔是她实盘录下来的 第一步 日线上前两天的 K 线都踩进了一个大的日线缺口 一小时图上面还留着一排高点没扫 她等的是多单 午夜开盘价在两万九千二百六十五
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=LdxTmGDplm4
+      title: 排名第一的香港女交易员Candace Lau ！！她用 ICT策略一次赚走118万美元，ICT本人都亲自祝贺她成了ICT百万富翁，太厉害了这！！
     daa6bc9c8d34da4d:
       blocked_reason: '2027-01-01: Needs order-flow footprint/delta, volume-profile and options GEX data (and an order-flow
         block) before the stated absorption setup is executable.'
@@ -21528,6 +21620,32 @@ families:
       source_type: blog
       source_url: https://quantifiedstrategies.substack.com/p/what-happens-to-stocks-when-they
       title: What Happens to Stocks When They Are Added to the Nasdaq-100?
+    e0db8c0630c261d1:
+      blocked_reason: '2027-01-01: Exit-only quote with no entry, side or stop definition; the prior-high/chip-zone lookback
+        and stop percentage are unspecified, so the generator side, 20-bar level and 2R target would be invented.'
+      channel: 投机实验室
+      claim_id: e0db8c0630c261d1
+      direction_source: inferred
+      notes:
+      - 不选最新价 这样不容易被插针打掉 止损打掉了就重新找拐点 如果没碰到止损 就不要因为情绪提前下车 止盈也是开仓之前就定好 看大周期上方的压力 比如日线上的前高 或者K线横了一大堆的筹码密集区 上面没有压力位的币就看整数关 上方空间不够的单子不做
+        离前高太近的突破不打 止盈分两道 新手标准是开单之前算一下 两道止盈平均能赚的百分比 要有止损百分比的3倍以上 不够就不做 因为预计止盈跟实际止盈会有差距 要留一点余量 到了第一个压力位先出一半 再把剩下一半的止损推到开仓价 这样剩下这一半最差也就是不赚不亏
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=0HmddXBIZU0
+      title: 全网首发！Bit浪浪把956美元做到4000万的交易系统完整版，他最新的还没几个人知道的接针策略一起公开！！
+    e0f24744accb9ae6:
+      blocked_reason: '2027-01-01: The stabilization-inflection breakout is qualitative with no numeric convergence, trigger,
+        stop or exit; the 20-bar breakout, signal-bar stop and 2R target are generator defaults, not stated in the claim.'
+      channel: 投机实验室
+      claim_id: e0f24744accb9ae6
+      direction_source: quoted
+      notes:
+      - 短 期就尽量不要参与 等行情收敛到末端再去尝试 震荡时间越长越好 收敛幅度越小越好 最后在小级别的15分钟 图表中找企稳拐点做突破 做突破是做突破的结构 而不是做突破点位 当行情出现突破意向时 就可以尝试做多 如果在这种高点位置做突破
+        有效止损幅度就会 太大 容易出现大亏 按照浪浪企稳拐点的定义 冲高回落的第一波调整时不能动 反弹后也不能动 要等再次反弹后 再度下跌并企稳 价格跌不下去的时候 再尝试做 多
+      rule_source: quoted
+      source_type: video
+      source_url: https://www.youtube.com/watch?v=xUFMBzOzU7U
+      title: '神作必看！国内外十大币圈实盘交易员，各个都小账户做到1000万上亿，揭秘他们赚过钱的超强策略！！#bit浪浪 #半木夏 #比特皇 #欧阳拽白'
     e71501caca3dbaa5:
       blocked_reason: '2027-01-01: The quote is the 滚仓 leverage-ladder example (50x down to 5x, margin doubling, target 156,000);
         it gives no repeatable entry signal, and 50x leverage, profit add-ons and liquidation are not modeled by the 1x engine.'
@@ -21884,6 +22002,7 @@ families:
       075f5b1c6a06b2ba: CL=F
       0a40d9d2b2e36534: EURUSD
       0ad769c4e05ddc45: ES=F
+      0afcee4038ae1024: ES=F
       0d1e7f02ea4e3a74: YM=F
       0dade134e3b77712: NQ
       0e1ebac63e564586: ES=F
@@ -21894,6 +22013,7 @@ families:
       1188e08f8f00aec1: GOLD
       12347f0f41fb8cd8: ES=F
       '1247869344578033': SPY
+      12d8a46c7d4eba79: QQQ
       12db3a92b4b0e410: missing — creator did not state an asset or ticker.
       133d61d8098dad49: BTC
       15a0e1be6d4ee4e7: ETH
@@ -21910,6 +22030,7 @@ families:
       1f7d5f1e9df4a0ff: QQQ
       1fd9812efa6fdce7: missing — creator did not state an asset or ticker.
       20b226096625e9ae: SPY
+      20f35e0ec77a749e: BTC
       21d287080f1fc529: SPY
       22114ca0e58188ff: SPY
       2394bc67b18b7e39: NQ
@@ -21985,6 +22106,7 @@ families:
       7c59306b69731f33: SPY
       7c68c6a3e599114b: SPY
       7dd7a2e59fa9c354: GOLD
+      7e9213ab4b02c5cd: missing — creator did not state an asset or ticker.
       7f0e337371e892c5: BTC
       7fbcd28d7060e30e: CL=F
       828481f65ad47b1b: ETH
@@ -22042,6 +22164,7 @@ families:
       c3032ba381a1b763: AMD
       c3533c6ccf4afa5a: ES=F
       c439e3fd426bb635: QQQ
+      c58681b8d4a58612: SPY
       c6dd2378ce5e5807: TSLA
       c7ea89b2802ed2b8: missing — creator did not state an asset or ticker.
       c8d70d7a1b7bddb7: GOLD
@@ -22062,10 +22185,13 @@ families:
       d89b7d7bba9ece1c: XRP
       d8c56c6818576de2: QQQ
       d984144ef4209d2f: SPY
+      d9f1c8a98381c4ac: missing — creator did not state an asset or ticker.
       daa6bc9c8d34da4d: QQQ
       daf9ffa034ac3465: BTC
       dbc785d7a36d8833: SPY
       e08e3495d4b7ad87: QQQ
+      e0db8c0630c261d1: BTC
+      e0f24744accb9ae6: BTC
       e71501caca3dbaa5: BTC
       e7ae0bab3518585e: BTC
       e8c8f701091ab197: missing — creator did not state an asset or ticker.
@@ -22108,6 +22234,7 @@ families:
       68f90c5f22b0ea5f: 'null'
       6d22629753820372: 'null'
       7265874122edaca4: 'null'
+      7e9213ab4b02c5cd: 'null'
       876c5be355ad8a9e: 'null'
       8df7d38883a68b5d: 'null'
       97b185bb14f4d296: 'null'
@@ -22121,6 +22248,7 @@ families:
       c9a1ebcb3045e4bb: absent
       cc1846b029c1f5b3: 'null'
       d5bd66e125fa8865: 'null'
+      d9f1c8a98381c4ac: 'null'
       e8c8f701091ab197: 'null'
       eabf8a3475c19c76: 'null'
       edc44f6043dcd743: absent
@@ -22146,6 +22274,7 @@ families:
       075f5b1c6a06b2ba: both
       0a40d9d2b2e36534: long
       0ad769c4e05ddc45: long
+      0afcee4038ae1024: both
       0d1e7f02ea4e3a74: long
       0dade134e3b77712: both
       0e1ebac63e564586: long
@@ -22156,6 +22285,7 @@ families:
       1188e08f8f00aec1: both
       12347f0f41fb8cd8: short
       '1247869344578033': both
+      12d8a46c7d4eba79: both
       12db3a92b4b0e410: short
       133d61d8098dad49: missing — creator did not state a direction (long or short).
       15a0e1be6d4ee4e7: missing — creator did not state a direction (long or short).
@@ -22172,6 +22302,7 @@ families:
       1f7d5f1e9df4a0ff: missing — creator did not state a direction (long or short).
       1fd9812efa6fdce7: short
       20b226096625e9ae: long
+      20f35e0ec77a749e: long
       21d287080f1fc529: long
       22114ca0e58188ff: long
       2394bc67b18b7e39: missing — creator did not state a direction (long or short).
@@ -22247,6 +22378,7 @@ families:
       7c59306b69731f33: both
       7c68c6a3e599114b: long
       7dd7a2e59fa9c354: both
+      7e9213ab4b02c5cd: both
       7f0e337371e892c5: missing — creator did not state a direction (long or short).
       7fbcd28d7060e30e: long
       828481f65ad47b1b: missing — creator did not state a direction (long or short).
@@ -22304,6 +22436,7 @@ families:
       c3032ba381a1b763: missing — creator did not state a direction (long or short).
       c3533c6ccf4afa5a: long
       c439e3fd426bb635: both
+      c58681b8d4a58612: both
       c6dd2378ce5e5807: both
       c7ea89b2802ed2b8: long
       c8d70d7a1b7bddb7: long
@@ -22324,10 +22457,13 @@ families:
       d89b7d7bba9ece1c: short
       d8c56c6818576de2: long
       d984144ef4209d2f: missing — creator did not state a direction (long or short).
+      d9f1c8a98381c4ac: missing — creator did not state a direction (long or short).
       daa6bc9c8d34da4d: long
       daf9ffa034ac3465: missing — creator did not state a direction (long or short).
       dbc785d7a36d8833: long
       e08e3495d4b7ad87: short
+      e0db8c0630c261d1: missing — creator did not state a direction (long or short).
+      e0f24744accb9ae6: long
       e71501caca3dbaa5: missing — creator did not state a direction (long or short).
       e7ae0bab3518585e: missing — creator did not state a direction (long or short).
       e8c8f701091ab197: both
@@ -22360,6 +22496,7 @@ families:
       075f5b1c6a06b2ba: absent
       0a40d9d2b2e36534: absent
       0ad769c4e05ddc45: absent
+      0afcee4038ae1024: absent
       0d1e7f02ea4e3a74: absent
       0dade134e3b77712: absent
       0e1ebac63e564586: absent
@@ -22370,6 +22507,7 @@ families:
       1188e08f8f00aec1: absent
       12347f0f41fb8cd8: absent
       '1247869344578033': absent
+      12d8a46c7d4eba79: absent
       12db3a92b4b0e410: absent
       133d61d8098dad49: absent
       15a0e1be6d4ee4e7: absent
@@ -22386,6 +22524,7 @@ families:
       1f7d5f1e9df4a0ff: absent
       1fd9812efa6fdce7: absent
       20b226096625e9ae: absent
+      20f35e0ec77a749e: absent
       21d287080f1fc529: absent
       22114ca0e58188ff: absent
       2394bc67b18b7e39: absent
@@ -22460,6 +22599,7 @@ families:
       7c59306b69731f33: absent
       7c68c6a3e599114b: absent
       7dd7a2e59fa9c354: absent
+      7e9213ab4b02c5cd: absent
       7f0e337371e892c5: absent
       7fbcd28d7060e30e: absent
       828481f65ad47b1b: absent
@@ -22517,6 +22657,7 @@ families:
       c3032ba381a1b763: absent
       c3533c6ccf4afa5a: absent
       c439e3fd426bb635: absent
+      c58681b8d4a58612: absent
       c6dd2378ce5e5807: absent
       c7ea89b2802ed2b8: absent
       c8d70d7a1b7bddb7: absent
@@ -22536,9 +22677,12 @@ families:
       d89b7d7bba9ece1c: absent
       d8c56c6818576de2: absent
       d984144ef4209d2f: absent
+      d9f1c8a98381c4ac: absent
       daf9ffa034ac3465: absent
       dbc785d7a36d8833: absent
       e08e3495d4b7ad87: absent
+      e0db8c0630c261d1: absent
+      e0f24744accb9ae6: absent
       e71501caca3dbaa5: absent
       e7ae0bab3518585e: absent
       e8c8f701091ab197: absent
@@ -22582,6 +22726,7 @@ families:
       075f5b1c6a06b2ba: 1d
       0a40d9d2b2e36534: 15m
       0ad769c4e05ddc45: missing — creator did not state a timeframe.
+      0afcee4038ae1024: 1d
       0d1e7f02ea4e3a74: 5m
       0dade134e3b77712: 1h
       0e1ebac63e564586: 1d
@@ -22592,6 +22737,7 @@ families:
       1188e08f8f00aec1: missing — creator did not state a timeframe.
       12347f0f41fb8cd8: 1h
       '1247869344578033': 1d
+      12d8a46c7d4eba79: 5m
       12db3a92b4b0e410: 1m
       133d61d8098dad49: weekly
       15a0e1be6d4ee4e7: 4h
@@ -22608,6 +22754,7 @@ families:
       1f7d5f1e9df4a0ff: 5m
       1fd9812efa6fdce7: 5m
       20b226096625e9ae: 1d
+      20f35e0ec77a749e: 1d
       21d287080f1fc529: 1d
       22114ca0e58188ff: 1d
       2394bc67b18b7e39: 5m
@@ -22683,6 +22830,7 @@ families:
       7c59306b69731f33: 1d
       7c68c6a3e599114b: 1d
       7dd7a2e59fa9c354: 1d
+      7e9213ab4b02c5cd: 1h
       7f0e337371e892c5: 1d
       7fbcd28d7060e30e: 1h
       828481f65ad47b1b: weekly
@@ -22740,6 +22888,7 @@ families:
       c3032ba381a1b763: 1d
       c3533c6ccf4afa5a: 1h
       c439e3fd426bb635: 1d
+      c58681b8d4a58612: 1d
       c6dd2378ce5e5807: 1h
       c7ea89b2802ed2b8: 1m
       c8d70d7a1b7bddb7: 1d
@@ -22760,10 +22909,13 @@ families:
       d89b7d7bba9ece1c: 1d
       d8c56c6818576de2: 1d
       d984144ef4209d2f: 1d
+      d9f1c8a98381c4ac: 1d
       daa6bc9c8d34da4d: 5m
       daf9ffa034ac3465: 1d
       dbc785d7a36d8833: 1d
       e08e3495d4b7ad87: 1d
+      e0db8c0630c261d1: 1d
+      e0f24744accb9ae6: 15m
       e71501caca3dbaa5: 1d
       e7ae0bab3518585e: 1h
       e8c8f701091ab197: 1d

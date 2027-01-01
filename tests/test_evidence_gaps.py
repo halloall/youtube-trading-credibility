@@ -98,12 +98,12 @@ def test_report_counts_match_files_and_rank():
     assert summary["extracted_claims"] == len(live_claims)
     live_testable = sum(1 for row in live_claims if row.get("testability") == "testable")
     assert summary["testable_claims"] == live_testable
-    assert summary["rule_cards"] == 439
+    assert summary["rule_cards"] == 447
     assert summary["counted_rules"] == 139
     assert summary["counted_cards"] == 139
-    assert summary["blocked_rule_cards"] == 237
-    assert summary["blocked_specs"] == 238
-    assert summary["specs_total"] == 440
+    assert summary["blocked_rule_cards"] == 245
+    assert summary["blocked_specs"] == 246
+    assert summary["specs_total"] == 448
     assert summary["done_specs"] == 200
     assert summary["no_signal_specs"] == 2
     assert summary["blocked_specs_without_card"] == 1
@@ -169,8 +169,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
     report = build_evidence_gaps(ROOT)
     groups = report["blocked_reasons"]
     assert groups
-    assert sum(group["specs"] for group in groups) == 238
-    assert sum(group["cards"] for group in groups) == 237
+    assert sum(group["specs"] for group in groups) == 246
+    assert sum(group["cards"] for group in groups) == 245
     for group in groups:
         assert group["reason"] in REASON_GROUPS
         assert group["specs"] > 0
@@ -180,8 +180,8 @@ def test_blocked_reason_groups_cover_all_blocked_specs():
 
     biggest = max(groups, key=lambda group: group["specs"])
     assert biggest["reason"] == "Missing engine block or indicator definition"
-    assert biggest["specs"] == 50
-    assert biggest["cards"] == 50
+    assert biggest["specs"] == 52
+    assert biggest["cards"] == 52
 
 
 def test_too_little_rows_show_cheapest_step_owner_decisions_and_enablers():
@@ -281,7 +281,7 @@ def test_markdown_report_and_page_renderer_are_complete():
     assert "## What is needed from Just" in markdown
     assert "**9 channels are 1 counted rule from 3**" in markdown
     assert "The Algorithmic Advantage" in markdown and "已泰" in markdown
-    assert "Missing engine block or indicator definition | 50 | 50 |" in markdown
+    assert "Missing engine block or indicator definition | 52 | 52 |" in markdown
     assert "## Missing engine-block pass (2026-12-31)" in markdown
     assert "Quantified Strategies (44 -> 50 counted rules, +6)" in markdown
     assert "**44** specs in **26** groups remain blocked" in markdown

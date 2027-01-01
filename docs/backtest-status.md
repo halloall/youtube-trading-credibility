@@ -1,4 +1,16 @@
-# Backtest status and blocked-spec reports (2027-01-01; waiting-cluster batch)
+# Backtest status and blocked-spec reports (2027-01-01; sync pass)
+
+## 2027-01-01 sync pass: generated files refreshed, expected counts updated, full pytest green
+
+**What changed.** Regenerated `config/strategy_families.yaml`, `docs/strategy-families.md`, `docs/evidence-gaps.md` and `docs/test-priority.md` from the current **448-spec** store (**200 done / 2 no signal / 246 blocked**). Updated only the expected count literals in `tests/test_data_block_rerun.py`, `tests/test_evidence_gaps.py` and `tests/test_strategy_families.py`; no assertion was weakened and no test was deleted. The 8 new blocked specs are unchanged from the waiting-cluster batch below; no backtest ran this pass, so all 5 bp and 2 bp results are unchanged.
+
+**Generated counts.** Strategy families: **448 specs -> 114 families** (110 rule + 4 blocked), **69 free variables**, roundtrip **448/448 identical**. Evidence gaps: **447 rule cards**, **139 counted rules/cards**, **245 blocked rule cards**, **246 blocked specs** (1 blocked spec without a card), **448 specs total**; biggest blocked group **52 specs / 52 cards**. Queue (`docs/test-priority.md`): **450 clusters**, 423 eligible, **297 already covered**, **116 waiting**, 10 black repeats held back, 27 incomplete; caps unchanged (8 per non-credible channel, 40 overall).
+
+**Held waiting queue.** The remaining **116** waiting complete clusters, all from black-band `投机实验室` (113 under `投机实验室` and 3 under `投机实验室 (Speculation Lab)`), are held as blocked for missing numbers. No more per-cluster spec files will be added for them. The **8-per-non-credible-channel policy stays unchanged for now**, and the store stays **448 specs = 200 done / 2 no signal / 246 blocked**.
+
+**Scorecards and site.** Rebuilt scorecards stay **24 channels, 18 gray / 6 black / 0 red at both 5 bp and 2 bp per side**, N = **200**, **139** counted rules, **107,683** counted trades, passes **56 at 5 bp / 71 at 2 bp / 56 both**. Site pages are rebuilt from the refreshed config and evidence gaps. No threshold, cap, cost or cron changed; no paid spend; no login; no plain `GC`, `SI`, `HG`, `NG`, `ZB`, `ZN`, `6E` or `6J` contract and no dropped symbol.
+
+**Checks.** Full `pytest` and `scripts/validate.py --samples` both exit 0 (see below for the synced counts).
 
 ## Waiting-cluster batch (2027-01-01): named 14 already covered; next 8 waiting clusters blocked (0 ready); counts 440 -> 448
 
